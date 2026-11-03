@@ -1,0 +1,13 @@
+.sprite-import { padding: 12px; border: 1px solid #675636; border-radius: 8px; margin: 8px 0 16px; }
+.sprite-import-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.sprite-import label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.sprite-import input[type=number] { width: 110px; }
+.sprite-import input, .sprite-import select { color: #efe5cf; background: #211d16; border: 1px solid #79643f; padding: 5px; border-radius: 4px; }
+.sprite-import-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+.sprite-import-preview { width: 100%; max-height: 650px; min-height: 220px; background-color: #282828; background-image: conic-gradient(#383838 25%, transparent 0 50%, #383838 0 75%, transparent 0); background-size: 20px 20px; }
+.sprite-import-preview rect { cursor: pointer; }
+.sprite-import-inspector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sprite-import-inspector label:first-of-type { grid-column: 1 / -1; }
+.sprite-import-inspector select { max-width: 230px; }
+.sprite-import-frame { grid-column: 1 / -1; width: 100%; height: 160px; background: #333; }
+@media (max-width: 850px) { .sprite-import-workspace { grid-template-columns: 1fr; } }

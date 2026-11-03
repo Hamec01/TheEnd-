@@ -1,10 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
-import { isAdminAuthenticated, loginAdmin, logoutAdmin } from '../services/adminAuth';
-import { featureFlags } from '../config/featureFlags';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { ContentAutosaveStatus } from '../services/content/contentApi';
 import { getContentAutosaveStatus, triggerContentAutosave } from '../services/content/contentApi';
 import { AdminLayout } from './AdminLayout';
-import { AdminLogin } from './AdminLogin';
 import { BackupPage } from './pages/BackupPage';
 import { BattleMapsPage } from './pages/BattleMapsPage';
 import { CitiesPage } from './pages/CitiesPage';
@@ -13,6 +10,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { DiplomacyPage } from './pages/DiplomacyPage';
 import { DialoguesPage } from './pages/DialoguesPage';
 import { ImagesPage } from './pages/ImagesPage';
+import { AssetEditorPage } from './pages/AssetEditorPage';
 import { ItemInstancesPage } from './pages/ItemInstancesPage';
 import { ItemSetsPage } from './pages/ItemSetsPage';
 import { ItemsPage } from './pages/ItemsPage';
@@ -27,18 +25,21 @@ import { QuestItemsPage } from './pages/QuestItemsPage';
 import { QuestsPage } from './pages/QuestsPage';
 import { SkillsPage } from './pages/SkillsPage';
 import { SoundsPage } from './pages/SoundsPage';
-import { SpriteStudioPage } from './pages/SpriteStudioPage';
 import { VisualFxPage } from './pages/VisualFxPage';
 import { WorldSimulationAdmin } from './pages/WorldSimulationAdmin';
 import { ZoneEditorPage } from './pages/ZoneEditorPage';
 import { LivingWorldPage } from './pages/LivingWorldPage';
+import { ProjectPage } from './pages/ProjectPage';
 
 interface AdminAppProps {
   currentPath: string;
   onNavigate: (path: string) => void;
 }
 
+const VillageScenarioPage = lazy(() => import('./pages/VillageScenarioPage').then(module => ({ default: module.VillageScenarioPage })));
+
 type AdminRoute =
+  | '/admin/project'
   | '/admin'
   | '/admin/items'
   | '/admin/item-instances'
@@ -55,6 +56,8 @@ type AdminRoute =
   | '/admin/dialogues'
   | '/admin/loot-tables'
   | '/admin/images'
+  | '/admin/asset-editor'
+  | '/admin/village-scenario'
   | '/admin/battle-maps'
   | '/admin/zone-editor'
   | '/admin/cities'
@@ -62,7 +65,6 @@ type AdminRoute =
   | '/admin/backup'
   | '/admin/world-sim'
   | '/admin/diplomacy'
-  | '/admin/sprite-studio'
   | '/admin/sounds'
   | '/admin/biomes'
   | '/admin/trees'
@@ -70,6 +72,7 @@ type AdminRoute =
 
 function normalizeAdminPath(path: string): AdminRoute {
   const allowed = new Set<AdminRoute>([
+    '/admin/project',
     '/admin',
     '/admin/items',
     '/admin/item-instances',
@@ -86,6 +89,8 @@ function normalizeAdminPath(path: string): AdminRoute {
     '/admin/dialogues',
     '/admin/loot-tables',
     '/admin/images',
+    '/admin/asset-editor',
+    '/admin/village-scenario',
     '/admin/battle-maps',
     '/admin/zone-editor',
     '/admin/cities',
@@ -93,7 +98,6 @@ function normalizeAdminPath(path: string): AdminRoute {
     '/admin/backup',
     '/admin/world-sim',
     '/admin/diplomacy',
-    '/admin/sprite-studio',
     '/admin/sounds',
     '/admin/biomes',
     '/admin/trees',
@@ -103,13 +107,18 @@ function normalizeAdminPath(path: string): AdminRoute {
 }
 
 export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
-  const [isAuthenticated, setAuthenticated] = useState(() => isAdminAuthenticated());
   const [autosaveStatus, setAutosaveStatus] = useState<ContentAutosaveStatus | null>(null);
   const [autosaveState, setAutosaveState] = useState<'idle' | 'saving' | 'error'>('idle');
   const route = normalizeAdminPath(currentPath);
+  const [hasOpenedAssetEditor, setHasOpenedAssetEditor] = useState(false);
+  useEffect(() => {
+    if (route === '/admin/asset-editor') setHasOpenedAssetEditor(true);
+  }, [route]);
 
   const title = useMemo(() => {
     switch (route) {
+      case '/admin/project':
+        return 'Проект мира';
       case '/admin/items':
         return 'Предметы';
       case '/admin/item-instances':
@@ -140,6 +149,10 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
         return 'Таблицы добычи';
       case '/admin/images':
         return 'Изображения';
+      case '/admin/asset-editor':
+        return 'Редактор ассетов';
+      case '/admin/village-scenario':
+        return 'Деревня и арена';
       case '/admin/battle-maps':
         return 'Battle Maps';
       case '/admin/zone-editor':
@@ -152,8 +165,6 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
         return 'Backup / Content Tools';
       case '/admin/diplomacy':
         return 'ОТНОШЕНИЯ / ДИПЛОМАТИЯ';
-      case '/admin/sprite-studio':
-        return 'SPRITE STUDIO';
       case '/admin/world-sim':
         return '🌍 Симуляция мира';
       case '/admin/sounds':
@@ -169,22 +180,8 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
     }
   }, [route]);
 
-  function login(password: string, persist: boolean): boolean {
-    const ok = loginAdmin(password, persist);
-    setAuthenticated(ok);
-    return ok;
-  }
-
-  function logout() {
-    logoutAdmin();
-    setAuthenticated(false);
-  }
-
   useEffect(() => {
-    if (!isAuthenticated) {
-      return;
-    }
-
+    if (route === '/admin/project') return;
     let isMounted = true;
 
     const loadStatus = async () => {
@@ -212,7 +209,7 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
       isMounted = false;
       window.clearInterval(timer);
     };
-  }, [isAuthenticated]);
+  }, [route]);
 
   async function handleSaveNow() {
     setAutosaveState('saving');
@@ -225,12 +222,11 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
     }
   }
 
-  if (!isAuthenticated) {
-    return <AdminLogin onLogin={login} />;
-  }
-
   let page: React.ReactNode;
   switch (route) {
+    case '/admin/project':
+      page = <ProjectPage />;
+      break;
     case '/admin/items':
       page = <ItemsPage onNavigate={onNavigate} />;
       break;
@@ -276,6 +272,12 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
     case '/admin/images':
       page = <ImagesPage />;
       break;
+    case '/admin/asset-editor':
+      page = null;
+      break;
+    case '/admin/village-scenario':
+      page = <Suspense fallback={<p>Загрузка сценария…</p>}><VillageScenarioPage /></Suspense>;
+      break;
     case '/admin/battle-maps':
       page = <BattleMapsPage />;
       break;
@@ -293,9 +295,6 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
       break;
     case '/admin/diplomacy':
       page = <DiplomacyPage />;
-      break;
-    case '/admin/sprite-studio':
-      page = featureFlags.enableSpriteStudioAdmin ? <SpriteStudioPage /> : <DashboardPage />;
       break;
     case '/admin/world-sim':
       page = <WorldSimulationAdmin />;
@@ -322,13 +321,16 @@ export function AdminApp({ currentPath, onNavigate }: AdminAppProps) {
       title={title}
       currentPath={route}
       onNavigate={onNavigate}
-      onLogout={logout}
       autosaveStatus={autosaveStatus}
       autosaveState={autosaveState}
-      onSaveNow={() => { void handleSaveNow(); }}
-      isEditorRoute={route === '/admin/battle-maps' || route === '/admin/zone-editor' || route === '/admin/cities' || route === '/admin/sprite-studio'}
+      onSaveNow={route === '/admin/project' ? undefined : () => { void handleSaveNow(); }}
+      projectManaged={route === '/admin/project'}
+      isEditorRoute={route === '/admin/battle-maps' || route === '/admin/zone-editor' || route === '/admin/cities'}
     >
       {page}
+      {(hasOpenedAssetEditor || route === '/admin/asset-editor') && <div hidden={route !== '/admin/asset-editor'}>
+        <AssetEditorPage />
+      </div>}
     </AdminLayout>
   );
 }

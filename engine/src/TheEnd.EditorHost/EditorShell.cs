@@ -1,0 +1,412 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using AvalonDock;
+using AvalonDock.Layout;
+using AvalonDock.Layout.Serialization;
+using AvalonDock.Themes;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.Wpf;
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Library;
+
+namespace TheEnd.EditorHost;
+
+public sealed record StartupReport(bool Ready, string Stage, int Completed, int Total, int PendingSprites, string? Error);
+
+/// <summary>
+/// Native editor: Unreal-style docking around the MonoGame map. Every panel is C#/WPF and
+/// talks to the same <see cref="EditorSession"/>. The layout is saved; Windows menu restores closed panels.
+/// </summary>
+public sealed class EditorShell : Window
+{
+    public NativeViewport Viewport { get; }
+    public StartupReport StartupStatus => new(true, "Готово", 0, 0, Viewport.PendingTextures, null);
+    private readonly EditorSession session;
+    private readonly DockingManager dock = new() { Theme = new Vs2013DarkTheme() };
+    private readonly Dictionary<string, (string Title, object Content)> panels = [];
+    private readonly Dictionary<string, LayoutAnchorable> anchorables = [];
+    private readonly TextBlock status = new() { Text = "Готово.", Foreground = Ui.Muted };
+    private readonly ToggleButton[] gizmoButtons = new ToggleButton[3];
+    private readonly PlayPanel playPanel;
+    private readonly DispatcherTimer external = new() { Interval = TimeSpan.FromMilliseconds(400) };
+    private readonly string webRoot;
+    private WebView2? contentWeb;
+    private static readonly string LayoutPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-layout-v1.xml");
+
+    public EditorShell(EditorSession session, SpriteStills stills, string webRoot, string? report)
+    {
+        this.session = session; this.webRoot = webRoot;
+        Title = "THE END · Редактор мира"; Width = 1600; Height = 960; MinWidth = 1100; MinHeight = 650;
+        Background = Ui.Background; Foreground = Ui.Text; WindowState = WindowState.Maximized;
+        Viewport = new NativeViewport(webRoot, report, stills);
+        InspectorPanel.LawLookup = LawEntry;
+
+        var scene = new ScenePanel(session);
+        scene.FocusRequested += id => Viewport.FocusObject(id);
+        playPanel = new PlayPanel(session, Viewport);
+        Register("library", "Библиотека", new LibraryPanel(session));
+        Register("brush", "Кисть", new BrushPanel(session));
+        Register("terrain", "Ландшафт", new TerrainPanel(Viewport));
+        Register("scene", "Сцена", scene);
+        Register("inspector", "Инспектор", new InspectorPanel(session));
+        Register("project", "Проект", new ProjectPanel(session));
+        Register("quests", "Квесты", new QuestsPanel(session));
+        Register("zones", "Зоны", new ZonesPanel(session, Viewport));
+        Register("play", "Игра", playPanel);
+        Register("content", "Контент (веб, временно)", new Border { Background = Ui.Background, Child = Ui.Label("Загрузка…", true) });
+
+        var root = new DockPanel();
+        var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
+        var tools = BuildToolbar(); DockPanel.SetDock(tools, Dock.Top); root.Children.Add(tools);
+        var bar = new StatusBar(); bar.Items.Add(status); DockPanel.SetDock(bar, Dock.Bottom); root.Children.Add(bar);
+        root.Children.Add(dock);
+        Content = root;
+        if (!LoadLayout()) DefaultLayout();
+
+        session.Status += text => status.Text = text;
+        session.ProjectChanged += RefreshMap;
+        session.ProjectChanged += () => Viewport.SetZones(session.Project?.Zones ?? []);
+        session.ZoneSelectionChanged += () => Viewport.SelectZone(session.SelectedZoneId);
+        session.FocusRequested += FocusTarget;
+        session.SelectionChanged += () => Viewport.SelectObject(session.SelectedId);
+        session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush is not null) Show("brush", activate: false); };
+        WireViewport();
+        InputBindings.Add(new KeyBinding(new Command(session.Undo), Key.Z, ModifierKeys.Control));
+        InputBindings.Add(new KeyBinding(new Command(session.Redo), Key.Y, ModifierKeys.Control));
+        InputBindings.Add(new KeyBinding(new Command(session.Save), Key.S, ModifierKeys.Control));
+        InputBindings.Add(new KeyBinding(new Command(() => _ = playPanel.Start()), Key.F5, ModifierKeys.None));
+        InputBindings.Add(new KeyBinding(new Command(playPanel.Stop), Key.F5, ModifierKeys.Shift));
+        external.Tick += (_, _) => WatchExternalEdits(); external.Start();
+        Loaded += async (_, _) =>
+        {
+            try { session.OpenLastOrFirst(); } catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Проект не открыт: " + e.Message; }
+            await StartContentWeb();
+        };
+        Closing += (_, _) => SaveLayout();
+        Closed += (_, _) => { external.Stop(); playPanel.Stop(); contentWeb?.Dispose(); Viewport.Dispose(); };
+    }
+
+    private void Register(string id, string title, object content) => panels[id] = (title, content);
+
+    // ---------- Layout ----------
+    private LayoutAnchorable Anchorable(string id)
+    {
+        if (anchorables.TryGetValue(id, out var existing)) return existing;
+        var (title, content) = panels[id];
+        var anchorable = new LayoutAnchorable { ContentId = id, Title = title, Content = content, CanClose = false, CanHide = true };
+        anchorables[id] = anchorable; return anchorable;
+    }
+    private LayoutAnchorablePane Pane(params string[] ids)
+    {
+        var pane = new LayoutAnchorablePane();
+        foreach (var id in ids) pane.Children.Add(Anchorable(id));
+        return pane;
+    }
+    /// <summary>Library/Terrain + Scene left, map centre, Inspector/Brush + Project/Content right, Play bottom.</summary>
+    private void DefaultLayout()
+    {
+        anchorables.Clear();
+        var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) };
+        left.Children.Add(Pane("library", "terrain")); left.Children.Add(Pane("scene"));
+        var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) };
+        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("quests", "project", "content"));
+        var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
+        var middle = new LayoutPanel { Orientation = Orientation.Horizontal }; middle.Children.Add(left); middle.Children.Add(map); middle.Children.Add(right);
+        var bottom = Pane("play"); bottom.DockHeight = new GridLength(230);
+        var rootPanel = new LayoutPanel { Orientation = Orientation.Vertical }; rootPanel.Children.Add(middle); rootPanel.Children.Add(bottom);
+        dock.Layout = new LayoutRoot { RootPanel = rootPanel };
+    }
+    private bool LoadLayout()
+    {
+        if (!File.Exists(LayoutPath)) return false;
+        try
+        {
+            var serializer = new XmlLayoutSerializer(dock);
+            serializer.LayoutSerializationCallback += (_, e) =>
+            {
+                if (e.Model.ContentId == "map") { e.Content = Viewport; return; }
+                if (e.Model.ContentId is { } id && panels.TryGetValue(id, out var panel)) { e.Content = panel.Content; if (e.Model is LayoutAnchorable a) anchorables[id] = a; }
+                else e.Cancel = true;
+            };
+            serializer.Deserialize(LayoutPath);
+            // Panels added in newer builds appear docked on the right.
+            foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id))) Show(id, activate: false);
+            return dock.Layout.Descendents().OfType<LayoutDocument>().Any(d => d.ContentId == "map");
+        }
+        catch (Exception) { anchorables.Clear(); return false; } // a broken or old layout file must never stop the editor: fall back to the default
+    }
+    private void SaveLayout()
+    {
+        try { Directory.CreateDirectory(Path.GetDirectoryName(LayoutPath)!); new XmlLayoutSerializer(dock).Serialize(LayoutPath); }
+        catch (Exception e) when (e is IOException or InvalidOperationException or UnauthorizedAccessException) { }
+    }
+    private void ResetLayout()
+    {
+        foreach (var a in anchorables.Values) a.Content = null;
+        DefaultLayout(); status.Text = "Раскладка сброшена.";
+    }
+    /// <summary>Shows a panel: restores it if hidden, docks it on the right if it was never placed.</summary>
+    private void Show(string id, bool activate = true)
+    {
+        var anchorable = Anchorable(id);
+        if (anchorable.Parent is null)
+        {
+            var target = dock.Layout.Descendents().OfType<LayoutAnchorablePane>().FirstOrDefault(p => p.Children.Any(c => c.ContentId is "inspector" or "project"));
+            if (target is null) { target = new LayoutAnchorablePane { DockWidth = new GridLength(360) }; dock.Layout.RootPanel.Children.Add(target); }
+            target.Children.Add(anchorable);
+        }
+        if (anchorable.IsHidden) anchorable.Show();
+        if (activate) anchorable.IsActive = true; else anchorable.IsSelected = true;
+    }
+
+    // ---------- Menu and toolbar ----------
+    private Menu BuildMenu()
+    {
+        var menu = new Menu { Padding = new Thickness(2) };
+        MenuItem Item(string header, Action action, string? gesture = null)
+        {
+            var item = new MenuItem { Header = header, InputGestureText = gesture ?? "", Foreground = Ui.Text, Background = Ui.Panel };
+            item.Click += (_, _) => action(); return item;
+        }
+        MenuItem Top(string header, params object[] items)
+        {
+            var top = new MenuItem { Header = header, Foreground = Ui.Text };
+            foreach (var item in items) top.Items.Add(item);
+            return top;
+        }
+        menu.Items.Add(Top("Файл", Item("Проект и новый мир…", () => Show("project")), Item("Сохранить", session.Save, "Ctrl+S"), new Separator(), Item("Выход", Close, "Alt+F4")));
+        menu.Items.Add(Top("Правка", Item("Отменить", session.Undo, "Ctrl+Z"), Item("Повторить", session.Redo, "Ctrl+Y"), new Separator(),
+            Item("Дублировать", session.DuplicateSelected, "Ctrl+D"), Item("Удалить", session.DeleteSelected, "Del"), Item("Снять кисть", () => session.SetBrush(null), "Esc / ПКМ")));
+        var windows = Top("Окна");
+        foreach (var (id, panel) in panels) windows.Items.Add(Item(panel.Title, () => Show(id)));
+        windows.Items.Add(new Separator());
+        windows.Items.Add(Item("Asset Composer (окно)", OpenComposer));
+        windows.Items.Add(Item("Сбросить раскладку", ResetLayout));
+        menu.Items.Add(windows);
+        menu.Items.Add(Top("Игра", Item("▶ Играть", () => _ = playPanel.Start(), "F5"), Item("■ Стоп", playPanel.Stop, "Shift+F5")));
+        menu.Items.Add(Top("Справка", Item("Горячие клавиши", ShowHotkeys, "F1")));
+        InputBindings.Add(new KeyBinding(new Command(ShowHotkeys), Key.F1, ModifierKeys.None));
+        return menu;
+    }
+    private ToolBar BuildToolbar()
+    {
+        var bar = new ToolBar { Padding = new Thickness(4, 2, 4, 2) };
+        ToggleButton Gizmo(int index, string text, string mode, string tip)
+        {
+            var button = new ToggleButton { Content = text, ToolTip = tip, IsChecked = mode == "move", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+            button.Click += (_, _) => SetGizmo(mode);
+            gizmoButtons[index] = button; return button;
+        }
+        bar.Items.Add(Gizmo(0, "✥ Двигать (W)", "move", "Перетаскивание объекта"));
+        bar.Items.Add(Gizmo(1, "⟳ Вращать (E)", "rotate", "Розовая ручка поворота"));
+        bar.Items.Add(Gizmo(2, "⤢ Масштаб (R)", "scale", "Угловая ручка размера"));
+        var showColliders = new ToggleButton { Content = "▦ Коллизии", ToolTip = "Показать коллизии всех объектов: красные блокируют, серые проходимы", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        showColliders.Click += (_, _) => Viewport.ShowColliders = showColliders.IsChecked == true;
+        colliderButton = new ToggleButton { Content = "✎ Коллизия (C)", ToolTip = "Править коллизию выбранного объекта на карте: тянуть внутри — сдвиг, угол — размер", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        colliderButton.Click += (_, _) => SetColliderMode(colliderButton.IsChecked == true);
+        zoneButton = new ToggleButton { Content = "⬡ Зоны (Z)", ToolTip = "Разметка зон: рисовать и править зоны на карте", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        zoneButton.Click += (_, _) => SetZoneMode(zoneButton.IsChecked == true);
+        bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton);
+        bar.Items.Add(new Separator());
+        bar.Items.Add(Ui.Button("↶", session.Undo, "Отменить (Ctrl+Z)")); bar.Items.Add(Ui.Button("↷", session.Redo, "Повторить (Ctrl+Y)"));
+        bar.Items.Add(Ui.Button("💾 Сохранить", session.Save, "Ctrl+S"));
+        bar.Items.Add(new Separator());
+        bar.Items.Add(Ui.Button("⌖ К объектам", Viewport.FrameContent, "Показать все объекты мира"));
+        bar.Items.Add(Ui.Button("▢ Вся карта", Viewport.ResetCamera, "Показать карту целиком"));
+        bar.Items.Add(Ui.Button("▶ Играть", () => _ = playPanel.Start(), "F5"));
+        bar.Items.Add(Ui.Button("■ Стоп", playPanel.Stop, "Shift+F5"));
+        return bar;
+    }
+    private ToggleButton? colliderButton, zoneButton;
+    private void SetZoneMode(bool on)
+    {
+        Viewport.ZoneMode = on; if (zoneButton is not null) zoneButton.IsChecked = on;
+        if (on) { Show("zones"); status.Text = "Зоны: клик — выбрать, тянуть — двигать, жёлтые ручки — размер. Новая зона — кнопками в панели «Зоны». Z — выйти."; }
+        else status.Text = "Режим зон выключен.";
+    }
+    private void FocusTarget(string type, string id)
+    {
+        if (session.Project is not { } p) return;
+        if (type == "zone" && p.Zones.FirstOrDefault(z => z.Id == id) is { } zone)
+        {
+            var size = zone.Shape switch { "circle" => (zone.Radius ?? 5) * 2, "rect" => Math.Max(zone.Width ?? 10, zone.Depth ?? 10), _ => zone.Points.Count > 0 ? Math.Max(zone.Points.Max(x => x.X) - zone.Points.Min(x => x.X), zone.Points.Max(x => x.Z) - zone.Points.Min(x => x.Z)) : 10 };
+            var (cx, cz) = zone.Shape == "polygon" && zone.Points.Count > 0 ? (zone.Points.Average(x => x.X), zone.Points.Average(x => x.Z)) : (zone.X, zone.Z);
+            Viewport.SelectZone(zone.Id); Viewport.FocusPoint(cx, cz, size); return;
+        }
+        if (type == "enterZone") { session.SelectZone(id, focus: true); return; }
+        // Characters and arenas are on the map through the placement that links them.
+        var placement = type == "inspect" ? p.Placements.FirstOrDefault(x => x.Id == id)
+            : p.Placements.FirstOrDefault(x => (x.Overrides?.Links?.DefinitionId ?? p.Prefabs.FirstOrDefault(f => f.Id == x.PrefabId)?.Components.Links?.DefinitionId) == id);
+        if (placement is null) { status.Text = type is "collect" or "deliver" or "useItem" ? "Это предмет — его нет на карте как объекта." : "Цель не поставлена на карту."; return; }
+        session.Select(placement.Id); Viewport.FocusObject(placement.Id);
+    }
+    private void SetColliderMode(bool on)
+    {
+        Viewport.ColliderMode = on; if (colliderButton is not null) colliderButton.IsChecked = on;
+        status.Text = on ? "Режим коллизии: выберите объект, тяните внутри красной рамки — сдвиг, жёлтую ручку — размер. C — выйти." : "Режим коллизии выключен.";
+    }
+    private void SetGizmo(string mode)
+    {
+        Viewport.SetGizmo(mode);
+        string[] modes = ["move", "rotate", "scale"];
+        for (var i = 0; i < 3; i++) gizmoButtons[i].IsChecked = modes[i] == Viewport.Gizmo;
+        status.Text = mode switch { "rotate" => "Поворот: тяните розовую ручку.", "scale" => "Масштаб: тяните угловую ручку.", _ => "Перемещение: тяните объект." };
+    }
+    private void ShowHotkeys() => MessageBox.Show(this, string.Join(Environment.NewLine,
+        "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать много · ПКМ / Esc — снять кисть",
+        "  W / E / R — двигать / вращать / масштаб · Q — выбор (снять кисть) · C — правка коллизии · Z — зоны (Enter замыкает многоугольник)", "  Del — удалить · Ctrl+D — дублировать · F — к выбранному",
+        "  Ctrl+Z / Ctrl+Y — отменить / повторить · Ctrl+S — сохранить", "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
+        "Игра (F5 / Shift+F5)", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп"), "Горячие клавиши", MessageBoxButton.OK);
+
+    // ---------- Viewport ----------
+    private void WireViewport()
+    {
+        Viewport.ObjectSelected += id => session.Select(id);
+        Viewport.Picked += p => status.Text = $"X={p.X:0.00}  Z={p.Y:0.00}";
+        Viewport.PlayMessage += text => status.Text = text;
+        Viewport.BrushStamped += session.PlaceStamps;
+        Viewport.BrushCancelled += () => { session.SetBrush(null); status.Text = "Кисть снята."; };
+        Viewport.StrokeCommitted += (points, material, radius) =>
+        {
+            if (session.Project is not { } p) return;
+            session.Apply([EditorSession.Op("terrain.paint") with { TerrainStroke = new TerrainStroke { Id = "terrain-" + Guid.NewGuid().ToString("N"), SpaceId = p.Spaces[0].Id,
+                Material = material, Radius = radius, Points = points.Select(x => new WorldPoint { X = x.X, Z = x.Y }).ToList() } }], "Мазок поверхности сохранён.");
+        };
+        Viewport.ObjectTransformed += (id, x, z, width, height, rotation) =>
+        {
+            if (session.Project?.Placements.FirstOrDefault(p => p.Id == id) is { } placement)
+                session.UpdatePlacement(placement with { X = x, Z = z, Width = width, Height = height, Rotation = rotation });
+        };
+        Viewport.ColliderEdited += (id, physics) =>
+        {
+            if (session.Project is not { } project || project.Placements.FirstOrDefault(p => p.Id == id) is not { } placement) return;
+            var prefab = placement.PrefabId is null ? null : project.Prefabs.FirstOrDefault(p => p.Id == placement.PrefabId);
+            // Shared prefab collider changes every copy of that object (all such houses); an instance override stays local.
+            if (prefab is not null && placement.Overrides?.Physics is null)
+                session.Apply([EditorSession.Op("prefab.upsert") with { Prefab = prefab with { Components = prefab.Components with { Physics = physics } } }],
+                    $"Коллизия изменена для всех «{prefab.Name}» ({project.Placements.Count(p => p.PrefabId == prefab.Id)} шт.).");
+            else session.UpdatePlacement(placement with { Overrides = (placement.Overrides ?? new PlacementOverrides()) with { Physics = physics } }, "Коллизия этого объекта изменена.");
+        };
+        Viewport.ZoneSelected += id => { session.SelectZone(id); if (id.Length > 0) Show("zones"); };
+        Viewport.ZoneEdited += zone => session.Apply([EditorSession.Op("zone.upsert") with { Zone = zone }], $"Зона «{zone.Name}» изменена.");
+        Viewport.ZoneDrawn += (shape, centre, width, depth, radius, points) =>
+        {
+            if (session.Project is not { } p) return;
+            var zone = new ZoneDefinition { Id = "zone_" + Guid.NewGuid().ToString("N")[..10], Name = $"Зона {p.Zones.Count + 1}", Type = "location", Shape = shape,
+                X = Math.Round(centre.X, 3), Z = Math.Round(centre.Y, 3), Width = shape == "rect" ? Math.Round(width, 3) : null, Depth = shape == "rect" ? Math.Round(depth, 3) : null,
+                Radius = shape == "circle" ? Math.Round(radius, 3) : null, Points = points.Select(x => new WorldPoint { X = Math.Round(x.X, 3), Z = Math.Round(x.Y, 3) }).ToList() };
+            if (session.Apply([EditorSession.Op("zone.upsert") with { Zone = zone }], $"Создана «{zone.Name}». Настройте её в панели «Зоны».")) { session.SelectZone(zone.Id); Show("zones"); }
+        };
+        Viewport.KeyPressed += (key, ctrl, shift) =>
+        {
+            switch (key)
+            {
+                case 0x57 when !ctrl: SetGizmo("move"); break;
+                case 0x45 when !ctrl: SetGizmo("rotate"); break;
+                case 0x52 when !ctrl: SetGizmo("scale"); break;
+                case 0x51 when !ctrl: session.SetBrush(null); Viewport.SetTool("select", "grass", 2, 0, 15); status.Text = "Инструмент выбора."; break;
+                case 0x2E: session.DeleteSelected(); break;
+                case 0x44 when ctrl: session.DuplicateSelected(); break;
+                case 0x5A when ctrl && shift: session.Redo(); break;
+                case 0x5A when ctrl: session.Undo(); break;
+                case 0x59 when ctrl: session.Redo(); break;
+                case 0x53 when ctrl: session.Save(); break;
+                case 0x46 when !ctrl: if (session.SelectedId is { } id) Viewport.FocusObject(id); break;
+                case 0x43 when !ctrl: SetColliderMode(!Viewport.ColliderMode); break;
+                case 0x5A when !ctrl: SetZoneMode(!Viewport.ZoneMode); break;
+                case 0x74 when shift: playPanel.Stop(); break;
+                case 0x74: _ = playPanel.Start(); break;
+                case 0x70: ShowHotkeys(); break;
+            }
+        };
+    }
+    private void RefreshMap()
+    {
+        if (session.Project is not { } p) return;
+        try { Viewport.SetDrawList(session.Repository.BuildPresentation(p.Id, 0), session.Repository.DirectoryFor(p.Id)); Title = $"THE END · {p.Name} · r{p.Revision}"; }
+        catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Карта не построена: " + e.Message; }
+        if (contentWeb?.CoreWebView2 is { } web) web.PostWebMessageAsJson(ContractJson.Write(new { type = "project.changed", projectId = p.Id, revision = p.Revision }));
+    }
+    private DateTime projectWrite;
+    /// <summary>Edits made by the temporary web content panel arrive through files; pick them up.</summary>
+    private void WatchExternalEdits()
+    {
+        if (session.Project is not { } p) return;
+        var file = new FileInfo(Path.Combine(session.Repository.DirectoryFor(p.Id), "project.json"));
+        if (!file.Exists || file.LastWriteTimeUtc == projectWrite) return;
+        projectWrite = file.LastWriteTimeUtc;
+        var disk = session.Repository.Open(p.Id).Project;
+        if (disk.Revision != p.Revision) session.Reload();
+    }
+    private LibraryEntry? LawEntry(ProjectDocument project, WorldPlacement placement, PrefabComponents components)
+    {
+        var entries = session.Library.Index().Entries;
+        var assetId = components.Graphics?.AssetId ?? placement.AssetId;
+        if (project.ComposerImports.FirstOrDefault(i => i.AtlasAssetId == assetId) is { } import) return entries.FirstOrDefault(e => e.Id == import.SourceAssetId);
+        return placement.PrefabId is { } prefab && prefab.StartsWith("prefab-lib-", StringComparison.Ordinal) ? entries.FirstOrDefault(e => e.Id == prefab["prefab-lib-".Length..]) : null;
+    }
+
+    // ---------- Temporary web panel and Composer ----------
+    private CoreWebView2Environment? webEnvironment;
+    private async Task<CoreWebView2Environment> WebEnvironment() => webEnvironment ??= await CoreWebView2Environment.CreateAsync(userDataFolder:
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-webview"));
+    private async Task StartContentWeb()
+    {
+        if (!File.Exists(Path.Combine(webRoot, "index.html")) || session.Project is not { } p) return;
+        try
+        {
+            contentWeb = new WebView2();
+            ((Border)panels["content"].Content).Child = contentWeb;
+            await contentWeb.EnsureCoreWebView2Async(await WebEnvironment());
+            contentWeb.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
+            contentWeb.CoreWebView2.NewWindowRequested += (_, e) => e.Handled = true; // no stray Composer popups from this panel
+            contentWeb.Source = new Uri($"http://127.0.0.1:5388/admin/project?nativeHost=1&panel=content&project={Uri.EscapeDataString(p.Id)}");
+            session.ProjectChanged += () => { if (session.Project is { } now && contentWeb.Source?.Query.Contains(now.Id) != true) contentWeb.Source = new Uri($"http://127.0.0.1:5388/admin/project?nativeHost=1&panel=content&project={Uri.EscapeDataString(now.Id)}"); };
+        }
+        catch (Exception e) when (e is WebView2RuntimeNotFoundException or InvalidOperationException or System.Runtime.InteropServices.COMException)
+        { ((Border)panels["content"].Content).Child = Ui.Label("Веб-панель недоступна: " + e.Message, true); }
+    }
+    private async void OpenComposer()
+    {
+        try
+        {
+            var view = new WebView2();
+            var window = new Window { Owner = this, Title = "THE END · Asset Composer", Content = view, Width = 1400, Height = 900 };
+            window.Show();
+            await view.EnsureCoreWebView2Async(await WebEnvironment());
+            view.Source = new Uri("http://127.0.0.1:5175/");
+        }
+        catch (Exception e) when (e is InvalidOperationException or System.Runtime.InteropServices.COMException) { status.Text = "Asset Composer не открылся: " + e.Message; }
+    }
+
+    /// <summary>Diagnostics/automation: take a library asset into the brush (same path as a click in Библиотека).</summary>
+    public async Task<bool> BrushFromLibrary(string entryId)
+    {
+        if (session.Library.Index().Entries.FirstOrDefault(e => e.Id == entryId) is not { } entry || await session.LibraryBrushItem(entry) is not { } item) return false;
+        session.SetBrush([item]); return true;
+    }
+    /// <summary>Diagnostics/automation: run Play for an existing session in the map.</summary>
+    public bool AttachPlay(string sessionId)
+    {
+        ProjectRepository.CheckId(sessionId);
+        GameSave save;
+        try { save = session.Sessions.Snapshot(sessionId); } catch (KeyNotFoundException) { return false; }
+        var package = session.Sessions.LoadPackage(save.PackageId);
+        if (session.Project?.Id != package.Project.Id) session.Open(package.Project.Id);
+        Viewport.AttachPlay(sessionId, session.Sessions, package.Project, session.Library);
+        return true;
+    }
+
+    private sealed class Command(Action action) : ICommand
+    {
+        public event EventHandler? CanExecuteChanged { add { } remove { } }
+        public bool CanExecute(object? parameter) => true;
+        public void Execute(object? parameter) => action();
+    }
+}

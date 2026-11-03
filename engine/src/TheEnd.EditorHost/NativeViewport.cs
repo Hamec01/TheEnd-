@@ -1,0 +1,721 @@
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using TheEnd.Contracts.Foundation;
+using XColor = Microsoft.Xna.Framework.Color;
+using XPoint = Microsoft.Xna.Framework.Vector2;
+using XRectangle = Microsoft.Xna.Framework.Rectangle;
+using Matrix = Microsoft.Xna.Framework.Matrix;
+
+namespace TheEnd.EditorHost;
+
+public sealed record ViewportMetrics(string Renderer, string Adapter, long Frames, int Sprites, long DrawCalls, double CpuP95Ms, double Width, double Height, double DpiScale, string? Error);
+
+/// <summary>Native Direct3D surface. No gameplay calculations or frame-image transport.</summary>
+public sealed partial class NativeViewport(string webRoot, string? reportPath, SpriteStills stills) : HwndHost
+{
+    // Textures decode on worker threads through the disk still cache; the render loop never waits for a PNG.
+    private readonly Dictionary<string, string> loadingTextures = [];
+    private readonly HashSet<string> failedTextures = [];
+    public int PendingTextures => loadingTextures.Count;
+    private IntPtr child;
+    private GraphicsDevice? device;
+    private SpriteBatch? batch;
+    private Texture2D? whitePixel;
+    private Texture2D? circle;
+    private const int CircleSize = 256;
+    private readonly Dictionary<string, Texture2D> textures = [];
+    private readonly Dictionary<string, string> textureSignatures = [];
+    private readonly Dictionary<(string TextureId, int X, int Y, int Width, int Height, float PivotX, float PivotY), AtlasFrame> croppedFrames = [];
+    private readonly HashSet<string> oversizedTextures = [];
+    private readonly HashSet<string> stillTextures = [];
+    private readonly HashSet<string> warmedTextures = [];
+    private readonly Dictionary<string, string> pendingPreloads = [];
+    private readonly SemaphoreSlim preloadGate = new(1, 1);
+    private DrawList? drawList;
+    private string? projectDirectory;
+    private readonly List<double> samples = [];
+    private long frames;
+    private double zoom = 1;
+    private XPoint pan;
+    private XPoint? drag;
+    private List<XPoint>? terrainDrag;
+    private ObjectTransform? objectTransform;
+    private string? selectedObjectId;
+    private string activeTool = "select";
+    private string terrainMaterial = "grass";
+    private double terrainRadius = 2;
+    private double objectSnap;
+    private double rotationSnap = 15;
+    private bool renderDirty = true;
+    private ViewportMetrics metrics = new("MonoGame / Direct3D 11", "not-initialized", 0, 0, 0, 0, 0, 0, 1, null);
+    public ViewportMetrics Metrics => Volatile.Read(ref metrics);
+    public long Revision => drawList?.Revision ?? -1;
+    private TaskCompletionSource<byte[]>? screenshotRequest;
+    /// <summary>Diagnostics: PNG of the next rendered frame (used to verify Play rendering without a human at the screen).</summary>
+    public Task<byte[]> CaptureAsync() { screenshotRequest = new(TaskCreationOptions.RunContinuationsAsynchronously); renderDirty = true; return screenshotRequest.Task; }
+    public event Action<XPoint>? Picked;
+    public event Action? PlacementCancelled;
+    public event Action<string, string?>? SpritePreloadFinished;
+    public event Action<IReadOnlyList<XPoint>, string, double>? StrokeCommitted;
+    public event Action<string>? ObjectSelected;
+    public event Action<string, double, double, double, double, double>? ObjectTransformed;
+    public void SetTool(string tool, string material, double radius, double snap, double angleSnap)
+    {
+        if (tool is not ("select" or "terrain" or "place")) throw new InvalidDataException("Неизвестный инструмент карты.");
+        if (material is not ("grass" or "dirt" or "sand" or "water" or "road" or "erase") || !double.IsFinite(radius) || radius is < .1 or > 1000) throw new InvalidDataException("Некорректные параметры кисти.");
+        if (!double.IsFinite(snap) || snap is < 0 or > 1000) throw new InvalidDataException("Некорректный шаг привязки.");
+        if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
+        activeTool = tool; terrainMaterial = material; terrainRadius = radius; objectSnap = snap; rotationSnap = angleSnap; terrainDrag = null; objectTransform = null; renderDirty = true;
+    }
+    public void ResetCamera() { zoom = 1; pan = XPoint.Zero; renderDirty = true; }
+    /// <summary>Frames the placed objects (a big empty world must not shrink them to a dot).</summary>
+    public void FrameContent()
+    {
+        var sprites = drawList?.Sprites.Where(s => s.Id != "reference").ToList();
+        if (sprites is not { Count: > 0 } || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) { pendingFrame = sprites is { Count: > 0 }; ResetCamera(); return; }
+        pendingFrame = false;
+        double minX = sprites.Min(s => s.X - s.Width), maxX = sprites.Max(s => s.X + s.Width), minZ = sprites.Min(s => s.Z - s.Height), maxZ = sprites.Max(s => s.Z + s.Height);
+        var fit = Math.Min(rect.Right / drawList!.Width, rect.Bottom / drawList.Depth) * .94;
+        zoom = Math.Clamp(Math.Min(rect.Right / Math.Max(4, maxX - minX), rect.Bottom / Math.Max(4, maxZ - minZ)) * .9 / fit, .1, 4096);
+        var scale = fit * zoom;
+        var baseX = (rect.Right - drawList.Width * scale) * .5; var baseY = (rect.Bottom - drawList.Depth * scale) * .5;
+        pan = new((float)(rect.Right * .5 - baseX - (minX + maxX) / 2 * scale), (float)(rect.Bottom * .5 - baseY - (minZ + maxZ) / 2 * scale));
+        renderDirty = true;
+    }
+    private bool pendingFrame;
+    public void SelectObject(string? id) { selectedObjectId = string.IsNullOrEmpty(id) ? null : id; renderDirty = true; }
+    public void FocusObject(string id)
+    {
+        if (drawList?.Sprites.SingleOrDefault(sprite => sprite.Id == id) is not { } sprite || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
+        selectedObjectId = id;
+        var fit = Math.Min(rect.Right / drawList.Width, rect.Bottom / drawList.Depth) * .94;
+        var size = Math.Max(.01, Math.Max(sprite.Width, sprite.Height));
+        zoom = Math.Clamp(180 / (fit * size), .1, 4096);
+        var scale = fit * zoom;
+        var baseX = (rect.Right - drawList.Width * scale) * .5;
+        var baseY = (rect.Bottom - drawList.Depth * scale) * .5;
+        pan = new((float)(rect.Right * .5 - baseX - sprite.X * scale), (float)(rect.Bottom * .5 - baseY - sprite.Z * scale));
+        renderDirty = true;
+    }
+    public void SetDrawList(DrawList list, string directory)
+    {
+        var projectChanged = drawList?.ProjectId != list.ProjectId || !string.Equals(projectDirectory, directory, StringComparison.OrdinalIgnoreCase);
+        if (projectChanged) { ClearTextureCache(); }
+        projectDirectory = directory;
+        var incoming = list.Textures.Select(item => item.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var id in textureSignatures.Keys.Concat(textures.Keys).Distinct(StringComparer.Ordinal).Where(id => !incoming.Contains(id) && !warmedTextures.Contains(id)).ToList())
+        { InvalidateTexture(id); textureSignatures.Remove(id); }
+        foreach (var spec in list.Textures)
+        {
+            var signature = TextureSignature(spec);
+            if (textureSignatures.TryGetValue(spec.Id, out var previous) && previous != signature) InvalidateTexture(spec.Id);
+            textureSignatures[spec.Id] = signature;
+        }
+        drawList = list; renderDirty = true;
+        if (projectChanged) FrameContent();
+    }
+    protected override HandleRef BuildWindowCore(HandleRef hwndParent)
+    {
+        child = CreateWindowEx(0, "static", "THE END GPU viewport", 0x40000000 | 0x10000000 | 0x04000000 | 0x00010000 | 0x00000100,
+            0, 0, 1, 1, hwndParent.Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+        if (child == IntPtr.Zero) throw new InvalidOperationException("Не удалось создать окно viewport.");
+        CompositionTarget.Rendering += Render;
+        return new(this, child);
+    }
+    protected override void DestroyWindowCore(HandleRef hwnd)
+    {
+        CompositionTarget.Rendering -= Render;
+        ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        WriteReport(); DestroyWindow(hwnd.Handle);
+    }
+
+    private void ClearTextureCache()
+    {
+        foreach (var texture in textures.Values) texture.Dispose();
+        textures.Clear(); croppedFrames.Clear(); stillTextures.Clear(); warmedTextures.Clear(); pendingPreloads.Clear(); oversizedTextures.Clear(); textureSignatures.Clear();
+        loadingTextures.Clear(); failedTextures.Clear();
+    }
+    private void InvalidateTexture(string id)
+    {
+        loadingTextures.Remove(id); failedTextures.Remove(id);
+        if (textures.Remove(id, out var texture)) texture.Dispose();
+        oversizedTextures.Remove(id); stillTextures.Remove(id); warmedTextures.Remove(id);
+        foreach (var key in croppedFrames.Keys.Where(key => key.TextureId == id).ToList()) croppedFrames.Remove(key);
+    }
+    private string SourcePath(DrawTexture spec, string uri)
+    {
+        if (uri.StartsWith("/api/foundation/", StringComparison.Ordinal))
+        {
+            var metadataPath = Path.Combine(projectDirectory!, "assets", spec.Id + ".json");
+            var asset = TheEnd.Runtime.Foundation.ContractJson.Read<AssetRef>(File.ReadAllText(metadataPath));
+            if (asset.Id != spec.Id) throw new InvalidDataException("ID metadata текстуры не совпадает.");
+            return Path.Combine(projectDirectory!, asset.Uri);
+        }
+        var path = Path.GetFullPath(Path.Combine(webRoot, uri.TrimStart('/')));
+        if (!path.StartsWith(Path.GetFullPath(webRoot) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Небезопасный путь текстуры.");
+        return path;
+    }
+    private string TextureSignature(DrawTexture spec)
+    {
+        static string Stamp(string path)
+        {
+            var file = new FileInfo(path); return file.Exists ? $"{path}|{file.Length}|{file.LastWriteTimeUtc.Ticks}" : path + "|missing";
+        }
+        var sources = string.Join(";", spec.Sources.Select(source => Stamp(SourcePath(spec, source))));
+        var manifest = spec.ManifestAssetId is null ? "" : Stamp(Path.Combine(projectDirectory!, "assets", spec.ManifestAssetId + ".json"));
+        if (spec.ManifestAssetId is not null)
+        {
+            var metadata = Path.Combine(projectDirectory!, "assets", spec.ManifestAssetId + ".json");
+            if (File.Exists(metadata))
+            {
+                var asset = TheEnd.Runtime.Foundation.ContractJson.Read<AssetRef>(File.ReadAllText(metadata));
+                manifest += ";" + Stamp(Path.Combine(projectDirectory!, asset.Uri));
+            }
+        }
+        return $"{spec.Columns}|{spec.CellPixels}|{sources}|{manifest}";
+    }
+    private Matrix Camera(int width, int height)
+    {
+        var fit = drawList is null ? 1 : Math.Min(width / drawList.Width, height / drawList.Depth) * .94;
+        var scale = (float)(fit * zoom);
+        var x = (width - (drawList?.Width ?? 0) * scale) * .5 + pan.X;
+        var y = (height - (drawList?.Depth ?? 0) * scale) * .5 + pan.Y;
+        return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)x, (float)y, 0);
+    }
+    private void Render(object? sender, EventArgs e)
+    {
+        if (child == IntPtr.Zero || !IsVisible || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
+        var resized = device is null || device.PresentationParameters.BackBufferWidth != rect.Right || device.PresentationParameters.BackBufferHeight != rect.Bottom;
+        // Play redraws every frame: the world moves without input.
+        if (pendingFrame && drawList is not null) FrameContent(); // first layout pass gives the real size
+        if (!renderDirty && !resized && play is null) return;
+        renderDirty = false;
+        var start = Stopwatch.GetTimestamp();
+        try
+        {
+            if (device is null)
+            {
+                device = new(GraphicsAdapter.DefaultAdapter, GraphicsProfile.HiDef, Parameters(rect.Right, rect.Bottom));
+                batch = new(device);
+                whitePixel = new(device, 1, 1); whitePixel.SetData(new[] { XColor.White });
+                // 256 px with an anti-aliased rim: brush strokes and arenas stay smooth when zoomed in.
+                circle = new(device, CircleSize, CircleSize);
+                var pixels = new XColor[CircleSize * CircleSize]; var r = CircleSize / 2.0;
+                for (var y = 0; y < CircleSize; y++) for (var x = 0; x < CircleSize; x++)
+                {
+                    var alpha = Math.Clamp(r - Math.Sqrt(Math.Pow(x + .5 - r, 2) + Math.Pow(y + .5 - r, 2)), 0, 1);
+                    pixels[y * CircleSize + x] = XColor.White * (float)alpha;
+                }
+                circle.SetData(pixels);
+            }
+            if (device.PresentationParameters.BackBufferWidth != rect.Right || device.PresentationParameters.BackBufferHeight != rect.Bottom)
+                device.Reset(Parameters(rect.Right, rect.Bottom));
+            device.Clear(new XColor(21, 35, 37));
+            if (play is not null) RenderPlay(rect.Right, rect.Bottom);
+            else if (drawList is not null)
+            {
+                EnsureTextures();
+                batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone,
+                    transformMatrix: Camera(rect.Right, rect.Bottom));
+                batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero,
+                    new XPoint((float)drawList.Width, (float)drawList.Depth), SpriteEffects.None, 0);
+                DrawSprites(drawList.Sprites.Where(s => s.Layer < 0));
+                foreach (var stroke in drawList.TerrainStrokes) DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
+                if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
+                DrawSprites(drawList.Sprites.Where(s => s.Layer >= 0));
+                DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                DrawColliders((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                DrawBrush((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                batch.End();
+            }
+            var calls = device.Metrics.DrawCount;
+            if (screenshotRequest is { } request)
+            {
+                screenshotRequest = null;
+                var w = device.PresentationParameters.BackBufferWidth; var h = device.PresentationParameters.BackBufferHeight;
+                var pixels = new XColor[w * h]; device.GetBackBufferData(pixels);
+                using var target = new RenderTarget2D(device, w, h); target.SetData(pixels);
+                using var png = new MemoryStream(); target.SaveAsPng(png, w, h); request.TrySetResult(png.ToArray());
+            }
+            device.Present(); frames++;
+            samples.Add(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
+            if (samples.Count > 600) samples.RemoveAt(0);
+            if (frames % 60 == 0)
+            {
+                var sorted = samples.Order().ToArray();
+                metrics = new("MonoGame / Direct3D 11", GraphicsAdapter.DefaultAdapter.Description, frames, drawList?.Sprites.Count ?? 0, calls,
+                    sorted[Math.Min(sorted.Length - 1, (int)(sorted.Length * .95))], rect.Right, rect.Bottom, VisualTreeHelper.GetDpi(this).DpiScaleX, null);
+                if (frames % 300 == 0) WriteReport();
+            }
+        }
+        catch (Exception error)
+        {
+            metrics = metrics with { Error = error.Message }; WriteReport();
+            CompositionTarget.Rendering -= Render;
+        }
+    }
+    private void DrawSprites(IEnumerable<DrawSprite> sprites)
+    {
+        foreach (var sprite in sprites)
+        {
+            if (oversizedTextures.Contains(sprite.TextureId))
+            {
+                var fallbackTransform = objectTransform is { } oversizedTransform && oversizedTransform.Id == sprite.Id ? oversizedTransform : null;
+                var fallbackWidth = fallbackTransform?.Width ?? (float)sprite.Width; var fallbackHeight = fallbackTransform?.Height ?? (float)sprite.Height;
+                var fallbackPosition = fallbackTransform?.Position ?? new XPoint((float)sprite.X, (float)sprite.Z);
+                var fallbackRotation = fallbackTransform?.Rotation ?? sprite.Rotation;
+                if (sprite.Kind == "object") fallbackPosition = LocalToWorld(new(((float)sprite.PivotX - .5f) * fallbackWidth, ((float)sprite.PivotY - .5f) * fallbackHeight), fallbackPosition, fallbackRotation);
+                batch!.Draw(whitePixel!, fallbackPosition, null, new XColor(190, 50, 70, 180), MathHelper.ToRadians((float)fallbackRotation),
+                    new XPoint((float)sprite.PivotX, (float)sprite.PivotY), new XPoint(fallbackWidth, fallbackHeight), SpriteEffects.None, 0);
+                continue;
+            }
+            if (!textures.TryGetValue(sprite.TextureId, out var texture))
+            {
+                // Still decoding (or failed): a light footprint keeps the scene readable without blocking.
+                if (sprite.Id == "reference") continue;
+                var color = failedTextures.Contains(sprite.TextureId) ? new XColor(190, 50, 70, 120) : new XColor(255, 255, 255, 40);
+                batch!.Draw(whitePixel!, new XPoint((float)sprite.X, (float)sprite.Z), null, color, MathHelper.ToRadians((float)sprite.Rotation),
+                    new XPoint((float)sprite.PivotX, (float)sprite.PivotY), new XPoint((float)sprite.Width, (float)sprite.Height), SpriteEffects.None, 0);
+                continue;
+            }
+            var spec = drawList!.Textures.Single(t => t.Id == sprite.TextureId);
+            var columns = (int)spec.Columns; var rows = (spec.Sources.Count + columns - 1) / columns;
+            var w = sprite.SourceWidth is { } sourceWidth ? checked((int)sourceWidth) : texture.Width / columns;
+            var h = sprite.SourceHeight is { } sourceHeight ? checked((int)sourceHeight) : texture.Height / rows;
+            var sourceX = sprite.SourceX is { } explicitX ? checked((int)explicitX) : (int)sprite.Frame % columns * w;
+            var sourceY = sprite.SourceY is { } explicitY ? checked((int)explicitY) : (int)sprite.Frame / columns * h;
+            // Stills are already cropped (and possibly downscaled) frames: use the whole texture.
+            if (stillTextures.Contains(sprite.TextureId)) { sourceX = 0; sourceY = 0; w = texture.Width; h = texture.Height; }
+            var pivotX = sprite.PivotX; var pivotY = sprite.PivotY;
+            var key = (sprite.TextureId, sourceX, sourceY, w, h, (float)pivotX, (float)pivotY);
+            if (!croppedFrames.TryGetValue(key, out var cropped))
+            {
+                var source = new XRectangle(sourceX, sourceY, w, h);
+                cropped = CropFrame(new(source, new((float)pivotX, (float)pivotY)), FindOpaqueBounds(texture, source));
+                croppedFrames[key] = cropped;
+            }
+            sourceX = cropped.Source.X; sourceY = cropped.Source.Y; w = cropped.Source.Width; h = cropped.Source.Height;
+            pivotX = cropped.Pivot.X; pivotY = cropped.Pivot.Y;
+            var preview = objectTransform is { } changing && changing.Id == sprite.Id ? changing : null;
+            var width = preview?.Width ?? (float)sprite.Width; var height = preview?.Height ?? (float)sprite.Height;
+            var rotation = preview?.Rotation ?? sprite.Rotation;
+            var sx = width / w; var sy = height / h;
+            var position = preview?.Position ?? new XPoint((float)sprite.X, (float)sprite.Z);
+            // Mirrored placements flip around their own pivot, so the object stays where it was put.
+            var flip = sprite.FlipX == true;
+            if (flip) pivotX = 1 - pivotX;
+            if (sprite.Kind == "object") position = LocalToWorld(new(((float)pivotX - .5f) * width, ((float)pivotY - .5f) * height), position, rotation);
+            if (sprite.Fit == "contain") { sx = sy = Math.Min(sx, sy); position += new XPoint((width - w * sx) * .5f, (height - h * sy) * .5f); }
+            batch!.Draw(texture, position, new XRectangle(sourceX, sourceY, w, h), XColor.White, MathHelper.ToRadians((float)rotation),
+                new XPoint((float)(pivotX * w), (float)(pivotY * h)), new XPoint(sx, sy), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        }
+    }
+    private void DrawSelectionHandles(float worldUnitsPerPixel)
+    {
+        if (selectedObjectId is null || drawList?.Sprites.SingleOrDefault(s => s.Id == selectedObjectId) is not { } sprite) return;
+        var preview = objectTransform is { } changing && changing.Id == sprite.Id ? changing : null;
+        var position = preview?.Position ?? new XPoint((float)sprite.X, (float)sprite.Z);
+        var width = preview?.Width ?? (float)sprite.Width; var height = preview?.Height ?? (float)sprite.Height;
+        var rotation = preview?.Rotation ?? sprite.Rotation; var handle = Math.Max(worldUnitsPerPixel * 8, .05f);
+        var components = drawList.Placements.SingleOrDefault(item => item.Id == sprite.Id)?.Components;
+        if (!colliderMode) DrawComponentShapes(components, position, rotation, worldUnitsPerPixel, sprite.Kind, height, sprite.FlipX == true);
+        var pivot = PlacementPivot(sprite);
+        var corners = SelectionCorners(pivot, position, width, height, rotation);
+        var color = sprite.Locked is true ? new XColor(150, 150, 150) : sprite.Kind switch { "npc" => new XColor(103, 232, 148), "spawn" => new XColor(251, 191, 36), _ => new XColor(96, 165, 250) };
+        for (var i = 0; i < 4; i++) DrawLine(corners[i], corners[(i + 1) % 4], Math.Max(worldUnitsPerPixel * 2, .02f), color);
+        if (sprite.Locked is true) return;
+        var (scale, rotate) = SelectionHandles(pivot, position, width, height, rotation, handle * 3);
+        if (gizmo == "scale") batch!.Draw(circle!, scale, null, color, 0, new XPoint(CircleSize / 2f), new XPoint(handle * 2 / CircleSize), SpriteEffects.None, 0);
+        if (gizmo != "rotate") return;
+        DrawLine((corners[0] + corners[1]) * .5f, rotate, Math.Max(worldUnitsPerPixel * 2, .02f), color);
+        batch!.Draw(circle!, rotate, null, new XColor(244, 114, 182), 0, new XPoint(CircleSize / 2f), new XPoint(handle * 2 / CircleSize), SpriteEffects.None, 0);
+    }
+    private void DrawComponentShapes(PrefabComponents? components, XPoint position, double rotation, float worldUnitsPerPixel, string? kind, float height, bool flip = false)
+    {
+        if (components?.Interaction is { Enabled: true } interaction)
+            batch!.Draw(circle!, position, null, new XColor(250, 204, 21, 55), 0, new XPoint(CircleSize / 2f), new XPoint((float)(interaction.Radius * 2 / CircleSize)), SpriteEffects.None, 0);
+        if (components?.Physics is not { } physics) return;
+        // Same anchor as Play: the collider sits on the ground line of the image.
+        var (fx, fz) = TheEnd.Runtime.Library.WorldLaw.FootprintCenter(kind, position.X, position.Y, height, physics, rotation, flip);
+        position = new XPoint((float)fx, (float)fz);
+        var color = physics.Solid ? new XColor(248, 113, 113) : new XColor(148, 163, 184);
+        if (physics.Shape == "circle")
+            batch!.Draw(circle!, position, null, color * .28f, 0, new XPoint(CircleSize / 2f), new XPoint((float)(physics.Radius * 2 / CircleSize)), SpriteEffects.None, 0);
+        else
+        {
+            var halfWidth = (float)physics.Width * .5f; var halfDepth = (float)physics.Depth * .5f;
+            var corners = new[] { LocalToWorld(new(-halfWidth, -halfDepth), position, rotation), LocalToWorld(new(halfWidth, -halfDepth), position, rotation),
+                LocalToWorld(new(halfWidth, halfDepth), position, rotation), LocalToWorld(new(-halfWidth, halfDepth), position, rotation) };
+            for (var i = 0; i < 4; i++) DrawLine(corners[i], corners[(i + 1) % 4], Math.Max(worldUnitsPerPixel * 2, .02f), color);
+        }
+    }
+    private void DrawLine(XPoint from, XPoint to, float thickness, XColor color)
+    {
+        var delta = to - from; var length = delta.Length(); if (length <= 0) return;
+        batch!.Draw(whitePixel!, (from + to) * .5f, null, color, MathF.Atan2(delta.Y, delta.X), new XPoint(.5f), new XPoint(length, thickness), SpriteEffects.None, 0);
+    }
+    private static XPoint EffectivePivot(DrawSprite sprite) => new((float)sprite.PivotX, (float)sprite.PivotY);
+    private XPoint PlacementPivot(DrawSprite sprite) => sprite.Kind == "object" ? new(.5f, .5f) : EffectivePivot(sprite);
+    private static XPoint[] SelectionCorners(XPoint pivot, XPoint position, float width, float height, double rotation)
+    {
+        var left = -pivot.X * width; var top = -pivot.Y * height;
+        return [LocalToWorld(new(left, top), position, rotation), LocalToWorld(new(left + width, top), position, rotation),
+            LocalToWorld(new(left + width, top + height), position, rotation), LocalToWorld(new(left, top + height), position, rotation)];
+    }
+    private static (XPoint Scale, XPoint Rotate) SelectionHandles(XPoint pivot, XPoint position, float width, float height, double rotation, float rotateDistance)
+    {
+        var scale = LocalToWorld(new((1 - pivot.X) * width, (1 - pivot.Y) * height), position, rotation);
+        var rotate = LocalToWorld(new((.5f - pivot.X) * width, -pivot.Y * height - rotateDistance), position, rotation);
+        return (scale, rotate);
+    }
+    private static XPoint LocalToWorld(XPoint local, XPoint position, double rotation)
+    {
+        var radians = MathHelper.ToRadians((float)rotation); var cos = MathF.Cos(radians); var sin = MathF.Sin(radians);
+        return position + new XPoint(local.X * cos - local.Y * sin, local.X * sin + local.Y * cos);
+    }
+    private bool Hit(DrawSprite sprite, XPoint world)
+    {
+        var delta = world - new XPoint((float)sprite.X, (float)sprite.Z); var radians = MathHelper.ToRadians((float)-sprite.Rotation);
+        var local = new XPoint(delta.X * MathF.Cos(radians) - delta.Y * MathF.Sin(radians), delta.X * MathF.Sin(radians) + delta.Y * MathF.Cos(radians));
+        var pivot = PlacementPivot(sprite);
+        return local.X >= -pivot.X * sprite.Width && local.X <= (1 - pivot.X) * sprite.Width && local.Y >= -pivot.Y * sprite.Height && local.Y <= (1 - pivot.Y) * sprite.Height;
+    }
+    private static double NormalizeRotation(double value)
+    {
+        value %= 360; if (value > 180) value -= 360; if (value < -180) value += 360; return value;
+    }
+    private void DrawStroke(IReadOnlyList<XPoint> points, double radius, XColor color)
+    {
+        var diameter = (float)(radius * 2);
+        foreach (var point in points) batch!.Draw(circle!, point, null, color, 0, new XPoint(CircleSize / 2f), new XPoint(diameter / CircleSize), SpriteEffects.None, 0);
+        for (var i = 1; i < points.Count; i++)
+        {
+            var delta = points[i] - points[i - 1]; var length = delta.Length(); if (length <= 0) continue;
+            batch!.Draw(whitePixel!, (points[i] + points[i - 1]) * .5f, null, color, MathF.Atan2(delta.Y, delta.X), new XPoint(.5f), new XPoint(length, diameter), SpriteEffects.None, 0);
+        }
+    }
+    private static XColor TerrainColor(string material) => material switch
+    {
+        "grass" => new(86, 126, 72), "dirt" => new(124, 88, 58), "sand" => new(205, 180, 113),
+        "water" => new(53, 117, 157), "road" => new(114, 106, 91), "erase" => new(47, 66, 59), _ => XColor.Magenta
+    };
+    private PresentationParameters Parameters(int width, int height) => new()
+    {
+        DeviceWindowHandle = child, BackBufferWidth = width, BackBufferHeight = height, BackBufferFormat = SurfaceFormat.Color,
+        IsFullScreen = false, DepthStencilFormat = DepthFormat.None, PresentationInterval = PresentInterval.Immediate
+    };
+    private static byte[] CropStill(Stream stream, int x, int y, int width, int height)
+    {
+        var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.None);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(new CroppedBitmap(decoder.Frames[0], new Int32Rect(x, y, width, height))));
+        using var png = new MemoryStream(); encoder.Save(png); return png.ToArray();
+    }
+    public async void PreloadSprite(string id, int x, int y, int width, int height)
+    {
+        if (drawList is null || projectDirectory is null || width < 1 || height < 1) return;
+        var directory = projectDirectory;
+        var spec = new DrawTexture { Id = id, Columns = 1, CellPixels = 256, Sources = [$"/api/foundation/projects/{drawList.ProjectId}/assets/{id}"] };
+        var signature = TextureSignature(spec);
+        if (textures.ContainsKey(id) && textureSignatures.GetValueOrDefault(id) == signature) { warmedTextures.Add(id); SpritePreloadFinished?.Invoke(id, null); return; }
+        if (pendingPreloads.GetValueOrDefault(id) == signature) return;
+        pendingPreloads[id] = signature;
+        var file = SourcePath(spec, spec.Sources[0]);
+        try
+        {
+            await preloadGate.WaitAsync();
+            byte[] png;
+            try { png = await Task.Run(() => { using var stream = File.OpenRead(file); return CropStill(stream, x, y, width, height); }); }
+            finally { preloadGate.Release(); }
+            if (projectDirectory != directory || pendingPreloads.GetValueOrDefault(id) != signature) return;
+            if (device is null || device.IsDisposed) throw new InvalidOperationException("Видеокарта ещё не готова.");
+            pendingPreloads.Remove(id);
+            InvalidateTexture(id);
+            using var bytes = new MemoryStream(png);
+            textures[id] = Texture2D.FromStream(device, bytes); stillTextures.Add(id); warmedTextures.Add(id); textureSignatures[id] = signature;
+            // Bound authoring GPU memory: prepared 256px frames, never full animation sheets.
+            if (warmedTextures.Count > 256)
+            {
+                var old = warmedTextures.FirstOrDefault(key => drawList?.Textures.Any(t => t.Id == key) is not true);
+                if (old is not null) { InvalidateTexture(old); textureSignatures.Remove(old); }
+            }
+            renderDirty = true; SpritePreloadFinished?.Invoke(id, null);
+        }
+        catch (Exception error) when (error is IOException or InvalidOperationException or ArgumentException or NotSupportedException)
+        { pendingPreloads.Remove(id); SpritePreloadFinished?.Invoke(id, error.Message); } // A later placement still has the validated normal loading path.
+    }
+    private void EnsureTextures()
+    {
+        foreach (var spec in drawList!.Textures)
+        {
+            if (textures.ContainsKey(spec.Id) || loadingTextures.ContainsKey(spec.Id) || failedTextures.Contains(spec.Id)) continue;
+            if (spec.Sources.Count == 1) LoadStill(spec);
+            else
+            {
+                var cell = checked((int)spec.CellPixels); var columns = checked((int)spec.Columns);
+                var atlas = new Texture2D(device!, cell * columns, cell * ((spec.Sources.Count + columns - 1) / columns));
+                try
+                {
+                    for (var i = 0; i < spec.Sources.Count; i++)
+                    {
+                        using var stream = File.OpenRead(SourcePath(spec, spec.Sources[i])); using var source = Texture2D.FromStream(device!, stream);
+                        if (source.Width != cell || source.Height != cell) throw new InvalidDataException("Размер кадра не совпадает с atlas manifest.");
+                        var colors = new XColor[cell * cell]; source.GetData(colors);
+                        atlas.SetData(0, new XRectangle(i % columns * cell, i / columns * cell, cell, cell), colors, 0, colors.Length);
+                    }
+                    textures.Add(spec.Id, atlas);
+                }
+                catch { atlas.Dispose(); throw; }
+            }
+        }
+    }
+    private async void LoadStill(DrawTexture spec)
+    {
+        var signature = textureSignatures.GetValueOrDefault(spec.Id) ?? TextureSignature(spec);
+        loadingTextures[spec.Id] = signature;
+        try
+        {
+            var file = SourcePath(spec, spec.Sources[0]);
+            // Authoring needs one frame, never a multi-megabyte animation atlas on the GPU.
+            var still = drawList!.Sprites.FirstOrDefault(sprite => sprite.TextureId == spec.Id && sprite.SourceWidth is not null && sprite.SourceHeight is not null);
+            var maxSize = spec.CellPixels >= 2048 ? 4096 : 1024;
+            var png = spec.StillWidth is { } sw && spec.StillHeight is { } sh
+                ? await stills.StillAsync(file, checked((int)(spec.StillX ?? 0)), checked((int)(spec.StillY ?? 0)), checked((int)sw), checked((int)sh), maxSize)
+                : still is null
+                ? await stills.StillAsync(file, 0, 0, 1_000_000, 1_000_000, maxSize)
+                : await stills.StillAsync(file, checked((int)(still.SourceX ?? 0)), checked((int)(still.SourceY ?? 0)), checked((int)still.SourceWidth!.Value), checked((int)still.SourceHeight!.Value), maxSize);
+            if (loadingTextures.GetValueOrDefault(spec.Id) != signature || device is null || device.IsDisposed) return;
+            loadingTextures.Remove(spec.Id);
+            using var bytes = new MemoryStream(png);
+            textures[spec.Id] = Texture2D.FromStream(device, bytes); stillTextures.Add(spec.Id);
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or InvalidOperationException or ArgumentException or NotSupportedException or UnauthorizedAccessException or OverflowException or JsonException)
+        {
+            if (loadingTextures.GetValueOrDefault(spec.Id) == signature) { loadingTextures.Remove(spec.Id); failedTextures.Add(spec.Id); }
+        }
+        renderDirty = true;
+    }
+    private static XRectangle FindOpaqueBounds(Texture2D texture, XRectangle source)
+    {
+        var pixels = new XColor[checked(source.Width * source.Height)];
+        texture.GetData(0, source, pixels, 0, pixels.Length);
+        return FindOpaqueBounds(pixels, source.Width, new(0, 0, source.Width, source.Height));
+    }
+    private static XRectangle FindOpaqueBounds(XColor[] pixels, int stride, XRectangle source)
+    {
+        var minX = source.Width; var minY = source.Height; var maxX = -1; var maxY = -1;
+        for (var y = 0; y < source.Height; y++) for (var x = 0; x < source.Width; x++)
+        {
+            if (pixels[(source.Y + y) * stride + source.X + x].A <= 2) continue;
+            minX = Math.Min(minX, x); minY = Math.Min(minY, y); maxX = Math.Max(maxX, x); maxY = Math.Max(maxY, y);
+        }
+        if (maxX < minX || maxY < minY) return new(0, 0, source.Width, source.Height);
+        minX = Math.Max(0, minX - 1); minY = Math.Max(0, minY - 1);
+        maxX = Math.Min(source.Width - 1, maxX + 1); maxY = Math.Min(source.Height - 1, maxY + 1);
+        return new(minX, minY, maxX - minX + 1, maxY - minY + 1);
+    }
+    private static XRectangle Union(XRectangle left, XRectangle right)
+    {
+        var x = Math.Min(left.X, right.X); var y = Math.Min(left.Y, right.Y);
+        var rightEdge = Math.Max(left.Right, right.Right); var bottom = Math.Max(left.Bottom, right.Bottom);
+        return new(x, y, rightEdge - x, bottom - y);
+    }
+    private static AtlasFrame CropFrame(AtlasFrame frame, XRectangle localCrop)
+    {
+        var crop = XRectangle.Intersect(localCrop, new(0, 0, frame.Source.Width, frame.Source.Height));
+        if (crop.Width < 1 || crop.Height < 1) return frame;
+        var source = new XRectangle(frame.Source.X + crop.X, frame.Source.Y + crop.Y, crop.Width, crop.Height);
+        var pivot = new XPoint((frame.Pivot.X * frame.Source.Width - crop.X) / crop.Width,
+            (frame.Pivot.Y * frame.Source.Height - crop.Y) / crop.Height);
+        return new(source, pivot);
+    }
+    private void ZoomAt(XPoint screenPoint, double factor, int width, int height)
+    {
+        if (drawList is null) return;
+        var world = XPoint.Transform(screenPoint, Matrix.Invert(Camera(width, height)));
+        zoom = Math.Clamp(zoom * factor, .1, 4096);
+        var fit = Math.Min(width / drawList.Width, height / drawList.Depth) * .94;
+        var scale = fit * zoom;
+        var baseX = (width - drawList.Width * scale) * .5;
+        var baseY = (height - drawList.Depth * scale) * .5;
+        pan = new((float)(screenPoint.X - baseX - world.X * scale), (float)(screenPoint.Y - baseY - world.Y * scale));
+        renderDirty = true;
+    }
+    protected override IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == 0x0084) { handled = true; return new IntPtr(1); } // HTCLIENT: static HWND must receive viewport input.
+        var point = new XPoint((short)(lParam.ToInt64() & 0xffff), (short)((lParam.ToInt64() >> 16) & 0xffff));
+        if (play is not null)
+        {
+            if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001); } // WM_GETDLGCODE: keep Q/W/E/R/Z/S keys in the viewport.
+            if (msg == 0x020A) { playViewMeters = Math.Clamp(playViewMeters * Math.Pow(1.12, -(short)(wParam.ToInt64() >> 16) / 120.0), 6, 120); handled = true; return IntPtr.Zero; }
+            if (PlayInput(hwnd, msg, wParam, point)) { handled = true; return IntPtr.Zero; }
+            if (msg is 0x0201 or 0x0202 or 0x0204 or 0x0205) { handled = true; return IntPtr.Zero; }
+        }
+        if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001 | 0x0080); } // WM_GETDLGCODE: all keys stay in the map.
+        if (msg is 0x0100 or 0x0104) // WM_KEYDOWN / WM_SYSKEYDOWN
+        {
+            var key = (int)wParam.ToInt64();
+            if (key == 0x20) spaceHeld = true;
+            else if (ZoneKey(key)) { }
+            else if (key == 0x1B && brush is not null) { SetBrush(null); BrushCancelled?.Invoke(); }
+            else if (key != 0x12) KeyPressed?.Invoke(key, (GetKeyState(0x11) & 0x8000) != 0, (GetKeyState(0x10) & 0x8000) != 0);
+            handled = true; return IntPtr.Zero;
+        }
+        if (msg is 0x0101 or 0x0105) { if ((int)wParam.ToInt64() == 0x20) spaceHeld = false; handled = true; return IntPtr.Zero; } // Alt release must not open the window menu while painting.
+        if (msg == 0x0201 && spaceHeld) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; return IntPtr.Zero; }
+        if (msg == 0x0202 && drag is not null) { drag = null; ReleaseCapture(); handled = true; return IntPtr.Zero; }
+        if (brush is not null && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0204 && drag is null && GetClientRect(hwnd, out var brushRect))
+        {
+            if (BrushInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(Camera(brushRect.Right, brushRect.Bottom))))) { handled = true; return IntPtr.Zero; }
+        }
+        if (zoneMode && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && drag is null && GetClientRect(hwnd, out var zoneRect))
+        {
+            var camera = Camera(zoneRect.Right, zoneRect.Bottom);
+            if (ZoneInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)))) { handled = true; return IntPtr.Zero; }
+        }
+        if (colliderMode && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 && GetClientRect(hwnd, out var colliderRect))
+        {
+            var camera = Camera(colliderRect.Right, colliderRect.Bottom);
+            if (ColliderInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)))) { handled = true; return IntPtr.Zero; }
+        }
+        if (msg == 0x0204) // WM_RBUTTONDOWN: cancel placement without editing the world.
+        {
+            activeTool = "select"; selectedObjectId = null; terrainDrag = null; objectTransform = null;
+            ReleaseCapture(); renderDirty = true; PlacementCancelled?.Invoke(); handled = true;
+        }
+        else if (msg == 0x0201)
+        {
+            SetFocus(hwnd);
+            if (drawList is not null && GetClientRect(hwnd, out var rect))
+            {
+                var world = XPoint.Transform(point, Matrix.Invert(Camera(rect.Right, rect.Bottom)));
+                if (world.X >= 0 && world.Y >= 0 && world.X <= drawList.Width && world.Y <= drawList.Depth)
+                {
+                    if (activeTool == "terrain") { terrainDrag = [world]; SetCapture(hwnd); renderDirty = true; }
+                    else if (activeTool == "place") Picked?.Invoke(world);
+                    else
+                    {
+                        var worldUnitsPerPixel = (float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11));
+                        var selected = selectedObjectId is null ? null : drawList.Sprites.SingleOrDefault(s => s.Id == selectedObjectId);
+                        if (selected is not null && selected.Locked is not true)
+                        {
+                            var position = new XPoint((float)selected.X, (float)selected.Z); var handle = Math.Max(worldUnitsPerPixel * 8, .05f);
+                            var handles = SelectionHandles(PlacementPivot(selected), position, (float)selected.Width, (float)selected.Height, selected.Rotation, handle * 3);
+                            if (gizmo == "scale" && XPoint.Distance(world, handles.Scale) <= handle * 1.6f)
+                            {
+                                objectTransform = new(selected.Id, "scale", XPoint.Zero, position, position, (float)selected.Width, (float)selected.Height,
+                                    (float)selected.Width, (float)selected.Height, selected.Rotation, selected.Rotation, Math.Max(.001f, XPoint.Distance(world, position)), 0);
+                                SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
+                            }
+                            if (gizmo == "rotate" && XPoint.Distance(world, handles.Rotate) <= handle * 1.6f)
+                            {
+                                objectTransform = new(selected.Id, "rotate", XPoint.Zero, position, position, (float)selected.Width, (float)selected.Height,
+                                    (float)selected.Width, (float)selected.Height, selected.Rotation, selected.Rotation, 0, MathF.Atan2(world.Y - position.Y, world.X - position.X));
+                                SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
+                            }
+                        }
+                        var hit = drawList.Sprites.Where(s => s.Id != "reference").Reverse().FirstOrDefault(s => Hit(s, world));
+                        if (hit is null) { selectedObjectId = null; ObjectSelected?.Invoke(""); Picked?.Invoke(world); }
+                        else
+                        {
+                            selectedObjectId = hit.Id; ObjectSelected?.Invoke(hit.Id);
+                            if (hit.Locked is not true)
+                            {
+                                var position = new XPoint((float)hit.X, (float)hit.Z);
+                                objectTransform = new(hit.Id, "move", world - position, position, position, (float)hit.Width, (float)hit.Height,
+                                    (float)hit.Width, (float)hit.Height, hit.Rotation, hit.Rotation, 0, 0);
+                                SetCapture(hwnd); renderDirty = true;
+                            }
+                        }
+                    }
+                }
+            }
+            handled = true;
+        }
+        else if (msg == 0x0200 && terrainDrag is { } stroke && drawList is not null && GetClientRect(hwnd, out var terrainRect))
+        {
+            var world = XPoint.Transform(point, Matrix.Invert(Camera(terrainRect.Right, terrainRect.Bottom)));
+            world.X = Math.Clamp(world.X, 0, (float)drawList.Width); world.Y = Math.Clamp(world.Y, 0, (float)drawList.Depth);
+            if (stroke.Count < 4096 && XPoint.DistanceSquared(stroke[^1], world) >= Math.Pow(Math.Max(.05, terrainRadius * .15), 2)) stroke.Add(world);
+            renderDirty = true; handled = true;
+        }
+        else if (msg == 0x0200 && objectTransform is { } changing && drawList is not null && GetClientRect(hwnd, out var objectRect))
+        {
+            var world = XPoint.Transform(point, Matrix.Invert(Camera(objectRect.Right, objectRect.Bottom)));
+            if (changing.Mode == "move")
+            {
+                world -= changing.Offset;
+                if (objectSnap > 0) { world.X = (float)(Math.Round(world.X / objectSnap) * objectSnap); world.Y = (float)(Math.Round(world.Y / objectSnap) * objectSnap); }
+                world.X = Math.Clamp(world.X, 0, (float)drawList.Width); world.Y = Math.Clamp(world.Y, 0, (float)drawList.Depth);
+                objectTransform = changing with { Position = world };
+            }
+            else if (changing.Mode == "scale")
+            {
+                var factor = Math.Max(.001f, XPoint.Distance(world, changing.Position)) / changing.StartDistance;
+                var width = Math.Clamp(changing.StartWidth * factor, .01f, 1_000_000); var height = Math.Clamp(changing.StartHeight * factor, .01f, 1_000_000);
+                if (objectSnap > 0) { width = (float)Math.Max(.01, Math.Round(width / objectSnap) * objectSnap); height = (float)Math.Max(.01, Math.Round(height / objectSnap) * objectSnap); }
+                objectTransform = changing with { Width = width, Height = height };
+            }
+            else
+            {
+                var angle = MathF.Atan2(world.Y - changing.Position.Y, world.X - changing.Position.X);
+                var rotation = NormalizeRotation(changing.StartRotation + MathHelper.ToDegrees(angle - changing.StartAngle));
+                if (rotationSnap > 0) rotation = NormalizeRotation(Math.Round(rotation / rotationSnap) * rotationSnap);
+                objectTransform = changing with { Rotation = rotation };
+            }
+            renderDirty = true; handled = true;
+        }
+        else if (msg == 0x0202 && terrainDrag is { } completed)
+        {
+            terrainDrag = null; ReleaseCapture(); StrokeCommitted?.Invoke(completed, terrainMaterial, terrainRadius); handled = true;
+        }
+        else if (msg == 0x0202 && objectTransform is { } changed)
+        {
+            objectTransform = null; ReleaseCapture();
+            if (XPoint.DistanceSquared(changed.StartPosition, changed.Position) > .000001f || Math.Abs(changed.StartWidth - changed.Width) > .000001f ||
+                Math.Abs(changed.StartHeight - changed.Height) > .000001f || Math.Abs(changed.StartRotation - changed.Rotation) > .000001)
+                ObjectTransformed?.Invoke(changed.Id, changed.Position.X, changed.Position.Y, changed.Width, changed.Height, changed.Rotation);
+            handled = true;
+        }
+        else if (msg == 0x0207) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; }
+        else if (msg == 0x0200 && drag is { } previous) { pan += point - previous; drag = point; renderDirty = true; handled = true; }
+        else if (msg == 0x0208) { drag = null; ReleaseCapture(); handled = true; }
+        else if (msg == 0x020A && GetClientRect(hwnd, out var wheelRect))
+        {
+            var wheelPoint = new ClientPoint { X = (short)(lParam.ToInt64() & 0xffff), Y = (short)((lParam.ToInt64() >> 16) & 0xffff) };
+            if (!ScreenToClient(hwnd, ref wheelPoint)) wheelPoint = new() { X = wheelRect.Right / 2, Y = wheelRect.Bottom / 2 };
+            ZoomAt(new(wheelPoint.X, wheelPoint.Y), Math.Pow(1.12, (short)(wParam.ToInt64() >> 16) / 120.0), wheelRect.Right, wheelRect.Bottom);
+            handled = true;
+        }
+        else if (msg == 0x0215) { terrainDrag = null; objectTransform = null; drag = null; }
+        return base.WndProc(hwnd, msg, wParam, lParam, ref handled);
+    }
+    private void WriteReport()
+    {
+        if (reportPath is null) return;
+        try { Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(reportPath))!); File.WriteAllText(reportPath, JsonSerializer.Serialize(Metrics, new JsonSerializerOptions { WriteIndented = true })); }
+        catch (IOException) { }
+    }
+    [StructLayout(LayoutKind.Sequential)] private struct ClientRect { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)] private struct ClientPoint { public int X, Y; }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] private static extern IntPtr CreateWindowEx(int exStyle, string className, string title, int style, int x, int y, int width, int height, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
+    [DllImport("user32.dll")] private static extern bool DestroyWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hwnd, out ClientRect rect);
+    [DllImport("user32.dll")] private static extern bool ScreenToClient(IntPtr hwnd, ref ClientPoint point);
+    [DllImport("user32.dll")] private static extern IntPtr SetFocus(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern IntPtr SetCapture(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool ReleaseCapture();
+    private sealed record ObjectTransform(string Id, string Mode, XPoint Offset, XPoint Position, XPoint StartPosition, float Width, float Height,
+        float StartWidth, float StartHeight, double Rotation, double StartRotation, float StartDistance, float StartAngle);
+    private sealed record AtlasFrame(XRectangle Source, XPoint Pivot);
+}

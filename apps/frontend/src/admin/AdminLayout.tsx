@@ -1,5 +1,4 @@
 import { useState, useEffect, type ReactNode } from 'react';
-import { featureFlags } from '../config/featureFlags';
 import type { ContentAutosaveStatus } from '../services/content/contentApi';
 import { AdminSaveToast } from './AdminSaveToast';
 
@@ -7,11 +6,11 @@ interface AdminLayoutProps {
   title: string;
   currentPath: string;
   onNavigate: (path: string) => void;
-  onLogout: () => void;
   autosaveStatus?: ContentAutosaveStatus | null;
   autosaveState?: 'idle' | 'saving' | 'error';
   onSaveNow?: () => void;
   isEditorRoute?: boolean;
+  projectManaged?: boolean;
   children: ReactNode;
 }
 
@@ -36,10 +35,11 @@ const LINK_ICONS: Record<string, string> = {
   '/admin/dialogues': '💬',
   '/admin/merchants': '⚖️',
   '/admin/images': '🖼️',
-  '/admin/sprite-studio': '🎞️',
+  '/admin/asset-editor': '🎨',
   '/admin/cities': '🏰',
   '/admin/locations': '📍',
   '/admin/zone-editor': '🗺️',
+  '/admin/village-scenario': '🏡',
   '/admin/battle-maps': '⚔️',
   '/admin/biomes': '🌍',
   '/admin/professions': '🔨',
@@ -49,6 +49,7 @@ const LINK_GROUPS: Array<{ title: string; links: Array<{ path: string; label: st
   {
     title: 'GENERAL',
     links: [
+      { path: '/admin/project', label: 'ПРОЕКТ МИРА' },
       { path: '/admin', label: 'OVERVIEW' },
       { path: '/admin/backup', label: 'BACKUP' },
       { path: '/admin/diplomacy', label: 'ОТНОШЕНИЯ / ДИПЛОМАТИЯ' },
@@ -74,7 +75,7 @@ const LINK_GROUPS: Array<{ title: string; links: Array<{ path: string; label: st
       { path: '/admin/dialogues', label: 'ДИАЛОГИ' },
       { path: '/admin/merchants', label: 'ТОРГОВЦЫ' },
       { path: '/admin/images', label: 'ИЗОБРАЖЕНИЯ' },
-      { path: '/admin/sprite-studio', label: 'SPRITE STUDIO' },
+      { path: '/admin/asset-editor', label: 'РЕДАКТОР АССЕТОВ' },
     ],
   },
   {
@@ -83,6 +84,7 @@ const LINK_GROUPS: Array<{ title: string; links: Array<{ path: string; label: st
       { path: '/admin/cities', label: 'ГОРОДА' },
       { path: '/admin/locations', label: 'ЛОКАЦИИ' },
       { path: '/admin/zone-editor', label: 'ZONE EDITOR' },
+      { path: '/admin/village-scenario', label: 'ДЕРЕВНЯ И АРЕНА' },
       { path: '/admin/battle-maps', label: 'BATTLE MAPS' },
       { path: '/admin/diplomacy', label: 'ОТНОШЕНИЯ / ДИПЛОМАТИЯ' },
       { path: '/admin/world-sim', label: '🌍 СИМУЛЯЦИЯ МИРА' },
@@ -96,11 +98,6 @@ const LINK_GROUPS: Array<{ title: string; links: Array<{ path: string; label: st
     ],
   },
 ];
-
-const FILTERED_LINK_GROUPS = LINK_GROUPS.map((group) => ({
-  ...group,
-  links: group.links.filter((link) => link.path !== '/admin/sprite-studio' || featureFlags.enableSpriteStudioAdmin),
-})).filter((group) => group.links.length > 0);
 
 function formatAutosaveStatus(status: ContentAutosaveStatus | null | undefined): string {
   if (!status) {
@@ -126,11 +123,11 @@ export function AdminLayout({
   title,
   currentPath,
   onNavigate,
-  onLogout,
   autosaveStatus,
   autosaveState = 'idle',
   onSaveNow,
   isEditorRoute = false,
+  projectManaged = false,
   children,
 }: AdminLayoutProps) {
   const [collapsed, setCollapsed] = useState(() => {
@@ -175,7 +172,7 @@ export function AdminLayout({
           </button>
         </div>
         <nav>
-          {FILTERED_LINK_GROUPS.map((group) => (
+          {LINK_GROUPS.map((group) => (
             <section key={group.title} className="admin-nav-group">
               <h3 className="admin-section-title">{group.title}</h3>
               {group.links.map((link) => {
@@ -195,9 +192,6 @@ export function AdminLayout({
             </section>
           ))}
         </nav>
-        <button className="admin-logout" onClick={onLogout}>
-          {collapsed ? '🚪' : 'ВЫЙТИ'}
-        </button>
       </aside>
 
       <section className="admin-main">
@@ -208,7 +202,7 @@ export function AdminLayout({
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             <p className="muted" style={{ margin: 0, color: autosaveColor, fontWeight: 600 }}>
-              {autosaveMessage}
+              {projectManaged ? 'Проект сохраняется C# редактором' : autosaveMessage}
             </p>
             {onSaveNow ? (
               <button type="button" onClick={onSaveNow} disabled={autosaveState === 'saving'}>

@@ -1,0 +1,4292 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "terrain_v1_meadow_lush",
+      "name": "Цветущий луг",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        3,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_meadow_short",
+      "name": "Луговая трава",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        365,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_steppe",
+      "name": "Сухая степь",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        727,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_earth_sparse",
+      "name": "Редкая трава",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        1089,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_desert_sand",
+      "name": "Пустынный песок",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        3,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_beach_sand",
+      "name": "Пляжный песок",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        365,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_earth",
+      "name": "Грунт",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        727,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_gravel",
+      "name": "Гравий",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        1089,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_water_shallow",
+      "name": "Мелководье",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        3,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_water_river",
+      "name": "Речная вода",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        365,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_water_sea",
+      "name": "Морская вода",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        727,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_rock_surface",
+      "name": "Каменная поверхность",
+      "role": "surface",
+      "file": "terrain-pack-v1/ground.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        1089,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178,
+        178
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 4
+    },
+    {
+      "id": "terrain_v1_coast_n",
+      "name": "Берег · вода с севера",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_coast_e",
+      "name": "Берег · вода с востока",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_coast_s",
+      "name": "Берег · вода с юга",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_coast_w",
+      "name": "Берег · вода с запада",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_land_corner_sw",
+      "name": "Мыс · суша ЮЗ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_land_corner_nw",
+      "name": "Мыс · суша СЗ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_land_corner_ne",
+      "name": "Мыс · суша СВ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_land_corner_se",
+      "name": "Мыс · суша ЮВ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_bay_ne",
+      "name": "Залив · вода СВ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_bay_se",
+      "name": "Залив · вода ЮВ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_bay_sw",
+      "name": "Залив · вода ЮЗ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_bay_nw",
+      "name": "Залив · вода СЗ",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_grass_sand_n",
+      "name": "Трава / песок · трава север",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_grass_sand_e",
+      "name": "Трава / песок · трава восток",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_grass_sand_s",
+      "name": "Трава / песок · трава юг",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_grass_sand_w",
+      "name": "Трава / песок · трава запад",
+      "role": "surface",
+      "file": "terrain-pack-v1/shores.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_ns",
+      "name": "Река · С–Ю",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_ew",
+      "name": "Река · З–В",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_ne",
+      "name": "Река · поворот СВ",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_es",
+      "name": "Река · поворот ВЮ",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_sw",
+      "name": "Река · поворот ЮЗ",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_wn",
+      "name": "Река · поворот ЗС",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_nes",
+      "name": "Река · развилка СВЮ",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_esw",
+      "name": "Река · развилка ВЮЗ",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_swn",
+      "name": "Река · развилка ЮЗС",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_wne",
+      "name": "Река · развилка ЗСВ",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_cross",
+      "name": "Река · четыре выхода",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_spring_s",
+      "name": "Исток · выход юг",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154,
+        153.5
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_end_n",
+      "name": "Заводь · выход север",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        3,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_end_e",
+      "name": "Заводь · выход восток",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        317,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_end_w",
+      "name": "Заводь · выход запад",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        630,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_river_mouth",
+      "name": "Устье реки",
+      "role": "surface",
+      "file": "terrain-pack-v1/rivers.png",
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceRect": [
+        943,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154,
+        154
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_hill_grass",
+      "name": "Зелёный холм",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        188,
+        357
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_hill_dry",
+      "name": "Сухой холм",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        362,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        187.5,
+        358
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_ridge_grass",
+      "name": "Луговая гряда",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        724,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        178,
+        358
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_terrace_grass",
+      "name": "Травяная терраса",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        1086,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        171.5,
+        362
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_hill_rock",
+      "name": "Каменистый холм",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        0,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        188.5,
+        320
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_hill_sandstone",
+      "name": "Песчаниковый холм",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        362,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        192.5,
+        321
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_outcrop",
+      "name": "Скальный выход",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        724,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        182,
+        319
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_mesa",
+      "name": "Пустынное плато",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        1086,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        179.5,
+        321
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_mountain",
+      "name": "Гора",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        0,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        192,
+        295
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_mountain_double",
+      "name": "Две вершины",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        362,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        193.5,
+        298
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_mountain_snow",
+      "name": "Снежная гора",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        724,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        182,
+        307
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "terrain_v1_ridge_snow",
+      "name": "Снежный хребет",
+      "role": "prop",
+      "file": "terrain-pack-v1/relief-padded.png",
+      "imageWidth": 1448,
+      "imageHeight": 1086,
+      "sourceRect": [
+        1086,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        173,
+        301
+      ],
+      "worldWidth": 3,
+      "propKind": "mountain",
+      "collisionRadius": 0.65,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "composer_tree_oak",
+      "name": "Дуб",
+      "role": "prop",
+      "file": "composer-trees-v1/oak.png",
+      "imageWidth": 1272,
+      "imageHeight": 1236,
+      "sourceRect": [
+        21,
+        7,
+        615,
+        711
+      ],
+      "pivot": [
+        307.5,
+        711
+      ],
+      "worldWidth": 2.6,
+      "propKind": "tree",
+      "collisionRadius": 0.28
+    },
+    {
+      "id": "composer_tree_pine",
+      "name": "Сосна",
+      "role": "prop",
+      "file": "composer-trees-v1/pine.png",
+      "imageWidth": 1230,
+      "imageHeight": 1278,
+      "sourceRect": [
+        58,
+        21,
+        492,
+        759
+      ],
+      "pivot": [
+        246,
+        759
+      ],
+      "worldWidth": 2.6,
+      "propKind": "tree",
+      "collisionRadius": 0.28
+    },
+    {
+      "id": "composer_tree_birch",
+      "name": "Берёза",
+      "role": "prop",
+      "file": "composer-trees-v1/birch.png",
+      "imageWidth": 1223,
+      "imageHeight": 1286,
+      "sourceRect": [
+        79,
+        4,
+        497,
+        883
+      ],
+      "pivot": [
+        248.5,
+        883
+      ],
+      "worldWidth": 2.6,
+      "propKind": "tree",
+      "collisionRadius": 0.28
+    },
+    {
+      "id": "planetki_terrain_cobblestone",
+      "name": "Planetki · cobblestone",
+      "role": "surface",
+      "file": "planetki/terrain/base/cobblestone.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_dirt",
+      "name": "Planetki · dirt",
+      "role": "surface",
+      "file": "planetki/terrain/base/dirt.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_dirt_alt",
+      "name": "Planetki · dirt_alt",
+      "role": "surface",
+      "file": "planetki/terrain/base/dirt_alt.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_farm_crops",
+      "name": "Planetki · farm_crops",
+      "role": "surface",
+      "file": "planetki/terrain/base/farm_crops.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_farm_plowed",
+      "name": "Planetki · farm_plowed",
+      "role": "surface",
+      "file": "planetki/terrain/base/farm_plowed.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_farm_wheat",
+      "name": "Planetki · farm_wheat",
+      "role": "surface",
+      "file": "planetki/terrain/base/farm_wheat.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_meadow",
+      "name": "Planetki · meadow",
+      "role": "surface",
+      "file": "planetki/terrain/base/meadow.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_mountains",
+      "name": "Planetki · mountains",
+      "role": "surface",
+      "file": "planetki/terrain/base/mountains.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_plains",
+      "name": "Planetki · plains",
+      "role": "surface",
+      "file": "planetki/terrain/base/plains.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_sand",
+      "name": "Planetki · sand",
+      "role": "surface",
+      "file": "planetki/terrain/base/sand.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_sand_alt",
+      "name": "Planetki · sand_alt",
+      "role": "surface",
+      "file": "planetki/terrain/base/sand_alt.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_savanna",
+      "name": "Planetki · savanna",
+      "role": "surface",
+      "file": "planetki/terrain/base/savanna.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_snow",
+      "name": "Planetki · snow",
+      "role": "surface",
+      "file": "planetki/terrain/base/snow.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_snow_peaks",
+      "name": "Planetki · snow_peaks",
+      "role": "surface",
+      "file": "planetki/terrain/base/snow_peaks.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_stone",
+      "name": "Planetki · stone",
+      "role": "surface",
+      "file": "planetki/terrain/base/stone.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_swamp",
+      "name": "Planetki · swamp",
+      "role": "surface",
+      "file": "planetki/terrain/base/swamp.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_water_deep",
+      "name": "Planetki · water_deep",
+      "role": "surface",
+      "file": "planetki/terrain/base/water_deep.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "planetki_terrain_water_shallow",
+      "name": "Planetki · water_shallow",
+      "role": "surface",
+      "file": "planetki/terrain/base/water_shallow.png",
+      "imageWidth": 64,
+      "imageHeight": 64,
+      "sourceRect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "worldWidth": 1,
+      "materialTileSpan": 1,
+      "propKind": "rock",
+      "collisionRadius": 0
+    },
+    {
+      "id": "nature_v1_elm",
+      "name": "Вяз",
+      "role": "prop",
+      "file": "nature-expansion-v1/elm.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        53,
+        59,
+        1218,
+        1105
+      ],
+      "pivot": [
+        609,
+        1105
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_maple",
+      "name": "Клён",
+      "role": "prop",
+      "file": "nature-expansion-v1/maple.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        24,
+        18,
+        1269,
+        1165
+      ],
+      "pivot": [
+        634.5,
+        1165
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_maple_autumn",
+      "name": "Осенний клён",
+      "role": "prop",
+      "file": "nature-expansion-v1/maple_autumn.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        24,
+        27,
+        1271,
+        1146
+      ],
+      "pivot": [
+        635.5,
+        1146
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_aspen",
+      "name": "Осина",
+      "role": "prop",
+      "file": "nature-expansion-v1/aspen.png",
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "sourceRect": [
+        97,
+        14,
+        890,
+        1506
+      ],
+      "pivot": [
+        445,
+        1506
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_willow",
+      "name": "Ива",
+      "role": "prop",
+      "file": "nature-expansion-v1/willow.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        14,
+        13,
+        1284,
+        1171
+      ],
+      "pivot": [
+        642,
+        1171
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_poplar",
+      "name": "Тополь",
+      "role": "prop",
+      "file": "nature-expansion-v1/poplar.png",
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "sourceRect": [
+        269,
+        17,
+        523,
+        1502
+      ],
+      "pivot": [
+        261.5,
+        1502
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_alder",
+      "name": "Ольха",
+      "role": "prop",
+      "file": "nature-expansion-v1/alder.png",
+      "imageWidth": 1226,
+      "imageHeight": 1283,
+      "sourceRect": [
+        28,
+        27,
+        1173,
+        1233
+      ],
+      "pivot": [
+        586.5,
+        1233
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_rowan",
+      "name": "Рябина",
+      "role": "prop",
+      "file": "nature-expansion-v1/rowan.png",
+      "imageWidth": 1240,
+      "imageHeight": 1269,
+      "sourceRect": [
+        26,
+        27,
+        1194,
+        1216
+      ],
+      "pivot": [
+        597,
+        1216
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_chestnut",
+      "name": "Каштан",
+      "role": "prop",
+      "file": "nature-expansion-v1/chestnut.png",
+      "imageWidth": 1226,
+      "imageHeight": 1283,
+      "sourceRect": [
+        18,
+        12,
+        1192,
+        1255
+      ],
+      "pivot": [
+        596,
+        1255
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_apple",
+      "name": "Яблоня",
+      "role": "prop",
+      "file": "nature-expansion-v1/apple.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        13,
+        7,
+        1289,
+        1182
+      ],
+      "pivot": [
+        644.5,
+        1182
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_cherry",
+      "name": "Цветущая вишня",
+      "role": "prop",
+      "file": "nature-expansion-v1/cherry.png",
+      "imageWidth": 1342,
+      "imageHeight": 1172,
+      "sourceRect": [
+        31,
+        5,
+        1274,
+        1158
+      ],
+      "pivot": [
+        637,
+        1158
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_spruce",
+      "name": "Ель",
+      "role": "prop",
+      "file": "nature-expansion-v1/spruce.png",
+      "imageWidth": 1145,
+      "imageHeight": 1374,
+      "sourceRect": [
+        105,
+        13,
+        974,
+        1344
+      ],
+      "pivot": [
+        487,
+        1344
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_fir",
+      "name": "Пихта",
+      "role": "prop",
+      "file": "nature-expansion-v1/fir.png",
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "sourceRect": [
+        13,
+        6,
+        1003,
+        1518
+      ],
+      "pivot": [
+        501.5,
+        1518
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_larch",
+      "name": "Лиственница",
+      "role": "prop",
+      "file": "nature-expansion-v1/larch.png",
+      "imageWidth": 1145,
+      "imageHeight": 1374,
+      "sourceRect": [
+        22,
+        11,
+        1105,
+        1353
+      ],
+      "pivot": [
+        552.5,
+        1353
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_cedar",
+      "name": "Кедр",
+      "role": "prop",
+      "file": "nature-expansion-v1/cedar.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        36,
+        44,
+        1247,
+        1131
+      ],
+      "pivot": [
+        623.5,
+        1131
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_juniper_tree",
+      "name": "Древовидный можжевельник",
+      "role": "prop",
+      "file": "nature-expansion-v1/juniper_tree.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        25,
+        26,
+        1270,
+        1155
+      ],
+      "pivot": [
+        635,
+        1155
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_dead_tree",
+      "name": "Сухое дерево",
+      "role": "prop",
+      "file": "nature-expansion-v1/dead_tree.png",
+      "imageWidth": 1216,
+      "imageHeight": 1294,
+      "sourceRect": [
+        31,
+        28,
+        1164,
+        1239
+      ],
+      "pivot": [
+        582,
+        1239
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_snow_spruce",
+      "name": "Заснеженная ель",
+      "role": "prop",
+      "file": "nature-expansion-v1/snow_spruce.png",
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "sourceRect": [
+        15,
+        11,
+        995,
+        1508
+      ],
+      "pivot": [
+        497.5,
+        1508
+      ],
+      "worldWidth": 2.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_hazel",
+      "name": "Орешник",
+      "role": "prop",
+      "file": "nature-expansion-v1/hazel.png",
+      "imageWidth": 1310,
+      "imageHeight": 1200,
+      "sourceRect": [
+        9,
+        11,
+        1292,
+        1179
+      ],
+      "pivot": [
+        646,
+        1179
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_rosehip",
+      "name": "Шиповник",
+      "role": "prop",
+      "file": "nature-expansion-v1/rosehip.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        50,
+        47,
+        1204,
+        1112
+      ],
+      "pivot": [
+        602,
+        1112
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_blackberry",
+      "name": "Ежевика",
+      "role": "prop",
+      "file": "nature-expansion-v1/blackberry.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        13,
+        15,
+        1507,
+        988
+      ],
+      "pivot": [
+        753.5,
+        988
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_raspberry",
+      "name": "Малина",
+      "role": "prop",
+      "file": "nature-expansion-v1/raspberry.png",
+      "imageWidth": 1230,
+      "imageHeight": 1278,
+      "sourceRect": [
+        34,
+        14,
+        1166,
+        1251
+      ],
+      "pivot": [
+        583,
+        1251
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_blueberry",
+      "name": "Черника",
+      "role": "prop",
+      "file": "nature-expansion-v1/blueberry.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        134,
+        67,
+        1102,
+        1028
+      ],
+      "pivot": [
+        551,
+        1028
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_currant",
+      "name": "Смородина",
+      "role": "prop",
+      "file": "nature-expansion-v1/currant.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        12,
+        14,
+        1288,
+        1171
+      ],
+      "pivot": [
+        644,
+        1171
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_elder",
+      "name": "Бузина",
+      "role": "prop",
+      "file": "nature-expansion-v1/elder.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        12,
+        13,
+        1289,
+        1180
+      ],
+      "pivot": [
+        644.5,
+        1180
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_juniper_bush",
+      "name": "Можжевельник",
+      "role": "prop",
+      "file": "nature-expansion-v1/juniper_bush.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        36,
+        114,
+        1481,
+        828
+      ],
+      "pivot": [
+        740.5,
+        828
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_fern",
+      "name": "Папоротник",
+      "role": "prop",
+      "file": "nature-expansion-v1/fern.png",
+      "imageWidth": 1323,
+      "imageHeight": 1189,
+      "sourceRect": [
+        58,
+        57,
+        1236,
+        1094
+      ],
+      "pivot": [
+        618,
+        1094
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_heather",
+      "name": "Вереск",
+      "role": "prop",
+      "file": "nature-expansion-v1/heather.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        78,
+        53,
+        1396,
+        913
+      ],
+      "pivot": [
+        698,
+        913
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_dry_scrub",
+      "name": "Сухой кустарник",
+      "role": "prop",
+      "file": "nature-expansion-v1/dry_scrub.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        41,
+        51,
+        1298,
+        1044
+      ],
+      "pivot": [
+        649,
+        1044
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_snow_bush",
+      "name": "Заснеженный куст",
+      "role": "prop",
+      "file": "nature-expansion-v1/snow_bush.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        51,
+        59,
+        1276,
+        1041
+      ],
+      "pivot": [
+        638,
+        1041
+      ],
+      "worldWidth": 1.1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_granite",
+      "name": "Гранитный валун",
+      "role": "prop",
+      "file": "nature-expansion-v1/granite.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        86,
+        107,
+        1218,
+        975
+      ],
+      "pivot": [
+        609,
+        975
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_moss_boulders",
+      "name": "Мшистые валуны",
+      "role": "prop",
+      "file": "nature-expansion-v1/moss_boulders.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        124,
+        68,
+        1321,
+        906
+      ],
+      "pivot": [
+        660.5,
+        906
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_slate",
+      "name": "Сланцевые камни",
+      "role": "prop",
+      "file": "nature-expansion-v1/slate.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        309,
+        25,
+        943,
+        974
+      ],
+      "pivot": [
+        471.5,
+        974
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_sandstone",
+      "name": "Песчаник",
+      "role": "prop",
+      "file": "nature-expansion-v1/sandstone.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        68,
+        78,
+        1259,
+        1013
+      ],
+      "pivot": [
+        629.5,
+        1013
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_pebbles",
+      "name": "Россыпь гальки",
+      "role": "prop",
+      "file": "nature-expansion-v1/pebbles.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        203,
+        238,
+        1131,
+        557
+      ],
+      "pivot": [
+        565.5,
+        557
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_crystal",
+      "name": "Кристаллическая жила",
+      "role": "prop",
+      "file": "nature-expansion-v1/crystal.png",
+      "imageWidth": 1242,
+      "imageHeight": 1266,
+      "sourceRect": [
+        19,
+        24,
+        1203,
+        1221
+      ],
+      "pivot": [
+        601.5,
+        1221
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_fallen_log",
+      "name": "Поваленный ствол",
+      "role": "prop",
+      "file": "nature-expansion-v1/fallen_log.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        53,
+        65,
+        1442,
+        882
+      ],
+      "pivot": [
+        721,
+        882
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_moss_log",
+      "name": "Мшистое бревно",
+      "role": "prop",
+      "file": "nature-expansion-v1/moss_log.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        35,
+        17,
+        1469,
+        986
+      ],
+      "pivot": [
+        734.5,
+        986
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_hollow_log",
+      "name": "Полое бревно",
+      "role": "prop",
+      "file": "nature-expansion-v1/hollow_log.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        46,
+        59,
+        1455,
+        938
+      ],
+      "pivot": [
+        727.5,
+        938
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_birch_log",
+      "name": "Берёзовый ствол",
+      "role": "prop",
+      "file": "nature-expansion-v1/birch_log.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        30,
+        34,
+        1476,
+        955
+      ],
+      "pivot": [
+        738,
+        955
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_stump",
+      "name": "Пень",
+      "role": "prop",
+      "file": "nature-expansion-v1/stump.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        27,
+        63,
+        1324,
+        1030
+      ],
+      "pivot": [
+        662,
+        1030
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_old_stump",
+      "name": "Старый пень",
+      "role": "prop",
+      "file": "nature-expansion-v1/old_stump.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        50,
+        64,
+        1215,
+        1084
+      ],
+      "pivot": [
+        607.5,
+        1084
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_branches",
+      "name": "Сухие ветки",
+      "role": "prop",
+      "file": "nature-expansion-v1/branches.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        59,
+        137,
+        1428,
+        733
+      ],
+      "pivot": [
+        714,
+        733
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_daisies",
+      "name": "Ромашки",
+      "role": "prop",
+      "file": "nature-expansion-v1/daisies.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        28,
+        28,
+        1259,
+        1133
+      ],
+      "pivot": [
+        629.5,
+        1133
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_poppies",
+      "name": "Маки",
+      "role": "prop",
+      "file": "nature-expansion-v1/poppies.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        52,
+        41,
+        1234,
+        1131
+      ],
+      "pivot": [
+        617,
+        1131
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_cornflowers",
+      "name": "Васильки",
+      "role": "prop",
+      "file": "nature-expansion-v1/cornflowers.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        97,
+        49,
+        1171,
+        1055
+      ],
+      "pivot": [
+        585.5,
+        1055
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_wildflowers",
+      "name": "Луговые цветы",
+      "role": "prop",
+      "file": "nature-expansion-v1/wildflowers.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        34,
+        49,
+        1428,
+        931
+      ],
+      "pivot": [
+        714,
+        931
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_mushrooms",
+      "name": "Лесные грибы",
+      "role": "prop",
+      "file": "nature-expansion-v1/mushrooms.png",
+      "imageWidth": 1374,
+      "imageHeight": 1145,
+      "sourceRect": [
+        110,
+        69,
+        1164,
+        1014
+      ],
+      "pivot": [
+        582,
+        1014
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_fly_agaric",
+      "name": "Мухоморы",
+      "role": "prop",
+      "file": "nature-expansion-v1/fly_agaric.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        156,
+        77,
+        1024,
+        1058
+      ],
+      "pivot": [
+        512,
+        1058
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_reeds",
+      "name": "Камыш",
+      "role": "prop",
+      "file": "nature-expansion-v1/reeds.png",
+      "imageWidth": 1199,
+      "imageHeight": 1312,
+      "sourceRect": [
+        46,
+        29,
+        1096,
+        1258
+      ],
+      "pivot": [
+        548,
+        1258
+      ],
+      "worldWidth": 0.85,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_granite_range",
+      "name": "Гранитный массив",
+      "role": "prop",
+      "file": "nature-expansion-v1/granite_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        17,
+        60,
+        1503,
+        906
+      ],
+      "pivot": [
+        751.5,
+        906
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_snow_range",
+      "name": "Снежный хребет",
+      "role": "prop",
+      "file": "nature-expansion-v1/snow_range.png",
+      "imageWidth": 1774,
+      "imageHeight": 887,
+      "sourceRect": [
+        15,
+        52,
+        1744,
+        774
+      ],
+      "pivot": [
+        872,
+        774
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_basalt_range",
+      "name": "Базальтовый массив",
+      "role": "prop",
+      "file": "nature-expansion-v1/basalt_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        20,
+        26,
+        1498,
+        963
+      ],
+      "pivot": [
+        749,
+        963
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_sandstone_range",
+      "name": "Песчаниковые горы",
+      "role": "prop",
+      "file": "nature-expansion-v1/sandstone_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        33,
+        49,
+        1486,
+        942
+      ],
+      "pivot": [
+        743,
+        942
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_green_range",
+      "name": "Зелёные горы",
+      "role": "prop",
+      "file": "nature-expansion-v1/green_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        28,
+        17,
+        1487,
+        990
+      ],
+      "pivot": [
+        743.5,
+        990
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_glacier_range",
+      "name": "Ледниковый массив",
+      "role": "prop",
+      "file": "nature-expansion-v1/glacier_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        15,
+        24,
+        1506,
+        980
+      ],
+      "pivot": [
+        753,
+        980
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_mesa_range",
+      "name": "Столовые горы",
+      "role": "prop",
+      "file": "nature-expansion-v1/mesa_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        43,
+        64,
+        1474,
+        912
+      ],
+      "pivot": [
+        737,
+        912
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_volcanic_range",
+      "name": "Вулканический массив",
+      "role": "prop",
+      "file": "nature-expansion-v1/volcanic_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        28,
+        91,
+        1480,
+        856
+      ],
+      "pivot": [
+        740,
+        856
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_limestone_range",
+      "name": "Известняковые горы",
+      "role": "prop",
+      "file": "nature-expansion-v1/limestone_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        14,
+        8,
+        1511,
+        1008
+      ],
+      "pivot": [
+        755.5,
+        1008
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "nature_v1_forest_range",
+      "name": "Лесистый хребет",
+      "role": "prop",
+      "file": "nature-expansion-v1/forest_range.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        12,
+        23,
+        1512,
+        972
+      ],
+      "pivot": [
+        756,
+        972
+      ],
+      "worldWidth": 12,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_thatch_cottage",
+      "name": "Дом с соломенной крышей",
+      "role": "prop",
+      "file": "fantasy-village-v1/thatch_cottage.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        49,
+        60,
+        1228,
+        1107
+      ],
+      "pivot": [
+        614,
+        1107
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_timber_home",
+      "name": "Фахверковый дом",
+      "role": "prop",
+      "file": "fantasy-village-v1/timber_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        131,
+        5,
+        1138,
+        1181
+      ],
+      "pivot": [
+        569,
+        1181
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_stone_home",
+      "name": "Каменный дом",
+      "role": "prop",
+      "file": "fantasy-village-v1/stone_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        147,
+        50,
+        1097,
+        1100
+      ],
+      "pivot": [
+        548.5,
+        1100
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_gnome_home",
+      "name": "Дом гнома",
+      "role": "prop",
+      "file": "fantasy-village-v1/gnome_home.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        126,
+        46,
+        1303,
+        903
+      ],
+      "pivot": [
+        651.5,
+        903
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_elf_home",
+      "name": "Эльфийский дом",
+      "role": "prop",
+      "file": "fantasy-village-v1/elf_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        30,
+        16,
+        1258,
+        1142
+      ],
+      "pivot": [
+        629,
+        1142
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_dwarven_home",
+      "name": "Дом дворфа",
+      "role": "prop",
+      "file": "fantasy-village-v1/dwarven_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        50,
+        44,
+        1248,
+        1116
+      ],
+      "pivot": [
+        624,
+        1116
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_fisher_home",
+      "name": "Дом рыбака",
+      "role": "prop",
+      "file": "fantasy-village-v1/fisher_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        111,
+        53,
+        1141,
+        1099
+      ],
+      "pivot": [
+        570.5,
+        1099
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_orchard_home",
+      "name": "Дом садовника",
+      "role": "prop",
+      "file": "fantasy-village-v1/orchard_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        91,
+        8,
+        1194,
+        1146
+      ],
+      "pivot": [
+        597,
+        1146
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_weaver_home",
+      "name": "Дом ткача",
+      "role": "prop",
+      "file": "fantasy-village-v1/weaver_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        247,
+        6,
+        914,
+        1178
+      ],
+      "pivot": [
+        457,
+        1178
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_scholar_home",
+      "name": "Дом учёного",
+      "role": "prop",
+      "file": "fantasy-village-v1/scholar_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        167,
+        1,
+        1034,
+        1165
+      ],
+      "pivot": [
+        517,
+        1165
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_merchant_home",
+      "name": "Дом купца",
+      "role": "prop",
+      "file": "fantasy-village-v1/merchant_home.png",
+      "imageWidth": 1213,
+      "imageHeight": 1296,
+      "sourceRect": [
+        225,
+        9,
+        770,
+        1251
+      ],
+      "pivot": [
+        385,
+        1251
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_guest_cottage",
+      "name": "Гостевой домик",
+      "role": "prop",
+      "file": "fantasy-village-v1/guest_cottage.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        195,
+        39,
+        1035,
+        1111
+      ],
+      "pivot": [
+        517.5,
+        1111
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_general_store",
+      "name": "Лавка всякой всячины",
+      "role": "prop",
+      "file": "fantasy-village-v1/general_store.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        284,
+        7,
+        1004,
+        1003
+      ],
+      "pivot": [
+        502,
+        1003
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_potion_shop",
+      "name": "Лавка зелий",
+      "role": "prop",
+      "file": "fantasy-village-v1/potion_shop.png",
+      "imageWidth": 1263,
+      "imageHeight": 1245,
+      "sourceRect": [
+        319,
+        5,
+        771,
+        1194
+      ],
+      "pivot": [
+        385.5,
+        1194
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_bookshop",
+      "name": "Книжная лавка",
+      "role": "prop",
+      "file": "fantasy-village-v1/bookshop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        168,
+        20,
+        1042,
+        1135
+      ],
+      "pivot": [
+        521,
+        1135
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_tea_house",
+      "name": "Чайная лавка",
+      "role": "prop",
+      "file": "fantasy-village-v1/tea_house.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        110,
+        35,
+        1141,
+        1117
+      ],
+      "pivot": [
+        570.5,
+        1117
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_herbalist_shop",
+      "name": "Лавка травника",
+      "role": "prop",
+      "file": "fantasy-village-v1/herbalist_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        47,
+        17,
+        1212,
+        1144
+      ],
+      "pivot": [
+        606,
+        1144
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_tailor_shop",
+      "name": "Лавка портного",
+      "role": "prop",
+      "file": "fantasy-village-v1/tailor_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        221,
+        35,
+        1012,
+        1100
+      ],
+      "pivot": [
+        506,
+        1100
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_jeweler_shop",
+      "name": "Ювелирная лавка",
+      "role": "prop",
+      "file": "fantasy-village-v1/jeweler_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        24,
+        9,
+        1278,
+        1155
+      ],
+      "pivot": [
+        639,
+        1155
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_produce_shop",
+      "name": "Овощная лавка",
+      "role": "prop",
+      "file": "fantasy-village-v1/produce_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        59,
+        33,
+        1225,
+        1134
+      ],
+      "pivot": [
+        612.5,
+        1134
+      ],
+      "worldWidth": 6,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_small_inn",
+      "name": "Небольшой трактир",
+      "role": "prop",
+      "file": "fantasy-village-v1/small_inn.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        59,
+        24,
+        1219,
+        1128
+      ],
+      "pivot": [
+        609.5,
+        1128
+      ],
+      "worldWidth": 8,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_guild_hall",
+      "name": "Дом гильдии",
+      "role": "prop",
+      "file": "fantasy-village-v1/guild_hall.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        66,
+        33,
+        1215,
+        1114
+      ],
+      "pivot": [
+        607.5,
+        1114
+      ],
+      "worldWidth": 8,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_town_library",
+      "name": "Городская библиотека",
+      "role": "prop",
+      "file": "fantasy-village-v1/town_library.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        49,
+        11,
+        1221,
+        1174
+      ],
+      "pivot": [
+        610.5,
+        1174
+      ],
+      "worldWidth": 8,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_bath_house",
+      "name": "Банный дом",
+      "role": "prop",
+      "file": "fantasy-village-v1/bath_house.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        32,
+        18,
+        1254,
+        1115
+      ],
+      "pivot": [
+        627,
+        1115
+      ],
+      "worldWidth": 8,
+      "propKind": "rock",
+      "collisionRadius": 1.8,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_lantern_post",
+      "name": "Фонарный столб",
+      "role": "prop",
+      "file": "fantasy-village-v1/lantern_post.png",
+      "imageWidth": 1214,
+      "imageHeight": 1295,
+      "sourceRect": [
+        270,
+        6,
+        698,
+        1275
+      ],
+      "pivot": [
+        349,
+        1275
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_flower_planter",
+      "name": "Цветочная кадка",
+      "role": "prop",
+      "file": "fantasy-village-v1/flower_planter.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        264,
+        50,
+        1029,
+        918
+      ],
+      "pivot": [
+        514.5,
+        918
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_carved_bench",
+      "name": "Резная скамья",
+      "role": "prop",
+      "file": "fantasy-village-v1/carved_bench.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        268,
+        72,
+        1030,
+        891
+      ],
+      "pivot": [
+        515,
+        891
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_notice_board",
+      "name": "Доска объявлений",
+      "role": "prop",
+      "file": "fantasy-village-v1/notice_board.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        145,
+        19,
+        1074,
+        1160
+      ],
+      "pivot": [
+        537,
+        1160
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_market_cart",
+      "name": "Торговая тележка",
+      "role": "prop",
+      "file": "fantasy-village-v1/market_cart.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        50,
+        82,
+        1219,
+        1045
+      ],
+      "pivot": [
+        609.5,
+        1045
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_rain_barrel",
+      "name": "Бочка для дождевой воды",
+      "role": "prop",
+      "file": "fantasy-village-v1/rain_barrel.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        281,
+        34,
+        905,
+        1111
+      ],
+      "pivot": [
+        452.5,
+        1111
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_garden_gate",
+      "name": "Садовая калитка",
+      "role": "prop",
+      "file": "fantasy-village-v1/garden_gate.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        54,
+        83,
+        1448,
+        876
+      ],
+      "pivot": [
+        724,
+        876
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_well_pavilion",
+      "name": "Колодец с крышей",
+      "role": "prop",
+      "file": "fantasy-village-v1/well_pavilion.png",
+      "imageWidth": 1339,
+      "imageHeight": 1174,
+      "sourceRect": [
+        258,
+        34,
+        825,
+        1088
+      ],
+      "pivot": [
+        412.5,
+        1088
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_bracket",
+      "name": "Кронштейн вывески",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_bracket.png",
+      "imageWidth": 1402,
+      "imageHeight": 1122,
+      "sourceRect": [
+        119,
+        57,
+        1230,
+        986
+      ],
+      "pivot": [
+        615,
+        986
+      ],
+      "worldWidth": 1.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_general",
+      "name": "Вывеска общей лавки",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_general.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        156,
+        14,
+        1002,
+        1152
+      ],
+      "pivot": [
+        501,
+        1152
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_potion",
+      "name": "Вывеска алхимика",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_potion.png",
+      "imageWidth": 1199,
+      "imageHeight": 1312,
+      "sourceRect": [
+        228,
+        46,
+        764,
+        1186
+      ],
+      "pivot": [
+        382,
+        1186
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_books",
+      "name": "Вывеска книжной лавки",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_books.png",
+      "imageWidth": 1290,
+      "imageHeight": 1219,
+      "sourceRect": [
+        163,
+        1,
+        963,
+        1198
+      ],
+      "pivot": [
+        481.5,
+        1198
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_inn",
+      "name": "Вывеска трактира",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_inn.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        35,
+        42,
+        1243,
+        1107
+      ],
+      "pivot": [
+        621.5,
+        1107
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_tea",
+      "name": "Вывеска чайной",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_tea.png",
+      "imageWidth": 1278,
+      "imageHeight": 1230,
+      "sourceRect": [
+        270,
+        22,
+        756,
+        1163
+      ],
+      "pivot": [
+        378,
+        1163
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_tailor",
+      "name": "Вывеска портного",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_tailor.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        136,
+        29,
+        1040,
+        1134
+      ],
+      "pivot": [
+        520,
+        1134
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_jeweler",
+      "name": "Вывеска ювелира",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_jeweler.png",
+      "imageWidth": 1222,
+      "imageHeight": 1287,
+      "sourceRect": [
+        134,
+        27,
+        976,
+        1151
+      ],
+      "pivot": [
+        488,
+        1151
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_sign_herbs",
+      "name": "Вывеска травника",
+      "role": "prop",
+      "file": "fantasy-village-v1/sign_herbs.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        164,
+        38,
+        984,
+        1106
+      ],
+      "pivot": [
+        492,
+        1106
+      ],
+      "worldWidth": 0.7,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_ns",
+      "name": "Мостовая · Прямая · север–юг",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/ns.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_ew",
+      "name": "Мостовая · Прямая · запад–восток",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/ew.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_ne",
+      "name": "Мостовая · Поворот · север–восток",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/ne.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_es",
+      "name": "Мостовая · Поворот · восток–юг",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/es.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_sw",
+      "name": "Мостовая · Поворот · юг–запад",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/sw.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_wn",
+      "name": "Мостовая · Поворот · запад–север",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/wn.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_nes",
+      "name": "Мостовая · Развилка · север–восток–юг",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/nes.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_esw",
+      "name": "Мостовая · Развилка · восток–юг–запад",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/esw.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_swn",
+      "name": "Мостовая · Развилка · юг–запад–север",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/swn.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_wne",
+      "name": "Мостовая · Развилка · запад–север–восток",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/wne.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_cross",
+      "name": "Мостовая · Перекрёсток",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/cross.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_end_n",
+      "name": "Мостовая · Окончание · север",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/end_n.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_end_e",
+      "name": "Мостовая · Окончание · восток",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/end_e.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_end_s",
+      "name": "Мостовая · Окончание · юг",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/end_s.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_end_w",
+      "name": "Мостовая · Окончание · запад",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/end_w.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_road_plaza",
+      "name": "Мостовая · Круглая площадка",
+      "role": "surface",
+      "file": "fantasy-village-v1/roads/plaza.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 1,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "village_v1_chimney_smoke",
+      "name": "Дым из трубы",
+      "role": "prop",
+      "file": "fantasy-village-v1/chimney-smoke-atlas.png",
+      "imageWidth": 1774,
+      "imageHeight": 887,
+      "sourceRect": [
+        177,
+        165,
+        116,
+        234
+      ],
+      "pivot": [
+        58,
+        234
+      ],
+      "worldWidth": 1.2,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    }
+  ]
+}

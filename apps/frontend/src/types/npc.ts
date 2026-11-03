@@ -62,6 +62,9 @@ export type GameImageRef =
   };
 
 export interface NpcDefinition {
+  personality?: string;
+  worldRoutine?: { activity: string; speech: string; offset: { x: number; z: number }; seconds: number }[];
+  worldRecipeIds?: string[];
   id: string;
   name: string;
   title?: string;
@@ -95,6 +98,8 @@ export interface NpcDefinition {
   iconImageRef?: GameImageRef;
   battleSpriteAssetId?: string;
   spriteProfileId?: string;
+  worldSpriteRightUrl?: string;
+  worldSpriteLeftUrl?: string;
   deathEffectId?: string;
   hitEffectPreset?: string;
   dialogueStartVoiceAssetId?: string;
@@ -122,6 +127,7 @@ export interface NpcDefinition {
   inventory?: NpcInventoryData;
   traderId?: string;
   trainer?: NpcTrainerData;
+  dialogueId?: string;
   dialogues: NpcDialogueBinding[];
   questBindings: NpcQuestBinding[];
 

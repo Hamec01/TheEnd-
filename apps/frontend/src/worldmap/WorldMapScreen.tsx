@@ -19,6 +19,8 @@ import { MiniMapWidget } from "./MiniMapWidget";
 import { TutorialOverlay } from "./TutorialOverlay";
 import { resolveQuestIcon, resolveQuestMarkerObjectiveText } from "./questVisuals";
 import { ZoneEditorPanel } from "./ZoneEditorPanel";
+import { CSharpMapExportButton } from "./CSharpMapExportButton";
+import { EditorSourceGuard, type EditorSourceState } from "./editorSourceGuard";
 import { QuestJournalModal } from "./QuestJournalModal";
 import { QuestInteractionModal } from "./QuestInteractionModal";
 import {
@@ -1385,6 +1387,10 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
   >(new Map());
   const seenPopupMessageIdsRef = useRef<Set<string>>(new Set());
   const skipNextZonePersistRef = useRef(true);
+  const [editorSource] = useState(() => new EditorSourceGuard());
+  const [editorSourceState, setEditorSourceState] = useState<EditorSourceState>('unloaded');
+  const [editorSourceRetry, setEditorSourceRetry] = useState(0);
+  const [editorSourceError, setEditorSourceError] = useState('');
   const skipNextSettingsPersistRef = useRef(false);
   const worldMapRefreshRef = useRef<Promise<void> | null>(null);
   const lastWorldMapRefreshAtRef = useRef(0);
@@ -1394,6 +1400,7 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
     null,
   );
   const queuedEditorSaveRef = useRef<{
+    sourceEpoch: number;
     zones: WorldMapZone[];
     regions: PaintedRegion[];
     questMarkers: QuestMarkerDefinition[];
@@ -3316,6 +3323,7 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
 
     const nextSnapshot = queuedEditorSaveRef.current;
     queuedEditorSaveRef.current = null;
+    if (!editorSource.canSave(nextSnapshot.sourceEpoch)) return;
     setAutosaveStatus("saving");
 
     editorSaveInFlightRef.current = (async () => {
@@ -3325,8 +3333,8 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
           && nextSnapshot.regions.length === 0
           && nextSnapshot.questMarkers.length === 0
         ) {
-          clearZoneStorage();
           await saveEditorDataToBackend([], [], []);
+          clearZoneStorage();
           replaceAllZones([]);
         } else {
           await saveEditorDataToBackend(
@@ -3336,15 +3344,15 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
           );
           replaceAllZones(nextSnapshot.zones);
         }
-        setAutosaveStatus("autosaved");
+        if (editorSource.canSave(nextSnapshot.sourceEpoch)) setAutosaveStatus("autosaved");
       } catch {
-        setAutosaveStatus("save failed");
+        if (editorSource.canSave(nextSnapshot.sourceEpoch)) setAutosaveStatus("save failed");
       }
     })().finally(() => {
       editorSaveInFlightRef.current = null;
       run();
     });
-  }, []);
+  }, [editorSource]);
 
   const queueEditorSave = useCallback(
     (
@@ -3354,7 +3362,10 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
         questMarkers: QuestMarkerDefinition[];
       },
     ) => {
+      const sourceEpoch = editorSource.saveEpoch;
+      if (sourceEpoch === null) return false;
       queuedEditorSaveRef.current = {
+        sourceEpoch,
         zones: cloneZones(snapshot.zones),
         regions: snapshot.regions.map((region) => ({
           ...region,
@@ -3369,8 +3380,9 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
         })),
       };
       flushQueuedEditorSaves();
+      return true;
     },
-    [flushQueuedEditorSaves],
+    [editorSource, flushQueuedEditorSaves],
   );
 
   const reloadWorldMapFromBackend = useCallback(
@@ -3433,35 +3445,46 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
       return;
     }
 
-    // Block the persist effect from firing with stale WORLD_MAP_ZONES while
-    // the async backend load is in progress.  This ref must be set
-    // synchronously here (before the persist effect runs in the same render
-    // cycle) so that the first persist triggered by worldMapMode→"editor"
-    // is skipped.  The second skip (after setZones) is set inside .then().
+    const sourceEpoch = editorSource.beginLoad();
+    queuedEditorSaveRef.current = null;
+    setEditorSourceState('loading');
+    setEditorSourceError('');
     skipNextZonePersistRef.current = true;
 
     let cancelled = false;
-    void loadEditorDataFromBackend(cloneZones(WORLD_MAP_ZONES))
+    // Finish an already authorized write before reading a fresh source.
+    void Promise.resolve(editorSaveInFlightRef.current).then(() => {
+      if (cancelled) return null;
+      return loadEditorDataFromBackend([], { fallbackToInitialZones: false });
+    })
       .then((loaded) => {
-        if (cancelled) {
-          return;
-        }
-        skipNextZonePersistRef.current = true;
-        setZones(loaded.zones);
-        setRegions(loaded.regions);
-        setQuestMarkers(loaded.questMarkers);
-        replaceAllZones(loaded.zones);
+        if (cancelled || !loaded) return;
+        if (!editorSource.commitLoad(sourceEpoch, () => {
+          skipNextZonePersistRef.current = true;
+          setZones(loaded.zones);
+          setRegions(loaded.regions);
+          setQuestMarkers(loaded.questMarkers);
+          setEditorDraft(null);
+          setSelectedZoneId(null);
+          setHistory(createEmptyHistory());
+          replaceAllZones(loaded.zones);
+        })) return;
+        setEditorSourceState('ready');
+        setAutosaveStatus('loaded');
       })
-      .catch(() => {
-        // Keep the current editor state if backend content is unavailable.
-        // Allow normal saves after a failed load.
-        skipNextZonePersistRef.current = false;
+      .catch((error: unknown) => {
+        if (cancelled || !editorSource.failLoad(sourceEpoch)) return;
+        setEditorSourceState('error');
+        setEditorSourceError(error instanceof Error ? error.message : 'Не удалось загрузить карту.');
+        setAutosaveStatus('load failed — save blocked');
       });
 
     return () => {
       cancelled = true;
+      editorSource.invalidate();
+      queuedEditorSaveRef.current = null;
     };
-  }, [worldMapMode]);
+  }, [editorSource, editorSourceRetry, worldMapMode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -4281,7 +4304,6 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
     }
 
     saveEditorSettings(editorSettings);
-    setAutosaveStatus("autosaved");
   }, [editorSettings]);
 
   useEffect(() => {
@@ -9410,9 +9432,11 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
   }
 
   function handleSaveShortcut() {
-    queueEditorSave({ zones, regions, questMarkers });
     saveEditorSettings(editorSettings);
-    setAutosaveStatus("saving");
+    if (!queueEditorSave({ zones, regions, questMarkers })) {
+      onStatus('Карта не загружена. Сначала восстановите источник и повторите загрузку.');
+      return;
+    }
     onStatus("Editor: save queued to backend content store.");
   }
 
@@ -12867,21 +12891,29 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
           </button>
         </div>
         <div className="wm-editor-toolbar-group">
-          <button onClick={handleUndo}>Undo</button>
-          <button onClick={handleRedo}>Redo</button>
+          <button disabled={editorSourceState !== 'ready'} onClick={handleUndo}>Undo</button>
+          <button disabled={editorSourceState !== 'ready'} onClick={handleRedo}>Redo</button>
           <button onClick={() => canvasRef.current?.fitToScreen()}>Fit</button>
           <button onClick={() => canvasRef.current?.focusZone(selectedZoneId)}>
             Focus
           </button>
-          <button onClick={handleSaveShortcut}>Save</button>
+          <button disabled={editorSourceState !== 'ready'} onClick={handleSaveShortcut}>Save</button>
+          {editorSourceState === 'ready' && <CSharpMapExportButton zones={zones} regions={regions} questMarkers={questMarkers} />}
         </div>
       </div>
 
-      <div className="wm-editor-main">
+      {editorSourceState !== 'ready' && <div className="card" role={editorSourceState === 'error' ? 'alert' : 'status'}>
+        <strong>{editorSourceState === 'error' ? 'Исходная карта не загружена. Редактирование и сохранение заблокированы.' : 'Загрузка исходной карты…'}</strong>
+        <p>Изображение подложки не подтверждает загрузку зон и проходимости. Сначала загрузите данные из источника.</p>
+        {editorSourceError && <p>{editorSourceError}</p>}
+        <button type="button" disabled={editorSourceState === 'loading'} onClick={() => setEditorSourceRetry(value => value + 1)}>Повторить загрузку карты</button>
+      </div>}
+      <fieldset className="wm-editor-main" disabled={editorSourceState !== 'ready'} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         <div className="wm-editor-map-area card">
           <WorldMapCanvas
             ref={canvasRef}
             mode="editor"
+            readOnly={editorSourceState !== 'ready'}
             zones={zones}
             regions={regions}
             playQuestMarkers={questMarkers}
@@ -12983,7 +13015,7 @@ export function WorldMapScreen(props: WorldMapScreenProps) {
           onRepairValidationIssue={handleRepairValidationIssue}
           onRepairSelectedZoneContract={handleRepairSelectedZoneContract}
         />
-      </div>
+      </fieldset>
 
       <div className="wm-editor-statusbar card">
         <span>

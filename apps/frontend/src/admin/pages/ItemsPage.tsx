@@ -1,3 +1,4 @@
+import { ItemCompositionEditor } from '../components/ItemCompositionEditor';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { AdminSaveStatus } from '../AdminSaveStatus';
 import type {
@@ -1731,7 +1732,8 @@ export function ItemsPage(props: ItemsPageProps = {}) {
             <option value="all">Любая редкость</option>
             {RARITIES.map((rarity) => <option key={rarity} value={rarity}>{translateRarity(rarity)}</option>)}
           </select>
-          <label
+          <ItemCompositionEditor value={draft.composition ?? []} onChange={composition => patch({ composition })} />
+        <label
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}
             title="Показывает legacy item-записи типа 'Материал'. Новые ресурсы и сырьё создавайте в разделе 'Материалы'."
           >

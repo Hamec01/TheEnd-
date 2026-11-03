@@ -1,0 +1,174 @@
+using System.Text.Json;
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Library;
+
+/// <summary>Library entry plus the on-disk source the editor needs to cut a still frame.</summary>
+public sealed record LibrarySource(LibraryEntry Entry, string File, int X, int Y, int Width, int Height);
+
+public interface ISpriteStills
+{
+    /// <summary>PNG of the cropped rectangle, longest side at most <paramref name="maxSize"/>. Cached on disk.</summary>
+    Task<byte[]> StillAsync(string file, int x, int y, int width, int height, int maxSize, CancellationToken cancellation = default);
+}
+
+/// <summary>
+/// Indexes pre-rendered Asset Composer packs straight from disk. Reading manifests takes
+/// milliseconds; no hidden Composer window, no per-asset ZIP export, no project revision.
+/// Unknown packs are reported, never guessed.
+/// </summary>
+public sealed class ComposerPackLibrary(string root)
+{
+    private readonly object gate = new();
+    private (DateTime Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources)? cached;
+    public string Root { get; } = Path.GetFullPath(root);
+
+    public static string DefaultRoot() => Environment.GetEnvironmentVariable("THEEND_COMPOSER_PACKS")
+        ?? Path.Combine(Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer", "public", "asset-packs");
+
+    public LibraryIndex Index() { lock (gate) return Load().Index; }
+    public LibrarySource Find(string id)
+    {
+        lock (gate) return Load().Sources.TryGetValue(id, out var source) ? source : throw new KeyNotFoundException("Ассет библиотеки не найден: " + id);
+    }
+
+    private (DateTime Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources) Load()
+    {
+        var stamp = Directory.Exists(Root) ? Directory.GetFiles(Root, "manifest.json", SearchOption.AllDirectories)
+            .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max() : DateTime.MinValue;
+        if (cached is { } value && value.Stamp == stamp) return value;
+        var sources = new List<LibrarySource>(); var diagnostics = new List<Diagnostic>();
+        if (!Directory.Exists(Root))
+            diagnostics.Add(new() { Code = "library.root_missing", Path = Root, Message = "Папка паков Asset Composer не найдена. Укажите THEEND_COMPOSER_PACKS." });
+        else
+            foreach (var (pack, reader) in Readers)
+            {
+                var manifest = Path.Combine(Root, pack, "manifest.json");
+                if (!File.Exists(manifest)) continue;
+                try
+                {
+                    using var document = JsonDocument.Parse(File.ReadAllText(manifest));
+                    sources.AddRange(reader(Path.Combine(Root, pack), document.RootElement).Where(item => File.Exists(item.File)));
+                }
+                catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
+                { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack, Message = "Манифест пака не прочитан: " + error.Message }); }
+            }
+        var motions = Path.Combine(Root, "chibi-tokens-v1", "sprites");
+        if (Directory.Exists(motions))
+            foreach (var name in ChibiMotions)
+            {
+                var json = Path.Combine(motions, name + ".json");
+                if (!File.Exists(json) || !File.Exists(Path.Combine(motions, name + ".png"))) continue;
+                try
+                {
+                    using var document = JsonDocument.Parse(File.ReadAllText(json));
+                    var root = document.RootElement; var frames = root.GetProperty("frames");
+                    int w = root.GetProperty("frameWidth").GetInt32(), h = root.GetProperty("frameHeight").GetInt32(), cols = root.GetProperty("cols").GetInt32(), rows = root.GetProperty("rows").GetInt32();
+                    var pivot = frames[0].GetProperty("rootPivot");
+                    var source = Make(motions, "chibi-tokens-v1", "chibi_" + name, root.GetProperty("label").GetString() ?? name, "character", "chibi-motion", name + ".png",
+                        0, 0, w * cols, h * rows, pivot.GetProperty("x").GetDouble() / w, pivot.GetProperty("y").GetDouble() / h, 2, 0);
+                    sources.Add(source with { Entry = source.Entry with { Aspect = (double)h / w, Frames = frames.GetArrayLength(), Columns = cols,
+                        Fps = root.GetProperty("fps").GetDouble(), Loop = root.GetProperty("loops").GetBoolean() } });
+                }
+                catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or IOException)
+                { diagnostics.Add(new() { Code = "library.pack_invalid", Path = "chibi-tokens-v1/sprites/" + name, Message = "Клип не прочитан: " + error.Message }); }
+            }
+        var unique = new Dictionary<string, LibrarySource>(StringComparer.Ordinal);
+        foreach (var source in sources) unique.TryAdd(source.Entry.Id, Lawful(source));
+        var index = new LibraryIndex { Root = Root, Entries = unique.Values.Select(item => item.Entry).ToList(), Diagnostics = diagnostics };
+        cached = (stamp, index, unique);
+        return cached.Value;
+    }
+
+    private static readonly (string Pack, Func<string, JsonElement, IEnumerable<LibrarySource>> Read)[] Readers =
+    [
+        ("fantasy-village-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("group").GetString() != "smoke").Select(a =>
+            Rect(dir, "fantasy-village-v1", a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!,
+                a.GetProperty("group").GetString() switch { "roads" => "surface", "buildings" or "shops" or "civic" => "building", _ => "environment" },
+                a.GetProperty("group").GetString()!, a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
+                a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
+        ("nature-expansion-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+            Rect(dir, "nature-expansion-v1", a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, "environment",
+                a.GetProperty("group").GetString()!, a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
+                a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
+        ("terrain-pack-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            var atlas = root.GetProperty("atlases").GetProperty(a.GetProperty("atlas").GetString()!);
+            var relief = a.GetProperty("group").GetString() == "relief";
+            return Rect(dir, "terrain-pack-v1", a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, relief ? "environment" : "surface",
+                a.GetProperty("group").GetString()!, atlas.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), 3, relief ? .65 : 0);
+        })),
+        ("composer-trees-v1", (dir, root) => root.EnumerateObject().Select(tree =>
+        {
+            var frame = tree.Value.GetProperty("frames").GetProperty("standing");
+            var name = tree.Name switch { "oak" => "Дуб", "pine" => "Сосна", "birch" => "Берёза", _ => tree.Name };
+            int Get(int i) => frame[i].GetInt32();
+            return Make(dir, "composer-trees-v1", "composer_tree_" + tree.Name, name, "environment", "trees", tree.Value.GetProperty("file").GetString()!,
+                Get(0), Get(1), Get(2), Get(3), .5, 1, 2.6, .28);
+        })),
+        ("settlement-buildings-v1", (dir, root) =>
+        {
+            var complete = root.GetProperty("states").EnumerateArray().Select(s => s.GetString()).ToList().IndexOf("complete");
+            return root.GetProperty("buildings").EnumerateArray().Select(b =>
+            {
+                var frame = b.GetProperty("frames")[Math.Max(0, complete)];
+                int Get(int i) => frame[i].GetInt32();
+                var scale = b.TryGetProperty("scale", out var s) ? s.GetDouble() : 3;
+                return Make(dir, "settlement-buildings-v1", "settlement_" + b.GetProperty("id").GetString(), b.GetProperty("name").GetString()!, "building", "settlement",
+                    b.GetProperty("file").GetString()!, Get(0), Get(1), Get(2), Get(3), .5, 1, scale * 2, scale * .55);
+            });
+        }),
+        ("combat-vfx-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            int w = a.GetProperty("frameWidth").GetInt32(), h = a.GetProperty("frameHeight").GetInt32();
+            // Source rectangle covers the whole strip; frames, fps and loop describe the animation.
+            var source = Make(dir, "combat-vfx-v1", a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, "vfx", "vfx", a.GetProperty("file").GetString()!,
+                0, 0, w * a.GetProperty("frames").GetInt32(), h, .5, .5, a.GetProperty("worldWidth").GetDouble(), 0);
+            return source with { Entry = source.Entry with { Aspect = (double)h / w, Frames = a.GetProperty("frames").GetInt32(),
+                Fps = a.GetProperty("fps").GetDouble(), Loop = a.GetProperty("loop").GetBoolean() } };
+        })),
+        ("metallurgy-v1", (dir, root) => root.GetProperty("buildings").EnumerateObject().Select(b =>
+        {
+            var size = b.Value.GetProperty("size"); var pivot = b.Value.GetProperty("pivot");
+            var w = size[0].GetInt32(); var h = size[1].GetInt32();
+            // Pixel-art pack: 16 px per metre keeps the 96 px forge at 6 m next to a 2 m hero.
+            return Make(dir, "metallurgy-v1", "metallurgy_" + b.Name, b.Name.Replace('_', ' '), "building", "metallurgy",
+                b.Value.GetProperty("file").GetString()!, 0, 0, w, h, pivot[0].GetDouble() / w, pivot[1].GetDouble() / h, w / 16.0, w / 48.0);
+        })),
+    ];
+
+    /// <summary>Clips Play uses for the "chibi-adult" motion set (runtime state → clip).</summary>
+    public static readonly string[] ChibiMotions = ["idle", "walk", "run", "sword_attack", "slash_combo", "hit", "death", "rally_shout"];
+    private static readonly Dictionary<string, double> composerHeights = new(StringComparer.Ordinal);
+    /// <summary>Size from <see cref="WorldLaw"/>: Composer height when known, group default otherwise. Effects, surfaces and chibi clips keep their own sizing.</summary>
+    private static LibrarySource Lawful(LibrarySource source)
+    {
+        var entry = source.Entry;
+        if (entry.Category is "vfx" or "character" or "surface") return source with { Entry = entry with { Height = entry.WorldWidth * entry.Aspect } };
+        var height = WorldLaw.Height(composerHeights.TryGetValue(entry.Id, out var h) ? h : null, entry.Category, entry.Group);
+        var width = height / entry.Aspect;
+        var footprint = WorldLaw.Walkable(entry.Id) ? null : WorldLaw.Footprint(entry.Category, entry.Group, width);
+        return source with { Entry = entry with { WorldWidth = width, Height = height, CollisionRadius = footprint?.Radius ?? 0 } };
+    }
+    /// <summary>Lawful collider for an entry at the given drawn width (null: walkable).</summary>
+    public static PhysicsComponent? FootprintFor(LibraryEntry entry, double width) =>
+        WorldLaw.Walkable(entry.Id) ? null : WorldLaw.Footprint(entry.Category, entry.Group, width);
+    private static double Number(JsonElement element, string name) => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number ? Math.Max(0, value.GetDouble()) : 0;
+    private static LibrarySource Rect(string dir, string pack, string id, string name, string category, string group, string file, JsonElement rect, JsonElement pivot, double worldWidth, double collision, double? composerHeight = null)
+    {
+        int x = rect[0].GetInt32(), y = rect[1].GetInt32(), w = rect[2].GetInt32(), h = rect[3].GetInt32();
+        if (composerHeight is > 0) lock (composerHeights) composerHeights[id] = composerHeight.Value;
+        // Pack pivots are in source-rect pixels.
+        return Make(dir, pack, id, name, category, group, file, x, y, w, h, pivot[0].GetDouble() / w, pivot[1].GetDouble() / h, worldWidth, collision);
+    }
+    private static LibrarySource Make(string dir, string pack, string id, string name, string category, string group, string file, int x, int y, int w, int h,
+        double pivotX, double pivotY, double worldWidth, double collision)
+    {
+        if (Path.GetFileName(file) != file && !file.Replace('\\', '/').Split('/').All(part => part is not (".." or ""))) throw new FormatException("Небезопасный путь " + file);
+        var safeId = new string(id.Select(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-' ? c : '_').ToArray());
+        if (safeId.Length > 100) safeId = safeId[..100];
+        return new(new LibraryEntry { Id = safeId, Name = name.Length > 120 ? name[..120] : name, Pack = pack, Category = category, Group = group,
+            WorldWidth = Math.Max(.01, worldWidth), Aspect = Math.Clamp((double)h / Math.Max(1, w), .001, 1000), CollisionRadius = Math.Max(0, collision),
+            PivotX = Math.Clamp(pivotX, -10, 10), PivotY = Math.Clamp(pivotY, -10, 10) }, Path.Combine(dir, file), x, y, w, h);
+    }
+}

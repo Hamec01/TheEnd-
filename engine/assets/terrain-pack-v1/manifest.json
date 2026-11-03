@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": 1,
+  "id": "terrain-pack-v1",
+  "name": "THE END · Chibi Terrain",
+  "status": "art-candidate",
+  "generator": "built-in image_gen",
+  "styleReferences": [
+    "settlement-buildings-v1/tannery.png",
+    "forestry-buildings-v1/oak-lifecycle.png",
+    "chibi-tokens-v1/fantasy-heroes-preview.png"
+  ],
+  "atlases": {
+    "ground": {
+      "file": "ground.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "hasAlpha": false
+    },
+    "shores": {
+      "file": "shores.png",
+      "width": 1254,
+      "height": 1254,
+      "columns": 4,
+      "rows": 4,
+      "hasAlpha": false
+    },
+    "rivers": {
+      "file": "rivers.png",
+      "width": 1254,
+      "height": 1254,
+      "columns": 4,
+      "rows": 4,
+      "hasAlpha": false
+    },
+    "relief": {
+      "file": "relief-padded.png",
+      "width": 1448,
+      "height": 1086,
+      "columns": 4,
+      "rows": 3,
+      "hasAlpha": true
+    }
+  },
+  "assets": [
+    {
+      "id": "terrain_v1_meadow_lush",
+      "name": "Цветущий луг",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        3,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_meadow_short",
+      "name": "Луговая трава",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        365,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_steppe",
+      "name": "Сухая степь",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        727,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_earth_sparse",
+      "name": "Редкая трава",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        1089,
+        3,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_desert_sand",
+      "name": "Пустынный песок",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        3,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_beach_sand",
+      "name": "Пляжный песок",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        365,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_earth",
+      "name": "Грунт",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        727,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_gravel",
+      "name": "Гравий",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        1089,
+        365,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_water_shallow",
+      "name": "Мелководье",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        3,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_water_river",
+      "name": "Речная вода",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        365,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_water_sea",
+      "name": "Морская вода",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        727,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_rock_surface",
+      "name": "Каменная поверхность",
+      "group": "ground",
+      "atlas": "ground",
+      "sourceRect": [
+        1089,
+        727,
+        356,
+        356
+      ],
+      "pivot": [
+        178.0,
+        178.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_coast_n",
+      "name": "Берег · вода с севера",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        3,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_coast_e",
+      "name": "Берег · вода с востока",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        317,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_coast_s",
+      "name": "Берег · вода с юга",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        630,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_coast_w",
+      "name": "Берег · вода с запада",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        943,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_land_corner_sw",
+      "name": "Мыс · суша ЮЗ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        3,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_land_corner_nw",
+      "name": "Мыс · суша СЗ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        317,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_land_corner_ne",
+      "name": "Мыс · суша СВ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        630,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_land_corner_se",
+      "name": "Мыс · суша ЮВ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        943,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_bay_ne",
+      "name": "Залив · вода СВ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        3,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_bay_se",
+      "name": "Залив · вода ЮВ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        317,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_bay_sw",
+      "name": "Залив · вода ЮЗ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        630,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_bay_nw",
+      "name": "Залив · вода СЗ",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        943,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_grass_sand_n",
+      "name": "Трава / песок · трава север",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        3,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_grass_sand_e",
+      "name": "Трава / песок · трава восток",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        317,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_grass_sand_s",
+      "name": "Трава / песок · трава юг",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        630,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_grass_sand_w",
+      "name": "Трава / песок · трава запад",
+      "group": "shores",
+      "atlas": "shores",
+      "sourceRect": [
+        943,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_ns",
+      "name": "Река · С–Ю",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        3,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_ew",
+      "name": "Река · З–В",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        317,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_ne",
+      "name": "Река · поворот СВ",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        630,
+        3,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_es",
+      "name": "Река · поворот ВЮ",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        943,
+        3,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_sw",
+      "name": "Река · поворот ЮЗ",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        3,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_wn",
+      "name": "Река · поворот ЗС",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        317,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_nes",
+      "name": "Река · развилка СВЮ",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        630,
+        317,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_esw",
+      "name": "Река · развилка ВЮЗ",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        943,
+        317,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_swn",
+      "name": "Река · развилка ЮЗС",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        3,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_wne",
+      "name": "Река · развилка ЗСВ",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        317,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_cross",
+      "name": "Река · четыре выхода",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        630,
+        630,
+        307,
+        307
+      ],
+      "pivot": [
+        153.5,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_spring_s",
+      "name": "Исток · выход юг",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        943,
+        630,
+        308,
+        307
+      ],
+      "pivot": [
+        154.0,
+        153.5
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_end_n",
+      "name": "Заводь · выход север",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        3,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_end_e",
+      "name": "Заводь · выход восток",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        317,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_end_w",
+      "name": "Заводь · выход запад",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        630,
+        943,
+        307,
+        308
+      ],
+      "pivot": [
+        153.5,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_river_mouth",
+      "name": "Устье реки",
+      "group": "rivers",
+      "atlas": "rivers",
+      "sourceRect": [
+        943,
+        943,
+        308,
+        308
+      ],
+      "pivot": [
+        154.0,
+        154.0
+      ],
+      "projection": "top-down-material",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_hill_grass",
+      "name": "Зелёный холм",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        188.0,
+        357
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_hill_dry",
+      "name": "Сухой холм",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        362,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        187.5,
+        358
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_ridge_grass",
+      "name": "Луговая гряда",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        724,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        178.0,
+        358
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_terrace_grass",
+      "name": "Травяная терраса",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        1086,
+        0,
+        362,
+        362
+      ],
+      "pivot": [
+        171.5,
+        362
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_hill_rock",
+      "name": "Каменистый холм",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        0,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        188.5,
+        320
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_hill_sandstone",
+      "name": "Песчаниковый холм",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        362,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        192.5,
+        321
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_outcrop",
+      "name": "Скальный выход",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        724,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        182.0,
+        319
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_mesa",
+      "name": "Пустынное плато",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        1086,
+        362,
+        362,
+        362
+      ],
+      "pivot": [
+        179.5,
+        321
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_mountain",
+      "name": "Гора",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        0,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        192.0,
+        295
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_mountain_double",
+      "name": "Две вершины",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        362,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        193.5,
+        298
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_mountain_snow",
+      "name": "Снежная гора",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        724,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        182.0,
+        307
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    },
+    {
+      "id": "terrain_v1_ridge_snow",
+      "name": "Снежный хребет",
+      "group": "relief",
+      "atlas": "relief",
+      "sourceRect": [
+        1086,
+        724,
+        362,
+        362
+      ],
+      "pivot": [
+        173.0,
+        301
+      ],
+      "projection": "orthographic-prop",
+      "status": "art-candidate",
+      "seamlessVerified": false
+    }
+  ],
+  "notes": [
+    "Source rectangles exclude generated grid strokes.",
+    "No verified seamless tiling or autotile rules yet.",
+    "Prop pivot measured from alpha >= 16; not a collision shape.",
+    "Existing trees, buildings and chibi are reused, not regenerated."
+  ]
+}

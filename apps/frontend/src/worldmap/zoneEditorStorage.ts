@@ -711,12 +711,16 @@ export function clearZoneStorage(): void {
   editorDataDraft = null;
 }
 
-export async function loadEditorDataFromBackend(initialZones: WorldMapZone[]): Promise<EditorDataPayload> {
+export async function loadEditorDataFromBackend(initialZones: WorldMapZone[], options?: { fallbackToInitialZones?: boolean }): Promise<EditorDataPayload> {
   const remote = await getWorldMapContent();
+  if (options?.fallbackToInitialZones === false && (!remote || !Array.isArray(remote.zones) || !Array.isArray(remote.regions)
+    || (remote.questMarkers !== undefined && !Array.isArray(remote.questMarkers)))) {
+    throw new Error('Источник вернул некорректные данные карты. Сохранение заблокировано.');
+  }
   const remoteQuestMarkers = Array.isArray(remote.questMarkers)
     ? remote.questMarkers.map((entry) => normalizeQuestMarker(entry)).filter((marker): marker is QuestMarkerDefinition => Boolean(marker))
     : [];
-  if ((!remote.zones || remote.zones.length === 0) && (!remote.regions || remote.regions.length === 0) && remoteQuestMarkers.length === 0) {
+  if (options?.fallbackToInitialZones !== false && (!remote.zones || remote.zones.length === 0) && (!remote.regions || remote.regions.length === 0) && remoteQuestMarkers.length === 0) {
     return {
       zones: initialZones.map((zone) => normalizeWorldMapZone(zone)),
       regions: [],
@@ -725,7 +729,7 @@ export async function loadEditorDataFromBackend(initialZones: WorldMapZone[]): P
   }
 
   return {
-    zones: (remote.zones.length > 0 ? remote.zones : initialZones).map((zone) => normalizeWorldMapZone(zone)),
+    zones: (remote.zones.length > 0 || options?.fallbackToInitialZones === false ? remote.zones : initialZones).map((zone) => normalizeWorldMapZone(zone)),
     regions: remote.regions ?? [],
     questMarkers: remoteQuestMarkers,
   };

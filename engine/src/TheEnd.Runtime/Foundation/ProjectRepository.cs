@@ -1,0 +1,515 @@
+using System.Text.RegularExpressions;
+using System.Runtime.CompilerServices;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Foundation;
+
+// Persistence metadata is internal; transport DTOs come exclusively from schema.
+public sealed record EditorReceipt(EditorCommand Command, CommandResult Result);
+public sealed record ProjectStore(ProjectDocument Project, List<ProjectDocument> Undo, List<ProjectDocument> Redo, List<EditorReceipt> Receipts);
+public sealed record ProjectStoreFile(int FormatVersion, ProjectDocument Project, List<string> UndoSnapshots, List<string> RedoSnapshots, List<EditorReceipt> Receipts);
+
+public sealed class ProjectRepository(string root)
+{
+    private const int MaxUndoSnapshots = 20;
+    private const int MaxCommandReceipts = 256;
+    private sealed record HistoryName(string Hash);
+    private readonly ConditionalWeakTable<ProjectDocument, HistoryName> historyNames = new();
+    private readonly HashSet<string> legacyProjects = [];
+    private readonly object gate = new();
+    private readonly Dictionary<string, (long Ticks, long Length, ProjectStore Store)> stores = [];
+    public string Root { get; } = Path.GetFullPath(root);
+    private static string NewId(string prefix) => prefix + "-" + Guid.NewGuid().ToString("N");
+    public static void CheckId(string id)
+    {
+        if (string.IsNullOrEmpty(id) || id.Length > 100 || !Regex.IsMatch(id, "^[a-zA-Z0-9_-]+$")) throw new InvalidDataException("Некорректный ID.");
+    }
+    public string DirectoryFor(string id) { CheckId(id); return Path.Combine(Root, id); }
+    private string StorePath(string id) => Path.Combine(DirectoryFor(id), "project.json");
+    private ProjectStore Load(string id)
+    {
+        var file = new FileInfo(StorePath(id));
+        if (stores.TryGetValue(id, out var cached) && file.Exists && file.LastWriteTimeUtc.Ticks == cached.Ticks && file.Length == cached.Length) return cached.Store;
+        var json = File.ReadAllText(file.FullName);
+        using var envelope = JsonDocument.Parse(json);
+        var legacy = !envelope.RootElement.TryGetProperty("formatVersion", out _);
+        ProjectStore store = null!;
+        if (legacy) { legacyProjects.Add(id); store = ContractJson.Read<ProjectStore>(json); }
+        else legacyProjects.Remove(id);
+        if (!legacy)
+        {
+            var disk = ContractJson.Read<ProjectStoreFile>(json);
+            if (disk.FormatVersion != 2) throw new InvalidDataException("Неизвестный формат истории проекта.");
+            ProjectDocument History(string hash)
+            {
+                if (!Regex.IsMatch(hash, "^[a-f0-9]{64}$")) throw new InvalidDataException("Некорректная ссылка истории.");
+                var bytes = File.ReadAllBytes(Path.Combine(DirectoryFor(id), "history", hash + ".json"));
+                if (Convert.ToHexStringLower(SHA256.HashData(bytes)) != hash) throw new InvalidDataException("Повреждён снимок истории.");
+                var project = JsonSerializer.Deserialize<ProjectDocument>(bytes, ContractJson.Options) ?? throw new InvalidDataException("Пустой снимок истории.");
+                historyNames.Add(project, new(hash)); return project;
+            }
+            store = new(disk.Project, disk.UndoSnapshots.Select(History).ToList(), disk.RedoSnapshots.Select(History).ToList(), disk.Receipts);
+        }
+        if (store.Project.Id != id) throw new InvalidDataException("ID проекта не совпадает.");
+        var compacted = TrimOldest(store.Undo, MaxUndoSnapshots) | TrimOldest(store.Redo, MaxUndoSnapshots) |
+            TrimOldest(store.Receipts, MaxCommandReceipts);
+        Validate(store.Project);
+        // Historical snapshots are validated when they become current during
+        // Undo/Redo. Revalidating every full snapshot on every map click made
+        // placement time grow linearly with the length of the session.
+        foreach (var p in store.Undo.Concat(store.Redo))
+            if (p.Id != id) throw new InvalidDataException("Некорректная история.");
+        // Old editor builds stored every complete project snapshot forever.
+        // Compact once on open so the first placement is fast as well.
+        if (compacted || legacy) Persist(store);
+        else stores[id] = (file.LastWriteTimeUtc.Ticks, file.Length, store);
+        return store;
+    }
+    private static bool TrimOldest<T>(List<T> items, int limit)
+    {
+        if (items.Count <= limit) return false;
+        items.RemoveRange(0, items.Count - limit); return true;
+    }
+    private void Persist(ProjectStore store)
+    {
+        TrimOldest(store.Undo, MaxUndoSnapshots); TrimOldest(store.Redo, MaxUndoSnapshots); TrimOldest(store.Receipts, MaxCommandReceipts);
+        var directory = DirectoryFor(store.Project.Id);
+        var historyDirectory = Path.Combine(directory, "history"); Directory.CreateDirectory(historyDirectory);
+        string History(ProjectDocument project)
+        {
+            if (historyNames.TryGetValue(project, out var saved)) return saved.Hash;
+            var bytes = Encoding.UTF8.GetBytes(ContractJson.Write(project));
+            var hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
+            var path = Path.Combine(historyDirectory, hash + ".json");
+            if (!File.Exists(path)) AtomicJsonFile.WriteBytes(path, bytes);
+            historyNames.Add(project, new(hash)); return hash;
+        }
+        var disk = new ProjectStoreFile(2, store.Project, store.Undo.Select(History).ToList(), store.Redo.Select(History).ToList(), store.Receipts);
+        var storePath = StorePath(store.Project.Id);
+        if (legacyProjects.Contains(store.Project.Id) && File.Exists(storePath) && !File.Exists(storePath + ".legacy-backup")) File.Copy(storePath, storePath + ".legacy-backup");
+        AtomicJsonFile.Write(storePath, ContractJson.Write(disk));
+        legacyProjects.Remove(store.Project.Id);
+        var file = new FileInfo(storePath);
+        stores[store.Project.Id] = (file.LastWriteTimeUtc.Ticks, file.Length, store);
+    }
+    private static ProjectSnapshot Snapshot(ProjectStore s) => new() { Project = ContractJson.CloneTrusted(s.Project), CanUndo = s.Undo.Count > 0, CanRedo = s.Redo.Count > 0 };
+    public ProjectSnapshot Create(NewProjectRequest request)
+    {
+        lock (gate)
+        {
+            ContractJson.Read<NewProjectRequest>(ContractJson.Write(request));
+            var p = new ProjectDocument { SchemaVersion = 1, Id = NewId("project"), Name = request.Name.Trim(), Revision = 0,
+                Spaces = [new() { Id = "world-main", Width = request.Width, Depth = request.Depth, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [] };
+            Validate(p);
+            Directory.CreateDirectory(DirectoryFor(p.Id));
+            var s = new ProjectStore(p, [], [], []); Persist(s); return Snapshot(s);
+        }
+    }
+    public List<ProjectListEntry> List()
+    {
+        lock (gate)
+        {
+            if (!Directory.Exists(Root)) return [];
+            return Directory.GetDirectories(Root).Where(d => File.Exists(Path.Combine(d, "project.json"))).Select(d =>
+            {
+                var p = Load(Path.GetFileName(d)).Project;
+                return new ProjectListEntry { Id = p.Id, Name = p.Name, Revision = p.Revision };
+            }).ToList();
+        }
+    }
+    public ProjectSnapshot Open(string id) { lock (gate) return Snapshot(Load(id)); }
+    public DrawList BuildPresentation(string id, int actors) { lock (gate) return ProjectPresentation.BuildValidated(Load(id).Project, actors); }
+    public ProjectSnapshot Save(string id, long expectedRevision)
+    {
+        lock (gate)
+        {
+            var s = Load(id);
+            if (s.Project.Revision != expectedRevision) throw new InvalidDataException("Ревизия изменилась. Откройте проект заново.");
+            Persist(s); return Snapshot(s);
+        }
+    }
+    public EditResponse Apply(EditorCommand command)
+    {
+        lock (gate)
+        {
+            command = ContractJson.Read<EditorCommand>(ContractJson.Write(command));
+            var s = Load(command.ProjectId);
+            EditResponse Reply(CommandResult result) => new() { Result = result, Snapshot = Snapshot(s) };
+            CommandResult Result(bool accepted, string? code = null, string? message = null) => new() { CommandId = command.CommandId, Accepted = accepted,
+                ResultingRevision = s.Project.Revision, ChangedRefs = accepted ? [s.Project.Id] : [],
+                Diagnostics = code is null ? [] : [new() { Code = code, Path = "project", Message = message! }] };
+            EditResponse Remember(CommandResult result)
+            {
+                s.Receipts.Add(new(command, result));
+                Persist(s); return Reply(result);
+            }
+            var previous = s.Receipts.SingleOrDefault(r => r.Command.CommandId == command.CommandId);
+            if (previous is not null)
+                return Reply(ContractJson.Write(previous.Command) == ContractJson.Write(command) ? previous.Result : Result(false, "command.id_reused", "Этот ID уже использован другой командой."));
+            if (s.Project.Revision != command.ExpectedRevision) return Remember(Result(false, "revision.conflict", "Проект изменён. Откройте актуальную ревизию."));
+            var undo = new List<ProjectDocument>(s.Undo); var redo = new List<ProjectDocument>(s.Redo);
+            var next = ContractJson.CloneTrusted(s.Project);
+            try
+            {
+                if (command.Type == "editor.batch")
+                {
+                    if (command.Operations.Count == 0) throw new InvalidDataException("Пустой пакет изменений.");
+                    foreach (var op in command.Operations)
+                    {
+                        CheckOperationFields(op);
+                        next = op.Type switch
+                        {
+                            "object.place" => Place(next, op),
+                            "object.transform" => Transform(next, op),
+                            "object.remove" => Remove(next, op),
+                            "terrain.paint" => PaintTerrain(next, op),
+                            "terrain.remove" => RemoveTerrain(next, op),
+                            "prefab.upsert" => UpsertPrefab(next, op),
+                            "prefab.remove" => RemovePrefab(next, op),
+                            "item.upsert" => UpsertDefinition(next, op.Item!.Id, n => n with { Items = [.. n.Items.Where(x => x.Id != op.Item.Id), op.Item] }),
+                            "character.upsert" => UpsertDefinition(next, op.Character!.Id, n => n with { Characters = [.. n.Characters.Where(x => x.Id != op.Character.Id), op.Character] }),
+                            "arena.upsert" => UpsertDefinition(next, op.Arena!.Id, n => n with { Arenas = [.. n.Arenas.Where(x => x.Id != op.Arena.Id), op.Arena] }),
+                            "quest.upsert" => UpsertDefinition(next, op.Quest!.Id, n => n with { Quests = [.. n.Quests.Where(x => x.Id != op.Quest.Id), op.Quest] }),
+                            "skill.upsert" => UpsertDefinition(next, op.Skill!.Id, n => n with { Skills = [.. n.Skills.Where(x => x.Id != op.Skill.Id), op.Skill] }),
+                            "zone.upsert" => UpsertDefinition(next, op.Zone!.Id, n => n with { Zones = [.. n.Zones.Where(x => x.Id != op.Zone.Id), op.Zone] }),
+                            "item.remove" or "character.remove" or "arena.remove" or "quest.remove" or "skill.remove" or "zone.remove" => RemoveDefinition(next, op.Type, op.DefinitionId!),
+                            "gameplay.set" => next with { Gameplay = op.Gameplay },
+                            "project.rename" when op.Name is not null && op.Width is null && op.Depth is null && op.AssetId is null => next with { Name = op.Name.Trim() },
+                            "world.resize" when op.Name is null && op.AssetId is null && op.Width is not null && op.Depth is not null => next with { Spaces = [next.Spaces[0] with { Width = op.Width.Value, Depth = op.Depth.Value }] },
+                            "world.reference" when op.Name is null && op.Width is null && op.Depth is null => Attach(next, op.AssetId),
+                            _ => throw new InvalidDataException("Неподдерживаемая операция или поля.")
+                        };
+                    }
+                    undo.Add(s.Project); redo.Clear();
+                }
+                else
+                {
+                    if (command.Operations.Count != 0) throw new InvalidDataException("Undo/Redo не принимает операции.");
+                    var from = command.Type == "editor.undo" ? undo : redo;
+                    var to = command.Type == "editor.undo" ? redo : undo;
+                    if (from.Count == 0) throw new InvalidDataException("История пуста.");
+                    to.Add(s.Project); next = from[^1]; from.RemoveAt(from.Count - 1);
+                }
+                next = next with { Revision = checked(s.Project.Revision + 1) }; ValidateTrusted(next);
+                s = s with { Project = next, Undo = undo, Redo = redo };
+                var result = Result(true);
+                s.Receipts.Add(new(command, result));
+                Persist(s); return Reply(result);
+            }
+            catch (InvalidDataException e) { return Remember(Result(false, "edit.invalid", e.Message)); }
+        }
+    }
+    private static readonly Dictionary<string, string[]> OperationFields = new(StringComparer.Ordinal)
+    {
+        ["object.place"] = ["placement"], ["object.transform"] = ["placement"], ["object.remove"] = ["placementId"],
+        ["terrain.paint"] = ["terrainStroke"], ["terrain.remove"] = ["terrainStrokeId"],
+        ["prefab.upsert"] = ["prefab"], ["prefab.remove"] = ["prefabId"],
+        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"],
+        ["item.upsert"] = ["item"], ["character.upsert"] = ["character"], ["arena.upsert"] = ["arena"], ["quest.upsert"] = ["quest"],
+        ["item.remove"] = ["definitionId"], ["character.remove"] = ["definitionId"], ["arena.remove"] = ["definitionId"], ["quest.remove"] = ["definitionId"],
+        ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
+    };
+    /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
+    private static void CheckOperationFields(EditOperation op)
+    {
+        if (!OperationFields.TryGetValue(op.Type, out var allowed)) throw new InvalidDataException("Неподдерживаемая операция.");
+        var present = new (string Name, bool Set)[] { ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
+            ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
+            ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
+            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null) };
+        foreach (var (name, set) in present)
+            if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
+        // gameplay.set with null clears the settings; world.reference with null detaches the underlay.
+        foreach (var name in allowed)
+            if (name is not ("gameplay" or "assetId") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
+    }
+    private static IEnumerable<string> DefinitionIds(ProjectDocument p) =>
+        p.Items.Select(x => x.Id).Concat(p.Characters.Select(x => x.Id)).Concat(p.Arenas.Select(x => x.Id)).Concat(p.Quests.Select(x => x.Id)).Concat(p.Skills.Select(x => x.Id)).Concat(p.Zones.Select(x => x.Id));
+    private static ProjectDocument UpsertDefinition(ProjectDocument p, string id, Func<ProjectDocument, ProjectDocument> upsert)
+    {
+        var next = upsert(p);
+        // One ID namespace for all definitions: a placement link or quest target is never ambiguous.
+        if (DefinitionIds(next).Count(x => x == id) != 1) throw new InvalidDataException($"ID «{id}» уже занят другим определением.");
+        return next;
+    }
+    private static ProjectDocument RemoveDefinition(ProjectDocument p, string type, string id)
+    {
+        var exists = type switch { "item.remove" => p.Items.Any(x => x.Id == id), "character.remove" => p.Characters.Any(x => x.Id == id),
+            "arena.remove" => p.Arenas.Any(x => x.Id == id), "skill.remove" => p.Skills.Any(x => x.Id == id), "zone.remove" => p.Zones.Any(x => x.Id == id), _ => p.Quests.Any(x => x.Id == id) };
+        if (!exists) throw new InvalidDataException("Определение не найдено.");
+        var usages = TheEnd.Runtime.Gameplay.GameplayRules.Usages(p, id);
+        if (type != "quest.remove" && usages.Count > 0) throw new InvalidDataException("Определение используется: " + string.Join(", ", usages.Take(5)) + ". Сначала уберите ссылки.");
+        return type switch
+        {
+            "item.remove" => p with { Items = p.Items.Where(x => x.Id != id).ToList() },
+            "character.remove" => p with { Characters = p.Characters.Where(x => x.Id != id).ToList() },
+            "arena.remove" => p with { Arenas = p.Arenas.Where(x => x.Id != id).ToList() },
+            "skill.remove" => p with { Skills = p.Skills.Where(x => x.Id != id).ToList() },
+            "zone.remove" => p with { Zones = p.Zones.Where(x => x.Id != id).ToList() },
+            _ => p with { Quests = p.Quests.Where(x => x.Id != id).ToList() }
+        };
+    }
+    private AssetRef ImportedAsset(ProjectDocument p, string id)
+    {
+        CheckId(id);
+        var existing = p.Assets.SingleOrDefault(a => a.Id == id);
+        if (existing is not null) return existing;
+        var path = Path.Combine(DirectoryFor(p.Id), "assets", id + ".json");
+        if (!File.Exists(path)) throw new InvalidDataException("Ассет не импортирован.");
+        var asset = ContractJson.Read<AssetRef>(File.ReadAllText(path));
+        if (asset.Id != id) throw new InvalidDataException("ID ассета не совпадает.");
+        return asset;
+    }
+    private ProjectDocument Place(ProjectDocument p, EditOperation op)
+    {
+        var placement = op.Placement ?? throw new InvalidDataException("Не задан объект.");
+        if (p.Placements.Any(o => o.Id == placement.Id)) throw new InvalidDataException("Такой объект уже существует.");
+        var asset = ImportedAsset(p, placement.AssetId);
+        return p with { Assets = p.Assets.Any(a => a.Id == asset.Id) ? p.Assets : [.. p.Assets, asset], Placements = [.. p.Placements, placement] };
+    }
+    private static ProjectDocument Transform(ProjectDocument p, EditOperation op)
+    {
+        var placement = op.Placement ?? throw new InvalidDataException("Не задан объект.");
+        if (!p.Placements.Any(o => o.Id == placement.Id)) throw new InvalidDataException("Объект не найден.");
+        return p with { Placements = p.Placements.Select(o => o.Id == placement.Id ? placement : o).ToList() };
+    }
+    private static ProjectDocument Remove(ProjectDocument p, EditOperation op)
+    {
+        if (op.PlacementId is null || !p.Placements.Any(o => o.Id == op.PlacementId)) throw new InvalidDataException("Объект не найден.");
+        return p with { Placements = p.Placements.Where(o => o.Id != op.PlacementId).ToList() };
+    }
+    private static ProjectDocument PaintTerrain(ProjectDocument p, EditOperation op)
+    {
+        var stroke = op.TerrainStroke ?? throw new InvalidDataException("Не задан мазок поверхности.");
+        if (stroke.SpaceId != p.Spaces[0].Id || p.TerrainStrokes.Any(x => x.Id == stroke.Id)) throw new InvalidDataException("Некорректный или повторный мазок поверхности.");
+        return p with { TerrainStrokes = [.. p.TerrainStrokes, stroke] };
+    }
+    private static ProjectDocument RemoveTerrain(ProjectDocument p, EditOperation op)
+    {
+        if (op.TerrainStrokeId is null || !p.TerrainStrokes.Any(x => x.Id == op.TerrainStrokeId)) throw new InvalidDataException("Мазок поверхности не найден.");
+        return p with { TerrainStrokes = p.TerrainStrokes.Where(x => x.Id != op.TerrainStrokeId).ToList() };
+    }
+    private ProjectDocument UpsertPrefab(ProjectDocument p, EditOperation op)
+    {
+        var prefab = op.Prefab ?? throw new InvalidDataException("Не задан prefab.");
+        CheckId(prefab.Id);
+        var assets = p.Assets;
+        if (prefab.Components.Graphics is { } graphics && !assets.Any(a => a.Id == graphics.AssetId))
+        {
+            var imported = ImportedAsset(p, graphics.AssetId);
+            assets = [.. assets, imported];
+        }
+        return p with { Assets = assets, Prefabs = [.. p.Prefabs.Where(item => item.Id != prefab.Id), prefab] };
+    }
+    private static ProjectDocument RemovePrefab(ProjectDocument p, EditOperation op)
+    {
+        if (op.PrefabId is null || !p.Prefabs.Any(item => item.Id == op.PrefabId)) throw new InvalidDataException("Prefab не найден.");
+        if (p.Placements.Any(item => item.PrefabId == op.PrefabId)) throw new InvalidDataException("Prefab используется placement; сначала отвяжите instances.");
+        return p with { Prefabs = p.Prefabs.Where(item => item.Id != op.PrefabId).ToList() };
+    }
+    private ProjectDocument Attach(ProjectDocument p, string? id)
+    {
+        if (id is null) return p with { Spaces = [p.Spaces[0] with { ReferenceAssetId = null }] };
+        CheckId(id);
+        var path = Path.Combine(DirectoryFor(p.Id), "assets", id + ".json");
+        if (!File.Exists(path)) throw new InvalidDataException("Ассет не импортирован.");
+        var asset = ContractJson.Read<AssetRef>(File.ReadAllText(path));
+        if (asset.Id != id) throw new InvalidDataException("ID ассета не совпадает.");
+        return p with { Assets = p.Assets.Any(a => a.Id == asset.Id) ? p.Assets : [.. p.Assets, asset], Spaces = [p.Spaces[0] with { ReferenceAssetId = id }] };
+    }
+    public AssetRef ImportReference(string projectId, byte[] bytes) => ImportImage(projectId, bytes, "reference");
+    /// <summary>Stages a library still. Content-addressed: re-adding the same art reuses the asset.</summary>
+    public AssetRef ImportLibraryStill(string projectId, byte[] bytes) => ImportImage(projectId, bytes, "library");
+    public AssetRef ImportMarker(string projectId, string kind)
+    {
+        if (!TheEnd.Runtime.Gameplay.MarkerArt.Kinds.Contains(kind)) throw new InvalidDataException("Неизвестный маркер.");
+        return ImportImage(projectId, TheEnd.Runtime.Gameplay.MarkerArt.Png(kind), "marker");
+    }
+    private AssetRef ImportImage(string projectId, byte[] bytes, string prefix)
+    {
+        lock (gate)
+        {
+            _ = Load(projectId);
+            if (bytes.Length is < 8 or > 67108864) throw new InvalidDataException("Нужна PNG/JPEG до 64 МБ.");
+            var png = bytes.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
+            var jpg = bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
+            if (!png && !jpg) throw new InvalidDataException("Нужна PNG/JPEG.");
+            var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes));
+            var asset = new AssetRef { Id = prefix + "-" + hash[..16], Uri = "assets/" + hash + (png ? ".png" : ".jpg"), Sha256 = hash, MediaType = png ? "image/png" : "image/jpeg" };
+            var path = Path.Combine(DirectoryFor(projectId), asset.Uri);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            AtomicJsonFile.WriteBytes(path, bytes);
+            // Staging has no authoring revision. Attach happens only through editor.batch.
+            AtomicJsonFile.Write(Path.Combine(DirectoryFor(projectId), "assets", asset.Id + ".json"), ContractJson.Write(asset));
+            return asset;
+        }
+    }
+    public ProjectSnapshot ImportComposerPackage(string projectId, long expectedRevision, string sourceProjectId, string sourceKind, string sourceAssetId, string sourceRevision, byte[] bytes)
+    {
+        lock (gate)
+        {
+            var store = Load(projectId);
+            if (store.Project.Revision != expectedRevision) throw new InvalidDataException("Проект изменён. Откройте актуальную ревизию и повторите импорт.");
+            if (string.IsNullOrWhiteSpace(sourceProjectId) || sourceProjectId.Length > 200 || string.IsNullOrWhiteSpace(sourceAssetId) || sourceAssetId.Length > 200 || string.IsNullOrWhiteSpace(sourceRevision) || sourceRevision.Length > 100)
+                throw new InvalidDataException("Composer: некорректная ссылка на исходник.");
+            if (sourceKind is not ("entity" or "item" or "artwork")) throw new InvalidDataException("Composer: неизвестный тип исходника.");
+            if (bytes.Length is < 32 or > 134217728) throw new InvalidDataException("Composer: пакет должен быть ZIP до 128 МБ.");
+            var packageHash = Convert.ToHexStringLower(SHA256.HashData(bytes));
+            var sourceKey = sourceProjectId + "\n" + sourceKind + "\n" + sourceAssetId;
+            var stable = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(sourceKey)))[..20];
+            var receiptId = "composer-" + stable;
+            var previous = store.Project.ComposerImports.SingleOrDefault(x => x.Id == receiptId);
+            if (previous is not null && previous.PackageSha256 == packageHash && previous.SourceRevision == sourceRevision) return Snapshot(store);
+
+            byte[] atlasBytes; byte[] imageBytes; string imageName;
+            using (var stream = new MemoryStream(bytes, writable: false))
+            using (var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: false))
+            {
+                if (archive.Entries.Count is < 2 or > 4096) throw new InvalidDataException("Composer: некорректное число файлов в пакете.");
+                long total = 0;
+                foreach (var entry in archive.Entries)
+                {
+                    total = checked(total + entry.Length);
+                    if (entry.Length > 134217728 || total > 268435456 || entry.FullName.Contains("..", StringComparison.Ordinal) || Path.IsPathRooted(entry.FullName))
+                        throw new InvalidDataException("Composer: небезопасный или слишком большой пакет.");
+                }
+                var manifests = archive.Entries.Where(e => e.FullName.EndsWith(".atlas.json", StringComparison.OrdinalIgnoreCase)).ToList();
+                if (manifests.Count != 1) throw new InvalidDataException("Composer: пакет должен содержать один atlas manifest.");
+                atlasBytes = ReadZipEntry(manifests[0]);
+                using var document = JsonDocument.Parse(atlasBytes, new JsonDocumentOptions { MaxDepth = 64 });
+                var root = document.RootElement;
+                imageName = root.GetProperty("meta").GetProperty("image").GetString() ?? throw new InvalidDataException("Composer: в atlas нет изображения.");
+                if (Path.GetFileName(imageName) != imageName || !imageName.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Composer: atlas ссылается на некорректное изображение.");
+                var image = archive.Entries.SingleOrDefault(e => Path.GetFileName(e.FullName).Equals(imageName, StringComparison.OrdinalIgnoreCase))
+                    ?? throw new InvalidDataException("Composer: изображение atlas отсутствует.");
+                imageBytes = ReadZipEntry(image);
+                ValidateComposerAtlas(root, imageBytes);
+            }
+
+            var atlasHash = Convert.ToHexStringLower(SHA256.HashData(imageBytes));
+            var manifestHash = Convert.ToHexStringLower(SHA256.HashData(atlasBytes));
+            var atlasAsset = new AssetRef { Id = receiptId + "-atlas", Uri = "assets/" + atlasHash + ".png", Sha256 = atlasHash, MediaType = "image/png" };
+            var manifestAsset = new AssetRef { Id = receiptId + "-manifest", Uri = "assets/" + manifestHash + ".json", Sha256 = manifestHash, MediaType = "application/json" };
+            var packageAsset = new AssetRef { Id = receiptId + "-package", Uri = "assets/" + packageHash + ".zip", Sha256 = packageHash, MediaType = "application/zip" };
+            var clips = ReadComposerClips(atlasBytes);
+            var first = ReadComposerFirstFrame(atlasBytes);
+            var receipt = new ComposerImportReceipt { Id = receiptId, SourceProjectId = sourceProjectId, SourceKind = sourceKind, SourceAssetId = sourceAssetId,
+                SourceRevision = sourceRevision, ImportRevision = (previous?.ImportRevision ?? 0) + 1, PackageSha256 = packageHash,
+                AtlasAssetId = atlasAsset.Id, ManifestAssetId = manifestAsset.Id, PackageAssetId = packageAsset.Id,
+                FirstFrameX = first.X, FirstFrameY = first.Y, FirstFrameWidth = first.Width, FirstFrameHeight = first.Height, PivotX = first.PivotX, PivotY = first.PivotY, Clips = clips };
+            var nextAssets = store.Project.Assets.Where(a => a.Id != atlasAsset.Id && a.Id != manifestAsset.Id && a.Id != packageAsset.Id).ToList();
+            nextAssets.AddRange([atlasAsset, manifestAsset, packageAsset]);
+            var next = store.Project with { Revision = checked(store.Project.Revision + 1), Assets = nextAssets,
+                ComposerImports = [.. store.Project.ComposerImports.Where(x => x.Id != receipt.Id), receipt] };
+            Validate(next);
+            foreach (var pair in new[] { (atlasAsset, imageBytes), (manifestAsset, atlasBytes), (packageAsset, bytes) })
+            {
+                var path = Path.Combine(DirectoryFor(projectId), pair.Item1.Uri);
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                if (!File.Exists(path)) AtomicJsonFile.WriteBytes(path, pair.Item2);
+                AtomicJsonFile.Write(Path.Combine(DirectoryFor(projectId), "assets", pair.Item1.Id + ".json"), ContractJson.Write(pair.Item1));
+            }
+            var undo = new List<ProjectDocument>(store.Undo) { store.Project };
+            store = store with { Project = next, Undo = undo, Redo = [] };
+            Persist(store);
+            return Snapshot(store);
+        }
+    }
+    private static byte[] ReadZipEntry(ZipArchiveEntry entry)
+    {
+        using var input = entry.Open(); using var output = new MemoryStream(); input.CopyTo(output); return output.ToArray();
+    }
+    private static void ValidateComposerAtlas(JsonElement root, byte[] png)
+    {
+        if (png.Length < 24 || !png.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 })) throw new InvalidDataException("Composer: atlas должен быть PNG.");
+        var width = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16, 4));
+        var height = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20, 4));
+        var size = root.GetProperty("meta").GetProperty("size");
+        if (width <= 0 || height <= 0 || size.GetProperty("w").GetInt32() != width || size.GetProperty("h").GetInt32() != height) throw new InvalidDataException("Composer: размер PNG не совпадает с manifest.");
+        var frames = root.GetProperty("frames");
+        if (frames.ValueKind != JsonValueKind.Object || frames.GetRawText().Length > 8_000_000) throw new InvalidDataException("Composer: некорректные кадры.");
+        foreach (var property in frames.EnumerateObject())
+        {
+            var frame = property.Value.GetProperty("frame");
+            var x = frame.GetProperty("x").GetInt32(); var y = frame.GetProperty("y").GetInt32();
+            var w = frame.GetProperty("w").GetInt32(); var h = frame.GetProperty("h").GetInt32();
+            if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > width || y + h > height) throw new InvalidDataException("Composer: кадр выходит за atlas.");
+        }
+    }
+    private static List<ComposerClip> ReadComposerClips(byte[] atlasBytes)
+    {
+        using var document = JsonDocument.Parse(atlasBytes);
+        var result = new List<ComposerClip>();
+        foreach (var property in document.RootElement.GetProperty("clipsMeta").EnumerateObject())
+        {
+            var clip = property.Value;
+            result.Add(new ComposerClip { Name = property.Name, Fps = clip.GetProperty("fps").GetDouble(), DurationMs = clip.GetProperty("durationMs").GetDouble(),
+                Loops = clip.GetProperty("loops").GetBoolean(), FrameCount = clip.GetProperty("frameCount").GetInt64() });
+        }
+        return result;
+    }
+    private static (long X, long Y, long Width, long Height, double PivotX, double PivotY) ReadComposerFirstFrame(byte[] atlasBytes)
+    {
+        using var document = JsonDocument.Parse(atlasBytes);
+        var first = document.RootElement.GetProperty("frames").EnumerateObject().First().Value;
+        var frame = first.GetProperty("frame"); var pivot = first.GetProperty("pivot");
+        return (frame.GetProperty("x").GetInt64(), frame.GetProperty("y").GetInt64(), frame.GetProperty("w").GetInt64(), frame.GetProperty("h").GetInt64(),
+            pivot.GetProperty("x").GetDouble(), pivot.GetProperty("y").GetDouble());
+    }
+    public static void Validate(ProjectDocument p)
+    {
+        ContractJson.Read<ProjectDocument>(ContractJson.Write(p));
+        ValidateTrusted(p);
+    }
+    // Commands are schema-validated at the boundary; the existing state was
+    // validated on load. Recheck references and semantic rules without parsing
+    // the entire unchanged sprite library on every placement.
+    private static void ValidateTrusted(ProjectDocument p)
+    {
+        if (p.Revision is < 0 or > 9007199254740991) throw new InvalidDataException("Недопустимая ревизия.");
+        if (string.IsNullOrWhiteSpace(p.Name)) throw new InvalidDataException("Введите название проекта.");
+        if (p.Chunks[0].SpaceId != p.Spaces[0].Id) throw new InvalidDataException("chunk.spaceId: отсутствует пространство.");
+        if (p.Spaces[0].ReferenceAssetId is { } id && !p.Assets.Any(a => a.Id == id)) throw new InvalidDataException("spaces[0].referenceAssetId: отсутствует ассет.");
+        foreach (var a in p.Assets)
+            if (a.Uri != "assets/" + a.Sha256 + AssetExtension(a.MediaType)) throw new InvalidDataException("Недопустимый путь ассета.");
+        if (p.Assets.Select(a => a.Id).Distinct().Count() != p.Assets.Count || p.Placements.Select(o => o.Id).Distinct().Count() != p.Placements.Count || p.TerrainStrokes.Select(o => o.Id).Distinct().Count() != p.TerrainStrokes.Count || p.Prefabs.Select(o => o.Id).Distinct().Count() != p.Prefabs.Count) throw new InvalidDataException("Повтор ID.");
+        foreach (var prefab in p.Prefabs)
+        {
+            ValidateGraphics(prefab.Components.Graphics, p, "Prefab");
+            ValidateLinks(prefab.Components.Links, p);
+        }
+        foreach (var placement in p.Placements)
+        {
+            if (placement.SpaceId != p.Spaces[0].Id || !p.Assets.Any(a => a.Id == placement.AssetId)) throw new InvalidDataException("Объект ссылается на отсутствующий ассет или пространство.");
+            if (placement.PrefabId is { } prefabId && !p.Prefabs.Any(item => item.Id == prefabId)) throw new InvalidDataException("Placement ссылается на отсутствующий prefab.");
+            ValidateGraphics(placement.Overrides?.Graphics, p, "Instance override");
+            ValidateLinks(placement.Overrides?.Links, p);
+        }
+        foreach (var import in p.ComposerImports)
+            if (!p.Assets.Any(a => a.Id == import.AtlasAssetId && a.MediaType == "image/png") || !p.Assets.Any(a => a.Id == import.ManifestAssetId && a.MediaType == "application/json") || !p.Assets.Any(a => a.Id == import.PackageAssetId && a.MediaType == "application/zip"))
+                throw new InvalidDataException("Composer import ссылается на отсутствующие ресурсы.");
+        foreach (var stroke in p.TerrainStrokes)
+            if (stroke.SpaceId != p.Spaces[0].Id) throw new InvalidDataException("Мазок поверхности ссылается на отсутствующее пространство.");
+        if (DefinitionIds(p).Distinct(StringComparer.Ordinal).Count() != DefinitionIds(p).Count()) throw new InvalidDataException("Повтор ID определений.");
+    }
+    private static void ValidateLinks(LinkComponent? links, ProjectDocument project)
+    {
+        if (!string.IsNullOrEmpty(links?.TargetPlacementId) && !project.Placements.Any(item => item.Id == links.TargetPlacementId))
+            throw new InvalidDataException("Компонент links ссылается на отсутствующий placement.");
+    }
+    private static void ValidateGraphics(GraphicsComponent? graphics, ProjectDocument project, string owner)
+    {
+        if (graphics is null) return;
+        if (!project.Assets.Any(a => a.Id == graphics.AssetId)) throw new InvalidDataException($"{owner} ссылается на отсутствующий graphics asset.");
+        if (string.IsNullOrEmpty(graphics.DefaultClip)) return;
+        var import = project.ComposerImports.SingleOrDefault(item => item.AtlasAssetId == graphics.AssetId);
+        if (import is null || !import.Clips.Any(clip => clip.Name == graphics.DefaultClip))
+            throw new InvalidDataException($"{owner}: клип '{graphics.DefaultClip}' отсутствует в выбранном ассете Asset Composer.");
+    }
+    private static string AssetExtension(string mediaType) => mediaType switch { "image/png" => ".png", "image/jpeg" => ".jpg", "application/json" => ".json", "application/zip" => ".zip", _ => throw new InvalidDataException("Неподдерживаемый тип ассета.") };
+}

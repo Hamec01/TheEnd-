@@ -1,0 +1,343 @@
+using System.IO;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Library;
+using XColor = Microsoft.Xna.Framework.Color;
+using XPoint = Microsoft.Xna.Framework.Vector2;
+using XRectangle = Microsoft.Xna.Framework.Rectangle;
+using Matrix = Microsoft.Xna.Framework.Matrix;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>
+/// Play mode: draws the live C# world and turns mouse/keyboard into player commands.
+/// The viewport never decides a hit; it only shows what <see cref="PackageSessions"/> reports.
+/// Controls (LoL-like): RMB move/attack/talk, hold Q/W/E/R to aim and release to cast, Z weapon, S stop.
+/// </summary>
+public sealed partial class NativeViewport
+{
+    private sealed record PlayAttachment(string SessionId, PackageSessions Sessions, ProjectDocument Project, ComposerPackLibrary? Library);
+    private PlayAttachment? play;
+    private double playViewMeters = 18;
+    private XPoint mouse;
+    private int? aimingSlot;
+    private readonly Dictionary<string, (Texture2D Texture, LibraryEntry Entry)> vfx = [];
+    private readonly HashSet<string> vfxLoading = [];
+    private readonly DateTime playStarted = DateTime.UtcNow;
+    public event Action<string>? PlayMessage;
+    public bool Playing => play is not null;
+
+    public void AttachPlay(string sessionId, PackageSessions sessions, ProjectDocument project, ComposerPackLibrary? library)
+    {
+        play = new(sessionId, sessions, project, library); aimingSlot = null; renderDirty = true;
+        if (child != IntPtr.Zero) SetFocus(child);
+    }
+    public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; }
+
+    private Matrix PlayCamera(int width, int height, ActorState hero)
+    {
+        var scale = (float)(height / playViewMeters);
+        return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)(width * .5 - hero.X * scale), (float)(height * .5 - hero.Z * scale), 0);
+    }
+
+    private void RenderPlay(int width, int height)
+    {
+        var attachment = play!;
+        GameWorldState? world;
+        try { world = attachment.Sessions.Frame(attachment.SessionId); }
+        catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
+        if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
+        var hero = world.Actors[0];
+        var camera = PlayCamera(width, height, hero);
+        var px = (float)(1 / camera.M11);
+        if (drawList is not null) EnsureTextures();
+        batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
+        var space = attachment.Project.Spaces[0];
+        batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero, new XPoint((float)space.Width, (float)space.Depth), SpriteEffects.None, 0);
+        if (drawList is not null)
+        {
+            DrawSprites(drawList.Sprites.Where(s => s.Layer < 0));
+            foreach (var stroke in drawList.TerrainStrokes) DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
+        }
+        if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
+        // Telegraphs under the actors: the player must see enemy attacks coming.
+        foreach (var actor in world.Actors.Where(a => a.Action == "windup")) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
+        foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
+        if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(new((float)ox, (float)oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
+        if (aimingSlot is { } slot && SkillFor(attachment.Project, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
+        // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses.
+        var actorPlacements = world.Actors.Select(a => a.PlacementId).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        var drawables = new List<(double Z, Action Draw)>();
+        if (drawList is not null)
+            foreach (var sprite in drawList.Sprites.Where(s => s.Layer >= 0 && !actorPlacements.Contains(s.Id) && s.Kind != "spawn"))
+                drawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height), () => DrawSprites([sprite])));
+        foreach (var actor in world.Actors) drawables.Add((actor.Z, () => DrawActor(actor, attachment.Project, px, actor.Id == hero.Id)));
+        foreach (var (_, draw) in drawables.OrderBy(d => d.Z)) draw();
+        foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
+        batch.End();
+    }
+
+    private static SkillDefinition? SkillFor(ProjectDocument project, int slot)
+    {
+        var hero = project.Gameplay is { } g ? project.Characters.FirstOrDefault(c => c.Id == g.PlayerCharacterId) : null;
+        return hero is not null && slot < hero.SkillIds.Count ? project.Skills.FirstOrDefault(s => s.Id == hero.SkillIds[slot]) : null;
+    }
+    private static XPoint ScreenToWorld(XPoint screen, Matrix camera) => XPoint.Transform(screen, Matrix.Invert(camera));
+
+    private void DrawActor(ActorState actor, ProjectDocument project, float px, bool isHero)
+    {
+        var position = new XPoint((float)actor.X, (float)actor.Z);
+        var placementSprite = actor.PlacementId is { } pid ? drawList?.Sprites.FirstOrDefault(s => s.Id == pid)
+            : drawList?.Sprites.FirstOrDefault(s => drawList.Placements.Any(p => p.Id == s.Id && p.Components.Links?.DefinitionId == actor.CharacterId));
+        var textureId = drawList?.ActorTextures.FirstOrDefault(t => t.CharacterId == actor.CharacterId)?.TextureId ?? placementSprite?.TextureId;
+        var dead = actor.Action == "dead";
+        var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
+        var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
+        var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
+        if (character?.MotionSet == "chibi-adult" && DrawMotion(actor, character, project, position)) height = 2.1f;
+        else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
+        {
+            var pivot = new XPoint((float)(placementSprite?.PivotX ?? .5), (float)(placementSprite?.PivotY ?? .92));
+            if (placementSprite is null) width = height * texture.Width / Math.Max(1, texture.Height);
+            batch!.Draw(texture, position, null, tint, dead ? MathHelper.PiOver2 * .9f : 0, new XPoint(pivot.X * texture.Width, pivot.Y * texture.Height),
+                new XPoint(width / texture.Width, height / texture.Height), actor.FacingX < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        }
+        else
+        {
+            // Token until the character has Composer art: team colour, facing wedge.
+            var color = actor.Team switch { "player" => new XColor(80, 160, 255), "hostile" => new XColor(220, 70, 70), "ally" => new XColor(90, 200, 120), _ => new XColor(220, 200, 120) };
+            if (dead) color = new XColor(90, 90, 90, 160);
+            batch!.Draw(circle!, position, null, color, 0, new XPoint(CircleSize / 2f), new XPoint(.9f / CircleSize), SpriteEffects.None, 0);
+            DrawLine(position, position + new XPoint((float)actor.FacingX, (float)actor.FacingZ) * .7f, Math.Max(px * 3, .08f), XColor.White);
+            height = 1.2f;
+        }
+        if (isHero) DrawRing(position, .55f, Math.Max(px * 2, .03f), new XColor(120, 200, 255, 200));
+        if (dead || actor.Team == "neutral" && actor.Hp >= actor.MaxHp) return;
+        var barWidth = 1.2f; var barTop = position + new XPoint(-barWidth / 2, -height - .35f); var barHeight = Math.Max(px * 5, .1f);
+        batch!.Draw(whitePixel!, barTop, null, new XColor(20, 20, 20, 200), 0, XPoint.Zero, new XPoint(barWidth, barHeight), SpriteEffects.None, 0);
+        var fill = (float)Math.Clamp(actor.Hp / actor.MaxHp, 0, 1);
+        batch.Draw(whitePixel!, barTop, null, actor.Team == "hostile" ? new XColor(220, 60, 60) : new XColor(90, 210, 110), 0, XPoint.Zero, new XPoint(barWidth * fill, barHeight), SpriteEffects.None, 0);
+    }
+
+    private readonly Dictionary<string, (string Clip, DateTime Started, double Hp, DateTime HitAt)> motionState = [];
+    /// <summary>Composer motion sheet chosen by C# state: idle / walk / attack / skill / hit / death.</summary>
+    private bool DrawMotion(ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
+    {
+        var now = DateTime.UtcNow;
+        var previous = motionState.TryGetValue(actor.Id, out var known) ? known : (Clip: "", Started: now, Hp: actor.Hp, HitAt: DateTime.MinValue);
+        var hitAt = actor.Hp < previous.Hp - .01 ? now : previous.HitAt;
+        var skillShape = actor.CastSkillId is { } skill ? project.Skills.FirstOrDefault(x => x.Id == skill)?.Shape : null;
+        var clip = actor.Action == "dead" ? "death"
+            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { "area" => "rally_shout", "cone" or "dash" => "slash_combo", null => "sword_attack", _ => "sword_attack" }
+            : (now - hitAt).TotalSeconds < .35 ? "hit"
+            : actor.Moving ? character.MoveSpeed >= 4.5 ? "run" : "walk" : "idle";
+        // Attacks restart with every new action ID so each swing plays from its first frame.
+        var key = clip + (clip is "sword_attack" or "slash_combo" or "rally_shout" ? ":" + actor.ActionId : "");
+        var started = previous.Clip == key ? previous.Started : now;
+        motionState[actor.Id] = (key, started, actor.Hp, hitAt);
+        // A clip still loading falls back to idle instead of flashing the placeholder token.
+        if ((LibraryTexture("chibi_" + clip) ?? LibraryTexture("chibi_idle")) is not { } sheet || !clipMeta.TryGetValue(sheet.Entry.Id, out var meta)) return false;
+        if (sheet.Entry.Id != "chibi_" + clip) { clip = "idle"; started = now; }
+        var entry = sheet.Entry; var frames = meta.Frames.Length;
+        var elapsed = (now - started).TotalSeconds * (entry.Fps ?? 24);
+        // Skill/attack clips are long; compress them to the gameplay action so the swing lands with the hit.
+        if (clip is "sword_attack" or "slash_combo" or "rally_shout") elapsed *= 1.6;
+        // Non-looping clips hold their last frame: a dead body stays on the ground.
+        var frame = entry.Loop == true ? (int)elapsed % frames : Math.Min(frames - 1, (int)elapsed);
+        var f = meta.Frames[frame];
+        var source = new XRectangle(f.X, f.Y, f.W, f.H);
+        var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
+        if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
+        // Metres per pixel from the clip's camera: the chibi is 2.22 m in every clip (world law).
+        var metresPerPixel = (float)(meta.CameraSize / meta.FrameWidth / TheEnd.Runtime.Library.WorldLaw.ComposerUnitsPerMetre);
+        var flip = actor.FacingX < 0;
+        var pivot = new XPoint(flip ? f.W - f.PivotX : f.PivotX, f.PivotY);
+        batch!.Draw(sheet.Texture, position, source, tint, 0, pivot, new XPoint(metresPerPixel), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        return true;
+    }
+
+    private void DrawTelegraph(ActorState actor, ProjectDocument project, bool isHero)
+    {
+        var origin = new XPoint((float)actor.X, (float)actor.Z);
+        var facing = new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ));
+        var color = isHero ? new XColor(110, 180, 255, 70) : new XColor(255, 50, 40, 150);
+        if (actor.CastSkillId is { } skillId && project.Skills.FirstOrDefault(s => s.Id == skillId) is { } skill)
+        {
+            switch (skill.Shape)
+            {
+                case "projectile" or "dash": DrawBeam(origin, facing, (float)skill.Range, (float)skill.Radius * 2, color); break;
+                case "cone": DrawFan(origin, facing, (float)skill.Range, (float)(skill.ArcDegrees ?? 90), color); break;
+                case "area":
+                    var target = new XPoint((float)(actor.CastX ?? actor.X), (float)(actor.CastZ ?? actor.Z));
+                    var delta = target - origin; if (delta.Length() > skill.Range) target = origin + Vector2.Normalize(delta) * (float)skill.Range;
+                    batch!.Draw(circle!, target, null, color, 0, new XPoint(CircleSize / 2f), new XPoint((float)skill.Radius * 2 / CircleSize), SpriteEffects.None, 0); break;
+            }
+            return;
+        }
+        var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
+        var weapon = isHero ? null : character?.WeaponItemId;
+        var attack = (weapon is null ? null : project.Items.FirstOrDefault(i => i.Id == weapon)?.Attack) ?? character?.Attack;
+        if (attack is not null) DrawFan(origin, facing, (float)attack.Range + .4f, (float)attack.ArcDegrees, color);
+    }
+    private void DrawAreaWarning(EffectState effect, ProjectDocument project, float px)
+    {
+        if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill) return;
+        var center = new XPoint((float)effect.X, (float)effect.Z);
+        var progress = (float)Math.Clamp(effect.Time / Math.Max(.001, skill.DelayMs / 1000), 0, 1);
+        DrawRing(center, (float)skill.Radius, Math.Max(px * 2, .04f), new XColor(255, 90, 60, 220));
+        batch!.Draw(circle!, center, null, new XColor(255, 80, 40, 110), 0, new XPoint(CircleSize / 2f), new XPoint((float)skill.Radius * 2 * progress / CircleSize), SpriteEffects.None, 0);
+    }
+    private void DrawAim(ActorState hero, SkillDefinition skill, XPoint target)
+    {
+        var origin = new XPoint((float)hero.X, (float)hero.Z); var delta = target - origin;
+        var facing = delta.LengthSquared() < 1e-6f ? new XPoint((float)hero.FacingX, (float)hero.FacingZ) : Vector2.Normalize(delta);
+        var color = new XColor(120, 200, 255, 70);
+        switch (skill.Shape)
+        {
+            case "area":
+                var point = delta.Length() > skill.Range ? origin + facing * (float)skill.Range : target;
+                DrawRing(origin, (float)skill.Range, .05f, new XColor(120, 200, 255, 90));
+                batch!.Draw(circle!, point, null, color, 0, new XPoint(CircleSize / 2f), new XPoint((float)skill.Radius * 2 / CircleSize), SpriteEffects.None, 0); break;
+            case "cone": DrawFan(origin, facing, (float)skill.Range, (float)(skill.ArcDegrees ?? 90), color); break;
+            default: DrawBeam(origin, facing, (float)skill.Range, (float)skill.Radius * 2, color); break;
+        }
+    }
+    private void DrawEffect(EffectState effect, ProjectDocument project)
+    {
+        if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill) return;
+        var entryId = effect.Kind == "impact" ? skill.ImpactVfxEntryId ?? skill.VfxEntryId : skill.VfxEntryId;
+        var center = new XPoint((float)effect.X, (float)effect.Z);
+        var angle = MathF.Atan2((float)effect.DirZ, (float)effect.DirX);
+        if (entryId is { Length: > 0 } && LibraryTexture(entryId) is { } sheet)
+        {
+            var frames = (int)(sheet.Entry.Frames ?? 1); var fps = sheet.Entry.Fps ?? 12;
+            var time = effect.Kind == "projectile" ? (DateTime.UtcNow - playStarted).TotalSeconds : effect.Time;
+            var frame = sheet.Entry.Loop == true ? (int)(time * fps) % frames : Math.Min(frames - 1, (int)(time * fps));
+            var w = sheet.Texture.Width / frames; var h = sheet.Texture.Height; var size = (float)sheet.Entry.WorldWidth;
+            batch!.Draw(sheet.Texture, center, new XRectangle(frame * w, 0, w, h), XColor.White, effect.Kind == "projectile" || skill.Shape is "cone" or "dash" ? angle : 0,
+                new XPoint(w / 2f, h / 2f), new XPoint(size / w), SpriteEffects.None, 0);
+            return;
+        }
+        // No art assigned yet: a plain glowing marker keeps the effect readable.
+        var fade = effect.Kind == "impact" ? 1 - (float)Math.Min(1, effect.Time / .45) : 1;
+        batch!.Draw(circle!, center, null, new XColor(255, 170, 60) * fade, 0, new XPoint(CircleSize / 2f), new XPoint((float)Math.Max(.3, skill.Radius) * 2 / CircleSize), SpriteEffects.None, 0);
+    }
+    private (Texture2D Texture, LibraryEntry Entry)? LibraryTexture(string entryId)
+    {
+        if (vfx.TryGetValue(entryId, out var ready)) return ready;
+        if (play?.Library is not { } library || !vfxLoading.Add(entryId)) return null;
+        _ = LoadLibraryTexture(library, entryId);
+        return null;
+    }
+    private sealed record ClipFrame(int X, int Y, int W, int H, float PivotX, float PivotY);
+    private sealed record ClipMeta(double CameraSize, double FrameWidth, ClipFrame[] Frames);
+    private readonly Dictionary<string, ClipMeta> clipMeta = [];
+    private async Task LoadLibraryTexture(ComposerPackLibrary library, string entryId)
+    {
+        try
+        {
+            var source = library.Find(entryId);
+            if (source.Entry.Group == "chibi-motion")
+            {
+                // Composer clip metadata: camera size and per-frame rectangles/root pivots.
+                using var json = System.Text.Json.JsonDocument.Parse(await File.ReadAllTextAsync(Path.ChangeExtension(source.File, ".json")));
+                var root = json.RootElement;
+                clipMeta[entryId] = new(root.GetProperty("camera").GetProperty("size").GetDouble(), root.GetProperty("frameWidth").GetDouble(),
+                    root.GetProperty("frames").EnumerateArray().Select(f => new ClipFrame(f.GetProperty("x").GetInt32(), f.GetProperty("y").GetInt32(), f.GetProperty("w").GetInt32(), f.GetProperty("h").GetInt32(),
+                        (float)f.GetProperty("rootPivot").GetProperty("x").GetDouble(), (float)f.GetProperty("rootPivot").GetProperty("y").GetDouble())).ToArray());
+            }
+            var png = await stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, 4096);
+            if (device is null || device.IsDisposed) return;
+            using var bytes = new MemoryStream(png);
+            vfx[entryId] = (Texture2D.FromStream(device, bytes), source.Entry);
+        }
+        catch (Exception error) when (error is IOException or KeyNotFoundException or InvalidDataException or InvalidOperationException or NotSupportedException or System.Text.Json.JsonException) { }
+    }
+
+    private void DrawFan(XPoint origin, XPoint facing, float range, float arcDegrees, XColor color)
+    {
+        var center = MathF.Atan2(facing.Y, facing.X); var half = MathHelper.ToRadians(Math.Min(360, arcDegrees)) / 2;
+        var steps = Math.Max(6, (int)(arcDegrees / 4));
+        for (var i = 0; i <= steps; i++)
+        {
+            var a = center - half + 2 * half * i / steps;
+            DrawLine(origin, origin + new XPoint(MathF.Cos(a), MathF.Sin(a)) * range, range * MathF.Sin(half / steps) * 2.2f + .02f, color * .5f);
+        }
+        // Readable border: the edge the player must step past to dodge.
+        var edge = new XColor(color.R, color.G, color.B, (byte)230);
+        DrawLine(origin, origin + new XPoint(MathF.Cos(center - half), MathF.Sin(center - half)) * range, .06f, edge);
+        DrawLine(origin, origin + new XPoint(MathF.Cos(center + half), MathF.Sin(center + half)) * range, .06f, edge);
+        for (var i = 0; i < steps; i++)
+        {
+            float a = center - half + 2 * half * i / steps, b = center - half + 2 * half * (i + 1) / steps;
+            DrawLine(origin + new XPoint(MathF.Cos(a), MathF.Sin(a)) * range, origin + new XPoint(MathF.Cos(b), MathF.Sin(b)) * range, .06f, edge);
+        }
+    }
+    private void DrawBeam(XPoint origin, XPoint facing, float range, float width, XColor color) =>
+        DrawLine(origin, origin + facing * range, Math.Max(.1f, width), color);
+    private void DrawRing(XPoint center, float radius, float thickness, XColor color)
+    {
+        const int segments = 48;
+        for (var i = 0; i < segments; i++)
+        {
+            float a = MathF.Tau * i / segments, b = MathF.Tau * (i + 1) / segments;
+            DrawLine(center + new XPoint(MathF.Cos(a), MathF.Sin(a)) * radius, center + new XPoint(MathF.Cos(b), MathF.Sin(b)) * radius, thickness, color);
+        }
+    }
+
+    /// <summary>Play input. Returns true when the message was consumed.</summary>
+    private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point)
+    {
+        var attachment = play!;
+        const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101;
+        if (msg == WM_MOUSEMOVE) { mouse = point; return false; }
+        if (msg is WM_LBUTTONDOWN) { SetFocus(hwnd); mouse = point; return true; }
+        if (msg is not (WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
+        GameWorldState? world;
+        try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
+        if (world is null || !GetClientRect(hwnd, out var rect)) return true;
+        var camera = PlayCamera(rect.Right, rect.Bottom, world.Actors[0]);
+        void Send(PlayerInput input)
+        {
+            try { attachment.Sessions.Input(attachment.SessionId, input); }
+            catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { PlayMessage?.Invoke(error.Message); }
+        }
+        var space = attachment.Project.Spaces[0];
+        XPoint Clamp(XPoint p) => new(Math.Clamp(p.X, 0, (float)space.Width), Math.Clamp(p.Y, 0, (float)space.Depth));
+        if (msg == WM_RBUTTONDOWN)
+        {
+            SetFocus(hwnd); mouse = point; aimingSlot = null;
+            var target = Clamp(ScreenToWorld(point, camera));
+            var hero = world.Actors[0];
+            var actor = world.Actors.Skip(1).Where(a => a.Action != "dead" && XPoint.Distance(new((float)a.X, (float)a.Z - .8f), target) < 1.0f)
+                .OrderBy(a => XPoint.Distance(new((float)a.X, (float)a.Z), target)).FirstOrDefault();
+            if (actor is not null) { Send(new() { Type = actor.Team == "hostile" ? "attack" : "interact", TargetId = actor.Id }); return true; }
+            var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
+                .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))
+                .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();
+            if (placement is not null) { Send(new() { Type = "interact", TargetId = placement.Id }); return true; }
+            Send(new() { Type = "moveTo", X = target.X, Z = target.Y });
+            return true;
+        }
+        var key = (int)wParam.ToInt64();
+        var slot = key switch { 0x51 => 0, 0x57 => 1, 0x45 => 2, 0x52 => 3, _ => -1 }; // Q W E R
+        if (msg == WM_KEYDOWN)
+        {
+            if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
+            if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z
+            if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
+            if (key == 0x1B) { aimingSlot = null; return true; }                         // Esc
+            return false;
+        }
+        if (slot >= 0 && aimingSlot == slot && SkillFor(attachment.Project, slot) is { } skill)
+        {
+            aimingSlot = null;
+            var aim = Clamp(ScreenToWorld(mouse, camera));
+            Send(new() { Type = "cast", SkillId = skill.Id, X = aim.X, Z = aim.Y });
+            return true;
+        }
+        return false;
+    }
+}

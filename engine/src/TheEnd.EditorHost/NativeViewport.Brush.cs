@@ -1,0 +1,143 @@
+using System.IO;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using XColor = Microsoft.Xna.Framework.Color;
+using XPoint = Microsoft.Xna.Framework.Vector2;
+using Matrix = Microsoft.Xna.Framework.Matrix;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>One asset the brush can paint (several = random mix, e.g. a forest of oak, pine and birch).</summary>
+public sealed record BrushItem(string PrefabId, string AssetId, string Name, string Kind, double Width, double Height);
+/// <summary>Scatter settings. Spacing 0 = by object size.</summary>
+public sealed record BrushSettings(double Spacing, double ScatterRadius, double ScaleJitter, bool RandomMirror, double RotationJitter);
+public sealed record BrushStamp(BrushItem Item, double X, double Z, double Scale, bool FlipX, double Rotation);
+
+/// <summary>
+/// Placement brush: click places one, Alt+drag paints along the mouse, right click / Esc drops the brush.
+/// The viewport only proposes stamps; the shell turns them into one editor command (one Undo).
+/// </summary>
+public sealed partial class NativeViewport
+{
+    private IReadOnlyList<BrushItem>? brush;
+    private BrushSettings brushSettings = new(0, 0, .15, true, 0);
+    private readonly List<BrushStamp> pendingStamps = [];
+    private bool scattering;
+    private XPoint brushCursor;
+    private bool brushCursorInside;
+    private readonly Random brushRandom = new();
+    private readonly Dictionary<string, Texture2D> ghostTextures = [];
+    private readonly HashSet<string> ghostLoading = [];
+    private bool spaceHeld;
+    private string gizmo = "move";
+    public event Action<IReadOnlyList<BrushStamp>>? BrushStamped;
+    public event Action? BrushCancelled;
+    /// <summary>Keys pressed while the map has focus (virtual key, ctrl, shift). The shell maps them to commands.</summary>
+    public event Action<int, bool, bool>? KeyPressed;
+    public bool HasBrush => brush is not null;
+    public string Gizmo => gizmo;
+
+    public void SetBrush(IReadOnlyList<BrushItem>? items, BrushSettings? settings = null)
+    {
+        brush = items is { Count: > 0 } ? items : null; if (settings is not null) brushSettings = settings;
+        pendingStamps.Clear(); scattering = false; activeTool = "select"; objectTransform = null; renderDirty = true;
+        if (brush is not null && child != IntPtr.Zero) SetFocus(child);
+    }
+    public void SetBrushSettings(BrushSettings settings) { brushSettings = settings; renderDirty = true; }
+    public void SetGizmo(string mode) { gizmo = mode is "rotate" or "scale" ? mode : "move"; renderDirty = true; }
+
+    private BrushStamp NextStamp(XPoint at)
+    {
+        var item = brush![brush.Count == 1 ? 0 : brushRandom.Next(brush.Count)];
+        var radius = brushSettings.ScatterRadius;
+        var offset = radius > 0 ? new XPoint((float)((brushRandom.NextDouble() * 2 - 1) * radius), (float)((brushRandom.NextDouble() * 2 - 1) * radius)) : XPoint.Zero;
+        var scale = 1 + (brushRandom.NextDouble() * 2 - 1) * brushSettings.ScaleJitter;
+        var rotation = (brushRandom.NextDouble() * 2 - 1) * brushSettings.RotationJitter;
+        var p = at + offset;
+        p.X = Math.Clamp(p.X, 0, (float)(drawList?.Width ?? p.X)); p.Y = Math.Clamp(p.Y, 0, (float)(drawList?.Depth ?? p.Y));
+        return new(item, p.X, p.Y, Math.Max(.05, scale), brushSettings.RandomMirror && brushRandom.Next(2) == 1, rotation);
+    }
+    private double Spacing(BrushStamp last) => brushSettings.Spacing > 0 ? brushSettings.Spacing : Math.Max(.3, last.Item.Width * last.Scale * .8);
+
+    /// <summary>Brush mouse handling in authoring mode. Returns true when consumed.</summary>
+    private bool BrushInput(IntPtr hwnd, int msg, XPoint world)
+    {
+        if (brush is null) return false;
+        const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204;
+        switch (msg)
+        {
+            case WM_MOUSEMOVE:
+                brushCursor = world; brushCursorInside = true;
+                if (scattering && pendingStamps.Count > 0)
+                {
+                    var last = pendingStamps[^1];
+                    if (XPoint.Distance(new((float)last.X, (float)last.Z), world) >= Spacing(last)) pendingStamps.Add(NextStamp(world));
+                }
+                renderDirty = true; return false;
+            case WM_LBUTTONDOWN:
+                SetFocus(hwnd);
+                var stamp = NextStamp(world);
+                if ((GetKeyState(0x12) & 0x8000) != 0) { scattering = true; pendingStamps.Clear(); pendingStamps.Add(stamp); SetCapture(hwnd); }
+                // A plain click is exact: under the cursor, lawful size, no mirror or tilt. Variety is for Alt+drag painting.
+                else BrushStamped?.Invoke([stamp with { X = world.X, Z = world.Y, Scale = 1, FlipX = false, Rotation = 0 }]);
+                renderDirty = true; return true;
+            case WM_LBUTTONUP when scattering:
+                scattering = false; ReleaseCapture();
+                var stroke = pendingStamps.ToList(); pendingStamps.Clear();
+                if (stroke.Count > 0) BrushStamped?.Invoke(stroke);
+                renderDirty = true; return true;
+            case WM_RBUTTONDOWN:
+                SetBrush(null); BrushCancelled?.Invoke(); return true;
+        }
+        return false;
+    }
+
+    private void DrawBrush(float px)
+    {
+        if (brush is null) return;
+        foreach (var stamp in pendingStamps) DrawGhost(stamp, .75f);
+        if (!brushCursorInside) return;
+        if (!scattering) DrawGhost(new(brush[0], brushCursor.X, brushCursor.Y, 1, false, 0), .5f);
+        if (brushSettings.ScatterRadius > 0) DrawCircleOutline(brushCursor, (float)brushSettings.ScatterRadius, Math.Max(px * 1.5f, .02f), new XColor(120, 200, 255, 180));
+        DrawCircleOutline(brushCursor, Math.Max(px * 4, .08f), Math.Max(px * 1.5f, .02f), new XColor(255, 255, 255, 200));
+    }
+    private void DrawGhost(BrushStamp stamp, float alpha)
+    {
+        var width = (float)(stamp.Item.Width * stamp.Scale); var height = (float)(stamp.Item.Height * stamp.Scale);
+        var center = new XPoint((float)stamp.X, (float)stamp.Z);
+        if (GhostTexture(stamp.Item.AssetId) is { } texture)
+            batch!.Draw(texture, center, null, XColor.White * alpha, MathHelper.ToRadians((float)stamp.Rotation), new XPoint(texture.Width / 2f, texture.Height / 2f),
+                new XPoint(width / texture.Width, height / texture.Height), stamp.FlipX ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        else batch!.Draw(whitePixel!, center, null, new XColor(120, 200, 255) * (alpha * .4f), 0, new XPoint(.5f), new XPoint(width, height), SpriteEffects.None, 0);
+    }
+    private Texture2D? GhostTexture(string assetId)
+    {
+        if (ghostTextures.TryGetValue(assetId, out var ready)) return ready;
+        if (textures.TryGetValue(assetId, out var placed) && stillTextures.Contains(assetId)) return placed;
+        if (projectDirectory is null || !ghostLoading.Add(assetId)) return null;
+        _ = LoadGhost(assetId, projectDirectory);
+        return null;
+    }
+    private async Task LoadGhost(string assetId, string directory)
+    {
+        try
+        {
+            var metadata = TheEnd.Runtime.Foundation.ContractJson.Read<TheEnd.Contracts.Foundation.AssetRef>(await File.ReadAllTextAsync(Path.Combine(directory, "assets", assetId + ".json")));
+            var png = await stills.StillAsync(Path.Combine(directory, metadata.Uri), 0, 0, 1_000_000, 1_000_000, 512);
+            if (device is null || device.IsDisposed) return;
+            using var bytes = new MemoryStream(png);
+            ghostTextures[assetId] = Texture2D.FromStream(device, bytes); renderDirty = true;
+        }
+        catch (Exception error) when (error is IOException or InvalidDataException or InvalidOperationException or ArgumentException or NotSupportedException) { }
+    }
+    private void DrawCircleOutline(XPoint center, float radius, float thickness, XColor color)
+    {
+        const int segments = 40;
+        for (var i = 0; i < segments; i++)
+        {
+            float a = MathF.Tau * i / segments, b = MathF.Tau * (i + 1) / segments;
+            DrawLine(center + new XPoint(MathF.Cos(a), MathF.Sin(a)) * radius, center + new XPoint(MathF.Cos(b), MathF.Sin(b)) * radius, thickness, color);
+        }
+    }
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern short GetKeyState(int key);
+}

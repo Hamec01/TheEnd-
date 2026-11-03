@@ -1,0 +1,31 @@
+{
+  "description": "Unmodified Composer source PNGs with SHA256",
+  "hashes": {
+    "terrain-pack-v1/ground.png": "f6d5afdbefa4af4ba1fac8dc179e217064cfbfac7321206248fd551d19ad5ebb",
+    "terrain-pack-v1/shores.png": "4b8ae6f3d8f924dec9e44d4135e2578bc33a09c3b29b61b128c71dd8268762a3",
+    "terrain-pack-v1/rivers.png": "9e2fd867611de7995c46cc9e6d0471ddf9466df455a97166fc5b5782edc19cdc",
+    "terrain-pack-v1/relief-padded.png": "92bb1eb4432f8314e4859c53d8394d5e991335616dee9d2b449b676860b57b0c",
+    "terrain-pack-v1/manifest.json": "7ce9f4c6533e0f46c8f2278690110890d2fa105eb0a2567da509f64fcf7ff0d2",
+    "composer-trees-v1/oak.png": "e1ef0ac417aaf31aa991d94f33235ac614ec247239da24fa4468f4a9a0214fdd",
+    "composer-trees-v1/pine.png": "da212b074c56d39dc78cc94c37c762067c41b4dc8c00009150829722b0c96748",
+    "composer-trees-v1/birch.png": "71c401cdf68c2d70ef207eb18bce1bfb0961049972df1138f1317988aa1ad9d3",
+    "planetki/terrain/base/cobblestone.png": "c51171bbf86268a45cf1f3554d6c6f245ffcbd621612f3c05cc3a472097056aa",
+    "planetki/terrain/base/dirt.png": "8312558f6ddd8ca4efa940981d72205ca169b2795023125af4adababe428c1cf",
+    "planetki/terrain/base/dirt_alt.png": "8759737edb36cb2aac2511e2f8f51d232c1d074d6f80436acf4b63c7921eb34f",
+    "planetki/terrain/base/farm_crops.png": "33bbf2a2e764ca387797367f8fbae692b1248cd36496dbbcfe13f34bdb68b436",
+    "planetki/terrain/base/farm_plowed.png": "a3e0b0844da4eae2c04533cbe6b1028446f3d9b4ffc36bbf68fa96f223f8541b",
+    "planetki/terrain/base/farm_wheat.png": "364d198ec9ccb37ec0db888b02a2c019512d9d8cb83428d2c8b2f575ff513f88",
+    "planetki/terrain/base/meadow.png": "60ce6769104ffc1f1575fa0199fbfaff5df2ae9e239dc2535df8d4390e1e32f2",
+    "planetki/terrain/base/mountains.png": "e411160bed844704bb9dcff778338126feeb42be52c6ce41ecca4f8d108e5469",
+    "planetki/terrain/base/plains.png": "3ddd2a30fed35e00fbeff5b76ed2f8df7fd9d3c12340a5443e776b912e6218f4",
+    "planetki/terrain/base/sand.png": "d93af16d23f8a782735910cb5c7a4e8339a0203287e0caac8bc5bb20ab879a1e",
+    "planetki/terrain/base/sand_alt.png": "363bed4b762c36fef5f9ef4e0f11b1b028824a3924c39717681ed5a5de9144e3",
+    "planetki/terrain/base/savanna.png": "9b3a1ff5b1536599ba5407110c322256118037ec43ba8daccae334343475081e",
+    "planetki/terrain/base/snow.png": "ead59d8521424c50e38d56dcf72669d1737c6596c48e1edbf9b8b7c73dcad50d",
+    "planetki/terrain/base/snow_peaks.png": "58c29285439f84b78a560c6432ff5624392b30ad3db18c84d431ca0080a51a9c",
+    "planetki/terrain/base/stone.png": "92d878210d7e1d3cda181714fc2ea0e7d1d9dcf32bfeadee0651397952532d2b",
+    "planetki/terrain/base/swamp.png": "2d24114b4ae26fd221e63e0b7ee9a0bb36a8c3190c8de1467400d2817af0d746",
+    "planetki/terrain/base/water_deep.png": "0add675ec1562e7763119f374c74da29c4553d8307b26c247a98c2fced913a61",
+    "planetki/terrain/base/water_shallow.png": "624c6e5078ad07390a57cbb624088761cd093c0d45c309a2d6c2506084114528"
+  }
+}

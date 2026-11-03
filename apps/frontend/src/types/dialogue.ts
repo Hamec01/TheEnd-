@@ -73,6 +73,7 @@ export interface DialogueCondition {
   type:
     | 'quest_not_started'
     | 'quest_active'
+    | 'quest_ready'
     | 'quest_completed'
     | 'quest_failed'
     | 'objective_completed'

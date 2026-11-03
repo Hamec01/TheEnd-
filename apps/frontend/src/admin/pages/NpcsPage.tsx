@@ -1,3 +1,4 @@
+import { NpcWorldBehaviorEditor } from '../components/NpcWorldBehaviorEditor';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { AdminSaveStatus } from '../AdminSaveStatus';
 import { AdminAudioField } from '../AdminAudioField';
@@ -869,6 +870,14 @@ export function NpcsPage() {
         {activeTab === 'images' ? (
           <>
             <section className="card admin-inline-image-field">
+              <h3>Спрайт открытого мира · чиби</h3>
+              <p>Прозрачные PNG/WebP из Asset Composer. Имя, описание и эти спрайты используются привязанным NPC в новой карте при запуске.</p>
+              <label>Спрайт RIGHT<input value={draft.worldSpriteRightUrl ?? ''} placeholder="/assets/village-characters-v1/blacksmith-right.png" onChange={e => patch({ worldSpriteRightUrl: e.target.value })} /></label>
+              <label>Спрайт LEFT<input value={draft.worldSpriteLeftUrl ?? ''} placeholder="/assets/village-characters-v1/blacksmith-left.png" onChange={e => patch({ worldSpriteLeftUrl: e.target.value })} /></label>
+              <div style={{ display: 'flex', gap: 12 }}>{[draft.worldSpriteRightUrl, draft.worldSpriteLeftUrl].map((url, i) => url ? <img key={i} src={url} alt={i ? 'Спрайт LEFT' : 'Спрайт RIGHT'} width={128} height={128} style={{ objectFit: 'contain', background: '#26302e' }} /> : null)}</div>
+              <small>Сейчас подключены статические позы. Спрайт не задаёт боевые характеристики или коллизии.</small>
+            </section>
+            <section className="card admin-inline-image-field">
               <div className="admin-inline-image-field-head">
                 <AdminFieldLabel
                   label="Пакетная загрузка изображений NPC"
@@ -1258,6 +1267,7 @@ export function NpcsPage() {
 
         {activeTab === 'behavior' ? (
           <>
+            <NpcWorldBehaviorEditor npc={draft} onChange={patch} />
             <div className="admin-form-grid">
               <label><AdminFieldLabel label="Movement radius" hint="Радиус перемещения NPC." /><input type="number" value={draft.behavior?.movementRadius ?? ''} onChange={(event) => patch({ behavior: { ...(draft.behavior ?? {}), movementRadius: event.target.value ? Number(event.target.value) : undefined } })} /></label>
               <label><AdminFieldLabel label="Interaction radius" hint="Радиус взаимодействия игрока." /><input type="number" value={draft.behavior?.interactionRadius ?? ''} onChange={(event) => patch({ behavior: { ...(draft.behavior ?? {}), interactionRadius: event.target.value ? Number(event.target.value) : undefined } })} /></label>

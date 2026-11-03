@@ -146,6 +146,7 @@ export interface WorldMapCanvasHandle {
 
 export interface WorldMapCanvasProps {
   mode: 'play' | 'editor';
+  readOnly?: boolean;
   gameplayPaused?: boolean;
   playerStartPosition?: { x: number; y: number };
   playerAvatarUrl?: string | null;
@@ -372,6 +373,7 @@ function drawZoneHandles(ctx: CanvasRenderingContext2D, zone: WorldMapZone, view
 export const WorldMapCanvas = forwardRef<WorldMapCanvasHandle, WorldMapCanvasProps>(function WorldMapCanvas(props, ref) {
   const {
     mode,
+    readOnly = false,
     gameplayPaused = false,
     playerStartPosition,
     playerAvatarUrl = null,
@@ -765,6 +767,13 @@ export const WorldMapCanvas = forwardRef<WorldMapCanvasHandle, WorldMapCanvasPro
     }
 
     const handleKeyDown = async (event: KeyboardEvent) => {
+      if (readOnly) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+          event.preventDefault();
+          onSaveShortcut?.();
+        }
+        return;
+      }
       const isTyping = isTextEditingTarget(event.target);
       if (isTyping && !(event.ctrlKey || event.metaKey)) {
         return;
@@ -863,6 +872,7 @@ export const WorldMapCanvas = forwardRef<WorldMapCanvasHandle, WorldMapCanvasPro
     cursorPoint,
     focusZoneInView,
     mode,
+    readOnly,
     onConfirmDraft,
     onCopyJson,
     onDeleteZone,
@@ -1168,6 +1178,7 @@ export const WorldMapCanvas = forwardRef<WorldMapCanvasHandle, WorldMapCanvasPro
 
   function handleMouseDown(event: ReactMouseEvent<HTMLCanvasElement>) {
     if (mode === 'editor') {
+      if (readOnly) return;
       handleEditorMouseDown(event);
       return;
     }
@@ -1225,6 +1236,7 @@ export const WorldMapCanvas = forwardRef<WorldMapCanvasHandle, WorldMapCanvasPro
   }
 
   function handleMouseMove(event: ReactMouseEvent<HTMLCanvasElement>) {
+    if (mode === 'editor' && readOnly) return;
     const [canvasX, canvasY] = getCanvasPoint(event);
     const point = getNormalizedPoint(event);
     setCursorPoint(point);

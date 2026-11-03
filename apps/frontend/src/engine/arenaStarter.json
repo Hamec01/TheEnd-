@@ -1,0 +1,339 @@
+{
+  "skills": [
+    {
+      "id": "skill_cleave",
+      "name": "Рассекающий удар",
+      "description": "Широкий удар перед собой.",
+      "shape": "cone",
+      "damage": 22,
+      "range": 2.6,
+      "radius": 1,
+      "arcDegrees": 120,
+      "speed": 1,
+      "windupMs": 120,
+      "delayMs": 0,
+      "cooldownMs": 2500,
+      "vfxEntryId": "vfx_slash",
+      "impactVfxEntryId": "vfx_slash"
+    },
+    {
+      "id": "skill_fire_bolt",
+      "name": "Огненная стрела",
+      "description": "Скиллшот: летит по прямой и взрывается на первой цели.",
+      "shape": "projectile",
+      "damage": 28,
+      "range": 11,
+      "radius": 0.35,
+      "speed": 16,
+      "windupMs": 150,
+      "delayMs": 0,
+      "cooldownMs": 3500,
+      "vfxEntryId": "vfx_fire_bolt",
+      "impactVfxEntryId": "vfx_fire_impact"
+    },
+    {
+      "id": "skill_dash",
+      "name": "Рывок",
+      "description": "Рывок в сторону курсора, задевает врагов на пути.",
+      "shape": "dash",
+      "damage": 12,
+      "range": 6,
+      "radius": 0.9,
+      "speed": 1,
+      "windupMs": 0,
+      "delayMs": 0,
+      "cooldownMs": 6000,
+      "vfxEntryId": "vfx_dash",
+      "impactVfxEntryId": "vfx_dash"
+    },
+    {
+      "id": "skill_earth_rift",
+      "name": "Разлом",
+      "description": "Через 0.7 с земля под областью раскалывается.",
+      "shape": "area",
+      "damage": 38,
+      "range": 8,
+      "radius": 2,
+      "speed": 1,
+      "windupMs": 200,
+      "delayMs": 700,
+      "cooldownMs": 7000,
+      "vfxEntryId": "vfx_quake",
+      "impactVfxEntryId": "vfx_quake"
+    },
+    {
+      "id": "skill_shaman_rift",
+      "name": "Проклятая земля",
+      "description": "Вражеская зона с задержкой — уходите из красного круга.",
+      "shape": "area",
+      "damage": 18,
+      "range": 9,
+      "radius": 1.6,
+      "speed": 1,
+      "windupMs": 300,
+      "delayMs": 900,
+      "cooldownMs": 5500,
+      "vfxEntryId": "vfx_quake",
+      "impactVfxEntryId": "vfx_quake"
+    },
+    {
+      "id": "skill_champion_slam",
+      "name": "Удар чемпиона",
+      "description": "Медленный, но тяжёлый конус.",
+      "shape": "cone",
+      "damage": 26,
+      "range": 3.2,
+      "radius": 1,
+      "arcDegrees": 100,
+      "speed": 1,
+      "windupMs": 650,
+      "delayMs": 0,
+      "cooldownMs": 5000,
+      "vfxEntryId": "vfx_slash",
+      "impactVfxEntryId": "vfx_slash"
+    }
+  ],
+  "items": [
+    {
+      "id": "item_training_sword",
+      "name": "Учебный меч",
+      "kind": "weapon",
+      "price": 10,
+      "description": "Затупленный, но надёжный.",
+      "attack": {
+        "damage": 14,
+        "range": 1.6,
+        "arcDegrees": 100,
+        "windupMs": 120,
+        "activeMs": 120,
+        "recoveryMs": 260
+      }
+    },
+    {
+      "id": "item_arena_blade",
+      "name": "Клинок арены",
+      "kind": "weapon",
+      "price": 120,
+      "description": "Награда победителю арены.",
+      "attack": {
+        "damage": 22,
+        "range": 1.8,
+        "arcDegrees": 110,
+        "windupMs": 110,
+        "activeMs": 120,
+        "recoveryMs": 240
+      }
+    },
+    {
+      "id": "item_leather_jerkin",
+      "name": "Кожаная куртка",
+      "kind": "armor",
+      "price": 40,
+      "armor": 15
+    },
+    {
+      "id": "item_health_potion",
+      "name": "Зелье здоровья",
+      "kind": "consumable",
+      "price": 15,
+      "heal": 45
+    },
+    {
+      "id": "item_bandit_token",
+      "name": "Жетон разбойника",
+      "kind": "quest",
+      "price": 0,
+      "description": "Доказательство победы."
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_hero",
+      "name": "Герой",
+      "role": "player",
+      "maxHp": 120,
+      "armor": 5,
+      "moveSpeed": 5,
+      "aggroRadius": 0,
+      "rewardGold": 0,
+      "rewardXp": 0,
+      "attack": {
+        "damage": 8,
+        "range": 1.3,
+        "arcDegrees": 90,
+        "windupMs": 150,
+        "activeMs": 120,
+        "recoveryMs": 250
+      },
+      "skillIds": [
+        "skill_cleave",
+        "skill_fire_bolt",
+        "skill_dash",
+        "skill_earth_rift"
+      ],
+      "motionSet": "chibi-adult"
+    },
+    {
+      "id": "char_arena_master",
+      "name": "Мастер арены",
+      "role": "neutral",
+      "maxHp": 200,
+      "armor": 30,
+      "moveSpeed": 2,
+      "aggroRadius": 0,
+      "rewardGold": 0,
+      "rewardXp": 0,
+      "attack": {
+        "damage": 10,
+        "range": 1.4,
+        "arcDegrees": 90,
+        "windupMs": 300,
+        "activeMs": 120,
+        "recoveryMs": 300
+      },
+      "dialogue": "Песок помнит каждого бойца. Возвращайся, когда будешь готов.",
+      "motionSet": "chibi-adult",
+      "tint": "#d9c6a0"
+    },
+    {
+      "id": "char_bandit",
+      "name": "Разбойник",
+      "role": "hostile",
+      "maxHp": 45,
+      "armor": 0,
+      "moveSpeed": 3,
+      "aggroRadius": 7,
+      "rewardGold": 4,
+      "rewardXp": 6,
+      "attack": {
+        "damage": 9,
+        "range": 1.4,
+        "arcDegrees": 80,
+        "windupMs": 550,
+        "activeMs": 110,
+        "recoveryMs": 450
+      },
+      "lootItemIds": [
+        "item_bandit_token"
+      ],
+      "motionSet": "chibi-adult",
+      "tint": "#d08a6a"
+    },
+    {
+      "id": "char_shaman",
+      "name": "Шаман",
+      "role": "hostile",
+      "maxHp": 35,
+      "armor": 0,
+      "moveSpeed": 2.4,
+      "aggroRadius": 10,
+      "rewardGold": 6,
+      "rewardXp": 9,
+      "attack": {
+        "damage": 6,
+        "range": 1.3,
+        "arcDegrees": 80,
+        "windupMs": 600,
+        "activeMs": 110,
+        "recoveryMs": 500
+      },
+      "skillIds": [
+        "skill_shaman_rift"
+      ],
+      "motionSet": "chibi-adult",
+      "tint": "#8fb3ec"
+    },
+    {
+      "id": "char_champion",
+      "name": "Чемпион арены",
+      "role": "hostile",
+      "maxHp": 170,
+      "armor": 20,
+      "moveSpeed": 2.6,
+      "aggroRadius": 12,
+      "rewardGold": 30,
+      "rewardXp": 40,
+      "attack": {
+        "damage": 16,
+        "range": 1.7,
+        "arcDegrees": 100,
+        "windupMs": 700,
+        "activeMs": 130,
+        "recoveryMs": 550
+      },
+      "skillIds": [
+        "skill_champion_slam"
+      ],
+      "motionSet": "chibi-adult",
+      "tint": "#e06b55"
+    }
+  ],
+  "arenas": [
+    {
+      "id": "arena_sand",
+      "name": "Песчаная арена",
+      "radius": 10,
+      "rewardGold": 60,
+      "rewardXp": 50,
+      "rewardItemIds": [
+        "item_arena_blade"
+      ],
+      "waves": [
+        {
+          "characterId": "char_bandit",
+          "count": 2
+        },
+        {
+          "characterId": "char_shaman",
+          "count": 2
+        },
+        {
+          "characterId": "char_champion",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest_arena_trial",
+      "name": "Испытание песком",
+      "giverCharacterId": "char_arena_master",
+      "summary": "Мастер арены проверяет новичков: три волны, без пощады.",
+      "offerText": "Новичок? Выйди на песок и выстои три волны. Красный круг на земле — беги из него.",
+      "progressText": "Арена ждёт. Подойди к кругу и начни бой.",
+      "completeText": "Ты выстоял. Держи куртку — она тебе ещё пригодится.",
+      "objectives": [
+        {
+          "id": "win",
+          "type": "winArena",
+          "targetId": "arena_sand",
+          "count": 1,
+          "text": "Победить на Песчаной арене"
+        },
+        {
+          "id": "report",
+          "type": "talk",
+          "targetId": "char_arena_master",
+          "count": 1,
+          "text": "Вернуться к мастеру арены"
+        }
+      ],
+      "rewardGold": 100,
+      "rewardXp": 80,
+      "rewardItemIds": [
+        "item_leather_jerkin",
+        "item_health_potion"
+      ]
+    }
+  ],
+  "gameplay": {
+    "playerCharacterId": "char_hero",
+    "startingGold": 20,
+    "startingItemIds": [
+      "item_training_sword",
+      "item_health_potion",
+      "item_health_potion"
+    ]
+  }
+}

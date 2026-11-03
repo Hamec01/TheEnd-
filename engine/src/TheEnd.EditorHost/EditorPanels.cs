@@ -1,0 +1,451 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Library;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>Library of ready Composer sprites. Click = brush with this asset; Ctrl+click = add to a mixed brush.</summary>
+public sealed class LibraryPanel : DockPanel
+{
+    private readonly EditorSession session;
+    private readonly WrapPanel grid = new();
+    private readonly TextBox search = new() { Margin = new Thickness(0, 4, 0, 4) };
+    private readonly WrapPanel categories = new();
+    private string category = "environment";
+    private readonly Dictionary<string, ImageSource> thumbnails = [];
+    private readonly List<string> mix = [];
+    private static readonly Dictionary<string, string> Names = new() { ["environment"] = "Природа", ["building"] = "Здания", ["surface"] = "Поверхности", ["character"] = "Чиби-клипы", ["vfx"] = "Эффекты", ["item"] = "Предметы" };
+
+    public LibraryPanel(EditorSession session)
+    {
+        this.session = session; Background = Ui.Background;
+        var top = new StackPanel { Margin = new Thickness(8, 6, 8, 2) };
+        top.Children.Add(categories);
+        top.Children.Add(search);
+        top.Children.Add(Ui.Label("Клик — взять в кисть · Ctrl+клик — смешать несколько · ПКМ на карте — снять", true, 11));
+        SetDock(top, Dock.Top); Children.Add(top);
+        Children.Add(new ScrollViewer { Content = grid, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(6) });
+        search.TextChanged += (_, _) => Fill();
+        session.BrushChanged += brush => { if (brush is null) { mix.Clear(); Fill(); } };
+        Loaded += (_, _) => { BuildCategories(); Fill(); };
+    }
+    private void BuildCategories()
+    {
+        categories.Children.Clear();
+        var index = session.Library.Index();
+        foreach (var group in index.Entries.GroupBy(e => e.Category).OrderBy(g => g.Key == "environment" ? 0 : g.Key == "building" ? 1 : 2))
+        {
+            var button = new ToggleButton { Content = $"{Names.GetValueOrDefault(group.Key, group.Key)} · {group.Count()}", IsChecked = group.Key == category, Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text, Background = Ui.Field };
+            var key = group.Key;
+            button.Click += (_, _) => { category = key; BuildCategories(); Fill(); };
+            categories.Children.Add(button);
+        }
+        foreach (var d in index.Diagnostics) categories.Children.Add(Ui.Label(d.Message, true));
+    }
+    private void Fill()
+    {
+        grid.Children.Clear();
+        var needle = search.Text.Trim().ToLowerInvariant();
+        foreach (var entry in session.Library.Index().Entries.Where(e => e.Category == category && (needle.Length == 0 || (e.Name + " " + e.Group).ToLowerInvariant().Contains(needle))))
+        {
+            var image = new Image { Width = 84, Height = 72, Stretch = Stretch.Uniform };
+            var tile = new Border { Width = 96, Margin = new Thickness(3), Padding = new Thickness(4), CornerRadius = new CornerRadius(4), Cursor = Cursors.Hand,
+                Background = mix.Contains(entry.Id) ? Ui.Selected : Ui.Panel, BorderBrush = mix.Contains(entry.Id) ? Ui.Accent : Ui.Border, BorderThickness = new Thickness(1),
+                ToolTip = $"{entry.Name}\n{entry.Pack} · {entry.Group}\n{entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" };
+            var stack = new StackPanel(); stack.Children.Add(image);
+            stack.Children.Add(new TextBlock { Text = entry.Name, FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = Ui.Text, TextAlignment = TextAlignment.Center });
+            tile.Child = stack;
+            tile.MouseLeftButtonUp += async (_, e) => await Choose(entry, (Keyboard.Modifiers & ModifierKeys.Control) != 0);
+            grid.Children.Add(tile);
+            _ = Thumbnail(entry, image);
+        }
+    }
+    private async Task Thumbnail(LibraryEntry entry, Image image)
+    {
+        if (thumbnails.TryGetValue(entry.Id, out var cached)) { image.Source = cached; return; }
+        try
+        {
+            var source = session.Library.Find(entry.Id);
+            // VFX/clip sheets: show the first frame, not the whole strip.
+            var width = entry.Frames is > 1 && entry.Columns is { } columns ? source.Width / (int)columns : entry.Frames is > 1 ? source.Width / (int)entry.Frames.Value : source.Width;
+            var height = entry.Frames is > 1 && entry.Columns is not null ? width : source.Height;
+            var png = await session.Stills.StillAsync(source.File, source.X, source.Y, width, height, 160);
+            var bitmap = new BitmapImage(); bitmap.BeginInit(); bitmap.CacheOption = BitmapCacheOption.OnLoad; bitmap.StreamSource = new MemoryStream(png); bitmap.EndInit(); bitmap.Freeze();
+            thumbnails[entry.Id] = bitmap; image.Source = bitmap;
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or NotSupportedException or KeyNotFoundException or ArgumentException) { }
+    }
+    private async Task Choose(LibraryEntry entry, bool add)
+    {
+        if (entry.Category is "vfx" or "character") { session.Say("Эффекты и клипы чиби назначаются в умениях и персонажах, а не ставятся кистью."); return; }
+        try
+        {
+            if (!add) mix.Clear();
+            if (!mix.Contains(entry.Id)) mix.Add(entry.Id);
+            var items = new List<BrushItem>();
+            foreach (var id in mix)
+                if (await session.LibraryBrushItem(session.Library.Index().Entries.First(e => e.Id == id)) is { } item) items.Add(item);
+            session.SetBrush(items);
+            session.Say(items.Count == 1 ? $"Кисть: {items[0].Name}. Клик — поставить, Alt+ведение — рисовать, ПКМ — снять." : $"Кисть-смесь: {string.Join(", ", items.Select(i => i.Name))}.");
+            Fill();
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException) { session.Say("Ассет не подготовлен: " + e.Message); }
+    }
+}
+
+/// <summary>Brush settings for Alt+drag painting (remembered between sessions).</summary>
+public sealed class BrushPanel : ContentControl
+{
+    public BrushPanel(EditorSession session)
+    {
+        var stack = new StackPanel();
+        var current = Ui.Label("Кисть не выбрана. Выберите ассет в библиотеке.", true);
+        stack.Children.Add(Ui.Title("Кисть объектов"));
+        stack.Children.Add(current);
+        stack.Children.Add(Ui.Label("Клик по карте — один объект. Alt + ведение — рисовать много. ПКМ или Esc — снять кисть. Весь мазок отменяется одним Ctrl+Z.", true, 11));
+        void Change(Func<BrushSettings, BrushSettings> update) => session.SetBrushSettings(update(session.BrushSettings));
+        var s = session.BrushSettings;
+        stack.Children.Add(Ui.SliderRow("Шаг, м (0 = авто)", 0, 20, s.Spacing, "{0:0.0}", v => Change(x => x with { Spacing = Math.Round(v, 1) })).Element);
+        stack.Children.Add(Ui.SliderRow("Разброс, м", 0, 20, s.ScatterRadius, "{0:0.0}", v => Change(x => x with { ScatterRadius = Math.Round(v, 1) })).Element);
+        stack.Children.Add(Ui.SliderRow("Размер ±, %", 0, 50, s.ScaleJitter * 100, "{0:0}", v => Change(x => x with { ScaleJitter = Math.Round(v) / 100 })).Element);
+        stack.Children.Add(Ui.SliderRow("Поворот ±, °", 0, 45, s.RotationJitter, "{0:0}", v => Change(x => x with { RotationJitter = Math.Round(v) })).Element);
+        var mirror = new CheckBox { Content = "Случайное зеркало", IsChecked = s.RandomMirror };
+        mirror.Click += (_, _) => Change(x => x with { RandomMirror = mirror.IsChecked == true });
+        stack.Children.Add(mirror);
+        stack.Children.Add(Ui.Button("Снять кисть (Esc)", () => session.SetBrush(null)));
+        session.BrushChanged += brush => current.Text = brush is null ? "Кисть не выбрана. Выберите ассет в библиотеке." : "В кисти: " + string.Join(", ", brush.Select(b => $"{b.Name} ({b.Width:0.0} м)"));
+        Content = Ui.Scroll(stack);
+    }
+}
+
+/// <summary>Properties of the selected placement: transform, look, collider, interaction, links.</summary>
+public sealed class InspectorPanel : ContentControl
+{
+    private readonly EditorSession session;
+    public InspectorPanel(EditorSession session)
+    {
+        this.session = session;
+        session.SelectionChanged += Build; session.ProjectChanged += Build;
+        Build();
+    }
+    private void Build()
+    {
+        var stack = new StackPanel();
+        Content = Ui.Scroll(stack);
+        if (session.Project is not { } project || session.Selected is not { } p)
+        {
+            stack.Children.Add(Ui.Title("Инспектор"));
+            stack.Children.Add(Ui.Label("Кликните объект на карте или в панели «Сцена».", true));
+            return;
+        }
+        var prefab = p.PrefabId is null ? null : project.Prefabs.FirstOrDefault(x => x.Id == p.PrefabId);
+        var resolved = ProjectPresentation.ResolveComponents(p, prefab);
+        stack.Children.Add(Ui.Title(p.Name ?? p.Id));
+        stack.Children.Add(Ui.Label(prefab is null ? "Отдельный объект" : $"Prefab: {prefab.Name} (общий для всех копий)", true, 11));
+        var name = new TextBox { Text = p.Name ?? "" };
+        stack.Children.Add(Ui.Label("Имя")); stack.Children.Add(name);
+        var kind = new ComboBox { ItemsSource = new[] { "object", "npc", "spawn" }, SelectedItem = p.Kind ?? "object", Margin = new Thickness(0, 2, 0, 2) };
+        stack.Children.Add(Ui.Label("Тип (object — объект, npc — персонаж, spawn — точка появления)", true, 11)); stack.Children.Add(kind);
+        var transform = new GroupBox { Header = "Положение и размер" }; var t = new StackPanel(); transform.Content = t; stack.Children.Add(transform);
+        var x = Ui.Number("X, м", p.X); var z = Ui.Number("Z, м", p.Z); var w = Ui.Number("Ширина, м", p.Width); var h = Ui.Number("Высота, м", p.Height);
+        var rot = Ui.Number("Поворот, °", p.Rotation); var layer = Ui.Number("Слой", p.Layer ?? 0);
+        foreach (var row in new[] { x, z, w, h, rot, layer }) t.Children.Add(row.Element);
+        var keepAspect = new CheckBox { Content = "Сохранять пропорции", IsChecked = true }; t.Children.Add(keepAspect);
+        var flip = new CheckBox { Content = "Зеркально", IsChecked = p.FlipX == true };
+        var visible = new CheckBox { Content = "Видимый", IsChecked = p.Visible != false };
+        var locked = new CheckBox { Content = "Заблокирован (не двигать мышью)", IsChecked = p.Locked == true };
+        t.Children.Add(flip); t.Children.Add(visible); t.Children.Add(locked);
+        if (LawEntry(project, p, resolved) is { } entry)
+            t.Children.Add(Ui.Button($"Размер по закону мира ({entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м)", () => session.UpdatePlacement(p with { Width = entry.WorldWidth, Height = entry.Height ?? entry.WorldWidth * entry.Aspect }, "Размер приведён к закону мира.")));
+
+        var physicsBox = new GroupBox { Header = "Коллизия (у основания картинки)" }; var ph = new StackPanel(); physicsBox.Content = ph; stack.Children.Add(physicsBox);
+        var physics = resolved.Physics;
+        var solid = new CheckBox { Content = "Твёрдый — герой не проходит", IsChecked = physics?.Solid == true };
+        var shape = new ComboBox { ItemsSource = new[] { "circle", "box" }, SelectedItem = physics?.Shape ?? "circle" };
+        var pw = Ui.Number("Ширина / ∅, м", physics?.Shape == "box" ? physics.Width : (physics?.Radius ?? .5) * 2); var pd = Ui.Number("Глубина, м", physics?.Depth ?? 1);
+        ph.Children.Add(solid); ph.Children.Add(Ui.Row(Ui.Label("Форма "), shape)); ph.Children.Add(pw.Element); ph.Children.Add(pd.Element);
+        var ox = Ui.Number("Сдвиг X, м", physics?.OffsetX ?? 0); var oz = Ui.Number("Сдвиг Z, м", physics?.OffsetZ ?? 0);
+        ph.Children.Add(ox.Element); ph.Children.Add(oz.Element);
+        var physicsForInstance = new CheckBox { Content = prefab is null ? "" : "Только для этого экземпляра (иначе — для всех копий prefab)", IsChecked = p.Overrides?.Physics is not null, Visibility = prefab is null ? Visibility.Collapsed : Visibility.Visible };
+        ph.Children.Add(physicsForInstance);
+        // One click presets; fine-tune on the map with C (collider mode).
+        ph.Children.Add(Ui.Label("Пресеты:", true, 11));
+        var presets = new WrapPanel();
+        foreach (var (key, label) in new[] { ("foundation", "Фундамент"), ("deep", "Весь дом"), ("trunk", "Ствол"), ("round", "Круглый"), ("none", "Проходимый") })
+            presets.Children.Add(Ui.Button(label, () => ApplyPhysics(project, p, prefab, WorldLaw.Preset(key, p.Width, p.Height), physicsForInstance.IsChecked == true,
+                key == "none" ? "Объект проходим." : $"Коллизия: {label}.")));
+        ph.Children.Add(presets);
+        if (LawEntry(project, p, resolved) is { } lawEntry)
+            ph.Children.Add(Ui.Button("Коллизия по закону мира", () =>
+            {
+                var lawful = ComposerPackLibrary.FootprintFor(lawEntry, p.Width);
+                ApplyPhysics(project, p, prefab, lawful, physicsForInstance.IsChecked == true, "Коллизия по закону мира.");
+            }));
+
+        var interact = new GroupBox { Header = "Взаимодействие и связи" }; var it = new StackPanel(); interact.Content = it; stack.Children.Add(interact);
+        var definitions = new List<(string Id, string Name)> { ("", "— нет —") };
+        definitions.AddRange(project.Characters.Select(c => (c.Id, "Персонаж: " + c.Name)));
+        definitions.AddRange(project.Arenas.Select(a => (a.Id, "Арена: " + a.Name)));
+        var link = new ComboBox { ItemsSource = definitions.Select(d => d.Name).ToList(), SelectedIndex = Math.Max(0, definitions.FindIndex(d => d.Id == (resolved.Links?.DefinitionId ?? ""))) };
+        it.Children.Add(Ui.Label("Определение (кто это в игре)")); it.Children.Add(link);
+        var prompt = new TextBox { Text = resolved.Interaction?.Prompt ?? "" };
+        it.Children.Add(Ui.Label("Подсказка при взаимодействии")); it.Children.Add(prompt);
+
+        stack.Children.Add(Ui.Row(
+            Ui.Button("Применить", () =>
+            {
+                var width = Math.Max(.01, Ui.Read(w.Box, p.Width)); var height = Math.Max(.01, Ui.Read(h.Box, p.Height));
+                if (keepAspect.IsChecked == true && Math.Abs(width - p.Width) > 1e-6 && Math.Abs(height - p.Height) < 1e-6) height = p.Height * width / p.Width;
+                else if (keepAspect.IsChecked == true && Math.Abs(height - p.Height) > 1e-6 && Math.Abs(width - p.Width) < 1e-6) width = p.Width * height / p.Height;
+                var definitionId = definitions[Math.Max(0, link.SelectedIndex)].Id;
+                var overrides = p.Overrides ?? new PlacementOverrides();
+                overrides = overrides with { Links = definitionId.Length > 0 ? new LinkComponent { DefinitionId = definitionId } : null,
+                    Interaction = prompt.Text.Trim().Length > 0 || definitionId.Length > 0 && (string?)kind.SelectedItem == "npc"
+                        ? new InteractionComponent { Enabled = true, Action = (string?)kind.SelectedItem == "npc" ? "talk" : "inspect", Prompt = prompt.Text.Trim(), Radius = 2 } : null };
+                var next = p with { Name = name.Text.Trim().Length > 0 ? name.Text.Trim() : null, Kind = (string?)kind.SelectedItem ?? "object", X = Ui.Read(x.Box, p.X), Z = Ui.Read(z.Box, p.Z),
+                    Width = width, Height = height, Rotation = Math.Clamp(Ui.Read(rot.Box, p.Rotation), -360, 360), Layer = (long)Math.Round(Ui.Read(layer.Box, p.Layer ?? 0)),
+                    FlipX = flip.IsChecked == true ? true : null, Visible = visible.IsChecked == true, Locked = locked.IsChecked == true,
+                    Overrides = overrides.Links is null && overrides.Interaction is null && overrides.Physics is null && overrides.Graphics is null && overrides.Audio is null && overrides.Vfx is null && overrides.Behavior is null ? null : overrides };
+                var newPhysics = solid.IsChecked == true || physics is not null
+                    ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
+                        OffsetX = Ui.Read(ox.Box, 0) is var dx && dx != 0 ? dx : null, OffsetZ = Ui.Read(oz.Box, 0) is var dz && dz != 0 ? dz : null }
+                    : null;
+                var ops = new List<EditOperation> { EditorSession.Op("object.transform") with { Placement = next } };
+                if (!Equals(newPhysics, physics)) ops.AddRange(PhysicsOps(project, next, prefab, newPhysics, physicsForInstance.IsChecked == true));
+                session.Apply(ops, "Изменения объекта применены.");
+            }),
+            Ui.Button("Дублировать (Ctrl+D)", session.DuplicateSelected),
+            Ui.Button("Удалить (Del)", session.DeleteSelected)));
+    }
+    private static LibraryEntry? LawEntry(ProjectDocument project, WorldPlacement placement, PrefabComponents components) =>
+        LawLookup?.Invoke(project, placement, components);
+    /// <summary>Set by the shell: finds the library entry behind a placement (Composer import or library prefab).</summary>
+    public static Func<ProjectDocument, WorldPlacement, PrefabComponents, LibraryEntry?>? LawLookup;
+    private void ApplyPhysics(ProjectDocument project, WorldPlacement p, PrefabDefinition? prefab, PhysicsComponent? physics, bool instanceOnly, string done) =>
+        session.Apply(PhysicsOps(project, p, prefab, physics, instanceOnly), done);
+    private static List<EditOperation> PhysicsOps(ProjectDocument project, WorldPlacement p, PrefabDefinition? prefab, PhysicsComponent? physics, bool instanceOnly)
+    {
+        if (prefab is not null && !instanceOnly)
+            return [EditorSession.Op("prefab.upsert") with { Prefab = prefab with { Components = prefab.Components with { Physics = physics } } },
+                    EditorSession.Op("object.transform") with { Placement = p with { Overrides = p.Overrides is null ? null : p.Overrides with { Physics = null } } }];
+        return [EditorSession.Op("object.transform") with { Placement = p with { Overrides = (p.Overrides ?? new PlacementOverrides()) with { Physics = physics } } }];
+    }
+}
+
+/// <summary>Outliner: every placement, searchable; click selects and focuses on the map.</summary>
+public sealed class ScenePanel : DockPanel
+{
+    private readonly EditorSession session;
+    private readonly ListBox list = new() { BorderThickness = new Thickness(0) };
+    private readonly TextBox search = new() { Margin = new Thickness(6) };
+    private readonly TextBlock count = Ui.Label("", true, 11);
+    private bool updating;
+    public event Action<string>? FocusRequested;
+    public ScenePanel(EditorSession session)
+    {
+        this.session = session; Background = Ui.Background;
+        var top = new StackPanel(); top.Children.Add(search); count.Margin = new Thickness(8, 0, 8, 4); top.Children.Add(count);
+        SetDock(top, Dock.Top); Children.Add(top); Children.Add(list);
+        search.TextChanged += (_, _) => Fill();
+        session.ProjectChanged += Fill;
+        session.SelectionChanged += () => { updating = true; list.SelectedItem = list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == session.SelectedId); list.ScrollIntoView(list.SelectedItem ?? list); updating = false; };
+        list.SelectionChanged += (_, _) => { if (!updating && list.SelectedItem is ListBoxItem item) { session.Select((string)item.Tag); FocusRequested?.Invoke((string)item.Tag); } };
+        Fill();
+    }
+    private void Fill()
+    {
+        updating = true; list.Items.Clear();
+        var placements = session.Project?.Placements ?? [];
+        var needle = search.Text.Trim().ToLowerInvariant();
+        foreach (var p in placements.OrderByDescending(p => p.Layer ?? 0).ThenBy(p => p.Name ?? p.Id))
+        {
+            var label = $"{(p.Kind == "npc" ? "👤" : p.Kind == "spawn" ? "⚑" : "▫")} {p.Name ?? p.Id}{(p.Visible == false ? " (скрыт)" : "")}{(p.Locked == true ? " 🔒" : "")}";
+            if (needle.Length > 0 && !label.ToLowerInvariant().Contains(needle)) continue;
+            list.Items.Add(new ListBoxItem { Content = label, Tag = p.Id, Foreground = Ui.Text, IsSelected = p.Id == session.SelectedId });
+        }
+        count.Text = $"Объектов: {placements.Count} · показано {list.Items.Count}. Поиск по имени.";
+        updating = false;
+    }
+}
+
+/// <summary>Terrain brush: material and radius; strokes are painted on the map with the left button.</summary>
+public sealed class TerrainPanel : ContentControl
+{
+    public TerrainPanel(NativeViewport viewport)
+    {
+        var stack = new StackPanel();
+        stack.Children.Add(Ui.Title("Ландшафт"));
+        var material = "grass"; double radius = 2; var active = false;
+        var state = Ui.Label("Кисть земли выключена.", true);
+        void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {Names[material]}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
+        var toggle = new ToggleButton { Content = "Кисть земли", Margin = new Thickness(2), Padding = new Thickness(8, 4, 8, 4), Foreground = Ui.Text, Background = Ui.Field };
+        toggle.Click += (_, _) => { active = toggle.IsChecked == true; Push(); };
+        stack.Children.Add(toggle);
+        var materials = new WrapPanel();
+        foreach (var (key, label) in Names)
+        {
+            var button = new RadioButton { Content = label, GroupName = "terrain", IsChecked = key == material, Margin = new Thickness(4) };
+            button.Checked += (_, _) => { material = key; Push(); };
+            materials.Children.Add(button);
+        }
+        stack.Children.Add(materials);
+        stack.Children.Add(Ui.SliderRow("Радиус, м", .2, 30, radius, "{0:0.0}", v => { radius = Math.Round(v, 1); Push(); }).Element);
+        stack.Children.Add(state);
+        stack.Children.Add(Ui.Label("Вода блокирует проход; поздний мазок травы поверх воды открывает его. Один мазок — одно «Отменить».", true, 11));
+        Content = Ui.Scroll(stack);
+    }
+    private static readonly Dictionary<string, string> Names = new() { ["grass"] = "Трава", ["dirt"] = "Земля", ["sand"] = "Песок", ["road"] = "Дорога", ["water"] = "Вода", ["erase"] = "Ластик" };
+}
+
+/// <summary>Project file: open/create, size, underlay, world law, publish.</summary>
+public sealed class ProjectPanel : ContentControl
+{
+    private readonly EditorSession session;
+    public ProjectPanel(EditorSession session) { this.session = session; session.ProjectChanged += Build; Build(); }
+    private void Build()
+    {
+        var stack = new StackPanel();
+        Content = Ui.Scroll(stack);
+        stack.Children.Add(Ui.Title("Проект"));
+        var projects = session.Repository.List();
+        var open = new ComboBox { ItemsSource = projects.Select(p => $"{p.Name} · r{p.Revision}").ToList(), SelectedIndex = projects.FindIndex(p => p.Id == session.Project?.Id) };
+        open.SelectionChanged += (_, _) => { if (open.SelectedIndex >= 0 && projects[open.SelectedIndex].Id != session.Project?.Id) session.Open(projects[open.SelectedIndex].Id); };
+        stack.Children.Add(Ui.Label("Открыть")); stack.Children.Add(open);
+        if (session.Project is { } p)
+        {
+            var settings = new GroupBox { Header = "Мир" }; var s = new StackPanel(); settings.Content = s; stack.Children.Add(settings);
+            var name = new TextBox { Text = p.Name }; s.Children.Add(Ui.Label("Название")); s.Children.Add(name);
+            var width = Ui.Number("Ширина, м", p.Spaces[0].Width); var depth = Ui.Number("Глубина, м", p.Spaces[0].Depth);
+            s.Children.Add(width.Element); s.Children.Add(depth.Element);
+            s.Children.Add(Ui.Button("Применить название и размер", () => session.Apply([
+                EditorSession.Op("project.rename") with { Name = name.Text.Trim() },
+                EditorSession.Op("world.resize") with { Width = Math.Max(1, Ui.Read(width.Box, p.Spaces[0].Width)), Depth = Math.Max(1, Ui.Read(depth.Box, p.Spaces[0].Depth)) }], "Мир обновлён.")));
+            s.Children.Add(Ui.Button("Подложка PNG/JPEG…", () =>
+            {
+                var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Изображения|*.png;*.jpg;*.jpeg" };
+                if (dialog.ShowDialog() != true) return;
+                try { var asset = session.Repository.ImportReference(p.Id, File.ReadAllBytes(dialog.FileName)); session.Apply([EditorSession.Op("world.reference") with { AssetId = asset.Id }], "Подложка добавлена."); }
+                catch (Exception e) when (e is IOException or InvalidDataException) { session.Say(e.Message); }
+            }));
+            var law = new GroupBox { Header = "Закон мира: размеры и коллизии" }; var l = new StackPanel(); law.Content = l; stack.Children.Add(law);
+            var result = Ui.Label("1 м = 100 ед. Composer, чиби 2.22 м. Коллайдер у основания картинки.", true, 11); l.Children.Add(result);
+            l.Children.Add(Ui.Row(
+                Ui.Button("Проверить", () => { var plan = WorldLawCommand.Plan(p, session.Library); result.Text = Summary(plan); }),
+                Ui.Button("Привести мир к закону", () => { var plan = WorldLawCommand.Plan(p, session.Library); if (plan.Operations.Count == 0) result.Text = "Всё уже по закону."; else session.Apply(plan.Operations, "Мир приведён к закону: " + Summary(plan)); })));
+        }
+        var create = new GroupBox { Header = "Новый проект" }; var c = new StackPanel(); create.Content = c; stack.Children.Add(create);
+        var newName = new TextBox { Text = "Новый мир" }; var nw = Ui.Number("Ширина, м", 256); var nd = Ui.Number("Глубина, м", 256);
+        c.Children.Add(newName); c.Children.Add(nw.Element); c.Children.Add(nd.Element);
+        c.Children.Add(Ui.Button("Создать", () => session.CreateProject(newName.Text.Trim().Length > 0 ? newName.Text.Trim() : "Новый мир", Math.Max(1, Ui.Read(nw.Box, 256)), Math.Max(1, Ui.Read(nd.Box, 256)))));
+    }
+    private static string Summary(WorldLawPlan plan) => $"Размер по закону: {plan.Resized}, коллайдеров: {plan.Colliders}, не опознано: {plan.Unknown.Count}" + (plan.Unknown.Count > 0 ? " (" + string.Join(", ", plan.Unknown.Take(6)) + ")" : "");
+}
+
+/// <summary>Play: publish + run the C# world in the map; HUD with skills, quests, bag and log.</summary>
+public sealed class PlayPanel : ContentControl
+{
+    private readonly EditorSession session;
+    private readonly NativeViewport viewport;
+    private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
+    private readonly StackPanel hud = new();
+    private readonly Button start, stop;
+    private ProjectDocument? playing;
+    public PlayPanel(EditorSession session, NativeViewport viewport)
+    {
+        this.session = session; this.viewport = viewport;
+        var stack = new StackPanel();
+        start = Ui.Button("▶ Играть (F5)", () => _ = Start()); stop = Ui.Button("■ Стоп (Shift+F5)", Stop); stop.IsEnabled = false;
+        stack.Children.Add(Ui.Row(start, stop));
+        stack.Children.Add(Ui.Label("ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп · колесо — масштаб", true, 11));
+        stack.Children.Add(hud);
+        Content = Ui.Scroll(stack);
+        timer.Tick += (_, _) => Refresh();
+    }
+    public async Task Start()
+    {
+        if (session.Project is not { } p || session.PlaySessionId is not null) return;
+        start.IsEnabled = false; session.Say("Публикация мира… (первый раз большой мир копирует ассеты один раз)");
+        try
+        {
+            var package = await Task.Run(() => session.Sessions.Publish(p.Id, p.Revision));
+            var play = session.Sessions.Play(package.Id);
+            session.PlaySessionId = play.Session.Id; playing = package.Project;
+            viewport.AttachPlay(play.Session.Id, session.Sessions, package.Project, session.Library);
+            stop.IsEnabled = true; timer.Start(); session.Say("Игра запущена. Esc в редакторе не нужен: ■ Стоп возвращает редактирование.");
+        }
+        catch (Exception e) when (e is InvalidDataException or IOException or KeyNotFoundException) { session.Say(e.Message); start.IsEnabled = true; }
+    }
+    public void Stop()
+    {
+        if (session.PlaySessionId is { } id) { try { session.Sessions.Stop(id); } catch (KeyNotFoundException) { } }
+        session.PlaySessionId = null; playing = null; viewport.DetachPlay(); timer.Stop(); hud.Children.Clear(); start.IsEnabled = true; stop.IsEnabled = false; session.Say("Игра остановлена.");
+    }
+    private void Refresh()
+    {
+        if (session.PlaySessionId is not { } id) return;
+        GameSave save;
+        try { save = session.Sessions.Snapshot(id); } catch (KeyNotFoundException) { Stop(); return; }
+        if (save.World is not { } world) return;
+        if (playing is not { } package) return;
+        hud.Children.Clear();
+        var hero = world.Actors[0];
+        hud.Children.Add(new ProgressBar { Minimum = 0, Maximum = hero.MaxHp, Value = hero.Hp, Height = 14, Foreground = Ui.Good, Background = Ui.Field, Margin = new Thickness(0, 6, 0, 2) });
+        hud.Children.Add(Ui.Label($"Здоровье {Math.Ceiling(hero.Hp)}/{hero.MaxHp} · Золото {world.Gold} · Опыт {world.Xp}{(world.Arena is { } a ? $" · Арена: волна {a.Wave + 1}" : "")}{(world.CombatMode ? " · ⚔" : "")}"));
+        var heroDef = package.Characters.FirstOrDefault(c => c.Id == hero.CharacterId);
+        var skills = new UniformGrid { Columns = 4, Margin = new Thickness(0, 4, 0, 4) };
+        string[] keys = ["Q", "W", "E", "R"];
+        for (var i = 0; i < 4; i++)
+        {
+            var skill = heroDef is not null && i < heroDef.SkillIds.Count ? package.Skills.FirstOrDefault(s => s.Id == heroDef.SkillIds[i]) : null;
+            var cd = skill is null ? 0 : hero.Cooldowns.FirstOrDefault(c => c.SkillId == skill.Id)?.Remaining ?? 0;
+            skills.Children.Add(new Border { Margin = new Thickness(2), Padding = new Thickness(4), BorderBrush = Ui.Border, BorderThickness = new Thickness(1), Background = cd > 0 ? Ui.Field : Ui.Selected,
+                Child = new TextBlock { Text = $"{keys[i]}\n{skill?.Name ?? "—"}\n{(cd > 0 ? $"{cd:0.0} с" : skill is null ? "" : "готово")}", TextAlignment = TextAlignment.Center, Foreground = Ui.Text, FontSize = 11, TextWrapping = TextWrapping.Wrap } });
+        }
+        hud.Children.Add(skills);
+        hud.Children.Add(Ui.Title("Задания"));
+        if (world.Quests.Count == 0) hud.Children.Add(Ui.Label("Поговорите с персонажами (ПКМ).", true));
+        foreach (var q in world.Quests)
+        {
+            var def = package.Quests.FirstOrDefault(x => x.Id == q.QuestId);
+            if (def is null) continue;
+            if (q.Status != "active") { hud.Children.Add(Ui.Label(q.Status == "completed" ? $"✓ {def.Name}" : $"✗ {def.Name} (провален)", true)); continue; }
+            // Current stage: explicit steps or the simple objective chain.
+            var step = def.Steps.FirstOrDefault(x => x.Id == q.StepId);
+            var objectives = step?.Objectives ?? (q.ObjectiveIndex < def.Objectives.Count ? [def.Objectives[(int)q.ObjectiveIndex]] : []);
+            hud.Children.Add(Ui.Label($"• {def.Name}{(step is not null && step.Title.Length > 0 ? " — " + step.Title : "")}"));
+            foreach (var o in objectives)
+            {
+                var count = q.Counts.FirstOrDefault(c => c.ObjectiveId == o.Id)?.Count ?? (step is null ? q.Count : 0);
+                var done = q.DoneObjectiveIds.Contains(o.Id);
+                hud.Children.Add(Ui.Label($"    {(done ? "✓" : "○")} {o.Text}{(o.Count > 1 ? $" ({Math.Min(count, o.Count)}/{o.Count})" : "")}{(o.Optional == true ? " · необязательно" : "")}", done));
+            }
+        }
+        hud.Children.Add(Ui.Title("Снаряжение и сумка"));
+        string Item(string? itemId) => itemId is null ? "—" : package.Items.FirstOrDefault(i => i.Id == itemId)?.Name ?? itemId;
+        hud.Children.Add(Ui.Label($"Оружие: {Item(world.EquippedWeaponId)} · Броня: {Item(world.EquippedArmorId)}"));
+        var bag = new WrapPanel();
+        foreach (var itemId in world.Bag.Distinct())
+        {
+            var def = package.Items.FirstOrDefault(i => i.Id == itemId); var n = world.Bag.Count(x => x == itemId);
+            var action = def?.Kind is "weapon" or "armor" ? "equip" : def?.Kind == "consumable" ? "use" : null;
+            var button = Ui.Button($"{def?.Name ?? itemId}{(n > 1 ? $" ×{n}" : "")}{(action == "equip" ? " · надеть" : action == "use" ? " · использовать" : "")}", () =>
+            {
+                if (action is null || session.PlaySessionId is not { } sid) return;
+                try { session.Sessions.Input(sid, new PlayerInput { Type = action, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }
+            });
+            button.IsEnabled = action is not null; bag.Children.Add(button);
+        }
+        hud.Children.Add(bag);
+        hud.Children.Add(Ui.Title("Журнал"));
+        foreach (var e in world.Log.AsEnumerable().Reverse().Take(14))
+            hud.Children.Add(new TextBlock { Text = e.Text, TextWrapping = TextWrapping.Wrap, FontSize = 11, Foreground = e.Kind switch { "hit" => Ui.Bad, "quest" => Ui.Accent, "error" => Ui.Bad, _ => Ui.Text } });
+    }
+}

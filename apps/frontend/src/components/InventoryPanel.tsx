@@ -1,3 +1,4 @@
+import { compareEquipmentValues } from '../utils/equipmentComparison';
 ﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Equipment, InventoryState, ItemDefinition, PrimaryStat, StatBlock } from '@theend/rpg-domain';
 import { calculateDerivedStats, getItemById, getItemHandsRequired, getLevelProgress } from '@theend/rpg-domain';
@@ -1117,19 +1118,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({
     const currentAdminItem = currentItem && resolveAdminItemById ? resolveAdminItemById(currentItem.id) : null;
     const selectedBonusSource = (selectedAdminItem?.bonuses as Record<string, number> | undefined) ?? (item.bonuses as Record<string, number> | undefined);
     const currentBonusSource = (currentAdminItem?.bonuses as Record<string, number> | undefined) ?? (currentItem?.bonuses as Record<string, number> | undefined);
-    const statDiffRows = Array.from(new Set([...Object.keys(selectedBonusSource ?? {}), ...Object.keys(currentBonusSource ?? {})]))
-      .map((key) => {
-        const next = selectedBonusSource?.[key] ?? 0;
-        const current = currentBonusSource?.[key] ?? 0;
-        return {
-          key,
-          label: formatItemStatLabel(key),
-          current,
-          next,
-          diff: next - current,
-        };
-      })
-      .filter((row) => row.current !== 0 || row.next !== 0);
+    const statDiffRows = compareEquipmentValues(currentBonusSource, selectedBonusSource, formatItemStatLabel);
     const damageComparison = typeof selectedAdminItem?.damageMin === 'number'
       || typeof selectedAdminItem?.damageMax === 'number'
       || typeof currentAdminItem?.damageMin === 'number'

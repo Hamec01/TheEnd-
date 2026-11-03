@@ -1,0 +1,1715 @@
+{
+  "schemaVersion": 1,
+  "id": "fantasy-village-v1",
+  "name": "THE END · Фэнтези-поселение",
+  "assets": [
+    {
+      "id": "village_v1_thatch_cottage",
+      "key": "thatch_cottage",
+      "name": "Дом с соломенной крышей",
+      "group": "buildings",
+      "file": "thatch_cottage.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        49,
+        60,
+        1228,
+        1107
+      ],
+      "pivot": [
+        614.0,
+        1107
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_timber_home",
+      "key": "timber_home",
+      "name": "Фахверковый дом",
+      "group": "buildings",
+      "file": "timber_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        131,
+        5,
+        1138,
+        1181
+      ],
+      "pivot": [
+        569.0,
+        1181
+      ],
+      "composerHeight": 1750,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_stone_home",
+      "key": "stone_home",
+      "name": "Каменный дом",
+      "group": "buildings",
+      "file": "stone_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        147,
+        50,
+        1097,
+        1100
+      ],
+      "pivot": [
+        548.5,
+        1100
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_gnome_home",
+      "key": "gnome_home",
+      "name": "Дом гнома",
+      "group": "buildings",
+      "file": "gnome_home.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        126,
+        46,
+        1303,
+        903
+      ],
+      "pivot": [
+        651.5,
+        903
+      ],
+      "composerHeight": 950,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_elf_home",
+      "key": "elf_home",
+      "name": "Эльфийский дом",
+      "group": "buildings",
+      "file": "elf_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        30,
+        16,
+        1258,
+        1142
+      ],
+      "pivot": [
+        629.0,
+        1142
+      ],
+      "composerHeight": 1700,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_dwarven_home",
+      "key": "dwarven_home",
+      "name": "Дом дворфа",
+      "group": "buildings",
+      "file": "dwarven_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        50,
+        44,
+        1248,
+        1116
+      ],
+      "pivot": [
+        624.0,
+        1116
+      ],
+      "composerHeight": 1150,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_fisher_home",
+      "key": "fisher_home",
+      "name": "Дом рыбака",
+      "group": "buildings",
+      "file": "fisher_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        111,
+        53,
+        1141,
+        1099
+      ],
+      "pivot": [
+        570.5,
+        1099
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_orchard_home",
+      "key": "orchard_home",
+      "name": "Дом садовника",
+      "group": "buildings",
+      "file": "orchard_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        91,
+        8,
+        1194,
+        1146
+      ],
+      "pivot": [
+        597.0,
+        1146
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_weaver_home",
+      "key": "weaver_home",
+      "name": "Дом ткача",
+      "group": "buildings",
+      "file": "weaver_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        247,
+        6,
+        914,
+        1178
+      ],
+      "pivot": [
+        457.0,
+        1178
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_scholar_home",
+      "key": "scholar_home",
+      "name": "Дом учёного",
+      "group": "buildings",
+      "file": "scholar_home.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        167,
+        1,
+        1034,
+        1165
+      ],
+      "pivot": [
+        517.0,
+        1165
+      ],
+      "composerHeight": 1750,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_merchant_home",
+      "key": "merchant_home",
+      "name": "Дом купца",
+      "group": "buildings",
+      "file": "merchant_home.png",
+      "imageWidth": 1213,
+      "imageHeight": 1296,
+      "sourceRect": [
+        225,
+        9,
+        770,
+        1251
+      ],
+      "pivot": [
+        385.0,
+        1251
+      ],
+      "composerHeight": 2000,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_guest_cottage",
+      "key": "guest_cottage",
+      "name": "Гостевой домик",
+      "group": "buildings",
+      "file": "guest_cottage.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        195,
+        39,
+        1035,
+        1111
+      ],
+      "pivot": [
+        517.5,
+        1111
+      ],
+      "composerHeight": 1050,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_general_store",
+      "key": "general_store",
+      "name": "Лавка всякой всячины",
+      "group": "shops",
+      "file": "general_store.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        284,
+        7,
+        1004,
+        1003
+      ],
+      "pivot": [
+        502.0,
+        1003
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_potion_shop",
+      "key": "potion_shop",
+      "name": "Лавка зелий",
+      "group": "shops",
+      "file": "potion_shop.png",
+      "imageWidth": 1263,
+      "imageHeight": 1245,
+      "sourceRect": [
+        319,
+        5,
+        771,
+        1194
+      ],
+      "pivot": [
+        385.5,
+        1194
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_bookshop",
+      "key": "bookshop",
+      "name": "Книжная лавка",
+      "group": "shops",
+      "file": "bookshop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        168,
+        20,
+        1042,
+        1135
+      ],
+      "pivot": [
+        521.0,
+        1135
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_tea_house",
+      "key": "tea_house",
+      "name": "Чайная лавка",
+      "group": "shops",
+      "file": "tea_house.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        110,
+        35,
+        1141,
+        1117
+      ],
+      "pivot": [
+        570.5,
+        1117
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_herbalist_shop",
+      "key": "herbalist_shop",
+      "name": "Лавка травника",
+      "group": "shops",
+      "file": "herbalist_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        47,
+        17,
+        1212,
+        1144
+      ],
+      "pivot": [
+        606.0,
+        1144
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_tailor_shop",
+      "key": "tailor_shop",
+      "name": "Лавка портного",
+      "group": "shops",
+      "file": "tailor_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        221,
+        35,
+        1012,
+        1100
+      ],
+      "pivot": [
+        506.0,
+        1100
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_jeweler_shop",
+      "key": "jeweler_shop",
+      "name": "Ювелирная лавка",
+      "group": "shops",
+      "file": "jeweler_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        24,
+        9,
+        1278,
+        1155
+      ],
+      "pivot": [
+        639.0,
+        1155
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_produce_shop",
+      "key": "produce_shop",
+      "name": "Овощная лавка",
+      "group": "shops",
+      "file": "produce_shop.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        59,
+        33,
+        1225,
+        1134
+      ],
+      "pivot": [
+        612.5,
+        1134
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_small_inn",
+      "key": "small_inn",
+      "name": "Небольшой трактир",
+      "group": "civic",
+      "file": "small_inn.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        59,
+        24,
+        1219,
+        1128
+      ],
+      "pivot": [
+        609.5,
+        1128
+      ],
+      "composerHeight": 1800,
+      "worldWidth": 8,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_guild_hall",
+      "key": "guild_hall",
+      "name": "Дом гильдии",
+      "group": "civic",
+      "file": "guild_hall.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        66,
+        33,
+        1215,
+        1114
+      ],
+      "pivot": [
+        607.5,
+        1114
+      ],
+      "composerHeight": 1900,
+      "worldWidth": 8,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_town_library",
+      "key": "town_library",
+      "name": "Городская библиотека",
+      "group": "civic",
+      "file": "town_library.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        49,
+        11,
+        1221,
+        1174
+      ],
+      "pivot": [
+        610.5,
+        1174
+      ],
+      "composerHeight": 1850,
+      "worldWidth": 8,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_bath_house",
+      "key": "bath_house",
+      "name": "Банный дом",
+      "group": "civic",
+      "file": "bath_house.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        32,
+        18,
+        1254,
+        1115
+      ],
+      "pivot": [
+        627.0,
+        1115
+      ],
+      "composerHeight": 1250,
+      "worldWidth": 8,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_lantern_post",
+      "key": "lantern_post",
+      "name": "Фонарный столб",
+      "group": "decor",
+      "file": "lantern_post.png",
+      "imageWidth": 1214,
+      "imageHeight": 1295,
+      "sourceRect": [
+        270,
+        6,
+        698,
+        1275
+      ],
+      "pivot": [
+        349.0,
+        1275
+      ],
+      "composerHeight": 550,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_flower_planter",
+      "key": "flower_planter",
+      "name": "Цветочная кадка",
+      "group": "decor",
+      "file": "flower_planter.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        264,
+        50,
+        1029,
+        918
+      ],
+      "pivot": [
+        514.5,
+        918
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_carved_bench",
+      "key": "carved_bench",
+      "name": "Резная скамья",
+      "group": "decor",
+      "file": "carved_bench.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        268,
+        72,
+        1030,
+        891
+      ],
+      "pivot": [
+        515.0,
+        891
+      ],
+      "composerHeight": 130,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_notice_board",
+      "key": "notice_board",
+      "name": "Доска объявлений",
+      "group": "decor",
+      "file": "notice_board.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        145,
+        19,
+        1074,
+        1160
+      ],
+      "pivot": [
+        537.0,
+        1160
+      ],
+      "composerHeight": 380,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_market_cart",
+      "key": "market_cart",
+      "name": "Торговая тележка",
+      "group": "decor",
+      "file": "market_cart.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        50,
+        82,
+        1219,
+        1045
+      ],
+      "pivot": [
+        609.5,
+        1045
+      ],
+      "composerHeight": 220,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_rain_barrel",
+      "key": "rain_barrel",
+      "name": "Бочка для дождевой воды",
+      "group": "decor",
+      "file": "rain_barrel.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        281,
+        34,
+        905,
+        1111
+      ],
+      "pivot": [
+        452.5,
+        1111
+      ],
+      "composerHeight": 170,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_garden_gate",
+      "key": "garden_gate",
+      "name": "Садовая калитка",
+      "group": "decor",
+      "file": "garden_gate.png",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "sourceRect": [
+        54,
+        83,
+        1448,
+        876
+      ],
+      "pivot": [
+        724.0,
+        876
+      ],
+      "composerHeight": 280,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_well_pavilion",
+      "key": "well_pavilion",
+      "name": "Колодец с крышей",
+      "group": "decor",
+      "file": "well_pavilion.png",
+      "imageWidth": 1339,
+      "imageHeight": 1174,
+      "sourceRect": [
+        258,
+        34,
+        825,
+        1088
+      ],
+      "pivot": [
+        412.5,
+        1088
+      ],
+      "composerHeight": 450,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_sign_bracket",
+      "key": "sign_bracket",
+      "name": "Кронштейн вывески",
+      "group": "decor",
+      "file": "sign_bracket.png",
+      "imageWidth": 1402,
+      "imageHeight": 1122,
+      "sourceRect": [
+        119,
+        57,
+        1230,
+        986
+      ],
+      "pivot": [
+        615.0,
+        986
+      ],
+      "composerHeight": 90,
+      "worldWidth": 1.5,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "village_v1_sign_general",
+      "key": "sign_general",
+      "name": "Вывеска общей лавки",
+      "group": "signs",
+      "file": "sign_general.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        156,
+        14,
+        1002,
+        1152
+      ],
+      "pivot": [
+        501.0,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        501.0,
+        1152
+      ]
+    },
+    {
+      "id": "village_v1_sign_potion",
+      "key": "sign_potion",
+      "name": "Вывеска алхимика",
+      "group": "signs",
+      "file": "sign_potion.png",
+      "imageWidth": 1199,
+      "imageHeight": 1312,
+      "sourceRect": [
+        228,
+        46,
+        764,
+        1186
+      ],
+      "pivot": [
+        382.0,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        382.0,
+        1186
+      ]
+    },
+    {
+      "id": "village_v1_sign_books",
+      "key": "sign_books",
+      "name": "Вывеска книжной лавки",
+      "group": "signs",
+      "file": "sign_books.png",
+      "imageWidth": 1290,
+      "imageHeight": 1219,
+      "sourceRect": [
+        163,
+        1,
+        963,
+        1198
+      ],
+      "pivot": [
+        481.5,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        481.5,
+        1198
+      ]
+    },
+    {
+      "id": "village_v1_sign_inn",
+      "key": "sign_inn",
+      "name": "Вывеска трактира",
+      "group": "signs",
+      "file": "sign_inn.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        35,
+        42,
+        1243,
+        1107
+      ],
+      "pivot": [
+        621.5,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        621.5,
+        1107
+      ]
+    },
+    {
+      "id": "village_v1_sign_tea",
+      "key": "sign_tea",
+      "name": "Вывеска чайной",
+      "group": "signs",
+      "file": "sign_tea.png",
+      "imageWidth": 1278,
+      "imageHeight": 1230,
+      "sourceRect": [
+        270,
+        22,
+        756,
+        1163
+      ],
+      "pivot": [
+        378.0,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        378.0,
+        1163
+      ]
+    },
+    {
+      "id": "village_v1_sign_tailor",
+      "key": "sign_tailor",
+      "name": "Вывеска портного",
+      "group": "signs",
+      "file": "sign_tailor.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        136,
+        29,
+        1040,
+        1134
+      ],
+      "pivot": [
+        520.0,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        520.0,
+        1134
+      ]
+    },
+    {
+      "id": "village_v1_sign_jeweler",
+      "key": "sign_jeweler",
+      "name": "Вывеска ювелира",
+      "group": "signs",
+      "file": "sign_jeweler.png",
+      "imageWidth": 1222,
+      "imageHeight": 1287,
+      "sourceRect": [
+        134,
+        27,
+        976,
+        1151
+      ],
+      "pivot": [
+        488.0,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        488.0,
+        1151
+      ]
+    },
+    {
+      "id": "village_v1_sign_herbs",
+      "key": "sign_herbs",
+      "name": "Вывеска травника",
+      "group": "signs",
+      "file": "sign_herbs.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        164,
+        38,
+        984,
+        1106
+      ],
+      "pivot": [
+        492.0,
+        0
+      ],
+      "composerHeight": 140,
+      "worldWidth": 0.7,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogPivot": [
+        492.0,
+        1106
+      ]
+    },
+    {
+      "id": "village_v1_road_ns",
+      "key": "road_ns",
+      "name": "Мостовая · Прямая · север–юг",
+      "group": "roads",
+      "file": "roads/ns-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/ns.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_ew",
+      "key": "road_ew",
+      "name": "Мостовая · Прямая · запад–восток",
+      "group": "roads",
+      "file": "roads/ew-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/ew.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_ne",
+      "key": "road_ne",
+      "name": "Мостовая · Поворот · север–восток",
+      "group": "roads",
+      "file": "roads/ne-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/ne.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_es",
+      "key": "road_es",
+      "name": "Мостовая · Поворот · восток–юг",
+      "group": "roads",
+      "file": "roads/es-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/es.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_sw",
+      "key": "road_sw",
+      "name": "Мостовая · Поворот · юг–запад",
+      "group": "roads",
+      "file": "roads/sw-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/sw.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_wn",
+      "key": "road_wn",
+      "name": "Мостовая · Поворот · запад–север",
+      "group": "roads",
+      "file": "roads/wn-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/wn.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_nes",
+      "key": "road_nes",
+      "name": "Мостовая · Развилка · север–восток–юг",
+      "group": "roads",
+      "file": "roads/nes-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/nes.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_esw",
+      "key": "road_esw",
+      "name": "Мостовая · Развилка · восток–юг–запад",
+      "group": "roads",
+      "file": "roads/esw-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/esw.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_swn",
+      "key": "road_swn",
+      "name": "Мостовая · Развилка · юг–запад–север",
+      "group": "roads",
+      "file": "roads/swn-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/swn.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_wne",
+      "key": "road_wne",
+      "name": "Мостовая · Развилка · запад–север–восток",
+      "group": "roads",
+      "file": "roads/wne-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/wne.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_cross",
+      "key": "road_cross",
+      "name": "Мостовая · Перекрёсток",
+      "group": "roads",
+      "file": "roads/cross-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/cross.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_end_n",
+      "key": "road_end_n",
+      "name": "Мостовая · Окончание · север",
+      "group": "roads",
+      "file": "roads/end_n-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/end_n.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_end_e",
+      "key": "road_end_e",
+      "name": "Мостовая · Окончание · восток",
+      "group": "roads",
+      "file": "roads/end_e-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/end_e.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_end_s",
+      "key": "road_end_s",
+      "name": "Мостовая · Окончание · юг",
+      "group": "roads",
+      "file": "roads/end_s-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/end_s.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_end_w",
+      "key": "road_end_w",
+      "name": "Мостовая · Окончание · запад",
+      "group": "roads",
+      "file": "roads/end_w-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/end_w.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_road_plaza",
+      "key": "road_plaza",
+      "name": "Мостовая · Круглая площадка",
+      "group": "roads",
+      "file": "roads/plaza-iso.png",
+      "imageWidth": 256,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "composerHeight": 128,
+      "worldWidth": 1,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "catalogFile": "roads/plaza.png",
+      "catalogWidth": 256,
+      "catalogHeight": 256,
+      "catalogRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "catalogPivot": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "village_v1_chimney_smoke",
+      "key": "chimney_smoke",
+      "name": "Дым из трубы",
+      "group": "smoke",
+      "file": "chimney-smoke-atlas.png",
+      "imageWidth": 1774,
+      "imageHeight": 887,
+      "sourceRect": [
+        177,
+        165,
+        116,
+        234
+      ],
+      "pivot": [
+        58.0,
+        234
+      ],
+      "composerHeight": 260,
+      "worldWidth": 1.2,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false
+    }
+  ],
+  "files": {
+    "bath_house.png": "6c77fb7e6f0f982bc899bb7696c6b04b3b973cc9cd6af63622b97e3916506c36",
+    "bookshop.png": "ed747e2242bf525d2b4b87b82b0ea8bc938df017aa0b01e45e4aa094b0d0f9ee",
+    "carved_bench.png": "912eeb29439286c414fd0f3a070c75d858e8d1ac72a4fd0df8b2f3abf09fe6b0",
+    "chimney-smoke-atlas.png": "b5ca9a38389f8a2a1b09bcb95b397affc524c2e5494f1448b796b03a56c11716",
+    "cobble_material.png": "01874202e8f05c3147abb12272d748ea20dbb2dd165adab8ab121d1d5fd98f60",
+    "dwarven_home.png": "a6928a433744e2dffc06afe1c1b51825fe517e3f808a55245a8c9d67644352a6",
+    "elf_home.png": "636d87aef6755a95c2207f0e024c96bd00910f83a7125ea3356953a9b6b98053",
+    "fisher_home.png": "e95d9e838d35540cec91f7082d7fb369cf7109045e0d9f55e60d3eb3311b88c8",
+    "flower_planter.png": "7ee24078cdef5e08931b9cf89dc4219935d98fb08875ee9830f04ef4d5aaa34f",
+    "garden_gate.png": "9233bc60015391a2fcd89fb23ec3981a5050c3c91ba190d1e1f2b3ff36756b54",
+    "general_store.png": "ba4515085eda576d2109ddc12db33a9e33e9d1d328e1f8d5c7b6608939296a1a",
+    "gnome_home.png": "1038f19565bb2933f5fd793a81aab9abf6a74a507c125fbc16db295f819b53ad",
+    "guest_cottage.png": "5c41014005ed0adc5682a3744f2326f578d776366ff8b8a41a2c6b9d44a15167",
+    "guild_hall.png": "409bb765747d87c0fa297c74be7fd23ef45a7a945984ac45763efefda15d6177",
+    "herbalist_shop.png": "57565003a5e7336f2953adcd7d7834fc0b7e501e5fef497430bd277dce17a6d6",
+    "jeweler_shop.png": "e52ed74f84bc5ce477b1819cf53aaa4f003c1c05984ed0a263aceddfc9347cce",
+    "lantern_post.png": "31ab8e300fbd373884360031ba4c72c89973ad3c66ef5d70cbd5b0a1868dfa96",
+    "market_cart.png": "9e0e7686abb0ef5d184222899b36f36495564d993fc1f80ff13699e058d2d44b",
+    "merchant_home.png": "02bc174e986846c7484f8354cfd401108b141b1eec660dd604de28dfdc506075",
+    "notice_board.png": "67ddee7ea13e1d955be6eef3f1548c01efa1ac75800f7a083db691ffaba45355",
+    "orchard_home.png": "7813a6802d7e4db5bcb55de81a047f2b26ea4571d44a57ef92b26ef0e5850e59",
+    "potion_shop.png": "7ef5ff84705899525600a7870b2dc736f83fd6be377c9b62f31a21daaf3f6a25",
+    "produce_shop.png": "b6aab22b3acfc0babdb8a6e90f4198b926ef972866282d5b881b02053e98fcea",
+    "rain_barrel.png": "668a24298435c1b2595fac8ef4e25989cd485a121645dfca4b987d8e9c559490",
+    "roads/cross-iso.png": "f2d6deb9190948e9e8cc9858d41044a8398a3c14527a3d48f7963e2085bb8bb3",
+    "roads/cross.png": "373f5344155f89a113dcfea8cd60b5831ac89914e8a52fd59b7002953a627729",
+    "roads/end_e-iso.png": "ed66904201a8f1e1bb7aee391a5217b485b57434044ceab60847aad89ba9e777",
+    "roads/end_e.png": "69d4846d3fffb73de09df8afafc41ec62c1168134083c04b7339797b389835be",
+    "roads/end_n-iso.png": "eca14e8f64cc30415f05baa5dbb3bc18d509a7a0bf6d16c6b731c22ec8c0094d",
+    "roads/end_n.png": "31161f106142645bce3934fd13b69f77d942039b6305ab874d1d2432a33cca79",
+    "roads/end_s-iso.png": "dac1d70636992b282aba7f983be992d9f2d8fdf42dbad423ed6254eb7cdd7bd1",
+    "roads/end_s.png": "30df462df69ca4506c7391e24aae0273923e212a7f474bb2521d714c8a4d89f3",
+    "roads/end_w-iso.png": "c427a834e62772e874169079dc73ea12ef75cf36bd4ca9735a67f62a396a8bf7",
+    "roads/end_w.png": "0f181dbf337d8a6b64cda19bcc1e1d00710a6b66ffd0640a359fdbd230404ab9",
+    "roads/es-iso.png": "680f0191db5f067b7fa979557c9f4b319b902838493ac6e4a7d4957e50eab6e1",
+    "roads/es.png": "af2282dbb15714206598eb1c538a1c49f22352fbe9995bd8aa9747c463a6e37b",
+    "roads/esw-iso.png": "d1e79d6e4242792ea1bc757e603801e6729deb6eba8a70c11da9229245453521",
+    "roads/esw.png": "41e5b72139aa393687734772f0a84014a2eb493bdaa4ec56e02e1353e9b707ab",
+    "roads/ew-iso.png": "0ce2c973d0f43a24313cf5435b0e425d6c49c43a6213a8af8080a02a797e8649",
+    "roads/ew.png": "017e0da910409369df8d4abab56ef80eda98566e9b4b67f3f439f9c8934b6e5f",
+    "roads/ne-iso.png": "724464a0e9bf1850c5d83057069e0195eace516d220088cc9b59121e2d4fe67d",
+    "roads/ne.png": "90a20b6390f5c19abc947908673c97dc368a49c8bdd40a468c836df6a77ac9f9",
+    "roads/nes-iso.png": "1443c8cf6c2c4492e26a648a8d79a7d85fa20159dad4ccf3740d35d94a6b74ba",
+    "roads/nes.png": "9424a9b2a89c7c0a29b5877b47000d4c0760fb2e97ef9afa2f2a5c9510082624",
+    "roads/ns-iso.png": "53e74f1bcf312610778d5d093a66357f7e852c886510b154228ad5d1dbf54965",
+    "roads/ns.png": "8d730328de0cdedf78cbcda6d977efee8dfbacaec2468f053226e92c6a4be00f",
+    "roads/plaza-iso.png": "47795eb1add731003a8805e86761abca7c9b9e1950acc60ad5ed1f909474587f",
+    "roads/plaza.png": "1486f159af6be0671cf2eb4e8633883f6ce465724562784c4d264e6413df00fb",
+    "roads/sw-iso.png": "cd600b467ca9cef4a20c70e0f7ce407c4278db0f81943c0b00fb70da7a256968",
+    "roads/sw.png": "b045a439db6e18308d0d2a571b9333c1b9cb32d9173d3f18b0f3d1eea8d91f26",
+    "roads/swn-iso.png": "2d372358641c115a39343fa61a26996aa53f6ecfc5593cb58877f2837b7d0c7d",
+    "roads/swn.png": "9cfd2c7e3adc5ae0e917082cd3a7f5cc080e5824e3777f6c06898c6ed4517a75",
+    "roads/wn-iso.png": "6424ce5d4d4a60faf86c59e4deb5d0ea2acfa04ce82f03074c0d59e1cbeac926",
+    "roads/wn.png": "0473e5375bfd856e0b20cfd7c12eb16309215e7cecb0ed4ec3ea643a7361fcc6",
+    "roads/wne-iso.png": "1ced388f7fdc2c57aa668da5701fbcabf6c72724038f5772ba5b52d4f63821b6",
+    "roads/wne.png": "9553f0dab98edb818115722d4a305eba84ea4cdc44291dc96c9f4cdf07adcef8",
+    "scholar_home.png": "7ad4f66d4cc7df145f7b3bf4760a7125872dfd2e1b62066c61223daa0f449664",
+    "sign_books.png": "81bb09baacc0065effc8e50930155027711f53972065913226a94959416c0949",
+    "sign_bracket.png": "37d9fa00f29dff975be5c03d2ea86c72754c3310c0b697182c37a17143f6b0d8",
+    "sign_general.png": "b59c0f897a8391f3c35852cdab81ec30fa3c12cdf7631620f817b076a659afbd",
+    "sign_herbs.png": "22b5dd2ca23ed532a6372c86e6306562965db56efcc2d077cfc412d7f634dd6c",
+    "sign_inn.png": "b6a8b26e0a28394de7a286b077a6bb5b24b97451f19048bdfbfa6e363181bad3",
+    "sign_jeweler.png": "5327f5d3ed7307568bce15fe7a26cd522371dfe4aea12acb46f913b10777d1fc",
+    "sign_potion.png": "ce47d9cdb116180a4ffcc04a89479ec2a9c488953a6ee4527f99d3436a4074be",
+    "sign_tailor.png": "2b5bc2246a5eb4788e97efb779a88e78cb16e867bbbf6c6159e824915d3e102c",
+    "sign_tea.png": "c01793a1c0a861de2f1b0e88b075ff91b6b86eb3edf05163017536fcb5598eb3",
+    "small_inn.png": "f308719d16b50240a3fc31159f220f0c31ed70b620b98b2fb21b826f11c86db1",
+    "stone_home.png": "14151bdc1503e96ad120ec4548fcb800138bbee28804baae96400028c75108da",
+    "tailor_shop.png": "e5481325b7df1b39ae1f2043823b0ea4164d65655f491becc2406ce3baefcf9a",
+    "tea_house.png": "cfd7cbfdc802dc52edf2caaea6923c0b6ca88836371c2e4c40c8421cefb4ed49",
+    "thatch_cottage.png": "168a761b104cd09f58d26e3b6414da6853b46568b9a0b4e8e918b1cfeb382f09",
+    "timber_home.png": "e8ea43e93fc7ddf9a66a3bc32c1101c0fb4ade9dd89e43635b2f23ff3454aa14",
+    "town_library.png": "bbffd98798ff5aefab955616a59a9203d81e6f2c7a52b67f9a85cb07b42c593e",
+    "weaver_home.png": "d02a054bfa46421341bf6907d56b91a0f933b14085eeada3d7d446655da92a0c",
+    "well_pavilion.png": "0984b00fead81b4cc4899d65903dc3187696e163ddf5f6fe154c9b090636469c"
+  },
+  "smokeFrames": [
+    [
+      177,
+      165,
+      116,
+      234
+    ],
+    [
+      598,
+      108,
+      182,
+      291
+    ],
+    [
+      1016,
+      60,
+      239,
+      339
+    ],
+    [
+      1445,
+      53,
+      250,
+      346
+    ],
+    [
+      154,
+      580,
+      165,
+      258
+    ],
+    [
+      581,
+      501,
+      222,
+      337
+    ],
+    [
+      982,
+      492,
+      299,
+      346
+    ],
+    [
+      1437,
+      493,
+      276,
+      345
+    ]
+  ],
+  "animationPolicy": "Buildings, decor and roads static; only separate signs and chimney smoke animate.",
+  "notes": [
+    "41 new painted props, one new road material, existing smoke reused.",
+    "Road geometry and mirrored material periods authored in villageRoads.ts.",
+    "All building artwork is static and has no baked smoke.",
+    "Source PNG pixels preserved. Pivots measured from alpha >=16."
+  ]
+}

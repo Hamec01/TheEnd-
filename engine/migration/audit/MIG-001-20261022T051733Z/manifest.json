@@ -1,0 +1,1514 @@
+{
+  "ticket": "MIG-001",
+  "capturedAtUtc": "20261022T051733Z",
+  "root": "C:\\theend",
+  "head": "9b900fcd3f17de3487a3f7da1a78d6ac9472593d",
+  "branch": "main",
+  "files": [
+    {
+      "path": "MIGRATION_TASK.ru.md",
+      "exists": true,
+      "bytes": 819,
+      "sha256": "ea9a550a5668d6334d45bfe548251b635098071280c7fa53fd5607f9baa3deb2"
+    },
+    {
+      "path": "THE END Editor/.gitignore",
+      "exists": true,
+      "bytes": 17,
+      "sha256": "7dda085da0fd1e1c1d39f25f1bc50879054f8d59e8a99dbb39504102cd728139"
+    },
+    {
+      "path": "THE END Editor/OPEN EDITOR.cmd",
+      "exists": true,
+      "bytes": 164,
+      "sha256": "f1ea67b9d8dc8a9df0e022f30cf44cd27fcca22566af55418e13ef10ac2146c5"
+    },
+    {
+      "path": "THE END Editor/OPEN VILLAGE.cmd",
+      "exists": true,
+      "bytes": 124,
+      "sha256": "02fd3ca72ec30beef632d01f1d86da0abbedd1c28d2410fdab13b370fb5b0483"
+    },
+    {
+      "path": "THE END Editor/OPEN ZONE EDITOR.cmd",
+      "exists": true,
+      "bytes": 101,
+      "sha256": "6e79cd88d57b698c668ac96722d9bc00e5b5dfdc1710fe4f69a5d1f67628374f"
+    },
+    {
+      "path": "THE END Editor/README.txt",
+      "exists": true,
+      "bytes": 3882,
+      "sha256": "57db21dcab306c9339b63576f7a89dedcaf775759f63971a39c1df0b547fd309"
+    },
+    {
+      "path": "apps/backend/data/theend_content.local.json",
+      "exists": true,
+      "bytes": 3439837,
+      "sha256": "17c013f96db506a2368506b18d9aceacc993d4194650a019a2dfd5fe04a11890"
+    },
+    {
+      "path": "apps/backend/src/content/content.types.ts",
+      "exists": true,
+      "bytes": 59625,
+      "sha256": "c22e1b1685412ad0a114bb8c1261357c2f3ca732ce4b350f764dca802bb4c192"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/blacksmith-left.png",
+      "exists": true,
+      "bytes": 72809,
+      "sha256": "a94c64892045457d295f55d691fbeb84b66997e8f5418706ed495a06bce1593f"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/blacksmith-right.png",
+      "exists": true,
+      "bytes": 73230,
+      "sha256": "cc9673dc9577504b865f0dfa3c56a5246ae348dacf0eb2045035edd40ad159d4"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/elder-left.png",
+      "exists": true,
+      "bytes": 63494,
+      "sha256": "3d947d1557266e836991e375159928c7a78ae22746c2caef2337a91503398733"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/elder-right.png",
+      "exists": true,
+      "bytes": 63255,
+      "sha256": "224d62678a3ef19c414a87dfbfab8b58a4883e63cfaf052f5edad8876590aa8f"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/enemy-left.png",
+      "exists": true,
+      "bytes": 46342,
+      "sha256": "e5c914f2e8f05c76e2cb005b785bbdbbad9b647800384058fcc633ffbbbdd59c"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/enemy-right.png",
+      "exists": true,
+      "bytes": 45606,
+      "sha256": "2d5457dcb8912559d09ca4bc04b4b082af19c28e9845d289827d4585d106ba72"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/guard-left.png",
+      "exists": true,
+      "bytes": 81718,
+      "sha256": "5d1046cb54258b4c6b0a567ceb52302a27227727d2457efaadd52735599d279b"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/guard-right.png",
+      "exists": true,
+      "bytes": 82102,
+      "sha256": "75182562b77ab3b31749cf4ba4df4866884c1e1161a624279991f3ffc9ead850"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/hero-left.png",
+      "exists": true,
+      "bytes": 67522,
+      "sha256": "17d96c6800733ceb167b4576f175b105955b65ff39fc75f2b5c443f0c6147a87"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/hero-right.png",
+      "exists": true,
+      "bytes": 66641,
+      "sha256": "68ea1c0ca6b99ea0593c180d39f11a19bc32528d3c85aef196b7d596ee818e43"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-characters-v1/source-appearances.json",
+      "exists": true,
+      "bytes": 29741,
+      "sha256": "36d6a2964af6a6b271d8f20d659f6d7c9b4d0085166bc4ea95c2a339ca72d39f"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-prototype/elder.png",
+      "exists": true,
+      "bytes": 1795223,
+      "sha256": "b5efe95e6efda72472b783a63ea8ce5a55eade44f807cbe2f135460fa9b31482"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-prototype/forge.png",
+      "exists": true,
+      "bytes": 17167,
+      "sha256": "9498bb8adf91da45ddcb54b0c19c8eb3f473590803fb91433db0de59c20c7616"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-prototype/ground.png",
+      "exists": true,
+      "bytes": 3499201,
+      "sha256": "f6d5afdbefa4af4ba1fac8dc179e217064cfbfac7321206248fd551d19ad5ebb"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-prototype/hero.png",
+      "exists": true,
+      "bytes": 1772163,
+      "sha256": "7551f88bedaa61640820bf6a94cf23b6e3aa53ef3a5b430203e27548d89e4a74"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-prototype/house.png",
+      "exists": true,
+      "bytes": 2583447,
+      "sha256": "ba93472f3f1ec1695d09e9393e7174447b65533505a070dc3920f6d2b40aee22"
+    },
+    {
+      "path": "apps/frontend/public/assets/village-prototype/tree.png",
+      "exists": true,
+      "bytes": 1965159,
+      "sha256": "e1ef0ac417aaf31aa991d94f33235ac614ec247239da24fa4468f4a9a0214fdd"
+    },
+    {
+      "path": "apps/frontend/src/admin/AdminApp.tsx",
+      "exists": true,
+      "bytes": 10321,
+      "sha256": "209b339a9416d62af5279f1a0e0ae016faaa12579740a6980971d9374a6fbf76"
+    },
+    {
+      "path": "apps/frontend/src/admin/AdminLayout.tsx",
+      "exists": true,
+      "bytes": 8188,
+      "sha256": "9005d38d49c92b9b633b0efade9017b386728c9141b98262a3dc588749cb5612"
+    },
+    {
+      "path": "apps/frontend/src/admin/AdminLogin.tsx",
+      "exists": false
+    },
+    {
+      "path": "apps/frontend/src/admin/components/ItemCompositionEditor.tsx",
+      "exists": true,
+      "bytes": 1878,
+      "sha256": "81352087a93928f80ac6015362baff72ca48b6d0896b672ca78b0569a5634f1e"
+    },
+    {
+      "path": "apps/frontend/src/admin/components/NpcWorldBehaviorEditor.tsx",
+      "exists": true,
+      "bytes": 1889,
+      "sha256": "c7ef6cd5181435ae9b88e124a508d57f095c4a423528e44c29de4d034c7599b2"
+    },
+    {
+      "path": "apps/frontend/src/admin/pages/AssetEditorPage.tsx",
+      "exists": true,
+      "bytes": 2958,
+      "sha256": "58fcb9f635381779aaa9338540a713d101cb9d91b6bb3ec79bc4b8f87ed808f1"
+    },
+    {
+      "path": "apps/frontend/src/admin/pages/ItemsPage.tsx",
+      "exists": true,
+      "bytes": 89931,
+      "sha256": "f40abc54b37a86502b302cd85e660c7c51dcdb2be926f1542b7601358b8bf936"
+    },
+    {
+      "path": "apps/frontend/src/admin/pages/NpcsPage.tsx",
+      "exists": true,
+      "bytes": 83339,
+      "sha256": "15b7d5528be9ec2ed2df761110597aefb67d9d4c5efe0c81efe99fe63aaae151"
+    },
+    {
+      "path": "apps/frontend/src/admin/pages/VillageScenarioPage.tsx",
+      "exists": true,
+      "bytes": 34701,
+      "sha256": "99be4723208b6ed252d181b249ae866704a2ce8bdb8e25af2bc0396d57253829"
+    },
+    {
+      "path": "apps/frontend/src/admin/pages/ZoneEditorPage.tsx",
+      "exists": true,
+      "bytes": 3116,
+      "sha256": "bdcc93f8353d7c13097bbbaa69fe1f0c13a081dc43ab8a0fb0727600aefb0e82"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/NewMapForm.tsx",
+      "exists": true,
+      "bytes": 2748,
+      "sha256": "f6436152f69bbd8d8a508e7e2d95d0c2e45c023cdfb5af095bc389ccc75c5f26"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/NpcInspector.tsx",
+      "exists": true,
+      "bytes": 4481,
+      "sha256": "7cf44b483fea30cd1756ee145006896aa04d217167ed1bc0a3aca628474bc136"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/VillageInventoryPanel.tsx",
+      "exists": true,
+      "bytes": 2663,
+      "sha256": "b5d511ee1466c63d5846c28ef0af8b9d3b2c7ebf305421793c575b262bc6d50e"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/VillageMap.tsx",
+      "exists": true,
+      "bytes": 21489,
+      "sha256": "ac49543d312207d0987bda3c94128362a22225bd96887c21314c34138cbbf2ab"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/VillageObjectArt.tsx",
+      "exists": true,
+      "bytes": 2370,
+      "sha256": "2843c0059cefdd714aaaccfef8a382eb2275089acdb1e9e0027c7936f99dace2"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/VillageScenePanel.tsx",
+      "exists": true,
+      "bytes": 2434,
+      "sha256": "511c57abe6b1dde48ef7ce6d98fbc308647ced7dfa8a4a96b8aff2bfa7484e7c"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/WorldGameplayPanel.tsx",
+      "exists": true,
+      "bytes": 6380,
+      "sha256": "b7d139e91e5220b3d5a9012ea43e29a84196334f1602b5d88b353da40603b080"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/WorldInventoryPanel.tsx",
+      "exists": true,
+      "bytes": 2653,
+      "sha256": "39873d6cd63518bb48ba2a38ca30601e4bc36fae0fad6ef88ea5b5c2be33feba"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/adminNpcCatalog.test.ts",
+      "exists": true,
+      "bytes": 2567,
+      "sha256": "a5401767b6a19f0d0a5821539350f37aedc5ce555eefeb88b79d382b97a24701"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/adminNpcCatalog.ts",
+      "exists": true,
+      "bytes": 3629,
+      "sha256": "c6b3bbdf1fe722bc32ed604525b9e9986e4f828ffa8c8c821ebd3bcce84a42fe"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/gameCamera.test.ts",
+      "exists": true,
+      "bytes": 706,
+      "sha256": "978d81fff51439025a4611c37256cb06a4497995dcb8913dd8d4cff2df17c340"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/gameCamera.ts",
+      "exists": true,
+      "bytes": 341,
+      "sha256": "98e761557e578f75235f41eb749492458858a99b9afdc2f3c6857c7086c3ef7b"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/sceneGeometry.test.ts",
+      "exists": true,
+      "bytes": 2182,
+      "sha256": "608279ebc6df66f2aff46543f3e7200d9ffdfe1925d658368ccc51e69beefb8c"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/sceneGeometry.ts",
+      "exists": true,
+      "bytes": 2160,
+      "sha256": "5ccc2d3b2948738e5f1954970d833277e0367f797fb3223be023a4b8b209c680"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/skillInput.test.ts",
+      "exists": true,
+      "bytes": 1159,
+      "sha256": "92d37c7210d98e765f691d02f720cf0b47a185b35f507865ba727cb7ce3463a5"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/skillInput.ts",
+      "exists": true,
+      "bytes": 434,
+      "sha256": "105274a6019a25a8caa2107a285c6da9f9961194000906cc26e691a446858975"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/village-scene.css",
+      "exists": true,
+      "bytes": 6676,
+      "sha256": "5dc8feae8fbfd694a83663c67566db22fe6115fac33dce814e9892fa9f009f45"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/village.css",
+      "exists": true,
+      "bytes": 3560,
+      "sha256": "7bbddb1fb8a6e199c9666c69bff952707ae982c3288d8576839838db33a35c6a"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/villageApi.ts",
+      "exists": true,
+      "bytes": 4322,
+      "sha256": "da4f45c58093221d945fa9e14b26f74d087ad8c5002c8502d2910eb3c056f91e"
+    },
+    {
+      "path": "apps/frontend/src/admin/village/worldContent.ts",
+      "exists": true,
+      "bytes": 6387,
+      "sha256": "49a78f05c90dbcf5bc351b724b99bfec656479943f46c230fa12e2e45642cb48"
+    },
+    {
+      "path": "apps/frontend/src/components/InventoryPanel.tsx",
+      "exists": true,
+      "bytes": 174954,
+      "sha256": "d5581df10e6da7d595ff1f9e9ac0f78410c0028cf325ccf56c11a290a51cac8a"
+    },
+    {
+      "path": "apps/frontend/src/config/adminConfig.ts",
+      "exists": false
+    },
+    {
+      "path": "apps/frontend/src/config/featureFlags.ts",
+      "exists": true,
+      "bytes": 768,
+      "sha256": "1ba9bf91364495675915e5d298e13c27e187497344b25d919adb521e7dce4acb"
+    },
+    {
+      "path": "apps/frontend/src/services/adminAuth.ts",
+      "exists": false
+    },
+    {
+      "path": "apps/frontend/src/services/content/models.ts",
+      "exists": true,
+      "bytes": 38401,
+      "sha256": "4f4b304b49de030699248b9ba98af970322895281bbf0d704b505857759ad358"
+    },
+    {
+      "path": "apps/frontend/src/types/dialogue.ts",
+      "exists": true,
+      "bytes": 5562,
+      "sha256": "8589c42f3aebd01969458ab84fbcdf78c77a9b9df1e95f8ba860a5c646962031"
+    },
+    {
+      "path": "apps/frontend/src/types/npc.ts",
+      "exists": true,
+      "bytes": 6139,
+      "sha256": "ed53dc4977f7a591cdc82fabef96af56b540f94325f626d4fa4ebc18bb1017d4"
+    },
+    {
+      "path": "apps/frontend/src/utils/equipmentComparison.test.ts",
+      "exists": true,
+      "bytes": 1002,
+      "sha256": "16ab481969adc088b411f9bd299a7ebd2480a3034b8e8f8f34196053dff8d6f2"
+    },
+    {
+      "path": "apps/frontend/src/utils/equipmentComparison.ts",
+      "exists": true,
+      "bytes": 569,
+      "sha256": "5c08cd4b17a82f6c5e015ca7c5a1d18b6d612dd6930d9f9098718b0abcd2950a"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/CSharpMapExportButton.tsx",
+      "exists": true,
+      "bytes": 2573,
+      "sha256": "582dac608a1635d79172ae0ec7b5fe017baaed8a549d48f648fda48065e23ba4"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/SpriteImportPanel.tsx",
+      "exists": true,
+      "bytes": 12411,
+      "sha256": "d3202cab068735ace2881f297849e3712fc2cd4b2abc2e15c357089dc094c926"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/WorldMapCanvas.tsx",
+      "exists": true,
+      "bytes": 78659,
+      "sha256": "5480e51c182d3c8b5f0d780ffee38a2451f01da27eb03fd98a406076497c5da5"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/WorldMapScreen.tsx",
+      "exists": true,
+      "bytes": 500062,
+      "sha256": "e1d255b2ac5c692d535fff8484f44ede69da926fe1c591eb94ca1b634d0c82c5"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/editorSourceGuard.test.ts",
+      "exists": true,
+      "bytes": 2367,
+      "sha256": "83cea6d70e8ddb34280f9df773ad8c97afa665df9c2595e8f9862a85eaa83b36"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/editorSourceGuard.ts",
+      "exists": true,
+      "bytes": 1002,
+      "sha256": "b44e5479fef19f8201c606f34d1c675bb5eaa791fe6e613c26a5a21b9c2aa163"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/spriteImport.css",
+      "exists": true,
+      "bytes": 1266,
+      "sha256": "c8896c96c5c95da7f2d3157eacfc4797d1110ff91209a5fb7bdc06ac33fdc187"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/zoneEditorSourceLoad.test.ts",
+      "exists": true,
+      "bytes": 2118,
+      "sha256": "bdbd06bb7cebbd5c27fbf2d53739310c54b6f89d0f77c3a41e264b7c4c4956f7"
+    },
+    {
+      "path": "apps/frontend/src/worldmap/zoneEditorStorage.ts",
+      "exists": true,
+      "bytes": 32535,
+      "sha256": "c6e7201a34b703d41eb497c8b18c375abce47013c86e9f6ff56319d93cfa1a34"
+    },
+    {
+      "path": "apps/frontend/vite.config.ts",
+      "exists": true,
+      "bytes": 1205,
+      "sha256": "96773df68336b03524b6c5c80a04c42255aaee6890c71c052518312582194807"
+    },
+    {
+      "path": "engine/.gitignore",
+      "exists": true,
+      "bytes": 55,
+      "sha256": "7283c6e0c6840670352278e6ce454365288c2d890a19623773cd2adb0d9bac21"
+    },
+    {
+      "path": "engine/ACTION_RPG_COMBAT.ru.md",
+      "exists": true,
+      "bytes": 12068,
+      "sha256": "7800ff2e165bf304442f4065a9d40f5613a8913affb5297627715a0b50401fec"
+    },
+    {
+      "path": "engine/CHIBI_EQUIPMENT.ru.md",
+      "exists": true,
+      "bytes": 7487,
+      "sha256": "7fcd8d1fd56d1aac70ba4f0915a1ea91e9fdd0a7e807fa806ee590a4d8bce8d5"
+    },
+    {
+      "path": "engine/CONTROL_AND_INVENTORY_DECISIONS.ru.md",
+      "exists": true,
+      "bytes": 11366,
+      "sha256": "8e31bd55ec45365ce114a70441b79aa11f03e5b2217c047edae92b4cbaa86cfa"
+    },
+    {
+      "path": "engine/Directory.Build.props",
+      "exists": true,
+      "bytes": 237,
+      "sha256": "bf23a5a89d4da1f7b12145f025d86ee88aa6f6f6b2dbb7d2fa4bc042fff5fe50"
+    },
+    {
+      "path": "engine/EDITOR_ROADMAP.ru.md",
+      "exists": true,
+      "bytes": 14745,
+      "sha256": "c51eaddd4504e12c690c22dcc364fb0b174d76658b808b1fc3ebc333ff341bf3"
+    },
+    {
+      "path": "engine/IMPLEMENTATION_PROGRESS.ru.md",
+      "exists": true,
+      "bytes": 23248,
+      "sha256": "8eacf222c96be6991ac3655b84204c1940687dfe567ef05d7ffe982b4985e485"
+    },
+    {
+      "path": "engine/LEGACY_EDITOR_AUDIT.ru.md",
+      "exists": true,
+      "bytes": 30984,
+      "sha256": "c319f39b797a1fe44e225d85aea745d70b9732e870a9d9558914d494653f4cb6"
+    },
+    {
+      "path": "engine/NPC_VISUAL_PIPELINE.ru.md",
+      "exists": true,
+      "bytes": 5385,
+      "sha256": "52c55514f00b4421e1097357ec9464bce557b4d5f6df5d97706b906577707638"
+    },
+    {
+      "path": "engine/OPEN_WORLD_IMPLEMENTATION.ru.md",
+      "exists": true,
+      "bytes": 38716,
+      "sha256": "23a763f3eff1fb61b45eb5e2419f3945bbfca9571ea8c1f6070370a60f6cf8c1"
+    },
+    {
+      "path": "engine/PERFORMANCE.ru.md",
+      "exists": true,
+      "bytes": 11883,
+      "sha256": "b8b0cc43b3d3b72f2b650855f98a9fb365fb024fb3948b8b1131968254e4d7fc"
+    },
+    {
+      "path": "engine/README.ru.md",
+      "exists": true,
+      "bytes": 12888,
+      "sha256": "367802e10411f6555fdca66efef126055ad4061d8bea6c28c9c6eed45e24867a"
+    },
+    {
+      "path": "engine/ROADMAP.ru.md",
+      "exists": true,
+      "bytes": 16071,
+      "sha256": "14dcd7c6c197f109402f5bd8688bc2ee3a816678d0650ca5857ad929f9c94cf3"
+    },
+    {
+      "path": "engine/SCENE_EDITOR_WORKFLOW.ru.md",
+      "exists": true,
+      "bytes": 14569,
+      "sha256": "bdfcd6720f42c5f2640cb02d75be29c93bde44647be7ca5b78e64ab60bc0192d"
+    },
+    {
+      "path": "engine/TheEnd.Engine.slnx",
+      "exists": true,
+      "bytes": 505,
+      "sha256": "fc5be0306cece0af368011570f4410c2f7a2e1b332e9924b446ad2c14ef7c329"
+    },
+    {
+      "path": "engine/VILLAGE_SLICE.ru.md",
+      "exists": true,
+      "bytes": 12434,
+      "sha256": "4b4edef28fcf0e7db4344ea06e669f5e242957b821bb32b2478baa62e0f4e149"
+    },
+    {
+      "path": "engine/VISUAL_AND_EDITOR_SPEC.ru.md",
+      "exists": true,
+      "bytes": 6351,
+      "sha256": "1892843bf16e9ff0fc32acdb80f4dcc025902723ddbfa4e02b724106882a3cde"
+    },
+    {
+      "path": "engine/assets/catalog.json",
+      "exists": true,
+      "bytes": 35337,
+      "sha256": "f11126f9bc442c04b5ccca630f677c66d594098dd699e31131b4cfffeebc4fc7"
+    },
+    {
+      "path": "engine/assets/composer-trees-v1/birch.png",
+      "exists": true,
+      "bytes": 1720850,
+      "sha256": "71c401cdf68c2d70ef207eb18bce1bfb0961049972df1138f1317988aa1ad9d3"
+    },
+    {
+      "path": "engine/assets/composer-trees-v1/oak.png",
+      "exists": true,
+      "bytes": 1965159,
+      "sha256": "e1ef0ac417aaf31aa991d94f33235ac614ec247239da24fa4468f4a9a0214fdd"
+    },
+    {
+      "path": "engine/assets/composer-trees-v1/pine.png",
+      "exists": true,
+      "bytes": 1283902,
+      "sha256": "da212b074c56d39dc78cc94c37c762067c41b4dc8c00009150829722b0c96748"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/cobblestone.png",
+      "exists": true,
+      "bytes": 9049,
+      "sha256": "c51171bbf86268a45cf1f3554d6c6f245ffcbd621612f3c05cc3a472097056aa"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/dirt.png",
+      "exists": true,
+      "bytes": 8893,
+      "sha256": "8312558f6ddd8ca4efa940981d72205ca169b2795023125af4adababe428c1cf"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/dirt_alt.png",
+      "exists": true,
+      "bytes": 8633,
+      "sha256": "8759737edb36cb2aac2511e2f8f51d232c1d074d6f80436acf4b63c7921eb34f"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/farm_crops.png",
+      "exists": true,
+      "bytes": 9753,
+      "sha256": "33bbf2a2e764ca387797367f8fbae692b1248cd36496dbbcfe13f34bdb68b436"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/farm_plowed.png",
+      "exists": true,
+      "bytes": 7622,
+      "sha256": "a3e0b0844da4eae2c04533cbe6b1028446f3d9b4ffc36bbf68fa96f223f8541b"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/farm_wheat.png",
+      "exists": true,
+      "bytes": 9596,
+      "sha256": "364d198ec9ccb37ec0db888b02a2c019512d9d8cb83428d2c8b2f575ff513f88"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/meadow.png",
+      "exists": true,
+      "bytes": 9760,
+      "sha256": "60ce6769104ffc1f1575fa0199fbfaff5df2ae9e239dc2535df8d4390e1e32f2"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/mountains.png",
+      "exists": true,
+      "bytes": 8179,
+      "sha256": "e411160bed844704bb9dcff778338126feeb42be52c6ce41ecca4f8d108e5469"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/plains.png",
+      "exists": true,
+      "bytes": 9682,
+      "sha256": "3ddd2a30fed35e00fbeff5b76ed2f8df7fd9d3c12340a5443e776b912e6218f4"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/sand.png",
+      "exists": true,
+      "bytes": 6134,
+      "sha256": "d93af16d23f8a782735910cb5c7a4e8339a0203287e0caac8bc5bb20ab879a1e"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/sand_alt.png",
+      "exists": true,
+      "bytes": 6264,
+      "sha256": "363bed4b762c36fef5f9ef4e0f11b1b028824a3924c39717681ed5a5de9144e3"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/savanna.png",
+      "exists": true,
+      "bytes": 8897,
+      "sha256": "9b3a1ff5b1536599ba5407110c322256118037ec43ba8daccae334343475081e"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/snow.png",
+      "exists": true,
+      "bytes": 6501,
+      "sha256": "ead59d8521424c50e38d56dcf72669d1737c6596c48e1edbf9b8b7c73dcad50d"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/snow_peaks.png",
+      "exists": true,
+      "bytes": 5610,
+      "sha256": "58c29285439f84b78a560c6432ff5624392b30ad3db18c84d431ca0080a51a9c"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/stone.png",
+      "exists": true,
+      "bytes": 8032,
+      "sha256": "92d878210d7e1d3cda181714fc2ea0e7d1d9dcf32bfeadee0651397952532d2b"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/swamp.png",
+      "exists": true,
+      "bytes": 8306,
+      "sha256": "2d24114b4ae26fd221e63e0b7ee9a0bb36a8c3190c8de1467400d2817af0d746"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/water_deep.png",
+      "exists": true,
+      "bytes": 6446,
+      "sha256": "0add675ec1562e7763119f374c74da29c4553d8307b26c247a98c2fced913a61"
+    },
+    {
+      "path": "engine/assets/planetki/terrain/base/water_shallow.png",
+      "exists": true,
+      "bytes": 6827,
+      "sha256": "624c6e5078ad07390a57cbb624088761cd093c0d45c309a2d6c2506084114528"
+    },
+    {
+      "path": "engine/assets/sources.json",
+      "exists": true,
+      "bytes": 2888,
+      "sha256": "d96ab547e2539cdacc85bf35735d3055ea67be3ceb1acc5a5f26885005649f01"
+    },
+    {
+      "path": "engine/assets/terrain-pack-v1/ground.png",
+      "exists": true,
+      "bytes": 3499201,
+      "sha256": "f6d5afdbefa4af4ba1fac8dc179e217064cfbfac7321206248fd551d19ad5ebb"
+    },
+    {
+      "path": "engine/assets/terrain-pack-v1/manifest.json",
+      "exists": true,
+      "bytes": 24105,
+      "sha256": "7ce9f4c6533e0f46c8f2278690110890d2fa105eb0a2567da509f64fcf7ff0d2"
+    },
+    {
+      "path": "engine/assets/terrain-pack-v1/relief-padded.png",
+      "exists": true,
+      "bytes": 1721273,
+      "sha256": "92bb1eb4432f8314e4859c53d8394d5e991335616dee9d2b449b676860b57b0c"
+    },
+    {
+      "path": "engine/assets/terrain-pack-v1/rivers.png",
+      "exists": true,
+      "bytes": 3698961,
+      "sha256": "9e2fd867611de7995c46cc9e6d0471ddf9466df455a97166fc5b5782edc19cdc"
+    },
+    {
+      "path": "engine/assets/terrain-pack-v1/shores.png",
+      "exists": true,
+      "bytes": 3183854,
+      "sha256": "4b8ae6f3d8f924dec9e44d4135e2578bc33a09c3b29b61b128c71dd8268762a3"
+    },
+    {
+      "path": "engine/check-sprites.ps1",
+      "exists": true,
+      "bytes": 516,
+      "sha256": "70a48745f6c2f7029666dcac98780642bab067990d940595deb0e813d4a94626"
+    },
+    {
+      "path": "engine/check.ps1",
+      "exists": true,
+      "bytes": 632,
+      "sha256": "ceeb5ab98a1725ce9f2816c0ef00633a43bd5bc71fc567dd4337db085e6f26bd"
+    },
+    {
+      "path": "engine/docs/legacy-editor-inventory.json",
+      "exists": true,
+      "bytes": 436844,
+      "sha256": "993c99775bfd64bc2fbc11b191fcd4ed6afcff783d28626caaef01243a3a8f78"
+    },
+    {
+      "path": "engine/docs/open-world-migration-proposal.json",
+      "exists": true,
+      "bytes": 58444,
+      "sha256": "47cd7b084c9dbf79402ea297bc44c04da75be1a23f652a486dc64a06fa10c02b"
+    },
+    {
+      "path": "engine/docs/references/world-visual-target.png",
+      "exists": true,
+      "bytes": 2746495,
+      "sha256": "c783f633ddf43c32c9d6843b44c576d9b35351d0bb6de6a052abd274c964c544"
+    },
+    {
+      "path": "engine/examples/arena-village.village.json",
+      "exists": true,
+      "bytes": 18482,
+      "sha256": "63ee24bbb628ae705e7411d1d6c111b9cc2b6a7cb2a6ffd5354ecc92fda253a3"
+    },
+    {
+      "path": "engine/examples/first-world.world.json",
+      "exists": true,
+      "bytes": 13558,
+      "sha256": "4cfdf4c2b03774b4df1e179e03cf410d1bbf93715f70f00fd37cb9e9179a5525"
+    },
+    {
+      "path": "engine/examples/free-village.village.json",
+      "exists": true,
+      "bytes": 20899,
+      "sha256": "99d1ab65f91f0ea2f0f67e5091245dd7c53daf4b6c12ba3595974a3a611c4d72"
+    },
+    {
+      "path": "engine/migration/01-SPEC.ru.md",
+      "exists": true,
+      "bytes": 50850,
+      "sha256": "827db31a6c03104d7c64946768999abc01cea7e79e57888be6d14df4db888dd0"
+    },
+    {
+      "path": "engine/migration/02-MIGRATION-MATRIX.ru.md",
+      "exists": true,
+      "bytes": 29636,
+      "sha256": "c685a5e840b6972e317b70ce5ba743f3cddcf96332f114c0e4970461629b3a6b"
+    },
+    {
+      "path": "engine/migration/03-ROADMAP.ru.md",
+      "exists": true,
+      "bytes": 28659,
+      "sha256": "ed2a5215743ad16c906268fc87cb50b2bf318503769ff2890f0cfb4bf88fd72e"
+    },
+    {
+      "path": "engine/migration/04-CONTRACTS.ru.md",
+      "exists": true,
+      "bytes": 23054,
+      "sha256": "00ab66d8a2264fb3f359b80413ca77d0f35a768df12644c078bb973694b7a4cc"
+    },
+    {
+      "path": "engine/migration/05-ACCEPTANCE.ru.md",
+      "exists": true,
+      "bytes": 25207,
+      "sha256": "96bcdba887ad4b7321467cce093e93c78e68a59bf1dc69f9ed3124eade3ef93c"
+    },
+    {
+      "path": "engine/migration/06-MINIGAMES-AND-TREES.ru.md",
+      "exists": true,
+      "bytes": 18889,
+      "sha256": "afeec5c37a4c5596b96873d505833fa13bf8c4c7fc2292891c23ddc65a544a7e"
+    },
+    {
+      "path": "engine/migration/AGENT-TASK.ru.md",
+      "exists": true,
+      "bytes": 8560,
+      "sha256": "fbf085284e0eaa18f276f7173b5edafa5992a28499097fed29f6bdada99597ba"
+    },
+    {
+      "path": "engine/migration/README.ru.md",
+      "exists": true,
+      "bytes": 11055,
+      "sha256": "780c93da5231a4bfaa0885ea406e22b1ac6386cd3036bf53f03069696d1dc2d9"
+    },
+    {
+      "path": "engine/run-asset-composer.ps1",
+      "exists": true,
+      "bytes": 520,
+      "sha256": "a338afb0ea4bd33d08fe1a55a1146c2c7c48ec8e5a3f98e59ee6e72687b990ad"
+    },
+    {
+      "path": "engine/run-editor-bridge.ps1",
+      "exists": true,
+      "bytes": 639,
+      "sha256": "92b7679b38f02307af4261e90caca676a9dca26a9935f4e665309c4a092acf40"
+    },
+    {
+      "path": "engine/run-world-lab.ps1",
+      "exists": true,
+      "bytes": 407,
+      "sha256": "742aaad9f29330db6b2b0b02f6ce4c4b0df39819d29ea97259777524ca46b30c"
+    },
+    {
+      "path": "engine/run-zone-editor.ps1",
+      "exists": true,
+      "bytes": 3695,
+      "sha256": "8b763116e9c9679383a000f58ba2135e24b1c1c1ffed1dc223767ce9045769c5"
+    },
+    {
+      "path": "engine/scripts/audit-legacy-editor.py",
+      "exists": true,
+      "bytes": 5162,
+      "sha256": "5b2ae908a38a3375c86023ce5e295f7550d023b7c4f3d0c23a116851fdab4155"
+    },
+    {
+      "path": "engine/scripts/capture-migration-baseline.py",
+      "exists": true,
+      "bytes": 5212,
+      "sha256": "db31cbb6651f526b5889f10e247280a30369040c6ae5c49666c8450066ce9284"
+    },
+    {
+      "path": "engine/scripts/generate-parity-fixtures.cjs",
+      "exists": true,
+      "bytes": 3000,
+      "sha256": "91684c3c447d0d7867c095df9077dec605c7e8eacb560236ce8925348cc27e1b"
+    },
+    {
+      "path": "engine/scripts/plan-open-world-migration.py",
+      "exists": true,
+      "bytes": 5092,
+      "sha256": "42ff8cac07fe1ad7c5b3c38a03a1f386edb09b60f65a7d8f75b2ad5ede00f7a6"
+    },
+    {
+      "path": "engine/scripts/requirements-sprites.txt",
+      "exists": true,
+      "bytes": 17,
+      "sha256": "6002f1cb356d58cbd5dad3e4eb108a0cf0aa86c31f73d6022c49068f46058429"
+    },
+    {
+      "path": "engine/scripts/sprite_pipeline.py",
+      "exists": true,
+      "bytes": 13354,
+      "sha256": "021b14b2c0ec3862910583b2dec0bd790dff8701780e0ffad8ca0761f881c7f8"
+    },
+    {
+      "path": "engine/scripts/sync-composer-assets.cjs",
+      "exists": true,
+      "bytes": 3744,
+      "sha256": "049d47ac394a5d1acce4d0b0e5bf95e13357f7ea509aa8c280ae4fa0969a322f"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/Equipment.cs",
+      "exists": true,
+      "bytes": 523,
+      "sha256": "016ccdb4734eed79c19f4a39676ba9e6b7234a9c692f5fbaa2eca8eddb4d417a"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/Navigation.cs",
+      "exists": true,
+      "bytes": 1004,
+      "sha256": "ab657dff7dcdc3185b8f5535f68a6db3cdbf6d577f6682949e2431feeb03bf00"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/TheEnd.Contracts.csproj",
+      "exists": true,
+      "bytes": 36,
+      "sha256": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/VillageContent.cs",
+      "exists": true,
+      "bytes": 4799,
+      "sha256": "f7db43837236ce4f7f8d419dd7818e4c32332ef52bfccbeb871b019fe8948bde"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/VillageInventory.cs",
+      "exists": true,
+      "bytes": 362,
+      "sha256": "83bc889a8ca0fb699e0fce13e8db111d9e58681ac751eb326fd4d98fb96b74fb"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/VillageNpcDefinition.cs",
+      "exists": true,
+      "bytes": 958,
+      "sha256": "a29500697cdfa7297505480072ab7c4f11adb1cc6eb0da3724fd6d298e4eda67"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/VillageScenario.cs",
+      "exists": true,
+      "bytes": 5241,
+      "sha256": "6b8d53ad5224f9a3c5e0b8a72fae2a42b03acba999e2e99dc19354952b8cc7d5"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/VillageSkill.cs",
+      "exists": true,
+      "bytes": 224,
+      "sha256": "f8016f6f6a4864138474a6ee2dac7cf168e34767c99226408c0425dcf6088293"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/WorldAssets.cs",
+      "exists": true,
+      "bytes": 866,
+      "sha256": "f7277b7ce37bc0e6e13c91116df4a0779899c6afff493cb588d67581625e16fd"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/WorldPartition.cs",
+      "exists": true,
+      "bytes": 779,
+      "sha256": "819a8a38c4cb73b7f6917094cdff3bc07e634abd45bb6a719f4394d6ac1e2fbb"
+    },
+    {
+      "path": "engine/src/TheEnd.Contracts/WorldScene.cs",
+      "exists": true,
+      "bytes": 1512,
+      "sha256": "588d13c508f0811616f0605f7b0be9c813af2d75ac803cbe6d3bafac752661cb"
+    },
+    {
+      "path": "engine/src/TheEnd.EditorBridge/Program.cs",
+      "exists": true,
+      "bytes": 1398,
+      "sha256": "1b59913c4280dce8abb00781c4c13347083d8a28196bafc8c640e04953d9438b"
+    },
+    {
+      "path": "engine/src/TheEnd.EditorBridge/SpriteEndpoints.cs",
+      "exists": true,
+      "bytes": 3935,
+      "sha256": "6481338aec8dcf104e03322155d63c578cfe59d20c5744a62227eea1d0a1d335"
+    },
+    {
+      "path": "engine/src/TheEnd.EditorBridge/TheEnd.EditorBridge.csproj",
+      "exists": true,
+      "bytes": 287,
+      "sha256": "e1d751ca95904ee472a5604e8f21503332c071c9ba23968ec39396ddcd9b0a0a"
+    },
+    {
+      "path": "engine/src/TheEnd.EditorBridge/VillageEndpoints.cs",
+      "exists": true,
+      "bytes": 4110,
+      "sha256": "cbfa272492e49ae34e10684dd66167fb972ef9f27dc80ff096d1ca7b5d3b47c4"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/ChibiEquipmentRules.cs",
+      "exists": true,
+      "bytes": 2140,
+      "sha256": "afa126b7f1572ae0399a0aa36c9d4680b97e2a4490e2dbc28e75fe4f3ed6fd0c"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/LegacyMapImport.cs",
+      "exists": true,
+      "bytes": 3066,
+      "sha256": "c480bf7500a7460bc99fd4e3fd21fec5b86903ceeea81c6cb535dc49ff6bb20e"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/SceneFiles.cs",
+      "exists": true,
+      "bytes": 3845,
+      "sha256": "e900be19b377d798d51c9c559f755f2f2f5314d6f4dd59d4aa59080e8ecb068f"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/SceneValidation.cs",
+      "exists": true,
+      "bytes": 6163,
+      "sha256": "c1eb3a9c383a203590cde04176127f958fc60570cdd0f8c2ccf9876037c07391"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/SimulationScheduler.cs",
+      "exists": true,
+      "bytes": 3982,
+      "sha256": "cad93cd980e797496edda070a2cbcc0afa2508435c24d07ea627d5d5690986df"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/TheEnd.Runtime.csproj",
+      "exists": true,
+      "bytes": 145,
+      "sha256": "c6a48ba9c89b4ea5a2792f970e739446991f8cf063f66ee15dbbcbbc0b05385e"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageContentRules.cs",
+      "exists": true,
+      "bytes": 7536,
+      "sha256": "e05c28985e99077d77e5c4db7e8a5e380be9e60ce68b30f805a6e9da5bdc239a"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageGameplay.cs",
+      "exists": true,
+      "bytes": 13494,
+      "sha256": "20d390b4dd647b62f84f78ea940a50945a794d54827e34c08e851f30255172f1"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageGameplaySave.cs",
+      "exists": true,
+      "bytes": 3462,
+      "sha256": "56bac33e418bcb183033b488c4286e189dc0e779d70f1579753d780206c8dfd7"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageInventoryRules.cs",
+      "exists": true,
+      "bytes": 2111,
+      "sha256": "73532e518c3f85ccb8a923dc8b119842689bb1aad3b6af8dabfa17a45be92669"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageNavigation.cs",
+      "exists": true,
+      "bytes": 3682,
+      "sha256": "6765a1f9fc3639d1cd2a314b5042bcd5804e244ea2aa40a976fed443e72ff348"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageOrders.cs",
+      "exists": true,
+      "bytes": 5495,
+      "sha256": "c034b12c0df159a8786ec9a961279be282fa11f2988941d5d204035cc51baab9"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageProjects.cs",
+      "exists": true,
+      "bytes": 12303,
+      "sha256": "2ff6f62e0224060d70a655634740a9007da3b9ee08e94c7be13398d9b029194c"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageSession.cs",
+      "exists": true,
+      "bytes": 18891,
+      "sha256": "e0f43bd03bcf9424f02c254c0bf8cbb81d1712c6803ea6bb97e2a1ece1010849"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/VillageSkills.cs",
+      "exists": true,
+      "bytes": 514,
+      "sha256": "282bb4627ec7efcaaceca6d346cc7f1466ee7d3fbd7e91fc9524682fd29494a6"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/WorldAssets.cs",
+      "exists": true,
+      "bytes": 5909,
+      "sha256": "103262162a38a43f5f93397ab261f881ddf1c29efe0fe8ea43ef3c25ea576b52"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/WorldLoadProbe.cs",
+      "exists": true,
+      "bytes": 2257,
+      "sha256": "bac16d4cfe57f839ff5a7661d00282bfb0fcb8b7ad40d017280f4284d53fd0cb"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/WorldNavigation.cs",
+      "exists": true,
+      "bytes": 3866,
+      "sha256": "c01e9c046ce8bc38bb4f8b95b426bc3a0e6f1cff9c056a3f749826d1a8c9cd52"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/WorldRuntime.cs",
+      "exists": true,
+      "bytes": 2603,
+      "sha256": "e9035dcc877858f0008df0f1a36603a765e109dd38c0c62d21963dd452d5ea1a"
+    },
+    {
+      "path": "engine/src/TheEnd.Runtime/WorldSpatialIndex.cs",
+      "exists": true,
+      "bytes": 2951,
+      "sha256": "e398d1552728e25345bd48c167cd23112cc46c2ec8b7880ea3aaf8b1375855e5"
+    },
+    {
+      "path": "engine/src/TheEnd.Tools/Program.cs",
+      "exists": true,
+      "bytes": 2207,
+      "sha256": "b6728fea3f3375c2f2e60ee5bc8a463edfc39189808dfc9ee4d9deb416aabc9a"
+    },
+    {
+      "path": "engine/src/TheEnd.Tools/TheEnd.Tools.csproj",
+      "exists": true,
+      "bytes": 203,
+      "sha256": "c872919056890bdf864dfe42f4a8f711bed3cff4b6038085ee937fc1eaeee56e"
+    },
+    {
+      "path": "engine/src/TheEnd.WorldLab/MapView.cs",
+      "exists": true,
+      "bytes": 9029,
+      "sha256": "653b14c482561b868eac73032c51131e8baae8e240b450ef57f7a7cb09ffde72"
+    },
+    {
+      "path": "engine/src/TheEnd.WorldLab/Program.cs",
+      "exists": true,
+      "bytes": 931,
+      "sha256": "f63939aa582a4516e0aa3bea8f16bc4a3a6a63e12756305d8019312cd43e83c1"
+    },
+    {
+      "path": "engine/src/TheEnd.WorldLab/TheEnd.WorldLab.csproj",
+      "exists": true,
+      "bytes": 452,
+      "sha256": "6f4c874a531c0a5d6b9a17dcd6a6d5918b4bf560a910adaaa6242d8189c438b4"
+    },
+    {
+      "path": "engine/src/TheEnd.WorldLab/WorldArt.cs",
+      "exists": true,
+      "bytes": 1860,
+      "sha256": "b0b3dcfd6c429bbe5854ae23adcd8ed38bc508afcfc3faa6a576b2c514b6ae7e"
+    },
+    {
+      "path": "engine/src/TheEnd.WorldLab/WorldWindow.cs",
+      "exists": true,
+      "bytes": 16666,
+      "sha256": "8a4e502bc609cf42d5bac223eae19bf8a5726874f8ee93b03e291bcf5775b49e"
+    },
+    {
+      "path": "engine/start-editor-bridge.cmd",
+      "exists": true,
+      "bytes": 117,
+      "sha256": "2f62b1991b3b74ab1bc45a34908319d972393edeb59f9eb7da34c01dd1ce57be"
+    },
+    {
+      "path": "engine/start-world-lab.cmd",
+      "exists": true,
+      "bytes": 113,
+      "sha256": "456a1760aeb13f035565796acb9dc0cea24969a5471a8b8b74035987801fe819"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/AssetChecks.cs",
+      "exists": true,
+      "bytes": 2217,
+      "sha256": "05c85471a673add7e1b25c064f2296c4008249e2f48be17f813b071ec412c468"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/EquipmentChecks.cs",
+      "exists": true,
+      "bytes": 2145,
+      "sha256": "e5ab2f4ec8219cf6114b511a4b7c9effcc5fa8b48fb7e61a64508db0adcb16e7"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/InventoryChecks.cs",
+      "exists": true,
+      "bytes": 5418,
+      "sha256": "3ad18965ccdb16fdbda3e8e660a4c383026563387eb25438600942d7ce24c7cc"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/NavigationChecks.cs",
+      "exists": true,
+      "bytes": 4655,
+      "sha256": "b0c071804dff5e55dc8a286b20c56eb8a947948f88cdce0f2878c82aadf6e311"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/NpcVisualChecks.cs",
+      "exists": true,
+      "bytes": 1718,
+      "sha256": "8063ec7bbbdded11a2e1e868c9470401b13a4e2b55a0490e85d4ccf157b42e66"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/OrderChecks.cs",
+      "exists": true,
+      "bytes": 5293,
+      "sha256": "a5082a188c685954f51e4753592def83df305b080998455909df8bed2091cc09"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/Program.cs",
+      "exists": true,
+      "bytes": 4452,
+      "sha256": "4f5c56fb6fa3ae9f869d2f9f9f5ed47edd51d4a3575aeca56d00ef9ec6103331"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/SceneAuthoringChecks.cs",
+      "exists": true,
+      "bytes": 6622,
+      "sha256": "8802d4dfa9ea08433ba771c18641f0044c6e330bc19c6b61c1c0a322f61ec9d8"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/TheEnd.Checks.csproj",
+      "exists": true,
+      "bytes": 355,
+      "sha256": "85a00ac35531c3a4fe525a4af7f63c6a4a89a770f8fc6157c6f70cc4c229fdb5"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/VillageChecks.cs",
+      "exists": true,
+      "bytes": 9071,
+      "sha256": "ae38d907287ff133c749a24a3b8b3858baae42c03c5262668a59c821129df988"
+    },
+    {
+      "path": "engine/tests/TheEnd.Checks/WorldLoadChecks.cs",
+      "exists": true,
+      "bytes": 3171,
+      "sha256": "6aba7786181c34dbed0d6788a1c2e5d3ce5c34eb2a1df6b6b66920a76252444f"
+    },
+    {
+      "path": "engine/tests/fixture-editor-source-server.mjs",
+      "exists": true,
+      "bytes": 2324,
+      "sha256": "a3866852dc58a739ec3ce11cc0954c036a089224e29721a3ab8a4f0d6e25c604"
+    },
+    {
+      "path": "engine/tests/fixtures/navigation.json",
+      "exists": true,
+      "bytes": 12905,
+      "sha256": "dbb3b28d114148707f9b1e2005e8bfef1b20e36c67ca2d1339843c2e9b02dd0e"
+    },
+    {
+      "path": "engine/tests/test_sprite_pipeline.py",
+      "exists": true,
+      "bytes": 5345,
+      "sha256": "bda6c18e380ee18863e7b9b31401243ef4d8200f4db44db21023219f52d5ba95"
+    },
+    {
+      "path": "engine/tests/verify_admin_npc_visuals.py",
+      "exists": true,
+      "bytes": 2600,
+      "sha256": "d168d56b3f2754eecb421a6df18ef248fcf98649dac836cee329e5ad12f39649"
+    },
+    {
+      "path": "engine/tests/verify_sprite_bridge.py",
+      "exists": true,
+      "bytes": 2145,
+      "sha256": "7bde5fd7fc2802d1d50ce5b3c9918d4c82c7b845560bbfd03404bbab1e9c830b"
+    },
+    {
+      "path": "engine/tests/verify_village_bridge.py",
+      "exists": true,
+      "bytes": 6958,
+      "sha256": "e9db3690f08669fe14a348ba44431366315a1ab179114c71b0c52b6bd4b2e72f"
+    },
+    {
+      "path": "engine/tools/chibi-export.config.ts",
+      "exists": true,
+      "bytes": 269,
+      "sha256": "7882aa0b284113cfd6966e0a3f1e81fc2ffa75b9e97886bf3b6303abc051e569"
+    },
+    {
+      "path": "engine/tools/export-village-chibi.authoring.ts",
+      "exists": true,
+      "bytes": 4923,
+      "sha256": "b9d04bb5cbcedfb9e32b93b707ce3a371ca530cc00c27d0439d74365b997bec3"
+    },
+    {
+      "path": "engine/tools/rebuild-village-content.py",
+      "exists": true,
+      "bytes": 20932,
+      "sha256": "05643b31478ca12807a0dc0f01eeea8f44dd2d087fee7f74af2fd6ee7f771278"
+    },
+    {
+      "path": "scratch/fix_mojibake.py",
+      "exists": true,
+      "bytes": 1564,
+      "sha256": "1d5f05029dc6bad45c7b3014ade0819701c59bb15f8591247c9a6c657bde9be6"
+    },
+    {
+      "path": "scratch/run_point_mojibake_fix.py",
+      "exists": true,
+      "bytes": 1451,
+      "sha256": "ccf8c48cf2b70d63283eabdda7dbf37eda512bb0ea0e7e3d831c3e0e31df9c80"
+    },
+    {
+      "path": "sprite+engine/.env.example",
+      "status": "sensitive-excluded"
+    },
+    {
+      "path": "sprite+engine/.gitignore",
+      "exists": true,
+      "bytes": 73,
+      "sha256": "db691f14fcf678985362a42c6aedb581e42cd6bb99962ce1b44aea460fb2a4df"
+    },
+    {
+      "path": "sprite+engine/README.md",
+      "exists": true,
+      "bytes": 542,
+      "sha256": "9a7fbb5dba68114b7382a894584f89414b0c92e6eef9e7a091deba63a637fa48"
+    },
+    {
+      "path": "sprite+engine/index.html",
+      "exists": true,
+      "bytes": 311,
+      "sha256": "b5a1b4bb457eded1c68ffa133748651b475b26f62f55a4e4b8b9495e18e045d7"
+    },
+    {
+      "path": "sprite+engine/metadata.json",
+      "exists": true,
+      "bytes": 397,
+      "sha256": "282ff1715434744f742279cc58d41c0052ec4edab4a414fc72900e0579b99f80"
+    },
+    {
+      "path": "sprite+engine/package-lock.json",
+      "exists": true,
+      "bytes": 107233,
+      "sha256": "8d939a6f898396705450c0bf2a3956314cf3ed7cebae7503fcf17a3e1700ed50"
+    },
+    {
+      "path": "sprite+engine/package.json",
+      "exists": true,
+      "bytes": 899,
+      "sha256": "372977c48787c0ff9958fa8d25d302470985769f27cfe2b71d01f1794afceebf"
+    },
+    {
+      "path": "sprite+engine/src/App.tsx",
+      "exists": true,
+      "bytes": 15975,
+      "sha256": "34e27ff20e2b33faef50073fae22ec9f47db826b07baf3b905f3e3c365ae49e9"
+    },
+    {
+      "path": "sprite+engine/src/components/ControlPanel.tsx",
+      "exists": true,
+      "bytes": 99792,
+      "sha256": "e30c51b984bdc0f29e668985c8074a81217ffb73014949a36bba3dfadbbf46e1"
+    },
+    {
+      "path": "sprite+engine/src/components/ImportManager.tsx",
+      "exists": true,
+      "bytes": 50606,
+      "sha256": "6ec44989303de7c0cd7c381b32ccea56d9426c4b603cbf8b83fcdaf12862ff79"
+    },
+    {
+      "path": "sprite+engine/src/components/IntegrationPanel.tsx",
+      "exists": true,
+      "bytes": 19100,
+      "sha256": "68ff3ece52c7eb14039f3d6ebde358e71cabf71b0309eb58f737e49a353e3257"
+    },
+    {
+      "path": "sprite+engine/src/components/ItemForge.tsx",
+      "exists": true,
+      "bytes": 57998,
+      "sha256": "8eeb0114c16688ffb0e78ca0de303c9eb79f30ca2ddd6d75d733ba0e0a553832"
+    },
+    {
+      "path": "sprite+engine/src/components/PlaygroundPanel.tsx",
+      "exists": true,
+      "bytes": 62772,
+      "sha256": "34b309c06057c26d7001b5ebcd08319b1b965ec8649b1c969d0dc59047de01ba"
+    },
+    {
+      "path": "sprite+engine/src/components/SpritesheetPanel.tsx",
+      "exists": true,
+      "bytes": 68121,
+      "sha256": "72321f4b625a1d1812e34596bb5cd986ebe36c5e76af06897264ad91b9b1696b"
+    },
+    {
+      "path": "sprite+engine/src/index.css",
+      "exists": true,
+      "bytes": 23,
+      "sha256": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8"
+    },
+    {
+      "path": "sprite+engine/src/main.tsx",
+      "exists": true,
+      "bytes": 231,
+      "sha256": "5580d48b0fec68698a113d45a640b88d479dc35eb1f4b87c51f67c6cc81cee9b"
+    },
+    {
+      "path": "sprite+engine/src/types.ts",
+      "exists": true,
+      "bytes": 14802,
+      "sha256": "7efb9c86c3abbd5ca97fcdf0e32633ea7ca757b175a61525d9ac5d623d54c016"
+    },
+    {
+      "path": "sprite+engine/src/utils/elfDrawing.ts",
+      "exists": true,
+      "bytes": 14972,
+      "sha256": "418f62a3b4cd10f8ac2eba0d432d454f721afa3c945ea98138eae12ae6be7d75"
+    },
+    {
+      "path": "sprite+engine/src/utils/humanoidDrawing.ts",
+      "exists": true,
+      "bytes": 40068,
+      "sha256": "6b83654968191eb91a3fcc434b0056015f4c6c32724c8eaacb065c89811fd215"
+    },
+    {
+      "path": "sprite+engine/src/utils/mageDrawing.ts",
+      "exists": true,
+      "bytes": 15808,
+      "sha256": "52eaf781a2a482b8efa86a045e4fe9434db70c43829876996b8d3d22de2d6a10"
+    },
+    {
+      "path": "sprite+engine/src/utils/monsterDrawing.ts",
+      "exists": true,
+      "bytes": 14975,
+      "sha256": "c553673683a858847b23bb90db2a128a15b2882c9f02e7e38e67b325d84c6526"
+    },
+    {
+      "path": "sprite+engine/src/utils/warriorDrawing.ts",
+      "exists": true,
+      "bytes": 26316,
+      "sha256": "f8bab12765f14c449523ca96f02d2e72ae4085ea82c3e4fc34da625fea769d91"
+    },
+    {
+      "path": "sprite+engine/src/utils/wolfDrawing.ts",
+      "exists": true,
+      "bytes": 21706,
+      "sha256": "9804a7e0d5247cf4bf27013ada6cd6fe83f42eedd2a4b29b5b70bd2c56e794c7"
+    },
+    {
+      "path": "sprite+engine/tsconfig.json",
+      "exists": true,
+      "bytes": 508,
+      "sha256": "e93e15c3794e43a117964ea191ae985cbedea70c41d3d82b2e20aa8d07374fe4"
+    },
+    {
+      "path": "sprite+engine/vite.config.ts",
+      "exists": true,
+      "bytes": 708,
+      "sha256": "c7b7cc4b3a6b6a08f0a4fb916bb4d4e41804d5767611bce43d4c1ad53a198192"
+    },
+    {
+      "path": "start_theend_local_dev.bat",
+      "exists": true,
+      "bytes": 1680,
+      "sha256": "0ada235d329ebe31df96ef4526853bc42ad1fd95084af6feeb6548087726b387"
+    }
+  ],
+  "contentCounts": {
+    "items": 257,
+    "skills": 17,
+    "visualFx": 3,
+    "merchants": 8,
+    "cities": 7,
+    "locations": 4,
+    "materials": 155,
+    "lootTables": 0,
+    "images": 579,
+    "dialogues": 28,
+    "npcs": 38,
+    "quests": 12,
+    "questInteractions": 1,
+    "questItems": 4,
+    "questMarkers": 5,
+    "battleMaps": 5,
+    "diplomaticActors": 5,
+    "globalRelations": 8,
+    "craftingRecipes": 41,
+    "recipeVisualProfiles": 9,
+    "itemSets": 1,
+    "runeComplexes": 0,
+    "blacksmithForgeTiers": 2,
+    "blacksmithModules": 2,
+    "blacksmithTools": 3,
+    "blacksmithQualityTiers": 4,
+    "blacksmithVisualPresets": 1,
+    "blacksmithBalance": 1,
+    "blacksmithItemTemplates": 0,
+    "carpenterItemTemplates": 74,
+    "professionWorkshops": 4,
+    "blacksmithItemWorkActions": 0,
+    "sounds": 32,
+    "trees": 12,
+    "biomes": 6,
+    "imageSheets": 10,
+    "professionSkills": 107,
+    "spriteBodyTemplates": 7,
+    "spriteAnimationSets": 6,
+    "spriteVectorDocuments": 0,
+    "spriteVisualAssets": 0,
+    "equipmentVisualBindings": 9,
+    "spriteProfiles": 3,
+    "skillAnimationBindings": 0,
+    "runtimeAssemblyRules": 0,
+    "worldMap.zones": 17,
+    "worldMap.regions": 3,
+    "worldMap.questMarkers": 2
+  },
+  "contentFile": {
+    "path": "C:\\theend\\apps\\backend\\data\\theend_content.local.json",
+    "sha256": "17c013f96db506a2368506b18d9aceacc993d4194650a019a2dfd5fe04a11890"
+  },
+  "storage": {
+    "configuredMode": "file",
+    "inferredModeForNewLaunch": "file",
+    "databaseUrlPresent": true,
+    "runningProcessEnvironment": "not-inspected",
+    "customContentPathConfigured": true
+  },
+  "probes": [
+    {
+      "url": "http://localhost:3000/api/health",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:3001/api/health",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:5173/",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://127.0.0.1:5387/health",
+      "status": "unavailable"
+    }
+  ],
+  "unreadSources": [
+    "browser localStorage: mining, branches, character/runtime, editor preferences",
+    "postgres ContentStore and runtime tables; no direct DB query",
+    "API content snapshot: intentionally not called because initialization can persist data"
+  ],
+  "scope": "Inventory only. Not a backup, restore rehearsal, gameplay acceptance, or completed R00."
+}

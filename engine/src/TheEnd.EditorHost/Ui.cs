@@ -1,0 +1,121 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>Dark editor theme and small builders so panels stay readable without XAML.</summary>
+public static class Ui
+{
+    public static readonly Brush Background = Freeze(new SolidColorBrush(Color.FromRgb(30, 30, 33)));
+    public static readonly Brush Panel = Freeze(new SolidColorBrush(Color.FromRgb(37, 37, 41)));
+    public static readonly Brush Field = Freeze(new SolidColorBrush(Color.FromRgb(24, 24, 27)));
+    public static readonly Brush Border = Freeze(new SolidColorBrush(Color.FromRgb(62, 62, 68)));
+    public static readonly Brush Text = Freeze(new SolidColorBrush(Color.FromRgb(225, 225, 228)));
+    public static readonly Brush Muted = Freeze(new SolidColorBrush(Color.FromRgb(150, 150, 158)));
+    public static readonly Brush Accent = Freeze(new SolidColorBrush(Color.FromRgb(228, 180, 84)));
+    public static readonly Brush Selected = Freeze(new SolidColorBrush(Color.FromRgb(70, 56, 30)));
+    public static readonly Brush Good = Freeze(new SolidColorBrush(Color.FromRgb(74, 222, 128)));
+    public static readonly Brush Bad = Freeze(new SolidColorBrush(Color.FromRgb(248, 113, 113)));
+    private static Brush Freeze(SolidColorBrush brush) { brush.Freeze(); return brush; }
+
+    /// <summary>Application-wide dark styles for standard controls.</summary>
+    public static void Apply(Application app)
+    {
+        var r = app.Resources;
+        r[SystemColors.WindowBrushKey] = Field; r[SystemColors.ControlBrushKey] = Panel; r[SystemColors.WindowTextBrushKey] = Text; r[SystemColors.ControlTextBrushKey] = Text;
+        r[SystemColors.HighlightBrushKey] = Selected; r[SystemColors.HighlightTextBrushKey] = Text; r[SystemColors.InactiveSelectionHighlightBrushKey] = Selected;
+        r[SystemColors.MenuBrushKey] = Panel; r[SystemColors.MenuBarBrushKey] = Panel; r[SystemColors.MenuTextBrushKey] = Text;
+        Style Style<T>(params (DependencyProperty Property, object Value)[] setters)
+        {
+            var style = new Style(typeof(T));
+            foreach (var (property, value) in setters) style.Setters.Add(new Setter(property, value));
+            return style;
+        }
+        r[typeof(TextBlock)] = Style<TextBlock>((TextBlock.ForegroundProperty, Text));
+        r[typeof(Label)] = Style<Label>((Control.ForegroundProperty, Text));
+        r[typeof(CheckBox)] = Style<CheckBox>((Control.ForegroundProperty, Text), (FrameworkElement.MarginProperty, new Thickness(0, 3, 0, 3)));
+        r[typeof(RadioButton)] = Style<RadioButton>((Control.ForegroundProperty, Text));
+        r[typeof(TextBox)] = Style<TextBox>((Control.BackgroundProperty, Field), (Control.ForegroundProperty, Text), (Control.BorderBrushProperty, Border),
+            (Control.PaddingProperty, new Thickness(4, 2, 4, 2)), (TextBox.CaretBrushProperty, Text));
+        var button = Style<Button>((Control.BackgroundProperty, Field), (Control.ForegroundProperty, Text), (Control.BorderBrushProperty, Border),
+            (Control.PaddingProperty, new Thickness(8, 3, 8, 3)), (FrameworkElement.MarginProperty, new Thickness(2)), (Control.TemplateProperty, FlatTemplate(typeof(Button))));
+        r[typeof(Button)] = button;
+        r[typeof(ToggleButton)] = Style<ToggleButton>((Control.BackgroundProperty, Field), (Control.ForegroundProperty, Text), (Control.BorderBrushProperty, Border),
+            (Control.PaddingProperty, new Thickness(8, 3, 8, 3)), (FrameworkElement.MarginProperty, new Thickness(2)), (Control.TemplateProperty, FlatTemplate(typeof(ToggleButton))));
+        // System colours above already make the combo box and its popup dark, so the text must be light.
+        r[typeof(ComboBox)] = Style<ComboBox>((Control.ForegroundProperty, Text), (FrameworkElement.MarginProperty, new Thickness(0, 2, 0, 2)));
+        r[typeof(ComboBoxItem)] = Style<ComboBoxItem>((Control.ForegroundProperty, Text), (Control.BackgroundProperty, Field));
+        r[typeof(ListBox)] = Style<ListBox>((Control.BackgroundProperty, Background), (Control.ForegroundProperty, Text), (Control.BorderBrushProperty, Border));
+        r[typeof(Menu)] = Style<Menu>((Control.BackgroundProperty, Panel), (Control.ForegroundProperty, Text));
+        r[typeof(ToolBar)] = Style<ToolBar>((Control.BackgroundProperty, Panel), (Control.ForegroundProperty, Text));
+        r[typeof(StatusBar)] = Style<StatusBar>((Control.BackgroundProperty, Panel), (Control.ForegroundProperty, Muted));
+        r[typeof(GroupBox)] = Style<GroupBox>((Control.ForegroundProperty, Accent), (Control.BorderBrushProperty, Border), (FrameworkElement.MarginProperty, new Thickness(0, 6, 0, 0)), (Control.PaddingProperty, new Thickness(6)));
+        r[typeof(Slider)] = Style<Slider>((FrameworkElement.MarginProperty, new Thickness(0, 2, 0, 2)));
+    }
+
+    /// <summary>Flat dark button: hover, pressed, checked and disabled states without the light system chrome.</summary>
+    private static ControlTemplate FlatTemplate(Type type)
+    {
+        var template = new ControlTemplate(type);
+        var border = new FrameworkElementFactory(typeof(System.Windows.Controls.Border), "Chrome");
+        border.SetValue(System.Windows.Controls.Border.CornerRadiusProperty, new CornerRadius(3));
+        border.SetValue(System.Windows.Controls.Border.BorderThicknessProperty, new Thickness(1));
+        border.SetBinding(System.Windows.Controls.Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(System.Windows.Controls.Border.BorderBrushProperty, new System.Windows.Data.Binding("BorderBrush") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(System.Windows.Controls.Border.PaddingProperty, new System.Windows.Data.Binding("Padding") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        var presenter = new FrameworkElementFactory(typeof(ContentPresenter));
+        presenter.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+        presenter.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+        border.AppendChild(presenter);
+        template.VisualTree = border;
+        var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
+        hover.Setters.Add(new Setter(System.Windows.Controls.Border.BorderBrushProperty, Accent, "Chrome"));
+        var pressed = new Trigger { Property = type == typeof(Button) ? System.Windows.Controls.Primitives.ButtonBase.IsPressedProperty : ToggleButton.IsCheckedProperty, Value = true };
+        pressed.Setters.Add(new Setter(System.Windows.Controls.Border.BackgroundProperty, Selected, "Chrome"));
+        pressed.Setters.Add(new Setter(System.Windows.Controls.Border.BorderBrushProperty, Accent, "Chrome"));
+        var disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+        disabled.Setters.Add(new Setter(UIElement.OpacityProperty, .45));
+        template.Triggers.Add(hover); template.Triggers.Add(pressed); template.Triggers.Add(disabled);
+        return template;
+    }
+    public static TextBlock Label(string text, bool muted = false, double size = 12) =>
+        new() { Text = text, Foreground = muted ? Muted : Text, FontSize = size, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 2) };
+    public static TextBlock Title(string text) => new() { Text = text, Foreground = Accent, FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 2, 0, 6), TextWrapping = TextWrapping.Wrap };
+    public static Button Button(string text, Action onClick, string? tooltip = null)
+    {
+        var button = new Button { Content = text, ToolTip = tooltip };
+        button.Click += (_, _) => onClick(); return button;
+    }
+    public static WrapPanel Row(params UIElement[] children)
+    {
+        var row = new WrapPanel { Margin = new Thickness(0, 2, 0, 2) };
+        foreach (var child in children) row.Children.Add(child);
+        return row;
+    }
+    /// <summary>Label + numeric box in one line; reports finite values only.</summary>
+    public static (FrameworkElement Element, TextBox Box) Number(string label, double value, double width = 70)
+    {
+        var box = new TextBox { Text = value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), Width = width };
+        var row = new DockPanel { Margin = new Thickness(0, 2, 0, 2) };
+        var caption = Label(label); caption.Width = 120; caption.VerticalAlignment = VerticalAlignment.Center;
+        DockPanel.SetDock(caption, Dock.Left); row.Children.Add(caption); row.Children.Add(box);
+        return (row, box);
+    }
+    public static double Read(TextBox box, double fallback) =>
+        double.TryParse(box.Text.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) && double.IsFinite(v) ? v : fallback;
+    public static (FrameworkElement Element, Slider Slider) SliderRow(string label, double min, double max, double value, string format, Action<double> changed)
+    {
+        var text = Label(""); text.Width = 54; text.TextAlignment = TextAlignment.Right;
+        var slider = new Slider { Minimum = min, Maximum = max, Value = value, MinWidth = 120 };
+        void Show() => text.Text = string.Format(System.Globalization.CultureInfo.InvariantCulture, format, slider.Value);
+        Show(); slider.ValueChanged += (_, _) => { Show(); changed(slider.Value); };
+        var row = new DockPanel { Margin = new Thickness(0, 2, 0, 2) };
+        var caption = Label(label); caption.Width = 120; DockPanel.SetDock(caption, Dock.Left); DockPanel.SetDock(text, Dock.Right);
+        row.Children.Add(caption); row.Children.Add(text); row.Children.Add(slider);
+        return (row, slider);
+    }
+    public static ScrollViewer Scroll(UIElement content) =>
+        new() { Content = content, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Background = Background, Padding = new Thickness(8) };
+}

@@ -1,0 +1,1022 @@
+{
+  "version": 1,
+  "source": "E:/vectoreditor/artifacts/asset-composer",
+  "evaluator": "evaluateExportScene + composeFrameSvg + Resvg",
+  "animation": "idle frame 0; static preview, not a full animation export",
+  "leftMode": "whole rendered RIGHT mirrored; authored per-module LEFT not accepted",
+  "looks": [
+    {
+      "id": "blacksmith",
+      "name": "Кузнец",
+      "selected": {
+        "token_eyes": "face_0",
+        "token_nose": "face_8",
+        "token_brows": "brows_extra_0",
+        "token_mouth": "face_plus_16",
+        "token_hair": "hair_0",
+        "token_torso": "work_clothes_10",
+        "token_beard": "beards_extra_0"
+      },
+      "entity": {
+        "id": "theend-village-blacksmith",
+        "name": "Кузнец",
+        "entityType": "character",
+        "templateId": "chibi_token_skin_0",
+        "styleSetId": "dark_fantasy",
+        "species": "",
+        "palette": {
+          "skin": "#C19A73",
+          "hair": "#62432C",
+          "primaryCloth": "#5E4932",
+          "secondaryCloth": "#7C8141",
+          "metal": "#AAA9A3",
+          "accent": "#CAA34F",
+          "outline": "#21180F",
+          "shadow": "#00000033"
+        },
+        "slots": [
+          {
+            "slotId": "token_station",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_support",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headshape",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_eyes",
+            "itemId": "token_item_face_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hair",
+            "itemId": "token_item_hair_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_torso",
+            "itemId": "token_item_work_clothes_10",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headgear",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_main",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_off",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_projectile",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_beard",
+            "itemId": "token_item_beards_extra_0",
+            "paletteOverride": {},
+            "attachmentOverride": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "rotation": 0,
+              "tokenFitMode": "auto"
+            }
+          },
+          {
+            "slotId": "token_nose",
+            "itemId": "token_item_face_8",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mouth",
+            "itemId": "token_item_face_plus_16",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_scar",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_freckles",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mole",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_brows",
+            "itemId": "token_item_brows_extra_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_patch",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_circlet",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_cover",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hook",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_base",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          }
+        ],
+        "visuals": [],
+        "appearance": {
+          "sex": "male",
+          "tokenAge": "adult",
+          "slimness": 0,
+          "muscle": 0,
+          "fat": 0,
+          "nose": "none",
+          "freckles": false,
+          "mole": false,
+          "scar": "none",
+          "view": "right",
+          "projection": "authored"
+        },
+        "activeAnimationClipId": "chibi_token_skin_0__idle",
+        "activeStateMachineId": null,
+        "licenseMeta": {
+          "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+          "author": "AI generation for this project",
+          "licenseType": "proprietary",
+          "aiGenerated": true,
+          "commercialUseAllowed": true,
+          "purchaseRef": null,
+          "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+        },
+        "createdAt": 1792580227481,
+        "updatedAt": 1792580227481
+      },
+      "camera": {
+        "x": -125.28,
+        "y": -235.0376,
+        "size": 250.56
+      }
+    },
+    {
+      "id": "elder",
+      "name": "Старик",
+      "selected": {
+        "token_eyes": "face_0",
+        "token_nose": "face_8",
+        "token_brows": "brows_extra_0",
+        "token_mouth": "face_plus_16",
+        "token_hair": "hair_0",
+        "token_torso": "work_clothes_15",
+        "token_beard": "extras_2"
+      },
+      "entity": {
+        "id": "theend-village-elder",
+        "name": "Старик",
+        "entityType": "character",
+        "templateId": "chibi_token_skin_0",
+        "styleSetId": "dark_fantasy",
+        "species": "",
+        "palette": {
+          "skin": "#C19A73",
+          "hair": "#62432C",
+          "primaryCloth": "#5E4932",
+          "secondaryCloth": "#7C8141",
+          "metal": "#AAA9A3",
+          "accent": "#CAA34F",
+          "outline": "#21180F",
+          "shadow": "#00000033"
+        },
+        "slots": [
+          {
+            "slotId": "token_station",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_support",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headshape",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_eyes",
+            "itemId": "token_item_face_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hair",
+            "itemId": "token_item_hair_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_torso",
+            "itemId": "token_item_work_clothes_15",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headgear",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_main",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_off",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_projectile",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_beard",
+            "itemId": "token_item_extras_2",
+            "paletteOverride": {},
+            "attachmentOverride": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "rotation": 0,
+              "tokenFitMode": "auto"
+            }
+          },
+          {
+            "slotId": "token_nose",
+            "itemId": "token_item_face_8",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mouth",
+            "itemId": "token_item_face_plus_16",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_scar",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_freckles",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mole",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_brows",
+            "itemId": "token_item_brows_extra_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_patch",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_circlet",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_cover",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hook",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_base",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          }
+        ],
+        "visuals": [],
+        "appearance": {
+          "sex": "male",
+          "tokenAge": "elder",
+          "slimness": 0,
+          "muscle": 0,
+          "fat": 0,
+          "nose": "none",
+          "freckles": false,
+          "mole": false,
+          "scar": "none",
+          "view": "right",
+          "projection": "authored"
+        },
+        "activeAnimationClipId": "chibi_token_skin_0__idle",
+        "activeStateMachineId": null,
+        "licenseMeta": {
+          "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+          "author": "AI generation for this project",
+          "licenseType": "proprietary",
+          "aiGenerated": true,
+          "commercialUseAllowed": true,
+          "purchaseRef": null,
+          "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+        },
+        "createdAt": 1792580228457,
+        "updatedAt": 1792580228457
+      },
+      "camera": {
+        "x": -122.24525339894315,
+        "y": -240.1248962742198,
+        "size": 260.5344957590351
+      }
+    },
+    {
+      "id": "guard",
+      "name": "Страж арены",
+      "selected": {
+        "token_eyes": "face_0",
+        "token_nose": "face_8",
+        "token_brows": "brows_extra_0",
+        "token_mouth": "face_plus_16",
+        "token_hair": "hair_0",
+        "token_torso": "armor_fantasy_0",
+        "token_headgear": "helmets_0",
+        "token_beard": "beards_extra_6"
+      },
+      "entity": {
+        "id": "theend-village-guard",
+        "name": "Страж арены",
+        "entityType": "character",
+        "templateId": "chibi_token_skin_0",
+        "styleSetId": "dark_fantasy",
+        "species": "",
+        "palette": {
+          "skin": "#C19A73",
+          "hair": "#62432C",
+          "primaryCloth": "#5E4932",
+          "secondaryCloth": "#7C8141",
+          "metal": "#AAA9A3",
+          "accent": "#CAA34F",
+          "outline": "#21180F",
+          "shadow": "#00000033"
+        },
+        "slots": [
+          {
+            "slotId": "token_station",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_support",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headshape",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_eyes",
+            "itemId": "token_item_face_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hair",
+            "itemId": "token_item_hair_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_torso",
+            "itemId": "token_item_armor_fantasy_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headgear",
+            "itemId": "token_item_helmets_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_main",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_off",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_projectile",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_beard",
+            "itemId": "token_item_beards_extra_6",
+            "paletteOverride": {},
+            "attachmentOverride": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "rotation": 0,
+              "tokenFitMode": "auto"
+            }
+          },
+          {
+            "slotId": "token_nose",
+            "itemId": "token_item_face_8",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mouth",
+            "itemId": "token_item_face_plus_16",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_scar",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_freckles",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mole",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_brows",
+            "itemId": "token_item_brows_extra_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_patch",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_circlet",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_cover",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hook",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_base",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          }
+        ],
+        "visuals": [],
+        "appearance": {
+          "sex": "male",
+          "tokenAge": "adult",
+          "slimness": 0,
+          "muscle": 0,
+          "fat": 0,
+          "nose": "none",
+          "freckles": false,
+          "mole": false,
+          "scar": "none",
+          "view": "right",
+          "projection": "authored"
+        },
+        "activeAnimationClipId": "chibi_token_skin_0__idle",
+        "activeStateMachineId": null,
+        "licenseMeta": {
+          "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+          "author": "AI generation for this project",
+          "licenseType": "proprietary",
+          "aiGenerated": true,
+          "commercialUseAllowed": true,
+          "purchaseRef": null,
+          "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+        },
+        "createdAt": 1792580229067,
+        "updatedAt": 1792580229067
+      },
+      "camera": {
+        "x": -121.77000000000001,
+        "y": -228.29840000000002,
+        "size": 243.54000000000002
+      }
+    },
+    {
+      "id": "enemy",
+      "name": "Разбойник",
+      "selected": {
+        "token_eyes": "face_0",
+        "token_nose": "face_8",
+        "token_brows": "brows_extra_0",
+        "token_mouth": "face_plus_16",
+        "token_hair": "hair_0",
+        "token_torso": "armor_fantasy_3",
+        "token_beard": "extras_7"
+      },
+      "entity": {
+        "id": "theend-village-enemy",
+        "name": "Разбойник",
+        "entityType": "character",
+        "templateId": "chibi_token_skin_0",
+        "styleSetId": "dark_fantasy",
+        "species": "",
+        "palette": {
+          "skin": "#C19A73",
+          "hair": "#62432C",
+          "primaryCloth": "#5E4932",
+          "secondaryCloth": "#7C8141",
+          "metal": "#AAA9A3",
+          "accent": "#CAA34F",
+          "outline": "#21180F",
+          "shadow": "#00000033"
+        },
+        "slots": [
+          {
+            "slotId": "token_station",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_support",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headshape",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_eyes",
+            "itemId": "token_item_face_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hair",
+            "itemId": "token_item_hair_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_torso",
+            "itemId": "token_item_armor_fantasy_3",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headgear",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_main",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_off",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_projectile",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_beard",
+            "itemId": "token_item_extras_7",
+            "paletteOverride": {},
+            "attachmentOverride": {
+              "offsetX": 0,
+              "offsetY": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "rotation": 0,
+              "tokenFitMode": "auto"
+            }
+          },
+          {
+            "slotId": "token_nose",
+            "itemId": "token_item_face_8",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mouth",
+            "itemId": "token_item_face_plus_16",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_scar",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_freckles",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mole",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_brows",
+            "itemId": "token_item_brows_extra_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_patch",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_circlet",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_cover",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hook",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_base",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          }
+        ],
+        "visuals": [],
+        "appearance": {
+          "sex": "male",
+          "tokenAge": "adult",
+          "slimness": 0,
+          "muscle": 0,
+          "fat": 0,
+          "nose": "none",
+          "freckles": false,
+          "mole": false,
+          "scar": "none",
+          "view": "right",
+          "projection": "authored"
+        },
+        "activeAnimationClipId": "chibi_token_skin_0__idle",
+        "activeStateMachineId": null,
+        "licenseMeta": {
+          "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+          "author": "AI generation for this project",
+          "licenseType": "proprietary",
+          "aiGenerated": true,
+          "commercialUseAllowed": true,
+          "purchaseRef": null,
+          "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+        },
+        "createdAt": 1792580229848,
+        "updatedAt": 1792580229848
+      },
+      "camera": {
+        "x": -125.28,
+        "y": -235.0376,
+        "size": 250.56
+      }
+    },
+    {
+      "id": "hero",
+      "name": "Путник",
+      "selected": {
+        "token_eyes": "face_0",
+        "token_nose": "face_8",
+        "token_brows": "brows_extra_0",
+        "token_mouth": "face_plus_16",
+        "token_hair": "hair_0",
+        "token_torso": "clothes_0"
+      },
+      "entity": {
+        "id": "theend-village-hero",
+        "name": "Путник",
+        "entityType": "character",
+        "templateId": "chibi_token_skin_0",
+        "styleSetId": "dark_fantasy",
+        "species": "",
+        "palette": {
+          "skin": "#C19A73",
+          "hair": "#62432C",
+          "primaryCloth": "#5E4932",
+          "secondaryCloth": "#7C8141",
+          "metal": "#AAA9A3",
+          "accent": "#CAA34F",
+          "outline": "#21180F",
+          "shadow": "#00000033"
+        },
+        "slots": [
+          {
+            "slotId": "token_station",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_support",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headshape",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_eyes",
+            "itemId": "token_item_face_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hair",
+            "itemId": "token_item_hair_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_torso",
+            "itemId": "token_item_clothes_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_headgear",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_main",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_off",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_projectile",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_beard",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_nose",
+            "itemId": "token_item_face_8",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mouth",
+            "itemId": "token_item_face_plus_16",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_scar",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_freckles",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_mole",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_brows",
+            "itemId": "token_item_brows_extra_0",
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_patch",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_circlet",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_cover",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_hook",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          },
+          {
+            "slotId": "token_base",
+            "itemId": null,
+            "paletteOverride": {},
+            "attachmentOverride": {}
+          }
+        ],
+        "visuals": [],
+        "appearance": {
+          "sex": "male",
+          "tokenAge": "adult",
+          "slimness": 0,
+          "muscle": 0,
+          "fat": 0,
+          "nose": "none",
+          "freckles": false,
+          "mole": false,
+          "scar": "none",
+          "view": "right",
+          "projection": "authored"
+        },
+        "activeAnimationClipId": "chibi_token_skin_0__idle",
+        "activeStateMachineId": null,
+        "licenseMeta": {
+          "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+          "author": "AI generation for this project",
+          "licenseType": "proprietary",
+          "aiGenerated": true,
+          "commercialUseAllowed": true,
+          "purchaseRef": null,
+          "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+        },
+        "createdAt": 1792580230463,
+        "updatedAt": 1792580230463
+      },
+      "camera": {
+        "x": -124.2,
+        "y": -234.964,
+        "size": 248.4
+      }
+    }
+  ]
+}

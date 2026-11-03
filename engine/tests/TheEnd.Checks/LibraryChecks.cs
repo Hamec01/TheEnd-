@@ -1,0 +1,35 @@
+using System.Diagnostics;
+using TheEnd.Runtime.Library;
+
+static class LibraryChecks
+{
+    public static void Run(Action<bool, string> check)
+    {
+        var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
+        check(missing.Entries.Count == 0 && missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "missing Composer pack folder reported, not thrown");
+        var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());
+        if (!Directory.Exists(library.Root)) { Console.WriteLine("SKIP real Composer packs not found: " + library.Root); return; }
+        var timer = Stopwatch.StartNew();
+        var index = library.Index();
+        check(timer.ElapsedMilliseconds < 2000, $"Composer packs indexed from disk in {timer.ElapsedMilliseconds} ms");
+        check(index.Diagnostics.Count == 0, "all known Composer pack manifests read: " + string.Join("; ", index.Diagnostics.Select(d => d.Path + ": " + d.Message)));
+        check(index.Entries.Count >= 100, $"library lists {index.Entries.Count} ready sprites without Composer running");
+        check(index.Entries.Select(e => e.Id).Distinct().Count() == index.Entries.Count, "library IDs unique");
+        check(index.Entries.All(e => library.Find(e.Id) is { Width: > 0, Height: > 0 } s && File.Exists(s.File)), "every library entry points to an existing PNG rectangle");
+        check(index.Entries.Any(e => e.Category == "building") && index.Entries.Any(e => e.Category == "environment") && index.Entries.Any(e => e.Category == "surface"), "buildings, nature and surfaces present");
+        // World law: Composer scale (100 units = 1 m, chibi 222 units = 2.22 m) decides sizes.
+        double H(string id) => index.Entries.Single(e => e.Id == id).Height ?? 0;
+        check(Math.Abs(H("nature_v1_elm") - 5.6) < .01 && Math.Abs(H("village_v1_thatch_cottage") - 14) < .01 && Math.Abs(H("village_v1_rain_barrel") - 1.7) < .01,
+            $"world law heights from Composer: elm {H("nature_v1_elm")} m, cottage {H("village_v1_thatch_cottage")} m, barrel {H("village_v1_rain_barrel")} m");
+        var cottage = index.Entries.Single(e => e.Id == "village_v1_thatch_cottage");
+        check(ComposerPackLibrary.FootprintFor(cottage, cottage.WorldWidth) is { Shape: "box", Solid: true } && ComposerPackLibrary.FootprintFor(index.Entries.Single(e => e.Id == "nature_v1_daisies"), 2) is null,
+            "houses block with a foundation box; flowers stay walkable");
+        var userRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects");
+        foreach (var dir in Directory.Exists(userRoot) ? Directory.GetDirectories(userRoot, "project-*") : [])
+        {
+            // Dry run only: reports what "Привести к закону мира" would change in the user's own worlds.
+            var plan = WorldLawCommand.Plan(new TheEnd.Runtime.Foundation.ProjectRepository(userRoot).Open(Path.GetFileName(dir)).Project, library);
+            Console.WriteLine($"INFO world law dry run {Path.GetFileName(dir)}: resize {plan.Resized}, colliders {plan.Colliders}, unknown {plan.Unknown.Count} [{string.Join(", ", plan.Unknown.Take(6))}]");
+        }
+    }
+}

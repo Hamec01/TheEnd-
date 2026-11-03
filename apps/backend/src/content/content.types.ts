@@ -746,6 +746,7 @@ export interface ProfessionItemStats {
 }
 
 export interface AdminItem {
+  composition?: { materialId: string; quantity: number }[];
   id: string;
   name: string;
   type: ItemType;
@@ -1315,6 +1316,8 @@ export interface NpcDefinition {
   iconImageRef?: GameImageRef;
   battleSpriteAssetId?: string;
   spriteProfileId?: string;
+  worldSpriteRightUrl?: string;
+  worldSpriteLeftUrl?: string;
   deathEffectId?: string;
   hitEffectPreset?: string;
   dialogueStartVoiceAssetId?: string;

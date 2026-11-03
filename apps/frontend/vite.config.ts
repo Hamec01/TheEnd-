@@ -8,7 +8,7 @@ const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 function normalizeProxyTarget(value: string | undefined): string {
   const trimmed = String(value ?? '').trim();
   if (!trimmed) {
-    return 'http://localhost:3001';
+    return 'http://localhost:3000';
   }
   return trimmed.replace(/\/api\/?$/, '');
 }

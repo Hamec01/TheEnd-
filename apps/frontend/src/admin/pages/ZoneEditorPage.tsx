@@ -2,6 +2,7 @@ import { EMPTY_EQUIPMENT, Race, type InventoryState } from '@theend/rpg-domain';
 import { useMemo, useState } from 'react';
 import { AdminHelpTooltip } from '../help/AdminHelpTooltip';
 import { WorldMapScreen } from '../../worldmap/WorldMapScreen';
+import { SpriteImportPanel } from '../../worldmap/SpriteImportPanel';
 
 const EMPTY_INVENTORY: InventoryState = {
   gold: 0,
@@ -56,6 +57,10 @@ export function ZoneEditorPage() {
   return (
     <div className="admin-editor-page">
       <div className="muted">Справка редактора зоны <AdminHelpTooltip section="zoneEditor" field="mode" /></div>
+      <details>
+        <summary>Спрайты: импорт, автоматическая нарезка и экспорт</summary>
+        <SpriteImportPanel />
+      </details>
       <WorldMapScreen
         character={ADMIN_EDITOR_CHARACTER}
         inventory={EMPTY_INVENTORY}

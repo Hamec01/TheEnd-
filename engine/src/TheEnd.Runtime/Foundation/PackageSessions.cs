@@ -1,0 +1,183 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Gameplay;
+
+namespace TheEnd.Runtime.Foundation;
+
+public sealed class PackageSessions(ProjectRepository repository)
+{
+    private readonly object gate = new();
+    private readonly Dictionary<string, GameSave> sessions = [];
+    private readonly Dictionary<string, GameWorld> worlds = [];
+    private string PackagesRoot => Path.Combine(repository.Root, "packages");
+    private string SavesRoot => Path.Combine(repository.Root, "saves");
+    private string PackageDirectory(string id) { ProjectRepository.CheckId(id); return Path.Combine(PackagesRoot, id); }
+    private string SavePath(string id) { ProjectRepository.CheckId(id); return Path.Combine(SavesRoot, id + ".json"); }
+    // Content-addressed store shared by all packages: a 1 GB project is copied once, not on every Publish.
+    private string BlobPath(AssetRef asset) => Path.Combine(PackagesRoot, "blobs", asset.Uri);
+    private string AssetPath(string packageId, AssetRef asset)
+    {
+        var blob = BlobPath(asset);
+        if (File.Exists(blob)) return blob;
+        // Packages published before the shared store keep their own copy.
+        var legacy = Path.Combine(PackageDirectory(packageId), asset.Uri);
+        return File.Exists(legacy) ? legacy : throw new FileNotFoundException("Пакет: нет файла ассета " + asset.Id);
+    }
+    /// <summary>Streams the file into the store and checks its SHA-256 on the way; existing blobs are trusted (written only after verification).</summary>
+    private void StoreBlob(string source, AssetRef asset)
+    {
+        var target = BlobPath(asset);
+        if (File.Exists(target)) return;
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        var temp = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            using (var input = File.OpenRead(source))
+            using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            using (var hasher = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256))
+            {
+                var buffer = new byte[1 << 20]; int read;
+                while ((read = input.Read(buffer, 0, buffer.Length)) > 0) { hasher.AppendData(buffer, 0, read); output.Write(buffer, 0, read); }
+                output.Flush(flushToDisk: true);
+                if (Convert.ToHexStringLower(hasher.GetHashAndReset()) != asset.Sha256) throw new InvalidDataException("Хеш ассета не совпадает: " + asset.Id);
+            }
+            try { File.Move(temp, target); } catch (IOException) when (File.Exists(target)) { } // a parallel publish stored it first
+        }
+        finally { if (File.Exists(temp)) File.Delete(temp); }
+    }
+    public static string PackageHash(ProjectDocument project)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(ContractJson.Write(project))!.AsObject();
+        // Additive optional scene data must not invalidate packages created before placements existed.
+        if (project.Placements.Count == 0) node.Remove("placements");
+        if (project.ComposerImports.Count == 0) node.Remove("composerImports");
+        if (project.TerrainStrokes.Count == 0) node.Remove("terrainStrokes");
+        if (project.Prefabs.Count == 0) node.Remove("prefabs");
+        if (project.Items.Count == 0) node.Remove("items");
+        if (project.Characters.Count == 0) node.Remove("characters");
+        if (project.Arenas.Count == 0) node.Remove("arenas");
+        if (project.Quests.Count == 0) node.Remove("quests");
+        if (project.Skills.Count == 0) node.Remove("skills");
+        if (project.Zones.Count == 0) node.Remove("zones");
+        // Quest fields added with steps/zones: absent in older packages, so empty ones must not change their hash.
+        if (node["quests"] is System.Text.Json.Nodes.JsonArray quests)
+            foreach (var quest in quests.OfType<System.Text.Json.Nodes.JsonObject>())
+                foreach (var field in new[] { "steps", "conditions", "triggers", "rewardFlags" })
+                    if (quest[field] is System.Text.Json.Nodes.JsonArray { Count: 0 }) quest.Remove(field);
+        return ContractJson.Hash("foundation-1\n" + node.ToJsonString(ContractJson.Options));
+    }
+    public ContentPackage Publish(string projectId, long expectedRevision)
+    {
+        // Validation and asset copying run outside the session lock: Play keeps ticking during a long first publish.
+        {
+            var p = repository.Open(projectId).Project;
+            if (p.Revision != expectedRevision) throw new InvalidDataException("Ревизия изменилась. Публикация отменена.");
+            ProjectRepository.Validate(p);
+            var gameplay = GameplayRules.Diagnose(p);
+            if (gameplay.Errors.Count > 0)
+                throw new InvalidDataException("Публикация остановлена, черновик сохранён:" + Environment.NewLine + string.Join(Environment.NewLine, gameplay.Errors.Take(20).Select(e => $"• {e.Message} ({e.Path})")));
+            foreach (var placement in p.Placements)
+                if (placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth)
+                    throw new InvalidDataException($"placements[{placement.Id}]: объект за границами карты. Draft сохранён; переместите объект перед публикацией.");
+            var hash = PackageHash(p);
+            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = "foundation-1", Project = p };
+            var directory = PackageDirectory(package.Id);
+            var path = Path.Combine(directory, "package.json");
+            // Identical publishes reuse the immutable package: nothing is read or copied again.
+            if (File.Exists(path)) return LoadPackage(package.Id);
+            foreach (var asset in p.Assets) StoreBlob(Path.Combine(repository.DirectoryFor(projectId), asset.Uri), asset);
+            lock (gate)
+            {
+                Directory.CreateDirectory(directory);
+                if (!File.Exists(path)) AtomicJsonFile.Write(path, ContractJson.Write(package));
+            }
+            return LoadPackage(package.Id);
+        }
+    }
+    public ContentPackage LoadPackage(string id)
+    {
+        lock (gate)
+        {
+            var package = ContractJson.Read<ContentPackage>(File.ReadAllText(Path.Combine(PackageDirectory(id), "package.json")));
+            ProjectRepository.Validate(package.Project);
+            if (package.Id != id || package.Hash != PackageHash(package.Project) || id != "package-" + package.Hash)
+                throw new InvalidDataException("Пакет повреждён или несовместим.");
+            // Blobs are verified when written; loading only checks presence instead of re-hashing every asset.
+            foreach (var asset in package.Project.Assets) _ = AssetPath(id, asset);
+            return package;
+        }
+    }
+    public PlaySnapshot Play(string packageId)
+    {
+        lock (gate)
+        {
+            var package = LoadPackage(packageId);
+            var state = new GameSave { SchemaVersion = 1, Id = "session-" + Guid.NewGuid().ToString("N"), PackageId = package.Id,
+                PackageHash = package.Hash, RulesVersion = "foundation-1", WorldTick = 0,
+                RngState = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)), Paused = false, ReceiptIds = [] };
+            sessions.Add(state.Id, state);
+            worlds[state.Id] = new GameWorld(package.Project);
+            return new() { Session = WithWorld(state), Package = package };
+        }
+    }
+    public void Tick()
+    {
+        lock (gate)
+            foreach (var id in sessions.Keys.ToArray())
+                if (!sessions[id].Paused)
+                {
+                    var world = worlds[id]; world.Step();
+                    sessions[id] = sessions[id] with { WorldTick = world.Tick };
+                }
+    }
+    private GameSave State(string id)
+    {
+        ProjectRepository.CheckId(id);
+        return sessions.TryGetValue(id, out var state) ? state : throw new KeyNotFoundException("Сессия не найдена.");
+    }
+    private GameSave WithWorld(GameSave state) => state with { World = worlds.TryGetValue(state.Id, out var world) ? world.State() : null };
+    public GameSave Snapshot(string id) { lock (gate) return WithWorld(State(id)); }
+    /// <summary>Live world for the renderer: one cheap copy per frame, taken under the simulation lock.</summary>
+    public GameWorldState? Frame(string id) { lock (gate) return worlds.TryGetValue(id, out var world) ? world.State() : null; }
+    public GameSave Input(string id, PlayerInput input)
+    {
+        lock (gate)
+        {
+            var state = State(id);
+            worlds[id].Input(input);
+            return WithWorld(state);
+        }
+    }
+    public GameSave Pause(string id, bool paused) { lock (gate) return WithWorld(sessions[id] = State(id) with { Paused = paused }); }
+    public GameSave Save(string id)
+    {
+        lock (gate)
+        {
+            var state = State(id);
+            Directory.CreateDirectory(SavesRoot);
+            var full = WithWorld(state);
+            AtomicJsonFile.Write(SavePath(id), ContractJson.Write(full));
+            return full;
+        }
+    }
+    public List<GameSave> ListSaves()
+    {
+        lock (gate)
+            return !Directory.Exists(SavesRoot) ? [] : Directory.GetFiles(SavesRoot, "*.json")
+                .Select(path => ContractJson.Read<GameSave>(File.ReadAllText(path))).ToList();
+    }
+    public PlaySnapshot Restore(string saveId, string expectedPackageId)
+    {
+        lock (gate)
+        {
+            var state = ContractJson.Read<GameSave>(File.ReadAllText(SavePath(saveId)));
+            var package = LoadPackage(expectedPackageId);
+            if (state.Id != saveId || state.PackageId != package.Id || state.PackageHash != package.Hash || state.RulesVersion != package.RulesVersion)
+                throw new InvalidDataException("Сохранение относится к другому пакету или версии правил.");
+            var world = state.World is null ? new GameWorld(package.Project) : GameWorld.Restore(package.Project, state.World, state.WorldTick);
+            sessions[state.Id] = ContractJson.Copy(state) with { World = null };
+            worlds[state.Id] = world;
+            return new() { Session = WithWorld(sessions[state.Id]), Package = package };
+        }
+    }
+    public void Stop(string id) { lock (gate) { _ = State(id); sessions.Remove(id); worlds.Remove(id); } }
+}

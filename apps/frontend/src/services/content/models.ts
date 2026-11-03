@@ -792,6 +792,7 @@ export interface ProfessionItemStats {
 }
 
 export interface AdminItem {
+  composition?: { materialId: string; quantity: number }[];
   id: string;
   name: string;
   type: ItemType;

@@ -1,0 +1,1608 @@
+{
+  "schemaVersion": 1,
+  "kind": "theend.open-world-migration-proposal",
+  "status": "analysis-only",
+  "source": {
+    "file": "apps/backend/data/theend_content.local.json",
+    "sha256": "375b750526c65c6e8e5b30210721374162922a9694c45972f1c3980a7c986d4c"
+  },
+  "policy": {
+    "exteriors": "one-continuous-space",
+    "allowedLoadingBoundaries": [
+      "building-interior",
+      "cave-interior",
+      "dungeon-interior"
+    ],
+    "automaticPlacement": false,
+    "automaticInteriorCreation": false,
+    "automaticIdAliasMerge": false
+  },
+  "counts": {
+    "settlements": 7,
+    "cityPlaces": 67,
+    "locations": 4,
+    "locationAreas": 10,
+    "worldZones": 17
+  },
+  "settlements": [
+    {
+      "legacyId": "city_arklein",
+      "name": "Арклейн",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [
+        {
+          "zoneId": "city_arklein",
+          "evidence": [
+            "city.worldZoneId",
+            "zone.id",
+            "zone.targetScene"
+          ]
+        }
+      ],
+      "placement": null,
+      "legacyWorldZoneId": "city_arklein",
+      "issues": [],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_arklein/locations/location_arklei",
+          "legacyId": "location_arklei",
+          "name": "Торгин",
+          "legacyType": "market",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_arklein/locations/battlemap_arklein_market",
+          "legacyId": "battlemap_arklein_market",
+          "name": "Арена",
+          "legacyType": "arena",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_arklein/locations/location_1777496396769",
+          "legacyId": "location_1777496396769",
+          "name": "Старый квартал Аркейла",
+          "legacyType": "district",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_arklein/locations/location_arklein_church",
+          "legacyId": "location_arklein_church",
+          "name": "Церковь Аркейла",
+          "legacyType": "custom",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "city_grankor",
+      "name": "Гранкор",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [
+        {
+          "zoneId": "city_grankor",
+          "evidence": [
+            "zone.id",
+            "zone.cityId"
+          ]
+        }
+      ],
+      "placement": null,
+      "legacyWorldZoneId": "zone_city_grankor",
+      "issues": [
+        "declared-world-zone-missing"
+      ],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_king_hall",
+          "legacyId": "location_grankor_king_hall",
+          "name": "Зал Короля Каменных Вен",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_great_forge",
+          "legacyId": "location_grankor_great_forge",
+          "name": "Великая Кузня Террагрима",
+          "legacyType": "blacksmith",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_terragons_temple",
+          "legacyId": "location_grankor_terragons_temple",
+          "name": "Храм Террагона",
+          "legacyType": "temple",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_seven_seals_treasury",
+          "legacyId": "location_grankor_seven_seals_treasury",
+          "name": "Казна Семи Печатей",
+          "legacyType": "bank",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_masters_quarter",
+          "legacyId": "location_grankor_masters_quarter",
+          "name": "Квартал Мастеров",
+          "legacyType": "district",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_lower_living_levels",
+          "legacyId": "location_grankor_lower_living_levels",
+          "name": "Нижние Жилые Уровни",
+          "legacyType": "residential",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_roar_of_the_furnace_tavern",
+          "legacyId": "location_grankor_roar_of_the_furnace_tavern",
+          "name": "Великая Таверна «Рёв Горна»",
+          "legacyType": "tavern",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_golembuilders_halls",
+          "legacyId": "location_grankor_golembuilders_halls",
+          "name": "Залы Големостроителей",
+          "legacyType": "workshop",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_deep_mines",
+          "legacyId": "location_grankor_deep_mines",
+          "name": "Глубинные Шахты",
+          "legacyType": "mine",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_grankor/locations/location_grankor_upper_bridges",
+          "legacyId": "location_grankor_upper_bridges",
+          "name": "Верхние Мосты и Рунные Своды",
+          "legacyType": "landmark",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "city_brainhold",
+      "name": "Брейнхольд",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [
+        {
+          "zoneId": "city_brainhold",
+          "evidence": [
+            "zone.id"
+          ]
+        }
+      ],
+      "placement": null,
+      "legacyWorldZoneId": "zone_city_brainhold",
+      "issues": [
+        "declared-world-zone-missing"
+      ],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_black_lion_fortress",
+          "legacyId": "location_brainhold_black_lion_fortress",
+          "name": "Крепость Чёрного Льва",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_ashen_crown_tower",
+          "legacyId": "location_brainhold_ashen_crown_tower",
+          "name": "Башня Пепельной Короны",
+          "legacyType": "tower",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_war_council_hall",
+          "legacyId": "location_brainhold_war_council_hall",
+          "name": "Зал Военного Совета",
+          "legacyType": "council_hall",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_morgul_altar",
+          "legacyId": "location_brainhold_morgul_altar",
+          "name": "Алтарь Мор’гул",
+          "legacyType": "temple",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_black_rite_academy",
+          "legacyId": "location_brainhold_black_rite_academy",
+          "name": "Академия Чёрного Обряда",
+          "legacyType": "academy",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_shadow_arena",
+          "legacyId": "location_brainhold_shadow_arena",
+          "name": "Арена Теней",
+          "legacyType": "arena",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_steel_fang_barracks",
+          "legacyId": "location_brainhold_steel_fang_barracks",
+          "name": "Казармы Стального Клыка",
+          "legacyType": "barracks",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_great_forge",
+          "legacyId": "location_brainhold_great_forge",
+          "name": "Великая Кузня Брейнхольда",
+          "legacyType": "blacksmith",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_oath_square",
+          "legacyId": "location_brainhold_oath_square",
+          "name": "Площадь Присяги",
+          "legacyType": "square",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_lunnai_market",
+          "legacyId": "location_brainhold_lunnai_market",
+          "name": "Рынок Луннай",
+          "legacyType": "market",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_rotten_wolf_tavern",
+          "legacyId": "location_brainhold_rotten_wolf_tavern",
+          "name": "Таверна «Гнилой Волк»",
+          "legacyType": "tavern",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_ashen_roofs_slums",
+          "legacyId": "location_brainhold_ashen_roofs_slums",
+          "name": "Трущобы Пепельных Крыш",
+          "legacyType": "slums",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_main_gates",
+          "legacyId": "location_brainhold_main_gates",
+          "name": "Главные Ворота",
+          "legacyType": "gate",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_brainhold/locations/location_brainhold_morgul_undercity",
+          "legacyId": "location_brainhold_morgul_undercity",
+          "name": "Подземье Мор’гула",
+          "legacyType": "dungeon",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "city_omtara",
+      "name": "Ом'тара",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [
+        {
+          "zoneId": "city_omtara",
+          "evidence": [
+            "zone.id",
+            "zone.cityId"
+          ]
+        }
+      ],
+      "placement": null,
+      "legacyWorldZoneId": null,
+      "issues": [],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_omtara/locations/location_omtara_castle",
+          "legacyId": "location_omtara_castle",
+          "name": "крепость Омтара",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_omtara/locations/location_omtara_main_gates",
+          "legacyId": "location_omtara_main_gates",
+          "name": "Ворота города",
+          "legacyType": "gate",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_omtara/locations/location_1780054162937",
+          "legacyId": "location_1780054162937",
+          "name": "Новая локация",
+          "legacyType": "custom",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "city_razugar",
+      "name": "Разу'гар",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [
+        {
+          "zoneId": "city_razugar",
+          "evidence": [
+            "zone.id"
+          ]
+        }
+      ],
+      "placement": null,
+      "legacyWorldZoneId": "zone_city_razugar",
+      "issues": [
+        "declared-world-zone-missing"
+      ],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_closed_mine_descent",
+          "legacyId": "location_razugar_closed_mine_descent",
+          "name": "Закрытый спуск в шахту",
+          "legacyType": "mine",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_camp_of_gloom",
+          "legacyId": "location_razugar_camp_of_gloom",
+          "name": "Лагерь Мрака",
+          "legacyType": "training_camp",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_rulers_castle",
+          "legacyId": "location_razugar_rulers_castle",
+          "name": "Замок и резиденция правителя",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_aristocrat_quarter",
+          "legacyId": "location_razugar_aristocrat_quarter",
+          "name": "Квартал аристократов",
+          "legacyType": "district",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_forge_craft_district",
+          "legacyId": "location_razugar_forge_craft_district",
+          "name": "Ремесленный район",
+          "legacyType": "custom",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_central_square",
+          "legacyId": "location_razugar_central_square",
+          "name": "Центральная площадь",
+          "legacyType": "landmark",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_bank_trade_quarter",
+          "legacyId": "location_razugar_bank_trade_quarter",
+          "name": "Банк и торговый квартал",
+          "legacyType": "bank",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_merchants_guild",
+          "legacyId": "location_razugar_merchants_guild",
+          "name": "Гильдия торговцев",
+          "legacyType": "guild",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_shadow_of_the_cliff_tavern",
+          "legacyId": "location_razugar_shadow_of_the_cliff_tavern",
+          "name": "Таверна «Тень Обрыва»",
+          "legacyType": "tavern",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_poor_quarter",
+          "legacyId": "location_razugar_poor_quarter",
+          "name": "Бедный квартал",
+          "legacyType": "residential",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_razugar/locations/location_razugar_gang_quarter",
+          "legacyId": "location_razugar_gang_quarter",
+          "name": "Квартал банды Разулгара",
+          "legacyType": "gang_district",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "city_mograk",
+      "name": "Мог’рак",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [],
+      "placement": null,
+      "legacyWorldZoneId": "zone_city_mograk",
+      "issues": [
+        "declared-world-zone-missing",
+        "no-exact-world-zone"
+      ],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_carved_face",
+          "legacyId": "location_mograk_carved_face",
+          "name": "Высеченное лицо Мог’грака",
+          "legacyType": "landmark",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_flameshard_keep",
+          "legacyId": "location_mograk_flameshard_keep",
+          "name": "Крепость Пылающего Камня",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_maw_arena",
+          "legacyId": "location_mograk_maw_arena",
+          "name": "Арена Жерла",
+          "legacyType": "arena",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_noble_district",
+          "legacyId": "location_mograk_noble_district",
+          "name": "Район знати",
+          "legacyType": "district",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_terramor_temple",
+          "legacyId": "location_mograk_terramor_temple",
+          "name": "Храм Терамора",
+          "legacyType": "temple",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_central_square",
+          "legacyId": "location_mograk_central_square",
+          "name": "Центральная площадь",
+          "legacyType": "square",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_warriors_guild",
+          "legacyId": "location_mograk_warriors_guild",
+          "name": "Гильдия воинов",
+          "legacyType": "guild",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_trade_quarter",
+          "legacyId": "location_mograk_trade_quarter",
+          "name": "Торговый квартал",
+          "legacyType": "market",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_blacksmith",
+          "legacyId": "location_mograk_blacksmith",
+          "name": "Кузница",
+          "legacyType": "blacksmith",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_poor_district",
+          "legacyId": "location_mograk_poor_district",
+          "name": "Бедный район",
+          "legacyType": "residential",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_mograk/locations/location_mograk_bloody_bull_tavern",
+          "legacyId": "location_mograk_bloody_bull_tavern",
+          "name": "Таверна «Кровавый Бык»",
+          "legacyType": "tavern",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "city_fellmor",
+      "name": "Фэллмор",
+      "newKind": "settlement-definition",
+      "spaceId": "world-main",
+      "worldZoneCandidates": [],
+      "placement": null,
+      "legacyWorldZoneId": "zone_city_fellmor",
+      "issues": [
+        "declared-world-zone-missing",
+        "no-exact-world-zone"
+      ],
+      "places": [
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_southern_fire_fortrena",
+          "legacyId": "location_fellmor_southern_fire_fortrena",
+          "name": "Форт Южного Огня",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_southern_market",
+          "legacyId": "location_fellmor_southern_market",
+          "name": "Южный рынок",
+          "legacyType": "market",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_main_gate",
+          "legacyId": "location_fellmor_main_gate",
+          "name": "Южные ворота Фэллмора",
+          "legacyType": "gate",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_warriors_guild",
+          "legacyId": "location_fellmor_warriors_guild",
+          "name": "Гильдия воинов",
+          "legacyType": "barracks",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_administrative_residence",
+          "legacyId": "location_fellmor_administrative_residence",
+          "name": "Административная резиденция Элизы",
+          "legacyType": "castle",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_trade_guild",
+          "legacyId": "location_fellmor_trade_guild",
+          "name": "Гильдия караванщиков",
+          "legacyType": "guild",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_blacksmith",
+          "legacyId": "location_fellmor_blacksmith",
+          "name": "Пограничная кузница",
+          "legacyType": "blacksmith",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_tavern",
+          "legacyId": "location_fellmor_tavern",
+          "name": "Таверна Фэллмора",
+          "legacyType": "tavern",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_ assassins_guild",
+          "legacyId": "location_fellmor_ assassins_guild",
+          "name": "Гильдия Ассасинов",
+          "legacyType": "guild",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_arena",
+          "legacyId": "location_fellmor_arena",
+          "name": "Арена Фэллмора",
+          "legacyType": "arena",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_watchtowers",
+          "legacyId": "location_fellmor_watchtowers",
+          "name": "Сторожевые башни южной стены",
+          "legacyType": "custom",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_caravan_yard",
+          "legacyId": "location_fellmor_caravan_yard",
+          "name": "Караванный двор",
+          "legacyType": "custom",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_military_academy",
+          "legacyId": "location_fellmor_military_academy",
+          "name": "Военная Академия",
+          "legacyType": "custom",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        },
+        {
+          "legacyPath": "content.cities/city_fellmor/locations/location_fellmor_terragons_temple",
+          "legacyId": "location_fellmor_terragons_temple",
+          "name": "Храм Террагона",
+          "legacyType": "temple",
+          "newKind": "place-definition",
+          "placement": null,
+          "interiorSpaceId": null,
+          "portalIds": [],
+          "requiresAuthoring": [
+            "classify-outdoor-place-or-building",
+            "place-in-settlement",
+            "choose-visual-and-collision",
+            "define-interior-and-paired-portals-if-needed"
+          ]
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "legacyId": "loc_feralas_cult",
+      "name": "Лагерь оккультистов Фераласа",
+      "legacySubtype": "camp",
+      "newKind": "location-definition",
+      "spatialRole": "requires-author-review",
+      "placement": null,
+      "worldZoneCandidates": [
+        {
+          "zoneId": "loc_feralas_cult",
+          "evidence": [
+            "linkedLocationId-or-linkedLocation"
+          ]
+        }
+      ],
+      "issues": [],
+      "stateKeys": [
+        "active",
+        "hidden",
+        "destroyed",
+        "rebuilt"
+      ],
+      "areas": [
+        {
+          "legacyId": "loc_feralas_cult_vaern",
+          "name": "Ваэрн",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "loc_school_of_life_aurelia_garden",
+      "name": "Сад Аурелии",
+      "legacySubtype": "magic_school",
+      "newKind": "location-definition",
+      "spatialRole": "requires-author-review",
+      "placement": null,
+      "worldZoneCandidates": [],
+      "issues": [
+        "no-exact-world-zone"
+      ],
+      "stateKeys": [
+        "active",
+        "destroyed",
+        "rebuilt"
+      ],
+      "areas": []
+    },
+    {
+      "legacyId": "loc_argos_klinogorie_start_village",
+      "name": "Клиногорье",
+      "legacySubtype": "village",
+      "newKind": "location-definition",
+      "spatialRole": "requires-author-review",
+      "placement": null,
+      "worldZoneCandidates": [
+        {
+          "zoneId": "loc_argos_klinogorie_start_village",
+          "evidence": [
+            "linkedLocationId-or-linkedLocation"
+          ]
+        }
+      ],
+      "issues": [],
+      "stateKeys": [
+        "active",
+        "destroyed",
+        "occupied",
+        "rebuilt"
+      ],
+      "areas": [
+        {
+          "legacyId": "area_argos_klinogorie_well_square",
+          "name": "Площадь колодца",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_klinogorie_gate_watch",
+          "name": "Караул у ворот",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_klinogorie_bran_house",
+          "name": "Дом Брана",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_klinogorie_ruins",
+          "name": "Пепелище Клиногорья",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        }
+      ]
+    },
+    {
+      "legacyId": "loc_argos_military_camp_between_razugar_mograk",
+      "name": "Лагерь Каменного Дозора",
+      "legacySubtype": "camp",
+      "newKind": "location-definition",
+      "spatialRole": "requires-author-review",
+      "placement": null,
+      "worldZoneCandidates": [
+        {
+          "zoneId": "loc_argos_military_camp_between_razugar_mograk",
+          "evidence": [
+            "linkedLocationId-or-linkedLocation"
+          ]
+        }
+      ],
+      "issues": [],
+      "stateKeys": [
+        "active",
+        "destroyed"
+      ],
+      "areas": [
+        {
+          "legacyId": "area_argos_camp_king_tent",
+          "name": "шатёр короля",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_camp_alinol_forge",
+          "name": "военная кузница Алинола",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_camp_training_ground",
+          "name": "полигон",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_camp_field_kitchen",
+          "name": "полевая кухня",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        },
+        {
+          "legacyId": "area_argos_camp_citizenship_magistrate",
+          "name": "Магистрат Гражданства",
+          "placement": null,
+          "requiresAuthoring": [
+            "classify-space-and-place",
+            "preserve-content-references-and-state-visibility"
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "owner": "city_grankor",
+      "code": "declared-world-zone-missing"
+    },
+    {
+      "owner": "city_brainhold",
+      "code": "declared-world-zone-missing"
+    },
+    {
+      "owner": "city_razugar",
+      "code": "declared-world-zone-missing"
+    },
+    {
+      "owner": "city_mograk",
+      "code": "declared-world-zone-missing"
+    },
+    {
+      "owner": "city_mograk",
+      "code": "no-exact-world-zone"
+    },
+    {
+      "owner": "city_fellmor",
+      "code": "declared-world-zone-missing"
+    },
+    {
+      "owner": "city_fellmor",
+      "code": "no-exact-world-zone"
+    },
+    {
+      "owner": "loc_school_of_life_aurelia_garden",
+      "code": "no-exact-world-zone"
+    }
+  ],
+  "outdoorZones": [
+    {
+      "legacyId": "city_arklein",
+      "legacyType": "city",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "zone_fireball_chest",
+      "legacyType": "quest_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "city_grankor",
+      "legacyType": "city",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "city_brainhold",
+      "legacyType": "city",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "loc_feralas_cult",
+      "legacyType": "location",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "artalon_kingdom",
+      "legacyType": "kingdom_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "teremia",
+      "legacyType": "kingdom_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "kriantar",
+      "legacyType": "kingdom_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "luminor_kingdom",
+      "legacyType": "kingdom_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "city_omtara",
+      "legacyType": "city",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "loc_argos_klinogorie_start_village",
+      "legacyType": "location",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "argos_kingdom",
+      "legacyType": "kingdom_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "zone_mine_teramor_old_iron",
+      "legacyType": "profession",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "city_razugar",
+      "legacyType": "city",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "loc_argos_military_camp_between_razugar_mograk",
+      "legacyType": "location",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "zone_argos_forest_west",
+      "legacyType": "resource_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    },
+    {
+      "legacyId": "zone_argos_field_of_the_fallen",
+      "legacyType": "quest_area",
+      "newKind": "world-area-definition",
+      "spaceId": "world-main",
+      "legacyGeometryRetainedInSource": true,
+      "placementTransform": null,
+      "automaticSceneTransition": false
+    }
+  ]
+}

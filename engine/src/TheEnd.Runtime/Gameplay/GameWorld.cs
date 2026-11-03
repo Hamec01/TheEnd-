@@ -1,0 +1,662 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Library;
+
+namespace TheEnd.Runtime.Gameplay;
+
+/// <summary>
+/// Real-time RPG rules for one Play session: movement, melee actions with hit geometry,
+/// enemy AI, arenas, quests and the bag. Everything is data-driven by the published
+/// project; no scenario names exist here. Fixed 30 Hz step keeps results independent of FPS.
+/// </summary>
+public sealed partial class GameWorld
+{
+    public const double TickSeconds = 1.0 / 30;
+    public const double ActorRadius = .4;
+    public const double InteractDistance = 2.2;
+    public const string PlayerId = "player";
+    public static readonly CharacterDefinition DefaultHero = new()
+    {
+        Id = "builtin-hero", Name = "Герой", Role = "player", MaxHp = 100, Armor = 0, MoveSpeed = 4.5, AggroRadius = 0, RewardGold = 0, RewardXp = 0,
+        Attack = new() { Damage = 8, Range = 1.4, ArcDegrees = 100, WindupMs = 150, ActiveMs = 120, RecoveryMs = 250 }
+    };
+
+    private sealed class Actor
+    {
+        public required string Id; public required string CharacterId; public string? PlacementId; public required string Team;
+        public double X, Z, HomeX, HomeZ, FacingX = 1, FacingZ, Hp, MaxHp, ActionTime;
+        public string Action = "idle"; public long ActionId; public double AttackFacingX = 1, AttackFacingZ;
+        public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
+        public string? ArenaRunId; public double Respawn; public bool Moving; public string? LastAttackerId;
+        public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
+        public bool Alive => Action != "dead";
+    }
+    private sealed record Obstacle(string PlacementId, string Shape, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin);
+    private sealed class Effect
+    {
+        public required string Id; public required string OwnerId; public required string SkillId; public required string Kind;
+        public double X, Z, DirX, DirZ, Traveled, Time; public HashSet<string> HitIds = [];
+    }
+
+    private readonly ProjectDocument project;
+    private readonly Dictionary<string, CharacterDefinition> characters = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ItemDefinition> items = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ArenaDefinition> arenas = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, SkillDefinition> skills = new(StringComparer.Ordinal);
+    private readonly List<Effect> effects = [];
+    private const double SkillRecoverySeconds = .15, ImpactSeconds = .45;
+    private readonly List<QuestDefinition> questDefinitions;
+    private readonly Dictionary<string, (WorldPlacement Placement, PrefabComponents Components)> placements = new(StringComparer.Ordinal);
+    private readonly List<Obstacle> obstacles = [];
+    private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
+    private readonly List<Actor> actors = [];
+    private readonly Dictionary<string, QuestState> quests = new(StringComparer.Ordinal);
+    private readonly List<GameEvent> log = [];
+    private ArenaRun? arena;
+    private readonly double spawnX, spawnZ;
+    public long Tick { get; private set; }
+    public long Gold { get; private set; }
+    public long Xp { get; private set; }
+    public List<string> Bag { get; } = [];
+    public string? EquippedWeaponId { get; private set; }
+    public string? EquippedArmorId { get; private set; }
+    public bool CombatMode { get; private set; }
+    private long serial;
+    private Actor Player => actors[0];
+    private double Width => project.Spaces[0].Width;
+    private double Depth => project.Spaces[0].Depth;
+
+    public GameWorld(ProjectDocument project)
+    {
+        this.project = project;
+        foreach (var item in project.Items) items[item.Id] = item;
+        foreach (var character in project.Characters) characters[character.Id] = character;
+        foreach (var definition in project.Arenas) arenas[definition.Id] = definition;
+        foreach (var skill in project.Skills) skills[skill.Id] = skill;
+        questDefinitions = project.Quests;
+        var hero = project.Gameplay is { } gameplay && characters.TryGetValue(gameplay.PlayerCharacterId, out var chosen) ? chosen : DefaultHero;
+        characters.TryAdd(hero.Id, hero);
+        foreach (var placement in project.Placements)
+        {
+            var prefab = placement.PrefabId is null ? null : project.Prefabs.SingleOrDefault(p => p.Id == placement.PrefabId);
+            var components = ProjectPresentation.ResolveComponents(placement, prefab);
+            placements[placement.Id] = (placement, components);
+            if (placement.Kind != "npc" && components.Physics is { Solid: true } physics)
+            {
+                var radians = placement.Rotation * Math.PI / 180;
+                var (ox, oz) = WorldLaw.FootprintCenter(placement.Kind, placement.X, placement.Z, placement.Height, physics, placement.Rotation, placement.FlipX == true);
+                obstacles.Add(new(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians)));
+            }
+        }
+        foreach (var stroke in project.TerrainStrokes)
+            strokes.Add((stroke, stroke.Points.Min(p => p.X) - stroke.Radius, stroke.Points.Min(p => p.Z) - stroke.Radius, stroke.Points.Max(p => p.X) + stroke.Radius, stroke.Points.Max(p => p.Z) + stroke.Radius));
+        var spawn = project.Placements.FirstOrDefault(p => p.Kind == "spawn");
+        (spawnX, spawnZ) = spawn is null ? (Width / 2, Depth / 2) : (spawn.X, spawn.Z);
+        actors.Add(new Actor { Id = PlayerId, CharacterId = hero.Id, Team = "player", X = spawnX, Z = spawnZ, HomeX = spawnX, HomeZ = spawnZ, Hp = hero.MaxHp, MaxHp = hero.MaxHp });
+        foreach (var (placement, components) in placements.Values)
+        {
+            if (placement.Kind != "npc" || components.Links?.DefinitionId is not { } characterId || !characters.TryGetValue(characterId, out var character)) continue;
+            actors.Add(new Actor { Id = placement.Id, CharacterId = character.Id, PlacementId = placement.Id, Team = TeamOf(character),
+                X = placement.X, Z = placement.Z, HomeX = placement.X, HomeZ = placement.Z, Hp = character.MaxHp, MaxHp = character.MaxHp });
+        }
+        Gold = project.Gameplay?.StartingGold ?? 0;
+        foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.ContainsKey(id)) Bag.Add(id);
+        EquipBest();
+        Event("info", "Мир запущен. ПКМ — идти, атаковать или говорить; Z — достать/убрать оружие.");
+    }
+
+    private static string TeamOf(CharacterDefinition character) => character.Role == "player" ? "ally" : character.Role;
+    private void EquipBest()
+    {
+        foreach (var id in Bag.ToList())
+        {
+            if (EquippedWeaponId is null && items[id].Kind == "weapon") { EquippedWeaponId = id; Bag.Remove(id); }
+            else if (EquippedArmorId is null && items[id].Kind == "armor") { EquippedArmorId = id; Bag.Remove(id); }
+        }
+    }
+
+    // ---------- Input ----------
+    public void Input(PlayerInput input)
+    {
+        var player = Player;
+        if (input.X is { } x && (!double.IsFinite(x) || x < 0 || x > Width) || input.Z is { } z && (!double.IsFinite(z) || z < 0 || z > Depth))
+            throw new InvalidDataException("Точка вне карты.");
+        switch (input.Type)
+        {
+            case "moveTo" when input.X is { } mx && input.Z is { } mz:
+                if (!player.Alive) return;
+                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; CancelWindup(player); break;
+            case "attack" when input.TargetId is { } target:
+                if (!player.Alive) return;
+                if (Find(target) is not { } enemy || !Hostile(player, enemy) || !enemy.Alive) { Event("error", "Эту цель нельзя атаковать."); return; }
+                if (!CombatMode) { CombatMode = true; Event("info", "Оружие наготове."); }
+                player.Order = "attack"; player.OrderTargetId = target; break;
+            case "interact" when input.TargetId is { } other:
+                if (!player.Alive) return;
+                if (Find(other) is null && !placements.ContainsKey(other)) { Event("error", "Объект не найден."); return; }
+                player.Order = "interact"; player.OrderTargetId = other; CancelWindup(player); break;
+            case "cast" when input.SkillId is { } skillId && input.X is { } cx && input.Z is { } cz:
+                if (!player.Alive) return;
+                if (!characters[player.CharacterId].SkillIds.Contains(skillId) || !skills.ContainsKey(skillId)) { Event("error", "Это умение не изучено."); return; }
+                if (player.Cooldowns.GetValueOrDefault(skillId) > 0) { Event("error", $"{skills[skillId].Name}: перезарядка {player.Cooldowns[skillId]:0.0} с."); return; }
+                if (player.Action is "active" or "recovery") { Event("error", "Сначала завершите текущее действие."); return; }
+                CancelWindup(player);
+                if (!CombatMode) { CombatMode = true; Event("info", "Оружие наготове."); }
+                StartCast(player, skillId, cx, cz); player.Order = "none"; break;
+            case "stop": player.Order = "none"; CancelWindup(player); break;
+            case "toggleCombat":
+                CombatMode = !CombatMode;
+                if (!CombatMode && player.Order == "attack") player.Order = "none";
+                Event("info", CombatMode ? "Оружие наготове." : "Оружие убрано."); break;
+            case "equip" when input.ItemId is { } equip: Equip(equip); break;
+            case "unequip" when input.ItemId is { } unequip: Unequip(unequip); break;
+            case "use" when input.ItemId is { } use: Use(use); break;
+            default: throw new InvalidDataException("Неполная команда игрока.");
+        }
+    }
+    private static void CancelWindup(Actor actor)
+    {
+        // Only the preparation can be cancelled; an active swing and its recovery always finish.
+        if (actor.Action == "windup") { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; }
+    }
+
+    // ---------- Simulation ----------
+    public void Step()
+    {
+        Tick++;
+        var dt = TickSeconds;
+        foreach (var actor in actors.ToList())
+        {
+            if (!actor.Alive)
+            {
+                if (actor.Respawn > 0 && (actor.Respawn -= dt) <= 0) { LeaveCorpse(actor); Revive(actor); }
+                continue;
+            }
+            actor.Moving = false;
+            foreach (var key in actor.Cooldowns.Keys.ToList()) if ((actor.Cooldowns[key] -= dt) <= 0) actor.Cooldowns.Remove(key);
+            AdvanceAction(actor, dt);
+            if (actor.Id == PlayerId) PlayerOrders(actor, dt); else Brain(actor, dt);
+        }
+        UpdateEffects(dt);
+        UpdateArena(dt);
+        UpdateZones(dt);
+    }
+
+    private void PlayerOrders(Actor player, double dt)
+    {
+        switch (player.Order)
+        {
+            case "move":
+                if (Distance(player.X, player.Z, player.OrderX, player.OrderZ) < .12 || !MoveToward(player, player.OrderX, player.OrderZ, dt)) player.Order = "none";
+                break;
+            case "attack":
+                if (Find(player.OrderTargetId!) is not { Alive: true } target) { player.Order = "none"; break; }
+                if (Distance(player, target) > Attack(player).Range + ActorRadius * .5) { if (player.Action == "idle") MoveToward(player, target.X, target.Z, dt); }
+                else StartAttack(player, target);
+                break;
+            case "interact":
+                var id = player.OrderTargetId!;
+                var (tx, tz, reach) = Find(id) is { } npc ? (npc.X, npc.Z, InteractDistance)
+                    : placements.TryGetValue(id, out var p) ? (p.Placement.X, p.Placement.Z, Math.Max(InteractDistance, p.Components.Interaction?.Radius ?? 0) + (arenaOf(p) is not null ? 1.5 : 0)) : (player.X, player.Z, 0);
+                if (Distance(player.X, player.Z, tx, tz) <= reach) { player.Order = "none"; Interact(id); }
+                else if (player.Action == "idle" && !MoveToward(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
+                break;
+        }
+    }
+    private ArenaDefinition? arenaOf((WorldPlacement Placement, PrefabComponents Components) p) =>
+        p.Components.Links?.DefinitionId is { } id && arenas.TryGetValue(id, out var definition) ? definition : null;
+
+    private void Brain(Actor actor, double dt)
+    {
+        if (actor.Team != "hostile") return;
+        var character = characters[actor.CharacterId];
+        var player = Player;
+        var engaged = player.Alive && !InSafeZone(player) && (actor.ArenaRunId is not null ? actor.ArenaRunId == player.ArenaRunId
+            : player.ArenaRunId is null && Distance(actor, player) <= character.AggroRadius);
+        if (!engaged)
+        {
+            if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) MoveToward(actor, actor.HomeX, actor.HomeZ, dt);
+            return;
+        }
+        // Enemies use their skills too, with the same visible windup the hero can dodge.
+        if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
+                && Distance(actor, player) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, player) > Attack(actor).Range * .6) is { } ready)
+        { StartCast(actor, ready, player.X, player.Z); return; }
+        if (Distance(actor, player) > Attack(actor).Range + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, player.X, player.Z, dt); }
+        else StartAttack(actor, player);
+    }
+
+    private AttackProfile Attack(Actor actor)
+    {
+        var weapon = actor.Id == PlayerId ? EquippedWeaponId : characters[actor.CharacterId].WeaponItemId;
+        return weapon is not null && items.TryGetValue(weapon, out var item) && item.Attack is { } attack ? attack : characters[actor.CharacterId].Attack;
+    }
+    private double Armor(Actor actor) => characters[actor.CharacterId].Armor +
+        (actor.Id == PlayerId && EquippedArmorId is { } armor && items.TryGetValue(armor, out var item) ? item.Armor ?? 0 : 0);
+
+    private void StartAttack(Actor actor, Actor target)
+    {
+        if (actor.Action != "idle") return;
+        var (dx, dz) = Direction(actor.X, actor.Z, target.X, target.Z);
+        actor.FacingX = actor.AttackFacingX = dx; actor.FacingZ = actor.AttackFacingZ = dz;
+        actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
+    }
+    private void AdvanceAction(Actor actor, double dt)
+    {
+        if (actor.Action == "idle") return;
+        if (actor.CastSkillId is { } casting)
+        {
+            var skill = skills[casting];
+            actor.ActionTime += dt;
+            if (actor.Action == "windup" && actor.ActionTime >= skill.WindupMs / 1000) { Release(actor, skill); actor.Action = "recovery"; actor.ActionTime = 0; }
+            else if (actor.Action == "recovery" && actor.ActionTime >= SkillRecoverySeconds) { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; }
+            return;
+        }
+        var attack = Attack(actor);
+        actor.ActionTime += dt;
+        if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = 0; }
+        if (actor.Action == "active")
+        {
+            ResolveHits(actor, attack);
+            if (actor.ActionTime >= attack.ActiveMs / 1000) { actor.Action = "recovery"; actor.ActionTime = 0; }
+        }
+        else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; }
+    }
+    /// <summary>Swing geometry decides the hit: range, arc and walls. A target that stepped out takes nothing.</summary>
+    private void ResolveHits(Actor attacker, AttackProfile attack)
+    {
+        var cosHalf = Math.Cos(Math.Min(360, attack.ArcDegrees) * Math.PI / 360);
+        // Copy: a lethal hit on the hero resets the arena and edits the actor list.
+        foreach (var target in actors.ToList())
+        {
+            if (target == attacker || !target.Alive || !Hostile(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
+            var distance = Distance(attacker, target);
+            if (distance > attack.Range + ActorRadius) continue;
+            if (distance > .01)
+            {
+                var (dx, dz) = Direction(attacker.X, attacker.Z, target.X, target.Z);
+                if (dx * attacker.AttackFacingX + dz * attacker.AttackFacingZ < cosHalf) continue;
+            }
+            if (!ClearLine(attacker.X, attacker.Z, target.X, target.Z)) continue;
+            attacker.HitIds.Add(target.Id);
+            Damage(attacker, target, attack.Damage, null);
+        }
+    }
+    private void Damage(Actor attacker, Actor target, double amount, string? skillName)
+    {
+        if (!target.Alive) return;
+        var damage = Math.Max(1, amount * 100 / (100 + Armor(target)));
+        target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage }); TrimLog();
+        if (target.Hp <= 0) Die(target);
+    }
+
+    // ---------- Skills ----------
+    private void StartCast(Actor actor, string skillId, double x, double z)
+    {
+        var (dx, dz) = Direction(actor.X, actor.Z, x, z);
+        actor.FacingX = actor.AttackFacingX = dx; actor.FacingZ = actor.AttackFacingZ = dz;
+        actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
+        actor.CastSkillId = skillId; actor.CastX = x; actor.CastZ = z;
+    }
+    /// <summary>The cast is committed: cooldown starts and the shape enters the world. Damage comes from geometry.</summary>
+    private void Release(Actor caster, SkillDefinition skill)
+    {
+        caster.Cooldowns[skill.Id] = skill.CooldownMs / 1000;
+        var (dx, dz) = (caster.AttackFacingX, caster.AttackFacingZ);
+        switch (skill.Shape)
+        {
+            case "projectile":
+                effects.Add(new() { Id = "fx-" + (++serial), OwnerId = caster.Id, SkillId = skill.Id, Kind = "projectile", X = caster.X, Z = caster.Z, DirX = dx, DirZ = dz });
+                break;
+            case "area":
+                var distance = Math.Min(skill.Range, Distance(caster.X, caster.Z, caster.CastX, caster.CastZ));
+                effects.Add(new() { Id = "fx-" + (++serial), OwnerId = caster.Id, SkillId = skill.Id, Kind = "area",
+                    X = Math.Clamp(caster.X + dx * distance, 0, Width), Z = Math.Clamp(caster.Z + dz * distance, 0, Depth), DirX = dx, DirZ = dz });
+                break;
+            case "cone":
+                var cosHalf = Math.Cos(Math.Min(360, skill.ArcDegrees ?? 90) * Math.PI / 360);
+                foreach (var target in actors.ToList())
+                {
+                    if (target == caster || !target.Alive || !Hostile(caster, target) || Distance(caster, target) > skill.Range + ActorRadius) continue;
+                    var (tx, tz) = Direction(caster.X, caster.Z, target.X, target.Z);
+                    if (Distance(caster, target) > .01 && tx * dx + tz * dz < cosHalf || !ClearLine(caster.X, caster.Z, target.X, target.Z)) continue;
+                    Damage(caster, target, skill.Damage, skill.Name);
+                }
+                Impact(caster, skill, caster.X + dx * skill.Range * .5, caster.Z + dz * skill.Range * .5);
+                break;
+            case "dash":
+                var hit = new HashSet<string>();
+                var steps = Math.Max(1, (int)Math.Ceiling(skill.Range / .2));
+                for (var i = 0; i < steps; i++)
+                {
+                    double nx = caster.X + dx * skill.Range / steps, nz = caster.Z + dz * skill.Range / steps;
+                    if (!CanStand(caster, nx, nz)) break;
+                    caster.X = nx; caster.Z = nz;
+                    foreach (var target in actors.ToList())
+                        if (target != caster && target.Alive && Hostile(caster, target) && Distance(caster, target) <= skill.Radius + ActorRadius && hit.Add(target.Id))
+                            Damage(caster, target, skill.Damage, skill.Name);
+                }
+                Impact(caster, skill, caster.X, caster.Z);
+                break;
+        }
+    }
+    private void Impact(Actor caster, SkillDefinition skill, double x, double z) =>
+        effects.Add(new() { Id = "fx-" + (++serial), OwnerId = caster.Id, SkillId = skill.Id, Kind = "impact", X = x, Z = z, DirX = caster.AttackFacingX, DirZ = caster.AttackFacingZ });
+    private void UpdateEffects(double dt)
+    {
+        foreach (var effect in effects.ToList())
+        {
+            effect.Time += dt;
+            var skill = skills[effect.SkillId];
+            if (effect.Kind == "impact") { if (effect.Time >= ImpactSeconds) effects.Remove(effect); continue; }
+            if (Find(effect.OwnerId) is not { } owner) { effects.Remove(effect); continue; }
+            if (effect.Kind == "area")
+            {
+                if (effect.Time < skill.DelayMs / 1000) continue;
+                foreach (var target in actors.ToList())
+                    if (target != owner && target.Alive && Hostile(owner, target) && Distance(effect.X, effect.Z, target.X, target.Z) <= skill.Radius + ActorRadius)
+                        Damage(owner, target, skill.Damage, skill.Name);
+                effects.Remove(effect); Impact(owner, skill, effect.X, effect.Z); continue;
+            }
+            // Projectile: sub-steps no longer than its radius, so fast shots cannot tunnel through a target.
+            var travel = Math.Min(skill.Speed * dt, skill.Range - effect.Traveled);
+            var parts = Math.Max(1, (int)Math.Ceiling(travel / Math.Max(.1, skill.Radius)));
+            var done = false;
+            for (var i = 0; i < parts && !done; i++)
+            {
+                effect.X += effect.DirX * travel / parts; effect.Z += effect.DirZ * travel / parts; effect.Traveled += travel / parts;
+                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || obstacles.Any(o => Inside(o, effect.X, effect.Z, 0))) { done = true; break; }
+                foreach (var target in actors.ToList())
+                {
+                    if (target == owner || !target.Alive || !Hostile(owner, target) || effect.HitIds.Contains(target.Id) || Distance(effect.X, effect.Z, target.X, target.Z) > skill.Radius + ActorRadius) continue;
+                    effect.HitIds.Add(target.Id); Damage(owner, target, skill.Damage, skill.Name);
+                    if (skill.Pierce != true) { done = true; break; }
+                }
+            }
+            if (done || effect.Traveled >= skill.Range - 1e-9) { effects.Remove(effect); Impact(owner, skill, effect.X, effect.Z); }
+        }
+    }
+
+    private static bool Hostile(Actor a, Actor b) => a.Team == "hostile" ? b.Team is "player" or "ally" : b.Team == "hostile" && a.Team is "player" or "ally";
+    private string Name(Actor actor) => actor.Id == PlayerId ? "Вы" : characters[actor.CharacterId].Name;
+
+    private void Die(Actor actor)
+    {
+        actor.Action = "dead"; actor.ActionTime = 0; actor.Order = "none";
+        if (actor.Id == PlayerId) { PlayerDefeated(); return; }
+        var character = characters[actor.CharacterId];
+        Event("death", $"{character.Name} повержен.", actor.X, actor.Z);
+        if (actor.LastAttackerId == PlayerId)
+        {
+            Gold += character.RewardGold; Xp += character.RewardXp;
+            if (character.RewardGold + character.RewardXp > 0) Event("item", $"+{character.RewardGold} золота, +{character.RewardXp} опыта.");
+            foreach (var loot in character.LootItemIds) AddItem(loot);
+            QuestEvent("defeat", character.Id);
+        }
+        // World enemies come back; arena enemies are cleared with their wave.
+        if (actor.ArenaRunId is null) actor.Respawn = 90;
+    }
+    private const int MaxCorpses = 40;
+    private void LeaveCorpse(Actor actor)
+    {
+        actors.Add(new Actor { Id = $"{actor.Id}-corpse-{++serial}", CharacterId = actor.CharacterId, PlacementId = actor.PlacementId, Team = actor.Team,
+            X = actor.X, Z = actor.Z, HomeX = actor.X, HomeZ = actor.Z, FacingX = actor.FacingX, FacingZ = actor.FacingZ, Hp = 0, MaxHp = actor.MaxHp, Action = "dead" });
+        var corpses = actors.Where(a => a.Id.Contains("-corpse-", StringComparison.Ordinal)).ToList();
+        foreach (var old in corpses.Take(Math.Max(0, corpses.Count - MaxCorpses))) actors.Remove(old);
+    }
+    private void Revive(Actor actor)
+    {
+        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.Respawn = 0; actor.LastAttackerId = null;
+    }
+    private void PlayerDefeated()
+    {
+        var player = Player;
+        QuestsOnHeroDefeat();
+        if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }
+        else Event("death", "Вы пали. Возвращение к точке появления; вещи сохранены.");
+        player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.Order = "none"; player.ArenaRunId = null;
+        foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
+    }
+
+    // ---------- Interaction, quests, arena ----------
+    private void Interact(string id)
+    {
+        if (Find(id) is { } npc)
+        {
+            if (Hostile(Player, npc)) { Event("error", "Враг не будет разговаривать."); return; }
+            Talk(characters[npc.CharacterId]); return;
+        }
+        var (placement, components) = placements[id];
+        if (arenaOf((placement, components)) is { } definition) { StartArena(placement, definition); return; }
+        if (QuestEvent("inspect", placement.Id)) return;
+        Event("info", components.Interaction?.Prompt is { Length: > 0 } prompt ? $"{placement.Name ?? "Объект"}: {prompt}" : $"{placement.Name ?? "Объект"}: ничего интересного.");
+    }
+    private void StartArena(WorldPlacement placement, ArenaDefinition definition)
+    {
+        if (arena is not null) { Event("error", "Бой на арене уже идёт."); return; }
+        actors.RemoveAll(a => a.ArenaRunId is not null && a.Id != PlayerId && !a.Alive);
+        var player = Player;
+        arena = new() { Id = "arena-run-" + (++serial), ArenaId = definition.Id, PlacementId = placement.Id, Wave = 0, CenterX = placement.X, CenterZ = placement.Z,
+            Radius = definition.Radius, ReturnX = player.X, ReturnZ = player.Z, NextWaveIn = 0 };
+        // Enter the ring on the near side so the fight starts inside its border.
+        var (dx, dz) = Direction(placement.X, placement.Z, player.X, player.Z);
+        player.X = placement.X + dx * definition.Radius * .5; player.Z = placement.Z + dz * definition.Radius * .5;
+        if (!CanStand(player, player.X, player.Z)) { player.X = placement.X; player.Z = placement.Z; }
+        player.ArenaRunId = arena.Id; player.Order = "none"; CombatMode = true;
+        Event("arena", $"Арена «{definition.Name}»: бой начался! Волн: {definition.Waves.Count}.");
+        SpawnWave(definition, 0);
+    }
+    private void SpawnWave(ArenaDefinition definition, int wave)
+    {
+        var run = arena!; var player = Player;
+        var count = (int)definition.Waves[wave].Count; var character = characters[definition.Waves[wave].CharacterId];
+        var baseAngle = Math.Atan2(player.Z - run.CenterZ, player.X - run.CenterX) + Math.PI;
+        for (var i = 0; i < count; i++)
+        {
+            var angle = baseAngle + (i - (count - 1) / 2.0) * Math.Min(.6, Math.PI * 1.4 / Math.Max(1, count));
+            var x = Math.Clamp(run.CenterX + Math.Cos(angle) * run.Radius * .6, 0, Width); var z = Math.Clamp(run.CenterZ + Math.Sin(angle) * run.Radius * .6, 0, Depth);
+            actors.Add(new Actor { Id = $"{run.Id}-w{wave}-{i}", CharacterId = character.Id, Team = "hostile", X = x, Z = z, HomeX = x, HomeZ = z,
+                Hp = character.MaxHp, MaxHp = character.MaxHp, ArenaRunId = run.Id, FacingX = -Math.Cos(angle), FacingZ = -Math.Sin(angle) });
+        }
+        Event("arena", $"Волна {wave + 1}/{definition.Waves.Count}: {character.Name} × {count}.");
+    }
+    private void UpdateArena(double dt)
+    {
+        if (arena is not { } run) return;
+        var definition = arenas[run.ArenaId];
+        if (actors.Any(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive)) return;
+        if (run.Wave + 1 < definition.Waves.Count)
+        {
+            if (run.NextWaveIn <= 0) { arena = run with { NextWaveIn = 2 }; Event("arena", "Волна отбита! Следующая через 2 секунды."); return; }
+            var left = run.NextWaveIn - dt;
+            if (left > 0) { arena = run with { NextWaveIn = left }; return; }
+            arena = run with { Wave = run.Wave + 1, NextWaveIn = 0 };
+            SpawnWave(definition, (int)run.Wave + 1); return;
+        }
+        Gold += definition.RewardGold; Xp += definition.RewardXp;
+        Event("arena", $"Победа на арене «{definition.Name}»! +{definition.RewardGold} золота, +{definition.RewardXp} опыта.");
+        foreach (var item in definition.RewardItemIds) AddItem(item);
+        EndArena();
+        QuestEvent("winArena", definition.Id);
+    }
+    private void EndArena()
+    {
+        if (arena is not { } run) return;
+        // The fallen stay on the sand; only fighters still standing leave with the arena.
+        actors.RemoveAll(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive);
+        Player.ArenaRunId = null; arena = null;
+    }
+
+    // ---------- Bag ----------
+    private void AddItem(string id)
+    {
+        if (!items.TryGetValue(id, out var item)) return;
+        if (Bag.Count >= 1000) { Event("error", "Сумка переполнена."); return; }
+        Bag.Add(id); Event("item", $"Получено: {item.Name}.");
+        RecheckQuests();
+    }
+    private void Equip(string id)
+    {
+        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || item.Kind is not ("weapon" or "armor")) { Event("error", "Этот предмет нельзя надеть."); return; }
+        Bag.Remove(id);
+        if (item.Kind == "weapon") { if (EquippedWeaponId is { } old) Bag.Add(old); EquippedWeaponId = id; }
+        else { if (EquippedArmorId is { } old) Bag.Add(old); EquippedArmorId = id; }
+        Event("item", $"Надето: {item.Name}.");
+    }
+    private void Unequip(string id)
+    {
+        if (EquippedWeaponId == id) EquippedWeaponId = null; else if (EquippedArmorId == id) EquippedArmorId = null;
+        else { Event("error", "Этот предмет не надет."); return; }
+        Bag.Add(id); Event("item", $"Снято: {items[id].Name}.");
+    }
+    private void Use(string id)
+    {
+        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || item.Kind is not ("consumable" or "quest")) { Event("error", "Этот предмет нельзя использовать."); return; }
+        var player = Player;
+        if (!player.Alive) return;
+        QuestEvent("useItem", id);
+        if (item.Kind == "quest") { Event("item", $"Использовано: {item.Name}."); return; }
+        Bag.Remove(id);
+        var healed = Math.Min(player.MaxHp - player.Hp, item.Heal ?? 0); player.Hp += healed;
+        Event("item", $"{item.Name}: +{healed:0} здоровья.");
+    }
+
+    // ---------- Geometry ----------
+    private bool MoveToward(Actor actor, double tx, double tz, double dt)
+    {
+        var distance = Distance(actor.X, actor.Z, tx, tz);
+        if (distance < 1e-6) return true;
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * ZoneSpeed(actor.X, actor.Z));
+        var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
+        actor.FacingX = dx; actor.FacingZ = dz;
+        double nx = actor.X + dx * step, nz = actor.Z + dz * step;
+        if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
+        // Slide along the obstacle instead of sticking to it.
+        if (Math.Abs(dx) > .05 && CanStand(actor, actor.X + Math.Sign(dx) * step, actor.Z)) { actor.X += Math.Sign(dx) * step; actor.Moving = true; return true; }
+        if (Math.Abs(dz) > .05 && CanStand(actor, actor.X, actor.Z + Math.Sign(dz) * step)) { actor.Z += Math.Sign(dz) * step; actor.Moving = true; return true; }
+        return false;
+    }
+    private bool CanStand(Actor actor, double x, double z)
+    {
+        if (x < 0 || z < 0 || x > Width || z > Depth || IsWater(x, z)) return false;
+        if (!ZonesAllow(actor, x, z)) return false;
+        if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
+        foreach (var obstacle in obstacles) if (Inside(obstacle, x, z, ActorRadius)) return false;
+        return true;
+    }
+    private static bool Inside(Obstacle o, double x, double z, double inflate)
+    {
+        if (o.Shape == "circle") return Distance(x, z, o.X, o.Z) < o.Radius + inflate;
+        double lx = (x - o.X) * o.Cos + (z - o.Z) * o.Sin, lz = -(x - o.X) * o.Sin + (z - o.Z) * o.Cos;
+        return Math.Abs(lx) < o.HalfWidth + inflate && Math.Abs(lz) < o.HalfDepth + inflate;
+    }
+    public bool IsWater(double x, double z)
+    {
+        // The latest stroke covering the point wins, so grass painted over a river restores passage.
+        for (var i = strokes.Count - 1; i >= 0; i--)
+        {
+            var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
+            if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
+            return stroke.Material == "water";
+        }
+        return false;
+    }
+    private static bool Covers(TerrainStroke stroke, double x, double z)
+    {
+        var points = stroke.Points; var r2 = stroke.Radius * stroke.Radius;
+        if (points.Count == 1) return Math.Pow(points[0].X - x, 2) + Math.Pow(points[0].Z - z, 2) <= r2;
+        for (var i = 1; i < points.Count; i++)
+        {
+            double ax = points[i - 1].X, az = points[i - 1].Z, bx = points[i].X - ax, bz = points[i].Z - az;
+            var length2 = bx * bx + bz * bz;
+            var t = length2 <= 0 ? 0 : Math.Clamp(((x - ax) * bx + (z - az) * bz) / length2, 0, 1);
+            if (Math.Pow(ax + bx * t - x, 2) + Math.Pow(az + bz * t - z, 2) <= r2) return true;
+        }
+        return false;
+    }
+    private bool ClearLine(double ax, double az, double bx, double bz)
+    {
+        var steps = Math.Max(1, (int)Math.Ceiling(Distance(ax, az, bx, bz) / .2));
+        for (var i = 1; i < steps; i++)
+        {
+            double x = ax + (bx - ax) * i / steps, z = az + (bz - az) * i / steps;
+            foreach (var obstacle in obstacles) if (Inside(obstacle, x, z, 0)) return false;
+        }
+        return true;
+    }
+    private static double Distance(double ax, double az, double bx, double bz) => Math.Sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
+    private static double Distance(Actor a, Actor b) => Distance(a.X, a.Z, b.X, b.Z);
+    private static (double X, double Z) Direction(double ax, double az, double bx, double bz)
+    {
+        var d = Distance(ax, az, bx, bz); return d < 1e-9 ? (1, 0) : ((bx - ax) / d, (bz - az) / d);
+    }
+    private Actor? Find(string id) => actors.FirstOrDefault(a => a.Id == id);
+
+    private void Event(string kind, string text, double? x = null, double? z = null)
+    {
+        log.Add(new() { Tick = Tick, Kind = kind, Text = text.Length > 2000 ? text[..2000] : text, X = x, Z = z }); TrimLog();
+    }
+    private void TrimLog() { if (log.Count > 60) log.RemoveRange(0, log.Count - 60); }
+
+    // ---------- State transport and saves ----------
+    public GameWorldState State() => new()
+    {
+        PlayerId = PlayerId, Gold = Gold, Xp = Xp, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, CombatMode = CombatMode,
+        Arena = arena, Log = [.. log], NextSerial = serial,
+        Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
+            DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds] }).ToList(),
+        Quests = QuestStates(),
+        DiscoveredZoneIds = [.. discoveredZones], Flags = [.. flags], ZoneIds = [.. currentZones],
+        ZoneCooldowns = zoneCooldowns.Select(c => new ZoneCooldown { ZoneId = c.Key, Remaining = c.Value }).ToList(),
+        Actors = actors.Select(a => new ActorState
+        {
+            Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
+            FacingX = Math.Clamp(a.FacingX, -1, 1), FacingZ = Math.Clamp(a.FacingZ, -1, 1), Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = Math.Min(a.ActionTime, 100000),
+            ActionId = a.ActionId, AttackFacingX = Math.Clamp(a.AttackFacingX, -1, 1), AttackFacingZ = Math.Clamp(a.AttackFacingZ, -1, 1), HitIds = [.. a.HitIds],
+            Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId,
+            ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving,
+            Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
+        }).ToList()
+    };
+    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick)
+    {
+        var world = new GameWorld(project);
+        if (state.PlayerId != PlayerId || state.Actors.FirstOrDefault()?.Id != PlayerId) throw new InvalidDataException("Сохранение: нет героя.");
+        if (state.Actors.Select(a => a.Id).Distinct().Count() != state.Actors.Count) throw new InvalidDataException("Сохранение: повтор ID персонажей.");
+        foreach (var a in state.Actors)
+            if (!world.characters.ContainsKey(a.CharacterId) || a.PlacementId is { } placement && !world.placements.ContainsKey(placement) || a.Hp > a.MaxHp)
+                throw new InvalidDataException($"Сохранение не подходит к пакету: персонаж {a.Id}.");
+        foreach (var id in state.Bag.Concat(new[] { state.EquippedWeaponId, state.EquippedArmorId }.OfType<string>()))
+            if (!world.items.ContainsKey(id)) throw new InvalidDataException($"Сохранение: неизвестный предмет {id}.");
+        foreach (var q in state.Quests)
+            if (world.questDefinitions.All(d => d.Id != q.QuestId)) throw new InvalidDataException($"Сохранение: неизвестный квест {q.QuestId}.");
+        if (state.Arena is { } run && (!world.arenas.ContainsKey(run.ArenaId) || run.Wave >= world.arenas[run.ArenaId].Waves.Count)) throw new InvalidDataException("Сохранение: неизвестная арена.");
+        world.actors.Clear();
+        world.actors.AddRange(state.Actors.Select(a => new Actor
+        {
+            Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
+            FacingX = a.FacingX, FacingZ = a.FacingZ, Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = a.ActionTime, ActionId = a.ActionId,
+            AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
+            OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving,
+            Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
+            CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0
+        }));
+        foreach (var a in state.Actors)
+            if (a.CastSkillId is { } cast && !world.skills.ContainsKey(cast) || a.Cooldowns.Any(c => !world.skills.ContainsKey(c.SkillId))) throw new InvalidDataException($"Сохранение: неизвестное умение у {a.Id}.");
+        foreach (var e in state.Effects)
+            if (!world.skills.ContainsKey(e.SkillId)) throw new InvalidDataException("Сохранение: неизвестное умение эффекта.");
+        world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
+            DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds] }));
+        world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
+        world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.CombatMode = state.CombatMode;
+        world.RestoreQuests(state.Quests);
+        world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
+        world.flags.Clear(); world.flags.UnionWith(state.Flags);
+        world.currentZones.Clear(); world.currentZones.UnionWith(state.ZoneIds.Where(id => world.zones.ContainsKey(id)));
+        world.zoneCooldowns.Clear(); foreach (var c in state.ZoneCooldowns) world.zoneCooldowns[c.ZoneId] = c.Remaining;
+        world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
+        return world;
+    }
+}

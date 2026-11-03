@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TheEnd.Contracts/TheEnd.Contracts.csproj" />
+    <Project Path="src/TheEnd.EditorBridge/TheEnd.EditorBridge.csproj" />
+    <Project Path="src/TheEnd.EditorHost/TheEnd.EditorHost.csproj" />
+    <Project Path="src/TheEnd.Runtime/TheEnd.Runtime.csproj" />
+    <Project Path="src/TheEnd.Tools/TheEnd.Tools.csproj" />
+    <Project Path="src/TheEnd.WorldLab/TheEnd.WorldLab.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TheEnd.Checks/TheEnd.Checks.csproj" />
+  </Folder>
+</Solution>

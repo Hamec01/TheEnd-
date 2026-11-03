@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup><ProjectReference Include="../TheEnd.Runtime/TheEnd.Runtime.csproj" /></ItemGroup>
+  <ItemGroup><None Include="../../scripts/sprite_pipeline.py" Link="sprite_pipeline.py" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

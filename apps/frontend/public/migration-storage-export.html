@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>THE END — экспорт browser storage</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:40px auto;padding:20px;background:#17212b;color:#edf2f7}button{padding:12px}textarea{width:100%;height:400px;margin-top:20px}p{line-height:1.5}</style>
+<h1>Экспорт browser storage для миграции</h1>
+<p>Эта страница читает игровые ключи без запуска игры, seed или миграций. Она не изменяет localStorage. Экспорт относится только к текущим origin и профилю браузера. Пустой экспорт не доказывает отсутствие данных в других профилях.</p>
+<button id="read">Прочитать игровые ключи</button> <button id="download" disabled>Скачать экспорт</button>
+<p id="status" role="status">Данные ещё не прочитаны.</p><textarea id="result" aria-label="Экспорт JSON" readonly></textarea>
+<script>
+let result;
+document.querySelector('#read').onclick=()=>{
+  const datasets={mining:{},branches:{},runtime:{},otherGameData:{}};
+  try {
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(!/^(theend\.|theend_|rpg[.:_-])/i.test(key)||/token|auth|password|secret|credential/i.test(key))continue;
+      const group=key.startsWith('theend.mining.')?'mining':key==='theend.professionBranches.v1'?'branches':/player|character|quest|dialogue|progress|inventory|profession/i.test(key)?'runtime':'otherGameData';
+      datasets[group][key]=localStorage.getItem(key);
+    }
+    result={schemaVersion:1,origin:location.origin,capturedAt:new Date().toISOString(),method:'read-only raw localStorage; no normalization/defaults',datasets};
+    document.querySelector('#result').value=JSON.stringify(result,null,2);
+    document.querySelector('#status').textContent='Прочитано ключей: '+Object.values(datasets).reduce((n,d)=>n+Object.keys(d).length,0)+'. Origin: '+location.origin;
+    document.querySelector('#download').disabled=false;
+  }catch(e){document.querySelector('#status').textContent='Storage не прочитан: '+e.message;}
+};
+document.querySelector('#download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='theend-browser-storage-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
+};
+</script></html>
