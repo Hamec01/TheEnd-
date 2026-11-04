@@ -1,0 +1,43 @@
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:03.12
+PASS [1] project created with the panel button: Новый мир
+PASS [1] the window shows the renamed project: THE END · Срез 180b0e24 · r1
+PASS [2] choosing the Composer asset changes nothing yet
+PASS [2] placed in the map: village_v1_thatch_cottage with its prefab
+PASS [2] its position and name changed by command
+PASS [3] hero has a Composer look
+PASS [4] NPC placed-180b0e24 and its quest pass the checks: []
+PASS [5] saved with the toolbar button
+author: passed
+PASS [5] the new editor opened the same project: THE END · Срез 180b0e24 · r4
+PASS [5] project after reopen is identical
+PASS [5] opening did not rewrite the file
+PASS [5] Undo history survived the restart
+PASS [6] Play started with the panel button
+PASS [6] save button is available in Play
+PASS [6] hero is at the authored spawn: 58.0, 30.0
+PASS [8] talking to placed-180b0e24 starts the quest
+PASS [7] hero crossed from chunk 0 to chunk 1, ending at x 69.0
+PASS [7] no jump at the border: largest step between samples 0.60 m
+PASS [8] entering the zone completes the quest
+PASS [8] rules gave gold 30, the flag and the discovery
+PASS [9] progress saved with the panel button
+PASS [9] the save is beyond the border, tied to its package
+PASS [10] playing and saving did not touch the authored project
+PASS [9] game stopped
+reopen: passed
+PASS [9] load pressed in a new editor
+PASS [9] loaded on the same package
+PASS [9] hero is where he was saved: 70.00, 30.00
+PASS [9] gold, flags, quests, bag, weapon and discoveries are intact
+PASS [9] the loaded world runs: hero walked back to chunk 0, x 63.6
+PASS [9] game stopped
+PASS [10] authored project is still byte for byte what the author saved
+load: passed
+No crashes logged.
+Real worlds unchanged.
+Evidence: C:\Users\Ham_h\AppData\Local\Temp\theend-p0008-c2da8606cdac4e439e1f0d15d56b6958

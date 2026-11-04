@@ -47,6 +47,7 @@ if ($Live) {
     Invoke-Section 'live editor' $engine 'powershell' ($ps + @($slice))
     Invoke-Section 'live editor without web panel' $engine 'powershell' ($ps + @($slice, '-NoWebPanel'))
     Invoke-Section 'live editor without composer' $engine 'powershell' ($ps + @($slice, '-NoComposer'))
+    Invoke-Section 'author to player slice with restarts' $engine 'powershell' ($ps + @((Join-Path $engine 'run-p0-008.ps1')))
 }
 if ($Bench) {
     Invoke-Section 'benchmark scenes' $engine $dotnet @('run', '--project', 'src/TheEnd.Tools', '-c', 'Release', '--', 'benchmark-game')

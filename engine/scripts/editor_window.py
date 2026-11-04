@@ -1,0 +1,74 @@
+"""Drives the real editor window through window messages and UI Automation of its own process only: never the user's mouse, keyboard or other windows."""
+import ctypes, ctypes.wintypes, subprocess, time
+from pathlib import Path
+
+user32 = ctypes.windll.user32
+user32.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+user32.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+user32.IsWindowVisible.argtypes = [ctypes.c_void_p]
+user32.GetClientRect.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.wintypes.RECT)]
+user32.GetClassNameW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
+user32.GetWindowTextW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
+ENUM = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+
+def top_windows(process):
+    tops = []
+    def on_top(hwnd, _):
+        owner = ctypes.c_ulong()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if owner.value == process and user32.IsWindowVisible(hwnd): tops.append(hwnd)
+        return True
+    user32.EnumWindows(ENUM(on_top), None)
+    return tops
+
+
+def title(process):
+    for hwnd in top_windows(process):
+        text = ctypes.create_unicode_buffer(300)
+        user32.GetWindowTextW(hwnd, text, 300)
+        if text.value: return text.value
+    return ''
+
+
+def viewport(process):
+    """The map is the large visible Static child of the editor window."""
+    found = []
+    def on_child(hwnd, _):
+        rect, name = ctypes.wintypes.RECT(), ctypes.create_unicode_buffer(128)
+        user32.GetClientRect(hwnd, ctypes.byref(rect)); user32.GetClassNameW(hwnd, name, 128)
+        if name.value == 'Static' and rect.right > 600 and rect.bottom > 400 and user32.IsWindowVisible(hwnd): found.append(hwnd)
+        return True
+    for top in top_windows(process): user32.EnumChildWindows(top, ENUM(on_child), None)
+    return found[0] if found else None
+
+
+def size(hwnd):
+    rect = ctypes.wintypes.RECT()
+    user32.GetClientRect(hwnd, ctypes.byref(rect))
+    return rect.right, rect.bottom
+
+
+def click(hwnd, x, y):
+    spot = (y << 16) | x
+    user32.PostMessageW(hwnd, 0x0200, 0, spot); time.sleep(.2)
+    user32.PostMessageW(hwnd, 0x0201, 1, spot); time.sleep(.05)
+    user32.PostMessageW(hwnd, 0x0202, 0, spot); time.sleep(.7)
+
+
+def right_click(hwnd, x, y):
+    spot = (y << 16) | x
+    user32.PostMessageW(hwnd, 0x0200, 0, spot); time.sleep(.1)
+    user32.PostMessageW(hwnd, 0x0204, 2, spot); time.sleep(.05)
+    user32.PostMessageW(hwnd, 0x0205, 0, spot); time.sleep(.2)
+
+
+def key(hwnd, code):
+    user32.PostMessageW(hwnd, 0x0100, code, 0)
+
+
+def control(process, name, action='invoke'):
+    script = Path(__file__).with_name('ui-control.ps1')
+    done = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-EditorPid', str(process), '-Name', name, '-Do', action],
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+    return done.stdout.strip()

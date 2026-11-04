@@ -1,7 +1,9 @@
 """End-to-end slice against a running editor: library -> world -> Undo -> Publish -> Play -> Save/Load -> quest and arena.
 Run it through engine/run-e2e-slice.ps1, which starts the editor on an isolated projects folder. Exit 1 on any failure."""
-import ctypes, ctypes.wintypes, importlib.util, json, math, subprocess, sys, time, urllib.request, uuid
+import importlib.util, json, math, sys, time, urllib.request, uuid
 from pathlib import Path
+
+import editor_window as window
 
 sys.stdout.reconfigure(encoding='utf-8')
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
@@ -38,45 +40,6 @@ else:
     expect(len(raw(f"/api/library/{index['entries'][0]['id']}/thumbnail")) > 0, 'library thumbnail is served')
 
 
-def window_handles(process):
-    """Viewport child window of the editor process, found by process id. Other windows are never touched."""
-    user32 = ctypes.windll.user32
-    user32.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
-    user32.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
-    user32.IsWindowVisible.argtypes = [ctypes.c_void_p]
-    user32.GetClientRect.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.wintypes.RECT)]
-    user32.GetClassNameW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
-    callback = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
-    tops, found = [], []
-    def on_top(hwnd, _):
-        owner = ctypes.c_ulong()
-        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
-        if owner.value == process and user32.IsWindowVisible(hwnd): tops.append(hwnd)
-        return True
-    user32.EnumWindows(callback(on_top), None)
-    def on_child(hwnd, _):
-        rect, name = ctypes.wintypes.RECT(), ctypes.create_unicode_buffer(128)
-        user32.GetClientRect(hwnd, ctypes.byref(rect)); user32.GetClassNameW(hwnd, name, 128)
-        if name.value == 'Static' and rect.right > 600 and rect.bottom > 400 and user32.IsWindowVisible(hwnd): found.append(hwnd)
-        return True
-    for top in tops: user32.EnumChildWindows(top, callback(on_child), None)
-    return found[0] if found else None
-
-
-def click(hwnd, x, y):
-    user32 = ctypes.windll.user32
-    spot = (y << 16) | x
-    user32.PostMessageW(hwnd, 0x0200, 0, spot); time.sleep(.2)
-    user32.PostMessageW(hwnd, 0x0201, 1, spot); time.sleep(.05)
-    user32.PostMessageW(hwnd, 0x0202, 0, spot); time.sleep(.7)
-
-
-def control(name, action='invoke'):
-    script = Path(__file__).with_name('ui-control.ps1')
-    done = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-EditorPid', str(EDITOR), '-Name', name, '-Do', action], capture_output=True, text=True, encoding='utf-8', errors='replace')
-    return done.stdout.strip()
-
-
 # The real window, driven by window messages and UI Automation of this process only.
 if EDITOR and not NO_COMPOSER:
     home = call('GET', '/api/foundation/projects')[0]['id']
@@ -89,37 +52,37 @@ if EDITOR and not NO_COMPOSER:
     urllib.request.urlopen(urllib.request.Request(f"{BASE}/api/host/brush?entryId={plain['id']}", data=b'', method='POST'), timeout=60).read()
     time.sleep(.5)
     expect(opened()['project']['revision'] == before['revision'], 'choosing an asset for the brush changes nothing in the project')
-    view = window_handles(EDITOR)
+    view = window.viewport(EDITOR)
     expect(view is not None, 'viewport window found by process id')
     if view:
-        click(view, 500, 300)
+        window.click(view, 500, 300)
         stamped = opened()['project']
         expect(stamped['revision'] == before['revision'] + 1 and len(stamped['placements']) == len(before['placements']) + 1 and len(stamped['prefabs']) == len(before['prefabs']) + 1,
                'first stamp brings its prefab in one revision')
         undone = call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': home, 'expectedRevision': stamped['revision'], 'type': 'editor.undo', 'operations': []})['snapshot']['project']
         expect(len(undone['placements']) == len(before['placements']) and len(undone['prefabs']) == len(before['prefabs']), 'one Undo removes the stamp and its prefab')
         time.sleep(2.5)
-        click(view, 520, 320)
+        window.click(view, 520, 320)
         again = opened()['project']
         expect(len(again['placements']) == len(before['placements']) + 1, 'the same brush stamps again after Undo')
-        ctypes.windll.user32.PostMessageW(view, 0x0100, 0x1B, 0); time.sleep(.3)
+        window.key(view, 0x1B); time.sleep(.3)
     saves_before = len(call('GET', '/api/foundation/saves'))
-    expect(control('Играть (F5)') == 'ok', 'panel button starts Play')
+    expect(window.control(EDITOR, 'Играть (F5)') == 'ok', 'panel button starts Play')
     for _ in range(40):
-        if control('Сохранить игру', 'enabled') == 'true': break
+        if window.control(EDITOR, 'Сохранить игру', 'enabled') == 'true': break
         time.sleep(.25)
     time.sleep(1)
-    expect(control('Сохранить игру') == 'ok', 'panel button saves the game')
+    expect(window.control(EDITOR, 'Сохранить игру') == 'ok', 'panel button saves the game')
     time.sleep(.5)
     expect(len(call('GET', '/api/foundation/saves')) == saves_before + 1, 'the save reaches the disk')
-    expect(control('Стоп (Shift') == 'ok' and control('Сохранить игру', 'enabled') == 'false', 'panel button stops Play')
-    expect(control('Загрузить') == 'ok', 'panel button loads the save')
+    expect(window.control(EDITOR, 'Стоп (Shift') == 'ok' and window.control(EDITOR, 'Сохранить игру', 'enabled') == 'false', 'panel button stops Play')
+    expect(window.control(EDITOR, 'Загрузить') == 'ok', 'panel button loads the save')
     for _ in range(40):
-        if control('Стоп (Shift', 'enabled') == 'true': break
+        if window.control(EDITOR, 'Стоп (Shift', 'enabled') == 'true': break
         time.sleep(.25)
-    expect(control('Стоп (Shift', 'enabled') == 'true' and json.loads(raw('/api/host/metrics'))['error'] is None, 'Play runs again from the save')
+    expect(window.control(EDITOR, 'Стоп (Shift', 'enabled') == 'true' and json.loads(raw('/api/host/metrics'))['error'] is None, 'Play runs again from the save')
     frame = raw('/api/host/screenshot'); (OUT / 'e2e-loaded.png').write_bytes(frame)
-    expect(control('Стоп (Shift') == 'ok', 'panel button stops the loaded game')
+    expect(window.control(EDITOR, 'Стоп (Shift') == 'ok', 'panel button stops the loaded game')
 
 world = arena.build()
 pid = world.p['id']; placed = len(world.p['placements'])
