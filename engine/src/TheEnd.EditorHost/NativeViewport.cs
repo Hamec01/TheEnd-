@@ -819,7 +819,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             ZoomAt(new(wheelPoint.X, wheelPoint.Y), Math.Pow(1.12, (short)(wParam.ToInt64() >> 16) / 120.0), wheelRect.Right, wheelRect.Bottom);
             handled = true;
         }
-        else if (msg == 0x0215) { terrainDrag = null; objectTransform = null; drag = null; marqueeStart = marqueeEnd = null; marqueeClick = null; collapseTo = null; renderDirty = true; }
+        else if (msg == 0x0215 && lParam != hwnd) { terrainDrag = null; objectTransform = null; drag = null; marqueeStart = marqueeEnd = null; marqueeClick = null; collapseTo = null; renderDirty = true; }
         return base.WndProc(hwnd, msg, wParam, lParam, ref handled);
     }
     private void WriteReport()

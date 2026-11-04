@@ -77,6 +77,7 @@ ContentAuthoringChecks.Run(Check);
 SelectionChecks.Run(Check);
 SceneStructureChecks.Run(Check, Reject);
 CompositeChecks.Run(Check);
+SmartBrushChecks.Run(Check);
 var benchmark = GameBenchmark.Run(quick: true);
 Check(benchmark.Timings.Count > 0 && benchmark.Timings.All(t => t.P50Ms <= t.P95Ms && t.P95Ms <= t.P99Ms && t.P99Ms <= t.MaxMs) && benchmark.Sizes.All(s => s.Value > 0), "benchmark: every scene runs and reports ordered percentiles");
 Console.WriteLine($"{checks} checks passed (including 116 TS spatial comparisons).");

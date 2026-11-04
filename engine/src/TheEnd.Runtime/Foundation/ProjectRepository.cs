@@ -199,6 +199,8 @@ public sealed class ProjectRepository(string root)
                             "folder.remove" => SceneStructure.RemoveFolder(next, op.DefinitionId!),
                             "group.upsert" => next with { SceneGroups = [.. next.SceneGroups.Where(x => x.Id != op.Group!.Id), op.Group!] },
                             "group.remove" => SceneStructure.RemoveGroup(next, op.DefinitionId!),
+                            "brush.upsert" => next with { BrushPresets = [.. next.BrushPresets.Where(x => x.Id != op.Brush!.Id), op.Brush!] },
+                            "brush.remove" => next.BrushPresets.Any(x => x.Id == op.DefinitionId) ? next with { BrushPresets = [.. next.BrushPresets.Where(x => x.Id != op.DefinitionId)] } : throw new InvalidDataException("Набор кисти не найден."),
                             "composite.upsert" => CompositePrefabs.Upsert(next, op.Composite!).Project,
                             "composite.remove" => CompositePrefabs.Remove(next, op.DefinitionId!),
                             "composite.place" => CompositePrefabs.Place(next, op.CompositeInstance!),
@@ -239,6 +241,7 @@ public sealed class ProjectRepository(string root)
         ["item.remove"] = ["definitionId"], ["character.remove"] = ["definitionId"], ["arena.remove"] = ["definitionId"], ["quest.remove"] = ["definitionId"],
         ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
         ["folder.upsert"] = ["folder"], ["folder.remove"] = ["definitionId"], ["group.upsert"] = ["group"], ["group.remove"] = ["definitionId"],
+        ["brush.upsert"] = ["brush"], ["brush.remove"] = ["definitionId"],
         ["composite.upsert"] = ["composite"], ["composite.remove"] = ["definitionId"], ["composite.place"] = ["compositeInstance"], ["composite.instance.set"] = ["compositeInstance"], ["composite.detach"] = ["definitionId"],
     };
     /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
@@ -248,7 +251,7 @@ public sealed class ProjectRepository(string root)
         var present = new (string Name, bool Set)[] { ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
-            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null) };
+            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
         // gameplay.set with null clears the settings; world.reference with null detaches the underlay.
@@ -519,6 +522,13 @@ public sealed class ProjectRepository(string root)
         }
         SceneStructure.Validate(p);
         CompositePrefabs.Validate(p);
+        foreach (var preset in p.BrushPresets)
+        {
+            if (string.IsNullOrWhiteSpace(preset.Name)) throw new InvalidDataException("Введите название набора кисти.");
+            if (preset.Entries.Count == 0) throw new InvalidDataException($"Набор «{preset.Name}» пуст.");
+            if (preset.Entries.Any(e => e.Weight < 0 || !double.IsFinite(e.Weight))) throw new InvalidDataException($"Набор «{preset.Name}»: вес не может быть отрицательным.");
+            if (preset.Entries.Any(e => (e.LibraryId is null) == (e.CompositeId is null))) throw new InvalidDataException($"Набор «{preset.Name}»: у каждой строки один источник.");
+        }
         foreach (var import in p.ComposerImports)
             if (!p.Assets.Any(a => a.Id == import.AtlasAssetId && a.MediaType == "image/png") || !p.Assets.Any(a => a.Id == import.ManifestAssetId && a.MediaType == "application/json") || !p.Assets.Any(a => a.Id == import.PackageAssetId && a.MediaType == "application/zip"))
                 throw new InvalidDataException("Composer import ссылается на отсутствующие ресурсы.");

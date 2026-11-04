@@ -101,28 +101,100 @@ public sealed class LibraryPanel : DockPanel
     }
 }
 
-/// <summary>Brush settings for Alt+drag painting (remembered between sessions).</summary>
+/// <summary>Brush settings for Alt+drag painting, and presets: named mixes with weights, kept in the project.</summary>
 public sealed class BrushPanel : ContentControl
 {
+    private readonly EditorSession session;
+    private readonly StackPanel presets = new();
+    private string shownPresets = "";
     public BrushPanel(EditorSession session)
     {
+        this.session = session;
         var stack = new StackPanel();
         var current = Ui.Label("Кисть не выбрана. Выберите ассет в библиотеке.", true);
         stack.Children.Add(Ui.Title("Кисть объектов"));
         stack.Children.Add(current);
-        stack.Children.Add(Ui.Label("Клик по карте — один объект. Alt + ведение — рисовать много. ПКМ или Esc — снять кисть. Весь мазок отменяется одним Ctrl+Z.", true, 11));
+        stack.Children.Add(Ui.Label("Клик по карте — один объект. Alt + ведение — рисовать много. ПКМ или Esc — снять кисть и отменить незаконченный штрих. Весь мазок отменяется одним Ctrl+Z.", true, 11));
         void Change(Func<BrushSettings, BrushSettings> update) => session.SetBrushSettings(update(session.BrushSettings));
         var s = session.BrushSettings;
         stack.Children.Add(Ui.SliderRow("Шаг, м (0 = авто)", 0, 20, s.Spacing, "{0:0.0}", v => Change(x => x with { Spacing = Math.Round(v, 1) })).Element);
         stack.Children.Add(Ui.SliderRow("Разброс, м", 0, 20, s.ScatterRadius, "{0:0.0}", v => Change(x => x with { ScatterRadius = Math.Round(v, 1) })).Element);
+        stack.Children.Add(Ui.SliderRow("Плотность, %", 0, 100, s.Density * 100, "{0:0}", v => Change(x => x with { Density = Math.Round(v) / 100 })).Element);
+        stack.Children.Add(Ui.SliderRow("Между объектами, м", 0, 20, s.MinDistance, "{0:0.0}", v => Change(x => x with { MinDistance = Math.Round(v, 1) })).Element);
         stack.Children.Add(Ui.SliderRow("Размер ±, %", 0, 50, s.ScaleJitter * 100, "{0:0}", v => Change(x => x with { ScaleJitter = Math.Round(v) / 100 })).Element);
         stack.Children.Add(Ui.SliderRow("Поворот ±, °", 0, 45, s.RotationJitter, "{0:0}", v => Change(x => x with { RotationJitter = Math.Round(v) })).Element);
         var mirror = new CheckBox { Content = "Случайное зеркало", IsChecked = s.RandomMirror };
         mirror.Click += (_, _) => Change(x => x with { RandomMirror = mirror.IsChecked == true });
         stack.Children.Add(mirror);
+        var overlap = new CheckBox { Content = "Не допускать пересечений", IsChecked = s.PreventOverlap };
+        overlap.Click += (_, _) => Change(x => x with { PreventOverlap = overlap.IsChecked == true });
+        stack.Children.Add(overlap);
+        var fixedSeed = new CheckBox { Content = "Постоянное семя: тот же штрих даёт тот же результат", IsChecked = s.FixedSeed };
+        fixedSeed.Click += (_, _) => Change(x => x with { FixedSeed = fixedSeed.IsChecked == true });
+        stack.Children.Add(fixedSeed);
+        var seed = Ui.Number("Семя", s.Seed);
+        seed.Box.LostFocus += (_, _) => Change(x => x with { Seed = (long)Math.Max(0, Math.Round(Ui.Read(seed.Box, x.Seed))) });
+        stack.Children.Add(seed.Element);
         stack.Children.Add(Ui.Button("Снять кисть (Esc)", () => session.SetBrush(null)));
+        stack.Children.Add(presets);
         session.BrushChanged += brush => current.Text = brush is null ? "Кисть не выбрана. Выберите ассет в библиотеке." : "В кисти: " + string.Join(", ", brush.Select(b => $"{b.Name} ({b.Width:0.0} м)"));
+        session.ProjectChanged += BuildPresets; session.BrushChanged += _ => BuildPresets();
         Content = Ui.Scroll(stack);
+        BuildPresets();
+    }
+    private void BuildPresets()
+    {
+        var project = session.Project;
+        var active = project?.BrushPresets.FirstOrDefault(p => p.Id == session.ActivePreset);
+        var state = string.Join("|", project?.BrushPresets.Select(p => ContractJson.Write(p)) ?? []) + "#" + session.ActivePreset + "#" + (session.Brush is null);
+        if (state == shownPresets) return;
+        shownPresets = state;
+        presets.Children.Clear();
+        presets.Children.Add(Ui.Title("Наборы кисти"));
+        presets.Children.Add(Ui.Label("Смесь ассетов с весами хранится в проекте. Уже поставленные объекты от правки набора не меняются.", true, 11));
+        var name = new TextBox { Text = "Лес" };
+        System.Windows.Automation.AutomationProperties.SetName(name, "Название набора");
+        presets.Children.Add(name);
+        presets.Children.Add(Ui.Button("Сохранить кисть как набор", () => session.SaveBrushAsPreset(name.Text.Trim())));
+        var list = new ListBox { MaxHeight = 120, Margin = new Thickness(0, 4, 0, 2) };
+        System.Windows.Automation.AutomationProperties.SetName(list, "Наборы: список");
+        foreach (var preset in project?.BrushPresets.OrderBy(p => p.Name) ?? Enumerable.Empty<BrushPreset>())
+            list.Items.Add(new ListBoxItem { Content = $"{preset.Name} · {preset.Entries.Count}", Tag = preset.Id, IsSelected = preset.Id == session.ActivePreset, Foreground = Ui.Text });
+        list.SelectionChanged += async (_, _) => { if (list.SelectedItem is ListBoxItem { Tag: string id } && id != session.ActivePreset) await session.UsePreset(id); };
+        presets.Children.Add(list);
+        if (active is null) return;
+        var library = session.Library.Index().Entries.ToDictionary(e => e.Id, e => e.Name, StringComparer.Ordinal);
+        var rows = new List<(BrushPresetEntry Entry, TextBox Weight, CheckBox On)>();
+        foreach (var entry in active.Entries)
+        {
+            var label = entry.LibraryId is { } id ? library.GetValueOrDefault(id, id) : project!.CompositePrefabs.FirstOrDefault(c => c.Id == entry.CompositeId)?.Name ?? entry.CompositeId ?? "";
+            var weight = Ui.Number("Вес: " + label, entry.Weight); var on = new CheckBox { Content = "использовать", IsChecked = entry.Enabled };
+            presets.Children.Add(weight.Element); presets.Children.Add(on);
+            rows.Add((entry, weight.Box, on));
+        }
+        presets.Children.Add(Ui.Row(
+            Ui.Button("Сохранить набор", async () =>
+            {
+                var s = session.BrushSettings;
+                session.SavePreset(active with { Entries = [.. rows.Select(r => r.Entry with { Weight = Math.Max(0, Ui.Read(r.Weight, r.Entry.Weight)), Enabled = r.On.IsChecked == true })], FixedSeed = s.FixedSeed, Seed = s.Seed, Spacing = s.Spacing, Scatter = s.ScatterRadius, Density = s.Density, MinDistance = s.MinDistance, PreventOverlap = s.PreventOverlap, RotationJitter = s.RotationJitter, ScaleJitter = s.ScaleJitter, RandomMirror = s.RandomMirror });
+                await session.UsePreset(active.Id);
+            }),
+            Ui.Button("Удалить набор", () => session.RemovePreset(active.Id))));
+        // Rules of place: excluded zones and allowed ground.
+        var zones = new WrapPanel();
+        foreach (var zone in project!.Zones)
+        {
+            var banned = new CheckBox { Content = "не в зоне: " + zone.Name, IsChecked = active.ExcludedZones?.Contains(zone.Id) == true, Margin = new Thickness(0, 0, 8, 0) };
+            banned.Click += (_, _) => session.SavePreset(active with { ExcludedZones = banned.IsChecked == true ? [.. active.ExcludedZones ?? [], zone.Id] : [.. (active.ExcludedZones ?? []).Where(z => z != zone.Id)] });
+            zones.Children.Add(banned);
+        }
+        foreach (var (material, label) in new[] { ("grass", "трава"), ("dirt", "земля"), ("sand", "песок"), ("road", "дорога") })
+        {
+            var allowed = new CheckBox { Content = "только на: " + label, IsChecked = active.AllowedSurfaces?.Contains(material) == true, Margin = new Thickness(0, 0, 8, 0) };
+            allowed.Click += (_, _) => session.SavePreset(active with { AllowedSurfaces = allowed.IsChecked == true ? [.. active.AllowedSurfaces ?? [], material] : [.. (active.AllowedSurfaces ?? []).Where(z => z != material)] });
+            zones.Children.Add(allowed);
+        }
+        presets.Children.Add(zones);
     }
 }
 

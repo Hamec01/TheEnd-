@@ -150,16 +150,58 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var prefabId = ("prefab-lib-" + entry.Id)[..Math.Min(100, ("prefab-lib-" + entry.Id).Length)];
         var layer = entry.Category == "surface" ? WorldLaw.GroundLayer : 0;
         var existing = Project!.Prefabs.FirstOrDefault(x => x.Id == prefabId);
+        var libraryId = entry.Id;
         if (existing?.Components.Graphics?.AssetId != asset.Id)
         {
             var physics = existing?.Components.Physics ?? ComposerPackLibrary.FootprintFor(entry, entry.WorldWidth);
             var prefab = new PrefabDefinition { Id = prefabId, Name = existing?.Name ?? entry.Name, Kind = existing?.Kind ?? "object",
                 Components = (existing?.Components ?? new PrefabComponents()) with { Graphics = new() { AssetId = asset.Id, DefaultClip = "", Autoplay = false }, Physics = physics } };
-            return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, prefab, null, layer);
+            return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, prefab, null, layer, null, libraryId);
         }
-        return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, existing, null, layer);
+        return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, existing, null, layer, null, libraryId);
     }
 
+    public string? ActivePreset { get; private set; }
+    /// <summary>Takes a preset into the brush: its pictures are prepared, its rules become the brush settings.</summary>
+    public async Task UsePreset(string id)
+    {
+        if (Project?.BrushPresets.FirstOrDefault(p => p.Id == id) is not { } preset) return;
+        var library = Library.Index().Entries.ToDictionary(e => e.Id, StringComparer.Ordinal);
+        var items = new List<BrushItem>(); var missing = 0;
+        foreach (var entry in preset.Entries.Where(e => e.Enabled && e.Weight > 0))
+        {
+            if (entry.LibraryId is { } libraryId)
+            {
+                if (library.TryGetValue(libraryId, out var found) && await LibraryBrushItem(found) is { } item) items.Add(item with { Weight = entry.Weight, MinScale = entry.MinScale ?? 1, MaxScale = entry.MaxScale ?? 1 });
+                else missing++;
+            }
+            else if (Project!.CompositePrefabs.FirstOrDefault(c => c.Id == entry.CompositeId) is { } composite)
+            {
+                var first = composite.Nodes[0];
+                var width = composite.Nodes.Max(n => n.X + n.Width / 2) - composite.Nodes.Min(n => n.X - n.Width / 2); var height = composite.Nodes.Max(n => n.Z + n.Height / 2) - composite.Nodes.Min(n => n.Z - n.Height / 2);
+                items.Add(new BrushItem("", first.AssetId, composite.Name, "object", width, height, null, null, 0, composite.Id, null, entry.Weight, entry.MinScale ?? 1, entry.MaxScale ?? 1));
+            }
+            else missing++;
+        }
+        if (items.Count == 0) { Say($"В наборе «{preset.Name}» нечего ставить."); return; }
+        ActivePreset = preset.Id;
+        BrushSettings = BrushSettings with { Spacing = preset.Spacing, ScatterRadius = preset.Scatter, Density = preset.Density, MinDistance = preset.MinDistance, PreventOverlap = preset.PreventOverlap, RotationJitter = preset.RotationJitter, ScaleJitter = preset.ScaleJitter, RandomMirror = preset.RandomMirror, Seed = preset.Seed, FixedSeed = preset.FixedSeed,
+            Forbidden = SmartBrush.Forbidden(Project!, preset.ExcludedZones, preset.AllowedSurfaces) };
+        WriteSettings(); SetBrush(items);
+        Say($"Кисть-набор «{preset.Name}»: деталей {items.Count}{(missing > 0 ? $", не найдено {missing}" : "")}. Alt+ведение — рисовать.");
+    }
+    /// <summary>The current mix of the brush as a named preset in the project, with its rules.</summary>
+    public string? SaveBrushAsPreset(string name)
+    {
+        if (Brush is not { Count: > 0 } items || name.Length == 0) { Say("Выберите ассеты в библиотеке и введите название набора."); return null; }
+        var s = BrushSettings;
+        var preset = new BrushPreset { Id = "brush-" + Guid.NewGuid().ToString("N"), Name = name, GeneratorVersion = SmartBrush.GeneratorVersion, FixedSeed = s.FixedSeed, Seed = s.Seed, Spacing = s.Spacing, Scatter = s.ScatterRadius, Density = s.Density, MinDistance = s.MinDistance, PreventOverlap = s.PreventOverlap, RotationJitter = s.RotationJitter, ScaleJitter = s.ScaleJitter, RandomMirror = s.RandomMirror,
+            Entries = [.. items.Select(item => new BrushPresetEntry { LibraryId = item.LibraryId, CompositeId = item.CompositeId, Weight = item.Weight, Enabled = true })] };
+        if (!Apply([Op("brush.upsert") with { Brush = preset }], $"Набор «{name}» сохранён в проекте.")) return null;
+        ActivePreset = preset.Id; return preset.Id;
+    }
+    public void SavePreset(BrushPreset preset) => Apply([Op("brush.upsert") with { Brush = preset with { GeneratorVersion = SmartBrush.GeneratorVersion } }], $"Набор «{preset.Name}» сохранён. Уже поставленные объекты не изменились.");
+    public void RemovePreset(string id) { if (Apply([Op("brush.remove") with { DefinitionId = id }], "Набор удалён.") && ActivePreset == id) ActivePreset = null; }
     /// <summary>Stamps from the viewport brush become one command: a whole Alt+drag stroke is one Undo.</summary>
     public void PlaceStamps(IReadOnlyList<BrushStamp> stamps)
     {

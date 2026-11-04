@@ -798,6 +798,12 @@
           "items": {
             "$ref": "#/$defs/CompositeInstance"
           }
+        },
+        "brushPresets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrushPreset"
+          }
         }
       }
     },
@@ -872,7 +878,9 @@
             "composite.remove",
             "composite.place",
             "composite.instance.set",
-            "composite.detach"
+            "composite.detach",
+            "brush.upsert",
+            "brush.remove"
           ]
         },
         "name": {
@@ -969,6 +977,9 @@
         },
         "compositeInstance": {
           "$ref": "#/$defs/CompositeInstance"
+        },
+        "brush": {
+          "$ref": "#/$defs/BrushPreset"
         }
       }
     },
@@ -3727,6 +3738,134 @@
         },
         "scale": {
           "type": "number"
+        }
+      }
+    },
+    "BrushPresetEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weight",
+        "enabled"
+      ],
+      "properties": {
+        "libraryId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "compositeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "weight": {
+          "type": "number"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "minScale": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxScale": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "BrushPreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "generatorVersion",
+        "entries",
+        "fixedSeed",
+        "seed",
+        "spacing",
+        "scatter",
+        "density",
+        "minDistance",
+        "preventOverlap",
+        "rotationJitter",
+        "scaleJitter",
+        "randomMirror"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "generatorVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/BrushPresetEntry"
+          }
+        },
+        "fixedSeed": {
+          "type": "boolean"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scatter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minDistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "preventOverlap": {
+          "type": "boolean"
+        },
+        "rotationJitter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scaleJitter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "randomMirror": {
+          "type": "boolean"
+        },
+        "excludedZones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "allowedSurfaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          }
         }
       }
     }

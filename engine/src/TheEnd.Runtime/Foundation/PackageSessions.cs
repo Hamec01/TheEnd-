@@ -130,6 +130,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.SceneGroups.Count == 0) node.Remove("sceneGroups");
         if (project.CompositePrefabs.Count == 0) node.Remove("compositePrefabs");
         if (project.CompositeInstances.Count == 0) node.Remove("compositeInstances");
+        if (project.BrushPresets.Count == 0) node.Remove("brushPresets");
         // Quest fields added with steps/zones: absent in older packages, so empty ones must not change their hash.
         if (node["quests"] is System.Text.Json.Nodes.JsonArray quests)
             foreach (var quest in quests.OfType<System.Text.Json.Nodes.JsonObject>())

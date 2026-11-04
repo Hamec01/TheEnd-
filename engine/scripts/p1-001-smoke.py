@@ -561,6 +561,57 @@ if phase == 'first':
         window.click(view, 1100, 300); time.sleep(.3)
         press('Вся карта'); time.sleep(.3)
 
+    @scenario('S110', 'P1-012: смешанная кисть')
+    def _():
+        press('Вся карта'); time.sleep(.3); window.click(view, 1100, 300); time.sleep(.3)
+        trees = [e['id'] for e in entries if e.get('group') == 'trees'][:4] or [tree]
+        bushes = [e['id'] for e in entries if e.get('group') == 'bushes'][:2]
+        rocks = [e['id'] for e in entries if e.get('group') == 'props'][:2]
+        chosen = trees + bushes + rocks
+        weights = {i: (3 if i in trees else 2 if i in bushes else 1) for i in chosen}
+        preset = {'id': 'brush-forest', 'name': 'Лес', 'generatorVersion': 1, 'entries': [{'libraryId': i, 'weight': weights[i], 'enabled': True} for i in chosen], 'fixedSeed': True, 'seed': 77, 'spacing': 1.2, 'scatter': 3, 'density': 1, 'minDistance': 1.5, 'preventOverlap': False, 'rotationJitter': 5, 'scaleJitter': .1, 'randomMirror': True}
+        edit({'type': 'brush.upsert', 'brush': preset})
+        window_tabs = press('Кисть объектов', 'exists')
+        got = press('Наборы: список', 'select', 'Лес'); time.sleep(2.5)
+        before = {p['id'] for p in doc()['placements']}; rev = doc()['revision']
+        path = ((330, 180), (830, 180))
+        def stroke():
+            with alt_held(): drag(*path, 24)
+            synced()
+            return [p for p in doc()['placements'] if p['id'] not in before]
+        first = stroke()
+        assets = {p['assetId'] for p in first}; ids = [p['id'] for p in doc()['placements']]
+        row('S110', 'P1-012: штрих набором', 'набор из 8 ассетов с весами, Alt+протянуть', 'смесь обычных объектов, одна ревизия, уникальные ID', f"{got}, объектов {len(first)}, разных картинок {len(assets)}, ревизий {doc()['revision'] - rev}", 'ok' if len(first) > 10 and len(assets) >= 3 and doc()['revision'] == rev + 1 and len(ids) == len(set(ids)) else 'defect')
+        def layout(items): return sorted((round(p['x'], 5), round(p['z'], 5), p['assetId'], round(p['width'], 5)) for p in items)
+        spots = layout(first); first_ids = {p['id'] for p in first}
+        def gap(items): return min((((a['x'] - b['x']) ** 2 + (a['z'] - b['z']) ** 2) ** .5 for i, a in enumerate(items) for b in items[i + 1:]), default=99)
+        row('S111', 'P1-012: минимальное расстояние', 'тот же штрих', 'не ближе 1.5 м', f'{gap(first):.2f} м', 'ok' if gap(first) >= 1.5 else 'defect')
+        combo(key=0x5A)
+        row('S112', 'P1-012: Undo штриха', 'Ctrl+Z', 'весь лес исчез разом', f"объектов {len(doc()['placements'])}", 'ok' if {p['id'] for p in doc()['placements']} == before else 'defect')
+        combo(key=0x59); again = [p for p in doc()['placements'] if p['id'] not in before]
+        row('S113', 'P1-012: Redo штриха', 'Ctrl+Y', 'те же ID и места без нового розыгрыша', 'совпало' if {p['id'] for p in again} == first_ids and layout(again) == spots else 'отличается', 'ok' if {p['id'] for p in again} == first_ids and layout(again) == spots else 'defect')
+        combo(key=0x5A)
+        repeat = stroke()
+        row('S114', 'P1-012: то же семя', 'Undo, тот же штрих заново', 'те же места и картинки, новые ID', f"совпало {layout(repeat) == spots}, ID новые {not ({p['id'] for p in repeat} & first_ids)}", 'ok' if layout(repeat) == spots and not ({p['id'] for p in repeat} & first_ids) else 'defect')
+        one = repeat[0]; moved = {**one, 'width': one['width'] * 2}
+        edit({'type': 'object.transform', 'placement': moved})
+        edit({'type': 'brush.upsert', 'brush': {**preset, 'seed': 5, 'spacing': 9}})
+        unchanged = all(by_id(p['id']) == p for p in repeat[1:])
+        row('S115', 'P1-012: лес не живой', 'правка объекта, потом правка набора', 'объект правится отдельно, поставленное не меняется', f'остальные на месте {unchanged}', 'ok' if unchanged and by_id(one['id'])['width'] == moved['width'] else 'defect')
+        combo(key=0x5A); combo(key=0x5A); combo(key=0x5A)
+        # A stroke given up halfway leaves nothing.
+        count = len(doc()['placements'])
+        with alt_held():
+            post(0x0200, 0, 330, 300); time.sleep(.1); post(0x0201, 1, 330, 300); time.sleep(.1)
+            for i in range(1, 10): post(0x0200, 1, 330 + i * 40, 300); time.sleep(.05)
+            window.key(view, ESC); time.sleep(.3)
+            post(0x0202, 0, 700, 300); time.sleep(.4)
+        synced()
+        row('S116', 'P1-012: отмена штриха', 'Esc посреди штриха', 'половина леса не остаётся', f"объектов {count} → {len(doc()['placements'])}", 'ok' if len(doc()['placements']) == count else 'defect')
+        window.key(view, ESC); time.sleep(.2)
+        call('POST', '/api/host/alt?held=false')
+        window.click(view, 1100, 300); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()

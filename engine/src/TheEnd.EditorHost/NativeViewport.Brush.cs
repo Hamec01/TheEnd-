@@ -1,4 +1,5 @@
 using System.IO;
+using TheEnd.Runtime.Foundation;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using XColor = Microsoft.Xna.Framework.Color;
@@ -8,9 +9,13 @@ using Matrix = Microsoft.Xna.Framework.Matrix;
 namespace TheEnd.EditorHost;
 
 /// <summary>One asset the brush can paint (several = random mix, e.g. a forest of oak, pine and birch).</summary>
-public sealed record BrushItem(string PrefabId, string AssetId, string Name, string Kind, double Width, double Height, TheEnd.Contracts.Foundation.PrefabDefinition? Prefab = null, string? DefinitionId = null, long Layer = 0, string? CompositeId = null);
+public sealed record BrushItem(string PrefabId, string AssetId, string Name, string Kind, double Width, double Height, TheEnd.Contracts.Foundation.PrefabDefinition? Prefab = null, string? DefinitionId = null, long Layer = 0, string? CompositeId = null, string? LibraryId = null, double Weight = 1, double MinScale = 1, double MaxScale = 1);
 /// <summary>Scatter settings. Spacing 0 = by object size.</summary>
-public sealed record BrushSettings(double Spacing, double ScatterRadius, double ScaleJitter, bool RandomMirror, double RotationJitter);
+public sealed record BrushSettings(double Spacing, double ScatterRadius, double ScaleJitter, bool RandomMirror, double RotationJitter, double Density = 1, double MinDistance = 0, bool PreventOverlap = false, long Seed = 1, bool FixedSeed = false)
+{
+    /// <summary>Where the rules of the active preset forbid an object; not saved with the settings.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public Func<double, double, bool>? Forbidden { get; init; }
+}
 public sealed record BrushStamp(BrushItem Item, double X, double Z, double Scale, bool FlipX, double Rotation);
 
 /// <summary>
@@ -25,7 +30,21 @@ public sealed partial class NativeViewport
     private bool scattering;
     private XPoint brushCursor;
     private bool brushCursorInside;
-    private readonly Random brushRandom = new();
+    private readonly List<(double X, double Z)> strokePath = [];
+    private List<(double X, double Z, double Radius)> strokeStanding = [];
+    private ulong strokeSeed, clickSeed = 1;
+    public SmartBrushResult? LastStroke { get; private set; }
+    /// <summary>A stroke is finished: the seed it used, what was refused and why.</summary>
+    public event Action<ulong, SmartBrushResult>? BrushStrokeFinished;
+    private List<SmartBrushEntry> BrushEntries() => [.. brush!.Select(item => new SmartBrushEntry(item.Weight, item.Width, item.MinScale, item.MaxScale))];
+    private SmartBrushRules BrushRules() => new(brushSettings.Spacing, brushSettings.ScatterRadius, brushSettings.Density, brushSettings.MinDistance, brushSettings.PreventOverlap, brushSettings.RotationJitter, brushSettings.ScaleJitter, brushSettings.RandomMirror, strokeSeed);
+    /// <summary>The stamps of the stroke so far: the preview under the mouse is what the release will place.</summary>
+    private void Regenerate()
+    {
+        LastStroke = SmartBrush.Generate(strokePath, BrushEntries(), BrushRules(), drawList?.Width ?? double.MaxValue, drawList?.Depth ?? double.MaxValue, strokeStanding, brushSettings.Forbidden);
+        pendingStamps.Clear();
+        foreach (var s in LastStroke.Stamps) pendingStamps.Add(new(brush![s.Entry], s.X, s.Z, s.Scale, s.FlipX, s.Rotation));
+    }
     private readonly Dictionary<string, Texture2D> ghostTextures = [];
     private readonly HashSet<string> ghostLoading = [];
     private bool spaceHeld;
@@ -40,6 +59,7 @@ public sealed partial class NativeViewport
     public void SetBrush(IReadOnlyList<BrushItem>? items, BrushSettings? settings = null)
     {
         brush = items is { Count: > 0 } ? items : null; if (settings is not null) brushSettings = settings;
+        if (scattering) ReleaseCapture(); // A stroke given up halfway must not keep the mouse.
         pendingStamps.Clear(); scattering = false; activeTool = "select"; objectTransform = null; renderDirty = true;
         if (brush is not null && child != IntPtr.Zero) SetFocus(child);
     }
@@ -71,19 +91,6 @@ public sealed partial class NativeViewport
     }
     public void SetGizmo(string mode) { gizmo = mode is "rotate" or "scale" ? mode : "move"; renderDirty = true; }
 
-    private BrushStamp NextStamp(XPoint at)
-    {
-        var item = brush![brush.Count == 1 ? 0 : brushRandom.Next(brush.Count)];
-        var radius = brushSettings.ScatterRadius;
-        var offset = radius > 0 ? new XPoint((float)((brushRandom.NextDouble() * 2 - 1) * radius), (float)((brushRandom.NextDouble() * 2 - 1) * radius)) : XPoint.Zero;
-        var scale = 1 + (brushRandom.NextDouble() * 2 - 1) * brushSettings.ScaleJitter;
-        var rotation = (brushRandom.NextDouble() * 2 - 1) * brushSettings.RotationJitter;
-        var p = at + offset;
-        p.X = Math.Clamp(p.X, 0, (float)(drawList?.Width ?? p.X)); p.Y = Math.Clamp(p.Y, 0, (float)(drawList?.Depth ?? p.Y));
-        return new(item, p.X, p.Y, Math.Max(.05, scale), brushSettings.RandomMirror && brushRandom.Next(2) == 1, rotation);
-    }
-    private double Spacing(BrushStamp last) => brushSettings.Spacing > 0 ? brushSettings.Spacing : Math.Max(.3, last.Item.Width * last.Scale * .8);
-
     /// <summary>Brush mouse handling in authoring mode. Returns true when consumed.</summary>
     private bool BrushInput(IntPtr hwnd, int msg, XPoint world)
     {
@@ -93,23 +100,33 @@ public sealed partial class NativeViewport
         {
             case WM_MOUSEMOVE:
                 brushCursor = world; brushCursorInside = true;
-                if (scattering && pendingStamps.Count > 0)
+                if (scattering && (strokePath.Count == 0 || Math.Abs(strokePath[^1].X - world.X) + Math.Abs(strokePath[^1].Z - world.Y) > .05))
                 {
-                    var last = pendingStamps[^1];
-                    if (XPoint.Distance(new((float)last.X, (float)last.Z), world) >= Spacing(last)) pendingStamps.Add(NextStamp(world));
+                    strokePath.Add((world.X, world.Y)); Regenerate();
                 }
                 renderDirty = true; return false;
             case WM_LBUTTONDOWN:
                 SetFocus(hwnd);
-                var stamp = NextStamp(world);
-                if ((GetKeyState(0x12) & 0x8000) != 0 || AltHeldForChecks) { scattering = true; pendingStamps.Clear(); pendingStamps.Add(stamp); SetCapture(hwnd); }
-                // A plain click is exact: under the cursor, lawful size, no mirror or tilt. Variety is for Alt+drag painting.
-                else BrushStamped?.Invoke([stamp with { X = Snapped(world.X), Z = Snapped(world.Y), Scale = 1, FlipX = false, Rotation = 0 }]);
+                if ((GetKeyState(0x12) & 0x8000) != 0 || AltHeldForChecks)
+                {
+                    scattering = true; strokePath.Clear(); strokePath.Add((world.X, world.Y));
+                    strokeSeed = brushSettings.FixedSeed ? (ulong)brushSettings.Seed : (ulong)Environment.TickCount64;
+                    // What stands on the map counts for the distance; the ground under it does not.
+                    strokeStanding = brushSettings.MinDistance > 0 || brushSettings.PreventOverlap ? [.. drawList!.Sprites.Where(s => s.Id != "reference" && !GroupEdits.IsGround(s)).Select(s => (s.X, s.Z, s.Width / 2))] : [];
+                    Regenerate(); SetCapture(hwnd);
+                }
+                else
+                {
+                    // A plain click is exact: under the cursor, lawful size, no mirror or tilt. Variety is for Alt+drag painting.
+                    var entry = SmartBrush.PickOne(BrushEntries(), clickSeed++);
+                    if (entry >= 0) BrushStamped?.Invoke([new(brush![entry], Snapped(world.X), Snapped(world.Y), 1, false, 0)]);
+                }
                 renderDirty = true; return true;
             case WM_LBUTTONUP when scattering:
                 scattering = false; ReleaseCapture();
                 var stroke = pendingStamps.ToList(); pendingStamps.Clear();
                 if (stroke.Count > 0) BrushStamped?.Invoke(stroke);
+                if (LastStroke is { } finished) BrushStrokeFinished?.Invoke(strokeSeed, finished);
                 renderDirty = true; return true;
             case WM_RBUTTONDOWN:
                 SetBrush(null); BrushCancelled?.Invoke(); return true;

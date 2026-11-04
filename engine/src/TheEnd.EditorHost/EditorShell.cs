@@ -386,6 +386,14 @@ public sealed class EditorShell : Window
         Viewport.PlayExitRequested += () => Dispatcher.BeginInvoke(playPanel.Stop);
         Viewport.PlayPanelRequested += () => Dispatcher.BeginInvoke(TogglePlayPanel);
         Viewport.BrushStamped += session.PlaceStamps;
+        Viewport.BrushStrokeFinished += (seed, result) =>
+        {
+            var notes = new List<string> { $"Штрих: {result.Stamps.Count}, семя {seed}, генератор {SmartBrush.GeneratorVersion}" };
+            if (result.Refused > 0) notes.Add($"мест не подошло по расстоянию: {result.Refused}");
+            if (result.Forbidden > 0) notes.Add($"мест запрещено правилами: {result.Forbidden}");
+            if (result.Limited) notes.Add($"штрих обрезан на пределе {SmartBrush.MaxStamps}");
+            status.Text = string.Join(", ", notes) + ".";
+        };
         Viewport.BrushCancelled += () => { session.SetBrush(null); status.Text = "Кисть снята."; };
         Viewport.StrokeCommitted += (points, material, radius) =>
         {
