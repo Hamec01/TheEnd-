@@ -44,11 +44,9 @@ public static class Program
         application.DispatcherUnhandledException += (_, e) => { Crash(e.Exception, "работа редактора"); e.Handled = true; };
         Ui.Apply(application);
         var webRoot = Path.GetFullPath(Value(args, "--web-root") ?? Path.Combine(AppContext.BaseDirectory, "web"));
-        if (!File.Exists(Path.Combine(webRoot, "index.html")))
-        {
-            MessageBox.Show("Не найдена сборка админки. Запустите engine/run-project-editor.ps1.", "THE END"); return;
-        }
-        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [], WebRootPath = webRoot });
+        // The web build only feeds the temporary "Контент" panel; the native editor runs without it.
+        var hasWebPanel = File.Exists(Path.Combine(webRoot, "index.html"));
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [], WebRootPath = hasWebPanel ? webRoot : null });
         builder.WebHost.UseUrls("http://127.0.0.1:5388");
         builder.Logging.ClearProviders();
         var repository = new ProjectRepository(Environment.GetEnvironmentVariable("THEEND_PROJECTS_ROOT")
@@ -62,8 +60,11 @@ public static class Program
         var server = builder.Build();
         FoundationEndpoints.Map(server);
         LibraryEndpoints.Map(server);
-        server.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(webRoot) });
-        server.MapFallbackToFile("index.html");
+        if (hasWebPanel)
+        {
+            server.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(webRoot) });
+            server.MapFallbackToFile("index.html");
+        }
         var session = new EditorSession(repository, server.Services.GetRequiredService<PackageSessions>(), server.Services.GetRequiredService<TheEnd.Runtime.Library.ComposerPackLibrary>(), stills);
         var window = new EditorShell(session, stills, webRoot, Value(args, "--report"));
         server.MapGet("/api/host/metrics", () => window.Viewport.Metrics);

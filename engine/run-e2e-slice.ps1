@@ -1,12 +1,12 @@
 # End-to-end slice in the real editor window, on an isolated projects folder. Real worlds are never opened.
 # Editor settings are restored afterwards; the frame cache in %LOCALAPPDATA%\TheEnd\cache may grow.
+param([switch]$NoWebPanel) # -NoWebPanel starts the editor as if the React build did not exist.
 $ErrorActionPreference = 'Stop'
 $engineRoot = $PSScriptRoot
 $dotnetRoot = Join-Path $engineRoot '.tools/dotnet'
-$webRoot = Join-Path (Split-Path $engineRoot) 'apps/frontend/dist'
+$webRoot = if ($NoWebPanel) { Join-Path ([IO.Path]::GetTempPath()) 'theend-no-web-panel' } else { Join-Path (Split-Path $engineRoot) 'apps/frontend/dist' }
 $exe = Join-Path $engineRoot 'src/TheEnd.EditorHost/bin/Debug/net10.0-windows/TheEnd.EditorHost.exe'
 if (Get-Process TheEnd.EditorHost -ErrorAction SilentlyContinue) { throw 'The editor is running. Close it first: this script does not touch your window.' }
-if (-not (Test-Path -LiteralPath (Join-Path $webRoot 'index.html'))) { throw "Web panel build is missing: $webRoot. Run engine/run-project-editor.ps1 once." }
 & (Join-Path $dotnetRoot 'dotnet.exe') build (Join-Path $engineRoot 'src/TheEnd.EditorHost') --nologo -v quiet
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 

@@ -358,7 +358,12 @@ public sealed class EditorShell : Window
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-webview"));
     private async Task StartContentWeb()
     {
-        if (!File.Exists(Path.Combine(webRoot, "index.html")) || session.Project is not { } p) return;
+        if (!File.Exists(Path.Combine(webRoot, "index.html")))
+        {
+            ((Border)panels["content"].Content).Child = Ui.Label("Веб-панель не собрана. Остальной редактор работает. Сборка: запуск через OPEN WORLD EDITOR.cmd.", true);
+            return;
+        }
+        if (session.Project is not { } p) return;
         try
         {
             contentWeb = new WebView2();
