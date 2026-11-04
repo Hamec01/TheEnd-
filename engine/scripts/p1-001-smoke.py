@@ -400,6 +400,96 @@ if phase == 'first':
         press('Вся карта'); time.sleep(.3)
         window.click(view, 1100, 300); time.sleep(.3)
 
+    @scenario('S80', 'P1-004: папки и группы')
+    def _():
+        selected = lambda: call('GET', '/api/host/selection')
+        template = by_id(state['a'])
+        def to_world(px, py): return a['x'] + (px - 300) * per_px, a['z'] + (py - 300) * per_px
+        window.click(view, 1100, 300); time.sleep(.3)
+        # 100 objects in three rows of folders' worth, then three folders.
+        objects = []
+        for i in range(100):
+            x, z = to_world(380 + (i % 20) * 22, 110 + (i // 20) * 28)
+            objects.append({**template, 'id': f'tree-{i:03}', 'x': x, 'z': z, 'width': 1.6, 'height': 1.6, 'name': f'Древо {i:03}', 'locked': False})
+        edit(*[{'type': 'object.place', 'placement': o} for o in objects])
+        names = ['Лес', 'Поселение', 'NPC']; folders = {}
+        for name in names:
+            folder = {'id': 'folder-' + name.encode().hex(), 'name': name, 'order': names.index(name)}
+            folders[name] = folder
+        edit(*[{'type': 'folder.upsert', 'folder': f} for f in folders.values()])
+        in_folders = {'Лес': objects[:40], 'Поселение': objects[40:80], 'NPC': objects[80:100]}
+        rev = doc()['revision']
+        edit(*[{'type': 'object.transform', 'placement': {**o, 'folderId': folders[name]['id']}} for name, group in in_folders.items() for o in group])
+        moved_same = all(by_id(o['id'])['x'] == o['x'] and by_id(o['id'])['z'] == o['z'] for o in objects[:5])
+        row('S80', 'P1-004: папки', '3 папки, 100 объектов разложены', 'положение в мире не меняется, один шаг отмены', f"на месте {moved_same}, ревизий {doc()['revision'] - rev}", 'ok' if moved_same and doc()['revision'] == rev + 1 else 'defect')
+        # Through the panel: pick the folder row, the bar appears, hide it.
+        def pick_folder(name):
+            # A long list draws only what is in view: the search leaves folders and matches.
+            press('Сцена: поиск', 'set', name); time.sleep(.5)
+            done = press('Сцена: список', 'select', name); time.sleep(.6)
+            press('Сцена: поиск', 'set', ''); time.sleep(.5)
+            return done
+        before = frame()
+        first = pick_folder('Лес')
+        hide = press('Скрыть папку'); time.sleep(.5); synced(); hidden_frame = frame()
+        forest = objects[5]; at = to_px(forest['x'], forest['z'])
+        window.click(view, *at); time.sleep(.3)
+        row('S81', 'P1-004: скрыть папку', 'строка папки, кнопка «Скрыть папку», клик по месту объекта', 'объекты исчезли с карты и не выбираются, проект помнит флаг', f"{first} {hide}, пикселей {changed(before, hidden_frame)}, выбрано {selected()['ids']}, флаг {next(f for f in doc()['sceneFolders'] if f['name'] == 'Лес').get('editorHidden')}", 'ok' if hide == 'ok' and changed(before, hidden_frame) > 200 and forest['id'] not in selected()['ids'] and next(f for f in doc()['sceneFolders'] if f['name'] == 'Лес').get('editorHidden') is True else 'defect')
+        drag((370, 95), (800, 105 + 28 * 2 - 10), 8); time.sleep(.3)
+        row('S82', 'P1-004: рамка мимо скрытых', 'рамка по скрытой папке', 'скрытые не берутся', f"выделено {len(selected()['ids'])}", 'ok' if not set(selected()['ids']) & {o['id'] for o in in_folders['Лес']} else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Показать папку'); time.sleep(.5); synced()
+        row('S83', 'P1-004: вернуть папку', 'кнопка «Показать папку»', 'картинка как была', f'пикселей {changed(before, frame())}', 'ok' if changed(before, frame()) == 0 else 'defect')
+        # Locking the middle folder.
+        pick_folder('Поселение')
+        press('Заблокировать папку'); time.sleep(.5); synced()
+        house = objects[45]; at = to_px(house['x'], house['z'])
+        drag(at, (at[0] + 30, at[1] + 30)); synced()
+        call('POST', f'/api/host/key?key={DELETE}&ctrl=false&shift=false'); time.sleep(.3); synced()
+        row('S84', 'P1-004: заблокировать папку', 'протянуть объект из папки, Del', 'не двигается, не удаляется', f"x {by_id(house['id']) and by_id(house['id'])['x'] == house['x']}", 'ok' if by_id(house['id']) and by_id(house['id'])['x'] == house['x'] else 'defect')
+        state['folders_flags'] = 'Поселение'
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Сцена: поиск', 'set', 'tree-095'); time.sleep(.5)
+        found = press('Сцена: список', 'select', 'Древо 095'); time.sleep(.4)
+        by_search = selected()['ids']; press('Сцена: поиск', 'set', ''); time.sleep(.4)
+        row('S85', 'P1-004: поиск', 'поиск по ID, выбор строки', 'строка находится и выделяет объект', f'{found} {by_search}', 'ok' if by_search == ['tree-095'] else 'defect')
+        press('Вся карта'); time.sleep(.3)
+        window.click(view, 1100, 300); time.sleep(.3)
+        # Group: six of the NPC row.
+        six = objects[80:86]
+        spots = [to_px(o['x'], o['z']) for o in six]
+        window.click(view, *spots[0]); time.sleep(.3)
+        for spot in spots[1:]: ctrl_click(*spot)
+        rev = doc()['revision']; combo(key=0x47)
+        group_id = by_id(six[0]['id']).get('groupId')
+        row('S86', 'P1-004: Ctrl+G', '6 объектов, Ctrl+G', 'одна группа, одна ревизия, объекты те же', f"группа {bool(group_id)}, ревизий {doc()['revision'] - rev}, членов {sum(1 for p in doc()['placements'] if p.get('groupId') == group_id)}", 'ok' if group_id and doc()['revision'] == rev + 1 and sum(1 for p in doc()['placements'] if p.get('groupId') == group_id) == 6 else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+        window.click(view, *spots[2]); time.sleep(.3)
+        whole = set(selected()['ids'])
+        window.click(view, *spots[2]); time.sleep(.3)
+        one = selected()['ids']
+        row('S87', 'P1-004: клик по группе', 'клик, ещё клик', 'первый берёт всю группу, второй один объект для правки', f'{len(whole)} → {len(one)}', 'ok' if whole == {o['id'] for o in six} and one == [six[2]['id']] else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+        window.click(view, *spots[0]); time.sleep(.3)
+        drag(spots[0], (spots[0][0] + 11, spots[0][1] + 22)); synced()
+        deltas = {(round(by_id(o['id'])['x'] - o['x'], 6), round(by_id(o['id'])['z'] - o['z'], 6)) for o in six}
+        row('S88', 'P1-004: группа движется', 'протянуть за одного', 'все шесть на одно смещение', f'{sorted(deltas)[:2]}', 'ok' if len(deltas) == 1 and next(iter(deltas))[0] != 0 else 'defect')
+        combo(key=0x5A)
+        rev = doc()['revision']; before_ids = {p['id'] for p in doc()['placements']}
+        combo(key=0x44)
+        copies = [p for p in doc()['placements'] if p['id'] not in before_ids]
+        new_groups = {p.get('groupId') for p in copies}
+        row('S89', 'P1-004: копия группы', 'Ctrl+D', 'своя новая группа у копий, одна ревизия', f"копий {len(copies)}, групп {len(new_groups)}, отличается {group_id not in new_groups}", 'ok' if len(copies) == 6 and len(new_groups) == 1 and group_id not in new_groups and None not in new_groups and doc()['revision'] == rev + 1 else 'defect')
+        combo(key=0x5A)
+        window.click(view, *spots[0]); time.sleep(.3)
+        rev = doc()['revision']; call('POST', '/api/host/key?key=71&ctrl=true&shift=true'); time.sleep(.3); synced()
+        row('S90', 'P1-004: Ctrl+Shift+G', 'разгруппировать', 'группа ушла, объекты на месте', f"групп с этим ID {sum(1 for p in doc()['placements'] if p.get('groupId') == group_id)}, объектов {len(doc()['placements'])}", 'ok' if not any(p.get('groupId') == group_id for p in doc()['placements']) and all(by_id(o['id']) for o in six) else 'defect')
+        combo(key=0x5A)
+        # What survives the restart is checked in the next phase: one folder, one group, a flag.
+        state['kept'] = {'folders': sorted(f['name'] for f in doc()['sceneFolders']), 'group': group_id, 'locked': next(f['id'] for f in doc()['sceneFolders'] if f['name'] == 'Поселение')}
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Вся карта'); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
@@ -407,9 +497,11 @@ if phase == 'first':
         row('S17', 'Колесо: масштаб', 'колесо вверх', 'карта приближается', f'изменилось пикселей: {changed(reference, zoomed)}', 'ok' if changed(reference, zoomed) > 1000 else 'defect')
         post(0x020A, (-120 & 0xFFFF) << 16, 600, 300); time.sleep(.3)
         again = frame()
+        window.click(view, 1100, 300); time.sleep(.3)  # As a person does after using a panel: the keyboard goes where the last click was.
+        rev_before_pan = doc()['revision']
         window.key(view, SPACE); time.sleep(.1)
         drag((600, 300), (680, 340)); user32.PostMessageW(ctypes.c_void_p(view), 0x0101, SPACE, 0); time.sleep(.2); panned = frame()
-        row('S18', 'Пробел+мышь: сдвиг', 'держать пробел, тянуть', 'карта сдвинулась, проект нет', f'пикселей {changed(again, panned)}', 'ok' if changed(again, panned) > 1000 else 'defect')
+        row('S18', 'Пробел+мышь: сдвиг', 'держать пробел, тянуть', 'карта сдвинулась, проект нет', f"пикселей {changed(again, panned)}, ревизий {doc()['revision'] - rev_before_pan}, выделено {len(call('GET', '/api/host/selection')['ids'])}", 'ok' if changed(again, panned) > 1000 else 'defect')
         post(0x0207, 0x10, 600, 300); time.sleep(.1); post(0x0200, 0x10, 560, 300); time.sleep(.1); post(0x0208, 0, 560, 300); time.sleep(.2); middle = frame()
         row('S19', 'Средняя кнопка: сдвиг', 'тянуть средней', 'карта сдвинулась', f'пикселей {changed(panned, middle)}', 'ok' if changed(panned, middle) > 1000 else 'defect')
         window.key(view, 0x46); time.sleep(.2)  # F
@@ -453,6 +545,16 @@ elif phase == 'reopen':
         same = json.dumps(doc(), sort_keys=True) == json.dumps(state['document'], sort_keys=True)
         row('S27', 'Закрыть и открыть', 'новый процесс', 'проект совпадает до байта', 'совпадает' if same else 'отличается', 'ok' if same else 'defect')
         row('S28', 'Undo после перезапуска', 'новый процесс', 'история сохранилась', f"canUndo {project()['canUndo']}", 'ok' if project()['canUndo'] else 'defect')
+
+    @scenario('S91', 'P1-004: после перезапуска')
+    def _():
+        kept = state.get('kept') or {}
+        now = doc()
+        same_folders = sorted(f['name'] for f in now['sceneFolders']) == kept.get('folders')
+        members = sum(1 for p in now['placements'] if p.get('groupId') == kept.get('group'))
+        flag = next((f.get('editorLocked') for f in now['sceneFolders'] if f['id'] == kept.get('locked')), None)
+        foldered = sum(1 for p in now['placements'] if p.get('folderId'))
+        row('S91', 'P1-004: после перезапуска', 'новый процесс', 'папки, группа, блокировка, раскладка объектов по папкам на месте', f'папки {same_folders}, в группе {members}, блокировка {flag}, в папках {foldered}', 'ok' if same_folders and members == 6 and flag is True and foldered == 100 else 'defect')
 
     @scenario('S29', 'Изоляция Play')
     def _():
@@ -507,5 +609,5 @@ elif phase == 'final':
 
 STATE.write_text(json.dumps({**state, 'pid': pid}, ensure_ascii=False), encoding='utf-8')
 # Most rows only report. These were fixed and must stay fixed: the game never changes the author's project, and group selection works.
-broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S30', 'S32', 'S35') or r['id'] >= 'S40') and r['status'] == 'defect']
+broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S18', 'S19', 'S30', 'S32', 'S35') or r['id'] >= 'S40') and r['status'] == 'defect']
 if phase == 'final' and broken: sys.exit(f'FAIL regressions: {broken}')

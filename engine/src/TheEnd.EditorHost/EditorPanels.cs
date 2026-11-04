@@ -259,44 +259,68 @@ public sealed class InspectorPanel : ContentControl
     }
 }
 
-/// <summary>Outliner: every placement, searchable; click selects and focuses on the map.</summary>
+/// <summary>
+/// Outliner: folders, groups and every placement. Folders only arrange this list, so a row costs nothing in the world.
+/// One flat list with indents: rows are cheap to rebuild, and nothing is rebuilt while only positions change.
+/// </summary>
 public sealed class ScenePanel : DockPanel
 {
     private readonly EditorSession session;
     private readonly ListBox list = new() { BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Extended };
-    private readonly TextBox search = new() { Margin = new Thickness(6) };
+    private readonly TextBox search = new() { Margin = new Thickness(6, 6, 6, 2) };
+    private readonly ComboBox kindFilter = new() { Margin = new Thickness(6, 0, 6, 2), ItemsSource = new[] { "Все типы", "Объекты", "Персонажи", "Точка появления" }, SelectedIndex = 0 };
     private readonly TextBlock count = Ui.Label("", true, 11);
+    private readonly StackPanel folderBar = new();
+    private readonly HashSet<string> collapsed = new(StringComparer.Ordinal);
+    private string? activeFolder;
+    private string shownRows = "";
     private bool updating;
     public event Action<string>? FocusRequested;
+    private const string FolderTag = "f:", GroupTag = "g:";
     public ScenePanel(EditorSession session)
     {
         this.session = session; Background = Ui.Background;
         System.Windows.Automation.AutomationProperties.SetName(list, "Сцена: список");
         System.Windows.Automation.AutomationProperties.SetName(search, "Сцена: поиск");
-        var top = new StackPanel(); top.Children.Add(search); count.Margin = new Thickness(8, 0, 8, 4); top.Children.Add(count);
+        System.Windows.Automation.AutomationProperties.SetName(kindFilter, "Сцена: тип");
+        var top = new StackPanel(); top.Children.Add(search); top.Children.Add(kindFilter);
+        top.Children.Add(Ui.Row(Ui.Button("＋ Папка", () => { if (session.CreateFolder($"Папка {(session.Project?.SceneFolders.Count ?? 0) + 1}", activeFolder) is { } made) { activeFolder = made; Fill(); } }, "Новая папка. Папка только упорядочивает список"),
+            Ui.Button("Группа", session.GroupSelection, "Ctrl+G"), Ui.Button("Разгруппировать", session.UngroupSelection, "Ctrl+Shift+G")));
+        top.Children.Add(folderBar);
+        count.Margin = new Thickness(8, 0, 8, 4); top.Children.Add(count);
         SetDock(top, Dock.Top); Children.Add(top); Children.Add(list);
         search.TextChanged += (_, _) => Fill();
+        kindFilter.SelectionChanged += (_, _) => Fill();
         session.ProjectChanged += Fill;
         session.SelectionChanged += ShowSelection;
         // The keys that act on the selection work from this list too, not only from the map.
         list.PreviewKeyDown += (_, e) =>
         {
-            var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;
+            var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0; var shift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
             if (e.Key == Key.Delete) session.DeleteSelected();
             else if (ctrl && e.Key == Key.D) session.DuplicateSelected();
             else if (ctrl && e.Key == Key.C) session.CopySelection();
             else if (ctrl && e.Key == Key.X) session.CutSelection();
             else if (ctrl && e.Key == Key.V) session.Paste();
+            else if (ctrl && shift && e.Key == Key.G) session.UngroupSelection();
+            else if (ctrl && e.Key == Key.G) session.GroupSelection();
             else return;
             e.Handled = true;
         };
         list.SelectionChanged += (_, e) =>
         {
             if (updating) return;
-            var chosen = list.SelectedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).ToList();
+            var rows = list.SelectedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).ToList();
+            if (e.AddedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).LastOrDefault(t => t.StartsWith(FolderTag, StringComparison.Ordinal)) is { } folderRow)
+            {
+                var id = folderRow[FolderTag.Length..];
+                if (activeFolder == id && collapsed.Remove(id) is false) collapsed.Add(id);
+                activeFolder = id; Dispatcher.BeginInvoke(() => { shownRows = ""; Fill(); }); return;
+            }
+            var chosen = rows.Where(t => !t.StartsWith(FolderTag, StringComparison.Ordinal)).SelectMany(t => t.StartsWith(GroupTag, StringComparison.Ordinal) ? session.Project?.Placements.Where(p => p.GroupId == t[GroupTag.Length..]).Select(p => p.Id) ?? [] : [t]).Distinct().ToList();
             // Objects hidden by the search stay selected: filtering the list is not deselecting.
             var hidden = session.Selection.Ids.Where(id => list.Items.Cast<ListBoxItem>().All(i => (string)i.Tag != id));
-            var added = e.AddedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).LastOrDefault();
+            var added = e.AddedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).LastOrDefault(t => !t.StartsWith(GroupTag, StringComparison.Ordinal));
             // The list already shows this: changing its items from inside its own change would drop rows.
             updating = true; session.Selection.Replace(hidden.Concat(chosen), added ?? session.Selection.Primary); updating = false;
             if (chosen.Count == 1) FocusRequested?.Invoke(chosen[0]);
@@ -313,19 +337,74 @@ public sealed class ScenePanel : DockPanel
         if (list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == session.SelectedId) is { } main) list.ScrollIntoView(main);
         updating = false;
     }
+    private void BuildFolderBar(ProjectDocument? project)
+    {
+        folderBar.Children.Clear();
+        if (activeFolder is null || project?.SceneFolders.FirstOrDefault(f => f.Id == activeFolder) is not { } folder) { activeFolder = null; return; }
+        var name = new TextBox { Text = folder.Name, Margin = new Thickness(6, 2, 6, 2) };
+        System.Windows.Automation.AutomationProperties.SetName(name, "Название папки");
+        folderBar.Children.Add(name);
+        folderBar.Children.Add(Ui.Row(
+            Ui.Button("Переименовать", () => { if (name.Text.Trim().Length > 0) session.ChangeFolder(folder with { Name = name.Text.Trim() }, "Папка переименована."); }),
+            Ui.Button(folder.EditorHidden == true ? "👁 Показать папку" : "🚫 Скрыть папку", () => session.ChangeFolder(folder with { EditorHidden = folder.EditorHidden == true ? null : true }, "Видимость папки в редакторе изменена. В игре объекты остаются."), "Только для редактора: в игре объекты остаются"),
+            Ui.Button(folder.EditorLocked == true ? "🔓 Разблокировать папку" : "🔒 Заблокировать папку", () => session.ChangeFolder(folder with { EditorLocked = folder.EditorLocked == true ? null : true }, "Блокировка папки изменена."))));
+        folderBar.Children.Add(Ui.Row(Ui.Button("Положить выделенное сюда", () => session.MoveSelectionToFolder(folder.Id)), Ui.Button("Вынуть из папок", () => session.MoveSelectionToFolder(null)), Ui.Button("Удалить папку", () => session.RemoveFolder(folder.Id), "Содержимое останется")));
+    }
+    private static ListBoxItem Row(string text, string tag, int depth, bool selected) =>
+        new() { Content = text, Tag = tag, Foreground = Ui.Text, IsSelected = selected, Padding = new Thickness(4 + depth * 14, 1, 4, 1) };
     private void Fill()
     {
-        updating = true; list.Items.Clear();
-        var placements = session.Project?.Placements ?? [];
+        var project = session.Project;
+        var placements = project?.Placements ?? [];
         var needle = search.Text.Trim().ToLowerInvariant();
-        foreach (var p in placements.OrderByDescending(p => p.Layer ?? 0).ThenBy(p => p.Name ?? p.Id))
+        var kind = kindFilter.SelectedIndex switch { 1 => "object", 2 => "npc", 3 => "spawn", _ => null };
+        var filtering = needle.Length > 0 || kind is not null;
+        string Label(WorldPlacement p) => $"{(p.Kind == "npc" ? "👤" : p.Kind == "spawn" ? "⚑" : "▫")} {p.Name ?? p.Id}{(p.Visible == false ? " (скрыт)" : "")}{(p.Locked == true ? " 🔒" : "")}";
+        bool Shown(WorldPlacement p) => (kind is null || (p.Kind ?? "object") == kind) && (needle.Length == 0 || Label(p).Contains(needle, StringComparison.OrdinalIgnoreCase) || p.Id.Contains(needle, StringComparison.OrdinalIgnoreCase) || (p.Kind ?? "object").Contains(needle, StringComparison.OrdinalIgnoreCase));
+        var rows = new List<(string Text, string Tag, int Depth)>();
+        var byFolder = placements.Where(Shown).GroupBy(p => p.FolderId ?? "").ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
+        var groupNames = project?.SceneGroups.ToDictionary(g => g.Id, g => g.Name, StringComparer.Ordinal) ?? [];
+        void Objects(string folder, int depth)
         {
-            var label = $"{(p.Kind == "npc" ? "👤" : p.Kind == "spawn" ? "⚑" : "▫")} {p.Name ?? p.Id}{(p.Visible == false ? " (скрыт)" : "")}{(p.Locked == true ? " 🔒" : "")}";
-            if (needle.Length > 0 && !label.ToLowerInvariant().Contains(needle)) continue;
-            list.Items.Add(new ListBoxItem { Content = label, Tag = p.Id, Foreground = Ui.Text, IsSelected = session.Selection.Contains(p.Id) });
+            if (!byFolder.TryGetValue(folder, out var inside)) return;
+            foreach (var group in inside.Where(p => p.GroupId is not null).GroupBy(p => p.GroupId!).OrderBy(g => groupNames.GetValueOrDefault(g.Key, g.Key), StringComparer.CurrentCulture))
+            {
+                rows.Add(($"⧉ {groupNames.GetValueOrDefault(group.Key, group.Key)} · {group.Count()}", GroupTag + group.Key, depth));
+                foreach (var p in group.OrderBy(p => p.Name ?? p.Id, StringComparer.CurrentCulture)) rows.Add((Label(p), p.Id, depth + 1));
+            }
+            foreach (var p in inside.Where(p => p.GroupId is null).OrderByDescending(p => p.Layer ?? 0).ThenBy(p => p.Name ?? p.Id)) rows.Add((Label(p), p.Id, depth));
         }
-        count.Text = $"Объектов: {placements.Count} · показано {list.Items.Count}. Поиск по имени. Ctrl и Shift — несколько.";
+        void Folders(string? parent, int depth)
+        {
+            foreach (var folder in (project?.SceneFolders ?? []).Where(f => f.ParentFolderId == parent).OrderBy(f => f.Order))
+            {
+                var open = filtering || !collapsed.Contains(folder.Id);
+                rows.Add(($"{(open ? "▾" : "▸")} 📁 {folder.Name}{(folder.EditorHidden == true ? " 🚫" : "")}{(folder.EditorLocked == true ? " 🔒" : "")}{(folder.Id == activeFolder ? " ●" : "")}", FolderTag + folder.Id, depth));
+                if (!open) continue;
+                Folders(folder.Id, depth + 1);
+                Objects(folder.Id, depth + 1);
+            }
+        }
+        Folders(null, 0);
+        Objects("", 0);
+        count.Text = $"Объектов: {placements.Count} · показано {rows.Count(r => !r.Tag.StartsWith(FolderTag, StringComparison.Ordinal) && !r.Tag.StartsWith(GroupTag, StringComparison.Ordinal))}. Поиск по имени, ID и типу. Ctrl и Shift — несколько.";
+        BuildFolderBarIfChanged(project);
+        // A drag changes positions, not rows: the list stays as it is and keeps its scroll.
+        var signature = string.Join("\n", rows.Select(r => r.Tag + "|" + r.Depth + "|" + r.Text));
+        if (signature == shownRows) { ShowSelection(); return; }
+        shownRows = signature;
+        updating = true; list.Items.Clear();
+        foreach (var (text, tag, depth) in rows) list.Items.Add(Row(text, tag, depth, session.Selection.Contains(tag)));
         updating = false;
+    }
+    private string folderBarState = "";
+    private void BuildFolderBarIfChanged(ProjectDocument? project)
+    {
+        // Rebuilding on every change would take the text out from under the author's fingers.
+        var folder = project?.SceneFolders.FirstOrDefault(f => f.Id == activeFolder);
+        var state = folder is null ? "" : $"{folder.Id}|{folder.Name}|{folder.EditorHidden}|{folder.EditorLocked}";
+        if (state == folderBarState) return;
+        folderBarState = state; BuildFolderBar(project);
     }
 }
 

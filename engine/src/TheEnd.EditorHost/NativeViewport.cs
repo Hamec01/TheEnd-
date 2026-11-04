@@ -61,6 +61,10 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private void SelectionMoved() => renderDirty = true;
     private string? selectedObjectId => selection.Primary;
     private Dictionary<string, DrawSprite> spriteById = new(StringComparer.Ordinal);
+    /// <summary>The objects that are selected together with this one. Set by the shell; a click takes the whole group.</summary>
+    public Func<string, IReadOnlyList<string>>? GroupOf { get; set; }
+    private IReadOnlyList<string> Together(string id) => GroupOf?.Invoke(id) ?? [id];
+    private HashSet<string> hiddenInEditor = new(StringComparer.Ordinal);
     private XPoint? marqueeStart, marqueeEnd;
     private DrawSprite? marqueeClick; // Pressed on a ground tile: without a drag this click selects the tile.
     private string? collapseTo; // Pressed on one object of a set: without a drag this click leaves only it.
@@ -126,8 +130,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         pan = new((float)(rect.Right * .5 - baseX - sprite.X * scale), (float)(rect.Bottom * .5 - baseY - sprite.Z * scale));
         renderDirty = true;
     }
-    public void SetDrawList(DrawList list, string directory)
+    public void SetDrawList(DrawList list, string directory, HashSet<string>? hidden = null)
     {
+        hiddenInEditor = hidden ?? new(StringComparer.Ordinal);
         var projectChanged = drawList?.ProjectId != list.ProjectId || !string.Equals(projectDirectory, directory, StringComparison.OrdinalIgnoreCase);
         if (projectChanged) { ClearTextureCache(); }
         projectDirectory = directory;
@@ -294,6 +299,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     {
         foreach (var sprite in sprites)
         {
+            if (play is null && hiddenInEditor.Contains(sprite.Id)) continue; // A folder hidden for editing; the game still shows it.
             if (oversizedTextures.Contains(sprite.TextureId))
             {
                 var (fallbackPosition, fallbackWidth, fallbackHeight, fallbackRotation) = Live(sprite);
@@ -463,7 +469,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             }
             return;
         }
-        var taken = GroupEdits.InRectangle(drawList!.Sprites, start.X, start.Y, world.X, world.Y);
+        var taken = GroupEdits.InRectangle(drawList!.Sprites.Where(s => !hiddenInEditor.Contains(s.Id)), start.X, start.Y, world.X, world.Y).SelectMany(Together).Distinct().ToList();
         if (add) selection.Add(taken); else selection.Replace(taken);
     }
     private void DrawStroke(IReadOnlyList<XPoint> points, double radius, XColor color)
@@ -632,6 +638,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (msg == 0x000F) { ValidateRect(hwnd, IntPtr.Zero); renderDirty = true; handled = true; return IntPtr.Zero; } // WM_PAINT
         var point = new XPoint((short)(lParam.ToInt64() & 0xffff), (short)((lParam.ToInt64() >> 16) & 0xffff));
         if (msg == 0x0200) lastMouse = point;
+        // A press on the map takes the keyboard from WPF as well: otherwise Space would still go to the list row or button used last.
+        if (msg is 0x0201 or 0x0204 or 0x0207 && !IsKeyboardFocusWithin) { Focusable = true; System.Windows.Input.Keyboard.Focus(this); }
         if (play is not null)
         {
             if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001); } // WM_GETDLGCODE: keep Q/W/E/R/Z/S keys in the viewport.
@@ -700,8 +708,13 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                             SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
                         }
                     }
-                    var hit = inside ? drawList.Sprites.Where(s => s.Id != "reference").Reverse().FirstOrDefault(s => Hit(s, world)) : null;
-                    if (hit is not null && ctrl) { selection.Toggle(hit.Id); }
+                    var hit = inside ? drawList.Sprites.Where(s => s.Id != "reference" && !hiddenInEditor.Contains(s.Id)).Reverse().FirstOrDefault(s => Hit(s, world)) : null;
+                    if (hit is not null && ctrl)
+                    {
+                        var together = Together(hit.Id);
+                        if (selection.Contains(hit.Id)) selection.Replace(selection.Ids.Except(together), selection.Primary is { } kept && !together.Contains(kept) ? kept : null);
+                        else selection.Replace(selection.Ids.Concat(together), hit.Id);
+                    }
                     // Roads cover the map: a press on a tile that is not selected may start a rectangle, or else no rectangle could ever start there.
                     else if (hit is null || (GroupEdits.IsGround(hit) && !selection.Contains(hit.Id)))
                     {
@@ -709,7 +722,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                     }
                     else
                     {
-                        if (!selection.Contains(hit.Id)) selection.Replace([hit.Id], hit.Id);
+                        // The first click takes the whole group; a click on a member of what is already selected narrows down to it, to edit it alone.
+                        if (!selection.Contains(hit.Id)) selection.Replace(Together(hit.Id), hit.Id);
                         else if (selection.Count > 1) collapseTo = hit.Id;
                         if (hit.Locked is not true)
                         {

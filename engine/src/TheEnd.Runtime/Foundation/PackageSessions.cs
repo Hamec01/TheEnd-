@@ -126,6 +126,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.Quests.Count == 0) node.Remove("quests");
         if (project.Skills.Count == 0) node.Remove("skills");
         if (project.Zones.Count == 0) node.Remove("zones");
+        if (project.SceneFolders.Count == 0) node.Remove("sceneFolders");
+        if (project.SceneGroups.Count == 0) node.Remove("sceneGroups");
         // Quest fields added with steps/zones: absent in older packages, so empty ones must not change their hash.
         if (node["quests"] is System.Text.Json.Nodes.JsonArray quests)
             foreach (var quest in quests.OfType<System.Text.Json.Nodes.JsonObject>())

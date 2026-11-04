@@ -774,6 +774,18 @@
             "$ref": "#/$defs/ZoneDefinition"
           },
           "maxItems": 10000
+        },
+        "sceneFolders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneFolder"
+          }
+        },
+        "sceneGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneGroup"
+          }
         }
       }
     },
@@ -839,7 +851,11 @@
             "skill.upsert",
             "skill.remove",
             "zone.upsert",
-            "zone.remove"
+            "zone.remove",
+            "folder.upsert",
+            "folder.remove",
+            "group.upsert",
+            "group.remove"
           ]
         },
         "name": {
@@ -924,6 +940,12 @@
         },
         "zone": {
           "$ref": "#/$defs/ZoneDefinition"
+        },
+        "folder": {
+          "$ref": "#/$defs/SceneFolder"
+        },
+        "group": {
+          "$ref": "#/$defs/SceneGroup"
         }
       }
     },
@@ -1607,6 +1629,10 @@
         },
         "flipX": {
           "type": "boolean"
+        },
+        "folderId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3465,6 +3491,64 @@
         },
         "asset": {
           "$ref": "#/$defs/AssetRef"
+        }
+      }
+    },
+    "SceneFolder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "order"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "order": {
+          "type": "integer"
+        },
+        "parentFolderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "editorHidden": {
+          "type": "boolean"
+        },
+        "editorLocked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SceneGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         }
       }
     }

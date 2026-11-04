@@ -25,7 +25,18 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public SelectionModel Selection { get; } = new();
     public string? SelectedId => Selection.Primary;
     public WorldPlacement? Selected => Project?.Placements.FirstOrDefault(p => p.Id == SelectedId);
-    public List<WorldPlacement> SelectedPlacements => Project is { } project ? [.. project.Placements.Where(p => Selection.Contains(p.Id))] : [];
+    /// <summary>The selected objects as actions see them: what a hidden or locked folder holds counts as locked.</summary>
+    public List<WorldPlacement> SelectedPlacements
+    {
+        get
+        {
+            if (Project is not { } project) return [];
+            var view = SceneStructure.View(project);
+            return [.. project.Placements.Where(p => Selection.Contains(p.Id)).Select(p => view.Hidden.Contains(p.Id) || view.Locked.Contains(p.Id) ? p with { Locked = true } : p)];
+        }
+    }
+    /// <summary>The objects that go together with this one on the map: its group.</summary>
+    public IReadOnlyList<string> GroupOf(string id) => Project is { } project ? SceneStructure.Members(project, id) : [id];
     public string? PlaySessionId { get; set; }
     public event Action? ProjectChanged;
     public event Action? SelectionChanged { add => Selection.Changed += value; remove => Selection.Changed -= value; }
@@ -201,8 +212,9 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var main = source.FirstOrDefault(p => p.Id == SelectedId) ?? source[0];
         var copies = GroupEdits.Duplicates(source, Math.Max(.5, main.Width * .3), .5, () => "object-" + Guid.NewGuid().ToString("N"));
         if (copies.Count == 0) { Say("Точка появления героя одна, её не копируют."); return; }
-        if (Apply([.. copies.Select(p => Op("object.place") with { Placement = p })], copies.Count == 1 ? "Дубликат создан." : $"Создано копий: {copies.Count}."))
-            Selection.Replace(copies.Select(p => p.Id));
+        var (remapped, groups) = SceneStructure.RemapCopies(copies, Project!, () => "group-" + Guid.NewGuid().ToString("N"));
+        if (Apply([.. groups.Select(g => Op("group.upsert") with { Group = g }), .. remapped.Select(p => Op("object.place") with { Placement = p })], copies.Count == 1 ? "Дубликат создан." : $"Создано копий: {copies.Count}."))
+            Selection.Replace(remapped.Select(p => p.Id));
     }
     /// <summary>A gesture on the map becomes one command for the whole set: one Undo.</summary>
     public void TransformSelection(GroupChange change, string? primaryId = null, double? primaryWidth = null, double? primaryHeight = null)
@@ -225,6 +237,40 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         }).ToList();
         Apply(operations, editable.Count > 1 ? $"{label}: {Objects(editable.Count)}." : null);
     }
+    public string? CreateFolder(string name, string? parent = null)
+    {
+        if (Project is not { } project) return null;
+        var folder = new SceneFolder { Id = "folder-" + Guid.NewGuid().ToString("N"), Name = name, Order = project.SceneFolders.Count == 0 ? 0 : project.SceneFolders.Max(f => f.Order) + 1, ParentFolderId = parent };
+        return Apply([Op("folder.upsert") with { Folder = folder }], $"Папка «{name}» создана.") ? folder.Id : null;
+    }
+    public void ChangeFolder(SceneFolder folder, string done) => Apply([Op("folder.upsert") with { Folder = folder }], done);
+    public void RemoveFolder(string id) => Apply([Op("folder.remove") with { DefinitionId = id }], "Папка удалена, содержимое поднято на уровень выше.");
+    /// <summary>All selected objects into a folder (or out to the top with null), one Undo. Their position in the world does not change.</summary>
+    public void MoveSelectionToFolder(string? folder)
+    {
+        if (Project is not { } project) return;
+        var moving = project.Placements.Where(p => Selection.Contains(p.Id) && p.FolderId != folder).ToList();
+        if (moving.Count > 0) Apply([.. moving.Select(p => Op("object.transform") with { Placement = p with { FolderId = folder } })], $"В папку перенесено: {Objects(moving.Count)}.");
+    }
+    /// <summary>Ctrl+G: the selected objects become one group. Each stays an ordinary, editable object.</summary>
+    public void GroupSelection()
+    {
+        if (Project is not { } project) return;
+        var members = GroupEdits.Editable(SelectedPlacements);
+        if (members.Count < 2) { Say("Для группы нужно выделить хотя бы два незаблокированных объекта."); return; }
+        var group = new SceneGroup { Id = "group-" + Guid.NewGuid().ToString("N"), Name = $"Группа {project.SceneGroups.Count + 1}" };
+        var dropped = members.Select(p => p.GroupId).OfType<string>().Distinct().Where(old => project.Placements.Where(p => p.GroupId == old).All(p => Selection.Contains(p.Id)));
+        Apply([Op("group.upsert") with { Group = group }, .. members.Select(p => Op("object.transform") with { Placement = p with { GroupId = group.Id } }), .. dropped.Select(old => Op("group.remove") with { DefinitionId = old })],
+            $"Создана {group.Name}: {Objects(members.Count)}.");
+    }
+    /// <summary>Ctrl+Shift+G: the groups of the selected objects end; the objects stay where they are.</summary>
+    public void UngroupSelection()
+    {
+        if (Project is not { } project) return;
+        var groups = project.Placements.Where(p => Selection.Contains(p.Id)).Select(p => p.GroupId).OfType<string>().Distinct().Where(id => project.SceneGroups.Any(g => g.Id == id)).ToList();
+        if (groups.Count == 0) { Say("В выделении нет групп."); return; }
+        Apply([.. groups.Select(id => Op("group.remove") with { DefinitionId = id })], "Группа расформирована, объекты остались.");
+    }
     private string? clipboard;
     public bool HasClipboard => clipboard is not null;
     public void CopySelection()
@@ -241,7 +287,8 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var (placed, skipped) = GroupEdits.Paste(clipboard, project, at, () => "object-" + Guid.NewGuid().ToString("N"));
         var note = skipped > 0 ? $" Пропущено: {skipped}, нет такой картинки в этом проекте." : "";
         if (placed.Count == 0) { Say("Вставить нечего." + note); return; }
-        if (Apply([.. placed.Select(p => Op("object.place") with { Placement = p })], $"Вставлено: {Objects(placed.Count)}.{note}")) Selection.Replace(placed.Select(p => p.Id));
+        var (remapped, groups) = SceneStructure.RemapCopies(placed, project, () => "group-" + Guid.NewGuid().ToString("N"));
+        if (Apply([.. groups.Select(g => Op("group.upsert") with { Group = g }), .. remapped.Select(p => Op("object.place") with { Placement = p })], $"Вставлено: {Objects(placed.Count)}.{note}")) Selection.Replace(remapped.Select(p => p.Id));
     }
     public void ApplyToSelection(IReadOnlyList<WorldPlacement> next, string done)
     {
