@@ -1,0 +1,46 @@
+# End-to-end slice in the real editor window, on an isolated projects folder. Real worlds are never opened.
+# Editor settings are restored afterwards; the frame cache in %LOCALAPPDATA%\TheEnd\cache may grow.
+$ErrorActionPreference = 'Stop'
+$engineRoot = $PSScriptRoot
+$dotnetRoot = Join-Path $engineRoot '.tools/dotnet'
+$webRoot = Join-Path (Split-Path $engineRoot) 'apps/frontend/dist'
+$exe = Join-Path $engineRoot 'src/TheEnd.EditorHost/bin/Debug/net10.0-windows/TheEnd.EditorHost.exe'
+if (Get-Process TheEnd.EditorHost -ErrorAction SilentlyContinue) { throw 'The editor is running. Close it first: this script does not touch your window.' }
+if (-not (Test-Path -LiteralPath (Join-Path $webRoot 'index.html'))) { throw "Web panel build is missing: $webRoot. Run engine/run-project-editor.ps1 once." }
+& (Join-Path $dotnetRoot 'dotnet.exe') build (Join-Path $engineRoot 'src/TheEnd.EditorHost') --nologo -v quiet
+if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
+
+$userData = Join-Path $env:LOCALAPPDATA 'TheEnd'
+$work = Join-Path ([IO.Path]::GetTempPath()) ('theend-e2e-' + [Guid]::NewGuid().ToString('N'))
+$projects = Join-Path $work 'projects'; New-Item -ItemType Directory -Force $projects | Out-Null
+function Get-WorldHashes { Get-ChildItem (Join-Path $userData 'projects') -Recurse -Filter project.json -ErrorAction SilentlyContinue | ForEach-Object { (Get-FileHash $_.FullName).Hash + ' ' + $_.FullName } }
+$before = @(Get-WorldHashes)
+$settings = 'editor-settings.json', 'editor-layout-v1.xml'
+foreach ($name in $settings) { $file = Join-Path $userData $name; if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file (Join-Path $work $name) } }
+
+$env:THEEND_PROJECTS_ROOT = $projects
+$env:DOTNET_ROOT = $dotnetRoot
+$editor = $null; $code = 1
+try {
+    $editor = Start-Process $exe -ArgumentList @('--web-root', $webRoot) -WorkingDirectory (Split-Path $exe) -PassThru
+    $ErrorActionPreference = 'Continue'
+    & python (Join-Path $engineRoot 'scripts/e2e-slice.py') $work
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($editor.HasExited) { Write-Output 'FAIL editor exited during the scenario'; $code = 1 }
+} finally {
+    if ($editor -and -not $editor.HasExited) {
+        [void]$editor.CloseMainWindow()
+        if (-not $editor.WaitForExit(15000)) { Stop-Process -Id $editor.Id -Force }
+    }
+    Remove-Item Env:\THEEND_PROJECTS_ROOT
+    foreach ($name in $settings) {
+        $saved = Join-Path $work $name; $file = Join-Path $userData $name
+        if (Test-Path -LiteralPath $saved) { Copy-Item -LiteralPath $saved $file -Force } elseif (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
+    }
+}
+$after = @(Get-WorldHashes)
+if (Compare-Object $before $after) { Write-Output 'FAIL real worlds changed'; $code = 1 } else { Write-Output 'Real worlds unchanged.' }
+Remove-Item -LiteralPath $projects -Recurse -Force
+Write-Output "Evidence: $work"
+exit $code

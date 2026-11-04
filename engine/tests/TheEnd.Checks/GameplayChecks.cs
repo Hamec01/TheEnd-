@@ -11,7 +11,7 @@ static class GameplayChecks
     {
         // Read-only: packages published before gameplay definitions existed keep their hash.
         var userRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects");
-        if (Directory.Exists(Path.Combine(userRoot, "packages")))
+        if (Environment.GetEnvironmentVariable("THEEND_CHECK_USER_WORLDS") == "1" && Directory.Exists(Path.Combine(userRoot, "packages")))
         {
             var existing = new PackageSessions(new ProjectRepository(userRoot));
             var ids = Directory.GetDirectories(Path.Combine(userRoot, "packages"), "package-*").Select(Path.GetFileName).OfType<string>().ToList();

@@ -130,6 +130,7 @@ def bot(w):
     world = snap()
     print('Квест:', [q['status'] for q in world['quests']], '| золото', world['gold'], '| опыт', world['xp'], '| сумка', world['bag'], '| надето', world.get('equippedWeaponId'))
     call('POST', f'/api/foundation/sessions/{sid}/stop', {})
+    return world
 
 if __name__ == '__main__':
     world = build()

@@ -25,7 +25,8 @@ static class LibraryChecks
         check(ComposerPackLibrary.FootprintFor(cottage, cottage.WorldWidth) is { Shape: "box", Solid: true } && ComposerPackLibrary.FootprintFor(index.Entries.Single(e => e.Id == "nature_v1_daisies"), 2) is null,
             "houses block with a foundation box; flowers stay walkable");
         var userRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects");
-        foreach (var dir in Directory.Exists(userRoot) ? Directory.GetDirectories(userRoot, "project-*") : [])
+        // Opt-in: opening a project may compact its history on disk.
+        foreach (var dir in Environment.GetEnvironmentVariable("THEEND_CHECK_USER_WORLDS") == "1" && Directory.Exists(userRoot) ? Directory.GetDirectories(userRoot, "project-*") : [])
         {
             // Dry run only: reports what "Привести к закону мира" would change in the user's own worlds.
             var plan = WorldLawCommand.Plan(new TheEnd.Runtime.Foundation.ProjectRepository(userRoot).Open(Path.GetFileName(dir)).Project, library);
