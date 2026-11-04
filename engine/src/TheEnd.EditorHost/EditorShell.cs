@@ -67,6 +67,7 @@ public sealed class EditorShell : Window
         var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
         var tools = BuildToolbar(); DockPanel.SetDock(tools, Dock.Top); root.Children.Add(tools);
         var bar = new StatusBar(); bar.Items.Add(status); DockPanel.SetDock(bar, Dock.Bottom); root.Children.Add(bar);
+        chrome = [menu, tools, bar]; root.ClipToBounds = true;
         root.Children.Add(dock);
         Content = root;
         if (!LoadLayout()) DefaultLayout();
@@ -90,7 +91,14 @@ public sealed class EditorShell : Window
             try { session.OpenLastOrFirst(); } catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Проект не открыт: " + e.Message; }
             await StartContentWeb();
         };
-        Closing += (_, _) => SaveLayout();
+        Closing += (_, _) => { LeavePlayView(); SaveLayout(); }; // Hidden panels must not be remembered as the author's layout.
+        PreviewKeyDown += (_, e) =>
+        {
+            // The same keys while the keyboard is in the game panel; an open list keeps its own Esc.
+            if (!Viewport.Playing || e.OriginalSource is ComboBox or ComboBoxItem) return;
+            if (e.Key == Key.Escape) { playPanel.Stop(); e.Handled = true; }
+            else if (e.Key == Key.Tab) { TogglePlayPanel(); e.Handled = true; }
+        };
         Closed += (_, _) => { external.Stop(); playPanel.Stop(); contentWeb?.Dispose(); Viewport.Dispose(); if (composerProcess is { HasExited: false } started) started.Kill(entireProcessTree: true); };
     }
 
@@ -234,6 +242,46 @@ public sealed class EditorShell : Window
         if (on) { Show("zones"); status.Text = "Зоны: клик — выбрать, тянуть — двигать, жёлтые ручки — размер. Новая зона — кнопками в панели «Зоны». Z — выйти."; }
         else status.Text = "Режим зон выключен.";
     }
+    // ---------- The game on the whole window ----------
+    private UIElement[] chrome = [];
+    private List<LayoutAnchorable>? openBeforePlay, selectedBeforePlay;
+    private void EnterPlayView()
+    {
+        if (openBeforePlay is not null) return;
+        openBeforePlay = [.. anchorables.Values.Where(a => a.Parent is not null && !a.IsHidden)];
+        selectedBeforePlay = [.. openBeforePlay.Where(a => a.IsSelected)];
+        foreach (var panel in openBeforePlay) panel.Hide();
+        foreach (var part in chrome) part.Visibility = Visibility.Collapsed;
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (openBeforePlay is null) return;
+            // The map's tab header and the borders of its pane go off the edges.
+            var at = Viewport.TranslatePoint(new Point(0, 0), dock);
+            dock.Margin = new Thickness(-at.X, -at.Y, at.X + Viewport.ActualWidth - dock.ActualWidth, at.Y + Viewport.ActualHeight - dock.ActualHeight);
+            Viewport.FocusMap();
+            ShowPlayEvent("hint", "Esc — выйти из игры · Tab — панель игры");
+        }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+    }
+    private void LeavePlayView()
+    {
+        if (openBeforePlay is not { } open) return;
+        openBeforePlay = null; banner.IsOpen = false; dock.Margin = new Thickness(0);
+        foreach (var part in chrome) part.Visibility = Visibility.Visible;
+        foreach (var panel in anchorables.Values)
+        {
+            if (open.Contains(panel)) { if (panel.IsHidden) panel.Show(); }
+            else if (!panel.IsHidden && panel.Parent is not null) panel.Hide(); // Opened with Tab during the game.
+        }
+        foreach (var panel in selectedBeforePlay ?? []) panel.IsSelected = true;
+    }
+    private void TogglePlayPanel()
+    {
+        if (!Viewport.Playing) return;
+        var panel = Anchorable("play");
+        if (panel.IsHidden || panel.Parent is null) Show("play", activate: false); else panel.Hide();
+        Viewport.FocusMap();
+    }
+
     // A popup, because nothing drawn by WPF can lie over the map's own window.
     private readonly System.Windows.Controls.Primitives.Popup banner = new() { Placement = System.Windows.Controls.Primitives.PlacementMode.Relative, AllowsTransparency = true, IsHitTestVisible = false };
     private readonly TextBlock bannerText = new() { Foreground = Ui.Text, FontSize = 15, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, TextAlignment = TextAlignment.Center };
@@ -290,17 +338,20 @@ public sealed class EditorShell : Window
         "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать много · ПКМ / Esc — снять кисть",
         "  W / E / R — двигать / вращать / масштаб · Q — выбор (снять кисть) · C — правка коллизии · Z — зоны (Enter замыкает многоугольник)", "  Del — удалить · Ctrl+D — дублировать · F — к выбранному",
         "  Ctrl+Z / Ctrl+Y — отменить / повторить · Ctrl+S — сохранить", "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
-        "Игра (F5 / Shift+F5)", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп"), "Горячие клавиши", MessageBoxButton.OK);
+        "Игра (F5 / Shift+F5, Esc — выйти, Tab — панель игры)", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп"), "Горячие клавиши", MessageBoxButton.OK);
 
     // ---------- Viewport ----------
     private void WireViewport()
     {
         Viewport.ObjectSelected += id => session.Select(id);
         Viewport.Picked += p => status.Text = $"X={p.X:0.00}  Z={p.Y:0.00}";
-        Viewport.PlayMessage += text => status.Text = text;
+        Viewport.PlayMessage += text => Dispatcher.BeginInvoke(() => ShowPlayEvent("message", text)); // The status bar is hidden in the game.
         // Never from inside the map's frame callback: opening a window there stops the frames.
         Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));
-        playPanel.Started += () => Show("play", activate: false);
+        playPanel.Started += EnterPlayView;
+        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(LeavePlayView);
+        Viewport.PlayExitRequested += () => Dispatcher.BeginInvoke(playPanel.Stop);
+        Viewport.PlayPanelRequested += () => Dispatcher.BeginInvoke(TogglePlayPanel);
         Viewport.BrushStamped += session.PlaceStamps;
         Viewport.BrushCancelled += () => { session.SetBrush(null); status.Text = "Кисть снята."; };
         Viewport.StrokeCommitted += (points, material, radius) =>
@@ -360,7 +411,7 @@ public sealed class EditorShell : Window
     private void RefreshMap()
     {
         if (session.Project is not { } p) return;
-        try { Viewport.SetDrawList(session.Repository.BuildPresentation(p.Id, 0), session.Repository.DirectoryFor(p.Id)); Title = $"THE END · {p.Name} · r{p.Revision}"; }
+        try { Viewport.SetDrawList(TheEnd.Runtime.Library.WorldLawCommand.LayGround(session.Repository.BuildPresentation(p.Id, 0), p, session.Library), session.Repository.DirectoryFor(p.Id)); Title = $"THE END · {p.Name} · r{p.Revision}"; }
         catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Карта не построена: " + e.Message; }
         if (contentWeb?.CoreWebView2 is { } web) web.PostWebMessageAsJson(ContractJson.Write(new { type = "project.changed", projectId = p.Id, revision = p.Revision }));
     }

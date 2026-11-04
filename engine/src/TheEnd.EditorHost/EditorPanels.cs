@@ -385,7 +385,7 @@ public sealed class PlayPanel : ContentControl
         {
             var package = await Task.Run(() => session.Sessions.Publish(p.Id, p.Revision));
             Attach(session.Sessions.Play(package.Id));
-            session.Say("Игра запущена. Esc в редакторе не нужен: ■ Стоп возвращает редактирование.");
+            session.Say("Игра запущена. Esc — выйти, Tab — панель игры.");
         }
         catch (Exception e) when (e is InvalidDataException or IOException or KeyNotFoundException) { session.Say(e.Message); start.IsEnabled = true; }
     }

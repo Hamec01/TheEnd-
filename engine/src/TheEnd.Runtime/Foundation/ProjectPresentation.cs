@@ -20,7 +20,7 @@ public static class ProjectPresentation
         if (space.ReferenceAssetId is { } id)
         {
             textures.Add(new() { Id = id, Columns = 1, CellPixels = 2048, Sources = [$"/api/foundation/projects/{project.Id}/reference?revision={project.Revision}"] });
-            sprites.Add(new() { Id = "reference", TextureId = id, X = 0, Z = 0, Width = space.Width, Height = space.Depth, PivotX = 0, PivotY = 0, Frame = 0, Layer = -1, Rotation = 0, Fit = "contain" });
+            sprites.Add(new() { Id = "reference", TextureId = id, X = 0, Z = 0, Width = space.Width, Height = space.Depth, PivotX = 0, PivotY = 0, Frame = 0, Layer = Library.WorldLaw.ReferenceLayer, Rotation = 0, Fit = "contain" });
         }
         if (previewActors > 0)
         {

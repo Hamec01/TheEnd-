@@ -34,7 +34,10 @@ def call(method, path, body=None):
     except urllib.error.HTTPError as e: raise SystemExit(f'{method} {path}: {e.code} {e.read().decode()}')
 
 
-def now_placements(project_id): return call('GET', f'/api/foundation/projects/{project_id}')['project']['placements']
+def now_project(project_id): return call('GET', f'/api/foundation/projects/{project_id}')['project']
+
+
+def now_placements(project_id): return now_project(project_id)['placements']
 
 
 def op(kind, **fields): return {'type': kind, 'name': None, 'width': None, 'depth': None, 'assetId': None, **fields}
@@ -97,10 +100,11 @@ if phase == 'author':
     def frame():
         time.sleep(.6)
         with urllib.request.urlopen(BASE + '/api/host/screenshot', timeout=60) as r: return Image.open(io.BytesIO(r.read())).convert('RGB')
-    def pixels_changed(a, b): return {i for i, (p, q) in enumerate(zip(a.getdata(), b.getdata())) if p != q}
+    def rgb(image): return list(zip(*[iter(image.tobytes())] * 3))
+    def pixels_changed(a, b): return {i for i, (p, q) in enumerate(zip(rgb(a), rgb(b))) if p != q}
     def colour_shift(a, b, where):
         # Mean per-pixel difference: the blended edges of a far-away sprite change a little, a covered sprite a lot.
-        one, two = list(a.getdata()), list(b.getdata())
+        one, two = rgb(a), rgb(b)
         return sum(sum(abs(x - y) for x, y in zip(one[i], two[i])) for i in where) / max(1, len(where))
     empty_map = frame()
     urllib.request.urlopen(urllib.request.Request(f"{BASE}/api/host/brush?entryId={asset['id']}", data=b'', method='POST'), timeout=60).read()
@@ -113,7 +117,11 @@ if phase == 'author':
     window.key(view, 0x1B)
 
     # A surface is walked on: a tile from the brush lies under what stands on it, even where depth sorting would put it in front.
-    house_frame = frame(); house = pixels_changed(empty_map, house_frame)
+    # Each picture waits for the window title to show the revision just made: the editor picks up outside edits on a timer.
+    def frame_of(document):
+        wait_until(lambda: window.title(EDITOR).endswith(f" r{document['revision']}"), 10)
+        return frame()
+    house_frame = frame_of(now_project(pid)); house = pixels_changed(empty_map, house_frame)
     house_frame.save(WORK / 'surface-house.png')
     road = next(e for e in entries if e['category'] == 'surface' and e['group'] == 'roads')
     urllib.request.urlopen(urllib.request.Request(f"{BASE}/api/host/brush?entryId={road['id']}", data=b'', method='POST'), timeout=60).read()
@@ -121,12 +129,22 @@ if phase == 'author':
     tile = wait_until(lambda: [x for x in now_placements(pid) if x['id'] != placed[0]['id']], 10)
     step(2, bool(tile) and tile[0].get('layer') == -1, f"a road tile from the brush goes under everything: layer {tile and tile[0].get('layer')}")
     in_front = {**tile[0], 'x': placed[0]['x'], 'z': placed[0]['z'] + 1, 'width': 40, 'height': 40}  # Nearer to the viewer than the house: sorting alone would draw it over.
-    edit(pid, op('object.transform', placement=in_front))
-    tile_under = frame(); tile_under.save(WORK / 'surface-under.png'); under = colour_shift(house_frame, tile_under, house)
-    edit(pid, op('object.transform', placement={**in_front, 'layer': 0}))
-    tile_over = frame(); tile_over.save(WORK / 'surface-over.png'); over = colour_shift(house_frame, tile_over, house)
+    tile_under = frame_of(edit(pid, op('object.transform', placement=in_front)))
+    tile_under.save(WORK / 'surface-under.png'); under = colour_shift(house_frame, tile_under, house)
+    # A world saved before this rule: its tiles are on layer 0 and must lie just as low.
+    old_world = colour_shift(house_frame, frame_of(edit(pid, op('object.transform', placement={**in_front, 'layer': 0}))), house)
+    # The same picture without a surface prefab is an ordinary object: it does cover the house, so the check can see the difference.
+    tile_over = frame_of(edit(pid, op('object.transform', placement={k: v for k, v in {**in_front, 'layer': 0}.items() if k != 'prefabId'})))
+    tile_over.save(WORK / 'surface-over.png'); over = colour_shift(house_frame, tile_over, house)
+    frame_of(edit(pid, op('object.transform', placement=in_front)))
+    # Painted terrain goes under the tile, or its pictures vanish.
+    tile_area = pixels_changed(house_frame, tile_under) - house
+    tile_painted = frame_of(edit(pid, op('terrain.paint', terrainStroke={'id': 'terrain-' + uuid.uuid4().hex, 'spaceId': tile[0]['spaceId'], 'material': 'water', 'radius': 15,
+                                                 'points': [{'x': in_front['x'], 'z': in_front['z']}, {'x': in_front['x'] + 1, 'z': in_front['z']}]})))
+    tile_painted.save(WORK / 'surface-painted.png'); painted = colour_shift(tile_under, tile_painted, tile_area)
+    step(2, 300 < len(tile_area) < 20000 and painted < 25, f'painted terrain does not hide the tile: colour shift {painted:.0f} over {len(tile_area)} pixels')
     edit(pid, op('object.remove', placementId=tile[0]['id']))
-    step(2, len(house) > 300 and under * 2 < over, f'the house stays whole over the tile: colour shift {under:.0f}, {over:.0f} if the tile were not ground')
+    step(2, len(house) > 300 and under * 2 < over and old_world * 2 < over, f'the house stays whole over the tile: colour shift {under:.0f}, saved on layer 0 {old_world:.0f}, {over:.0f} if the tile were not ground')
     moved = {**placed[0], 'x': 40, 'z': 44, 'name': 'Дом у дороги', 'id': placed[0]['id']}
     project = edit(pid, op('object.transform', placement=moved))
     step(2, project['placements'][0]['name'] == 'Дом у дороги' and project['placements'][0]['x'] == 40, 'its position and name changed by command')
@@ -233,7 +251,12 @@ elif phase == 'reopen':
     # 6. Publish and Play with the panel button.
     saves_before = {s['id'] for s in call('GET', '/api/foundation/saves')}
     step(6, window.control(EDITOR, 'Играть (F5)') == 'ok', 'Play started with the panel button')
-    wait_until(lambda: window.control(EDITOR, 'Сохранить игру', 'enabled') == 'true', 30, .5)
+    wait_until(lambda: window.control(EDITOR, 'Сохранить игру', 'enabled') == 'not-found', 30, .5)
+    time.sleep(1.5)
+    (map_w, map_h), (win_w, win_h) = window.size(view), window.main_size(EDITOR)
+    step(6, map_w >= win_w - 12 and map_h >= win_h - 12, f'the game fills the window: map {map_w}x{map_h} of {win_w}x{win_h}')
+    window.capture(EDITOR, WORK / 'play-full-window.bmp')
+    step(6, window.game_panel(EDITOR, view), 'Tab brings the game panel')
     step(6, window.control(EDITOR, 'Сохранить игру') == 'ok', 'save button is available in Play')
     sid = wait_until(lambda: next((s['id'] for s in call('GET', '/api/foundation/saves') if s['id'] not in saves_before), None), 10)
     snap = lambda: call('GET', f'/api/foundation/sessions/{sid}')
@@ -293,7 +316,7 @@ elif phase == 'load':
     # 9. A new process loads the save with the panel button.
     wait_until(lambda: state['names']['project'] in window.title(EDITOR), 15)
     step(9, window.control(EDITOR, 'Загрузить') == 'ok', 'load pressed in a new editor')
-    wait_until(lambda: window.control(EDITOR, 'Стоп (Shift', 'enabled') == 'true', 30, .5)
+    window.game_panel(EDITOR, view)
     sid = state['session']
     session = call('GET', f'/api/foundation/sessions/{sid}')
     world = session['world']; me = world['actors'][0]
@@ -331,7 +354,11 @@ elif phase == 'load':
     time.sleep(.7)
     window.capture(EDITOR, WORK / 'load-play-panel.bmp')
     window.capture(EDITOR, WORK / 'load-banner.bmp', popup=True)
-    step(9, window.control(EDITOR, 'Стоп (Shift') == 'ok', 'game stopped')
+    window.key(view, 0x1B)
+    step(9, bool(wait_until(lambda: window.control(EDITOR, 'Играть (F5)', 'enabled') == 'true', 8)), 'Esc leaves the game')
+    time.sleep(.5)
+    step(9, window.size(view)[0] < window.main_size(EDITOR)[0] * .9, 'the panels are back')
+    window.capture(EDITOR, WORK / 'after-game.bmp')
     step(10, sha(project_file(pid)) == state['sha'], 'authored project is still byte for byte what the author saved')
 
 print(f'{phase}: {len(failures)} failures' if failures else f'{phase}: passed')

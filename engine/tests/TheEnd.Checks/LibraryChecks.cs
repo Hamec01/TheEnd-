@@ -36,6 +36,12 @@ static class LibraryChecks
         var grounded = WorldLawCommand.Plan(world, library);
         check(grounded.Grounded == 1 && grounded.Operations.Single().Placement!.Layer == WorldLaw.GroundLayer, "the world law lays an old surface under everything");
         check(WorldLawCommand.Plan(world with { Placements = [tile with { Layer = WorldLaw.GroundLayer }] }, library).Operations.Count == 0, "a surface already under everything is left alone");
+        // A world saved before the rule: drawn right, and its document is not touched.
+        TheEnd.Contracts.Foundation.DrawSprite Sprite(string id, long layer) => new() { Id = id, TextureId = "t", X = 0, Z = 0, Width = 1, Height = 1, PivotX = 0, PivotY = 0, Frame = 0, Layer = layer, Rotation = 0, Fit = "stretch" };
+        var saved = world with { Placements = [tile, tile with { Id = "stone", PrefabId = "prefab-lib-village_v1_thatch_cottage" }] };
+        var drawn = WorldLawCommand.LayGround(new TheEnd.Contracts.Foundation.DrawList { ProtocolVersion = 1, ProjectId = world.Id, Revision = 1, Width = 100, Depth = 100, PreviewOnly = true, Textures = [],
+            Sprites = [Sprite("reference", WorldLaw.ReferenceLayer), Sprite("tile", 0), Sprite("stone", 0)], TerrainStrokes = [], Placements = [], ActorTextures = [] }, saved, library);
+        check(drawn.Sprites.Select(s => s.Id + ":" + s.Layer).SequenceEqual(["reference:-100", "tile:-1", "stone:0"]), "a saved tile is ground without changing the world; a house and the reference image stay where they are");
 
         // Opt-in: opening a project may compact its history on disk.
         foreach (var dir in Environment.GetEnvironmentVariable("THEEND_CHECK_USER_WORLDS") == "1" && Directory.Exists(userRoot) ? Directory.GetDirectories(userRoot, "project-*") : [])

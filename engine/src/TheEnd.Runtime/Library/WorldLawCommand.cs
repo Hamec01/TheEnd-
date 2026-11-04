@@ -12,6 +12,20 @@ public sealed record WorldLawPlan(List<EditOperation> Operations, int Resized, i
 /// </summary>
 public static class WorldLawCommand
 {
+    /// <summary>
+    /// A tile of a surface pack is ground whatever layer it was saved with, so a world made before this rule draws right without being changed.
+    /// </summary>
+    public static DrawList LayGround(DrawList list, ProjectDocument project, ComposerPackLibrary library)
+    {
+        var surfaces = library.Index().Entries.Where(e => e.Category == "surface").Select(e => e.Id).ToHashSet(StringComparer.Ordinal);
+        if (surfaces.Count == 0) return list;
+        var imported = project.ComposerImports.Where(i => surfaces.Contains(i.SourceAssetId)).Select(i => i.AtlasAssetId).ToHashSet(StringComparer.Ordinal);
+        var ground = project.Placements.Where(p => p.Kind is not ("npc" or "spawn") && (imported.Contains(p.AssetId)
+            || p.PrefabId is { } id && id.StartsWith("prefab-lib-", StringComparison.Ordinal) && surfaces.Contains(id["prefab-lib-".Length..]))).Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        return list with { Sprites = list.Sprites.Select(s => ground.Contains(s.Id) ? s with { Layer = WorldLaw.GroundLayer } : s)
+            .OrderBy(s => s.Layer).ThenBy(s => s.Z).ThenBy(s => s.Id, StringComparer.Ordinal).ToList() };
+    }
+
     public static WorldLawPlan Plan(ProjectDocument project, ComposerPackLibrary library)
     {
         var entries = library.Index().Entries.ToDictionary(e => e.Id, StringComparer.Ordinal);

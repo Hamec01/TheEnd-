@@ -13,8 +13,10 @@ public static class WorldLaw
     public const double ComposerUnitsPerMetre = 100;
     public const double ChibiHeight = 2.22;
     public const double ChibiCollisionRadius = .4;
-    /// <summary>Surfaces lie under everything: they are walked on, so they never cover a character or take part in depth sorting.</summary>
+    /// <summary>Surfaces lie under everything but the reference image: they are walked on, so they never cover a character or take part in depth sorting.</summary>
     public const long GroundLayer = -1;
+    /// <summary>The traced reference image: under the painted terrain, which is under the ground tiles.</summary>
+    public const long ReferenceLayer = -100;
 
     /// <summary>Visible height (m) for packs without a Composer height, by group.</summary>
     public static double DefaultHeight(string category, string group) => (category, group) switch

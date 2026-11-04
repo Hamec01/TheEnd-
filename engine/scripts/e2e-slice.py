@@ -75,18 +75,14 @@ if EDITOR and not NO_COMPOSER:
         window.key(view, 0x1B); time.sleep(.3)
     saves_before = len(call('GET', '/api/foundation/saves'))
     expect(window.control(EDITOR, 'Играть (F5)') == 'ok', 'panel button starts Play')
-    for _ in range(40):
-        if window.control(EDITOR, 'Сохранить игру', 'enabled') == 'true': break
-        time.sleep(.25)
+    window.game_panel(EDITOR, view)
     time.sleep(1)
     expect(window.control(EDITOR, 'Сохранить игру') == 'ok', 'panel button saves the game')
     time.sleep(.5)
     expect(len(call('GET', '/api/foundation/saves')) == saves_before + 1, 'the save reaches the disk')
     expect(window.control(EDITOR, 'Стоп (Shift') == 'ok' and window.control(EDITOR, 'Сохранить игру', 'enabled') == 'false', 'panel button stops Play')
     expect(window.control(EDITOR, 'Загрузить') == 'ok', 'panel button loads the save')
-    for _ in range(40):
-        if window.control(EDITOR, 'Стоп (Shift', 'enabled') == 'true': break
-        time.sleep(.25)
+    window.game_panel(EDITOR, view)
     expect(window.control(EDITOR, 'Стоп (Shift', 'enabled') == 'true' and json.loads(raw('/api/host/metrics'))['error'] is None, 'Play runs again from the save')
     frame = raw('/api/host/screenshot'); (OUT / 'e2e-loaded.png').write_bytes(frame)
     expect(window.control(EDITOR, 'Стоп (Shift') == 'ok', 'panel button stops the loaded game')

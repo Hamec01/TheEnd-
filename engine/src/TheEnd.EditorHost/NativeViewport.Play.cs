@@ -46,7 +46,14 @@ public sealed partial class NativeViewport
         play = new(sessionId, sessions, package, library); aimingSlot = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null;
         if (child != IntPtr.Zero) SetFocus(child);
     }
-    public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; }
+    public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; PlayDetached?.Invoke(); }
+    /// <summary>The game ended, for whatever reason. May come from inside a frame.</summary>
+    public event Action? PlayDetached;
+    /// <summary>Esc outside aiming: the player wants out.</summary>
+    public event Action? PlayExitRequested;
+    /// <summary>Tab: the player wants the game panel.</summary>
+    public event Action? PlayPanelRequested;
+    public void FocusMap() { if (child != IntPtr.Zero) SetFocus(child); }
 
     /// <summary>Events new since the last frame, oldest first. Hits are left out: they would drown what the player must read.</summary>
     public event Action<string, string>? PlayEvent;
@@ -83,8 +90,9 @@ public sealed partial class NativeViewport
         batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero, new XPoint((float)space.Width, (float)space.Depth), SpriteEffects.None, 0);
         if (drawList is not null)
         {
-            DrawSprites(drawList.Sprites.Where(s => s.Layer < 0));
+            DrawSprites(belowTerrain);
             foreach (var stroke in drawList.TerrainStrokes) DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
+            DrawSprites(ground);
         }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
         // Telegraphs under the actors: the player must see enemy attacks coming.
@@ -376,7 +384,8 @@ public sealed partial class NativeViewport
             if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
             if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z
             if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
-            if (key == 0x1B) { aimingSlot = null; return true; }                         // Esc
+            if (key == 0x1B) { if (aimingSlot is null) PlayExitRequested?.Invoke(); else aimingSlot = null; return true; } // Esc
+            if (key == 0x09) { PlayPanelRequested?.Invoke(); return true; }             // Tab
             return false;
         }
         if (slot >= 0 && aimingSlot == slot && SkillFor(attachment.Project, slot) is { } skill)

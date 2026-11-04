@@ -40,6 +40,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private readonly Dictionary<string, string> pendingPreloads = [];
     private readonly SemaphoreSlim preloadGate = new(1, 1);
     private DrawList? drawList;
+    // Bottom to top: the reference image, painted terrain, ground tiles, then everything that stands on them sorted by depth.
+    private List<DrawSprite> belowTerrain = [], ground = [];
     private string? projectDirectory;
     private readonly List<double> samples = [];
     private long frames;
@@ -123,6 +125,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             textureSignatures[spec.Id] = signature;
         }
         drawList = list; renderDirty = true;
+        belowTerrain = [.. list.Sprites.Where(s => s.Layer < TheEnd.Runtime.Library.WorldLaw.GroundLayer)];
+        ground = [.. list.Sprites.Where(s => s.Layer >= TheEnd.Runtime.Library.WorldLaw.GroundLayer && s.Layer < 0).OrderBy(s => TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height))];
         if (projectChanged) FrameContent();
     }
     protected override HandleRef BuildWindowCore(HandleRef hwndParent)
@@ -231,9 +235,10 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                     transformMatrix: Camera(rect.Right, rect.Bottom));
                 batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero,
                     new XPoint((float)drawList.Width, (float)drawList.Depth), SpriteEffects.None, 0);
-                DrawSprites(drawList.Sprites.Where(s => s.Layer < 0));
+                DrawSprites(belowTerrain);
                 foreach (var stroke in drawList.TerrainStrokes) DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
                 if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
+                DrawSprites(ground);
                 DrawSprites(drawList.Sprites.Where(s => s.Layer >= 0));
                 DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));

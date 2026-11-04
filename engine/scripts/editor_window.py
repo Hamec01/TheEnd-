@@ -95,6 +95,22 @@ def control(process, name, action='invoke', value=None):
     return done.stdout.strip()
 
 
+def main_size(process):
+    """Client size of the editor's main window: the largest top window of the process."""
+    return max((size(hwnd) for hwnd in top_windows(process)), key=lambda s: s[0] * s[1])
+
+
+def game_panel(process, view, timeout=30):
+    """The game fills the window; Tab brings its panel, as a player would. True once the panel answers."""
+    end = time.time() + timeout
+    while time.time() < end:
+        state = control(process, 'Сохранить игру', 'enabled')
+        if state == 'true': return True
+        if state == 'not-found': key(view, 0x09); time.sleep(.5)
+        else: time.sleep(.25)
+    return False
+
+
 def capture(process, path, popup=False):
     """Picture of this editor window only, by process id; never the desktop. The MonoGame map stays blank in it, panels are the point."""
     gdi = ctypes.windll.gdi32
