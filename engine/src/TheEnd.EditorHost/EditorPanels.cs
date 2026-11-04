@@ -353,6 +353,23 @@ public sealed class ProjectPanel : ContentControl
                     v.Children.Add(Ui.Label(character.Name)); v.Children.Add(look);
                 }
             }
+            if (session.Library.Rig is { } rig && p.Items.Any(i => i.Kind is "weapon" or "armor"))
+            {
+                var gear = new GroupBox { Header = "Вид предметов на персонаже" }; var g = new StackPanel(); gear.Content = g; stack.Children.Add(gear);
+                foreach (var item in p.Items.Where(i => i.Kind is "weapon" or "armor"))
+                {
+                    var slots = item.Kind == "weapon" ? new[] { "token_main", "token_off" } : ["token_torso", "token_headgear"];
+                    var modules = rig.Modules.Values.Where(m => slots.Contains(m.Slot) && m.Local is not null).OrderBy(m => m.Slot).ThenBy(m => m.Name).ToList();
+                    var names = new List<string> { "Как у внешности персонажа" }; names.AddRange(modules.Select(m => m.Name));
+                    var view = new ComboBox { ItemsSource = names, SelectedIndex = modules.FindIndex(m => m.Id == item.VisualModuleId) + 1 };
+                    view.SelectionChanged += (_, _) =>
+                    {
+                        var chosen = view.SelectedIndex > 0 ? modules[view.SelectedIndex - 1].Id : null;
+                        if (chosen != item.VisualModuleId) session.Apply([EditorSession.Op("item.upsert") with { Item = item with { VisualModuleId = chosen } }], $"Вид «{item.Name}» изменён.");
+                    };
+                    g.Children.Add(Ui.Label(item.Name)); g.Children.Add(view);
+                }
+            }
             var law = new GroupBox { Header = "Закон мира: размеры и коллизии" }; var l = new StackPanel(); law.Content = l; stack.Children.Add(law);
             var result = Ui.Label("1 м = 100 ед. Composer, чиби 2.22 м. Коллайдер у основания картинки.", true, 11); l.Children.Add(result);
             l.Children.Add(Ui.Row(

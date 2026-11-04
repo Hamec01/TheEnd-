@@ -38,6 +38,11 @@ public sealed class ComposerPackLibrary(string root)
         lock (gate) { _ = Load(); return characters; }
     }
     private IReadOnlyList<(string MotionSet, string Name)> characters = [];
+    private ChibiRig? rig;
+    /// <summary>The modular chibi pack, when Composer has exported one.</summary>
+    public ChibiRig? Rig { get { lock (gate) { _ = Load(); return rig; } } }
+    /// <summary>File of the modular pack, by its path relative to the pack root.</summary>
+    public string RigFilePath(string path) => Path.Combine(Root, path.Replace('/', Path.DirectorySeparatorChar));
     /// <summary>What a published project needs on screen: its motion sets and skill effects. Rules never read these.</summary>
     public static IEnumerable<string> VisualEntryIds(ProjectDocument project) =>
         project.Characters.Where(c => c.MotionSet is not null).SelectMany(c => ChibiMotions.Select(clip => MotionEntryId(c.MotionSet!, clip)))
@@ -109,10 +114,20 @@ public sealed class ComposerPackLibrary(string root)
             }
             catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
             { diagnostics.Add(new() { Code = "library.pack_invalid", Path = CharactersPack, Message = "Манифест пака не прочитан: " + error.Message }); }
+        rig = null;
+        var rigManifest = Path.Combine(Root, ChibiRig.PackFolder, "manifest.json");
+        if (File.Exists(rigManifest))
+            try
+            {
+                rig = ChibiRig.Load(path => { var file = RigFilePath(path); return File.Exists(file) ? File.ReadAllText(file) : null; });
+                exported.AddRange(rig.Looks.Values.Select(look => (ChibiRig.LookPrefix + look.Id, look.Name)));
+            }
+            catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or InvalidDataException or IOException)
+            { diagnostics.Add(new() { Code = "library.pack_invalid", Path = ChibiRig.PackFolder, Message = "Пак чиби не прочитан: " + error.Message }); }
         characters = exported;
         if (Directory.Exists(Root))
             foreach (var folder in Directory.GetDirectories(Root).Select(Path.GetFileName).OfType<string>().Order(StringComparer.Ordinal))
-                if (folder is not ("chibi-tokens-v1" or CharactersPack) && Readers.All(reader => reader.Pack != folder))
+                if (folder is not ("chibi-tokens-v1" or CharactersPack or ChibiRig.PackFolder) && Readers.All(reader => reader.Pack != folder))
                     diagnostics.Add(new() { Code = "library.pack_not_connected", Path = folder, Message = $"Пак «{folder}» не подключён к библиотеке." });
         var unique = new Dictionary<string, LibrarySource>(StringComparer.Ordinal);
         foreach (var source in sources) unique.TryAdd(source.Entry.Id, Lawful(source));

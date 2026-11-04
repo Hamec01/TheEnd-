@@ -1,5 +1,6 @@
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
 
 namespace TheEnd.Runtime.Foundation;
 
@@ -80,7 +81,38 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         }
         return result;
     }
-    public static string PackageHash(ProjectDocument project, IReadOnlyList<PackageVisual>? visuals = null)
+    /// <summary>Modular chibi files the project shows. Every look shares them, however many characters use it.</summary>
+    private List<(PackageRigFile File, string Source)> CollectRigFiles(ProjectDocument project)
+    {
+        var result = new List<(PackageRigFile, string)>();
+        if (library?.Rig is not { } rig) return result;
+        var looks = project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().Distinct(StringComparer.Ordinal).ToList();
+        if (looks.Count == 0) return result;
+        foreach (var path in rig.FilesFor(looks, project.Items.Select(i => i.VisualModuleId).OfType<string>()))
+        {
+            var source = library.RigFilePath(path);
+            if (!File.Exists(source)) continue;
+            string hash;
+            using (var stream = File.OpenRead(source)) hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(stream));
+            result.Add((new PackageRigFile { Path = path, Asset = new() { Id = "rig-" + hash[..16], Uri = "assets/" + hash + Path.GetExtension(source).ToLowerInvariant(), Sha256 = hash,
+                MediaType = source.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? "image/png" : "application/json" } }, source));
+        }
+        return result;
+    }
+    /// <summary>A file of the modular pack for this package. Packages from before modular chibi read the library instead.</summary>
+    public string? RigFile(ContentPackage package, string path)
+    {
+        if (package.RigFiles.FirstOrDefault(f => f.Path == path) is { } packaged) return VisualFile(packaged.Asset);
+        if (package.RigFiles.Count > 0 || library is null) return null;
+        var file = library.RigFilePath(path);
+        return File.Exists(file) ? file : null;
+    }
+    public ChibiRig? LoadRig(ContentPackage package)
+    {
+        if (package.RigFiles.Count == 0 && library?.Rig is null) return null;
+        return ChibiRig.Load(path => RigFile(package, path) is { } file ? File.ReadAllText(file) : null);
+    }
+    public static string PackageHash(ProjectDocument project, IReadOnlyList<PackageVisual>? visuals = null, IReadOnlyList<PackageRigFile>? rigFiles = null)
     {
         var node = System.Text.Json.Nodes.JsonNode.Parse(ContractJson.Write(project))!.AsObject();
         // Additive optional scene data must not invalidate packages created before placements existed.
@@ -102,7 +134,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         // The prefix is frozen, not GameVersions.Rules: published packages must keep verifying.
         // Without visuals the hash is what it always was, so older packages keep verifying.
         var visualsPart = visuals is { Count: > 0 } ? "\n" + string.Join("\n", visuals.Select(ContractJson.Write<PackageVisual>)) : "";
-        return ContractJson.Hash("foundation-1\n" + node.ToJsonString(ContractJson.Options) + visualsPart);
+        var rigPart = rigFiles is { Count: > 0 } ? "\n" + string.Join("\n", rigFiles.Select(ContractJson.Write<PackageRigFile>)) : "";
+        return ContractJson.Hash("foundation-1\n" + node.ToJsonString(ContractJson.Options) + visualsPart + rigPart);
     }
     public ContentPackage Publish(string projectId, long expectedRevision)
     {
@@ -118,8 +151,9 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
                 if (placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth)
                     throw new InvalidDataException($"placements[{placement.Id}]: объект за границами карты. Draft сохранён; переместите объект перед публикацией.");
             var visuals = CollectVisuals(p);
-            var hash = PackageHash(p, visuals.Select(v => v.Visual).ToList());
-            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = GameVersions.Rules, Project = p, Visuals = visuals.Select(v => v.Visual).ToList() };
+            var rigFiles = CollectRigFiles(p);
+            var hash = PackageHash(p, visuals.Select(v => v.Visual).ToList(), rigFiles.Select(f => f.File).ToList());
+            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = GameVersions.Rules, Project = p, Visuals = visuals.Select(v => v.Visual).ToList(), RigFiles = rigFiles.Select(f => f.File).ToList() };
             var directory = PackageDirectory(package.Id);
             var path = Path.Combine(directory, "package.json");
             // Identical publishes reuse the immutable package: nothing is read or copied again.
@@ -130,6 +164,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
                 StoreBlob(image, visual.Image);
                 if (clip is not null) StoreBlob(clip, visual.Clip!);
             }
+            foreach (var (file, source) in rigFiles) StoreBlob(source, file.Asset);
             lock (gate)
             {
                 Directory.CreateDirectory(directory);
@@ -144,7 +179,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         {
             var package = ContractJson.Read<ContentPackage>(File.ReadAllText(Path.Combine(PackageDirectory(id), "package.json")));
             ProjectRepository.Validate(package.Project);
-            if (package.Id != id || package.Hash != PackageHash(package.Project, package.Visuals) || id != "package-" + package.Hash)
+            if (package.Id != id || package.Hash != PackageHash(package.Project, package.Visuals, package.RigFiles) || id != "package-" + package.Hash)
                 throw new InvalidDataException("Пакет повреждён или несовместим.");
             // Blobs are verified when written; loading only checks presence instead of re-hashing every asset.
             foreach (var asset in package.Project.Assets) _ = AssetPath(id, asset);

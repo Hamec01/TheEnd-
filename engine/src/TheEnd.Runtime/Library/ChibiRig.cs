@@ -1,0 +1,199 @@
+using System.Text.Json;
+
+namespace TheEnd.Runtime.Library;
+
+public sealed record RigModule(string Id, string Atlas, int[] Rect, bool Mirror, string Slot, string Bone, string Name, string Category, string? WeaponClip, bool TwoHanded, bool Head, double[]? Local, double[] Size);
+public sealed record RigBody(string Atlas, int[] Rect, string Bone, double[] Local, double[] Size);
+public sealed record RigLook(string Id, string Name, string Age, int Skin, IReadOnlyDictionary<string, string> Slots, string Sheet, IReadOnlyDictionary<string, int[]> Heads);
+public sealed record RigClip(string Name, string Label, double Fps, double DurationMs, bool Loops, IReadOnlyList<IReadOnlyDictionary<string, double[]>> Frames, IReadOnlyList<string> Faces, IReadOnlyDictionary<string, IReadOnlyList<(double TimeMs, string Slot)>> Depth);
+/// <summary>A quad in Composer units, feet at the origin: a..f map its local (0..Width, 0..Height) to the character's space.</summary>
+public readonly record struct RigQuad(string Module, string Texture, int SourceX, int SourceY, int SourceWidth, int SourceHeight, bool Mirror, double A, double B, double C, double D, double E, double F, double Width, double Height);
+/// <summary>What a sprite batch needs: top-left corner, rotation and per-pixel scale, in Composer units.</summary>
+public readonly record struct RigSprite(double X, double Y, double Rotation, double ScaleX, double ScaleY, bool FlipHorizontally);
+
+/// <summary>
+/// Assembles a chibi from the modular Composer pack: bone poses, shared atlases and per-look head sheets. Pure data: no drawing, so swapping
+/// a sword or clothes is only another slot value, and any number of characters can share one look. Rules never read this.
+/// </summary>
+public sealed class ChibiRig
+{
+    public const string PackFolder = "chibi-rig-v1";
+    public const string LookPrefix = "look:";
+    /// <summary>Order of depth slots, as Composer's limbDepth.ts.</summary>
+    private static readonly Dictionary<string, int> DepthSlots = new(StringComparer.Ordinal)
+    {
+        ["FAR_BACK"] = 0, ["FAR_LIMB"] = 10, ["BODY_BACK"] = 20, ["BODY"] = 30, ["CROSS_BODY"] = 40, ["NEAR_LIMB"] = 50, ["BODY_FRONT"] = 55, ["HAND_FRONT"] = 60, ["EQUIPMENT_FRONT"] = 70
+    };
+    private const double BodyOrder = -900, HeadOrder = -790;
+    private readonly Func<string, string?> readText;
+    private readonly string folder;
+    private readonly Dictionary<string, Dictionary<string, RigClip>> ages = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> ageFiles = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, double> slotOrder = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (string File, int Width, int Height)> atlases = new(StringComparer.Ordinal);
+    private readonly double[] headRect;
+    private readonly List<RigBody> bodies = [];
+    public IReadOnlyDictionary<string, RigModule> Modules { get; }
+    public IReadOnlyDictionary<string, RigLook> Looks { get; }
+
+    private ChibiRig(JsonElement root, Func<string, string?> readText, string folder)
+    {
+        this.readText = readText; this.folder = folder;
+        if (root.GetProperty("format").GetString() != "theend-chibi-rig" || root.GetProperty("version").GetInt32() != 1) throw new InvalidDataException("Неизвестный формат пака чиби.");
+        headRect = Numbers(root.GetProperty("headRect"));
+        foreach (var slot in root.GetProperty("slotOrder").EnumerateObject()) slotOrder[slot.Name] = slot.Value.GetDouble();
+        foreach (var atlas in root.GetProperty("atlases").EnumerateObject())
+            atlases[atlas.Name] = (Normalize(atlas.Value.GetProperty("file").GetString()!), atlas.Value.GetProperty("width").GetInt32(), atlas.Value.GetProperty("height").GetInt32());
+        foreach (var age in root.GetProperty("ages").EnumerateObject()) ageFiles[age.Name] = age.Value.GetString()!;
+        foreach (var body in root.GetProperty("bodies").EnumerateArray())
+            bodies.Add(new(body.GetProperty("atlas").GetString()!, Ints(body.GetProperty("rect")), body.GetProperty("bone").GetString()!, Numbers(body.GetProperty("local")), Numbers(body.GetProperty("size"))));
+        var modules = new Dictionary<string, RigModule>(StringComparer.Ordinal);
+        foreach (var item in root.GetProperty("modules").EnumerateObject())
+        {
+            var m = item.Value;
+            modules[item.Name] = new(item.Name, m.GetProperty("atlas").GetString()!, Ints(m.GetProperty("rect")), m.TryGetProperty("mirror", out var mirror) && mirror.GetBoolean(), m.GetProperty("slot").GetString()!, m.GetProperty("bone").GetString()!,
+                m.GetProperty("name").GetString()!, m.GetProperty("category").GetString()!, m.TryGetProperty("weaponClip", out var clip) ? clip.GetString() : null,
+                m.TryGetProperty("twoHanded", out var two) && two.GetBoolean(), m.TryGetProperty("head", out var head) && head.GetBoolean(),
+                m.GetProperty("local").ValueKind == JsonValueKind.Array ? Numbers(m.GetProperty("local")) : null, Numbers(m.GetProperty("size")));
+        }
+        Modules = modules;
+        var looks = new Dictionary<string, RigLook>(StringComparer.Ordinal);
+        foreach (var look in root.GetProperty("looks").EnumerateArray())
+        {
+            var id = look.GetProperty("id").GetString()!;
+            looks[id] = new(id, look.GetProperty("name").GetString()!, look.GetProperty("age").GetString()!, look.GetProperty("skin").GetInt32(),
+                look.GetProperty("slots").EnumerateObject().ToDictionary(s => s.Name, s => s.Value.GetString()!, StringComparer.Ordinal),
+                Normalize(look.GetProperty("sheet").GetString()!), look.GetProperty("heads").EnumerateObject().ToDictionary(h => h.Name, h => Ints(h.Value), StringComparer.Ordinal));
+        }
+        Looks = looks;
+    }
+
+    /// <summary>Paths are relative to the pack root, e.g. "chibi-rig-v1/manifest.json": the caller decides whether that is a folder or a published package.</summary>
+    public static ChibiRig Load(Func<string, string?> readText, string folder = PackFolder)
+    {
+        var text = readText(Join(folder, "manifest.json")) ?? throw new FileNotFoundException("Нет манифеста пака чиби.");
+        using var document = JsonDocument.Parse(text);
+        return new(document.RootElement, readText, folder);
+    }
+    private static string Join(string folder, string file) => folder.Length == 0 ? file : folder + "/" + file;
+    private string Normalize(string file) => file.StartsWith("../", StringComparison.Ordinal) ? file[3..] : Join(folder, file);
+    private static double[] Numbers(JsonElement array) => array.EnumerateArray().Select(n => n.GetDouble()).ToArray();
+    private static int[] Ints(JsonElement array) => array.EnumerateArray().Select(n => n.GetInt32()).ToArray();
+
+    public static string? LookOf(string? motionSet) => motionSet is not null && motionSet.StartsWith(LookPrefix, StringComparison.Ordinal) ? motionSet[LookPrefix.Length..] : null;
+
+    /// <summary>Every file a look and the given extra modules need on screen, for a published package.</summary>
+    public IEnumerable<string> FilesFor(IEnumerable<string> lookIds, IEnumerable<string> extraModules)
+    {
+        var files = new SortedSet<string>(StringComparer.Ordinal) { Join(folder, "manifest.json") };
+        foreach (var id in lookIds)
+        {
+            if (!Looks.TryGetValue(id, out var look)) continue;
+            files.Add(look.Sheet);
+            files.Add(Join(folder, ageFiles[look.Age]));
+            files.Add(atlases[bodies[look.Skin].Atlas].File);
+            foreach (var moduleId in look.Slots.Values) if (Modules.TryGetValue(moduleId, out var module) && !module.Head) files.Add(atlases[module.Atlas].File);
+        }
+        foreach (var moduleId in extraModules) if (Modules.TryGetValue(moduleId, out var module)) files.Add(atlases[module.Atlas].File);
+        return files;
+    }
+
+    public RigClip? Clip(string age, string name)
+    {
+        if (!ages.TryGetValue(age, out var clips))
+        {
+            clips = new(StringComparer.Ordinal);
+            if (ageFiles.TryGetValue(age, out var file) && readText(Join(folder, file)) is { } text)
+            {
+                using var document = JsonDocument.Parse(text);
+                foreach (var clip in document.RootElement.EnumerateObject()) clips[clip.Name] = ReadClip(clip.Name, clip.Value);
+            }
+            ages[age] = clips;
+        }
+        return clips.GetValueOrDefault(name);
+    }
+    private static RigClip ReadClip(string name, JsonElement c) => new(name, c.GetProperty("label").GetString() ?? name, c.GetProperty("fps").GetDouble(), c.GetProperty("durationMs").GetDouble(), c.GetProperty("loops").GetBoolean(),
+        c.GetProperty("frames").EnumerateArray().Select(IReadOnlyDictionary<string, double[]> (f) => f.EnumerateObject().ToDictionary(b => b.Name, b => Numbers(b.Value), StringComparer.Ordinal)).ToList(),
+        c.GetProperty("faces").EnumerateArray().Select(f => f.GetString()!).ToList(),
+        c.GetProperty("depth").EnumerateObject().ToDictionary(d => d.Name, IReadOnlyList<(double TimeMs, string Slot)> (d) => d.Value.EnumerateArray().Select(k => (k[0].GetDouble(), k[1].GetString()!)).ToList(), StringComparer.Ordinal));
+
+    public static int FrameAt(RigClip clip, double timeMs)
+    {
+        var frame = (int)Math.Floor(timeMs * clip.Fps / 1000);
+        return clip.Loops ? frame % clip.Frames.Count : Math.Min(frame, clip.Frames.Count - 1);
+    }
+
+    /// <summary>The attack clip of a weapon when the pack has one for this age.</summary>
+    public string AttackClip(string age, string? mainModule, string fallback) =>
+        mainModule is not null && Modules.TryGetValue(mainModule, out var module) && module.WeaponClip is { } clip && Clip(age, clip) is not null ? clip : fallback;
+
+    /// <summary>
+    /// The quads of one frame, back to front. Overrides replace a slot's module; null empties the slot. A head for a hat the look has no cell for
+    /// falls back to the bare head with the hat on top, so equipping anything works, slightly less exactly.
+    /// </summary>
+    public List<RigQuad> Compose(string lookId, IReadOnlyDictionary<string, string?>? overrides, RigClip clip, int frame)
+    {
+        var look = Looks[lookId];
+        var pose = clip.Frames[frame];
+        string? Equipped(string slot) => overrides is not null && overrides.TryGetValue(slot, out var value) ? value : look.Slots.GetValueOrDefault(slot);
+        var timeMs = frame * 1000 / clip.Fps;
+        var rows = new List<(int Depth, int Segment, double Order, RigQuad Quad)>(8);
+        void Add(string slot, int defaultDepth, RigQuad quad, double order)
+        {
+            var (depth, segment) = (defaultDepth, 0);
+            if (clip.Depth.TryGetValue(slot, out var keys))
+            {
+                var found = false; var chosen = "";
+                foreach (var (time, name) in keys) if (time <= timeMs) { chosen = name; found = true; }
+                if (found) { depth = DepthSlots[chosen]; segment = -1; }
+            }
+            rows.Add((depth, segment, order, quad));
+        }
+        RigQuad Placed(string id, string bone, double[] local, string texture, int[] rect, bool mirror, double width, double height)
+        {
+            var m = pose[bone];
+            return new(id, texture, rect[0], rect[1], rect[2], rect[3], mirror,
+                m[0] * local[0] + m[2] * local[1], m[1] * local[0] + m[3] * local[1], m[0] * local[2] + m[2] * local[3], m[1] * local[2] + m[3] * local[3],
+                m[0] * local[4] + m[2] * local[5] + m[4], m[1] * local[4] + m[3] * local[5] + m[5], width, height);
+        }
+        var main = Equipped("token_main");
+        var hat = Equipped("token_headgear");
+        foreach (var slot in slotOrder.Keys)
+        {
+            if (Equipped(slot) is not { } id || !Modules.TryGetValue(id, out var module) || module.Local is null || module.Head) continue;
+            if (slot == "token_off" && main is not null && Modules.TryGetValue(main, out var held) && held.TwoHanded) continue;
+            if (slot == "token_projectile" && main != "weapons_0") continue;
+            Add(slot, DepthSlots["BODY"], Placed(id, module.Bone, module.Local, atlases[module.Atlas].File, module.Rect, module.Mirror, module.Size[0], module.Size[1]), slotOrder[slot]);
+        }
+        if (Equipped("token_torso") is null)
+        {
+            var body = bodies[look.Skin];
+            Add("", DepthSlots["BODY"], Placed("body", body.Bone, body.Local, atlases[body.Atlas].File, body.Rect, false, body.Size[0], body.Size[1]), BodyOrder);
+        }
+        var face = frame < clip.Faces.Count ? clip.Faces[frame] : "neutral";
+        var baked = look.Heads.TryGetValue((hat ?? "") + "/" + face, out var cell);
+        if (!baked) cell = look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral");
+        if (cell is not null)
+            Add("", DepthSlots["BODY_FRONT"], Placed("head", "head", [1, 0, 0, 1, headRect[0], headRect[1]], look.Sheet, cell, false, headRect[2], headRect[3]), HeadOrder);
+        if (!baked && hat is not null && Modules.TryGetValue(hat, out var loose) && loose.Local is not null)
+            Add("", DepthSlots["BODY_FRONT"], Placed(hat, loose.Bone, loose.Local, atlases[loose.Atlas].File, loose.Rect, loose.Mirror, loose.Size[0], loose.Size[1]), slotOrder["token_headgear"]);
+        return rows.OrderBy(r => r.Depth).ThenBy(r => r.Segment).ThenBy(r => r.Order).Select(r => r.Quad).ToList();
+    }
+
+    /// <summary>
+    /// A sprite batch cannot draw reflected geometry, so reflection becomes a texture flip around the quad's far edge. Drawing left mirrors the whole
+    /// character around its feet. Shear cannot be drawn and is dropped: at most 5.5 degrees in one child clip of the pack.
+    /// </summary>
+    public static RigSprite ToSprite(in RigQuad quad, bool left)
+    {
+        var (a, b, c, d, e, f) = (quad.A, quad.B, quad.C, quad.D, quad.E, quad.F);
+        if (left) { a = -a; c = -c; e = -e; }
+        var flip = quad.Mirror;
+        if (a * d - b * c < 0)
+        {
+            e += a * quad.Width; f += b * quad.Width;
+            a = -a; b = -b; flip = !flip;
+        }
+        return new(e, f, Math.Atan2(b, a), Math.Sqrt(a * a + b * b) * quad.Width / quad.SourceWidth, Math.Sqrt(c * c + d * d) * quad.Height / quad.SourceHeight, flip);
+    }
+}

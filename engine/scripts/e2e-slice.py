@@ -1,6 +1,6 @@
 """End-to-end slice against a running editor: library -> world -> Undo -> Publish -> Play -> Save/Load -> quest and arena.
 Run it through engine/run-e2e-slice.ps1, which starts the editor on an isolated projects folder. Exit 1 on any failure."""
-import ctypes, ctypes.wintypes, importlib.util, json, subprocess, sys, time, urllib.request, uuid
+import ctypes, ctypes.wintypes, importlib.util, json, math, subprocess, sys, time, urllib.request, uuid
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -135,15 +135,18 @@ def command(kind):
 expect(command('editor.undo') and len(world.p['placements']) == placed - 1, 'undo removes the last placement')
 expect(command('editor.redo') and len(world.p['placements']) == placed, 'redo restores it')
 
-# Composer characters when exported: the hero and the enemies get a face in Play and in the package.
-looks = {e['id'] for e in index['entries']}
-if 'chibi_ranger_idle' in looks and 'chibi_viking_idle' in looks:
-    world.edit(*[arena.op('character.upsert', character={**c, 'motionSet': 'chibi:ranger' if c['role'] == 'player' else 'chibi:viking'}) for c in world.p['characters'] if c.get('motionSet')])
+# Characters assembled from the modular Composer pack: looks shared by everyone, gear that shows on the character.
+if not NO_COMPOSER:
+    gear = {'item_training_sword': 'weapons_2', 'item_arena_blade': 'axes_fantasy_0', 'item_leather_jerkin': 'clothes_5'}
+    world.edit(*[arena.op('character.upsert', character={**c, 'motionSet': 'look:ranger' if c['role'] == 'player' else 'look:viking'}) for c in world.p['characters'] if c.get('motionSet')],
+               *[arena.op('item.upsert', item={**i, 'visualModuleId': gear[i['id']]}) for i in world.p['items'] if i['id'] in gear],
+               arena.op('gameplay.set', gameplay={**world.p['gameplay'], 'startingItemIds': [*world.p['gameplay']['startingItemIds'], 'item_arena_blade', 'item_leather_jerkin']}))
 
 publish =f"/api/foundation/projects/{pid}/publish?revision={world.p['revision']}"
 package = call('POST', publish, {})
-if 'chibi_ranger_idle' in looks:
-    expect(any(v['entryId'] == 'chibi_ranger_idle' for v in package['visuals']) and any(v['entryId'] == 'chibi_viking_idle' for v in package['visuals']), 'package carries the Composer characters')
+if not NO_COMPOSER:
+    paths = {f['path'] for f in package['rigFiles']}
+    expect({'chibi-rig-v1/manifest.json', 'chibi-rig-v1/looks/ranger.png', 'chibi-rig-v1/looks/viking.png', 'chibi-rig-v1/animations-adult.json', 'chibi-tokens-v1/axes_fantasy.png'} <= paths, f'package carries the modular chibi: {len(paths)} files')
 expect(call('POST', publish, {})['hash'] == package['hash'], 'second publish returns the same package')
 
 sid = call('POST', f"/api/foundation/packages/{package['id']}/play", {})['session']['id']
@@ -156,6 +159,19 @@ metrics = json.loads(raw('/api/host/metrics'))
 expect(metrics['error'] is None and metrics['sprites'] > 0, f"viewport draws {metrics['sprites']} sprites, frame CPU p50 {metrics['cpuP50Ms']:.2f} / p95 {metrics['cpuP95Ms']:.2f} / p99 {metrics['cpuP99Ms']:.2f} ms")
 frame = raw('/api/host/screenshot'); (OUT / 'e2e-play.png').write_bytes(frame)
 expect(len(frame) > 1000, 'viewport frame captured')
+if not NO_COMPOSER:
+    def wear(kind, item, name):
+        call('POST', f'/api/foundation/sessions/{sid}/input', {'type': kind, 'itemId': item})
+        time.sleep(.6)
+        (OUT / f'e2e-{name}.png').write_bytes(raw('/api/host/screenshot'))
+        return snap()['world']
+    expect(wear('equip', 'item_arena_blade', 'axe')['equippedWeaponId'] == 'item_arena_blade', 'another weapon equipped in Play')
+    # The starting armor is equipped automatically, so the visible change is taking it off and putting it back.
+    expect(wear('unequip', 'item_leather_jerkin', 'no-armor').get('equippedArmorId') is None, 'clothes taken off in Play')
+    expect(wear('equip', 'item_leather_jerkin', 'clothes')['equippedArmorId'] == 'item_leather_jerkin', 'clothes equipped in Play')
+    expect(wear('unequip', 'item_arena_blade', 'unarmed').get('equippedWeaponId') is None, 'weapon taken off in Play')
+    position = snap()['world']['actors'][0]
+    expect(json.loads(raw('/api/host/metrics'))['error'] is None and abs(position['x'] - snap()['world']['actors'][0]['x']) < 1e-6, 'gear changes leave the viewport healthy and the hero in place')
 
 call('POST', f'/api/foundation/sessions/{sid}/input', {'type': 'moveTo', 'x': 40, 'z': 40})
 time.sleep(1)
@@ -178,6 +194,29 @@ call('POST', f"/api/foundation/sessions/{rebased['id']}/stop", {})
 result = arena.bot(world)
 expect(any('Победа на арене' in e['text'] for e in result['log']), 'bot wins the arena')
 expect([q['status'] for q in result['quests']] == ['completed'], 'bot completes the quest')
+
+# Crowd of assembled chibi on screen: frame cost of the real drawing. A measurement, not a pass mark.
+if not NO_COMPOSER:
+    for count in (50, 250):
+        crowd = arena.World(f'Толпа {count}', 200, 200)
+        hero = {'id': 'crowd_hero', 'name': 'Герой', 'role': 'player', 'maxHp': 100000, 'armor': 0, 'moveSpeed': 5, 'aggroRadius': 0, 'rewardGold': 0, 'rewardXp': 0, 'motionSet': 'look:ranger',
+                'attack': {'damage': 1, 'range': 1.2, 'arcDegrees': 90, 'windupMs': 200, 'activeMs': 100, 'recoveryMs': 400}}
+        villager = {**hero, 'id': 'crowd_villager', 'name': 'Крестьянин', 'role': 'neutral', 'motionSet': 'look:citizen'}
+        bandit = {**hero, 'id': 'crowd_bandit', 'name': 'Разбойник', 'role': 'hostile', 'aggroRadius': 40, 'moveSpeed': 2, 'motionSet': 'look:viking'}
+        crowd.edit(arena.op('character.upsert', character=hero), arena.op('character.upsert', character=villager), arena.op('character.upsert', character=bandit),
+                   arena.op('gameplay.set', gameplay={'playerCharacterId': 'crowd_hero', 'startingGold': 0, 'startingItemIds': []}))
+        art = call('POST', f"/api/foundation/projects/{crowd.p['id']}/marker-asset?kind=npc", {})
+        crowd.edit(arena.op('object.place', placement={'id': 'spawn', 'assetId': art['id'], 'spaceId': 'world-main', 'x': 100, 'z': 100, 'width': 1, 'height': 1, 'rotation': 0, 'kind': 'spawn'}),
+                   *[arena.op('object.place', placement={'id': f'npc-{i}', 'assetId': art['id'], 'spaceId': 'world-main', 'x': 100 + math.cos(i * 2.4) * (1.2 + math.sqrt(i) * .45), 'z': 100 + math.sin(i * 2.4) * (1.2 + math.sqrt(i) * .45),
+                       'width': 1, 'height': 1, 'rotation': 0, 'kind': 'npc', 'overrides': {'links': {'definitionId': 'crowd_bandit' if i % 2 else 'crowd_villager'}}}) for i in range(count)])
+        built = call('POST', f"/api/foundation/projects/{crowd.p['id']}/publish?revision={crowd.p['revision']}", {})
+        session = call('POST', f"/api/foundation/packages/{built['id']}/play", {})['session']['id']
+        urllib.request.urlopen(urllib.request.Request(f'{BASE}/api/host/play?sessionId={session}', data=b'', method='POST'), timeout=30).read()
+        time.sleep(14)
+        m = json.loads(raw('/api/host/metrics'))
+        print(f"INFO crowd of {count} assembled chibi on screen: frame CPU p50 {m['cpuP50Ms']:.2f} / p95 {m['cpuP95Ms']:.2f} / p99 {m['cpuP99Ms']:.2f} ms, {m['drawCalls']} draw calls")
+        (OUT / f'e2e-crowd-{count}.png').write_bytes(raw('/api/host/screenshot'))
+        call('POST', f'/api/foundation/sessions/{session}/stop', {})
 
 print(f'{len(failures)} failures' if failures else 'End-to-end slice passed.')
 sys.exit(1 if failures else 0)

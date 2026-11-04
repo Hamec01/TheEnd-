@@ -31,6 +31,7 @@ public sealed partial class NativeViewport
         return left;
     }
     private PlayAttachment? play;
+    private GameWorldState? playWorld;
     private double playViewMeters = 18;
     private XPoint mouse;
     private int? aimingSlot;
@@ -60,6 +61,7 @@ public sealed partial class NativeViewport
         try { world = attachment.Sessions.Frame(attachment.SessionId); }
         catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
         if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
+        playWorld = world;
         var hero = world.Actors[0];
         var camera = PlayCamera(width, height, hero);
         var px = (float)(1 / camera.M11);
@@ -107,7 +109,8 @@ public sealed partial class NativeViewport
         var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
         var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
         var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
-        if (character?.MotionSet is not null && DrawMotion(actor, character, project, position)) height = 2.1f;
+        if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && DrawRig(lookId, actor, character, project, position)) height = 2.3f;
+        else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
         {
             var pivot = new XPoint((float)(placementSprite?.PivotX ?? .5), (float)(placementSprite?.PivotY ?? .92));
@@ -134,20 +137,25 @@ public sealed partial class NativeViewport
 
     private readonly Dictionary<string, (string Clip, DateTime Started, double Hp, DateTime HitAt)> motionState = [];
     /// <summary>Composer motion sheet chosen by C# state: idle / walk / attack / skill / hit / death.</summary>
-    private bool DrawMotion(ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
+    private (string Clip, DateTime Started) ChooseClip(ActorState actor, CharacterDefinition character, ProjectDocument project, DateTime now, string attackClip)
     {
-        var now = DateTime.UtcNow;
         var previous = motionState.TryGetValue(actor.Id, out var known) ? known : (Clip: "", Started: now, Hp: actor.Hp, HitAt: DateTime.MinValue);
         var hitAt = actor.Hp < previous.Hp - .01 ? now : previous.HitAt;
         var skillShape = actor.CastSkillId is { } skill ? project.Skills.FirstOrDefault(x => x.Id == skill)?.Shape : null;
         var clip = actor.Action == "dead" ? "death"
-            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { "area" => "rally_shout", "cone" or "dash" => "slash_combo", null => "sword_attack", _ => "sword_attack" }
+            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { "area" => "rally_shout", "cone" or "dash" => "slash_combo", _ => attackClip }
             : (now - hitAt).TotalSeconds < .35 ? "hit"
             : actor.Moving ? character.MoveSpeed >= 4.5 ? "run" : "walk" : "idle";
         // Attacks restart with every new action ID so each swing plays from its first frame.
-        var key = clip + (clip is "sword_attack" or "slash_combo" or "rally_shout" ? ":" + actor.ActionId : "");
+        var key = clip + (actor.Action is "windup" or "active" or "recovery" ? ":" + actor.ActionId : "");
         var started = previous.Clip == key ? previous.Started : now;
         motionState[actor.Id] = (key, started, actor.Hp, hitAt);
+        return (clip, started);
+    }
+    private bool DrawMotion(ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
+    {
+        var now = DateTime.UtcNow;
+        var (clip, started) = ChooseClip(actor, character, project, now, "sword_attack");
         // A clip still loading falls back to idle instead of flashing the placeholder token.
         var set = character.MotionSet!; var wanted = ComposerPackLibrary.MotionEntryId(set, clip);
         if ((LibraryTexture(wanted) ?? LibraryTexture(ComposerPackLibrary.MotionEntryId(set, "idle"))) is not { } sheet || !clipMeta.TryGetValue(VisualKey(sheet.Entry.Id), out var meta)) return false;

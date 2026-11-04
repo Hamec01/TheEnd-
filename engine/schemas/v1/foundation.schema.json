@@ -1164,6 +1164,13 @@
             "$ref": "#/$defs/PackageVisual"
           },
           "maxItems": 4096
+        },
+        "rigFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PackageRigFile"
+          },
+          "maxItems": 4096
         }
       }
     },
@@ -1703,6 +1710,12 @@
         "iconAssetId": {
           "type": "string",
           "maxLength": 100
+        },
+        "visualModuleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
         }
       }
     },
@@ -3432,6 +3445,25 @@
           "$ref": "#/$defs/AssetRef"
         },
         "clip": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      }
+    },
+    "PackageRigFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "asset"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^[a-zA-Z0-9_./-]+$"
+        },
+        "asset": {
           "$ref": "#/$defs/AssetRef"
         }
       }
