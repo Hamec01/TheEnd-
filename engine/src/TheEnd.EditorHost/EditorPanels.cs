@@ -237,6 +237,12 @@ public sealed class InspectorPanel : ContentControl
             stack.Children.Add(Ui.Label($"{kinds.Key} · {kinds.Count()}", true, 11));
         stack.Children.Add(Ui.Row(Ui.Button("Заблокировать все", () => session.SetSelectionLocked(true)), Ui.Button("Разблокировать все", () => session.SetSelectionLocked(false))));
         stack.Children.Add(Ui.Row(Ui.Button("Дублировать (Ctrl+D)", session.DuplicateSelected), Ui.Button("Удалить (Del)", session.DeleteSelected)));
+        stack.Children.Add(Ui.Label("Выровнять", false));
+        void Align(string edge) => session.ApplyToSelection(GroupEdits.Align(session.SelectedPlacements, edge), "Выровнено.");
+        stack.Children.Add(Ui.Row(Ui.Button("⇤ Лево", () => Align("left")), Ui.Button("↔ Центр X", () => Align("centerX")), Ui.Button("⇥ Право", () => Align("right"))));
+        stack.Children.Add(Ui.Row(Ui.Button("⇡ Верх", () => Align("top")), Ui.Button("↕ Центр Z", () => Align("centerZ")), Ui.Button("⇣ Низ", () => Align("bottom"))));
+        void Spread(string axis) => session.ApplyToSelection(GroupEdits.Distribute(session.SelectedPlacements, axis), "Распределено равномерно.");
+        stack.Children.Add(Ui.Row(Ui.Button("Распределить по X", () => Spread("x")), Ui.Button("Распределить по Z", () => Spread("z"))));
     }
     private static LibraryEntry? LawEntry(ProjectDocument project, WorldPlacement placement, PrefabComponents components) =>
         LawLookup?.Invoke(project, placement, components);
@@ -272,6 +278,18 @@ public sealed class ScenePanel : DockPanel
         search.TextChanged += (_, _) => Fill();
         session.ProjectChanged += Fill;
         session.SelectionChanged += ShowSelection;
+        // The keys that act on the selection work from this list too, not only from the map.
+        list.PreviewKeyDown += (_, e) =>
+        {
+            var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;
+            if (e.Key == Key.Delete) session.DeleteSelected();
+            else if (ctrl && e.Key == Key.D) session.DuplicateSelected();
+            else if (ctrl && e.Key == Key.C) session.CopySelection();
+            else if (ctrl && e.Key == Key.X) session.CutSelection();
+            else if (ctrl && e.Key == Key.V) session.Paste();
+            else return;
+            e.Handled = true;
+        };
         list.SelectionChanged += (_, e) =>
         {
             if (updating) return;

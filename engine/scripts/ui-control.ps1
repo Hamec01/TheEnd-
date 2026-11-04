@@ -1,6 +1,6 @@
 # Finds a control of the editor by process id through UI Automation; never touches the mouse, keyboard or other windows.
 # Usage: ui-control.ps1 -EditorPid <id> -Name <part of the text> -Do invoke|enabled|exists, or -Do set|select -Value <text> for a field or a list
-param([Parameter(Mandatory)][int]$EditorPid, [Parameter(Mandatory)][string]$Name, [ValidateSet('invoke', 'enabled', 'exists', 'set', 'get', 'select', 'add', 'focus')][string]$Do = 'invoke', [string]$Value)
+param([Parameter(Mandatory)][int]$EditorPid, [Parameter(Mandatory)][string]$Name, [ValidateSet('invoke', 'enabled', 'exists', 'set', 'get', 'select', 'add', 'focus', 'toggle')][string]$Do = 'invoke', [string]$Value)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $auto = [Windows.Automation.AutomationElement]
@@ -32,6 +32,7 @@ if (-not $button) {
     }
 }
 if (-not $button) { Write-Output 'not-found'; exit 3 }
+if ($Do -eq 'toggle') { $button.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle(); Write-Output 'ok'; exit 0 }
 if ($Do -eq 'focus') { $button.SetFocus(); Write-Output 'ok'; exit 0 }
 if ($Do -eq 'enabled') { Write-Output $button.Current.IsEnabled.ToString().ToLowerInvariant(); exit 0 }
 if ($Do -eq 'exists') { Write-Output 'true'; exit 0 }

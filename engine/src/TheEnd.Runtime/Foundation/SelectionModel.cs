@@ -87,6 +87,64 @@ public static class GroupEdits
     public static List<WorldPlacement> Duplicates(IEnumerable<WorldPlacement> selected, double offsetX, double offsetZ, Func<string> newId) =>
         [.. Editable(selected).Where(p => p.Kind != "spawn").Select(p => p with { Id = newId(), X = p.X + offsetX, Z = p.Z + offsetZ })];
 
+    /// <summary>The clipboard is plain text in the project's own format: no references into running code, so it can outlive the project it came from.</summary>
+    public static string Copy(IEnumerable<WorldPlacement> selected) => ContractJson.Write(Editable(selected).Where(p => p.Kind != "spawn").ToList());
+
+    /// <summary>
+    /// New objects from the clipboard, one offset for all so the geometry inside stays exact. With a target the middle of the set lands on it,
+    /// otherwise the set appears a step aside. What this project cannot draw stays out and is counted, instead of breaking the whole paste.
+    /// </summary>
+    public static (List<WorldPlacement> Placed, int Skipped) Paste(string clipboard, ProjectDocument project, (double X, double Z)? target, Func<string> newId)
+    {
+        var source = ContractJson.Read<List<WorldPlacement>>(clipboard);
+        var assets = project.Assets.Select(a => a.Id).ToHashSet(StringComparer.Ordinal); var prefabs = project.Prefabs.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var usable = source.Where(p => assets.Contains(p.AssetId) && (p.PrefabId is null || prefabs.Contains(p.PrefabId))).ToList();
+        if (usable.Count == 0) return ([], source.Count);
+        var space = project.Spaces[0];
+        var middle = (X: (usable.Min(p => p.X) + usable.Max(p => p.X)) / 2, Z: (usable.Min(p => p.Z) + usable.Max(p => p.Z)) / 2);
+        var (dx, dz) = target is { } at ? (at.X - middle.X, at.Z - middle.Z) : (1.0, 1.0);
+        (dx, dz) = ClampMove([.. usable.Select(p => (p.X, p.Z))], space.Width, space.Depth, dx, dz);
+        return ([.. usable.Select(p => p with { Id = newId(), SpaceId = space.Id, X = p.X + dx, Z = p.Z + dz })], source.Count - usable.Count);
+    }
+
+    /// <summary>The drawn rectangle: objects are anchored at the middle, characters at the feet. Rotation is left out, as a turned object has no clean edge to line up.</summary>
+    public static (double Left, double Right, double Top, double Bottom) Bounds(WorldPlacement p) =>
+        p.Kind is "npc" or "spawn" ? (p.X - p.Width / 2, p.X + p.Width / 2, p.Z - p.Height, p.Z) : (p.X - p.Width / 2, p.X + p.Width / 2, p.Z - p.Height / 2, p.Z + p.Height / 2);
+
+    /// <summary>Lines the set up inside its own bounds: "left", "centerX", "right", "top", "centerZ" or "bottom".</summary>
+    public static List<WorldPlacement> Align(IReadOnlyCollection<WorldPlacement> selected, string edge)
+    {
+        var items = Editable(selected);
+        if (items.Count < 2) return items;
+        var boxes = items.Select(Bounds).ToList();
+        var line = edge switch
+        {
+            "left" => boxes.Min(b => b.Left), "right" => boxes.Max(b => b.Right), "centerX" => (boxes.Min(b => b.Left) + boxes.Max(b => b.Right)) / 2,
+            "top" => boxes.Min(b => b.Top), "bottom" => boxes.Max(b => b.Bottom), "centerZ" => (boxes.Min(b => b.Top) + boxes.Max(b => b.Bottom)) / 2,
+            _ => throw new InvalidDataException("Неизвестное выравнивание.")
+        };
+        return [.. items.Select(p =>
+        {
+            var b = Bounds(p);
+            return edge switch
+            {
+                "left" => p with { X = p.X + line - b.Left }, "right" => p with { X = p.X + line - b.Right }, "centerX" => p with { X = p.X + line - (b.Left + b.Right) / 2 },
+                "top" => p with { Z = p.Z + line - b.Top }, "bottom" => p with { Z = p.Z + line - b.Bottom }, _ => p with { Z = p.Z + line - (b.Top + b.Bottom) / 2 }
+            };
+        })];
+    }
+
+    /// <summary>Equal distance between the middles along one axis ("x" or "z"); the outermost two stay. Ties are broken by ID, so the result does not depend on the order of selecting.</summary>
+    public static List<WorldPlacement> Distribute(IReadOnlyCollection<WorldPlacement> selected, string axis)
+    {
+        var items = Editable(selected);
+        if (items.Count < 3) return items;
+        double Middle(WorldPlacement p) { var b = Bounds(p); return axis == "x" ? (b.Left + b.Right) / 2 : (b.Top + b.Bottom) / 2; }
+        var ordered = items.OrderBy(Middle).ThenBy(p => p.Id, StringComparer.Ordinal).ToList();
+        var first = Middle(ordered[0]); var step = (Middle(ordered[^1]) - first) / (ordered.Count - 1);
+        return [.. ordered.Select((p, i) => i == 0 || i == ordered.Count - 1 ? p : axis == "x" ? p with { X = p.X + first + step * i - Middle(p) } : p with { Z = p.Z + first + step * i - Middle(p) })];
+    }
+
     public static bool IsGround(DrawSprite sprite) => sprite.Layer == WorldLaw.GroundLayer;
 
     /// <summary>

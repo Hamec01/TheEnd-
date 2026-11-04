@@ -208,6 +208,7 @@ public sealed class EditorShell : Window
         }
         menu.Items.Add(Top("Файл", Item("Проект и новый мир…", () => Show("project")), Item("Сохранить", session.Save, "Ctrl+S"), new Separator(), Item("Выход", Close, "Alt+F4")));
         menu.Items.Add(Top("Правка", Item("Отменить", session.Undo, "Ctrl+Z"), Item("Повторить", session.Redo, "Ctrl+Y"), new Separator(),
+            Item("Копировать", session.CopySelection, "Ctrl+C"), Item("Вырезать", session.CutSelection, "Ctrl+X"), Item("Вставить", () => session.Paste(), "Ctrl+V"),
             Item("Дублировать", session.DuplicateSelected, "Ctrl+D"), Item("Удалить", session.DeleteSelected, "Del"), Item("Снять кисть", () => session.SetBrush(null), "Esc / ПКМ")));
         var windows = Top("Окна");
         foreach (var (id, panel) in panels) windows.Items.Add(Item(panel.Title, () => Show(id)));
@@ -238,6 +239,19 @@ public sealed class EditorShell : Window
         colliderButton.Click += (_, _) => SetColliderMode(colliderButton.IsChecked == true);
         zoneButton = new ToggleButton { Content = "⬡ Зоны (Z)", ToolTip = "Разметка зон: рисовать и править зоны на карте", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
         zoneButton.Click += (_, _) => SetZoneMode(zoneButton.IsChecked == true);
+        // Free placement by default; the grid is a switch, its steps are game metres and degrees at any zoom.
+        var snapButton = new ToggleButton { Content = "⊞ Привязка", ToolTip = "Привязка к сетке и углу. Шаг в метрах и градусах, не зависит от масштаба карты", IsChecked = session.Snap.On, Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        var steps = new[] { .25, .5, 1, 2, 5, 10 }; var angles = new[] { 5.0, 15, 30, 45, 90 };
+        var stepBox = new ComboBox { ItemsSource = steps.Select(s => $"{s:0.##} м").ToList(), SelectedIndex = Math.Max(0, Array.IndexOf(steps, session.Snap.Step)), Width = 70, Margin = new Thickness(2) };
+        var angleBox = new ComboBox { ItemsSource = angles.Select(a => $"{a:0}°").ToList(), SelectedIndex = Math.Max(0, Array.IndexOf(angles, session.Snap.Angle)), Width = 60, Margin = new Thickness(2) };
+        System.Windows.Automation.AutomationProperties.SetName(stepBox, "Шаг сетки"); System.Windows.Automation.AutomationProperties.SetName(angleBox, "Шаг угла");
+        void PushSnap() { var s = session.Snap; Viewport.SetSnap(s.On ? s.Step : 0, s.On ? s.Angle : 0); }
+        session.SnapChanged += PushSnap; PushSnap();
+        snapButton.Checked += (_, _) => session.SetSnap(session.Snap with { On = true });
+        snapButton.Unchecked += (_, _) => session.SetSnap(session.Snap with { On = false });
+        stepBox.SelectionChanged += (_, _) => session.SetSnap(session.Snap with { Step = steps[Math.Max(0, stepBox.SelectedIndex)] });
+        angleBox.SelectionChanged += (_, _) => session.SetSnap(session.Snap with { Angle = angles[Math.Max(0, angleBox.SelectedIndex)] });
+        bar.Items.Add(new Separator()); bar.Items.Add(snapButton); bar.Items.Add(stepBox); bar.Items.Add(angleBox);
         bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton);
         bar.Items.Add(new Separator());
         bar.Items.Add(Ui.Button("↶", session.Undo, "Отменить (Ctrl+Z)")); bar.Items.Add(Ui.Button("↷", session.Redo, "Повторить (Ctrl+Y)"));
@@ -354,7 +368,7 @@ public sealed class EditorShell : Window
     private void ShowHotkeys() => MessageBox.Show(this, string.Join(Environment.NewLine,
         "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать много · ПКМ / Esc — снять кисть",
         "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  W / E / R — двигать / вращать / масштаб · Q — выбор (снять кисть) · C — правка коллизии · Z — зоны (Enter замыкает многоугольник)", "  Del — удалить · Ctrl+D — дублировать · F — к выбранному",
-        "  Ctrl+Z / Ctrl+Y — отменить / повторить · Ctrl+S — сохранить", "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
+        "  Ctrl+C / X / V — копировать, вырезать, вставить у курсора · Ctrl+D — дублировать · Del — удалить", "  Ctrl+Z / Ctrl+Y — отменить / повторить · Ctrl+S — сохранить", "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
         "Игра (F5 / Shift+F5, Esc — выйти, Tab — панель игры)", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп"), "Горячие клавиши", MessageBoxButton.OK);
 
     // ---------- Viewport ----------
@@ -411,6 +425,9 @@ public sealed class EditorShell : Window
                 case 0x51 when !ctrl: session.SetBrush(null); Viewport.SetTool("select", "grass", 2, 0, 15); status.Text = "Инструмент выбора."; break;
                 case 0x2E: session.DeleteSelected(); break;
                 case 0x44 when ctrl: session.DuplicateSelected(); break;
+                case 0x43 when ctrl: session.CopySelection(); break;
+                case 0x58 when ctrl: session.CutSelection(); break;
+                case 0x56 when ctrl: session.Paste(Viewport.CursorWorld); break;
                 case 0x5A when ctrl && shift: session.Redo(); break;
                 case 0x5A when ctrl: session.Undo(); break;
                 case 0x59 when ctrl: session.Redo(); break;

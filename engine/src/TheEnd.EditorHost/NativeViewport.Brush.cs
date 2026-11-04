@@ -44,6 +44,31 @@ public sealed partial class NativeViewport
         if (brush is not null && child != IntPtr.Zero) SetFocus(child);
     }
     public void SetBrushSettings(BrushSettings settings) { brushSettings = settings; renderDirty = true; }
+    /// <summary>Steps in metres and degrees, the same at any zoom; 0 means free.</summary>
+    public void SetSnap(double step, double angle) { objectSnap = Math.Max(0, step); rotationSnap = Math.Max(0, angle); renderDirty = true; }
+    private double Snapped(double value) => objectSnap > 0 ? Math.Round(value / objectSnap) * objectSnap : value;
+    private XPoint? lastMouse;
+    /// <summary>Where the mouse is on the map: the point a paste goes to.</summary>
+    public (double X, double Z)? CursorWorld
+    {
+        get
+        {
+            if (lastMouse is not { } point || drawList is null || child == IntPtr.Zero || !GetClientRect(child, out var rect)) return null;
+            var world = XPoint.Transform(point, Matrix.Invert(Camera(rect.Right, rect.Bottom)));
+            return (world.X, world.Y);
+        }
+    }
+    private void DrawSnapGrid(int width, int height)
+    {
+        if (objectSnap <= 0 || drawList is null) return;
+        var camera = Camera(width, height); var perMetre = Math.Abs(camera.M11);
+        if (objectSnap * perMetre < 10) return; // Denser than this is noise.
+        var inverse = Matrix.Invert(camera); var topLeft = XPoint.Transform(XPoint.Zero, inverse); var bottomRight = XPoint.Transform(new XPoint(width, height), inverse);
+        var (left, right) = (Math.Max(0, topLeft.X), Math.Min((float)drawList.Width, bottomRight.X)); var (top, bottom) = (Math.Max(0, topLeft.Y), Math.Min((float)drawList.Depth, bottomRight.Y));
+        var thickness = 1 / perMetre; var color = new XColor(255, 255, 255, 28);
+        for (var x = Math.Ceiling(left / objectSnap) * objectSnap; x <= right; x += objectSnap) DrawLine(new((float)x, top), new((float)x, bottom), thickness, color);
+        for (var z = Math.Ceiling(top / objectSnap) * objectSnap; z <= bottom; z += objectSnap) DrawLine(new(left, (float)z), new(right, (float)z), thickness, color);
+    }
     public void SetGizmo(string mode) { gizmo = mode is "rotate" or "scale" ? mode : "move"; renderDirty = true; }
 
     private BrushStamp NextStamp(XPoint at)
@@ -79,7 +104,7 @@ public sealed partial class NativeViewport
                 var stamp = NextStamp(world);
                 if ((GetKeyState(0x12) & 0x8000) != 0 || AltHeldForChecks) { scattering = true; pendingStamps.Clear(); pendingStamps.Add(stamp); SetCapture(hwnd); }
                 // A plain click is exact: under the cursor, lawful size, no mirror or tilt. Variety is for Alt+drag painting.
-                else BrushStamped?.Invoke([stamp with { X = world.X, Z = world.Y, Scale = 1, FlipX = false, Rotation = 0 }]);
+                else BrushStamped?.Invoke([stamp with { X = Snapped(world.X), Z = Snapped(world.Y), Scale = 1, FlipX = false, Rotation = 0 }]);
                 renderDirty = true; return true;
             case WM_LBUTTONUP when scattering:
                 scattering = false; ReleaseCapture();

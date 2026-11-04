@@ -12,6 +12,7 @@ static class SelectionChecks
         Model(check);
         Gestures(check);
         Rectangle(check);
+        Layout(check);
         var root = Path.Combine(Path.GetTempPath(), "theend-selection-" + Guid.NewGuid().ToString("N"));
         try { Fifty(root, check); }
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
@@ -59,6 +60,42 @@ static class SelectionChecks
         var next = 0;
         var copies = GroupEdits.Duplicates([Placed("a", 1, 1), Placed("b", 2, 2, locked: true), Placed("c", 3, 3) with { Kind = "spawn" }], 1, .5, () => "new" + next++);
         check(copies.Count == 1 && copies[0].Id == "new0" && copies[0].X == 2 && copies[0].Z == 1.5, "group: copies skip the locked object and the hero's starting point");
+    }
+
+    static void Layout(Action<bool, string> check)
+    {
+        var world = new ProjectDocument { SchemaVersion = 1, Id = "project-clip", Name = "Буфер", Revision = 1, Spaces = [new() { Id = "world-main", Width = 100, Depth = 100, ChunkSize = 64, ReferenceAssetId = null }],
+            Chunks = [], Assets = [new() { Id = "a", MediaType = "image/png", Uri = "a.png", Sha256 = new string('0', 64) }], Prefabs = [] };
+        var set = new[] { Placed("p1", 10, 10), Placed("p2", 13.25, 17.5), Placed("locked", 40, 40, locked: true), Placed("spawn", 20, 20) with { Kind = "spawn" } };
+        var clip = GroupEdits.Copy(set);
+        var next = 0; string Id() => "new" + next++;
+        var (placed, skipped) = GroupEdits.Paste(clip, world, (50, 60), Id);
+        check(placed.Count == 2 && skipped == 0 && placed[0].Id == "new0" && placed[1].Id == "new1", "clipboard: new IDs; a locked object and the hero's starting point are not copied");
+        check(placed[1].X - placed[0].X == 3.25 && placed[1].Z - placed[0].Z == 7.5 && placed[0].Width == set[0].Width && placed[1].Height == set[1].Height, "clipboard: the geometry inside the set stays exact");
+        check((placed[0].X + placed[1].X) / 2 == 50 && (placed[0].Z + placed[1].Z) / 2 == 60, "clipboard: the middle of the set lands on the target");
+        var (aside, _) = GroupEdits.Paste(clip, world, null, Id);
+        check(aside[0].X == 11 && aside[0].Z == 11, "clipboard: without a target the set appears a step aside");
+        var (edge, _) = GroupEdits.Paste(clip, world, (99.5, 99.5), Id);
+        check(edge.All(p => p.X <= 100 && p.Z <= 100) && edge[1].X - edge[0].X == 3.25, "clipboard: at the edge of the world the set stops whole");
+        var (foreign, lost) = GroupEdits.Paste(GroupEdits.Copy([Placed("x", 1, 1) with { AssetId = "other" }]), world, null, Id);
+        check(foreign.Count == 0 && lost == 1, "clipboard: what this project has no art for is counted, not forced in");
+        var pasted = ContractJson.Read<List<WorldPlacement>>(clip);
+        check(pasted.Count == 2 && pasted[0].Id == "p1", "clipboard: its text is ordinary project data");
+
+        WorldPlacement A(string id, double x, double z) => Placed(id, x, z) with { Width = 2, Height = 4 };
+        var row = new[] { A("a", 10, 10), A("b", 20, 30), A("c", 50, 20) };
+        check(GroupEdits.Align(row, "left").All(p => p.X == 10), "align: left edges in one line");
+        check(GroupEdits.Align(row, "right").All(p => p.X == 50), "align: right edges in one line");
+        check(GroupEdits.Align(row, "centerX").All(p => p.X == 30), "align: middle of the set");
+        check(GroupEdits.Align(row, "top").All(p => p.Z == 10) && GroupEdits.Align(row, "bottom").All(p => p.Z == 30), "align: top and bottom");
+        check(GroupEdits.Align(row, "left").Zip(row).All(pair => pair.First.Z == pair.Second.Z && pair.First.Width == 2), "align: the other axis and the size are not touched");
+        var mixed = GroupEdits.Align([A("a", 10, 10), Placed("npc", 20, 30) with { Kind = "npc", Width = 2, Height = 4 }], "bottom");
+        check(mixed[0].Z == 28 && mixed[1].Z == 30, "align: a character stands on its feet, an object is anchored in the middle");
+        check(GroupEdits.Align([.. row, Placed("l", 99, 99, locked: true)], "right").All(p => p.Id != "l" && p.X == 50), "align: a locked object neither moves nor counts");
+        var spread = GroupEdits.Distribute([A("a", 0, 5), A("b", 2, 5), A("c", 3, 5), A("d", 30, 5)], "x");
+        check(spread.Select(p => p.X).SequenceEqual([0.0, 10.0, 20.0, 30.0]), "distribute: equal steps, outer objects stay");
+        check(GroupEdits.Distribute([A("a", 5, 0), A("b", 5, 1), A("c", 5, 9)], "z").Select(p => p.Z).SequenceEqual([0.0, 4.5, 9.0]), "distribute: along the other axis");
+        check(GroupEdits.Distribute([A("x", 5, 5), A("y", 5, 5), A("z", 9, 5)], "x").Select(p => p.Id).SequenceEqual(["x", "y", "z"]), "distribute: objects on one spot keep a fixed order");
     }
 
     static DrawSprite Sprite(string id, double x, double z, long layer = 0, bool locked = false, string kind = "object", double rotation = 0) =>

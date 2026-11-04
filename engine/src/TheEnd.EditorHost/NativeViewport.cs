@@ -73,7 +73,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private string terrainMaterial = "grass";
     private double terrainRadius = 2;
     private double objectSnap;
-    private double rotationSnap = 15;
+    private double rotationSnap;
     private bool renderDirty = true;
     private ViewportMetrics metrics = new("MonoGame / Direct3D 11", "not-initialized", 0, 0, 0, 0, 0, 0, 1, null);
     public ViewportMetrics Metrics => Volatile.Read(ref metrics);
@@ -93,7 +93,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (material is not ("grass" or "dirt" or "sand" or "water" or "road" or "erase") || !double.IsFinite(radius) || radius is < .1 or > 1000) throw new InvalidDataException("Некорректные параметры кисти.");
         if (!double.IsFinite(snap) || snap is < 0 or > 1000) throw new InvalidDataException("Некорректный шаг привязки.");
         if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
-        activeTool = tool; terrainMaterial = material; terrainRadius = radius; objectSnap = snap; rotationSnap = angleSnap; terrainDrag = null; objectTransform = null; renderDirty = true;
+        activeTool = tool; terrainMaterial = material; terrainRadius = radius; terrainDrag = null; objectTransform = null; renderDirty = true;
     }
     private volatile int forcedFrames;
     /// <summary>Diagnostics: the map draws only on change, so measurements ask for frames.</summary>
@@ -257,6 +257,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
                 DrawSprites(ground);
                 DrawSprites(drawList.Sprites.Where(s => s.Layer >= 0));
+                DrawSnapGrid(rect.Right, rect.Bottom);
                 DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawColliders((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
@@ -630,6 +631,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (msg == 0x0014) { handled = true; return new IntPtr(1); } // WM_ERASEBKGND
         if (msg == 0x000F) { ValidateRect(hwnd, IntPtr.Zero); renderDirty = true; handled = true; return IntPtr.Zero; } // WM_PAINT
         var point = new XPoint((short)(lParam.ToInt64() & 0xffff), (short)((lParam.ToInt64() >> 16) & 0xffff));
+        if (msg == 0x0200) lastMouse = point;
         if (play is not null)
         {
             if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001); } // WM_GETDLGCODE: keep Q/W/E/R/Z/S keys in the viewport.
@@ -782,7 +784,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 var (pivotX, pivotZ) = (pivot?.X ?? changed.StartPosition.X, pivot?.Z ?? changed.StartPosition.Y);
                 GroupChange change = changed.Mode switch
                 {
-                    "move" => new("move", Dx: changed.Position.X - changed.StartPosition.X, Dz: changed.Position.Y - changed.StartPosition.Y),
+                    // With the grid on, the object in hand lands exactly on a line; the rest keep their distance from it.
+                    "move" => new("move", Dx: Snapped(pivotX + changed.Position.X - changed.StartPosition.X) - pivotX, Dz: Snapped(pivotZ + changed.Position.Y - changed.StartPosition.Y) - pivotZ),
                     "scale" => new("scale", Factor: changed.Width / changed.StartWidth, PivotX: pivotX, PivotZ: pivotZ),
                     _ => new("rotate", Degrees: changed.Rotation - changed.StartRotation, PivotX: pivotX, PivotZ: pivotZ)
                 };

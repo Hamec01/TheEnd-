@@ -214,6 +214,73 @@ if phase == 'first':
         if gone: combo(key=0x5A)
         locked = by_id(start['id']); edit({'type': 'object.transform', 'placement': {**locked, 'locked': False}})
 
+    @scenario('S70', 'P1-003: буфер обмена')
+    def _():
+        selected = lambda: call('GET', '/api/host/selection')
+        template = by_id(state['a'])
+        def to_world(px, py): return a['x'] + (px - 300) * per_px, a['z'] + (py - 300) * per_px
+        twelve = []
+        for i in range(12):
+            x, z = to_world(420 + (i % 4) * 34 + i, 150 + (i // 4) * 30 + i * .5)
+            twelve.append({**template, 'id': f'clip-{i}', 'x': x, 'z': z, 'width': 2.1 + i * .01, 'height': 2.3, 'name': f'Кусок {i}', 'locked': False})
+        edit(*[{'type': 'object.place', 'placement': g} for g in twelve])
+        before_ids = {p['id'] for p in doc()['placements']}; rev = doc()['revision']
+        window.key(view, 0x57); time.sleep(.2)
+        drag((405, 135), (590, 262), 8); time.sleep(.3)
+        taken = selected()['ids']
+        combo(key=0x43)
+        post(0x0200, 0, 700, 450); time.sleep(.2)
+        combo(key=0x56)
+        now = doc()['placements']; new = [p for p in now if p['id'] not in before_ids]
+        ids = [p['id'] for p in now]
+        target = to_world(700, 450)
+        new_by_name = {p['name']: p for p in new}; base = new_by_name['Кусок 0']; source = twelve[0]
+        exact = all(abs((new_by_name[g['name']]['x'] - base['x']) - (g['x'] - source['x'])) < 1e-9 and abs((new_by_name[g['name']]['z'] - base['z']) - (g['z'] - source['z'])) < 1e-9 and new_by_name[g['name']]['width'] == g['width'] for g in twelve)
+        middle = ((min(p['x'] for p in new) + max(p['x'] for p in new)) / 2, (min(p['z'] for p in new) + max(p['z'] for p in new)) / 2)
+        row('S70', 'P1-003: Ctrl+C, Ctrl+V', '12 объектов, вставка у курсора', 'новые ID, геометрия без смещения, одна ревизия, у курсора, выделены копии', f"вставлено {len(new)}, уникальны {len(ids) == len(set(ids))}, геометрия {exact}, ревизий {doc()['revision'] - rev}, от курсора {abs(middle[0] - target[0]):.2f} м", 'ok' if len(taken) == 12 and len(new) == 12 and len(ids) == len(set(ids)) and exact and doc()['revision'] == rev + 1 and abs(middle[0] - target[0]) < .5 and set(selected()['ids']) == {p['id'] for p in new} else 'defect')
+        combo(key=0x5A)
+        row('S71', 'P1-003: Undo вставки', 'Ctrl+Z', 'все 12 копий исчезают', f"объектов {len(doc()['placements'])}", 'ok' if {p['id'] for p in doc()['placements']} == before_ids else 'defect')
+        combo(key=0x59); redone = doc()['placements']
+        row('S72', 'P1-003: Redo вставки', 'Ctrl+Y', 'те же ID', 'те же' if {p['id'] for p in redone} == set(ids) else 'другие', 'ok' if {p['id'] for p in redone} == set(ids) else 'defect')
+        state['clip_ids'] = sorted(p['id'] for p in new)
+        # Redo brings the objects, not the selection; a fresh paste selects what it made.
+        combo(key=0x56); pasted_again = set(selected()['ids'])
+        combo(key=0x58)
+        row('S73', 'P1-003: Ctrl+X', 'вставить ещё раз, вырезать выделенное', 'новые копии удалены одной операцией', f"вставлено {len(pasted_again)}, объектов {len(doc()['placements'])}", 'ok' if len(pasted_again) == 12 and {p['id'] for p in doc()['placements']} == set(ids) else 'defect')
+        # Align and distribute from the panel.
+        drag((405, 135), (590, 262), 8); time.sleep(.3)
+        rev = doc()['revision']
+        result = press('Лево'); time.sleep(.3); synced()
+        xs = {round(p['x'] - p['width'] / 2, 9) for p in doc()['placements'] if p['id'].startswith('clip-')}
+        row('S74', 'P1-003: выровнять', 'кнопка «Лево» на наборе', 'левые края на одной линии, одна ревизия', f"{result}, линий {len(xs)}, ревизий {doc()['revision'] - rev}", 'ok' if result == 'ok' and len(xs) == 1 and doc()['revision'] == rev + 1 else 'defect')
+        combo(key=0x5A)
+        rev = doc()['revision']
+        result = press('Распределить по Z'); time.sleep(.3); synced()
+        zs = sorted(p['z'] for p in doc()['placements'] if p['id'].startswith('clip-')); gaps = {round(b - c, 6) for c, b in zip(zs, zs[1:])}
+        row('S75', 'P1-003: распределить', 'кнопка «Распределить по Z»', 'равные шаги', f"{result}, разных шагов {len(gaps)}", 'ok' if result == 'ok' and len(gaps) == 1 else 'defect')
+        combo(key=0x5A)
+        # The grid: off by default, then a switch.
+        window.click(view, 1100, 300); time.sleep(.3)
+        one = twelve[5]; at = to_px(one['x'], one['z'])
+        drag(at, (at[0] + 33, at[1] + 11)); synced(); free = by_id(one['id'])
+        off_grid = abs(free['x'] - round(free['x'])) > .01
+        combo(key=0x5A)
+        toggled = press('Привязка', 'toggle'); time.sleep(.3)
+        drag(at, (at[0] + 33, at[1] + 11)); synced(); snapped = by_id(one['id'])
+        row('S76', 'P1-003: привязка к сетке', 'переключатель, шаг 1 м, протянуть', 'без привязки свободно, с ней точно на линии', f"{toggled}, без неё x {free['x']:.3f}, с ней x {snapped['x']!r}, z {snapped['z']!r}", 'ok' if off_grid and snapped['x'] == round(snapped['x']) and snapped['z'] == round(snapped['z']) else 'defect')
+        combo(key=0x5A)
+        window.key(view, 0x45); time.sleep(.3)
+        window.click(view, *at); time.sleep(.3)
+        handle = to_px(one['x'], one['z'] - one['height'] / 2 - 8 * per_px * 3)
+        drag(handle, (handle[0] + 47, handle[1] + 19)); synced(); angle = by_id(one['id'])['rotation']
+        row('S77', 'P1-003: привязка угла', 'E, тянуть ручку при включённой привязке', 'кратно 15°', f'{angle}°', 'ok' if angle != 0 and angle % 15 == 0 else 'defect')
+        combo(key=0x5A)
+        press('Привязка', 'toggle'); time.sleep(.3)
+        window.key(view, 0x57); time.sleep(.2)
+        edit(*[{'type': 'object.remove', 'placementId': p['id']} for p in doc()['placements'] if p['id'].startswith('clip-') or p.get('name', '').startswith('Кусок')])
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Вся карта'); time.sleep(.3)
+
     @scenario('S40', 'P1-002: рамка на 20 из 50')
     def _():
         selected = lambda: call('GET', '/api/host/selection')

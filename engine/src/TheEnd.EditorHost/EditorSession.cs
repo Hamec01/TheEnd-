@@ -10,6 +10,9 @@ namespace TheEnd.EditorHost;
 /// Shared editor state for all native panels: open project, selection, brush and commands.
 /// Every change goes through <see cref="ProjectRepository"/> commands, so Undo/Redo and saves stay one path.
 /// </summary>
+/// <summary>Grid and angle steps, in metres and degrees; remembered between sessions as the author's preference, not part of the project.</summary>
+public sealed record SnapSettings(bool On, double Step, double Angle);
+
 public sealed class EditorSession(ProjectRepository repository, PackageSessions sessions, ComposerPackLibrary library, SpriteStills stills)
 {
     public ProjectRepository Repository { get; } = repository;
@@ -32,7 +35,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public IReadOnlyList<BrushItem>? Brush { get; private set; }
 
     private static readonly string SettingsPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-settings.json");
-    private sealed record Settings(string? LastProject, BrushSettings Brush);
+    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null);
     private static Settings ReadSettings()
     {
         try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(SettingsPath)) ?? new(null, new(0, 0, .15, true, 0)); }
@@ -41,9 +44,13 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     private static BrushSettings LoadBrushSettings() => ReadSettings().Brush;
     private void WriteSettings()
     {
-        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings))); }
+        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap))); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
+
+    public SnapSettings Snap { get; private set; } = ReadSettings().Snap ?? new(false, 1, 15);
+    public event Action? SnapChanged;
+    public void SetSnap(SnapSettings snap) { Snap = snap; WriteSettings(); SnapChanged?.Invoke(); }
 
     public void Say(string text) => Status?.Invoke(text);
 
@@ -217,6 +224,31 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             return Op("object.transform") with { Placement = next };
         }).ToList();
         Apply(operations, editable.Count > 1 ? $"{label}: {Objects(editable.Count)}." : null);
+    }
+    private string? clipboard;
+    public bool HasClipboard => clipboard is not null;
+    public void CopySelection()
+    {
+        var count = GroupEdits.Editable(SelectedPlacements).Count(p => p.Kind != "spawn");
+        if (count == 0) { Say("Копировать нечего: заблокированные объекты и точка появления не копируются."); return; }
+        clipboard = GroupEdits.Copy(SelectedPlacements); Say($"Скопировано: {Objects(count)}.");
+    }
+    public void CutSelection() { CopySelection(); if (HasClipboard && SelectedPlacements.Count > 0) DeleteSelected(); }
+    /// <summary>The set from the clipboard, to the point or a step aside. One command, one Undo.</summary>
+    public void Paste((double X, double Z)? at = null)
+    {
+        if (clipboard is null || Project is not { } project) { Say("Буфер пуст."); return; }
+        var (placed, skipped) = GroupEdits.Paste(clipboard, project, at, () => "object-" + Guid.NewGuid().ToString("N"));
+        var note = skipped > 0 ? $" Пропущено: {skipped}, нет такой картинки в этом проекте." : "";
+        if (placed.Count == 0) { Say("Вставить нечего." + note); return; }
+        if (Apply([.. placed.Select(p => Op("object.place") with { Placement = p })], $"Вставлено: {Objects(placed.Count)}.{note}")) Selection.Replace(placed.Select(p => p.Id));
+    }
+    public void ApplyToSelection(IReadOnlyList<WorldPlacement> next, string done)
+    {
+        var current = SelectedPlacements.ToDictionary(p => p.Id);
+        var changed = next.Where(p => !current.TryGetValue(p.Id, out var old) || old != p).ToList();
+        if (changed.Count == 0) { Say("Уже на месте."); return; }
+        Apply([.. changed.Select(p => Op("object.transform") with { Placement = p })], done);
     }
     /// <summary>The same flag for the whole set, one Undo.</summary>
     public void SetSelectionLocked(bool locked)
