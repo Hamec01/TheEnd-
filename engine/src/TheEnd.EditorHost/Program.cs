@@ -71,6 +71,7 @@ public static class Program
         server.MapGet("/api/host/startup", () => window.StartupStatus);
         server.MapGet("/api/host/screenshot", async () => Microsoft.AspNetCore.Http.Results.File(await window.Dispatcher.InvokeAsync(window.Viewport.CaptureAsync).Task.Unwrap(), "image/png"));
         server.MapPost("/api/host/brush", async (string entryId) => await window.Dispatcher.InvokeAsync(() => window.BrushFromLibrary(entryId)).Task.Unwrap() ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
+        server.MapPost("/api/host/redraw", (int frames) => { window.Viewport.RequestFrames(frames); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/play", (string sessionId) => window.Dispatcher.Invoke(() => window.AttachPlay(sessionId)) ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
         try
         {

@@ -16,7 +16,7 @@ using Matrix = Microsoft.Xna.Framework.Matrix;
 
 namespace TheEnd.EditorHost;
 
-public sealed record ViewportMetrics(string Renderer, string Adapter, long Frames, int Sprites, long DrawCalls, double CpuP95Ms, double Width, double Height, double DpiScale, string? Error);
+public sealed record ViewportMetrics(string Renderer, string Adapter, long Frames, int Sprites, long DrawCalls, double CpuP95Ms, double Width, double Height, double DpiScale, string? Error, double CpuP50Ms = 0, double CpuP99Ms = 0);
 
 /// <summary>Native Direct3D surface. No gameplay calculations or frame-image transport.</summary>
 public sealed partial class NativeViewport(string webRoot, string? reportPath, SpriteStills stills) : HwndHost
@@ -75,6 +75,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
         activeTool = tool; terrainMaterial = material; terrainRadius = radius; objectSnap = snap; rotationSnap = angleSnap; terrainDrag = null; objectTransform = null; renderDirty = true;
     }
+    private volatile int forcedFrames;
+    /// <summary>Diagnostics: the map draws only on change, so measurements ask for frames.</summary>
+    public void RequestFrames(int frames) => forcedFrames = Math.Clamp(frames, 0, 5000);
     public void ResetCamera() { zoom = 1; pan = XPoint.Zero; renderDirty = true; }
     /// <summary>Frames the placed objects (a big empty world must not shrink them to a dot).</summary>
     public void FrameContent()
@@ -196,7 +199,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         var resized = device is null || device.PresentationParameters.BackBufferWidth != rect.Right || device.PresentationParameters.BackBufferHeight != rect.Bottom;
         // Play redraws every frame: the world moves without input.
         if (pendingFrame && drawList is not null) FrameContent(); // first layout pass gives the real size
-        if (!renderDirty && !resized && play is null) return;
+        if (forcedFrames > 0) { forcedFrames--; renderDirty = true; }
+            if (!renderDirty && !resized && play is null) return;
         renderDirty = false;
         var start = Stopwatch.GetTimestamp();
         try
@@ -253,7 +257,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             {
                 var sorted = samples.Order().ToArray();
                 metrics = new("MonoGame / Direct3D 11", GraphicsAdapter.DefaultAdapter.Description, frames, drawList?.Sprites.Count ?? 0, calls,
-                    sorted[Math.Min(sorted.Length - 1, (int)(sorted.Length * .95))], rect.Right, rect.Bottom, VisualTreeHelper.GetDpi(this).DpiScaleX, null);
+                    sorted[Math.Min(sorted.Length - 1, (int)(sorted.Length * .95))], rect.Right, rect.Bottom, VisualTreeHelper.GetDpi(this).DpiScaleX, null, sorted[sorted.Length / 2], sorted[Math.Min(sorted.Length - 1, (int)(sorted.Length * .99))]);
                 if (frames % 300 == 0) WriteReport();
             }
         }

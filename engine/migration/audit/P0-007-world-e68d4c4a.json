@@ -1,0 +1,106 @@
+{
+    "projectId":  "project-e68d4c4a02784ea59f17ac049c6671ee",
+    "store":  {
+                  "Machine":  "8 логических ядер, Microsoft Windows NT 10.0.26300.0",
+                  "Runtime":  ".NET 10.0.13",
+                  "Configuration":  "Release",
+                  "TickBudgetMs":  33.333333333333336,
+                  "Timings":  [
+                                  {
+                                      "Scene":  "мир project-e68d4c4a",
+                                      "Measure":  "открытие заново",
+                                      "Size":  59,
+                                      "Samples":  3,
+                                      "P50Ms":  118.8241,
+                                      "P95Ms":  405.0787,
+                                      "P99Ms":  405.0787,
+                                      "MaxMs":  405.0787,
+                                      "AllocatedKbPerSample":  16545.380208333332
+                                  },
+                                  {
+                                      "Scene":  "мир project-e68d4c4a",
+                                      "Measure":  "первая публикация",
+                                      "Size":  59,
+                                      "Samples":  1,
+                                      "P50Ms":  99.4218,
+                                      "P95Ms":  99.4218,
+                                      "P99Ms":  99.4218,
+                                      "MaxMs":  99.4218,
+                                      "AllocatedKbPerSample":  14138.875
+                                  },
+                                  {
+                                      "Scene":  "мир project-e68d4c4a",
+                                      "Measure":  "повторная публикация",
+                                      "Size":  59,
+                                      "Samples":  2,
+                                      "P50Ms":  88.1546,
+                                      "P95Ms":  93.5778,
+                                      "P99Ms":  93.5778,
+                                      "MaxMs":  93.5778,
+                                      "AllocatedKbPerSample":  14142.85546875
+                                  },
+                                  {
+                                      "Scene":  "мир project-e68d4c4a",
+                                      "Measure":  "тик правил",
+                                      "Size":  59,
+                                      "Samples":  300,
+                                      "P50Ms":  0.0912,
+                                      "P95Ms":  0.1491,
+                                      "P99Ms":  0.1596,
+                                      "MaxMs":  8.6573,
+                                      "AllocatedKbPerSample":  0.9867447916666666
+                                  },
+                                  {
+                                      "Scene":  "мир project-e68d4c4a",
+                                      "Measure":  "правка: один объект",
+                                      "Size":  59,
+                                      "Samples":  5,
+                                      "P50Ms":  40.2095,
+                                      "P95Ms":  52.8505,
+                                      "P99Ms":  52.8505,
+                                      "MaxMs":  52.8505,
+                                      "AllocatedKbPerSample":  2904.853125
+                                  }
+                              ],
+                  "Sizes":  [
+                                {
+                                    "Scene":  "мир project-e68d4c4a",
+                                    "Measure":  "project.json",
+                                    "Size":  59,
+                                    "Value":  303.40234375,
+                                    "Unit":  "КБ"
+                                }
+                            ]
+              },
+    "startSeconds":  2.3,
+    "editing":  {
+                    "renderer":  "MonoGame / Direct3D 11",
+                    "adapter":  "NVIDIA GeForce RTX 2060",
+                    "frames":  360,
+                    "sprites":  59,
+                    "drawCalls":  64,
+                    "cpuP95Ms":  1.5084,
+                    "width":  1177,
+                    "height":  658,
+                    "dpiScale":  1,
+                    "error":  null,
+                    "cpuP50Ms":  1.0375,
+                    "cpuP99Ms":  8.7959
+                },
+    "publishSeconds":  0.7,
+    "editorMemoryMb":  233,
+    "play":  {
+                 "renderer":  "MonoGame / Direct3D 11",
+                 "adapter":  "NVIDIA GeForce RTX 2060",
+                 "frames":  1860,
+                 "sprites":  59,
+                 "drawCalls":  66,
+                 "cpuP95Ms":  1.1694,
+                 "width":  1177,
+                 "height":  658,
+                 "dpiScale":  1,
+                 "error":  null,
+                 "cpuP50Ms":  0.8688,
+                 "cpuP99Ms":  1.3602
+             }
+}

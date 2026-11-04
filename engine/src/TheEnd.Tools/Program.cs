@@ -8,6 +8,10 @@ try
         Console.WriteLine(JsonSerializer.Serialize(WorldLoadProbe.Run(), new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine("Synthetic CPU scheduling/spatial-index workload only; not combat or graphics FPS.");
     }
+    else if (args is ["benchmark-game"])
+        Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.Run(quick: false), new JsonSerializerOptions { WriteIndented = true }));
+    else if (args is ["benchmark-project-copy", var copyRoot, var projectId])
+        Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.RunProjectCopy(copyRoot, projectId), new JsonSerializerOptions { WriteIndented = true }));
     else if (args is ["import-map", var input, var output])
     {
         if (File.Exists(output)) throw new InvalidDataException("Выходной файл уже существует. Выберите новое имя.");

@@ -1,0 +1,59 @@
+{
+    "projectId":  "project-6acb733d8c8249458de85ff7ef0a860b",
+    "store":  {
+                  "Machine":  "8 логических ядер, Microsoft Windows NT 10.0.26300.0",
+                  "Runtime":  ".NET 10.0.13",
+                  "Configuration":  "Release",
+                  "TickBudgetMs":  33.333333333333336,
+                  "Timings":  [
+                                  {
+                                      "Scene":  "мир project-6acb733d",
+                                      "Measure":  "открытие заново",
+                                      "Size":  34,
+                                      "Samples":  3,
+                                      "P50Ms":  334.1922,
+                                      "P95Ms":  608.9871,
+                                      "P99Ms":  608.9871,
+                                      "MaxMs":  608.9871,
+                                      "AllocatedKbPerSample":  40325.510416666664
+                                  },
+                                  {
+                                      "Scene":  "мир project-6acb733d",
+                                      "Measure":  "правка: один объект",
+                                      "Size":  34,
+                                      "Samples":  5,
+                                      "P50Ms":  63.3047,
+                                      "P95Ms":  70.995,
+                                      "P99Ms":  70.995,
+                                      "MaxMs":  70.995,
+                                      "AllocatedKbPerSample":  7368.584375
+                                  }
+                              ],
+                  "Sizes":  [
+                                {
+                                    "Scene":  "мир project-6acb733d",
+                                    "Measure":  "публикация отклонена: черновик не завершён",
+                                    "Size":  34,
+                                    "Value":  1,
+                                    "Unit":  "да"
+                                }
+                            ]
+              },
+    "startSeconds":  1.8,
+    "editing":  {
+                    "renderer":  "MonoGame / Direct3D 11",
+                    "adapter":  "NVIDIA GeForce RTX 2060",
+                    "frames":  360,
+                    "sprites":  34,
+                    "drawCalls":  63,
+                    "cpuP95Ms":  2.0169,
+                    "width":  1177,
+                    "height":  658,
+                    "dpiScale":  1,
+                    "error":  null,
+                    "cpuP50Ms":  1.5507,
+                    "cpuP99Ms":  9.4929
+                },
+    "publishRefused":  true,
+    "editorMemoryMb":  259
+}

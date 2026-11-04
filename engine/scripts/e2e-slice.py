@@ -153,7 +153,7 @@ first = snap()['worldTick']; started = time.perf_counter(); time.sleep(5)
 rate = (snap()['worldTick'] - first) / (time.perf_counter() - started)
 expect(25 <= rate <= 35, f'simulation ticks at {rate:.1f} Hz (target 30)')
 metrics = json.loads(raw('/api/host/metrics'))
-expect(metrics['error'] is None and metrics['sprites'] > 0, f"viewport draws {metrics['sprites']} sprites, CPU P95 {metrics['cpuP95Ms']} ms")
+expect(metrics['error'] is None and metrics['sprites'] > 0, f"viewport draws {metrics['sprites']} sprites, frame CPU p50 {metrics['cpuP50Ms']:.2f} / p95 {metrics['cpuP95Ms']:.2f} / p99 {metrics['cpuP99Ms']:.2f} ms")
 frame = raw('/api/host/screenshot'); (OUT / 'e2e-play.png').write_bytes(frame)
 expect(len(frame) > 1000, 'viewport frame captured')
 
