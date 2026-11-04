@@ -1,6 +1,7 @@
 using TheEnd.Contracts;
 using TheEnd.Runtime;
 
+if (args is ["--determinism-hash"]) { Console.Write(WorldPartitionChecks.DeterminismHash()); return; }
 var checks = 0;
 void Check(bool value, string message) { if (!value) throw new Exception(message); checks++; Console.WriteLine($"PASS {message}"); }
 void Reject(Action action, string message)
@@ -68,4 +69,5 @@ GameplayChecks.Run(Check, Reject);
 SkillChecks.Run(Check);
 ZoneQuestChecks.Run(Check);
 DataModelChecks.Run(Check, Reject);
+WorldPartitionChecks.Run(Check, Reject);
 Console.WriteLine($"{checks} checks passed (including 116 TS spatial comparisons).");

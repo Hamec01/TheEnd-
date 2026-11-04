@@ -122,7 +122,7 @@ public sealed class PackageSessions(ProjectRepository repository)
                 PackageHash = package.Hash, RulesVersion = GameVersions.Rules, WorldTick = 0,
                 RngState = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)), Paused = false, ReceiptIds = [] };
             sessions.Add(state.Id, state);
-            worlds[state.Id] = new GameWorld(package.Project);
+            worlds[state.Id] = new GameWorld(package.Project, Seed(state));
             return new() { Session = WithWorld(state), Package = package };
         }
     }
@@ -180,12 +180,13 @@ public sealed class PackageSessions(ProjectRepository repository)
             var package = LoadPackage(expectedPackageId);
             if (state.Id != saveId || state.PackageId != package.Id || state.PackageHash != package.Hash || state.RulesVersion != package.RulesVersion)
                 throw new InvalidDataException("Сохранение относится к другому пакету или версии правил.");
-            var world = state.World is null ? new GameWorld(package.Project) : GameWorld.Restore(package.Project, state.World, state.WorldTick);
+            var world = state.World is null ? new GameWorld(package.Project, Seed(state)) : GameWorld.Restore(package.Project, state.World, state.WorldTick, Seed(state));
             sessions[state.Id] = ContractJson.Copy(state) with { World = null };
             worlds[state.Id] = world;
             return new() { Session = WithWorld(sessions[state.Id]), Package = package };
         }
     }
+    private static ulong Seed(GameSave state) => Convert.ToUInt64(state.RngState, 16);
     /// <summary>Continues a save on another package of the same project in a new session. The save file stays untouched;
     /// a save that refers to removed content is refused with the reason (ADR-006).</summary>
     public PlaySnapshot RebaseSave(string saveId, string targetPackageId)
@@ -198,7 +199,7 @@ public sealed class PackageSessions(ProjectRepository repository)
             if (source.Project.Id != target.Project.Id) throw new InvalidDataException("Сохранение относится к другому проекту.");
             if (state.RulesVersion != target.RulesVersion || state.SchemaVersion != target.SchemaVersion)
                 throw new InvalidDataException($"Нет переноса сохранения с версии правил {state.RulesVersion} на {target.RulesVersion}.");
-            var world = state.World is null ? new GameWorld(target.Project) : GameWorld.Restore(target.Project, state.World, state.WorldTick);
+            var world = state.World is null ? new GameWorld(target.Project, Seed(state)) : GameWorld.Restore(target.Project, state.World, state.WorldTick, Seed(state));
             var id = "session-" + Guid.NewGuid().ToString("N");
             sessions[id] = ContractJson.Copy(state) with { Id = id, PackageId = target.Id, PackageHash = target.Hash, World = null };
             worlds[id] = world;

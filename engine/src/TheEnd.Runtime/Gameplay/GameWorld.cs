@@ -47,7 +47,8 @@ public sealed partial class GameWorld
     private const double SkillRecoverySeconds = .15, ImpactSeconds = .45;
     private readonly List<QuestDefinition> questDefinitions;
     private readonly Dictionary<string, (WorldPlacement Placement, PrefabComponents Components)> placements = new(StringComparer.Ordinal);
-    private readonly List<Obstacle> obstacles = [];
+    private readonly ChunkGrid<Obstacle> obstacles;
+    private readonly ulong seed;
     private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
     private readonly List<Actor> actors = [];
     private readonly Dictionary<string, QuestState> quests = new(StringComparer.Ordinal);
@@ -66,9 +67,10 @@ public sealed partial class GameWorld
     private double Width => project.Spaces[0].Width;
     private double Depth => project.Spaces[0].Depth;
 
-    public GameWorld(ProjectDocument project)
+    public GameWorld(ProjectDocument project, ulong seed = 0)
     {
-        this.project = project;
+        this.project = project; this.seed = seed;
+        obstacles = new(project.Spaces[0].ChunkSize);
         foreach (var item in project.Items) items[item.Id] = item;
         foreach (var character in project.Characters) characters[character.Id] = character;
         foreach (var definition in project.Arenas) arenas[definition.Id] = definition;
@@ -85,7 +87,8 @@ public sealed partial class GameWorld
             {
                 var radians = placement.Rotation * Math.PI / 180;
                 var (ox, oz) = WorldLaw.FootprintCenter(placement.Kind, placement.X, placement.Z, placement.Height, physics, placement.Rotation, placement.FlipX == true);
-                obstacles.Add(new(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians)));
+                var reach = physics.Shape == "circle" ? physics.Radius : Math.Sqrt(physics.Width * physics.Width + physics.Depth * physics.Depth) / 2;
+                obstacles.Add(new(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians)), ox, oz, reach);
             }
         }
         foreach (var stroke in project.TerrainStrokes)
@@ -366,7 +369,7 @@ public sealed partial class GameWorld
             for (var i = 0; i < parts && !done; i++)
             {
                 effect.X += effect.DirX * travel / parts; effect.Z += effect.DirZ * travel / parts; effect.Traveled += travel / parts;
-                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || obstacles.Any(o => Inside(o, effect.X, effect.Z, 0))) { done = true; break; }
+                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || obstacles.Near(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0))) { done = true; break; }
                 foreach (var target in actors.ToList())
                 {
                     if (target == owner || !target.Alive || !Hostile(owner, target) || effect.HitIds.Contains(target.Id) || Distance(effect.X, effect.Z, target.X, target.Z) > skill.Radius + ActorRadius) continue;
@@ -542,7 +545,7 @@ public sealed partial class GameWorld
         if (x < 0 || z < 0 || x > Width || z > Depth || IsWater(x, z)) return false;
         if (!ZonesAllow(actor, x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
-        foreach (var obstacle in obstacles) if (Inside(obstacle, x, z, ActorRadius)) return false;
+        foreach (var obstacle in obstacles.Near(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
         return true;
     }
     private static bool Inside(Obstacle o, double x, double z, double inflate)
@@ -581,7 +584,7 @@ public sealed partial class GameWorld
         for (var i = 1; i < steps; i++)
         {
             double x = ax + (bx - ax) * i / steps, z = az + (bz - az) * i / steps;
-            foreach (var obstacle in obstacles) if (Inside(obstacle, x, z, 0)) return false;
+            foreach (var obstacle in obstacles.Near(x, z, 0)) if (Inside(obstacle, x, z, 0)) return false;
         }
         return true;
     }
@@ -620,9 +623,9 @@ public sealed partial class GameWorld
             CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
         }).ToList()
     };
-    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick)
+    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0)
     {
-        var world = new GameWorld(project);
+        var world = new GameWorld(project, seed);
         if (state.PlayerId != PlayerId || state.Actors.FirstOrDefault()?.Id != PlayerId) throw new InvalidDataException("Сохранение: нет героя.");
         if (state.Actors.Select(a => a.Id).Distinct().Count() != state.Actors.Count) throw new InvalidDataException("Сохранение: повтор ID персонажей.");
         foreach (var a in state.Actors)

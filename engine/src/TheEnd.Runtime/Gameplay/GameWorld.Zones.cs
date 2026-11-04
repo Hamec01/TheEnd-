@@ -80,6 +80,16 @@ public sealed partial class GameWorld
         foreach (var zone in now.Where(zone => !currentZones.Contains(zone.Id))) EnterZone(zone);
         currentZones.Clear(); currentZones.UnionWith(now.Select(z => z.Id));
     }
+    /// <summary>Stateless roll in [0, 1): FNV-1a of seed, tick and key. string.GetHashCode differs per process, so it is not used here.</summary>
+    private double Roll(string key)
+    {
+        var hash = 14695981039346656037UL;
+        void Mix(byte value) { hash ^= value; hash *= 1099511628211UL; }
+        for (var i = 0; i < 8; i++) Mix((byte)(seed >> (8 * i)));
+        for (var i = 0; i < 8; i++) Mix((byte)((ulong)Tick >> (8 * i)));
+        foreach (var value in System.Text.Encoding.UTF8.GetBytes(key)) Mix(value);
+        return (hash >> 11) * (1.0 / (1UL << 53));
+    }
     private void EnterZone(ZoneDefinition zone)
     {
         if (discoveredZones.Add(zone.Id) && zone.RequiresDiscovery == true) Event("info", $"Открыто место: {zone.Name}.");
@@ -90,9 +100,8 @@ public sealed partial class GameWorld
         if (zone.RandomQuestIds.Count > 0 && !zoneCooldowns.ContainsKey(zone.Id))
         {
             zoneCooldowns[zone.Id] = Math.Max(1, zone.RandomCooldownSeconds ?? 60);
-            // Deterministic roll: the same save and tick give the same outcome.
-            var roll = new Random(HashCode.Combine(zone.Id, Tick)).NextDouble() * 100;
-            if (roll < (zone.RandomChancePercent ?? 0))
+            // The same seed, zone and tick give the same outcome in any process.
+            if (Roll(zone.Id) * 100 < (zone.RandomChancePercent ?? 0))
                 foreach (var id in zone.RandomQuestIds)
                     if (questDefinitions.FirstOrDefault(q => q.Id == id) is { } random && CanStart(random)) { StartQuest(random, null); break; }
         }

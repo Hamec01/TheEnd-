@@ -1,5 +1,6 @@
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
 
 namespace TheEnd.EditorBridge;
 
@@ -90,7 +91,7 @@ public static class FoundationEndpoints
         app.MapPost("/api/foundation/saves/{id}/load", (string id, string packageId) => Guard(() => sessions.Restore(id, packageId)));
         app.MapPost("/api/foundation/saves/{id}/rebase", (string id, string packageId) => Guard(() => sessions.RebaseSave(id, packageId)));
         app.MapPost("/api/foundation/sessions/{id}/input", (string id, HttpRequest request) => Body<PlayerInput>(request, input => sessions.Input(id, input)));
-        app.MapGet("/api/foundation/projects/{id}/gameplay-diagnostics", (string id) => Guard(() => TheEnd.Runtime.Gameplay.GameplayRules.Diagnose(repository.Open(id).Project)));
+        app.MapGet("/api/foundation/projects/{id}/gameplay-diagnostics", (string id) => Guard(() => GameplayRules.Diagnose(repository.Open(id).Project)));
         app.MapPost("/api/foundation/projects/{id}/marker-asset", (string id, string kind) => Guard(() => repository.ImportMarker(id, kind)));
         app.MapPost("/api/foundation/sessions/{id}/stop", (string id) => Guard(() => { var state = sessions.Pause(id, true); sessions.Stop(id); return state; }));
     }
@@ -100,7 +101,15 @@ public sealed class FoundationClock(PackageSessions sessions) : BackgroundServic
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1.0 / 30));
-        while (await timer.WaitForNextTickAsync(stoppingToken)) sessions.Tick();
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(GameWorld.TickSeconds));
+        var clock = new TheEnd.Runtime.FixedStepClock(GameWorld.TickSeconds, maxStepsPerAdvance: 15);
+        var last = System.Diagnostics.Stopwatch.GetTimestamp();
+        while (await timer.WaitForNextTickAsync(stoppingToken))
+        {
+            var now = System.Diagnostics.Stopwatch.GetTimestamp();
+            var steps = clock.Advance(System.Diagnostics.Stopwatch.GetElapsedTime(last, now).TotalSeconds);
+            last = now;
+            for (var i = 0; i < steps; i++) sessions.Tick();
+        }
     }
 }

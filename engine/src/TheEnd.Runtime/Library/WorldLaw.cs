@@ -28,7 +28,8 @@ public static class WorldLaw
 
     /// <summary>Height from Composer units when the pack states it, otherwise the group default.</summary>
     public static double Height(double? composerHeight, string category, string group) =>
-        composerHeight is > 0 ? composerHeight.Value / ComposerUnitsPerMetre : DefaultHeight(category, group);
+        composerHeight is > 0 ? Metres(composerHeight.Value) : DefaultHeight(category, group);
+    public static double Metres(double composerUnits) => composerUnits / ComposerUnitsPerMetre;
 
     /// <summary>
     /// Footprint collider at the sprite base: what stops the hero. Buildings block with their
