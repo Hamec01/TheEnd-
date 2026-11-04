@@ -43,6 +43,15 @@ public static class SceneStructure
         return group is null ? [id] : [.. project.Placements.Where(p => p.GroupId == group).Select(p => p.Id)];
     }
 
+    /// <summary>The same for many at once, in one pass: a rectangle over a whole world must not ask about each object separately.</summary>
+    public static List<string> Expand(ProjectDocument project, IEnumerable<string> ids)
+    {
+        var wanted = ids.ToHashSet(StringComparer.Ordinal);
+        var groups = project.Placements.Where(p => p.GroupId is not null && wanted.Contains(p.Id)).Select(p => p.GroupId).ToHashSet(StringComparer.Ordinal);
+        if (groups.Count > 0) foreach (var p in project.Placements) if (p.GroupId is { } g && groups.Contains(g)) wanted.Add(p.Id);
+        return [.. wanted];
+    }
+
     /// <summary>
     /// Copies stay together in groups of their own: a copied group never shares its ID with the original, and a lone copy of one member belongs to none.
     /// A folder the target project does not have is dropped.

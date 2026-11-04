@@ -178,7 +178,8 @@ public static class CompositePrefabs
             if (p.CompositePrefabs.All(c => c.Id != instance.CompositeId)) throw new InvalidDataException("Экземпляр ссылается на отсутствующий составной prefab.");
             if (instance.Scale <= 0) throw new InvalidDataException("Масштаб экземпляра должен быть больше нуля.");
         }
+        var instances = p.CompositeInstances.Select(i => i.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var placement in p.Placements)
-            if (placement.CompositeInstanceId is { } id && p.CompositeInstances.All(i => i.Id != id)) throw new InvalidDataException("Объект ссылается на отсутствующий экземпляр.");
+            if (placement.CompositeInstanceId is { } id && !instances.Contains(id)) throw new InvalidDataException("Объект ссылается на отсутствующий экземпляр.");
     }
 }

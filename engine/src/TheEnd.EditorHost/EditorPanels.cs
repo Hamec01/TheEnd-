@@ -419,7 +419,12 @@ public sealed class InspectorPanel : ContentControl
 public sealed class ScenePanel : DockPanel
 {
     private readonly EditorSession session;
-    private readonly ListBox list = new() { BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Extended };
+    /// <summary>Selecting thousands of rows at once is one change for the list, not thousands.</summary>
+    private sealed class SceneList : ListBox
+    {
+        public void Choose(System.Collections.IEnumerable rows) => SetSelectedItems(rows);
+    }
+    private readonly SceneList list = new() { BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Extended };
     private readonly TextBox search = new() { Margin = new Thickness(6, 6, 6, 2) };
     private readonly ComboBox kindFilter = new() { Margin = new Thickness(6, 0, 6, 2), ItemsSource = new[] { "Все типы", "Объекты", "Персонажи", "Точка появления" }, SelectedIndex = 0 };
     private readonly TextBlock count = Ui.Label("", true, 11);
@@ -446,6 +451,7 @@ public sealed class ScenePanel : DockPanel
         kindFilter.SelectionChanged += (_, _) => Fill();
         session.ProjectChanged += Fill;
         session.SelectionChanged += ShowSelection;
+        IsVisibleChanged += (_, e) => { if ((bool)e.NewValue) { Fill(); ShowSelection(); } };
         // The keys that act on the selection work from this list too, not only from the map.
         list.PreviewKeyDown += (_, e) =>
         {
@@ -484,10 +490,10 @@ public sealed class ScenePanel : DockPanel
     public void AddRowForChecks(string id) { if (list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == id) is { } row) list.SelectedItems.Add(row); }
     private void ShowSelection()
     {
-        if (updating) return;
+        if (updating || !IsVisible) return;
         updating = true;
-        foreach (ListBoxItem item in list.Items) item.IsSelected = session.Selection.Contains((string)item.Tag);
-        if (list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == session.SelectedId) is { } main) list.ScrollIntoView(main);
+        list.Choose(list.Items.Cast<ListBoxItem>().Where(item => session.Selection.Contains((string)item.Tag)).ToList());
+        if (session.SelectedId is { } id && list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == id) is { } main) list.ScrollIntoView(main);
         updating = false;
     }
     private void BuildFolderBar(ProjectDocument? project)
@@ -507,6 +513,7 @@ public sealed class ScenePanel : DockPanel
         new() { Content = text, Tag = tag, Foreground = Ui.Text, IsSelected = selected, Padding = new Thickness(4 + depth * 14, 1, 4, 1) };
     private void Fill()
     {
+        if (!IsVisible && list.Items.Count > 0) return; // Nobody is looking: it catches up when shown.
         var project = session.Project;
         var placements = project?.Placements ?? [];
         var needle = search.Text.Trim().ToLowerInvariant();
@@ -547,9 +554,12 @@ public sealed class ScenePanel : DockPanel
         var signature = string.Join("\n", rows.Select(r => r.Tag + "|" + r.Depth + "|" + r.Text));
         if (signature == shownRows) { ShowSelection(); return; }
         shownRows = signature;
-        updating = true; list.Items.Clear();
-        foreach (var (text, tag, depth) in rows) list.Items.Add(Row(text, tag, depth, session.Selection.Contains(tag)));
+        updating = true;
+        list.ItemsSource = null;
+        list.Items.Clear();
+        foreach (var (text, tag, depth) in rows) list.Items.Add(Row(text, tag, depth, false));
         updating = false;
+        ShowSelection();
     }
     private string folderBarState = "";
     private void BuildFolderBarIfChanged(ProjectDocument? project)

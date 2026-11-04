@@ -61,6 +61,7 @@ static class SceneStructureChecks
             Op("object.transform") with { Placement = Now().Placements.Single(p => p.Id == "rock") with { GroupId = group.Id } },
             Op("object.place") with { Placement = Placed("free") });
         check(SceneStructure.Members(Now(), "oak").OrderBy(x => x).SequenceEqual(["oak", "rock"]) && SceneStructure.Members(Now(), "free").SequenceEqual(["free"]), "group: members go together; an object outside goes alone");
+        check(SceneStructure.Expand(Now(), ["oak", "free"]).Order().SequenceEqual(["free", "oak", "rock"]), "group: a rectangle over one member takes the group, in one pass");
         var (copies, groups) = SceneStructure.RemapCopies(Now().Placements.Where(p => p.GroupId == group.Id).Select(p => p with { Id = p.Id + "-copy" }).ToList(), Now(), () => "group-b");
         check(groups.Single().Id == "group-b" && groups[0].Name.Contains("Кузница") && copies.All(p => p.GroupId == "group-b"), "group: a copied group is a new group of its own");
         var (lone, none) = SceneStructure.RemapCopies([Now().Placements.Single(p => p.Id == "oak") with { Id = "oak-copy" }], Now(), () => "group-c");

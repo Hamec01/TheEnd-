@@ -790,7 +790,7 @@ if phase == 'first':
             call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': pid, 'expectedRevision': doc()['revision'], 'type': 'editor.batch',
                                                       'operations': [op(type='object.transform', placement={**current, 'x': origin + i * .01})]})
         synced(); steps = 0
-        while project()['canUndo'] and steps < 40:
+        while project()['canUndo'] and steps < 80:
             call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': pid, 'expectedRevision': doc()['revision'], 'type': 'editor.undo', 'operations': []})
             steps += 1
         row('S25', 'Глубина Undo', '60 правок, затем Undo до упора', 'справочно: сколько шагов', f'{steps} шагов из 60, x на {by_id(state["a"])["x"] - origin:.2f} м от начала', 'limit' if steps < 50 else 'ok')

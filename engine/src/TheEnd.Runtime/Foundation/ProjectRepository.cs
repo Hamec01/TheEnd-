@@ -245,14 +245,23 @@ public sealed class ProjectRepository(string root)
                 if (command.Type == "editor.batch")
                 {
                     if (command.Operations.Count == 0) throw new InvalidDataException("Пустой пакет изменений.");
-                    foreach (var op in command.Operations)
+                    var operations = command.Operations;
+                    for (var at = 0; at < operations.Count; at++)
                     {
+                        var op = operations[at];
                         CheckOperationFields(op);
+                        // A run of the same object operation is done in one pass: a stroke or a group of thousands stays linear in the size of the world.
+                        if (op.Type is "object.place" or "object.transform" or "object.remove")
+                        {
+                            var end = at;
+                            while (end + 1 < operations.Count && operations[end + 1].Type == op.Type) CheckOperationFields(operations[++end]);
+                            var run = operations.Skip(at).Take(end - at + 1).ToList();
+                            next = op.Type switch { "object.place" => PlaceMany(next, run), "object.transform" => TransformMany(next, run), _ => RemoveMany(next, run) };
+                            at = end;
+                            continue;
+                        }
                         next = op.Type switch
                         {
-                            "object.place" => Place(next, op),
-                            "object.transform" => Transform(next, op),
-                            "object.remove" => Remove(next, op),
                             "terrain.paint" => PaintTerrain(next, op),
                             "terrain.remove" => RemoveTerrain(next, op),
                             "prefab.upsert" => UpsertPrefab(next, op),
@@ -365,23 +374,48 @@ public sealed class ProjectRepository(string root)
         if (asset.Id != id) throw new InvalidDataException("ID ассета не совпадает.");
         return asset;
     }
-    private ProjectDocument Place(ProjectDocument p, EditOperation op)
+    private ProjectDocument PlaceMany(ProjectDocument p, IReadOnlyList<EditOperation> operations)
     {
-        var placement = op.Placement ?? throw new InvalidDataException("Не задан объект.");
-        if (p.Placements.Any(o => o.Id == placement.Id)) throw new InvalidDataException("Такой объект уже существует.");
-        var asset = ImportedAsset(p, placement.AssetId);
-        return p with { Assets = p.Assets.Any(a => a.Id == asset.Id) ? p.Assets : [.. p.Assets, asset], Placements = [.. p.Placements, placement] };
+        var ids = p.Placements.Select(o => o.Id).ToHashSet(StringComparer.Ordinal);
+        var placements = new List<WorldPlacement>(p.Placements.Count + operations.Count); placements.AddRange(p.Placements);
+        var assets = p.Assets; var known = p.Assets.Select(a => a.Id).ToHashSet(StringComparer.Ordinal);
+        var asked = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var op in operations)
+        {
+            var placement = op.Placement ?? throw new InvalidDataException("Не задан объект.");
+            if (!ids.Add(placement.Id)) throw new InvalidDataException("Такой объект уже существует.");
+            if (asked.Add(placement.AssetId))
+            {
+                var asset = ImportedAsset(p with { Assets = assets }, placement.AssetId);
+                if (known.Add(asset.Id)) assets = [.. assets, asset];
+            }
+            placements.Add(placement);
+        }
+        return p with { Assets = assets, Placements = placements };
     }
-    private static ProjectDocument Transform(ProjectDocument p, EditOperation op)
+    private static ProjectDocument TransformMany(ProjectDocument p, IReadOnlyList<EditOperation> operations)
     {
-        var placement = op.Placement ?? throw new InvalidDataException("Не задан объект.");
-        if (!p.Placements.Any(o => o.Id == placement.Id)) throw new InvalidDataException("Объект не найден.");
-        return p with { Placements = p.Placements.Select(o => o.Id == placement.Id ? placement : o).ToList() };
+        var index = new Dictionary<string, int>(p.Placements.Count, StringComparer.Ordinal);
+        for (var i = 0; i < p.Placements.Count; i++) index[p.Placements[i].Id] = i;
+        var placements = new List<WorldPlacement>(p.Placements);
+        foreach (var op in operations)
+        {
+            var placement = op.Placement ?? throw new InvalidDataException("Не задан объект.");
+            if (!index.TryGetValue(placement.Id, out var at)) throw new InvalidDataException("Объект не найден.");
+            placements[at] = placement;
+        }
+        return p with { Placements = placements };
     }
-    private static ProjectDocument Remove(ProjectDocument p, EditOperation op)
+    private static ProjectDocument RemoveMany(ProjectDocument p, IReadOnlyList<EditOperation> operations)
     {
-        if (op.PlacementId is null || !p.Placements.Any(o => o.Id == op.PlacementId)) throw new InvalidDataException("Объект не найден.");
-        return CompositePrefabs.DropEmptyInstances(SceneStructure.DropEmptyGroups(p with { Placements = p.Placements.Where(o => o.Id != op.PlacementId).ToList() }));
+        var ids = p.Placements.Select(o => o.Id).ToHashSet(StringComparer.Ordinal);
+        var gone = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var op in operations)
+        {
+            if (op.PlacementId is null || !ids.Remove(op.PlacementId)) throw new InvalidDataException("Объект не найден.");
+            gone.Add(op.PlacementId);
+        }
+        return CompositePrefabs.DropEmptyInstances(SceneStructure.DropEmptyGroups(p with { Placements = [.. p.Placements.Where(o => !gone.Contains(o.Id))] }));
     }
     private static ProjectDocument PaintTerrain(ProjectDocument p, EditOperation op)
     {
@@ -601,10 +635,11 @@ public sealed class ProjectRepository(string root)
             ValidateGraphics(prefab.Components.Graphics, p, "Prefab");
             ValidateLinks(prefab.Components.Links, p);
         }
+        var knownAssets = p.Assets.Select(a => a.Id).ToHashSet(StringComparer.Ordinal); var knownPrefabs = p.Prefabs.Select(item => item.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var placement in p.Placements)
         {
-            if (placement.SpaceId != p.Spaces[0].Id || !p.Assets.Any(a => a.Id == placement.AssetId)) throw new InvalidDataException("Объект ссылается на отсутствующий ассет или пространство.");
-            if (placement.PrefabId is { } prefabId && !p.Prefabs.Any(item => item.Id == prefabId)) throw new InvalidDataException("Placement ссылается на отсутствующий prefab.");
+            if (placement.SpaceId != p.Spaces[0].Id || !knownAssets.Contains(placement.AssetId)) throw new InvalidDataException("Объект ссылается на отсутствующий ассет или пространство.");
+            if (placement.PrefabId is { } prefabId && !knownPrefabs.Contains(prefabId)) throw new InvalidDataException("Placement ссылается на отсутствующий prefab.");
             ValidateGraphics(placement.Overrides?.Graphics, p, "Instance override");
             ValidateLinks(placement.Overrides?.Links, p);
         }

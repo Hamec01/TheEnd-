@@ -199,6 +199,8 @@ static class SelectionChecks
         Command("editor.undo", []);
 
         Recovery(root, repository, id, check);
+        var cheap = TheEnd.Runtime.EditorBenchmark.Run([30], quick: true);
+        check(cheap.Measures.Count >= 8 && cheap.Measures.All(m => m.P50Ms >= 0), "benchmark: the editor's data path can be measured");
         var selection = new SelectionModel(); selection.Replace(editable.Select(p => p.Id));
         Command("editor.batch", [Op("object.remove") with { PlacementId = editable[0].Id }]);
         selection.Retain(Now().Placements.Select(p => p.Id).ToHashSet());

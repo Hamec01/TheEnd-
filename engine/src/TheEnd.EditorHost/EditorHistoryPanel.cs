@@ -35,10 +35,13 @@ public sealed class HistoryPanel : ContentControl
         Content = Ui.Scroll(stack);
         steps.SelectionChanged += (_, _) => { if (!filling && steps.SelectedItem is ListBoxItem { Tag: long revision }) Dispatcher.BeginInvoke(() => session.UndoBackTo(revision)); };
         session.HistoryChanged += Fill; session.ProjectChanged += Fill;
+        // Reading copies from disk on every edit would make each edit slower for a panel nobody is looking at.
+        IsVisibleChanged += (_, e) => { if ((bool)e.NewValue) { Fill(); BuildRecovery(); } };
         Fill();
     }
     private void Fill()
     {
+        if (!IsVisible) return;
         filling = true; steps.Items.Clear();
         foreach (var step in Enumerable.Reverse(session.History))
             steps.Items.Add(new ListBoxItem { Content = $"r{step.Revision} · {step.Text}", Tag = step.Revision, Foreground = Ui.Text });
@@ -46,7 +49,6 @@ public sealed class HistoryPanel : ContentControl
         var worst = session.History.OrderByDescending(s => s.Milliseconds).FirstOrDefault();
         slow.Text = worst is null ? "" : $"Самое долгое действие: {worst.Text} — {worst.Milliseconds:0} мс.";
         errors.Text = session.Errors.Count == 0 ? "" : "Последние отказы:" + Environment.NewLine + string.Join(Environment.NewLine, session.Errors.TakeLast(5));
-        BuildRecovery();
     }
     private void Check()
     {

@@ -63,6 +63,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private Dictionary<string, DrawSprite> spriteById = new(StringComparer.Ordinal);
     /// <summary>The objects that are selected together with this one. Set by the shell; a click takes the whole group.</summary>
     public Func<string, IReadOnlyList<string>>? GroupOf { get; set; }
+    public Func<IEnumerable<string>, IReadOnlyList<string>>? GroupsOf { get; set; }
     private IReadOnlyList<string> Together(string id) => GroupOf?.Invoke(id) ?? [id];
     private HashSet<string> hiddenInEditor = new(StringComparer.Ordinal);
     private XPoint? marqueeStart, marqueeEnd;
@@ -516,7 +517,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             }
             return;
         }
-        var taken = GroupEdits.InRectangle(drawList!.Sprites.Where(s => !hiddenInEditor.Contains(s.Id)), start.X, start.Y, world.X, world.Y).SelectMany(Together).Distinct().ToList();
+        var taken = GroupEdits.InRectangle(drawList!.Sprites.Where(s => !hiddenInEditor.Contains(s.Id)), start.X, start.Y, world.X, world.Y) is var inside && GroupsOf is { } expand ? [.. expand(inside)] : GroupEdits.InRectangle(drawList.Sprites, start.X, start.Y, world.X, world.Y);
         if (add) selection.Add(taken); else selection.Replace(taken);
     }
     private void DrawStroke(IReadOnlyList<XPoint> points, double radius, XColor color)

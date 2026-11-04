@@ -8,6 +8,8 @@ try
         Console.WriteLine(JsonSerializer.Serialize(WorldLoadProbe.Run(), new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine("Synthetic CPU scheduling/spatial-index workload only; not combat or graphics FPS.");
     }
+    else if (args is ["benchmark-editor"])
+        Console.WriteLine(JsonSerializer.Serialize(TheEnd.Runtime.EditorBenchmark.Run([100, 1000, 5000, 10000], quick: false), new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     else if (args is ["benchmark-game"])
         Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.Run(quick: false), new JsonSerializerOptions { WriteIndented = true }));
     else if (args is ["benchmark-project-copy", var copyRoot, var projectId])
