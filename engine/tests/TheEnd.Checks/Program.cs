@@ -71,4 +71,5 @@ ZoneQuestChecks.Run(Check);
 DataModelChecks.Run(Check, Reject);
 WorldPartitionChecks.Run(Check, Reject);
 EditorOperationChecks.Run(Check);
+VisualChecks.Run(Check, Reject);
 Console.WriteLine($"{checks} checks passed (including 116 TS spatial comparisons).");

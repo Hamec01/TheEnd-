@@ -12,7 +12,8 @@ static class LibraryChecks
         var timer = Stopwatch.StartNew();
         var index = library.Index();
         check(timer.ElapsedMilliseconds < 2000, $"Composer packs indexed from disk in {timer.ElapsedMilliseconds} ms");
-        check(index.Diagnostics.Count == 0, "all known Composer pack manifests read: " + string.Join("; ", index.Diagnostics.Select(d => d.Path + ": " + d.Message)));
+        var problems = index.Diagnostics.Where(d => d.Code != "library.pack_not_connected").ToList();
+        check(problems.Count == 0, "all known Composer pack manifests read: " + string.Join("; ", problems.Select(d => d.Path + ": " + d.Message)));
         check(index.Entries.Count >= 100, $"library lists {index.Entries.Count} ready sprites without Composer running");
         check(index.Entries.Select(e => e.Id).Distinct().Count() == index.Entries.Count, "library IDs unique");
         check(index.Entries.All(e => library.Find(e.Id) is { Width: > 0, Height: > 0 } s && File.Exists(s.File)), "every library entry points to an existing PNG rectangle");

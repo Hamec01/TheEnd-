@@ -335,6 +335,24 @@ public sealed class ProjectPanel : ContentControl
                 try { var asset = session.Repository.ImportReference(p.Id, File.ReadAllBytes(dialog.FileName)); session.Apply([EditorSession.Op("world.reference") with { AssetId = asset.Id }], "Подложка добавлена."); }
                 catch (Exception e) when (e is IOException or InvalidDataException) { session.Say(e.Message); }
             }));
+            if (p.Characters.Count > 0)
+            {
+                var looks = new GroupBox { Header = "Внешность персонажей (из Composer)" }; var v = new StackPanel(); looks.Content = v; stack.Children.Add(looks);
+                var sets = new List<(string? MotionSet, string Name)> { (null, "Метка без анимации"), (ComposerPackLibrary.BareMotionSet, "Чиби без внешности") };
+                foreach (var exported in session.Library.CharacterMotionSets()) sets.Add((exported.MotionSet, exported.Name));
+                foreach (var character in p.Characters)
+                {
+                    var known = sets.FindIndex(x => x.MotionSet == character.MotionSet);
+                    if (known < 0) { sets.Add((character.MotionSet, character.MotionSet + " (нет в библиотеке)")); known = sets.Count - 1; }
+                    var look = new ComboBox { ItemsSource = sets.Select(x => x.Name).ToList(), SelectedIndex = known };
+                    look.SelectionChanged += (_, _) =>
+                    {
+                        if (look.SelectedIndex >= 0 && sets[look.SelectedIndex].MotionSet != character.MotionSet)
+                            session.Apply([EditorSession.Op("character.upsert") with { Character = character with { MotionSet = sets[look.SelectedIndex].MotionSet } }], $"Внешность «{character.Name}» изменена.");
+                    };
+                    v.Children.Add(Ui.Label(character.Name)); v.Children.Add(look);
+                }
+            }
             var law = new GroupBox { Header = "Закон мира: размеры и коллизии" }; var l = new StackPanel(); law.Content = l; stack.Children.Add(law);
             var result = Ui.Label("1 м = 100 ед. Composer, чиби 2.22 м. Коллайдер у основания картинки.", true, 11); l.Children.Add(result);
             l.Children.Add(Ui.Row(
@@ -392,7 +410,7 @@ public sealed class PlayPanel : ContentControl
     private void Attach(PlaySnapshot play)
     {
         session.PlaySessionId = play.Session.Id; playing = play.Package.Project;
-        viewport.AttachPlay(play.Session.Id, session.Sessions, play.Package.Project, session.Library);
+        viewport.AttachPlay(play.Session.Id, session.Sessions, play.Package, session.Library);
         start.IsEnabled = false; stop.IsEnabled = true; save.IsEnabled = true; timer.Start();
     }
     public void Stop()

@@ -11,7 +11,7 @@ public static class GameVersions
     public const string Rules = "foundation-1";
 }
 
-public sealed class PackageSessions(ProjectRepository repository)
+public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime.Library.ComposerPackLibrary? library = null)
 {
     private readonly object gate = new();
     private readonly Dictionary<string, GameSave> sessions = [];
@@ -52,7 +52,35 @@ public sealed class PackageSessions(ProjectRepository repository)
         }
         finally { if (File.Exists(temp)) File.Delete(temp); }
     }
-    public static string PackageHash(ProjectDocument project)
+    /// <summary>File of a visual in the shared store, or null when it is gone: Play then draws a stand-in and the rules do not notice.</summary>
+    public string? VisualFile(AssetRef asset)
+    {
+        var blob = BlobPath(asset);
+        return File.Exists(blob) ? blob : null;
+    }
+    /// <summary>Chibi clips and effects the project shows, read from the library when publishing so the package no longer needs it.</summary>
+    private List<(PackageVisual Visual, string Image, string? Clip)> CollectVisuals(ProjectDocument project)
+    {
+        var result = new List<(PackageVisual, string, string?)>();
+        if (library is null) return result;
+        static AssetRef Hashed(string file, string mediaType)
+        {
+            using var stream = File.OpenRead(file);
+            var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(stream));
+            return new() { Id = "visual-" + hash[..16], Uri = "assets/" + hash + Path.GetExtension(file).ToLowerInvariant(), Sha256 = hash, MediaType = mediaType };
+        }
+        foreach (var id in TheEnd.Runtime.Library.ComposerPackLibrary.VisualEntryIds(project))
+        {
+            TheEnd.Runtime.Library.LibrarySource source;
+            try { source = library.Find(id); } catch (KeyNotFoundException) { continue; }
+            var clip = source.Entry.Group == "chibi-motion" ? Path.ChangeExtension(source.File, ".json") : null;
+            if (clip is not null && !File.Exists(clip)) clip = null;
+            result.Add((new PackageVisual { EntryId = id, Entry = source.Entry, X = source.X, Y = source.Y, Width = source.Width, Height = source.Height,
+                Image = Hashed(source.File, "image/png"), Clip = clip is null ? null : Hashed(clip, "application/json") }, source.File, clip));
+        }
+        return result;
+    }
+    public static string PackageHash(ProjectDocument project, IReadOnlyList<PackageVisual>? visuals = null)
     {
         var node = System.Text.Json.Nodes.JsonNode.Parse(ContractJson.Write(project))!.AsObject();
         // Additive optional scene data must not invalidate packages created before placements existed.
@@ -72,7 +100,9 @@ public sealed class PackageSessions(ProjectRepository repository)
                 foreach (var field in new[] { "steps", "conditions", "triggers", "rewardFlags" })
                     if (quest[field] is System.Text.Json.Nodes.JsonArray { Count: 0 }) quest.Remove(field);
         // The prefix is frozen, not GameVersions.Rules: published packages must keep verifying.
-        return ContractJson.Hash("foundation-1\n" + node.ToJsonString(ContractJson.Options));
+        // Without visuals the hash is what it always was, so older packages keep verifying.
+        var visualsPart = visuals is { Count: > 0 } ? "\n" + string.Join("\n", visuals.Select(ContractJson.Write<PackageVisual>)) : "";
+        return ContractJson.Hash("foundation-1\n" + node.ToJsonString(ContractJson.Options) + visualsPart);
     }
     public ContentPackage Publish(string projectId, long expectedRevision)
     {
@@ -87,13 +117,19 @@ public sealed class PackageSessions(ProjectRepository repository)
             foreach (var placement in p.Placements)
                 if (placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth)
                     throw new InvalidDataException($"placements[{placement.Id}]: объект за границами карты. Draft сохранён; переместите объект перед публикацией.");
-            var hash = PackageHash(p);
-            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = GameVersions.Rules, Project = p };
+            var visuals = CollectVisuals(p);
+            var hash = PackageHash(p, visuals.Select(v => v.Visual).ToList());
+            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = GameVersions.Rules, Project = p, Visuals = visuals.Select(v => v.Visual).ToList() };
             var directory = PackageDirectory(package.Id);
             var path = Path.Combine(directory, "package.json");
             // Identical publishes reuse the immutable package: nothing is read or copied again.
             if (File.Exists(path)) return LoadPackage(package.Id);
             foreach (var asset in p.Assets) StoreBlob(Path.Combine(repository.DirectoryFor(projectId), asset.Uri), asset);
+            foreach (var (visual, image, clip) in visuals)
+            {
+                StoreBlob(image, visual.Image);
+                if (clip is not null) StoreBlob(clip, visual.Clip!);
+            }
             lock (gate)
             {
                 Directory.CreateDirectory(directory);
@@ -108,7 +144,7 @@ public sealed class PackageSessions(ProjectRepository repository)
         {
             var package = ContractJson.Read<ContentPackage>(File.ReadAllText(Path.Combine(PackageDirectory(id), "package.json")));
             ProjectRepository.Validate(package.Project);
-            if (package.Id != id || package.Hash != PackageHash(package.Project) || id != "package-" + package.Hash)
+            if (package.Id != id || package.Hash != PackageHash(package.Project, package.Visuals) || id != "package-" + package.Hash)
                 throw new InvalidDataException("Пакет повреждён или несовместим.");
             // Blobs are verified when written; loading only checks presence instead of re-hashing every asset.
             foreach (var asset in package.Project.Assets) _ = AssetPath(id, asset);

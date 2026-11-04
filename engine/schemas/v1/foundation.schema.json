@@ -1157,6 +1157,13 @@
         },
         "project": {
           "$ref": "#/$defs/ProjectDocument"
+        },
+        "visuals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PackageVisual"
+          },
+          "maxItems": 4096
         }
       }
     },
@@ -1802,9 +1809,9 @@
         },
         "motionSet": {
           "type": "string",
-          "enum": [
-            "chibi-adult"
-          ]
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_:-]+$"
         },
         "tint": {
           "type": "string",
@@ -3376,6 +3383,56 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1000000
+        }
+      }
+    },
+    "PackageVisual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entryId",
+        "entry",
+        "x",
+        "y",
+        "width",
+        "height",
+        "image"
+      ],
+      "properties": {
+        "entryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "entry": {
+          "$ref": "#/$defs/LibraryEntry"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "image": {
+          "$ref": "#/$defs/AssetRef"
+        },
+        "clip": {
+          "$ref": "#/$defs/AssetRef"
         }
       }
     }

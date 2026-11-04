@@ -1,6 +1,7 @@
 # End-to-end slice in the real editor window, on an isolated projects folder. Real worlds are never opened.
 # Editor settings are restored afterwards; the frame cache in %LOCALAPPDATA%\TheEnd\cache may grow.
-param([switch]$NoWebPanel) # -NoWebPanel starts the editor as if the React build did not exist.
+# -NoWebPanel starts the editor as if the React build did not exist; -NoComposer as if the Asset Composer folder did not.
+param([switch]$NoWebPanel, [switch]$NoComposer)
 $ErrorActionPreference = 'Stop'
 $engineRoot = $PSScriptRoot
 $dotnetRoot = Join-Path $engineRoot '.tools/dotnet'
@@ -20,11 +21,12 @@ foreach ($name in $settings) { $file = Join-Path $userData $name; if (Test-Path 
 
 $env:THEEND_PROJECTS_ROOT = $projects
 $env:DOTNET_ROOT = $dotnetRoot
+if ($NoComposer) { $env:THEEND_COMPOSER_PACKS = Join-Path $work 'no-composer' }
 $editor = $null; $code = 1
 try {
     $editor = Start-Process $exe -ArgumentList @('--web-root', $webRoot) -WorkingDirectory (Split-Path $exe) -PassThru
     $ErrorActionPreference = 'Continue'
-    & python (Join-Path $engineRoot 'scripts/e2e-slice.py') $work $editor.Id
+    & python (Join-Path $engineRoot 'scripts/e2e-slice.py') $work $editor.Id $(if ($NoComposer) { 'no-composer' })
     $code = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     if ($editor.HasExited) { Write-Output 'FAIL editor exited during the scenario'; $code = 1 }
@@ -34,6 +36,7 @@ try {
         if (-not $editor.WaitForExit(15000)) { Stop-Process -Id $editor.Id -Force }
     }
     Remove-Item Env:\THEEND_PROJECTS_ROOT
+    if ($NoComposer) { Remove-Item Env:\THEEND_COMPOSER_PACKS }
     foreach ($name in $settings) {
         $saved = Join-Path $work $name; $file = Join-Path $userData $name
         if (Test-Path -LiteralPath $saved) { Copy-Item -LiteralPath $saved $file -Force } elseif (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }

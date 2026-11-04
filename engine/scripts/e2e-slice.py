@@ -6,6 +6,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
 EDITOR = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+NO_COMPOSER = len(sys.argv) > 3 and sys.argv[3] == 'no-composer'
 spec = importlib.util.spec_from_file_location('arena', Path(__file__).with_name('build-arena-map.py'))
 arena = importlib.util.module_from_spec(spec); spec.loader.exec_module(arena)
 call, BASE = arena.call, arena.BASE
@@ -29,8 +30,12 @@ else: raise SystemExit('FAIL editor did not answer on ' + BASE)
 expect(status['ready'] and status['error'] is None, 'editor is ready without an export queue')
 
 index = call('GET', '/api/library')
-expect(len(index['entries']) > 0 and not index['diagnostics'], f"library: {len(index['entries'])} entries, no diagnostics")
-expect(len(raw(f"/api/library/{index['entries'][0]['id']}/thumbnail")) > 0, 'library thumbnail is served')
+problems = [d for d in index['diagnostics'] if d['code'] != 'library.pack_not_connected']
+if NO_COMPOSER:
+    expect(not index['entries'] and any(d['code'] == 'library.root_missing' for d in problems), 'without Composer the library is empty and says why')
+else:
+    expect(len(index['entries']) > 0 and not problems, f"library: {len(index['entries'])} entries, no problems")
+    expect(len(raw(f"/api/library/{index['entries'][0]['id']}/thumbnail")) > 0, 'library thumbnail is served')
 
 
 def window_handles(process):
@@ -73,7 +78,7 @@ def control(name, action='invoke'):
 
 
 # The real window, driven by window messages and UI Automation of this process only.
-if EDITOR:
+if EDITOR and not NO_COMPOSER:
     home = call('GET', '/api/foundation/projects')[0]['id']
     opened = lambda: call('GET', f'/api/foundation/projects/{home}')
     plain = next(e for e in index['entries'] if e['category'] == 'environment')
@@ -130,8 +135,15 @@ def command(kind):
 expect(command('editor.undo') and len(world.p['placements']) == placed - 1, 'undo removes the last placement')
 expect(command('editor.redo') and len(world.p['placements']) == placed, 'redo restores it')
 
-publish = f"/api/foundation/projects/{pid}/publish?revision={world.p['revision']}"
+# Composer characters when exported: the hero and the enemies get a face in Play and in the package.
+looks = {e['id'] for e in index['entries']}
+if 'chibi_ranger_idle' in looks and 'chibi_viking_idle' in looks:
+    world.edit(*[arena.op('character.upsert', character={**c, 'motionSet': 'chibi:ranger' if c['role'] == 'player' else 'chibi:viking'}) for c in world.p['characters'] if c.get('motionSet')])
+
+publish =f"/api/foundation/projects/{pid}/publish?revision={world.p['revision']}"
 package = call('POST', publish, {})
+if 'chibi_ranger_idle' in looks:
+    expect(any(v['entryId'] == 'chibi_ranger_idle' for v in package['visuals']) and any(v['entryId'] == 'chibi_viking_idle' for v in package['visuals']), 'package carries the Composer characters')
 expect(call('POST', publish, {})['hash'] == package['hash'], 'second publish returns the same package')
 
 sid = call('POST', f"/api/foundation/packages/{package['id']}/play", {})['session']['id']

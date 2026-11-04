@@ -18,7 +18,18 @@ namespace TheEnd.EditorHost;
 /// </summary>
 public sealed partial class NativeViewport
 {
-    private sealed record PlayAttachment(string SessionId, PackageSessions Sessions, ProjectDocument Project, ComposerPackLibrary? Library);
+    private sealed record PlayAttachment(string SessionId, PackageSessions Sessions, ContentPackage Package, ComposerPackLibrary? Library)
+    {
+        public ProjectDocument Project => Package.Project;
+    }
+    /// <summary>Drawn side per actor. Presentation state: not part of saves or rules.</summary>
+    private readonly Dictionary<string, bool> drawnLeft = [];
+    private bool DrawnLeft(ActorState actor)
+    {
+        var left = TheEnd.Runtime.Gameplay.VisualFacing.IsLeft(drawnLeft.GetValueOrDefault(actor.Id), actor.FacingX);
+        drawnLeft[actor.Id] = left;
+        return left;
+    }
     private PlayAttachment? play;
     private double playViewMeters = 18;
     private XPoint mouse;
@@ -29,9 +40,9 @@ public sealed partial class NativeViewport
     public event Action<string>? PlayMessage;
     public bool Playing => play is not null;
 
-    public void AttachPlay(string sessionId, PackageSessions sessions, ProjectDocument project, ComposerPackLibrary? library)
+    public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        play = new(sessionId, sessions, project, library); aimingSlot = null; renderDirty = true;
+        play = new(sessionId, sessions, package, library); aimingSlot = null; renderDirty = true; drawnLeft.Clear();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; }
@@ -96,13 +107,13 @@ public sealed partial class NativeViewport
         var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
         var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
         var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
-        if (character?.MotionSet == "chibi-adult" && DrawMotion(actor, character, project, position)) height = 2.1f;
+        if (character?.MotionSet is not null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
         {
             var pivot = new XPoint((float)(placementSprite?.PivotX ?? .5), (float)(placementSprite?.PivotY ?? .92));
             if (placementSprite is null) width = height * texture.Width / Math.Max(1, texture.Height);
             batch!.Draw(texture, position, null, tint, dead ? MathHelper.PiOver2 * .9f : 0, new XPoint(pivot.X * texture.Width, pivot.Y * texture.Height),
-                new XPoint(width / texture.Width, height / texture.Height), actor.FacingX < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+                new XPoint(width / texture.Width, height / texture.Height), DrawnLeft(actor) ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
         else
         {
@@ -138,8 +149,9 @@ public sealed partial class NativeViewport
         var started = previous.Clip == key ? previous.Started : now;
         motionState[actor.Id] = (key, started, actor.Hp, hitAt);
         // A clip still loading falls back to idle instead of flashing the placeholder token.
-        if ((LibraryTexture("chibi_" + clip) ?? LibraryTexture("chibi_idle")) is not { } sheet || !clipMeta.TryGetValue(sheet.Entry.Id, out var meta)) return false;
-        if (sheet.Entry.Id != "chibi_" + clip) { clip = "idle"; started = now; }
+        var set = character.MotionSet!; var wanted = ComposerPackLibrary.MotionEntryId(set, clip);
+        if ((LibraryTexture(wanted) ?? LibraryTexture(ComposerPackLibrary.MotionEntryId(set, "idle"))) is not { } sheet || !clipMeta.TryGetValue(VisualKey(sheet.Entry.Id), out var meta)) return false;
+        if (sheet.Entry.Id != wanted) { clip = "idle"; started = now; }
         var entry = sheet.Entry; var frames = meta.Frames.Length;
         var elapsed = (now - started).TotalSeconds * (entry.Fps ?? 24);
         // Skill/attack clips are long; compress them to the gameplay action so the swing lands with the hit.
@@ -152,7 +164,7 @@ public sealed partial class NativeViewport
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         // Metres per pixel from the clip's camera: the chibi is 2.22 m in every clip (world law).
         var metresPerPixel = (float)(meta.CameraSize / meta.FrameWidth / TheEnd.Runtime.Library.WorldLaw.ComposerUnitsPerMetre);
-        var flip = actor.FacingX < 0;
+        var flip = DrawnLeft(actor);
         var pivot = new XPoint(flip ? f.W - f.PivotX : f.PivotX, f.PivotY);
         batch!.Draw(sheet.Texture, position, source, tint, 0, pivot, new XPoint(metresPerPixel), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         return true;
@@ -226,32 +238,47 @@ public sealed partial class NativeViewport
     }
     private (Texture2D Texture, LibraryEntry Entry)? LibraryTexture(string entryId)
     {
-        if (vfx.TryGetValue(entryId, out var ready)) return ready;
-        if (play?.Library is not { } library || !vfxLoading.Add(entryId)) return null;
-        _ = LoadLibraryTexture(library, entryId);
+        var key = VisualKey(entryId);
+        if (vfx.TryGetValue(key, out var ready)) return ready;
+        if (play is not { } attachment || !vfxLoading.Add(key)) return null;
+        _ = LoadLibraryTexture(attachment, entryId, key);
         return null;
     }
+    /// <summary>Art belongs to a package: another publication may hold another drawing under the same entry.</summary>
+    private string VisualKey(string entryId) => (play?.Package.Id ?? "") + ":" + entryId;
     private sealed record ClipFrame(int X, int Y, int W, int H, float PivotX, float PivotY);
     private sealed record ClipMeta(double CameraSize, double FrameWidth, ClipFrame[] Frames);
     private readonly Dictionary<string, ClipMeta> clipMeta = [];
-    private async Task LoadLibraryTexture(ComposerPackLibrary library, string entryId)
+    private async Task LoadLibraryTexture(PlayAttachment attachment, string entryId, string key)
     {
         try
         {
-            var source = library.Find(entryId);
+            // The package holds its own art; the library only serves packages published before that.
+            LibrarySource source; string? clipFile;
+            if (attachment.Package.Visuals.FirstOrDefault(v => v.EntryId == entryId) is { } packaged)
+            {
+                source = new(packaged.Entry, attachment.Sessions.VisualFile(packaged.Image) ?? throw new FileNotFoundException("Нет файла " + entryId), (int)packaged.X, (int)packaged.Y, (int)packaged.Width, (int)packaged.Height);
+                clipFile = packaged.Clip is { } clipAsset ? attachment.Sessions.VisualFile(clipAsset) : null;
+            }
+            else if (attachment.Library is { } library && attachment.Package.Visuals.Count == 0)
+            {
+                source = library.Find(entryId);
+                clipFile = Path.ChangeExtension(source.File, ".json");
+            }
+            else return;
             if (source.Entry.Group == "chibi-motion")
             {
                 // Composer clip metadata: camera size and per-frame rectangles/root pivots.
-                using var json = System.Text.Json.JsonDocument.Parse(await File.ReadAllTextAsync(Path.ChangeExtension(source.File, ".json")));
+                using var json = System.Text.Json.JsonDocument.Parse(await File.ReadAllTextAsync(clipFile ?? throw new FileNotFoundException("Нет данных клипа " + entryId)));
                 var root = json.RootElement;
-                clipMeta[entryId] = new(root.GetProperty("camera").GetProperty("size").GetDouble(), root.GetProperty("frameWidth").GetDouble(),
+                clipMeta[key] = new(root.GetProperty("camera").GetProperty("size").GetDouble(), root.GetProperty("frameWidth").GetDouble(),
                     root.GetProperty("frames").EnumerateArray().Select(f => new ClipFrame(f.GetProperty("x").GetInt32(), f.GetProperty("y").GetInt32(), f.GetProperty("w").GetInt32(), f.GetProperty("h").GetInt32(),
                         (float)f.GetProperty("rootPivot").GetProperty("x").GetDouble(), (float)f.GetProperty("rootPivot").GetProperty("y").GetDouble())).ToArray());
             }
             var png = await stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, 4096);
             if (device is null || device.IsDisposed) return;
             using var bytes = new MemoryStream(png);
-            vfx[entryId] = (Texture2D.FromStream(device, bytes), source.Entry);
+            vfx[key] = (Texture2D.FromStream(device, bytes), source.Entry);
         }
         catch (Exception error) when (error is IOException or KeyNotFoundException or InvalidDataException or InvalidOperationException or NotSupportedException or System.Text.Json.JsonException) { }
     }

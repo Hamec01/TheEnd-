@@ -27,6 +27,22 @@ public sealed class ComposerPackLibrary(string root)
         ?? Path.Combine(Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer", "public", "asset-packs");
 
     public LibraryIndex Index() { lock (gate) return Load().Index; }
+    public const string BareMotionSet = "chibi-adult";
+    private const string CharactersPack = "chibi-characters-v1";
+    /// <summary>Library entry of a clip in a motion set: the bare chibi, or "chibi:knight" for a character exported from Composer.</summary>
+    public static string MotionEntryId(string motionSet, string clip) =>
+        motionSet.StartsWith("chibi:", StringComparison.Ordinal) ? "chibi_" + motionSet["chibi:".Length..] + "_" + clip : "chibi_" + clip;
+    /// <summary>Characters exported from Composer, as (motion set, name).</summary>
+    public IReadOnlyList<(string MotionSet, string Name)> CharacterMotionSets()
+    {
+        lock (gate) { _ = Load(); return characters; }
+    }
+    private IReadOnlyList<(string MotionSet, string Name)> characters = [];
+    /// <summary>What a published project needs on screen: its motion sets and skill effects. Rules never read these.</summary>
+    public static IEnumerable<string> VisualEntryIds(ProjectDocument project) =>
+        project.Characters.Where(c => c.MotionSet is not null).SelectMany(c => ChibiMotions.Select(clip => MotionEntryId(c.MotionSet!, clip)))
+            .Concat(project.Skills.SelectMany(s => new[] { s.VfxEntryId, s.ImpactVfxEntryId }).OfType<string>().Where(id => id.Length > 0))
+            .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
     public LibrarySource Find(string id)
     {
         lock (gate) return Load().Sources.TryGetValue(id, out var source) ? source : throw new KeyNotFoundException("Ассет библиотеки не найден: " + id);
@@ -53,8 +69,9 @@ public sealed class ComposerPackLibrary(string root)
                 catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
                 { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack, Message = "Манифест пака не прочитан: " + error.Message }); }
             }
-        var motions = Path.Combine(Root, "chibi-tokens-v1", "sprites");
-        if (Directory.Exists(motions))
+        void Motions(string motions, string pack, string set, string? prefix)
+        {
+            if (!Directory.Exists(motions)) return;
             foreach (var name in ChibiMotions)
             {
                 var json = Path.Combine(motions, name + ".json");
@@ -65,14 +82,38 @@ public sealed class ComposerPackLibrary(string root)
                     var root = document.RootElement; var frames = root.GetProperty("frames");
                     int w = root.GetProperty("frameWidth").GetInt32(), h = root.GetProperty("frameHeight").GetInt32(), cols = root.GetProperty("cols").GetInt32(), rows = root.GetProperty("rows").GetInt32();
                     var pivot = frames[0].GetProperty("rootPivot");
-                    var source = Make(motions, "chibi-tokens-v1", "chibi_" + name, root.GetProperty("label").GetString() ?? name, "character", "chibi-motion", name + ".png",
+                    var label = root.GetProperty("label").GetString() ?? name;
+                    var source = Make(motions, pack, MotionEntryId(set, name), prefix is null ? label : prefix + " · " + label, "character", "chibi-motion", name + ".png",
                         0, 0, w * cols, h * rows, pivot.GetProperty("x").GetDouble() / w, pivot.GetProperty("y").GetDouble() / h, 2, 0);
                     sources.Add(source with { Entry = source.Entry with { Aspect = (double)h / w, Frames = frames.GetArrayLength(), Columns = cols,
                         Fps = root.GetProperty("fps").GetDouble(), Loop = root.GetProperty("loops").GetBoolean() } });
                 }
                 catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or IOException)
-                { diagnostics.Add(new() { Code = "library.pack_invalid", Path = "chibi-tokens-v1/sprites/" + name, Message = "Клип не прочитан: " + error.Message }); }
+                { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack + "/" + name, Message = "Клип не прочитан: " + error.Message }); }
             }
+        }
+        Motions(Path.Combine(Root, "chibi-tokens-v1", "sprites"), "chibi-tokens-v1", BareMotionSet, null);
+        var exported = new List<(string, string)>();
+        var charactersManifest = Path.Combine(Root, CharactersPack, "manifest.json");
+        if (File.Exists(charactersManifest))
+            try
+            {
+                using var document = JsonDocument.Parse(File.ReadAllText(charactersManifest));
+                foreach (var character in document.RootElement.GetProperty("characters").EnumerateArray())
+                {
+                    var id = character.GetProperty("id").GetString()!; var name = character.GetProperty("name").GetString()!;
+                    if (!id.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c is '_' or '-')) throw new FormatException("Небезопасный ID персонажа " + id);
+                    Motions(Path.Combine(Root, CharactersPack, id), CharactersPack, "chibi:" + id, name);
+                    exported.Add(("chibi:" + id, name));
+                }
+            }
+            catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
+            { diagnostics.Add(new() { Code = "library.pack_invalid", Path = CharactersPack, Message = "Манифест пака не прочитан: " + error.Message }); }
+        characters = exported;
+        if (Directory.Exists(Root))
+            foreach (var folder in Directory.GetDirectories(Root).Select(Path.GetFileName).OfType<string>().Order(StringComparer.Ordinal))
+                if (folder is not ("chibi-tokens-v1" or CharactersPack) && Readers.All(reader => reader.Pack != folder))
+                    diagnostics.Add(new() { Code = "library.pack_not_connected", Path = folder, Message = $"Пак «{folder}» не подключён к библиотеке." });
         var unique = new Dictionary<string, LibrarySource>(StringComparer.Ordinal);
         foreach (var source in sources) unique.TryAdd(source.Entry.Id, Lawful(source));
         var index = new LibraryIndex { Root = Root, Entries = unique.Values.Select(item => item.Entry).ToList(), Diagnostics = diagnostics };

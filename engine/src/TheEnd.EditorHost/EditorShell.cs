@@ -89,7 +89,7 @@ public sealed class EditorShell : Window
             await StartContentWeb();
         };
         Closing += (_, _) => SaveLayout();
-        Closed += (_, _) => { external.Stop(); playPanel.Stop(); contentWeb?.Dispose(); Viewport.Dispose(); };
+        Closed += (_, _) => { external.Stop(); playPanel.Stop(); contentWeb?.Dispose(); Viewport.Dispose(); if (composerProcess is { HasExited: false } started) started.Kill(entireProcessTree: true); };
     }
 
     private void Register(string id, string title, object content) => panels[id] = (title, content);
@@ -377,10 +377,39 @@ public sealed class EditorShell : Window
         catch (Exception e) when (e is WebView2RuntimeNotFoundException or InvalidOperationException or System.Runtime.InteropServices.COMException)
         { ((Border)panels["content"].Content).Child = Ui.Label("Веб-панель недоступна: " + e.Message, true); }
     }
+    private System.Diagnostics.Process? composerProcess;
+    private static async Task<bool> ComposerAnswers()
+    {
+        using var client = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(1) };
+        try { return (await client.GetAsync("http://127.0.0.1:5175/")).IsSuccessStatusCode; }
+        catch (Exception e) when (e is System.Net.Http.HttpRequestException or TaskCanceledException) { return false; }
+    }
+    /// <summary>Composer is an optional module: used when it is there, started on demand, and nothing else in the editor depends on it.</summary>
+    private async Task<bool> EnsureComposer()
+    {
+        if (await ComposerAnswers()) return true;
+        var root = Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer";
+        var vite = Path.Combine(root, "node_modules", "vite", "bin", "vite.js");
+        if (!File.Exists(vite)) { status.Text = $"Asset Composer не найден в {root}. Редактор работает с уже экспортированными паками; путь задаёт THEEND_ASSET_COMPOSER_ROOT."; return false; }
+        try
+        {
+            status.Text = "Запуск Asset Composer…";
+            composerProcess = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("node") { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true,
+                ArgumentList = { vite, "--config", Path.Combine(root, "vite.config.ts"), "--host", "127.0.0.1", "--port", "5175", "--strictPort" } });
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { status.Text = "Asset Composer не запустился: " + e.Message; return false; }
+        for (var i = 0; i < 40; i++)
+        {
+            if (await ComposerAnswers()) return true;
+            await Task.Delay(500);
+        }
+        status.Text = "Asset Composer не ответил за 20 секунд."; return false;
+    }
     private async void OpenComposer()
     {
         try
         {
+            if (!await EnsureComposer()) return;
             var view = new WebView2();
             var window = new Window { Owner = this, Title = "THE END · Asset Composer", Content = view, Width = 1400, Height = 900 };
             window.Show();
@@ -404,7 +433,7 @@ public sealed class EditorShell : Window
         try { save = session.Sessions.Snapshot(sessionId); } catch (KeyNotFoundException) { return false; }
         var package = session.Sessions.LoadPackage(save.PackageId);
         if (session.Project?.Id != package.Project.Id) session.Open(package.Project.Id);
-        Viewport.AttachPlay(sessionId, session.Sessions, package.Project, session.Library);
+        Viewport.AttachPlay(sessionId, session.Sessions, package, session.Library);
         return true;
     }
 
