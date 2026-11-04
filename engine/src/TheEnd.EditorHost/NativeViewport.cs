@@ -118,6 +118,52 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         renderDirty = true;
     }
     private bool pendingFrame;
+    private bool showMinimap = true;
+    public bool ShowMinimap { get => showMinimap; set { showMinimap = value; renderDirty = true; } }
+    private const int MinimapSize = 180, MinimapMargin = 10;
+    /// <summary>The corner of the map that shows the whole world: (left, top, pixels per metre). Only for finding one's way: it is not the game's map of the world.</summary>
+    private (float Left, float Top, float Scale, float Width, float Height) MinimapBox(int width, int height)
+    {
+        var scale = (float)(MinimapSize / Math.Max(drawList!.Width, drawList.Depth));
+        var (w, h) = ((float)drawList.Width * scale, (float)drawList.Depth * scale);
+        return (width - w - MinimapMargin, height - h - MinimapMargin, scale, w, h);
+    }
+    private void DrawMinimap(int width, int height)
+    {
+        if (!showMinimap || drawList is null || width < MinimapSize * 2 || height < MinimapSize * 2) return;
+        var (left, top, scale, w, h) = MinimapBox(width, height);
+        batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied);
+        batch.Draw(whitePixel!, new XPoint(left - 1, top - 1), null, new XColor(0, 0, 0, 200), 0, XPoint.Zero, new XPoint(w + 2, h + 2), SpriteEffects.None, 0);
+        batch.Draw(whitePixel!, new XPoint(left, top), null, new XColor(47, 66, 59, 235), 0, XPoint.Zero, new XPoint(w, h), SpriteEffects.None, 0);
+        foreach (var stroke in drawList.TerrainStrokes)
+            foreach (var point in stroke.Points)
+                batch.Draw(whitePixel!, new XPoint(left + (float)point.X * scale - 1, top + (float)point.Z * scale - 1), null, TerrainColor(stroke.Material), 0, XPoint.Zero, new XPoint(Math.Max(2, (float)stroke.Radius * scale)), SpriteEffects.None, 0);
+        foreach (var sprite in drawList.Sprites)
+        {
+            if (sprite.Id == "reference" || hiddenInEditor.Contains(sprite.Id)) continue;
+            var color = GroupEdits.IsGround(sprite) ? new XColor(120, 110, 90, 140) : selection.Contains(sprite.Id) ? new XColor(96, 165, 250) : sprite.Kind == "npc" ? new XColor(103, 232, 148) : sprite.Kind == "spawn" ? new XColor(251, 191, 36) : new XColor(225, 225, 225);
+            batch.Draw(whitePixel!, new XPoint(left + (float)sprite.X * scale - 1, top + (float)sprite.Z * scale - 1), null, color, 0, XPoint.Zero, new XPoint(2), SpriteEffects.None, 0);
+        }
+        // What the map shows now.
+        var inverse = Matrix.Invert(Camera(width, height)); var a = XPoint.Transform(XPoint.Zero, inverse); var b = XPoint.Transform(new XPoint(width, height), inverse);
+        var box = new[] { new XPoint(left + Math.Clamp(a.X * scale, 0, w), top + Math.Clamp(a.Y * scale, 0, h)), new XPoint(left + Math.Clamp(b.X * scale, 0, w), top + Math.Clamp(a.Y * scale, 0, h)),
+            new XPoint(left + Math.Clamp(b.X * scale, 0, w), top + Math.Clamp(b.Y * scale, 0, h)), new XPoint(left + Math.Clamp(a.X * scale, 0, w), top + Math.Clamp(b.Y * scale, 0, h)) };
+        for (var i = 0; i < 4; i++) DrawLine(box[i], box[(i + 1) % 4], 1, new XColor(255, 255, 255, 230));
+        batch.End();
+    }
+    /// <summary>A click in the corner moves the camera there. It selects nothing and changes nothing in the project.</summary>
+    private bool MinimapClick(IntPtr hwnd, XPoint point)
+    {
+        if (!showMinimap || drawList is null || !GetClientRect(hwnd, out var rect) || rect.Right < MinimapSize * 2 || rect.Bottom < MinimapSize * 2) return false;
+        var (left, top, scale, w, h) = MinimapBox(rect.Right, rect.Bottom);
+        if (point.X < left || point.Y < top || point.X > left + w || point.Y > top + h) return false;
+        SetFocus(hwnd);
+        var fit = Math.Min(rect.Right / drawList.Width, rect.Bottom / drawList.Depth) * .94; var view = fit * zoom;
+        var baseX = (rect.Right - drawList.Width * view) * .5; var baseY = (rect.Bottom - drawList.Depth * view) * .5;
+        pan = new((float)(rect.Right * .5 - baseX - (point.X - left) / scale * view), (float)(rect.Bottom * .5 - baseY - (point.Y - top) / scale * view));
+        renderDirty = true;
+        return true;
+    }
     public void FocusObject(string id)
     {
         if (drawList?.Sprites.SingleOrDefault(sprite => sprite.Id == id) is not { } sprite || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
@@ -268,6 +314,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 DrawColliders((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawBrush((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 batch.End();
+                DrawMinimap(rect.Right, rect.Bottom);
             }
             var calls = device.Metrics.DrawCount;
             if (screenshotRequest is { } request)
@@ -658,6 +705,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             handled = true; return IntPtr.Zero;
         }
         if (msg is 0x0101 or 0x0105) { if ((int)wParam.ToInt64() == 0x20) spaceHeld = false; handled = true; return IntPtr.Zero; } // Alt release must not open the window menu while painting.
+        if (msg == 0x0201 && play is null && MinimapClick(hwnd, point)) { handled = true; return IntPtr.Zero; }
         if (msg == 0x0201 && spaceHeld) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; return IntPtr.Zero; }
         if (msg == 0x0202 && drag is not null) { drag = null; ReleaseCapture(); handled = true; return IntPtr.Zero; }
         if (brush is not null && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0204 && drag is null && GetClientRect(hwnd, out var brushRect))

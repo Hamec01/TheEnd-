@@ -20,7 +20,9 @@ $env:THEEND_QUIET_WINDOW = '1' # The window stays behind the author's programs.
 $env:THEEND_SETTINGS_ROOT = Join-Path $work 'editor-settings' # The author's layout and settings are not touched at all.
 $code = 0
 try {
-    foreach ($phase in 'first', 'reopen', 'final') {
+    foreach ($phase in 'first', 'reopen', 'final', 'damaged') {
+        # A crash that left a broken file: the next start must cope and must not repair anything on its own.
+        if ($phase -eq 'damaged') { Get-ChildItem $projects -Recurse -Filter project.json | ForEach-Object { [IO.File]::WriteAllText($_.FullName, '{ broken') } }
         $editor = Start-Process $exe -ArgumentList @('--web-root', $webRoot) -WorkingDirectory (Split-Path $exe) -PassThru
         try {
             $ErrorActionPreference = 'Continue'

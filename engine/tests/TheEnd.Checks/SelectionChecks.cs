@@ -113,6 +113,41 @@ static class SelectionChecks
         check(GroupEdits.InRectangle([Sprite("tall", 10, 10, rotation: 45) with { Width = 10, Height = .1 }], 13, 13, 13.2, 13.2).SequenceEqual(["tall"]), "rectangle: a turned object is measured turned");
     }
 
+    /// <summary>P1-007: a damaged file costs that project, not the others; a copy is offered, never put in place on its own.</summary>
+    static void Recovery(string root, ProjectRepository repository, string id, Action<bool, string> check)
+    {
+        EditResponse Touch(string target, double x) { var doc = repository.Open(target).Project; return repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = target, ExpectedRevision = doc.Revision, Type = "editor.batch", Operations = [Op("object.transform") with { Placement = doc.Placements[0] with { X = x } }] }); }
+        for (var i = 0; i < 12; i++) Touch(id, 10 + i);
+        var points = repository.Recoveries(id);
+        check(points.Count >= 2 && points.All(p => p.Revision % ProjectRepository.RecoveryEveryRevisions == 0) && points[0].Revision > points[1].Revision, $"recovery: copies are made every few steps, newest first: {points.Count}");
+        var byHand = repository.Save(id, repository.Open(id).Project.Revision);
+        check(repository.Recoveries(id)[0].Revision == byHand.Project.Revision, "recovery: a Save leaves a copy too");
+        for (var i = 0; i < 80; i++) Touch(id, 30 + i);
+        check(repository.Recoveries(id).Count == ProjectRepository.RecoveryKept, "recovery: only the last copies are kept");
+        var other = repository.Create(new() { Name = "Соседний", Width = 10, Depth = 10 }).Project.Id;
+        var lastGood = repository.Open(id).Project; var lastCopy = repository.Recoveries(id)[0];
+        var file = Path.Combine(repository.DirectoryFor(id), "project.json");
+        var damage = System.Text.Encoding.UTF8.GetBytes("{ это не проект");
+        File.WriteAllBytes(file, damage);
+        var fresh = new ProjectRepository(root);
+        check(fresh.List().Any(p => p.Id == other) && fresh.List().All(p => p.Id != id), "recovery: a damaged project does not break the list; the others open");
+        check(fresh.Damaged().SequenceEqual([id]), "recovery: it is named as damaged");
+        check(File.ReadAllBytes(file).SequenceEqual(damage), "recovery: nothing is put in its place on its own");
+        var point = fresh.Recoveries(id)[0];
+        check(point.Objects == lastCopy.Objects && point.Revision == lastCopy.Revision, "recovery: copies can be read while the project cannot");
+        var restored = fresh.RestoreRecovery(id, point.File);
+        check(restored.Project.Id != id && restored.Project.Name.Contains("восстановлено") && restored.Project.Placements.Count == lastGood.Placements.Count, "recovery: a new project from the copy");
+        check(File.ReadAllBytes(file).SequenceEqual(damage), "recovery: the original stays as it was");
+        check(File.Exists(Path.Combine(fresh.DirectoryFor(restored.Project.Id), restored.Project.Assets[0].Uri)), "recovery: its pictures came along");
+        check(fresh.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = restored.Project.Id, ExpectedRevision = restored.Project.Revision, Type = "editor.batch", Operations = [Op("object.transform") with { Placement = restored.Project.Placements[0] with { X = 1 } }] }).Result.Accepted
+              && fresh.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = restored.Project.Id, ExpectedRevision = fresh.Open(restored.Project.Id).Project.Revision, Type = "editor.undo", Operations = [] }).Result.Accepted, "recovery: commands and Undo work in the new project");
+        var outside = Path.Combine(root, "outside.json"); File.WriteAllText(outside, "{}");
+        var refused = false;
+        try { fresh.RestoreRecovery(id, outside); } catch (InvalidDataException) { refused = true; }
+        check(refused, "recovery: only copies from the project's own folder");
+        File.WriteAllText(file, ContractJson.Write(new ProjectStoreFile(2, lastGood, [], [], [])));
+    }
+
     /// <summary>The acceptance of the specification, on the data path: 50 objects, 20 chosen, moved, undone, redone.</summary>
     static void Fifty(string root, Action<bool, string> check)
     {
@@ -163,6 +198,7 @@ static class SelectionChecks
         check(Command("editor.batch", [Op("object.transform") with { Placement = Now().Placements[0] with { X = 11 } }]).Result.Accepted, "play: after the game the project takes commands again");
         Command("editor.undo", []);
 
+        Recovery(root, repository, id, check);
         var selection = new SelectionModel(); selection.Replace(editable.Select(p => p.Id));
         Command("editor.batch", [Op("object.remove") with { PlacementId = editable[0].Id }]);
         selection.Retain(Now().Placements.Select(p => p.Id).ToHashSet());

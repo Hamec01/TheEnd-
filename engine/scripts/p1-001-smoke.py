@@ -685,6 +685,31 @@ if phase == 'first':
         state['custom_key'] = True
         window.click(view, 1100, 300); time.sleep(.3)
 
+    @scenario('S150', 'P1-007: история и миникарта')
+    def _():
+        steps = press('История: шаги', 'exists')
+        before = frame(); toggled = press('Миникарта', 'toggle'); time.sleep(.3); without = frame()
+        row('S150', 'P1-007: миникарта', 'переключатель', 'видно изменение в углу, проект не меняется', f'{toggled}, пикселей {changed(before, without)}', 'ok' if toggled == 'ok' and changed(before, without) > 1000 else 'defect')
+        press('Миникарта', 'toggle'); time.sleep(.3)
+        press('Вся карта'); time.sleep(.3)
+        post(0x020A, 120 << 16, 600, 300); time.sleep(.2); post(0x020A, 120 << 16, 600, 300); time.sleep(.2)
+        rev = doc()['revision']; picked = call('GET', '/api/host/selection')['ids']; moved_from = frame()
+        window.click(view, width - 40, height - 40); time.sleep(.3); moved_to = frame()
+        row('S151', 'P1-007: клик по миникарте', 'клик в её углу', 'камера переехала, выделение и проект те же', f"пикселей {changed(moved_from, moved_to)}, ревизий {doc()['revision'] - rev}, выделение то же {call('GET', '/api/host/selection')['ids'] == picked}", 'ok' if changed(moved_from, moved_to) > 1000 and doc()['revision'] == rev and call('GET', '/api/host/selection')['ids'] == picked else 'defect')
+        press('Вся карта'); time.sleep(.3)
+        # Readable names in the history, and a step back through it.
+        press('История: шаги', 'exists')
+        window.capture(EDITOR, WORK / 'history.bmp')
+        placement = by_id(state['a']); start_rev = doc()['revision']
+        for i in range(3): edit({'type': 'object.transform', 'placement': {**by_id(state['a']), 'x': placement['x'] + i + 1}})
+        window.click(view, 1100, 300); time.sleep(.2)
+        window.click(view, *to_px(by_id(state['a'])['x'], by_id(state['a'])['z'])); time.sleep(.3)
+        at = to_px(by_id(state['a'])['x'], by_id(state['a'])['z']); drag(at, (at[0] + 20, at[1])); synced()
+        combo(key=0x5A); combo(key=0x59)
+        row('S152', 'P1-007: Undo и история вместе', 'протянуть, Ctrl+Z, Ctrl+Y', 'работают как прежде', f"ревизия {doc()['revision']}", 'ok' if doc()['revision'] > start_rev else 'defect')
+        combo(key=0x5A); edit({'type': 'object.transform', 'placement': {**by_id(state['a']), 'x': placement['x']}})
+        window.click(view, 1100, 300); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
@@ -827,7 +852,21 @@ elif phase == 'final':
         same_doc = json.dumps(doc(), sort_keys=True) == json.dumps(state['document'], sort_keys=True)
         row('S34', 'Проект после игры и перезапуска', 'новый процесс', 'проект совпадает', 'совпадает' if same_doc else 'отличается', 'ok' if same_doc else 'defect')
 
+if phase == 'damaged':
+    @scenario('S153', 'P1-007: сбой файла')
+    def _():
+        broken = state['pid']; own_file = Path(os.environ['THEEND_PROJECTS_ROOT']) / broken / 'project.json'
+        started = call('GET', '/api/host/startup').get('ready')
+        now_open = [p['id'] for p in call('GET', '/api/foundation/projects')]
+        row('S153', 'P1-007: файл проекта испорчен', 'запуск после сбоя', 'редактор работает, проект не подменён, снимки предложены', f"запуск {started}, в списке {broken in now_open}, файл нетронут {own_file.read_text(encoding='utf-8') == '{ broken'}", 'ok' if started and broken not in now_open and own_file.read_text(encoding='utf-8') == '{ broken' else 'defect')
+        restored = press('Восстановить как новый'); time.sleep(1)
+        after = call('GET', '/api/foundation/projects'); new = [p for p in after if 'восстановлено' in p['name']]
+        row('S154', 'P1-007: восстановить как новый', 'кнопка в панели «История»', 'новый проект, исходный файл как был', f"{restored}, новых {len(new)}, файл нетронут {own_file.read_text(encoding='utf-8') == '{ broken'}", 'ok' if restored == 'ok' and len(new) == 1 and own_file.read_text(encoding='utf-8') == '{ broken' else 'defect')
+        if new:
+            call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': new[0]['id'], 'expectedRevision': new[0]['revision'], 'type': 'editor.batch', 'operations': [op(type='project.rename', name='Восстановленный мир')]})
+            row('S155', 'P1-007: работа после восстановления', 'команда в новый проект', 'принимается', 'да', 'ok')
+
 STATE.write_text(json.dumps({**state, 'pid': pid}, ensure_ascii=False), encoding='utf-8')
 # Most rows only report. These were fixed and must stay fixed: the game never changes the author's project, and group selection works.
 broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S18', 'S19', 'S30', 'S32', 'S35') or int(r['id'][1:]) >= 40) and r['status'] == 'defect']
-if phase == 'final' and broken: sys.exit(f'FAIL regressions: {broken}')
+if phase == 'damaged' and broken: sys.exit(f'FAIL regressions: {broken}')

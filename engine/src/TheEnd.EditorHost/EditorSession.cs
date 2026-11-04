@@ -48,7 +48,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public IReadOnlyList<BrushItem>? Brush { get; private set; }
 
     private static readonly string SettingsPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-settings.json");
-    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null, List<string>? Favorites = null, List<string>? Recent = null, Dictionary<string, string>? Keys = null);
+    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null, List<string>? Favorites = null, List<string>? Recent = null, Dictionary<string, string>? Keys = null, bool? Minimap = null);
     private static Settings ReadSettings()
     {
         try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(SettingsPath)) ?? new(null, new(0, 0, .15, true, 0)); }
@@ -57,7 +57,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     private static BrushSettings LoadBrushSettings() => ReadSettings().Brush;
     private void WriteSettings()
     {
-        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap, Favorites, Recent, Keys.Overrides.ToDictionary()))); }
+        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap, Favorites, Recent, Keys.Overrides.ToDictionary(), Minimap))); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
@@ -76,6 +76,8 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         Keys = map; WriteSettings(); KeysChanged?.Invoke();
         return [];
     }
+    public bool Minimap { get; private set; } = ReadSettings().Minimap ?? true;
+    public void SetMinimap(bool on) { Minimap = on; WriteSettings(); }
     public static string SettingsFolder => Path.GetDirectoryName(SettingsPath)!;
     public void ToggleFavorite(string id) { Favorites = LibraryBrowser.Toggle(Favorites, id); WriteSettings(); }
     public void TouchRecent(string id) { Recent = LibraryBrowser.Touch(Recent, id); WriteSettings(); }
@@ -93,6 +95,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var last = ReadSettings().LastProject;
         var id = list.FirstOrDefault(p => p.Id == last)?.Id ?? list.FirstOrDefault()?.Id;
         if (id is not null) Open(id); else Show(Repository.Create(new() { Name = "Новый мир", Width = 128, Depth = 128 }));
+        if (Repository.Damaged() is { Count: > 0 } damaged) Say($"Проект не читается: {string.Join(", ", damaged)}. Он не тронут; снимки для восстановления — в панели «История».");
     }
     public void Open(string id)
     {
@@ -114,22 +117,60 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     /// <summary>While the game runs the author's project is not to be changed from anywhere in the editor; the game plays its own copy.</summary>
     private bool PlayGuard() { if (PlaySessionId is null) return false; Say("Идёт игра: мир редактируется после остановки (Esc)."); return true; }
 
+    public sealed record HistoryStep(long Revision, string Text, double Milliseconds);
+    private readonly List<HistoryStep> history = [];
+    private readonly List<string> errors = [];
+    public IReadOnlyList<HistoryStep> History => history;
+    public IReadOnlyList<string> Errors => errors;
+    public event Action? HistoryChanged;
+    private void Note(string text, double milliseconds)
+    {
+        history.Add(new(Project?.Revision ?? 0, text, milliseconds));
+        if (history.Count > 200) history.RemoveAt(0);
+        HistoryChanged?.Invoke();
+    }
+    private void NoteError(string text) { errors.Add($"{DateTime.Now:HH:mm:ss} {text}"); if (errors.Count > 50) errors.RemoveAt(0); HistoryChanged?.Invoke(); }
+    /// <summary>A name for the steps that have no message of their own: «Изменено объектов: 6».</summary>
+    private static string Describe(IReadOnlyList<EditOperation> operations)
+    {
+        var kinds = operations.GroupBy(o => o.Type).ToList();
+        string Name(string type, int count) => type switch
+        {
+            "object.transform" => $"Изменено: {Objects(count)}", "object.place" => $"Поставлено: {Objects(count)}", "object.remove" => $"Удалено: {Objects(count)}",
+            "terrain.paint" => "Мазок поверхности", "prefab.upsert" => "Изменён шаблон", "zone.upsert" => "Изменена зона", "composite.upsert" => "Изменена основа", _ => type
+        };
+        return string.Join(", ", kinds.Take(3).Select(k => Name(k.Key, k.Count())));
+    }
+    /// <summary>Steps back to the state of that revision, through the ordinary Undo.</summary>
+    public void UndoBackTo(long revision)
+    {
+        for (var guard = 0; guard < 500 && Snapshot?.CanUndo == true && (Project?.Revision ?? 0) > revision; guard++) Undo();
+    }
+    public void RestoreRecovery(string id, string file)
+    {
+        try { var restored = Repository.RestoreRecovery(id, file); Open(restored.Project.Id); Say($"Создан новый проект «{restored.Project.Name}». Исходный не тронут."); }
+        catch (Exception e) when (e is IOException or InvalidDataException or JsonException or UnauthorizedAccessException) { Say("Не восстановлено: " + e.Message); NoteError(e.Message); }
+    }
+
     /// <summary>One editor command (one Undo step). Returns false and reports the reason when rejected.</summary>
     public bool Apply(IReadOnlyList<EditOperation> operations, string? done = null)
     {
         if (PlayGuard() || Project is not { } p || operations.Count == 0) return false;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             var response = Repository.Apply(new EditorCommand { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = p.Id,
                 ExpectedRevision = p.Revision, Type = "editor.batch", Operations = [.. operations] });
-            if (!response.Result.Accepted) { Say("Отклонено: " + string.Join("; ", response.Result.Diagnostics.Select(d => d.Message))); Snapshot = response.Snapshot; ProjectChanged?.Invoke(); return false; }
-            Show(response.Snapshot); if (done is not null) Say(done); return true;
+            if (!response.Result.Accepted) { var why = string.Join("; ", response.Result.Diagnostics.Select(d => d.Message)); Say("Отклонено: " + why); NoteError(why); Snapshot = response.Snapshot; ProjectChanged?.Invoke(); return false; }
+            Show(response.Snapshot); if (done is not null) Say(done);
+            Note(done?.TrimEnd('.') ?? Describe(operations), clock.Elapsed.TotalMilliseconds);
+            return true;
         }
-        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { Say("Не сохранено: " + e.Message); return false; }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { Say("Не сохранено: " + e.Message); NoteError(e.Message); return false; }
     }
-    public void Undo() => History("editor.undo", "Отменено.");
-    public void Redo() => History("editor.redo", "Повторено.");
-    private void History(string type, string done)
+    public void Undo() => RunHistory("editor.undo", "Отменено.");
+    public void Redo() => RunHistory("editor.redo", "Повторено.");
+    private void RunHistory(string type, string done)
     {
         if (PlayGuard() || Project is not { } p) return;
         if (type == "editor.undo" ? Snapshot?.CanUndo != true : Snapshot?.CanRedo != true) { Say("История пуста."); return; }
@@ -138,6 +179,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             var response = Repository.Apply(new EditorCommand { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = p.Id,
                 ExpectedRevision = p.Revision, Type = type, Operations = [] });
             Show(response.Snapshot); Say(response.Result.Accepted ? done : response.Result.Diagnostics.FirstOrDefault()?.Message ?? "Не выполнено.");
+            if (response.Result.Accepted) Note(done.TrimEnd('.'), 0);
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { Say("Не сохранено: " + e.Message); }
     }

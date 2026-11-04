@@ -15,7 +15,7 @@ public sealed record ProjectStoreFile(int FormatVersion, ProjectDocument Project
 
 public sealed class ProjectRepository(string root)
 {
-    private const int MaxUndoSnapshots = 20;
+    private const int MaxUndoSnapshots = 50;
     private const int MaxCommandReceipts = 256;
     private sealed record HistoryName(string Hash);
     private readonly ConditionalWeakTable<ProjectDocument, HistoryName> historyNames = new();
@@ -131,15 +131,80 @@ public sealed class ProjectRepository(string root)
         lock (gate)
         {
             if (!Directory.Exists(Root)) return [];
-            return Directory.GetDirectories(Root).Where(d => File.Exists(Path.Combine(d, "project.json"))).Select(d =>
+            // One damaged project must not take the others with it: it leaves the list and shows up in Damaged().
+            var list = new List<ProjectListEntry>();
+            foreach (var directory in Directory.GetDirectories(Root).Where(d => File.Exists(Path.Combine(d, "project.json"))))
             {
-                var p = Load(Path.GetFileName(d)).Project;
-                return new ProjectListEntry { Id = p.Id, Name = p.Name, Revision = p.Revision };
-            }).ToList();
+                try { var p = Load(Path.GetFileName(directory)).Project; list.Add(new ProjectListEntry { Id = p.Id, Name = p.Name, Revision = p.Revision }); }
+                catch (Exception e) when (e is IOException or InvalidDataException or JsonException or UnauthorizedAccessException) { }
+            }
+            return list;
         }
     }
     public ProjectSnapshot Open(string id) { lock (gate) return Snapshot(Load(id)); }
     public DrawList BuildPresentation(string id, int actors) { lock (gate) return ProjectPresentation.BuildValidated(Load(id).Project, actors); }
+    public const int RecoveryEveryRevisions = 5, RecoveryKept = 10;
+    /// <summary>Projects whose file cannot be read. Nothing is done to them on its own: the author decides.</summary>
+    public List<string> Damaged()
+    {
+        lock (gate)
+        {
+            if (!Directory.Exists(Root)) return [];
+            var damaged = new List<string>();
+            foreach (var directory in Directory.GetDirectories(Root).Where(d => File.Exists(Path.Combine(d, "project.json"))))
+            {
+                try { _ = Load(Path.GetFileName(directory)); }
+                catch (Exception e) when (e is IOException or InvalidDataException or JsonException or UnauthorizedAccessException) { damaged.Add(Path.GetFileName(directory)); }
+            }
+            return damaged;
+        }
+    }
+    /// <summary>A copy of the project beside it, every few steps and on each Save. It never replaces the project.</summary>
+    private void WriteRecovery(ProjectDocument project, bool always)
+    {
+        if (!always && (project.Revision == 0 || project.Revision % RecoveryEveryRevisions != 0)) return;
+        try
+        {
+            var directory = Path.Combine(DirectoryFor(project.Id), "recovery"); Directory.CreateDirectory(directory);
+            AtomicJsonFile.Write(Path.Combine(directory, $"r{project.Revision:D10}.json"), ContractJson.Write(project));
+            foreach (var old in Directory.GetFiles(directory, "r*.json").Order(StringComparer.Ordinal).SkipLast(RecoveryKept)) File.Delete(old);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } // A copy that failed must not fail the author's command.
+    }
+    public sealed record RecoveryPoint(string File, string Name, long Revision, int Objects, DateTime Time);
+    /// <summary>The copies of a project that can be read, newest first. It works when the project itself cannot be opened.</summary>
+    public List<RecoveryPoint> Recoveries(string id)
+    {
+        CheckId(id);
+        var directory = Path.Combine(DirectoryFor(id), "recovery");
+        if (!Directory.Exists(directory)) return [];
+        var points = new List<RecoveryPoint>();
+        foreach (var file in Directory.GetFiles(directory, "r*.json").OrderDescending(StringComparer.Ordinal))
+        {
+            try { var p = ContractJson.Read<ProjectDocument>(File.ReadAllText(file)); points.Add(new(file, p.Name, p.Revision, p.Placements.Count, File.GetLastWriteTimeUtc(file))); }
+            catch (Exception e) when (e is IOException or InvalidDataException or JsonException or UnauthorizedAccessException) { }
+        }
+        return points;
+    }
+    /// <summary>A new project from a copy, with its pictures. The original stays as it is, damaged or not.</summary>
+    public ProjectSnapshot RestoreRecovery(string id, string file)
+    {
+        lock (gate)
+        {
+            CheckId(id);
+            var folder = Path.GetFullPath(Path.Combine(DirectoryFor(id), "recovery")) + Path.DirectorySeparatorChar;
+            if (!Path.GetFullPath(file).StartsWith(folder, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Снимок не из папки этого проекта.");
+            var copy = ContractJson.Read<ProjectDocument>(File.ReadAllText(file));
+            var restored = copy with { Id = NewId("project"), Name = copy.Name.Length > 100 ? copy.Name[..100] : copy.Name + " (восстановлено)", Revision = copy.Revision };
+            var from = Path.Combine(DirectoryFor(id), "assets"); var to = Path.Combine(DirectoryFor(restored.Id), "assets");
+            Directory.CreateDirectory(to);
+            if (Directory.Exists(from)) foreach (var asset in Directory.GetFiles(from)) File.Copy(asset, Path.Combine(to, Path.GetFileName(asset)));
+            Validate(restored);
+            var store = new ProjectStore(restored, [], [], []);
+            Persist(store);
+            return Snapshot(store);
+        }
+    }
     private string? playLocked;
     /// <summary>While the editor runs a game of this project, commands from any source are refused; null opens it again.</summary>
     public void LockForPlay(string? projectId) { lock (gate) playLocked = projectId; }
@@ -149,7 +214,7 @@ public sealed class ProjectRepository(string root)
         {
             var s = Load(id);
             if (s.Project.Revision != expectedRevision) throw new InvalidDataException("Ревизия изменилась. Откройте проект заново.");
-            Persist(s); return Snapshot(s);
+            Persist(s); WriteRecovery(s.Project, always: true); return Snapshot(s);
         }
     }
     public EditResponse Apply(EditorCommand command)
@@ -165,7 +230,7 @@ public sealed class ProjectRepository(string root)
             EditResponse Remember(CommandResult result)
             {
                 s.Receipts.Add(new(command, result));
-                Persist(s); return Reply(result);
+                Persist(s); WriteRecovery(s.Project, always: false); return Reply(result);
             }
             // No trace in the project at all: the game plays its own copy, and nothing may reach the original while it runs.
             if (playLocked == command.ProjectId) return Reply(Result(false, "play.active", "Идёт игра: проект меняется после её остановки."));
@@ -231,7 +296,7 @@ public sealed class ProjectRepository(string root)
                 s = s with { Project = next, Undo = undo, Redo = redo };
                 var result = Result(true);
                 s.Receipts.Add(new(command, result));
-                Persist(s); return Reply(result);
+                Persist(s); WriteRecovery(s.Project, always: false); return Reply(result);
             }
             catch (InvalidDataException e) { return Remember(Result(false, "edit.invalid", e.Message)); }
         }

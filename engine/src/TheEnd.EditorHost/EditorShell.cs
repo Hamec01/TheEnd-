@@ -74,6 +74,7 @@ public sealed class EditorShell : Window
         Register("quests", "Квесты", new QuestsPanel(session));
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
         Register("composites", "Составные", new CompositePanel(session));
+        Register("history", "История", new HistoryPanel(session));
         Register("settings", "Настройки", new EditorSettingsPanel(session, [.. LayoutPresets.Keys], UserLayouts, ApplyLayout, SaveUserLayout, RemoveUserLayout));
         session.KeysChanged += () => { foreach (var (item, command) in menuGestures) item.InputGestureText = session.Keys.Keys(command); };
         Register("play", "Игра", playPanel);
@@ -140,7 +141,7 @@ public sealed class EditorShell : Window
         var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) };
         left.Children.Add(Pane("library", "terrain")); left.Children.Add(Pane("scene"));
         var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) };
-        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "project", "content", "settings"));
+        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "project", "content", "history", "settings"));
         var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
         var middle = new LayoutPanel { Orientation = Orientation.Horizontal }; middle.Children.Add(left); middle.Children.Add(map); middle.Children.Add(right);
         var bottom = Pane("play"); bottom.DockHeight = new GridLength(230);
@@ -257,6 +258,11 @@ public sealed class EditorShell : Window
         stepBox.SelectionChanged += (_, _) => session.SetSnap(session.Snap with { Step = steps[Math.Max(0, stepBox.SelectedIndex)] });
         angleBox.SelectionChanged += (_, _) => session.SetSnap(session.Snap with { Angle = angles[Math.Max(0, angleBox.SelectedIndex)] });
         bar.Items.Add(new Separator()); bar.Items.Add(snapButton); bar.Items.Add(stepBox); bar.Items.Add(angleBox);
+        var minimap = new ToggleButton { Content = "▣ Миникарта", ToolTip = "Весь мир в углу карты. Клик по ней переносит камеру", IsChecked = session.Minimap, Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        Viewport.ShowMinimap = session.Minimap;
+        minimap.Checked += (_, _) => { Viewport.ShowMinimap = true; session.SetMinimap(true); };
+        minimap.Unchecked += (_, _) => { Viewport.ShowMinimap = false; session.SetMinimap(false); };
+        bar.Items.Add(minimap);
         bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton);
         bar.Items.Add(new Separator());
         bar.Items.Add(Ui.Button("↶", session.Undo, "Отменить (Ctrl+Z)")); bar.Items.Add(Ui.Button("↷", session.Redo, "Повторить (Ctrl+Y)"));
@@ -419,7 +425,7 @@ public sealed class EditorShell : Window
     // ---------- Arrangements of panels ----------
     private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()
     {
-        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "items", "quests", "composites", "project", "content", "settings"], ["play"]),
+        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "items", "quests", "composites", "project", "content", "history", "settings"], ["play"]),
         ["Мир"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["composites", "project", "settings"], ["play"]),
         ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones"], ["characters", "items", "quests", "settings"], []),
         ["Контент"] = (["characters"], ["items"], ["quests"], ["content", "project", "settings"], []),

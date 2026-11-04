@@ -56,14 +56,14 @@ internal static class FoundationChecks
         var historyRoot = Path.Combine(Path.GetTempPath(), "theend-history-" + Guid.NewGuid().ToString("N"));
         var historyRepo = new ProjectRepository(historyRoot);
         var historyProject = historyRepo.Create(new() { Name = "History", Width = 32, Depth = 32 }).Project;
-        for (var revision = 0; revision < 25; revision++)
+        for (var revision = 0; revision < 60; revision++)
         {
             var renamed = historyRepo.Apply(new() { ProtocolVersion = 1, CommandId = $"cmd-history-{revision}", ProjectId = historyProject.Id,
                 ExpectedRevision = revision, Type = "editor.batch", Operations = [new() { Type = "project.rename", Name = $"History {revision}", Width = null, Depth = null, AssetId = null }] });
             if (!renamed.Result.Accepted) throw new InvalidDataException("History fixture failed.");
         }
         var compactHistory = ContractJson.Read<ProjectStoreFile>(File.ReadAllText(Path.Combine(historyRoot, historyProject.Id, "project.json")));
-        check(compactHistory.UndoSnapshots.Count == 20 && compactHistory.Project.Revision == 25, "foundation: persisted Undo history stays bounded while recent actions remain available");
+        check(compactHistory.UndoSnapshots.Count == 50 && compactHistory.Project.Revision == 60, "foundation: persisted Undo history stays bounded while recent actions remain available");
         var legacyRoot = Path.Combine(Path.GetTempPath(), "theend-legacy-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path.Combine(legacyRoot, historyProject.Id));
         var legacyJson = ContractJson.Write(new ProjectStore(historyProject with { Revision = 1, Name = "After" }, [historyProject], [], []));
