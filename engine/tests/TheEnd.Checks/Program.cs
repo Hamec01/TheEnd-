@@ -67,4 +67,5 @@ LibraryChecks.Run(Check);
 GameplayChecks.Run(Check, Reject);
 SkillChecks.Run(Check);
 ZoneQuestChecks.Run(Check);
+DataModelChecks.Run(Check, Reject);
 Console.WriteLine($"{checks} checks passed (including 116 TS spatial comparisons).");

@@ -28,7 +28,7 @@ public static class FoundationEndpoints
             return Guard(() => action(ContractJson.Read<T>(json)));
         }
         app.MapGet("/api/foundation/handshake", () => new Handshake { ProtocolVersion = 1, ProjectSchemaVersion = 1, PackageSchemaVersion = 1,
-            SaveSchemaVersion = 1, RulesVersion = "foundation-1", Capabilities = ["project.create", "project.open", "project.save", "project.rename", "world.resize", "world.reference", "composer.package.import", "editor.batch", "editor.undo", "editor.redo", "package.publish", "session.play", "session.save", "session.load", "session.input", "gameplay.definitions", "gameplay.diagnostics", "library.disk"] });
+            SaveSchemaVersion = 1, RulesVersion = GameVersions.Rules, Capabilities = ["project.create", "project.open", "project.save", "project.rename", "world.resize", "world.reference", "composer.package.import", "editor.batch", "editor.undo", "editor.redo", "package.publish", "session.play", "session.save", "session.load", "session.rebase", "session.input", "gameplay.definitions", "gameplay.diagnostics", "library.disk"] });
         app.MapGet("/api/foundation/projects", () => Guard(() => repository.List()));
         app.MapPost("/api/foundation/projects/{id}/composer-import", async (string id, long revision, string sourceProjectId, string sourceKind, string sourceAssetId, string sourceRevision, HttpRequest request) =>
         {
@@ -88,6 +88,7 @@ public static class FoundationEndpoints
         app.MapPost("/api/foundation/sessions/{id}/pause", (string id, bool paused) => Guard(() => sessions.Pause(id, paused)));
         app.MapPost("/api/foundation/sessions/{id}/save", (string id) => Guard(() => sessions.Save(id)));
         app.MapPost("/api/foundation/saves/{id}/load", (string id, string packageId) => Guard(() => sessions.Restore(id, packageId)));
+        app.MapPost("/api/foundation/saves/{id}/rebase", (string id, string packageId) => Guard(() => sessions.RebaseSave(id, packageId)));
         app.MapPost("/api/foundation/sessions/{id}/input", (string id, HttpRequest request) => Body<PlayerInput>(request, input => sessions.Input(id, input)));
         app.MapGet("/api/foundation/projects/{id}/gameplay-diagnostics", (string id) => Guard(() => TheEnd.Runtime.Gameplay.GameplayRules.Diagnose(repository.Open(id).Project)));
         app.MapPost("/api/foundation/projects/{id}/marker-asset", (string id, string kind) => Guard(() => repository.ImportMarker(id, kind)));

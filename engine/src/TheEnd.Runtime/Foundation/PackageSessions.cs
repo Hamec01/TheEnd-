@@ -3,6 +3,12 @@ using TheEnd.Runtime.Gameplay;
 
 namespace TheEnd.Runtime.Foundation;
 
+/// <summary>When each version changes: ADR-006.</summary>
+public static class GameVersions
+{
+    public const string Rules = "foundation-1";
+}
+
 public sealed class PackageSessions(ProjectRepository repository)
 {
     private readonly object gate = new();
@@ -63,6 +69,7 @@ public sealed class PackageSessions(ProjectRepository repository)
             foreach (var quest in quests.OfType<System.Text.Json.Nodes.JsonObject>())
                 foreach (var field in new[] { "steps", "conditions", "triggers", "rewardFlags" })
                     if (quest[field] is System.Text.Json.Nodes.JsonArray { Count: 0 }) quest.Remove(field);
+        // The prefix is frozen, not GameVersions.Rules: published packages must keep verifying.
         return ContractJson.Hash("foundation-1\n" + node.ToJsonString(ContractJson.Options));
     }
     public ContentPackage Publish(string projectId, long expectedRevision)
@@ -79,7 +86,7 @@ public sealed class PackageSessions(ProjectRepository repository)
                 if (placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth)
                     throw new InvalidDataException($"placements[{placement.Id}]: объект за границами карты. Draft сохранён; переместите объект перед публикацией.");
             var hash = PackageHash(p);
-            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = "foundation-1", Project = p };
+            var package = new ContentPackage { SchemaVersion = 1, Id = "package-" + hash, Hash = hash, RulesVersion = GameVersions.Rules, Project = p };
             var directory = PackageDirectory(package.Id);
             var path = Path.Combine(directory, "package.json");
             // Identical publishes reuse the immutable package: nothing is read or copied again.
@@ -112,7 +119,7 @@ public sealed class PackageSessions(ProjectRepository repository)
         {
             var package = LoadPackage(packageId);
             var state = new GameSave { SchemaVersion = 1, Id = "session-" + Guid.NewGuid().ToString("N"), PackageId = package.Id,
-                PackageHash = package.Hash, RulesVersion = "foundation-1", WorldTick = 0,
+                PackageHash = package.Hash, RulesVersion = GameVersions.Rules, WorldTick = 0,
                 RngState = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)), Paused = false, ReceiptIds = [] };
             sessions.Add(state.Id, state);
             worlds[state.Id] = new GameWorld(package.Project);
@@ -177,6 +184,25 @@ public sealed class PackageSessions(ProjectRepository repository)
             sessions[state.Id] = ContractJson.Copy(state) with { World = null };
             worlds[state.Id] = world;
             return new() { Session = WithWorld(sessions[state.Id]), Package = package };
+        }
+    }
+    /// <summary>Continues a save on another package of the same project in a new session. The save file stays untouched;
+    /// a save that refers to removed content is refused with the reason (ADR-006).</summary>
+    public PlaySnapshot RebaseSave(string saveId, string targetPackageId)
+    {
+        lock (gate)
+        {
+            var state = ContractJson.Read<GameSave>(File.ReadAllText(SavePath(saveId)));
+            var source = LoadPackage(state.PackageId);
+            var target = LoadPackage(targetPackageId);
+            if (source.Project.Id != target.Project.Id) throw new InvalidDataException("Сохранение относится к другому проекту.");
+            if (state.RulesVersion != target.RulesVersion || state.SchemaVersion != target.SchemaVersion)
+                throw new InvalidDataException($"Нет переноса сохранения с версии правил {state.RulesVersion} на {target.RulesVersion}.");
+            var world = state.World is null ? new GameWorld(target.Project) : GameWorld.Restore(target.Project, state.World, state.WorldTick);
+            var id = "session-" + Guid.NewGuid().ToString("N");
+            sessions[id] = ContractJson.Copy(state) with { Id = id, PackageId = target.Id, PackageHash = target.Hash, World = null };
+            worlds[id] = world;
+            return new() { Session = WithWorld(sessions[id]), Package = target };
         }
     }
     public void Stop(string id) { lock (gate) { _ = State(id); sessions.Remove(id); worlds.Remove(id); } }

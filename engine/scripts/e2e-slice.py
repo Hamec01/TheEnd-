@@ -71,6 +71,13 @@ expect(abs(loaded['worldTick'] - saved['worldTick']) <= 1 and abs(hero['x'] - re
        and loaded['world']['bag'] == saved['world']['bag'], 'load restores tick, position and bag')
 call('POST', f'/api/foundation/sessions/{sid}/stop', {})
 
+world.marker('enemy', 5, 5, 2, 'Added after the save')
+newer = call('POST', f"/api/foundation/projects/{pid}/publish?revision={world.p['revision']}", {})
+rebased = call('POST', f"/api/foundation/saves/{sid}/rebase?packageId={newer['id']}", {})['session']
+expect(newer['id'] != package['id'] and rebased['packageId'] == newer['id'] and rebased['id'] != sid and rebased['world']['bag'] == saved['world']['bag'],
+       'save continues on a newer package in a new session')
+call('POST', f"/api/foundation/sessions/{rebased['id']}/stop", {})
+
 result = arena.bot(world)
 expect(any('Победа на арене' in e['text'] for e in result['log']), 'bot wins the arena')
 expect([q['status'] for q in result['quests']] == ['completed'], 'bot completes the quest')
