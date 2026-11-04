@@ -266,6 +266,7 @@ public sealed class ScenePanel : DockPanel
     {
         this.session = session; Background = Ui.Background;
         System.Windows.Automation.AutomationProperties.SetName(list, "Сцена: список");
+        System.Windows.Automation.AutomationProperties.SetName(search, "Сцена: поиск");
         var top = new StackPanel(); top.Children.Add(search); count.Margin = new Thickness(8, 0, 8, 4); top.Children.Add(count);
         SetDock(top, Dock.Top); Children.Add(top); Children.Add(list);
         search.TextChanged += (_, _) => Fill();
@@ -278,11 +279,14 @@ public sealed class ScenePanel : DockPanel
             // Objects hidden by the search stay selected: filtering the list is not deselecting.
             var hidden = session.Selection.Ids.Where(id => list.Items.Cast<ListBoxItem>().All(i => (string)i.Tag != id));
             var added = e.AddedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).LastOrDefault();
-            session.Selection.Replace(hidden.Concat(chosen), added ?? session.Selection.Primary);
+            // The list already shows this: changing its items from inside its own change would drop rows.
+            updating = true; session.Selection.Replace(hidden.Concat(chosen), added ?? session.Selection.Primary); updating = false;
             if (chosen.Count == 1) FocusRequested?.Invoke(chosen[0]);
         };
         Fill();
     }
+    /// <summary>Diagnostics: a row joins the list's own selection, as Ctrl+click does.</summary>
+    public void AddRowForChecks(string id) { if (list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == id) is { } row) list.SelectedItems.Add(row); }
     private void ShowSelection()
     {
         if (updating) return;

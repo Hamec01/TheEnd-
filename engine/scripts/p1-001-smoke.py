@@ -264,11 +264,6 @@ if phase == 'first':
         window.key(view, DELETE); time.sleep(.6); synced()
         row('S48', 'P1-002: Del на набор', 'Del', 'все копии удалены одной ревизией, выделение пусто', f"объектов {len(doc()['placements'])}, выделено {len(selected()['ids'])}", 'ok' if len(doc()['placements']) == count and not selected()['ids'] else 'defect')
 
-        done = [press('Сцена: список', 'select', 'Клетка 0-0'), press('Сцена: список', 'add', 'Клетка 0-1')]; time.sleep(.3)
-        in_list = selected()['ids']
-        row('S56', 'P1-002: несколько в панели «Сцена»', 'выбрать строку, добавить вторую', 'те же два объекта в общем выделении', f'{done}, выделено {len(in_list)}', 'ok' if set(in_list) == {'grid-0-0', 'grid-0-1'} else 'defect')
-        window.click(view, 1100, 300); time.sleep(.3)
-
         locked = extra[0]
         window.click(view, *to_px(locked['x'], locked['z'])); time.sleep(.3)
         window.key(view, DELETE); time.sleep(.5); synced()
@@ -326,8 +321,16 @@ if phase == 'first':
         by_rectangle = selected()['ids']; tile_after = by_id(tile['id'])
         row('S55', 'P1-002: рамка с плитки', 'клик по плитке; протянуть по плитке', 'клик выбирает плитку; протяжка не тащит её, а рисует рамку', f"клик {len(clicked)}, снято {len(cleared)}, рамка {len(by_rectangle)}, плитка в рамке {tile['id'] in by_rectangle}, плитка на месте {tile_after['x'] == tile['x']}", 'ok' if clicked == [tile['id']] and not cleared and by_rectangle and tile['id'] not in by_rectangle and tile_after['x'] == tile['x'] else 'defect')
         edit({'type': 'object.remove', 'placementId': tile['id']})
+        # Long lists draw only what is in view, and the search is how an author gets to a row anyway.
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Сцена: поиск', 'set', 'Клетка 0-'); time.sleep(.5)
+        done = [press('Сцена: список', 'select', 'Клетка 0-0')]; time.sleep(.5); after_first = selected()['ids']; call('POST', '/api/host/scene-add?id=grid-0-1'); time.sleep(.5)
+        in_list = selected()['ids']
+        press('Сцена: поиск', 'set', ''); time.sleep(.3)
+        row('S56', 'P1-002: несколько в панели «Сцена»', 'выбрать строку, добавить вторую', 'те же два объекта в общем выделении', f'{done}, после первой {after_first}, выделено {in_list}', 'ok' if set(in_list) == {'grid-0-0', 'grid-0-1'} else 'defect')
         # Back to what the later scenarios expect.
         edit(*[{'type': 'object.remove', 'placementId': p['id']} for p in doc()['placements'] if p['id'].startswith(('grid-', 'locked-'))])
+        press('Вся карта'); time.sleep(.3)
         window.click(view, 1100, 300); time.sleep(.3)
 
     @scenario('S17', 'Навигация')

@@ -60,7 +60,7 @@ public sealed class EditorShell : Window
         Viewport = new NativeViewport(webRoot, report, stills);
         InspectorPanel.LawLookup = LawEntry;
 
-        var scene = new ScenePanel(session);
+        var scene = new ScenePanel(session); Scene = scene;
         scene.FocusRequested += id => Viewport.FocusObject(id);
         playPanel = new PlayPanel(session, Viewport);
         Register("library", "Библиотека", new LibraryPanel(session));
@@ -336,6 +336,7 @@ public sealed class EditorShell : Window
     }
     /// <summary>Diagnostics: the same handler a key on the map reaches, with modifiers that do not depend on the desktop's keyboard.</summary>
     public void PressKey(int key, bool ctrl, bool shift) => Viewport.PressKey(key, ctrl, shift);
+    public ScenePanel? Scene { get; private set; }
     /// <summary>Diagnostics: what is selected, as the model holds it.</summary>
     public object SelectionState => new { ids = session.Selection.Ids, primary = session.Selection.Primary, gizmo = Viewport.Gizmo };
     private void SetColliderMode(bool on)
