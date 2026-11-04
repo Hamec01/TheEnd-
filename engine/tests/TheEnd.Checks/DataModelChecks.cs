@@ -111,14 +111,6 @@ static class DataModelChecks
         Refused(saveFile, json => Set(json, n => n["schemaVersion"] = 2), RestoreSave, "data model: unknown save schema version");
         Refused(saveFile, json => json[..(json.Length / 2)], RestoreSave, "data model: truncated save");
 
-        // Known limit (ADR-006): a missing history snapshot blocks opening; the project file itself is untouched.
-        var snapshot = Directory.GetFiles(Path.Combine(repository.DirectoryFor(project.Id), "history"), "*.json")
-            .First(path => File.ReadAllText(projectFile).Contains(Path.GetFileNameWithoutExtension(path), StringComparison.Ordinal));
-        File.Move(snapshot, snapshot + ".away");
-        check(Refusal(OpenFresh).Length > 0, "data model: missing history snapshot is refused, not silently dropped");
-        File.Move(snapshot + ".away", snapshot);
-        check(Refusal(OpenFresh).Length == 0, "data model: project opens again when its history returns");
-
         // Reimporting Composer art keeps game IDs and every authored property.
         Definitions Authored() { var p = repository.Open(project.Id).Project; return new(ContractJson.Write(p.Items), ContractJson.Write(p.Skills), ContractJson.Write(p.Characters), ContractJson.Write(p.Quests), ContractJson.Write(p.Zones)); }
         var imported = repository.ImportComposerPackage(project.Id, repository.Open(project.Id).Project.Revision, "composer-project", "entity", "hero", "1", ComposerZip(1000)).Project.ComposerImports.Single();

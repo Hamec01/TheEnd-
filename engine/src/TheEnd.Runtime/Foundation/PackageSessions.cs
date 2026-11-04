@@ -3,6 +3,8 @@ using TheEnd.Runtime.Gameplay;
 
 namespace TheEnd.Runtime.Foundation;
 
+public sealed record SaveEntry(GameSave Save, DateTime SavedAtUtc);
+
 /// <summary>When each version changes: ADR-006.</summary>
 public static class GameVersions
 {
@@ -166,11 +168,46 @@ public sealed class PackageSessions(ProjectRepository repository)
             return full;
         }
     }
-    public List<GameSave> ListSaves()
+    public List<GameSave> ListSaves() { lock (gate) return ReadableSaves().Select(entry => entry.Save).ToList(); }
+    /// <summary>Saves newest first. A damaged file is left out and stays on disk; it does not hide the others.</summary>
+    private List<SaveEntry> ReadableSaves()
+    {
+        var entries = new List<SaveEntry>();
+        if (!Directory.Exists(SavesRoot)) return entries;
+        foreach (var path in Directory.GetFiles(SavesRoot, "*.json"))
+        {
+            try { entries.Add(new(ContractJson.Read<GameSave>(File.ReadAllText(path)), File.GetLastWriteTimeUtc(path))); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException) { }
+        }
+        return entries.OrderByDescending(entry => entry.SavedAtUtc).ToList();
+    }
+    public List<SaveEntry> SavesOf(string projectId)
     {
         lock (gate)
-            return !Directory.Exists(SavesRoot) ? [] : Directory.GetFiles(SavesRoot, "*.json")
-                .Select(path => ContractJson.Read<GameSave>(File.ReadAllText(path))).ToList();
+        {
+            var projects = new Dictionary<string, string?>(StringComparer.Ordinal);
+            return ReadableSaves().Where(entry =>
+            {
+                if (!projects.TryGetValue(entry.Save.PackageId, out var owner))
+                {
+                    try { owner = LoadPackage(entry.Save.PackageId).Project.Id; }
+                    catch (Exception e) when (e is IOException or InvalidDataException or System.Text.Json.JsonException or KeyNotFoundException) { owner = null; }
+                    projects[entry.Save.PackageId] = owner;
+                }
+                return owner == projectId;
+            }).ToList();
+        }
+    }
+    /// <summary>Loads a save on the given package. When the save cannot move there, it runs on its own package and Notice says why.</summary>
+    public (PlaySnapshot Play, string? Notice) ContinueOn(string saveId, ContentPackage package)
+    {
+        lock (gate)
+        {
+            var state = ContractJson.Read<GameSave>(File.ReadAllText(SavePath(saveId)));
+            if (state.PackageId == package.Id) return (Restore(saveId, package.Id), null);
+            try { return (RebaseSave(saveId, package.Id), "Сохранение перенесено на текущий контент."); }
+            catch (InvalidDataException e) { return (Restore(saveId, state.PackageId), $"Запущено на контенте, с которым сделано сохранение: {e.Message}"); }
+        }
     }
     public PlaySnapshot Restore(string saveId, string expectedPackageId)
     {

@@ -20,6 +20,9 @@ public sealed class ProjectRepository(string root)
     private sealed record HistoryName(string Hash);
     private readonly ConditionalWeakTable<ProjectDocument, HistoryName> historyNames = new();
     private readonly HashSet<string> legacyProjects = [];
+    private readonly Dictionary<string, int> lostHistory = [];
+    /// <summary>History snapshots that could not be read on the last load. The project opened without them.</summary>
+    public int LostHistorySnapshots(string id) { lock (gate) { _ = Load(id); return lostHistory.GetValueOrDefault(id); } }
     private readonly object gate = new();
     private readonly Dictionary<string, (long Ticks, long Length, ProjectStore Store)> stores = [];
     public string Root { get; } = Path.GetFullPath(root);
@@ -44,28 +47,41 @@ public sealed class ProjectRepository(string root)
         {
             var disk = ContractJson.Read<ProjectStoreFile>(json);
             if (disk.FormatVersion != 2) throw new InvalidDataException("Неизвестный формат истории проекта.");
-            ProjectDocument History(string hash)
+            ProjectDocument? History(string hash)
             {
-                if (!Regex.IsMatch(hash, "^[a-f0-9]{64}$")) throw new InvalidDataException("Некорректная ссылка истории.");
-                var bytes = File.ReadAllBytes(Path.Combine(DirectoryFor(id), "history", hash + ".json"));
-                if (Convert.ToHexStringLower(SHA256.HashData(bytes)) != hash) throw new InvalidDataException("Повреждён снимок истории.");
-                var project = JsonSerializer.Deserialize<ProjectDocument>(bytes, ContractJson.Options) ?? throw new InvalidDataException("Пустой снимок истории.");
-                historyNames.Add(project, new(hash)); return project;
+                try
+                {
+                    if (!Regex.IsMatch(hash, "^[a-f0-9]{64}$")) return null;
+                    var bytes = File.ReadAllBytes(Path.Combine(DirectoryFor(id), "history", hash + ".json"));
+                    if (Convert.ToHexStringLower(SHA256.HashData(bytes)) != hash) return null;
+                    var project = JsonSerializer.Deserialize<ProjectDocument>(bytes, ContractJson.Options);
+                    if (project is not null) historyNames.Add(project, new(hash));
+                    return project;
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
             }
-            store = new(disk.Project, disk.UndoSnapshots.Select(History).ToList(), disk.RedoSnapshots.Select(History).ToList(), disk.Receipts);
+            // The project itself is intact, so a damaged snapshot only shortens Undo: steps are kept back to the first gap.
+            List<ProjectDocument> Usable(List<string> hashes)
+            {
+                var usable = new List<ProjectDocument>();
+                for (var i = hashes.Count - 1; i >= 0 && History(hashes[i]) is { } project; i--) usable.Insert(0, project);
+                return usable;
+            }
+            var undo = Usable(disk.UndoSnapshots); var redo = Usable(disk.RedoSnapshots);
+            lostHistory[id] = disk.UndoSnapshots.Count + disk.RedoSnapshots.Count - undo.Count - redo.Count;
+            store = new(disk.Project, undo, redo, disk.Receipts);
         }
         if (store.Project.Id != id) throw new InvalidDataException("ID проекта не совпадает.");
-        var compacted = TrimOldest(store.Undo, MaxUndoSnapshots) | TrimOldest(store.Redo, MaxUndoSnapshots) |
-            TrimOldest(store.Receipts, MaxCommandReceipts);
+        TrimOldest(store.Undo, MaxUndoSnapshots); TrimOldest(store.Redo, MaxUndoSnapshots); TrimOldest(store.Receipts, MaxCommandReceipts);
         Validate(store.Project);
         // Historical snapshots are validated when they become current during
         // Undo/Redo. Revalidating every full snapshot on every map click made
         // placement time grow linearly with the length of the session.
         foreach (var p in store.Undo.Concat(store.Redo))
             if (p.Id != id) throw new InvalidDataException("Некорректная история.");
-        // Old editor builds stored every complete project snapshot forever.
-        // Compact once on open so the first placement is fast as well.
-        if (compacted || legacy) Persist(store);
+        // Opening never rewrites a current-format project: trimmed history reaches disk with the next edit.
+        // Only the old format is converted here, and Persist keeps an exact backup of it first.
+        if (legacy) Persist(store);
         else stores[id] = (file.LastWriteTimeUtc.Ticks, file.Length, store);
         return store;
     }

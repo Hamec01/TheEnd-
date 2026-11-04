@@ -358,12 +358,20 @@ public sealed class PlayPanel : ContentControl
     private readonly StackPanel hud = new();
     private readonly Button start, stop;
     private ProjectDocument? playing;
+    private readonly Button save;
+    private readonly ComboBox saves = new() { Margin = new Thickness(0, 4, 0, 4) };
+    private string? savesOf;
     public PlayPanel(EditorSession session, NativeViewport viewport)
     {
         this.session = session; this.viewport = viewport;
         var stack = new StackPanel();
         start = Ui.Button("▶ Играть (F5)", () => _ = Start()); stop = Ui.Button("■ Стоп (Shift+F5)", Stop); stop.IsEnabled = false;
         stack.Children.Add(Ui.Row(start, stop));
+        save = Ui.Button("💾 Сохранить игру", SaveGame); save.IsEnabled = false;
+        stack.Children.Add(Ui.Row(save, Ui.Button("📂 Загрузить", () => _ = LoadGame())));
+        stack.Children.Add(saves);
+        FillSaves();
+        session.ProjectChanged += () => { if (session.Project?.Id != savesOf) FillSaves(); };
         stack.Children.Add(Ui.Label("ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп · колесо — масштаб", true, 11));
         stack.Children.Add(hud);
         Content = Ui.Scroll(stack);
@@ -376,17 +384,50 @@ public sealed class PlayPanel : ContentControl
         try
         {
             var package = await Task.Run(() => session.Sessions.Publish(p.Id, p.Revision));
-            var play = session.Sessions.Play(package.Id);
-            session.PlaySessionId = play.Session.Id; playing = package.Project;
-            viewport.AttachPlay(play.Session.Id, session.Sessions, package.Project, session.Library);
-            stop.IsEnabled = true; timer.Start(); session.Say("Игра запущена. Esc в редакторе не нужен: ■ Стоп возвращает редактирование.");
+            Attach(session.Sessions.Play(package.Id));
+            session.Say("Игра запущена. Esc в редакторе не нужен: ■ Стоп возвращает редактирование.");
         }
         catch (Exception e) when (e is InvalidDataException or IOException or KeyNotFoundException) { session.Say(e.Message); start.IsEnabled = true; }
+    }
+    private void Attach(PlaySnapshot play)
+    {
+        session.PlaySessionId = play.Session.Id; playing = play.Package.Project;
+        viewport.AttachPlay(play.Session.Id, session.Sessions, play.Package.Project, session.Library);
+        start.IsEnabled = false; stop.IsEnabled = true; save.IsEnabled = true; timer.Start();
     }
     public void Stop()
     {
         if (session.PlaySessionId is { } id) { try { session.Sessions.Stop(id); } catch (KeyNotFoundException) { } }
-        session.PlaySessionId = null; playing = null; viewport.DetachPlay(); timer.Stop(); hud.Children.Clear(); start.IsEnabled = true; stop.IsEnabled = false; session.Say("Игра остановлена.");
+        session.PlaySessionId = null; playing = null; viewport.DetachPlay(); timer.Stop(); hud.Children.Clear(); start.IsEnabled = true; stop.IsEnabled = false; save.IsEnabled = false; session.Say("Игра остановлена.");
+    }
+    private void SaveGame()
+    {
+        if (session.PlaySessionId is not { } id) return;
+        try { var saved = session.Sessions.Save(id); FillSaves(); session.Say($"Игра сохранена (такт {saved.WorldTick})."); }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or KeyNotFoundException) { session.Say("Не сохранено: " + e.Message); }
+    }
+    private async Task LoadGame()
+    {
+        if (saves.SelectedItem is not ComboBoxItem { Tag: string saveId } || session.Project is not { } p) { session.Say("Сохранений этого проекта нет."); return; }
+        if (session.PlaySessionId is not null) Stop();
+        start.IsEnabled = false; session.Say("Загрузка сохранения…");
+        try
+        {
+            var package = await Task.Run(() => session.Sessions.Publish(p.Id, p.Revision));
+            var (play, notice) = session.Sessions.ContinueOn(saveId, package);
+            Attach(play);
+            session.Say(notice ?? "Сохранение загружено.");
+        }
+        catch (Exception e) when (e is InvalidDataException or IOException or KeyNotFoundException or FormatException or System.Text.Json.JsonException) { session.Say("Не загружено: " + e.Message); start.IsEnabled = true; }
+    }
+    private void FillSaves()
+    {
+        savesOf = session.Project?.Id;
+        saves.Items.Clear();
+        if (savesOf is null) return;
+        foreach (var entry in session.Sessions.SavesOf(savesOf))
+            saves.Items.Add(new ComboBoxItem { Tag = entry.Save.Id, Content = $"{entry.SavedAtUtc.ToLocalTime():dd.MM HH:mm} · такт {entry.Save.WorldTick} · золото {entry.Save.World?.Gold ?? 0}" });
+        if (saves.Items.Count > 0) saves.SelectedIndex = 0;
     }
     private void Refresh()
     {

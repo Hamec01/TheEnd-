@@ -51,7 +51,11 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var id = list.FirstOrDefault(p => p.Id == last)?.Id ?? list.FirstOrDefault()?.Id;
         if (id is not null) Open(id); else Show(Repository.Create(new() { Name = "Новый мир", Width = 128, Depth = 128 }));
     }
-    public void Open(string id) { Show(Repository.Open(id)); SelectedId = null; SelectionChanged?.Invoke(); }
+    public void Open(string id)
+    {
+        Show(Repository.Open(id)); SelectedId = null; SelectionChanged?.Invoke();
+        if (Repository.LostHistorySnapshots(id) is > 0 and var lost) Say($"Проект открыт. Часть истории Undo не прочитана (снимков: {lost}), отменить можно меньше шагов.");
+    }
     public void CreateProject(string name, double width, double depth) { Show(Repository.Create(new() { Name = name, Width = width, Depth = depth })); }
     public void Reload() { if (Project is { } p) Show(Repository.Open(p.Id)); }
 
@@ -83,9 +87,13 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     {
         if (Project is not { } p) return;
         if (type == "editor.undo" ? Snapshot?.CanUndo != true : Snapshot?.CanRedo != true) { Say("История пуста."); return; }
-        var response = Repository.Apply(new EditorCommand { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = p.Id,
-            ExpectedRevision = p.Revision, Type = type, Operations = [] });
-        Show(response.Snapshot); Say(response.Result.Accepted ? done : response.Result.Diagnostics.FirstOrDefault()?.Message ?? "Не выполнено.");
+        try
+        {
+            var response = Repository.Apply(new EditorCommand { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = p.Id,
+                ExpectedRevision = p.Revision, Type = type, Operations = [] });
+            Show(response.Snapshot); Say(response.Result.Accepted ? done : response.Result.Diagnostics.FirstOrDefault()?.Message ?? "Не выполнено.");
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { Say("Не сохранено: " + e.Message); }
     }
     public void Save() { if (Project is { } p) { Show(Repository.Save(p.Id, p.Revision)); Say("Проект сохранён."); } }
 
@@ -113,7 +121,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
 
     public static EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
 
-    /// <summary>Brush item for a library entry: imports the still, upserts the shared prefab with the lawful collider.</summary>
+    /// <summary>Brush item for a library entry: stages the still and prepares the shared prefab. Choosing an asset changes nothing in the project; the prefab arrives with the first stamp.</summary>
     public async Task<BrushItem?> LibraryBrushItem(LibraryEntry entry)
     {
         if (Project is not { } p) return null;
@@ -127,21 +135,24 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             var physics = existing?.Components.Physics ?? ComposerPackLibrary.FootprintFor(entry, entry.WorldWidth);
             var prefab = new PrefabDefinition { Id = prefabId, Name = existing?.Name ?? entry.Name, Kind = existing?.Kind ?? "object",
                 Components = (existing?.Components ?? new PrefabComponents()) with { Graphics = new() { AssetId = asset.Id, DefaultClip = "", Autoplay = false }, Physics = physics } };
-            if (!Apply([Op("prefab.upsert") with { Prefab = prefab }])) return null;
+            return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, prefab);
         }
-        return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect);
+        return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, existing);
     }
 
     /// <summary>Stamps from the viewport brush become one command: a whole Alt+drag stroke is one Undo.</summary>
     public void PlaceStamps(IReadOnlyList<BrushStamp> stamps)
     {
         if (Project is not { } p) return;
-        var operations = stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
+        var prefabs = stamps.Select(stamp => stamp.Item.Prefab).OfType<PrefabDefinition>().DistinctBy(prefab => prefab.Id)
+            .Where(prefab => p.Prefabs.FirstOrDefault(x => x.Id == prefab.Id)?.Components.Graphics?.AssetId != prefab.Components.Graphics?.AssetId)
+            .Select(prefab => Op("prefab.upsert") with { Prefab = prefab });
+        var operations = prefabs.Concat(stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
         {
             Id = "object-" + Guid.NewGuid().ToString("N"), AssetId = stamp.Item.AssetId, PrefabId = stamp.Item.PrefabId, SpaceId = p.Spaces[0].Id,
             X = stamp.X, Z = stamp.Z, Width = stamp.Item.Width * stamp.Scale, Height = stamp.Item.Height * stamp.Scale, Rotation = Math.Round(stamp.Rotation, 2),
             Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = 0, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null
-        } }).ToList();
+        } })).ToList();
         Apply(operations, stamps.Count == 1 ? $"Поставлено: {stamps[0].Item.Name}." : $"Нарисовано объектов: {stamps.Count} (одно «Отменить»).");
     }
 

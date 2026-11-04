@@ -24,7 +24,7 @@ $editor = $null; $code = 1
 try {
     $editor = Start-Process $exe -ArgumentList @('--web-root', $webRoot) -WorkingDirectory (Split-Path $exe) -PassThru
     $ErrorActionPreference = 'Continue'
-    & python (Join-Path $engineRoot 'scripts/e2e-slice.py') $work
+    & python (Join-Path $engineRoot 'scripts/e2e-slice.py') $work $editor.Id
     $code = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     if ($editor.HasExited) { Write-Output 'FAIL editor exited during the scenario'; $code = 1 }
