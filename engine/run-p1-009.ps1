@@ -11,6 +11,7 @@ $work = if ($Out) { $Out } else { Join-Path ([IO.Path]::GetTempPath()) ('theend-
 New-Item -ItemType Directory -Force $work | Out-Null
 & $dotnet build (Join-Path $engineRoot 'src/TheEnd.EditorHost') --nologo -v quiet
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
+[Console]::OutputEncoding = New-Object Text.UTF8Encoding($false) # Otherwise the Russian names in the output are read in the console's code page.
 $json = & $dotnet run --project (Join-Path $engineRoot 'src/TheEnd.Tools') -c Release -- benchmark-editor
 if ($LASTEXITCODE -ne 0) { throw 'Data path measurement failed.' }
 [IO.File]::WriteAllText((Join-Path $work 'editor-data-path.json'), ($json -join "`n"), (New-Object Text.UTF8Encoding($false)))

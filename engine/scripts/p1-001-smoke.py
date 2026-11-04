@@ -755,6 +755,19 @@ if phase == 'first':
         state['imported'] = {'drawing': placed[0]['id'], 'hero': hero[0]['id']}
         window.click(view, 1100, 300); time.sleep(.3)
 
+    @scenario('S170', 'P1-010: коллизия дома')
+    def _():
+        placement = by_id(state['a'])
+        press('Вся карта'); time.sleep(.3); window.click(view, 1100, 300); time.sleep(.2)
+        window.click(view, *to_px(placement['x'], placement['z'])); time.sleep(.6)
+        prefab_id = placement.get('prefabId')
+        before = next((p for p in doc()['prefabs'] if p['id'] == prefab_id), {}).get('components', {}).get('physics')
+        done = press('Весь дом'); time.sleep(.5); synced()
+        after = next((p for p in doc()['prefabs'] if p['id'] == prefab_id), {}).get('components', {}).get('physics')
+        row('S170', 'P1-010: коллизия дома', 'выделить дом, пресет «Весь дом» в инспекторе', 'коллизия шаблона меняется одной ревизией', f"{done}, было глубина {before and round(before['depth'], 2)}, стало {after and round(after['depth'], 2)}", 'ok' if done == 'ok' and after and after != before else 'defect')
+        combo(key=0x5A)
+        window.click(view, 1100, 300); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
