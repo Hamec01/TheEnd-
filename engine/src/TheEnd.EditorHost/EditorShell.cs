@@ -73,6 +73,7 @@ public sealed class EditorShell : Window
         Register("items", "Предметы", new ItemsPanel(session));
         Register("quests", "Квесты", new QuestsPanel(session));
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
+        Register("composites", "Составные", new CompositePanel(session));
         Register("play", "Игра", playPanel);
         Register("content", "Контент (веб, временно)", new Border { Background = Ui.Background, Child = Ui.Label("Загрузка…", true) });
 
@@ -140,7 +141,7 @@ public sealed class EditorShell : Window
         var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) };
         left.Children.Add(Pane("library", "terrain")); left.Children.Add(Pane("scene"));
         var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) };
-        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "project", "content"));
+        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "project", "content"));
         var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
         var middle = new LayoutPanel { Orientation = Orientation.Horizontal }; middle.Children.Add(left); middle.Children.Add(map); middle.Children.Add(right);
         var bottom = Pane("play"); bottom.DockHeight = new GridLength(230);

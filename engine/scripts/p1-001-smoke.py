@@ -490,6 +490,77 @@ if phase == 'first':
         window.click(view, 1100, 300); time.sleep(.3)
         press('Вся карта'); time.sleep(.3)
 
+    @scenario('S100', 'P1-011: составной Prefab')
+    def _():
+        selected = lambda: call('GET', '/api/host/selection')
+        template = by_id(state['a'])
+        def to_world(px, py): return a['x'] + (px - 300) * per_px, a['z'] + (py - 300) * per_px
+        press('Вся карта'); time.sleep(.3); window.click(view, 1100, 300); time.sleep(.3)
+        names = ['Стены', 'Крыша', 'Дверь', 'Труба', 'Наковальня', 'Бочка', 'Вывеска']
+        parts = []
+        for i, name in enumerate(names):
+            x, z = to_world(330 + i * 16, 560)
+            parts.append({**template, 'id': f'part-{i}', 'x': x, 'z': z, 'width': 2.2, 'height': 2.2, 'name': name, 'locked': False})
+        edit(*[{'type': 'object.place', 'placement': p} for p in parts])
+        drag((320, 548), (450, 572), 6); time.sleep(.3)
+        taken = selected()['ids']
+        press('Название нового составного', 'set', 'Кузница')
+        made = press('Создать из выделенного'); time.sleep(.5); synced()
+        source = next((c for c in doc().get('compositePrefabs', []) if c['name'] == 'Кузница'), None)
+        row('S100', 'P1-011: создать из выделенного', 'рамка по 7 объектам, кнопка', 'основа из 7 деталей, объекты на месте', f"{made}, выделено {len(taken)}, деталей {source and len(source['nodes'])}", 'ok' if source and len(source['nodes']) == 7 and all(by_id(p['id']) for p in parts) else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Составные: список', 'select', 'Кузница'); time.sleep(.6)
+        placing = press('Поставить на карту'); time.sleep(.5)
+        rev = doc()['revision']
+        spots = [(420, 430), (700, 430)]
+        for spot in spots: window.click(view, *spot); time.sleep(.2)
+        window.key(view, ESC); time.sleep(.3); synced()
+        instances = doc().get('compositeInstances', []); kids = [p for p in doc()['placements'] if p.get('compositeInstanceId')]
+        ids = [p['id'] for p in doc()['placements']]
+        row('S101', 'P1-011: два экземпляра', 'кнопка «Поставить на карту», два клика', '14 обычных объектов, уникальные ID', f"{placing}, экземпляров {len(instances)}, деталей {len(kids)}, уникальны {len(ids) == len(set(ids))}", 'ok' if len(instances) == 2 and len(kids) == 14 and len(ids) == len(set(ids)) else 'defect')
+        one, two = sorted(instances, key=lambda i: i['x'])
+        door_one = next(p for p in kids if p['compositeInstanceId'] == one['id'] and p['name'] == 'Дверь')
+        at = to_px(door_one['x'], door_one['z'])
+        window.click(view, *at); time.sleep(.3); whole = len(selected()['ids'])
+        window.click(view, *at); time.sleep(.3); alone = selected()['ids']
+        window.key(view, 0x57); time.sleep(.2)
+        drag(at, (at[0], at[1] + 60)); synced(); changed_door = by_id(door_one['id'])
+        note = press('Вернуть как в основе', 'exists')
+        row('S102', 'P1-011: своя дверь', 'клик, ещё клик, протянуть дверь', 'первый клик весь экземпляр, второй деталь; видно отличие', f"{whole} → {len(alone)}, сдвиг z {changed_door['z'] - door_one['z']:.2f}, кнопка возврата {note}", 'ok' if whole == 7 and alone == [door_one['id']] and changed_door['z'] != door_one['z'] and note == 'true' else 'defect')
+        # A new roof through the source panel.
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Составные: детали', 'select', 'Крыша'); time.sleep(.6)
+        roof_before = [p for p in doc()['placements'] if p.get('compositeInstanceId') and p['name'] == 'Крыша']
+        press('Деталь: ширина', 'set', '6.5'); saved = press('Сохранить в основу'); time.sleep(.5); synced()
+        roofs = [p for p in doc()['placements'] if p.get('compositeInstanceId') and p['name'] == 'Крыша']
+        door_after = by_id(door_one['id']); door_two = next(p for p in doc()['placements'] if p.get('compositeInstanceId') == two['id'] and p['name'] == 'Дверь')
+        row('S103', 'P1-011: новая крыша в основе', 'деталь, ширина 6.5, «Сохранить в основу»', 'крыша у обоих, своя дверь первого на месте', f"{saved}, крыш с 6.5: {sum(1 for r in roofs if r['width'] == 6.5)} из {len(roofs)}, дверь {door_after['z'] == changed_door['z']}", 'ok' if len(roofs) == 2 and all(r['width'] == 6.5 for r in roofs) and door_after['z'] == changed_door['z'] else 'defect')
+        rev = doc()['revision']
+        combo(key=0x5A)
+        row('S104', 'P1-011: Undo основы', 'Ctrl+Z', 'крыши как были', 'как были' if all(by_id(r['id'])['width'] == r['width'] for r in roof_before) else 'отличаются', 'ok' if all(by_id(r['id'])['width'] == r['width'] for r in roof_before) else 'defect')
+        combo(key=0x59)
+        # Moving a whole instance is not a local change.
+        wall = next(p for p in doc()['placements'] if p.get('compositeInstanceId') == two['id'] and p['name'] == 'Стены')
+        at = to_px(wall['x'], wall['z'])
+        window.click(view, 1100, 300); time.sleep(.3)
+        window.click(view, *at); time.sleep(.3)
+        drag(at, (at[0] + 25, at[1] + 25)); synced()
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Составные: детали', 'select', 'Труба'); time.sleep(.6)
+        press('Деталь: высота', 'set', '5.5'); press('Сохранить в основу'); time.sleep(.5); synced()
+        wall_now = by_id(wall['id']); pipe = next(p for p in doc()['placements'] if p.get('compositeInstanceId') == two['id'] and p['name'] == 'Труба')
+        row('S105', 'P1-011: сдвиг целиком — не правка', 'протянуть экземпляр, поменять основу', 'экземпляр остался на новом месте и следует за основой', f"сдвиг {wall_now['x'] - wall['x']:.2f}, труба {pipe['height']}", 'ok' if abs(wall_now['x'] - wall['x']) > 1 and pipe['height'] == 5.5 else 'defect')
+        # Detach keeps geometry.
+        at = to_px(wall_now['x'], wall_now['z'])
+        window.click(view, *at); time.sleep(.4)
+        before_detach = {p['id']: (p['x'], p['z']) for p in doc()['placements'] if p.get('compositeInstanceId') == two['id']}
+        detached = press('Отсоединить экземпляр'); time.sleep(.5); synced()
+        still = all((by_id(i)['x'], by_id(i)['z']) == v and not by_id(i).get('compositeInstanceId') for i, v in before_detach.items())
+        row('S106', 'P1-011: отсоединить', 'выделить экземпляр, кнопка', 'объекты на месте и свободны', f"{detached}, {len(before_detach)} объектов, {still}", 'ok' if detached == 'ok' and still and before_detach else 'defect')
+        state['composite'] = {'name': 'Кузница', 'door': door_one['id'], 'door_z': changed_door['z']}
+        window.click(view, 1100, 300); time.sleep(.3)
+        press('Вся карта'); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
@@ -556,6 +627,14 @@ elif phase == 'reopen':
         foldered = sum(1 for p in now['placements'] if p.get('folderId'))
         row('S91', 'P1-004: после перезапуска', 'новый процесс', 'папки, группа, блокировка, раскладка объектов по папкам на месте', f'папки {same_folders}, в группе {members}, блокировка {flag}, в папках {foldered}', 'ok' if same_folders and members == 6 and flag is True and foldered == 100 else 'defect')
 
+    @scenario('S107', 'P1-011: после перезапуска')
+    def _():
+        kept = state.get('composite') or {}
+        now = doc()
+        door = next((p for p in now['placements'] if p['id'] == kept.get('door')), None)
+        source = next((c for c in now.get('compositePrefabs', []) if c['name'] == kept.get('name')), None)
+        row('S107', 'P1-011: после перезапуска', 'новый процесс', 'основа, экземпляр и своя дверь на месте', f"основа {bool(source)}, версия {source and source['revision']}, дверь {door and door['z'] == kept.get('door_z')}", 'ok' if source and door and door['z'] == kept.get('door_z') and door.get('compositeInstanceId') else 'defect')
+
     @scenario('S29', 'Изоляция Play')
     def _():
         layout = Path(os.environ['THEEND_SETTINGS_ROOT']) / 'editor-layout-v1.xml'
@@ -609,5 +688,5 @@ elif phase == 'final':
 
 STATE.write_text(json.dumps({**state, 'pid': pid}, ensure_ascii=False), encoding='utf-8')
 # Most rows only report. These were fixed and must stay fixed: the game never changes the author's project, and group selection works.
-broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S18', 'S19', 'S30', 'S32', 'S35') or r['id'] >= 'S40') and r['status'] == 'defect']
+broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S18', 'S19', 'S30', 'S32', 'S35') or int(r['id'][1:]) >= 40) and r['status'] == 'defect']
 if phase == 'final' and broken: sys.exit(f'FAIL regressions: {broken}')

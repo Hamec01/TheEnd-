@@ -129,12 +129,14 @@ public static class Ui
     public static (FrameworkElement Element, TextBox Box) Number(string label, double value, double width = 70)
     {
         var box = new TextBox { Text = value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture), Width = width };
+        System.Windows.Automation.AutomationProperties.SetName(box, label);
         var row = new DockPanel { Margin = new Thickness(0, 2, 0, 2) };
         var caption = Label(label); caption.Width = 120; caption.VerticalAlignment = VerticalAlignment.Center;
         DockPanel.SetDock(caption, Dock.Left); row.Children.Add(caption); row.Children.Add(box);
         return (row, box);
     }
-    public static double Read(TextBox box, double fallback) =>
+    /// <summary>The number in a field. A field left as shown keeps the exact value: what is shown is rounded, and pressing "Apply" must not move anything.</summary>
+    public static double Read(TextBox box, double fallback) => box.Text == fallback.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) ? fallback :
         double.TryParse(box.Text.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) && double.IsFinite(v) ? v : fallback;
     public static (FrameworkElement Element, Slider Slider) SliderRow(string label, double min, double max, double value, string format, Action<double> changed)
     {

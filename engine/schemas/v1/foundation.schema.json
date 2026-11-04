@@ -786,6 +786,18 @@
           "items": {
             "$ref": "#/$defs/SceneGroup"
           }
+        },
+        "compositePrefabs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompositePrefab"
+          }
+        },
+        "compositeInstances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompositeInstance"
+          }
         }
       }
     },
@@ -855,7 +867,12 @@
             "folder.upsert",
             "folder.remove",
             "group.upsert",
-            "group.remove"
+            "group.remove",
+            "composite.upsert",
+            "composite.remove",
+            "composite.place",
+            "composite.instance.set",
+            "composite.detach"
           ]
         },
         "name": {
@@ -946,6 +963,12 @@
         },
         "group": {
           "$ref": "#/$defs/SceneGroup"
+        },
+        "composite": {
+          "$ref": "#/$defs/CompositePrefab"
+        },
+        "compositeInstance": {
+          "$ref": "#/$defs/CompositeInstance"
         }
       }
     },
@@ -1631,6 +1654,14 @@
           "type": "boolean"
         },
         "folderId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "compositeInstanceId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "compositeNodeId": {
           "type": "string",
           "maxLength": 100
         }
@@ -3549,6 +3580,153 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200
+        }
+      }
+    },
+    "CompositeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeId",
+        "assetId",
+        "kind",
+        "x",
+        "z",
+        "width",
+        "height",
+        "rotation"
+      ],
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "prefabId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "object",
+            "npc",
+            "spawn"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "layer": {
+          "type": "integer"
+        },
+        "flipX": {
+          "type": "boolean"
+        },
+        "overrides": {
+          "$ref": "#/$defs/PlacementOverrides"
+        }
+      }
+    },
+    "CompositePrefab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "revision",
+        "nodes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nodes": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/CompositeNode"
+          }
+        }
+      }
+    },
+    "CompositeInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "compositeId",
+        "x",
+        "z",
+        "rotation",
+        "scale"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "compositeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "scale": {
+          "type": "number"
         }
       }
     }

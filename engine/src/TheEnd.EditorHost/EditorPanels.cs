@@ -220,6 +220,7 @@ public sealed class InspectorPanel : ContentControl
                     ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
                         OffsetX = Ui.Read(ox.Box, 0) is var dx && dx != 0 ? dx : null, OffsetZ = Ui.Read(oz.Box, 0) is var dz && dz != 0 ? dz : null }
                     : null;
+                if (ContractJson.Write(next) == ContractJson.Write(p) && ContractJson.Write(newPhysics) == ContractJson.Write(physics)) { session.Say("Изменений нет."); return; }
                 var ops = new List<EditOperation> { EditorSession.Op("object.transform") with { Placement = next } };
                 if (!Equals(newPhysics, physics)) ops.AddRange(PhysicsOps(project, next, prefab, newPhysics, physicsForInstance.IsChecked == true));
                 session.Apply(ops, "Изменения объекта применены.");
@@ -364,6 +365,7 @@ public sealed class ScenePanel : DockPanel
         var rows = new List<(string Text, string Tag, int Depth)>();
         var byFolder = placements.Where(Shown).GroupBy(p => p.FolderId ?? "").ToDictionary(g => g.Key, g => g.ToList(), StringComparer.Ordinal);
         var groupNames = project?.SceneGroups.ToDictionary(g => g.Id, g => g.Name, StringComparer.Ordinal) ?? [];
+        foreach (var instance in project?.CompositeInstances ?? []) groupNames[instance.Id] = "🏠 " + (project!.CompositePrefabs.FirstOrDefault(c => c.Id == instance.CompositeId)?.Name ?? "Составной");
         void Objects(string folder, int depth)
         {
             if (!byFolder.TryGetValue(folder, out var inside)) return;

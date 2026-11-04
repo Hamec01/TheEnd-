@@ -49,11 +49,33 @@ public static class SceneStructure
     /// </summary>
     public static (List<WorldPlacement> Copies, List<SceneGroup> Groups) RemapCopies(IReadOnlyList<WorldPlacement> copies, ProjectDocument project, Func<string> newId)
     {
+        var (placed, groups, _) = RemapCopies(copies, project, newId, () => newId());
+        return (placed, groups);
+    }
+    /// <summary>A copy of a whole composite instance is a new instance that follows the same source, with its local changes; a part of one becomes free objects.</summary>
+    public static (List<WorldPlacement> Copies, List<SceneGroup> Groups, List<CompositeInstance> Instances) RemapCopies(IReadOnlyList<WorldPlacement> copies, ProjectDocument project, Func<string> newGroupId, Func<string> newInstanceId)
+    {
         var names = project.SceneGroups.ToDictionary(g => g.Id, g => g.Name, StringComparer.Ordinal);
         var folders = project.SceneFolders.Select(f => f.Id).ToHashSet(StringComparer.Ordinal);
-        var together = copies.Where(p => p.GroupId is not null).GroupBy(p => p.GroupId!).Where(g => g.Count() > 1).ToDictionary(g => g.Key, _ => newId(), StringComparer.Ordinal);
+        var instances = new List<CompositeInstance>(); var freshInstance = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var group in copies.Where(p => p.CompositeInstanceId is not null).GroupBy(p => p.CompositeInstanceId!))
+        {
+            var instance = project.CompositeInstances.FirstOrDefault(i => i.Id == group.Key);
+            var originals = project.Placements.Where(p => p.CompositeInstanceId == group.Key).ToDictionary(p => p.CompositeNodeId ?? p.Id, StringComparer.Ordinal);
+            if (instance is null || originals.Count != group.Count() || !originals.TryGetValue(group.First().CompositeNodeId ?? "", out var origin)) continue;
+            var id = newInstanceId(); freshInstance[group.Key] = id;
+            instances.Add(instance with { Id = id, X = instance.X + group.First().X - origin.X, Z = instance.Z + group.First().Z - origin.Z });
+        }
+        var together = copies.Where(p => p.GroupId is not null && p.CompositeInstanceId is null).GroupBy(p => p.GroupId!).Where(g => g.Count() > 1).ToDictionary(g => g.Key, _ => newGroupId(), StringComparer.Ordinal);
         var groups = together.Select(pair => new SceneGroup { Id = pair.Value, Name = (names.GetValueOrDefault(pair.Key) ?? "Группа") + " (копия)" }).ToList();
-        return ([.. copies.Select(p => p with { GroupId = p.GroupId is { } g && together.TryGetValue(g, out var fresh) ? fresh : null, FolderId = p.FolderId is { } f && folders.Contains(f) ? f : null })], groups);
+        var placed = copies.Select(p =>
+        {
+            var folder = p.FolderId is { } f && folders.Contains(f) ? f : null;
+            if (p.CompositeInstanceId is { } old)
+                return freshInstance.TryGetValue(old, out var fresh) ? p with { CompositeInstanceId = fresh, GroupId = fresh, FolderId = folder } : p with { CompositeInstanceId = null, CompositeNodeId = null, GroupId = null, FolderId = folder };
+            return p with { GroupId = p.GroupId is { } g && together.TryGetValue(g, out var made) ? made : null, FolderId = folder };
+        }).ToList();
+        return (placed, groups, instances);
     }
 
     /// <summary>Removing a folder keeps what is in it: objects and subfolders move one level up.</summary>

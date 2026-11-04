@@ -168,15 +168,17 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             .Where(prefab => p.Prefabs.FirstOrDefault(x => x.Id == prefab.Id)?.Components.Graphics?.AssetId != prefab.Components.Graphics?.AssetId)
             .Select(prefab => Op("prefab.upsert") with { Prefab = prefab });
         // The hero has one starting point: a new one replaces the old in the same command.
+        var composites = stamps.Where(stamp => stamp.Item.CompositeId is not null).Select(stamp => Op("composite.place") with { CompositeInstance = new CompositeInstance { Id = "inst-" + Guid.NewGuid().ToString("N"), CompositeId = stamp.Item.CompositeId!, X = stamp.X, Z = stamp.Z, Rotation = Math.Round(stamp.Rotation, 2), Scale = Math.Max(.05, stamp.Scale) } }).ToList();
+        stamps = [.. stamps.Where(stamp => stamp.Item.CompositeId is null)];
         var replaced = stamps.Any(stamp => stamp.Item.Kind == "spawn") ? p.Placements.Where(x => x.Kind == "spawn").Select(x => Op("object.remove") with { PlacementId = x.Id }) : [];
-        var operations = prefabs.Concat(replaced).Concat(stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
+        var operations = composites.Concat(prefabs).Concat(replaced).Concat(stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
         {
             Id = "object-" + Guid.NewGuid().ToString("N"), AssetId = stamp.Item.AssetId, PrefabId = stamp.Item.PrefabId.Length > 0 ? stamp.Item.PrefabId : null, SpaceId = p.Spaces[0].Id,
             X = stamp.X, Z = stamp.Z, Width = stamp.Item.Width * stamp.Scale, Height = stamp.Item.Height * stamp.Scale, Rotation = Math.Round(stamp.Rotation, 2),
             Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = stamp.Item.Layer, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null,
             Overrides = stamp.Item.DefinitionId is { } definition ? new PlacementOverrides { Links = new() { DefinitionId = definition } } : null
         } })).ToList();
-        Apply(operations, stamps.Count == 1 ? $"Поставлено: {stamps[0].Item.Name}." : $"Нарисовано объектов: {stamps.Count} (одно «Отменить»).");
+        Apply(operations, composites.Count == 1 && stamps.Count == 0 ? "Экземпляр поставлен." : stamps.Count + composites.Count == 1 ? $"Поставлено: {stamps[0].Item.Name}." : $"Нарисовано объектов: {stamps.Count + composites.Count} (одно «Отменить»).");
     }
 
     /// <summary>Brush that stands a character on the map: a click places it, more clicks place copies of the same definition.</summary>
@@ -212,9 +214,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var main = source.FirstOrDefault(p => p.Id == SelectedId) ?? source[0];
         var copies = GroupEdits.Duplicates(source, Math.Max(.5, main.Width * .3), .5, () => "object-" + Guid.NewGuid().ToString("N"));
         if (copies.Count == 0) { Say("Точка появления героя одна, её не копируют."); return; }
-        var (remapped, groups) = SceneStructure.RemapCopies(copies, Project!, () => "group-" + Guid.NewGuid().ToString("N"));
-        if (Apply([.. groups.Select(g => Op("group.upsert") with { Group = g }), .. remapped.Select(p => Op("object.place") with { Placement = p })], copies.Count == 1 ? "Дубликат создан." : $"Создано копий: {copies.Count}."))
-            Selection.Replace(remapped.Select(p => p.Id));
+        if (ApplyCopies(copies, copies.Count == 1 ? "Дубликат создан." : $"Создано копий: {copies.Count}.") is { } made) Selection.Replace(made);
     }
     /// <summary>A gesture on the map becomes one command for the whole set: one Undo.</summary>
     public void TransformSelection(GroupChange change, string? primaryId = null, double? primaryWidth = null, double? primaryHeight = null)
@@ -235,7 +235,10 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             if (p.Id == primaryId && primaryWidth is { } width && primaryHeight is { } height) next = next with { Width = width, Height = height };
             return Op("object.transform") with { Placement = next };
         }).ToList();
-        Apply(operations, editable.Count > 1 ? $"{label}: {Objects(editable.Count)}." : null);
+        // All objects of an instance moved together: the instance moves with them, so none of them counts as changed locally.
+        var moving = editable.Select(p => p.Id).ToHashSet(StringComparer.Ordinal);
+        var instances = Project is { } project ? project.CompositeInstances.Where(i => project.Placements.Where(p => p.CompositeInstanceId == i.Id).All(p => moving.Contains(p.Id)) && project.Placements.Any(p => p.CompositeInstanceId == i.Id)).Select(i => Op("composite.instance.set") with { CompositeInstance = CompositePrefabs.Apply(i, change) }) : [];
+        Apply([.. operations, .. instances], editable.Count > 1 ? $"{label}: {Objects(editable.Count)}." : null);
     }
     public string? CreateFolder(string name, string? parent = null)
     {
@@ -271,6 +274,58 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         if (groups.Count == 0) { Say("В выделении нет групп."); return; }
         Apply([.. groups.Select(id => Op("group.remove") with { DefinitionId = id })], "Группа расформирована, объекты остались.");
     }
+    /// <summary>Copies with their own groups and instances, one command. Returns the new IDs.</summary>
+    private List<string>? ApplyCopies(IReadOnlyList<WorldPlacement> copies, string done)
+    {
+        var (remapped, groups, instances) = SceneStructure.RemapCopies(copies, Project!, () => "group-" + Guid.NewGuid().ToString("N"), () => "inst-" + Guid.NewGuid().ToString("N"));
+        return Apply([.. groups.Select(g => Op("group.upsert") with { Group = g }), .. instances.Select(i => Op("composite.instance.set") with { CompositeInstance = i }), .. remapped.Select(p => Op("object.place") with { Placement = p })], done) ? [.. remapped.Select(p => p.Id)] : null;
+    }
+    public string? CreateComposite(string name)
+    {
+        var members = GroupEdits.Editable(SelectedPlacements).Where(p => p.Kind != "spawn").ToList();
+        if (members.Count < 2 || name.Length == 0) { Say("Для составного prefab выделите хотя бы два незаблокированных объекта и введите название."); return null; }
+        var source = CompositePrefabs.FromSelection(members, "composite-" + Guid.NewGuid().ToString("N"), name);
+        return Apply([Op("composite.upsert") with { Composite = source }], $"Создан составной prefab «{name}» из {Objects(members.Count)}. Исходные объекты не изменились.") ? source.Id : null;
+    }
+    public void SaveCompositeSource(CompositePrefab source)
+    {
+        if (Project is not { } project) return;
+        var (_, update) = CompositePrefabs.Upsert(project, source);
+        var notes = new List<string> { $"Обновлено экземпляров: {update.Instances}" };
+        if (update.FieldsKept > 0) notes.Add($"местных значений сохранено: {update.FieldsKept}");
+        if (update.NodesAdded > 0) notes.Add($"деталей добавлено: {update.NodesAdded}");
+        if (update.ObjectsRemoved > 0) notes.Add($"деталей убрано: {update.ObjectsRemoved}");
+        if (update.ObjectsOrphaned > 0) notes.Add($"изменённых вручную деталей осталось свободными: {update.ObjectsOrphaned}");
+        Apply([Op("composite.upsert") with { Composite = source }], string.Join(", ", notes) + ".");
+    }
+    public void RemoveComposite(string id, bool detachAll)
+    {
+        if (Project is not { } project) return;
+        var detach = detachAll ? project.CompositeInstances.Where(i => i.CompositeId == id).Select(i => Op("composite.detach") with { DefinitionId = i.Id }) : [];
+        Apply([.. detach, Op("composite.remove") with { DefinitionId = id }], detachAll ? "Составной prefab удалён, объекты на карте стали свободными." : "Составной prefab удалён.");
+    }
+    public void DetachInstance(string id) => Apply([Op("composite.detach") with { DefinitionId = id }], "Экземпляр отсоединён: объекты на месте, основа на них больше не влияет.");
+    public void RevertCompositeChild(WorldPlacement child)
+    {
+        if (Project is not { } project || project.CompositeInstances.FirstOrDefault(i => i.Id == child.CompositeInstanceId) is not { } instance
+            || project.CompositePrefabs.FirstOrDefault(c => c.Id == instance.CompositeId)?.Nodes.FirstOrDefault(n => n.NodeId == child.CompositeNodeId) is not { } node) return;
+        var expected = CompositePrefabs.Expected(project, instance, node, child.Id);
+        Apply([Op("object.transform") with { Placement = expected with { Visible = child.Visible, Locked = child.Locked, FolderId = child.FolderId } }], "Деталь снова как в основе.");
+    }
+    public void ApplyChildToSource(WorldPlacement child)
+    {
+        if (Project is not { } project || project.CompositeInstances.FirstOrDefault(i => i.Id == child.CompositeInstanceId) is not { } instance
+            || project.CompositePrefabs.FirstOrDefault(c => c.Id == instance.CompositeId) is not { } source) return;
+        SaveCompositeSource(CompositePrefabs.WithNodeFrom(source, instance, child));
+    }
+    public void StartPlacingComposite(string id)
+    {
+        if (Project?.CompositePrefabs.FirstOrDefault(c => c.Id == id) is not { } source) return;
+        var first = source.Nodes[0];
+        var width = source.Nodes.Max(n => n.X + n.Width / 2) - source.Nodes.Min(n => n.X - n.Width / 2); var height = source.Nodes.Max(n => n.Z + n.Height / 2) - source.Nodes.Min(n => n.Z - n.Height / 2);
+        SetBrush([new BrushItem("", first.AssetId, source.Name, "object", width, height, null, null, 0, id)]);
+        Say($"Клик по карте ставит «{source.Name}», ещё клик — ещё один. ПКМ — закончить.");
+    }
     private string? clipboard;
     public bool HasClipboard => clipboard is not null;
     public void CopySelection()
@@ -287,8 +342,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var (placed, skipped) = GroupEdits.Paste(clipboard, project, at, () => "object-" + Guid.NewGuid().ToString("N"));
         var note = skipped > 0 ? $" Пропущено: {skipped}, нет такой картинки в этом проекте." : "";
         if (placed.Count == 0) { Say("Вставить нечего." + note); return; }
-        var (remapped, groups) = SceneStructure.RemapCopies(placed, project, () => "group-" + Guid.NewGuid().ToString("N"));
-        if (Apply([.. groups.Select(g => Op("group.upsert") with { Group = g }), .. remapped.Select(p => Op("object.place") with { Placement = p })], $"Вставлено: {Objects(placed.Count)}.{note}")) Selection.Replace(remapped.Select(p => p.Id));
+        if (ApplyCopies(placed, $"Вставлено: {Objects(placed.Count)}.{note}") is { } made) Selection.Replace(made);
     }
     public void ApplyToSelection(IReadOnlyList<WorldPlacement> next, string done)
     {
