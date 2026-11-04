@@ -1,6 +1,6 @@
 # Finds a control of the editor by process id through UI Automation; never touches the mouse, keyboard or other windows.
 # Usage: ui-control.ps1 -EditorPid <id> -Name <part of the text> -Do invoke|enabled|exists, or -Do set|select -Value <text> for a field or a list
-param([Parameter(Mandatory)][int]$EditorPid, [Parameter(Mandatory)][string]$Name, [ValidateSet('invoke', 'enabled', 'exists', 'set', 'get', 'select')][string]$Do = 'invoke', [string]$Value)
+param([Parameter(Mandatory)][int]$EditorPid, [Parameter(Mandatory)][string]$Name, [ValidateSet('invoke', 'enabled', 'exists', 'set', 'get', 'select', 'focus')][string]$Do = 'invoke', [string]$Value)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $auto = [Windows.Automation.AutomationElement]
@@ -13,7 +13,7 @@ function Find-Control($type) {
     foreach ($item in $window.FindAll($tree::Descendants, $byType)) { if ($item.Current.Name -like "*$Name*") { return $item } }
     return $null
 }
-$kind = switch ($Do) { 'set' { [Windows.Automation.ControlType]::Edit } 'get' { [Windows.Automation.ControlType]::Edit } 'select' { $null } default { [Windows.Automation.ControlType]::Button } }
+$kind = switch ($Do) { 'set' { [Windows.Automation.ControlType]::Edit } 'get' { [Windows.Automation.ControlType]::Edit } 'focus' { [Windows.Automation.ControlType]::Edit } 'select' { $null } default { [Windows.Automation.ControlType]::Button } }
 function Find-Target {
     if ($Do -ne 'select') { return Find-Control $kind }
     $found = Find-Control ([Windows.Automation.ControlType]::ComboBox)
@@ -32,6 +32,7 @@ if (-not $button) {
     }
 }
 if (-not $button) { Write-Output 'not-found'; exit 3 }
+if ($Do -eq 'focus') { $button.SetFocus(); Write-Output 'ok'; exit 0 }
 if ($Do -eq 'enabled') { Write-Output $button.Current.IsEnabled.ToString().ToLowerInvariant(); exit 0 }
 if ($Do -eq 'exists') { Write-Output 'true'; exit 0 }
 if ($Do -eq 'get') { [Console]::OutputEncoding = [Text.Encoding]::UTF8; Write-Output $button.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value; exit 0 }

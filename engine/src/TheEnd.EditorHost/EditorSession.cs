@@ -68,10 +68,13 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         ProjectChanged?.Invoke();
     }
 
+    /// <summary>While the game runs the author's project is not to be changed from anywhere in the editor; the game plays its own copy.</summary>
+    private bool PlayGuard() { if (PlaySessionId is null) return false; Say("Идёт игра: мир редактируется после остановки (Esc)."); return true; }
+
     /// <summary>One editor command (one Undo step). Returns false and reports the reason when rejected.</summary>
     public bool Apply(IReadOnlyList<EditOperation> operations, string? done = null)
     {
-        if (Project is not { } p || operations.Count == 0) return false;
+        if (PlayGuard() || Project is not { } p || operations.Count == 0) return false;
         try
         {
             var response = Repository.Apply(new EditorCommand { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = p.Id,
@@ -85,7 +88,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public void Redo() => History("editor.redo", "Повторено.");
     private void History(string type, string done)
     {
-        if (Project is not { } p) return;
+        if (PlayGuard() || Project is not { } p) return;
         if (type == "editor.undo" ? Snapshot?.CanUndo != true : Snapshot?.CanRedo != true) { Say("История пуста."); return; }
         try
         {
@@ -95,7 +98,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { Say("Не сохранено: " + e.Message); }
     }
-    public void Save() { if (Project is { } p) { Show(Repository.Save(p.Id, p.Revision)); Say("Проект сохранён."); } }
+    public void Save() { if (PlayGuard()) return; if (Project is { } p) { Show(Repository.Save(p.Id, p.Revision)); Say("Проект сохранён."); } }
 
     public void Select(string? id)
     {

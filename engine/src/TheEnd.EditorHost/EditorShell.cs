@@ -248,9 +248,10 @@ public sealed class EditorShell : Window
     private void EnterPlayView()
     {
         if (openBeforePlay is not null) return;
-        openBeforePlay = [.. anchorables.Values.Where(a => a.Parent is not null && !a.IsHidden)];
+        // In tab order, and hidden from the last: each panel remembers its index, so the tabs come back in the same order.
+        openBeforePlay = [.. dock.Layout.Descendents().OfType<LayoutAnchorable>().Where(a => !a.IsHidden)];
         selectedBeforePlay = [.. openBeforePlay.Where(a => a.IsSelected)];
-        foreach (var panel in openBeforePlay) panel.Hide();
+        foreach (var panel in Enumerable.Reverse(openBeforePlay)) panel.Hide();
         foreach (var part in chrome) part.Visibility = Visibility.Collapsed;
         Dispatcher.BeginInvoke(() =>
         {
@@ -267,11 +268,8 @@ public sealed class EditorShell : Window
         if (openBeforePlay is not { } open) return;
         openBeforePlay = null; banner.IsOpen = false; dock.Margin = new Thickness(0);
         foreach (var part in chrome) part.Visibility = Visibility.Visible;
-        foreach (var panel in anchorables.Values)
-        {
-            if (open.Contains(panel)) { if (panel.IsHidden) panel.Show(); }
-            else if (!panel.IsHidden && panel.Parent is not null) panel.Hide(); // Opened with Tab during the game.
-        }
+        foreach (var panel in anchorables.Values.Except(open)) if (!panel.IsHidden && panel.Parent is not null) panel.Hide(); // Opened with Tab during the game.
+        foreach (var panel in open) if (panel.IsHidden) panel.Show();
         foreach (var panel in selectedBeforePlay ?? []) panel.IsSelected = true;
     }
     private void TogglePlayPanel()
@@ -387,6 +385,7 @@ public sealed class EditorShell : Window
         };
         Viewport.KeyPressed += (key, ctrl, shift) =>
         {
+            if (Viewport.Playing && key is not (0x74 or 0x70)) return; // Editing keys do nothing in the game; F5 and F1 stay.
             switch (key)
             {
                 case 0x57 when !ctrl: SetGizmo("move"); break;

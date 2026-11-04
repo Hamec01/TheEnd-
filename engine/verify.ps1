@@ -46,6 +46,7 @@ if ($Live) {
     $slice = Join-Path $engine 'run-e2e-slice.ps1'
     Invoke-Section 'live editor' $engine 'powershell' ($ps + @($slice))
     Invoke-Section 'live editor without web panel' $engine 'powershell' ($ps + @($slice, '-NoWebPanel'))
+    Invoke-Section 'editor smoke matrix' $engine 'powershell' ($ps + @((Join-Path $engine 'run-p1-001.ps1')))
     Invoke-Section 'live editor without composer' $engine 'powershell' ($ps + @($slice, '-NoComposer'))
     Invoke-Section 'author to player slice with restarts' $engine 'powershell' ($ps + @((Join-Path $engine 'run-p0-008.ps1')))
 }

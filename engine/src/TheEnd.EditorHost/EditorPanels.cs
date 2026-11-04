@@ -151,6 +151,7 @@ public sealed class InspectorPanel : ContentControl
         stack.Children.Add(Ui.Title(p.Name ?? p.Id));
         stack.Children.Add(Ui.Label(prefab is null ? "Отдельный объект" : $"Prefab: {prefab.Name} (общий для всех копий)", true, 11));
         var name = new TextBox { Text = p.Name ?? "" };
+        System.Windows.Automation.AutomationProperties.SetName(name, "Подпись объекта");
         stack.Children.Add(Ui.Label("Имя")); stack.Children.Add(name);
         var kind = new ComboBox { ItemsSource = new[] { "object", "npc", "spawn" }, SelectedItem = p.Kind ?? "object", Margin = new Thickness(0, 2, 0, 2) };
         stack.Children.Add(Ui.Label("Тип (object — объект, npc — персонаж, spawn — точка появления)", true, 11)); stack.Children.Add(kind);
