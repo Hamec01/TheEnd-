@@ -3,6 +3,33 @@ using TheEnd.Runtime.Library;
 
 static class LibraryChecks
 {
+    static void Browser(Action<bool, string> check, IReadOnlyList<TheEnd.Contracts.Foundation.LibraryEntry> entries)
+    {
+        var elm = entries.First(e => e.Category == "environment"); var house = entries.First(e => e.Category == "building");
+        check(LibraryBrowser.Filter(entries, "building", null, null, [], []).All(e => e.Category == "building"), "library browser: a category lists its own");
+        check(LibraryBrowser.Filter(entries, house.Category, null, house.Id, [], []).Single().Id == house.Id, "library browser: search finds by ID");
+        check(LibraryBrowser.Filter(entries, house.Category, house.Pack, null, [], []).All(e => e.Pack == house.Pack) && LibraryBrowser.Filter(entries, house.Category, "no-such-pack", null, [], []).Count == 0, "library browser: the pack filter narrows");
+        var favorites = LibraryBrowser.Toggle(LibraryBrowser.Toggle([], elm.Id), house.Id);
+        check(LibraryBrowser.Filter(entries, LibraryBrowser.Favorites, null, null, favorites, []).Select(e => e.Id).ToHashSet().SetEquals([elm.Id, house.Id]), "library browser: favourites from any category");
+        check(!LibraryBrowser.Toggle(favorites, elm.Id).Contains(elm.Id), "library browser: a second star takes it off");
+        var recent = LibraryBrowser.Touch(LibraryBrowser.Touch(LibraryBrowser.Touch([], elm.Id), house.Id), elm.Id);
+        check(recent.SequenceEqual([elm.Id, house.Id]), "library browser: the last used comes first, no repeats");
+        check(LibraryBrowser.Filter(entries, LibraryBrowser.Recent, null, null, [], recent).Select(e => e.Id).SequenceEqual(recent), "library browser: recent keeps its order");
+        check(LibraryBrowser.Filter(entries, LibraryBrowser.Recent, null, null, [], ["gone-from-pack", house.Id]).Single().Id == house.Id, "library browser: an entry that left the pack just drops out");
+        var many = Enumerable.Range(0, 40).Aggregate((IReadOnlyList<string>)[], (list, i) => LibraryBrowser.Touch(list, "e" + i));
+        check(many.Count == LibraryBrowser.RecentLimit && many[0] == "e39", "library browser: recent is bounded");
+        var problems = entries.SelectMany(LibraryBrowser.Diagnose).ToList();
+        check(problems.Count == 0, "library browser: the packs of the project have no broken entries: " + string.Join("; ", problems.Take(4)));
+        var broken = elm with { WorldWidth = 0, Aspect = 0, PivotX = 3, Frames = 5, Fps = 0 };
+        check(LibraryBrowser.Diagnose(broken).Count == 4, "library browser: a broken entry is told in words, not thrown: " + string.Join("; ", LibraryBrowser.Diagnose(broken)));
+        var clip = elm with { Frames = 4, Fps = 2, Loop = true };
+        check(new[] { 0, .5, 1.9, 2 }.Select(t => LibraryBrowser.FrameAt(clip, t)).SequenceEqual([0, 1, 3, 0]), "library browser: a looping preview comes around");
+        check(LibraryBrowser.FrameAt(clip with { Loop = false }, 10) == 3, "library browser: an animation that does not loop stops at its last frame");
+        check(LibraryBrowser.FrameAt(elm with { Frames = null }, 10) == 0, "library browser: a still has one frame");
+        check(LibraryBrowser.FrameCell(clip with { Columns = 2 }, 3, 10, 20, 200, 100) == (110, 70, 100, 50), "library browser: the frame's cell in a sheet");
+        check(LibraryBrowser.FrameCell(clip with { Columns = null }, 2, 0, 0, 400, 50) == (200, 0, 100, 50), "library browser: the frame's cell in a strip");
+    }
+
     public static void Run(Action<bool, string> check)
     {
         var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
@@ -42,6 +69,8 @@ static class LibraryChecks
         var drawn = WorldLawCommand.LayGround(new TheEnd.Contracts.Foundation.DrawList { ProtocolVersion = 1, ProjectId = world.Id, Revision = 1, Width = 100, Depth = 100, PreviewOnly = true, Textures = [],
             Sprites = [Sprite("reference", WorldLaw.ReferenceLayer), Sprite("tile", 0), Sprite("stone", 0)], TerrainStrokes = [], Placements = [], ActorTextures = [] }, saved, library);
         check(drawn.Sprites.Select(s => s.Id + ":" + s.Layer).SequenceEqual(["reference:-100", "tile:-1", "stone:0"]), "a saved tile is ground without changing the world; a house and the reference image stay where they are");
+
+        Browser(check, index.Entries);
 
         // Opt-in: opening a project may compact its history on disk.
         foreach (var dir in Environment.GetEnvironmentVariable("THEEND_CHECK_USER_WORLDS") == "1" && Directory.Exists(userRoot) ? Directory.GetDirectories(userRoot, "project-*") : [])

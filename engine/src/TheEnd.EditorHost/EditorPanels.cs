@@ -12,59 +12,89 @@ using TheEnd.Runtime.Library;
 
 namespace TheEnd.EditorHost;
 
-/// <summary>Library of ready Composer sprites. Click = brush with this asset; Ctrl+click = add to a mixed brush.</summary>
+/// <summary>Library of ready Composer sprites. Click = brush with this asset; Ctrl+click = add to a mixed brush. Previews play here, without starting the game.</summary>
 public sealed class LibraryPanel : DockPanel
 {
     private readonly EditorSession session;
     private readonly WrapPanel grid = new();
     private readonly TextBox search = new() { Margin = new Thickness(0, 4, 0, 4) };
+    private readonly ComboBox packs = new() { Margin = new Thickness(0, 0, 0, 4) };
     private readonly WrapPanel categories = new();
+    private readonly StackPanel preview = new() { Margin = new Thickness(8, 4, 8, 6) };
+    private readonly DispatcherTimer previewTimer = new() { Interval = TimeSpan.FromMilliseconds(80) };
     private string category = "environment";
+    private LibraryEntry? shown;
+    private DateTime shownSince;
+    private int shownFrame = -1;
+    private Image? previewImage;
+    private bool previewFlipped;
     private readonly Dictionary<string, ImageSource> thumbnails = [];
     private readonly List<string> mix = [];
-    private static readonly Dictionary<string, string> Names = new() { ["environment"] = "Природа", ["building"] = "Здания", ["surface"] = "Поверхности", ["character"] = "Чиби-клипы", ["vfx"] = "Эффекты", ["item"] = "Предметы" };
+    private static readonly Dictionary<string, string> Names = new() { ["environment"] = "Природа", ["building"] = "Здания", ["surface"] = "Поверхности", ["character"] = "Чиби-клипы", ["vfx"] = "Эффекты", ["item"] = "Предметы", [LibraryBrowser.Favorites] = "★ Избранное", [LibraryBrowser.Recent] = "⏱ Недавние" };
 
     public LibraryPanel(EditorSession session)
     {
         this.session = session; Background = Ui.Background;
+        System.Windows.Automation.AutomationProperties.SetName(search, "Библиотека: поиск");
+        System.Windows.Automation.AutomationProperties.SetName(packs, "Библиотека: пак");
         var top = new StackPanel { Margin = new Thickness(8, 6, 8, 2) };
         top.Children.Add(categories);
         top.Children.Add(search);
+        top.Children.Add(packs);
         top.Children.Add(Ui.Label("Клик — взять в кисть · Ctrl+клик — смешать несколько · ПКМ на карте — снять", true, 11));
         SetDock(top, Dock.Top); Children.Add(top);
+        SetDock(preview, Dock.Bottom); Children.Add(preview);
         Children.Add(new ScrollViewer { Content = grid, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(6) });
         search.TextChanged += (_, _) => Fill();
+        packs.SelectionChanged += (_, _) => Fill();
         session.BrushChanged += brush => { if (brush is null) { mix.Clear(); Fill(); } };
-        Loaded += (_, _) => { BuildCategories(); Fill(); };
+        session.RevealInLibrary += Reveal;
+        previewTimer.Tick += (_, _) => _ = PlayPreview();
+        Loaded += (_, _) => { BuildCategories(); Fill(); previewTimer.Start(); };
+        Unloaded += (_, _) => previewTimer.Stop();
     }
     private void BuildCategories()
     {
         categories.Children.Clear();
         var index = session.Library.Index();
-        foreach (var group in index.Entries.GroupBy(e => e.Category).OrderBy(g => g.Key == "environment" ? 0 : g.Key == "building" ? 1 : 2))
+        void Tab(string key, string text)
         {
-            var button = new ToggleButton { Content = $"{Names.GetValueOrDefault(group.Key, group.Key)} · {group.Count()}", IsChecked = group.Key == category, Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text, Background = Ui.Field };
-            var key = group.Key;
-            button.Click += (_, _) => { category = key; BuildCategories(); Fill(); };
+            var button = Ui.Button(text, () => { category = key; BuildCategories(); Fill(); });
+            button.BorderBrush = key == category ? Ui.Accent : Ui.Border; button.BorderThickness = new Thickness(key == category ? 2 : 1);
             categories.Children.Add(button);
         }
+        Tab(LibraryBrowser.Favorites, $"{Names[LibraryBrowser.Favorites]} · {session.Favorites.Count}");
+        Tab(LibraryBrowser.Recent, Names[LibraryBrowser.Recent]);
+        foreach (var group in index.Entries.GroupBy(e => e.Category).OrderBy(g => g.Key == "environment" ? 0 : g.Key == "building" ? 1 : 2))
+            Tab(group.Key, $"{Names.GetValueOrDefault(group.Key, group.Key)} · {group.Count()}");
         foreach (var d in index.Diagnostics) categories.Children.Add(Ui.Label(d.Message, true));
+        if (packs.Items.Count == 0)
+        {
+            packs.Items.Add("Все паки");
+            foreach (var pack in index.Entries.Select(e => e.Pack).Distinct().Order()) packs.Items.Add(pack);
+            packs.SelectedIndex = 0;
+        }
     }
     private void Fill()
     {
         grid.Children.Clear();
-        var needle = search.Text.Trim().ToLowerInvariant();
-        foreach (var entry in session.Library.Index().Entries.Where(e => e.Category == category && (needle.Length == 0 || (e.Name + " " + e.Group).ToLowerInvariant().Contains(needle))))
+        var pack = packs.SelectedIndex > 0 ? (string?)packs.SelectedItem : null;
+        foreach (var entry in LibraryBrowser.Filter(session.Library.Index().Entries, category, pack, search.Text, session.Favorites, session.Recent))
         {
             var image = new Image { Width = 84, Height = 72, Stretch = Stretch.Uniform };
-            var tile = new Border { Width = 96, Margin = new Thickness(3), Padding = new Thickness(4), CornerRadius = new CornerRadius(4), Cursor = Cursors.Hand,
-                Background = mix.Contains(entry.Id) ? Ui.Selected : Ui.Panel, BorderBrush = mix.Contains(entry.Id) ? Ui.Accent : Ui.Border, BorderThickness = new Thickness(1),
-                ToolTip = $"{entry.Name}\n{entry.Pack} · {entry.Group}\n{entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" };
             var stack = new StackPanel(); stack.Children.Add(image);
             stack.Children.Add(new TextBlock { Text = entry.Name, FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = Ui.Text, TextAlignment = TextAlignment.Center });
-            tile.Child = stack;
-            tile.MouseLeftButtonUp += async (_, e) => await Choose(entry, (Keyboard.Modifiers & ModifierKeys.Control) != 0);
-            grid.Children.Add(tile);
+            var problems = LibraryBrowser.Diagnose(entry);
+            var tile = new Button { Width = 96, Margin = new Thickness(3, 3, 0, 3), Padding = new Thickness(4), Cursor = Cursors.Hand, Content = stack, HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Background = mix.Contains(entry.Id) ? Ui.Selected : Ui.Panel, BorderBrush = problems.Count > 0 ? Brushes.IndianRed : mix.Contains(entry.Id) ? Ui.Accent : Ui.Border, BorderThickness = new Thickness(1),
+                ToolTip = $"{entry.Name}\n{entry.Pack} · {entry.Group}\n{entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м{(problems.Count > 0 ? "\n" + string.Join("\n", problems) : "")}" };
+            System.Windows.Automation.AutomationProperties.SetName(tile, "Ассет: " + entry.Name);
+            tile.Click += async (_, _) => await Choose(entry, (Keyboard.Modifiers & ModifierKeys.Control) != 0);
+            var star = new Button { Content = session.Favorites.Contains(entry.Id) ? "★" : "☆", Width = 20, Margin = new Thickness(0, 3, 3, 3), Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top, Foreground = Ui.Accent, Background = Ui.Panel, BorderThickness = new Thickness(0), ToolTip = "В избранное" };
+            System.Windows.Automation.AutomationProperties.SetName(star, "Избранное: " + entry.Name);
+            star.Click += (_, _) => { session.ToggleFavorite(entry.Id); BuildCategories(); Fill(); };
+            var cell = new StackPanel { Orientation = Orientation.Horizontal }; cell.Children.Add(tile); cell.Children.Add(star);
+            grid.Children.Add(cell);
             _ = Thumbnail(entry, image);
         }
     }
@@ -75,17 +105,22 @@ public sealed class LibraryPanel : DockPanel
         {
             var source = session.Library.Find(entry.Id);
             // VFX/clip sheets: show the first frame, not the whole strip.
-            var width = entry.Frames is > 1 && entry.Columns is { } columns ? source.Width / (int)columns : entry.Frames is > 1 ? source.Width / (int)entry.Frames.Value : source.Width;
-            var height = entry.Frames is > 1 && entry.Columns is not null ? width : source.Height;
-            var png = await session.Stills.StillAsync(source.File, source.X, source.Y, width, height, 160);
-            var bitmap = new BitmapImage(); bitmap.BeginInit(); bitmap.CacheOption = BitmapCacheOption.OnLoad; bitmap.StreamSource = new MemoryStream(png); bitmap.EndInit(); bitmap.Freeze();
+            var cell = LibraryBrowser.FrameCell(entry, 0, source.X, source.Y, source.Width, source.Height);
+            var png = await session.Stills.StillAsync(source.File, cell.X, cell.Y, cell.Width, cell.Height, 160);
+            var bitmap = Bitmap(png);
             thumbnails[entry.Id] = bitmap; image.Source = bitmap;
         }
         catch (Exception e) when (e is IOException or InvalidDataException or NotSupportedException or KeyNotFoundException or ArgumentException) { }
     }
+    private static BitmapImage Bitmap(byte[] png)
+    {
+        var bitmap = new BitmapImage(); bitmap.BeginInit(); bitmap.CacheOption = BitmapCacheOption.OnLoad; bitmap.StreamSource = new MemoryStream(png); bitmap.EndInit(); bitmap.Freeze();
+        return bitmap;
+    }
     private async Task Choose(LibraryEntry entry, bool add)
     {
-        if (entry.Category is "vfx" or "character") { session.Say("Эффекты и клипы чиби назначаются в умениях и персонажах, а не ставятся кистью."); return; }
+        ShowPreview(entry);
+        if (entry.Category is "vfx" or "character") { session.Say("Эффекты и клипы чиби назначаются в умениях и персонажах, а не ставятся кистью. Здесь их можно посмотреть."); return; }
         try
         {
             if (!add) mix.Clear();
@@ -94,10 +129,46 @@ public sealed class LibraryPanel : DockPanel
             foreach (var id in mix)
                 if (await session.LibraryBrushItem(session.Library.Index().Entries.First(e => e.Id == id)) is { } item) items.Add(item);
             session.SetBrush(items);
+            session.TouchRecent(entry.Id);
             session.Say(items.Count == 1 ? $"Кисть: {items[0].Name}. Клик — поставить, Alt+ведение — рисовать, ПКМ — снять." : $"Кисть-смесь: {string.Join(", ", items.Select(i => i.Name))}.");
             Fill();
         }
         catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException) { session.Say("Ассет не подготовлен: " + e.Message); }
+    }
+    private void Reveal(string entryId)
+    {
+        if (session.Library.Index().Entries.FirstOrDefault(e => e.Id == entryId) is not { } entry) { session.Say("Этого ассета нет в подключённых паках: " + entryId); return; }
+        category = entry.Category; packs.SelectedIndex = 0; search.Text = entry.Id;
+        BuildCategories(); Fill(); ShowPreview(entry);
+    }
+    private void ShowPreview(LibraryEntry entry)
+    {
+        shown = entry; shownSince = DateTime.UtcNow; shownFrame = -1; previewFlipped = false;
+        preview.Children.Clear();
+        previewImage = new Image { Height = 110, Stretch = Stretch.Uniform, RenderTransformOrigin = new Point(.5, .5) };
+        preview.Children.Add(previewImage);
+        preview.Children.Add(Ui.Label(entry.Name, false));
+        preview.Children.Add(Ui.Label($"{entry.Pack} · {entry.Group} · {entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" + (entry.Frames is > 1 ? $" · кадров {entry.Frames}, {entry.Fps ?? 0:0} в секунду" : ""), true, 11));
+        var problems = LibraryBrowser.Diagnose(entry);
+        if (problems.Count > 0) preview.Children.Add(Ui.Label("⚠ " + string.Join("; ", problems), true, 11));
+        var row = new List<UIElement>();
+        if (entry.Category == "character") preview.Children.Add(Ui.Button("Левый / правый профиль", () => { previewFlipped = !previewFlipped; if (previewImage is { } image) image.RenderTransform = new ScaleTransform(previewFlipped ? -1 : 1, 1); }, "Правый профиль — зеркало левого"));
+        _ = PlayPreview();
+    }
+    private async Task PlayPreview()
+    {
+        if (shown is not { } entry || previewImage is not { } image || !IsVisible) return;
+        var frame = LibraryBrowser.FrameAt(entry, (DateTime.UtcNow - shownSince).TotalSeconds);
+        if (frame == shownFrame) return;
+        shownFrame = frame;
+        try
+        {
+            var source = session.Library.Find(entry.Id);
+            var cell = LibraryBrowser.FrameCell(entry, frame, source.X, source.Y, source.Width, source.Height);
+            var png = await session.Stills.StillAsync(source.File, cell.X, cell.Y, cell.Width, cell.Height, 256); // On a worker, through the disk cache: the window never waits for a picture.
+            if (ReferenceEquals(entry, shown)) image.Source = Bitmap(png);
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or NotSupportedException or KeyNotFoundException or ArgumentException) { shown = null; preview.Children.Add(Ui.Label("⚠ Картинка не читается: " + e.Message, true, 11)); }
     }
 }
 
@@ -223,6 +294,11 @@ public sealed class InspectorPanel : ContentControl
         var resolved = ProjectPresentation.ResolveComponents(p, prefab);
         stack.Children.Add(Ui.Title(p.Name ?? p.Id));
         stack.Children.Add(Ui.Label(prefab is null ? "Отдельный объект" : $"Prefab: {prefab.Name} (общий для всех копий)", true, 11));
+        if (LawEntry(project, p, resolved) is { } source)
+        {
+            stack.Children.Add(Ui.Label($"Источник: {source.Pack} / {source.Id}", true, 11));
+            stack.Children.Add(Ui.Button("Показать в библиотеке", () => session.Reveal(source.Id)));
+        }
         var name = new TextBox { Text = p.Name ?? "" };
         System.Windows.Automation.AutomationProperties.SetName(name, "Подпись объекта");
         stack.Children.Add(Ui.Label("Имя")); stack.Children.Add(name);

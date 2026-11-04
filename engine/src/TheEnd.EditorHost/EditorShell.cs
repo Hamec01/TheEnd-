@@ -93,6 +93,7 @@ public sealed class EditorShell : Window
         session.FocusRequested += FocusTarget;
         Viewport.Selection = session.Selection;
         Viewport.GroupOf = session.GroupOf;
+        session.RevealInLibrary += _ => Show("library", activate: false);
         session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush?.Any(item => item.DefinitionId is null && item.Kind != "spawn") == true) Show("brush", activate: false); }; // Placing a character keeps its form in view.
         WireViewport();
         InputBindings.Add(new KeyBinding(new Command(session.Undo), Key.Z, ModifierKeys.Control));

@@ -48,7 +48,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public IReadOnlyList<BrushItem>? Brush { get; private set; }
 
     private static readonly string SettingsPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-settings.json");
-    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null);
+    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null, List<string>? Favorites = null, List<string>? Recent = null);
     private static Settings ReadSettings()
     {
         try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(SettingsPath)) ?? new(null, new(0, 0, .15, true, 0)); }
@@ -57,11 +57,19 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     private static BrushSettings LoadBrushSettings() => ReadSettings().Brush;
     private void WriteSettings()
     {
-        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap))); }
+        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap, Favorites, Recent))); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     public SnapSettings Snap { get; private set; } = ReadSettings().Snap ?? new(false, 1, 15);
+    /// <summary>The author's own lists, kept with the settings of this computer, not in the project.</summary>
+    public List<string> Favorites { get; private set; } = ReadSettings().Favorites ?? [];
+    public List<string> Recent { get; private set; } = ReadSettings().Recent ?? [];
+    public void ToggleFavorite(string id) { Favorites = LibraryBrowser.Toggle(Favorites, id); WriteSettings(); }
+    public void TouchRecent(string id) { Recent = LibraryBrowser.Touch(Recent, id); WriteSettings(); }
+    /// <summary>Ask the Library to show an entry: from a placed object to its source.</summary>
+    public event Action<string>? RevealInLibrary;
+    public void Reveal(string entryId) => RevealInLibrary?.Invoke(entryId);
     public event Action? SnapChanged;
     public void SetSnap(SnapSettings snap) { Snap = snap; WriteSettings(); SnapChanged?.Invoke(); }
 
