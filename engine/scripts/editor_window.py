@@ -67,8 +67,33 @@ def key(hwnd, code):
     user32.PostMessageW(hwnd, 0x0100, code, 0)
 
 
-def control(process, name, action='invoke'):
+def control(process, name, action='invoke', value=None):
     script = Path(__file__).with_name('ui-control.ps1')
-    done = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-EditorPid', str(process), '-Name', name, '-Do', action],
-                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+    arguments = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-EditorPid', str(process), '-Name', name, '-Do', action]
+    if value is not None: arguments += ['-Value', value]
+    done = subprocess.run(arguments, capture_output=True, text=True, encoding='utf-8', errors='replace')
     return done.stdout.strip()
+
+
+def capture(process, path):
+    """Picture of this editor window only, by process id; never the desktop. The MonoGame map stays blank in it, panels are the point."""
+    gdi = ctypes.windll.gdi32
+    gdi.CreateCompatibleDC.argtypes = [ctypes.c_void_p]; gdi.CreateCompatibleDC.restype = ctypes.c_void_p
+    gdi.SelectObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]; gdi.DeleteObject.argtypes = [ctypes.c_void_p]; gdi.DeleteDC.argtypes = [ctypes.c_void_p]
+    gdi.CreateDIBSection.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p, ctypes.c_uint]; gdi.CreateDIBSection.restype = ctypes.c_void_p
+    user32.GetWindowRect.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.wintypes.RECT)]
+    user32.PrintWindow.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint]
+    hwnd = top_windows(process)[0]
+    rect = ctypes.wintypes.RECT(); user32.GetWindowRect(hwnd, ctypes.byref(rect))
+    width, height = rect.right - rect.left, rect.bottom - rect.top
+    header = (ctypes.c_uint32 * 10)(40, width, -height & 0xFFFFFFFF, 32 << 16 | 1, 0, 0, 0, 0, 0, 0)
+    bits = ctypes.c_void_p()
+    dc = gdi.CreateCompatibleDC(None)
+    bitmap = gdi.CreateDIBSection(dc, header, 0, ctypes.byref(bits), None, 0)
+    gdi.SelectObject(dc, bitmap)
+    user32.PrintWindow(hwnd, dc, 2)
+    data = ctypes.string_at(bits, width * height * 4)
+    gdi.DeleteObject(bitmap); gdi.DeleteDC(dc)
+    size = 54 + len(data)
+    bmp = b'BM' + size.to_bytes(4, 'little') + b'\0\0\0\0' + (54).to_bytes(4, 'little') + (40).to_bytes(4, 'little') + width.to_bytes(4, 'little') + (-height & 0xFFFFFFFF).to_bytes(4, 'little') + (1).to_bytes(2, 'little') + (32).to_bytes(2, 'little') + bytes(24)
+    Path(path).write_bytes(bmp + data)

@@ -1,0 +1,62 @@
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Gameplay;
+
+/// <summary>What the content panels do with definitions, kept apart from the windows: new records with sensible values, copies, search and problems.</summary>
+public static class ContentAuthoring
+{
+    private static readonly AttackProfile Fists = new() { Damage = 5, Range = 1.3, ArcDegrees = 90, WindupMs = 250, ActiveMs = 120, RecoveryMs = 350 };
+    private static readonly AttackProfile Blade = new() { Damage = 12, Range = 1.6, ArcDegrees = 100, WindupMs = 200, ActiveMs = 120, RecoveryMs = 300 };
+
+    /// <summary>All definitions share one ID space.</summary>
+    public static HashSet<string> AllIds(ProjectDocument p) =>
+        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id)];
+
+    public static string NewId(ProjectDocument p, string prefix)
+    {
+        var used = AllIds(p);
+        for (var n = 1; ; n++)
+        {
+            var id = $"{prefix}_{n}";
+            if (!used.Contains(id)) return id;
+        }
+    }
+    /// <summary>"Страж", then "Страж 2": the name does not have to be unique, but a list of equal names is useless.</summary>
+    private static string FreeName(IEnumerable<string> names, string name)
+    {
+        var used = names.ToHashSet(StringComparer.Ordinal);
+        if (!used.Contains(name)) return name;
+        for (var n = 2; ; n++) if (!used.Contains($"{name} {n}")) return $"{name} {n}";
+    }
+
+    public static CharacterDefinition NewCharacter(ProjectDocument p, string role = "neutral") => new()
+    {
+        Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(c => c.Name), role switch { "player" => "Герой", "hostile" => "Новый враг", _ => "Новый персонаж" }), Role = role,
+        MaxHp = role == "player" ? 100 : 50, Armor = 0, MoveSpeed = role == "player" ? 5 : 3, AggroRadius = role == "hostile" ? 8 : 0, RewardGold = 0, RewardXp = 0, Attack = Fists
+    };
+    public static ItemDefinition NewItem(ProjectDocument p, string kind) => new()
+    {
+        Id = NewId(p, kind == "weapon" ? "weapon" : kind == "armor" ? "armor" : "item"),
+        Name = FreeName(p.Items.Select(i => i.Name), kind switch { "weapon" => "Новое оружие", "armor" => "Новая броня", "consumable" => "Новое зелье", "quest" => "Квестовый предмет", _ => "Новый материал" }),
+        Kind = kind, Price = 0, Attack = kind == "weapon" ? Blade : null, Armor = kind == "armor" ? 2 : null, Heal = kind == "consumable" ? 25 : null
+    };
+    public static CharacterDefinition Copy(ProjectDocument p, CharacterDefinition c) => c with { Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(x => x.Name), c.Name) };
+    public static ItemDefinition Copy(ProjectDocument p, ItemDefinition i) => i with { Id = NewId(p, i.Kind == "weapon" ? "weapon" : i.Kind == "armor" ? "armor" : "item"), Name = FreeName(p.Items.Select(x => x.Name), i.Name) };
+
+    public static bool Matches(string search, string id, string name)
+    {
+        var text = search.Trim();
+        return text.Length == 0 || id.Contains(text, StringComparison.OrdinalIgnoreCase) || name.Contains(text, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Publish errors and warnings that name this definition.</summary>
+    public static List<Diagnostic> Problems(ProjectDocument p, string section, string id)
+    {
+        var report = GameplayRules.Diagnose(p);
+        return [.. report.Errors.Concat(report.Warnings).Where(d => d.Path.StartsWith($"{section}[{id}]", StringComparison.Ordinal))];
+    }
+
+    /// <summary>Copies of a character on the map: they all share its definition and look.</summary>
+    public static int PlacedCount(ProjectDocument p, string characterId) =>
+        p.Placements.Count(x => x.Kind == "npc" && (x.Overrides?.Links?.DefinitionId ?? p.Prefabs.SingleOrDefault(f => f.Id == x.PrefabId)?.Components.Links?.DefinitionId) == characterId);
+}

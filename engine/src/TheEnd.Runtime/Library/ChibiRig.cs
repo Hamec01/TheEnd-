@@ -80,6 +80,7 @@ public sealed class ChibiRig
     private static double[] Numbers(JsonElement array) => array.EnumerateArray().Select(n => n.GetDouble()).ToArray();
     private static int[] Ints(JsonElement array) => array.EnumerateArray().Select(n => n.GetInt32()).ToArray();
 
+    public string AtlasFile(string atlas) => atlases[atlas].File;
     public static string? LookOf(string? motionSet) => motionSet is not null && motionSet.StartsWith(LookPrefix, StringComparison.Ordinal) ? motionSet[LookPrefix.Length..] : null;
 
     /// <summary>Every file a look and the given extra modules need on screen, for a published package.</summary>

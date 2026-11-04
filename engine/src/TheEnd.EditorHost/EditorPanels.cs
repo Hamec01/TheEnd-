@@ -335,41 +335,6 @@ public sealed class ProjectPanel : ContentControl
                 try { var asset = session.Repository.ImportReference(p.Id, File.ReadAllBytes(dialog.FileName)); session.Apply([EditorSession.Op("world.reference") with { AssetId = asset.Id }], "Подложка добавлена."); }
                 catch (Exception e) when (e is IOException or InvalidDataException) { session.Say(e.Message); }
             }));
-            if (p.Characters.Count > 0)
-            {
-                var looks = new GroupBox { Header = "Внешность персонажей (из Composer)" }; var v = new StackPanel(); looks.Content = v; stack.Children.Add(looks);
-                var sets = new List<(string? MotionSet, string Name)> { (null, "Метка без анимации"), (ComposerPackLibrary.BareMotionSet, "Чиби без внешности") };
-                foreach (var exported in session.Library.CharacterMotionSets()) sets.Add((exported.MotionSet, exported.Name));
-                foreach (var character in p.Characters)
-                {
-                    var known = sets.FindIndex(x => x.MotionSet == character.MotionSet);
-                    if (known < 0) { sets.Add((character.MotionSet, character.MotionSet + " (нет в библиотеке)")); known = sets.Count - 1; }
-                    var look = new ComboBox { ItemsSource = sets.Select(x => x.Name).ToList(), SelectedIndex = known };
-                    look.SelectionChanged += (_, _) =>
-                    {
-                        if (look.SelectedIndex >= 0 && sets[look.SelectedIndex].MotionSet != character.MotionSet)
-                            session.Apply([EditorSession.Op("character.upsert") with { Character = character with { MotionSet = sets[look.SelectedIndex].MotionSet } }], $"Внешность «{character.Name}» изменена.");
-                    };
-                    v.Children.Add(Ui.Label(character.Name)); v.Children.Add(look);
-                }
-            }
-            if (session.Library.Rig is { } rig && p.Items.Any(i => i.Kind is "weapon" or "armor"))
-            {
-                var gear = new GroupBox { Header = "Вид предметов на персонаже" }; var g = new StackPanel(); gear.Content = g; stack.Children.Add(gear);
-                foreach (var item in p.Items.Where(i => i.Kind is "weapon" or "armor"))
-                {
-                    var slots = item.Kind == "weapon" ? new[] { "token_main", "token_off" } : ["token_torso", "token_headgear"];
-                    var modules = rig.Modules.Values.Where(m => slots.Contains(m.Slot) && m.Local is not null).OrderBy(m => m.Slot).ThenBy(m => m.Name).ToList();
-                    var names = new List<string> { "Как у внешности персонажа" }; names.AddRange(modules.Select(m => m.Name));
-                    var view = new ComboBox { ItemsSource = names, SelectedIndex = modules.FindIndex(m => m.Id == item.VisualModuleId) + 1 };
-                    view.SelectionChanged += (_, _) =>
-                    {
-                        var chosen = view.SelectedIndex > 0 ? modules[view.SelectedIndex - 1].Id : null;
-                        if (chosen != item.VisualModuleId) session.Apply([EditorSession.Op("item.upsert") with { Item = item with { VisualModuleId = chosen } }], $"Вид «{item.Name}» изменён.");
-                    };
-                    g.Children.Add(Ui.Label(item.Name)); g.Children.Add(view);
-                }
-            }
             var law = new GroupBox { Header = "Закон мира: размеры и коллизии" }; var l = new StackPanel(); law.Content = l; stack.Children.Add(law);
             var result = Ui.Label("1 м = 100 ед. Composer, чиби 2.22 м. Коллайдер у основания картинки.", true, 11); l.Children.Add(result);
             l.Children.Add(Ui.Row(

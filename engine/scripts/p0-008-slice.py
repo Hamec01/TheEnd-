@@ -102,20 +102,63 @@ if phase == 'author':
     step(2, project['placements'][0]['name'] == 'Дом у дороги' and project['placements'][0]['x'] == 40, 'its position and name changed by command')
     ids['house'] = placed[0]['id']
 
-    # 3-4. The hero with a Composer look; an NPC with a stable ID and a quest; a zone over a chunk border.
-    art = call('POST', f'/api/foundation/projects/{pid}/marker-asset?kind=npc', {})
-    punch = {'damage': 3, 'range': 1.2, 'arcDegrees': 90, 'windupMs': 200, 'activeMs': 100, 'recoveryMs': 300}
-    base = {'armor': 0, 'moveSpeed': 6, 'aggroRadius': 0, 'rewardGold': 0, 'rewardXp': 0, 'attack': punch, 'maxHp': 100}
+    # 3-4. Hero, NPC and a weapon are made in the native panels, like an author would.
+    now = lambda: call('GET', f'/api/foundation/projects/{pid}')['project']
+    press = lambda name: window.control(EDITOR, name)
+    fill = lambda name, value: window.control(EDITOR, name, 'set', value)
+    pick = lambda name, value: window.control(EDITOR, name, 'select', value)
+    settled = lambda check: wait_until(check, 8)
+
+    step(3, press('＋ Оружие') == 'ok' and settled(lambda: now()['items']), 'weapon created with the panel button')
+    blade = now()['items'][0]['id']
+    step(3, fill('Название', 'Меч автора') == 'ok' and pick('Модель', 'Меч') == 'ok' and press('Сохранить предмет') == 'ok', 'weapon named and given a model in the panel')
+    item = settled(lambda: (lambda i: i if i['name'] == 'Меч автора' and i.get('visualModuleId') else None)(now()['items'][0]))
+    step(3, bool(item), f"the panel saved it: {item and item.get('visualModuleId')}")
+    time.sleep(.5); window.capture(EDITOR, WORK / 'author-items.bmp')
+
+    step(3, press('＋ Новый персонаж') == 'ok' and settled(lambda: now()['characters']), 'character created with the panel button')
+    hero_id = now()['characters'][0]['id']
+    step(3, fill('Имя', 'Герой автора') == 'ok' and pick('Вид', 'Следопыт') == 'ok' and fill('Скорость', '6') == 'ok' and press('Сохранить персонажа') == 'ok', 'hero named and given a look in the panel')
+    saved_hero = settled(lambda: (lambda c: c if c['name'] == 'Герой автора' else None)(now()['characters'][0]))
+    step(3, bool(saved_hero) and saved_hero['motionSet'] == 'look:ranger' and saved_hero['moveSpeed'] == 6, 'look and speed reached the project')
+    step(3, press('Сделать героем') == 'ok' and settled(lambda: (now().get('gameplay') or {}).get('playerCharacterId') == hero_id), 'made the hero with one button')
+    step(3, press('Поставить точку появления') == 'ok', 'spawn brush started from the panel')
+    time.sleep(.5); window.click(view, 560, 330); time.sleep(.5); window.key(view, 0x1B)
+    spawn = settled(lambda: [x for x in now()['placements'] if x['kind'] == 'spawn'])
+    step(3, len(spawn) == 1, 'spawn point placed by a click in the map')
+
+    step(4, press('＋ Новый персонаж') == 'ok' and settled(lambda: len(now()['characters']) == 2), 'second character created')
+    npc_id = next(c['id'] for c in now()['characters'] if c['id'] != hero_id)
+    time.sleep(.5)
+    # The promise of the panel: typing survives edits elsewhere, and choosing another entry saves it.
+    fill('Имя', names['npc'])
+    edit(pid, op('world.resize', width=256, depth=257))
+    time.sleep(3.5)
+    step(4, window.control(EDITOR, 'Имя', 'get') == names['npc'], 'unsaved typing survives an edit elsewhere')
+    pick('Персонажи: список', 'Герой автора')
+    step(4, settled(lambda: next(c for c in now()['characters'] if c['id'] == npc_id)['name'] == names['npc']), 'choosing another entry saves the draft')
+    pick('Персонажи: список', names['npc'])
+    time.sleep(.5)
+    step(4, pick('Вид', 'Житель') == 'ok' and fill('Реплика без квеста', 'Сходи за мост.') == 'ok' and press('Сохранить персонажа') == 'ok', 'NPC look and line set in the panel')
+    settled(lambda: next(c for c in now()['characters'] if c['id'] == npc_id).get('motionSet') == 'look:citizen')
+    time.sleep(.5); window.capture(EDITOR, WORK / 'author-panels.bmp')
+    step(4, press('Поставить на карту') == 'ok', 'NPC brush started from the panel')
+    time.sleep(.5); window.click(view, 600, 330); time.sleep(.3); window.click(view, 640, 360); time.sleep(.5); window.key(view, 0x1B)
+    copies = settled(lambda: (lambda found: found if len(found) == 2 else None)([x for x in now()['placements'] if x['kind'] == 'npc']))
+    step(4, bool(copies) and all(x['overrides']['links']['definitionId'] == npc_id for x in copies), 'two clicks stand two copies of one definition on the map')
+    ids.update(hero=hero_id, npc=npc_id, npc_placement=copies[0]['id'])
+
+    # Exact positions and the quest with its zone. The quest and zone panels exist; the slice keeps them as commands for now.
+    art = {'id': copies[0]['assetId']}
     project = edit(pid,
-        op('item.upsert', item={'id': f'blade-{tag}', 'name': 'Меч', 'kind': 'weapon', 'price': 1, 'attack': punch, 'visualModuleId': 'weapons_2'}),
-        op('character.upsert', character={**base, 'id': ids['hero'], 'name': 'Герой', 'role': 'player', 'motionSet': 'look:ranger'}),
-        op('character.upsert', character={**base, 'id': ids['npc'], 'name': names['npc'], 'role': 'neutral', 'motionSet': 'look:citizen', 'dialogue': 'Сходи за мост.'}),
-        op('gameplay.set', gameplay={'playerCharacterId': ids['hero'], 'startingGold': 5, 'startingItemIds': [f'blade-{tag}']}),
+        op('object.transform', placement={**spawn[0], 'x': 58, 'z': 30}),
+        op('object.transform', placement={**copies[0], 'x': 60, 'z': 30, 'name': names['npc']}),
+        op('object.remove', placementId=copies[1]['id']),
+        op('gameplay.set', gameplay={**now()['gameplay'], 'startingGold': 5, 'startingItemIds': [blade]}),
         op('zone.upsert', zone={'id': ids['zone'], 'name': 'За границей', 'type': 'location', 'shape': 'circle', 'x': 70, 'z': 30, 'radius': 3, 'requiresDiscovery': True}),
         op('quest.upsert', quest={'id': ids['quest'], 'name': names['quest'], 'giverCharacterId': ids['npc'], 'offerText': 'Сходи.', 'progressText': 'Ждёт.', 'completeText': 'Спасибо.', 'rewardGold': 25, 'rewardXp': 10, 'rewardFlags': [ids['flag']],
             'steps': [{'id': 'go', 'title': 'Дойти', 'objectives': [{'id': 'reach', 'type': 'enterZone', 'targetId': ids['zone'], 'count': 1, 'text': 'Дойти до места'}]}]}),
-        op('object.place', placement={'id': 'spawn', 'assetId': art['id'], 'spaceId': 'world-main', 'x': 58, 'z': 30, 'width': 1, 'height': 1, 'rotation': 0, 'kind': 'spawn'}),
-        op('object.place', placement={'id': ids['npc_placement'], 'assetId': art['id'], 'spaceId': 'world-main', 'x': 60, 'z': 30, 'width': 1, 'height': 1, 'rotation': 0, 'kind': 'npc', 'name': names['npc'], 'overrides': {'links': {'definitionId': ids['npc']}}}))
+        )
     diagnostics = call('GET', f'/api/foundation/projects/{pid}/gameplay-diagnostics')
     step(3, next(c for c in project['characters'] if c['id'] == ids['hero'])['motionSet'] == 'look:ranger', 'hero has a Composer look')
     step(4, not diagnostics['errors'], f"NPC {ids['npc_placement']} and its quest pass the checks: {[d['message'] for d in diagnostics['errors']]}")

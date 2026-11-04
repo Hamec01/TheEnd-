@@ -147,15 +147,30 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var prefabs = stamps.Select(stamp => stamp.Item.Prefab).OfType<PrefabDefinition>().DistinctBy(prefab => prefab.Id)
             .Where(prefab => p.Prefabs.FirstOrDefault(x => x.Id == prefab.Id)?.Components.Graphics?.AssetId != prefab.Components.Graphics?.AssetId)
             .Select(prefab => Op("prefab.upsert") with { Prefab = prefab });
-        var operations = prefabs.Concat(stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
+        // The hero has one starting point: a new one replaces the old in the same command.
+        var replaced = stamps.Any(stamp => stamp.Item.Kind == "spawn") ? p.Placements.Where(x => x.Kind == "spawn").Select(x => Op("object.remove") with { PlacementId = x.Id }) : [];
+        var operations = prefabs.Concat(replaced).Concat(stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
         {
-            Id = "object-" + Guid.NewGuid().ToString("N"), AssetId = stamp.Item.AssetId, PrefabId = stamp.Item.PrefabId, SpaceId = p.Spaces[0].Id,
+            Id = "object-" + Guid.NewGuid().ToString("N"), AssetId = stamp.Item.AssetId, PrefabId = stamp.Item.PrefabId.Length > 0 ? stamp.Item.PrefabId : null, SpaceId = p.Spaces[0].Id,
             X = stamp.X, Z = stamp.Z, Width = stamp.Item.Width * stamp.Scale, Height = stamp.Item.Height * stamp.Scale, Rotation = Math.Round(stamp.Rotation, 2),
-            Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = 0, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null
+            Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = 0, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null,
+            Overrides = stamp.Item.DefinitionId is { } definition ? new PlacementOverrides { Links = new() { DefinitionId = definition } } : null
         } })).ToList();
         Apply(operations, stamps.Count == 1 ? $"Поставлено: {stamps[0].Item.Name}." : $"Нарисовано объектов: {stamps.Count} (одно «Отменить»).");
     }
 
+    /// <summary>Brush that stands a character on the map: a click places it, more clicks place copies of the same definition.</summary>
+    public void StartPlacing(CharacterDefinition character, bool spawnPoint)
+    {
+        if (Project is not { } p) return;
+        try
+        {
+            var marker = Repository.ImportMarker(p.Id, spawnPoint ? "spawn" : character.Role == "hostile" ? "enemy" : "npc");
+            SetBrush([spawnPoint ? new("", marker.Id, "Точка появления", "spawn", 1.5, 1.5) : new("", marker.Id, character.Name, "npc", 2, 2, null, character.Id)]);
+            Say(spawnPoint ? "Клик по карте ставит точку появления героя. ПКМ — отмена." : $"Клик по карте ставит «{character.Name}», ещё клик — ещё одного. ПКМ — закончить.");
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException) { Say(e.Message); }
+    }
     public void DeleteSelected()
     {
         if (Selected is not { } s) return;

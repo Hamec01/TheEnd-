@@ -44,8 +44,11 @@ public static class Ui
         r[typeof(Button)] = button;
         r[typeof(ToggleButton)] = Style<ToggleButton>((Control.BackgroundProperty, Field), (Control.ForegroundProperty, Text), (Control.BorderBrushProperty, Border),
             (Control.PaddingProperty, new Thickness(8, 3, 8, 3)), (FrameworkElement.MarginProperty, new Thickness(2)), (Control.TemplateProperty, FlatTemplate(typeof(ToggleButton))));
-        // System colours above already make the combo box and its popup dark, so the text must be light.
-        r[typeof(ComboBox)] = Style<ComboBox>((Control.ForegroundProperty, Text), (FrameworkElement.MarginProperty, new Thickness(0, 2, 0, 2)));
+        // The system theme draws the closed combo box light whatever the colours say, so it gets its own dark template.
+        r[typeof(ComboBox)] = Style<ComboBox>((Control.ForegroundProperty, Text), (Control.BackgroundProperty, Field), (Control.BorderBrushProperty, Border), (FrameworkElement.MarginProperty, new Thickness(0, 2, 0, 2)),
+            (Control.TemplateProperty, System.Windows.Markup.XamlReader.Parse(ComboTemplate)));
+        // An implicit style does not reach subclasses.
+        r[typeof(RefCombo)] = new Style(typeof(RefCombo), (Style)r[typeof(ComboBox)]);
         r[typeof(ComboBoxItem)] = Style<ComboBoxItem>((Control.ForegroundProperty, Text), (Control.BackgroundProperty, Field));
         r[typeof(ListBox)] = Style<ListBox>((Control.BackgroundProperty, Background), (Control.ForegroundProperty, Text), (Control.BorderBrushProperty, Border));
         r[typeof(Menu)] = Style<Menu>((Control.BackgroundProperty, Panel), (Control.ForegroundProperty, Text));
@@ -54,6 +57,34 @@ public static class Ui
         r[typeof(GroupBox)] = Style<GroupBox>((Control.ForegroundProperty, Accent), (Control.BorderBrushProperty, Border), (FrameworkElement.MarginProperty, new Thickness(0, 6, 0, 0)), (Control.PaddingProperty, new Thickness(6)));
         r[typeof(Slider)] = Style<Slider>((FrameworkElement.MarginProperty, new Thickness(0, 2, 0, 2)));
     }
+
+    private const string ComboTemplate = """
+        <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="ComboBox">
+          <Grid>
+            <ToggleButton x:Name="Toggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+              <ToggleButton.Template>
+                <ControlTemplate TargetType="ToggleButton">
+                  <Border x:Name="Chrome" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderThickness="1" CornerRadius="3">
+                    <TextBlock Text="&#x25BE;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ComboBox}}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#E4B454"/></Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </ToggleButton.Template>
+            </ToggleButton>
+            <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="6,3,22,3" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="None">
+              <Border MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                <ScrollViewer SnapsToDevicePixels="True"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+        """;
 
     /// <summary>Flat dark button: hover, pressed, checked and disabled states without the light system chrome.</summary>
     private static ControlTemplate FlatTemplate(Type type)

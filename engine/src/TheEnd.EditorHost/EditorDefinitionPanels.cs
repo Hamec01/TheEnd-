@@ -1,0 +1,361 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>
+/// List with search and filter, plus a form. As in the old admin, a form holds a draft until saved. Unlike a plain rebuild, unsaved typing
+/// survives edits elsewhere, and choosing another entry saves the draft, so nothing is lost and one Undo brings it back.
+/// </summary>
+public abstract class DefinitionPanel<T> : ContentControl where T : class
+{
+    protected readonly EditorSession Session;
+    private readonly TextBox search = new();
+    private readonly RefCombo filter;
+    private readonly ListBox list = new() { MaxHeight = 170, Margin = new Thickness(0, 4, 0, 4) };
+    private readonly TextBlock count = Ui.Label("", true, 11);
+    private readonly TextBlock dirtyMark = new() { Text = "● Есть несохранённые изменения", Foreground = Ui.Accent, FontSize = 11, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 2, 0, 2) };
+    private readonly StackPanel problems = new();
+    private readonly ContentControl form = new();
+    private string? selected;
+    private string? shownJson;
+    private bool dirty, filling;
+    protected abstract string Id(T value);
+    protected abstract string NameOf(T value);
+    protected abstract string Group(T value);
+    protected abstract IReadOnlyList<T> Values(ProjectDocument project);
+    protected abstract IEnumerable<EditOperation> SaveOperations(T value);
+    protected abstract string Section { get; }
+    /// <summary>Builds the form for a value and returns how to read the edited value back.</summary>
+    protected abstract (UIElement Form, Func<T> Read) BuildForm(ProjectDocument project, T value);
+    protected abstract void Actions(WrapPanel row);
+    private Func<T>? read;
+
+    protected DefinitionPanel(EditorSession session, string title, IEnumerable<(string Id, string Name)> groups)
+    {
+        Session = session;
+        filter = new RefCombo(groups, null, "Все") { Margin = new Thickness(0, 2, 0, 2) };
+        AutomationProperties.SetName(filter, "Фильтр"); AutomationProperties.SetName(search, "Поиск"); AutomationProperties.SetName(list, title + ": список");
+        search.ToolTip = "Поиск по названию или ID";
+        var stack = new StackPanel();
+        stack.Children.Add(Ui.Title(title));
+        stack.Children.Add(Ui.Label("Поиск")); stack.Children.Add(search); stack.Children.Add(filter);
+        var row = new WrapPanel { Margin = new Thickness(0, 2, 0, 2) };
+        stack.Children.Add(row);
+        stack.Children.Add(count); stack.Children.Add(list); stack.Children.Add(dirtyMark); stack.Children.Add(problems); stack.Children.Add(form);
+        Content = Ui.Scroll(stack);
+        Actions(row);
+        search.TextChanged += (_, _) => Fill();
+        filter.SelectionChanged += (_, _) => Fill();
+        list.SelectionChanged += (_, _) =>
+        {
+            if (filling || list.SelectedItem is not ListBoxItem { Tag: string id } || id == selected) return;
+            if (dirty) SaveDraft();
+            Select(id);
+        };
+        session.ProjectChanged += Refresh;
+        Refresh();
+    }
+    /// <summary>Selects an entry, for example one just created.</summary>
+    protected void Select(string? id)
+    {
+        selected = id; shownJson = null; dirty = false; dirtyMark.Visibility = Visibility.Collapsed;
+        Refresh();
+    }
+    protected string? SelectedId => selected;
+    protected T? Current => Session.Project is { } p ? Values(p).FirstOrDefault(v => Id(v) == selected) : null;
+    /// <summary>Panels with fields outside plain inputs (lists of chips) report changes here.</summary>
+    protected void MarkDirty() { dirty = true; dirtyMark.Visibility = Visibility.Visible; }
+    protected bool SaveDraft()
+    {
+        if (read is null) return false;
+        if (!dirty) return true; // No change, no Undo step.
+        T value;
+        try { value = read(); } catch (InvalidDataException e) { Session.Say(e.Message); return false; }
+        var name = NameOf(value);
+        dirty = false; dirtyMark.Visibility = Visibility.Collapsed;
+        if (!Session.Apply([.. SaveOperations(value)], $"Сохранено: {name}.")) { MarkDirty(); return false; }
+        return true;
+    }
+    private void Fill()
+    {
+        if (Session.Project is not { } project) { list.Items.Clear(); return; }
+        filling = true;
+        list.Items.Clear();
+        var all = Values(project);
+        foreach (var value in all.Where(v => ContentAuthoring.Matches(search.Text, Id(v), NameOf(v)) && (filter.Value is null || Group(v) == filter.Value)).OrderBy(NameOf))
+            list.Items.Add(new ListBoxItem { Content = NameOf(value), Tag = Id(value), Foreground = Ui.Text, ToolTip = Id(value), IsSelected = Id(value) == selected });
+        count.Text = list.Items.Count == all.Count ? $"Всего: {all.Count}" : $"Найдено: {list.Items.Count} из {all.Count}";
+        filling = false;
+    }
+    private void Refresh()
+    {
+        Fill();
+        var project = Session.Project;
+        var value = project is null ? null : Values(project).FirstOrDefault(v => Id(v) == selected);
+        if (value is null) { selected = null; shownJson = null; dirty = false; read = null; form.Content = null; problems.Children.Clear(); dirtyMark.Visibility = Visibility.Collapsed; return; }
+        problems.Children.Clear();
+        foreach (var problem in ContentAuthoring.Problems(project!, Section, selected!))
+            problems.Children.Add(new TextBlock { Text = "⚠ " + problem.Message, Foreground = Ui.Bad, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 1, 0, 1) });
+        // The draft stays while this entry is unchanged in the project, whatever else was edited.
+        var json = ContractJson.Write(value);
+        if (json == shownJson) return;
+        shownJson = json; dirty = false; dirtyMark.Visibility = Visibility.Collapsed;
+        var (element, reader) = BuildForm(project!, value);
+        read = reader;
+        element.AddHandler(TextBoxBase.TextChangedEvent, new TextChangedEventHandler((_, _) => MarkDirty()));
+        element.AddHandler(Selector.SelectionChangedEvent, new SelectionChangedEventHandler((_, _) => MarkDirty()));
+        element.AddHandler(ToggleButton.CheckedEvent, new RoutedEventHandler((_, _) => MarkDirty()));
+        element.AddHandler(ToggleButton.UncheckedEvent, new RoutedEventHandler((_, _) => MarkDirty()));
+        form.Content = element;
+    }
+
+    // ---------- Form pieces ----------
+    protected static TextBox Field(StackPanel parent, string label, string? value, bool area = false)
+    {
+        var box = new TextBox { Text = value ?? "" };
+        if (area) { box.TextWrapping = TextWrapping.Wrap; box.AcceptsReturn = true; box.MinHeight = 44; }
+        AutomationProperties.SetName(box, label);
+        parent.Children.Add(Ui.Label(label)); parent.Children.Add(box);
+        return box;
+    }
+    protected static TextBox Number(StackPanel parent, string label, double value)
+    {
+        var (element, box) = Ui.Number(label, value);
+        AutomationProperties.SetName(box, label);
+        parent.Children.Add(element);
+        return box;
+    }
+    protected static RefCombo Choice(StackPanel parent, string label, IEnumerable<(string Id, string Name)> options, string? value, string? empty = "— нет —")
+    {
+        var combo = new RefCombo(options, value, empty);
+        AutomationProperties.SetName(combo, label);
+        parent.Children.Add(Ui.Label(label)); parent.Children.Add(combo);
+        return combo;
+    }
+    protected static double Clamped(TextBox box, double fallback, double min, double max) => Math.Clamp(Ui.Read(box, fallback), min, max);
+    protected static string? Optional(TextBox box) => box.Text.Trim().Length > 0 ? box.Text.Trim() : null;
+    /// <summary>Attack fields shared by characters and weapons, limited to what the contract accepts.</summary>
+    protected static Func<AttackProfile> AttackFields(StackPanel parent, string header, AttackProfile value)
+    {
+        var group = new GroupBox { Header = header }; var s = new StackPanel(); group.Content = s; parent.Children.Add(group);
+        var damage = Number(s, "Урон", value.Damage); var range = Number(s, "Дальность, м", value.Range); var arc = Number(s, "Сектор, °", value.ArcDegrees);
+        var windup = Number(s, "Замах, мс", value.WindupMs); var active = Number(s, "Удар, мс", value.ActiveMs); var recovery = Number(s, "Восстановление, мс", value.RecoveryMs);
+        return () => new() { Damage = Clamped(damage, value.Damage, 0, 100000), Range = Clamped(range, value.Range, .1, 100), ArcDegrees = Clamped(arc, value.ArcDegrees, 1, 360),
+            WindupMs = Clamped(windup, value.WindupMs, 0, 10000), ActiveMs = Clamped(active, value.ActiveMs, 1, 5000), RecoveryMs = Clamped(recovery, value.RecoveryMs, 0, 10000) };
+    }
+    /// <summary>Several references: chips with a remove button and a combo to add one.</summary>
+    protected Func<List<string>> ManyField(StackPanel parent, string label, IReadOnlyList<(string Id, string Name)> options, IEnumerable<string> values, int limit = int.MaxValue)
+    {
+        var chosen = values.ToList();
+        var chips = new WrapPanel();
+        parent.Children.Add(Ui.Label(label)); parent.Children.Add(chips);
+        void Show()
+        {
+            chips.Children.Clear();
+            foreach (var id in chosen.ToList())
+                chips.Children.Add(Ui.Button((options.FirstOrDefault(o => o.Id == id).Name ?? id) + " ×", () => { chosen.Remove(id); MarkDirty(); Show(); }, "Убрать"));
+            if (chosen.Count >= limit) return;
+            var add = new RefCombo(options.Where(o => !chosen.Contains(o.Id) || label == "Добыча"), null, "＋ добавить…");
+            AutomationProperties.SetName(add, label);
+            add.SelectionChanged += (_, e) => { e.Handled = true; if (add.Value is { } picked) { chosen.Add(picked); MarkDirty(); add.Dispatcher.BeginInvoke(Show); } };
+            chips.Children.Add(add);
+        }
+        Show();
+        return () => [.. chosen];
+    }
+    /// <summary>Small picture from an atlas. Big sheets are decoded smaller, so previews never hold a huge image in memory.</summary>
+    private static readonly Dictionary<string, (BitmapSource Image, double Scale)> previewCache = [];
+    protected static Image Preview(string file, int[] rect, double height = 72)
+    {
+        var image = new Image { Height = height, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 2) };
+        try
+        {
+            if (!previewCache.TryGetValue(file, out var cached))
+            {
+                var source = new BitmapImage();
+                source.BeginInit(); source.CacheOption = BitmapCacheOption.OnLoad; source.UriSource = new Uri(file);
+                var full = BitmapDecoder.Create(new Uri(file), BitmapCreateOptions.DelayCreation, BitmapCacheOption.None).Frames[0].PixelWidth;
+                var scale = full > 2048 ? .25 : 1;
+                if (scale < 1) source.DecodePixelWidth = (int)(full * scale);
+                source.EndInit(); source.Freeze();
+                cached = (source, scale); previewCache[file] = cached;
+            }
+            var (bitmap, factor) = cached;
+            var crop = new Int32Rect((int)(rect[0] * factor), (int)(rect[1] * factor), Math.Min((int)(rect[2] * factor), bitmap.PixelWidth - (int)(rect[0] * factor)), Math.Min((int)(rect[3] * factor), bitmap.PixelHeight - (int)(rect[1] * factor)));
+            image.Source = new CroppedBitmap(bitmap, crop);
+        }
+        catch (Exception e) when (e is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UriFormatException) { }
+        return image;
+    }
+}
+
+/// <summary>Characters and NPCs: one definition can stand on the map many times, and copies with the same look share one art set.</summary>
+public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<CharacterDefinition>(session, "Персонажи", Roles)
+{
+    private static readonly (string Id, string Name)[] Roles = [("player", "Игрок"), ("neutral", "Нейтральный"), ("ally", "Союзник"), ("hostile", "Враг")];
+    protected override string Section => "characters";
+    protected override string Id(CharacterDefinition value) => value.Id;
+    protected override string NameOf(CharacterDefinition value) => value.Name;
+    protected override string Group(CharacterDefinition value) => value.Role;
+    protected override IReadOnlyList<CharacterDefinition> Values(ProjectDocument project) => project.Characters;
+    protected override IEnumerable<EditOperation> SaveOperations(CharacterDefinition value) => [EditorSession.Op("character.upsert") with { Character = value }];
+    protected override void Actions(WrapPanel row)
+    {
+        row.Children.Add(Ui.Button("＋ Новый персонаж", () => Create("neutral")));
+        row.Children.Add(Ui.Button("＋ Новый враг", () => Create("hostile")));
+        row.Children.Add(Ui.Button("Дублировать", () =>
+        {
+            if (Session.Project is not { } p || Current is not { } c) return;
+            SaveIfNeeded();
+            var copy = ContentAuthoring.Copy(p, Current ?? c);
+            if (Session.Apply([.. SaveOperations(copy)], $"Создана копия: {copy.Name}.")) Select(copy.Id);
+        }, "Новое определение с теми же значениями. Просто ещё один такой же NPC — это «Поставить на карту» ещё раз."));
+        row.Children.Add(Ui.Button("Удалить", () =>
+        {
+            if (SelectedId is { } id && Session.Apply([EditorSession.Op("character.remove") with { DefinitionId = id }], "Персонаж удалён.")) Select(null);
+        }, "Не удалит персонажа, которого используют квест, арена или карта: скажет, кто именно."));
+    }
+    private void SaveIfNeeded() => SaveDraft();
+    private void Create(string role)
+    {
+        if (Session.Project is not { } p) return;
+        var value = ContentAuthoring.NewCharacter(p, role);
+        if (Session.Apply([.. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
+    }
+    protected override (UIElement Form, Func<CharacterDefinition> Read) BuildForm(ProjectDocument project, CharacterDefinition c)
+    {
+        var f = new StackPanel();
+        f.Children.Add(Ui.Label($"ID: {c.Id}", true, 11));
+        var name = Field(f, "Имя", c.Name);
+        var role = Choice(f, "Роль", Roles, c.Role, null);
+        var isHero = project.Gameplay?.PlayerCharacterId == c.Id;
+        var placed = ContentAuthoring.PlacedCount(project, c.Id);
+        f.Children.Add(Ui.Label(isHero ? "Это герой игры." : $"На карте: {placed}. Все они берут значения отсюда и делят одну внешность.", true, 11));
+
+        var looks = new GroupBox { Header = "Внешность" }; var l = new StackPanel(); looks.Content = l; f.Children.Add(looks);
+        var sets = new List<(string Id, string Name)> { (ComposerPackLibrary.BareMotionSet, "Чиби без внешности") };
+        sets.AddRange(Session.Library.CharacterMotionSets().Select(s => (s.MotionSet, s.Name)));
+        if (c.MotionSet is { } own && sets.All(s => s.Id != own)) sets.Add((own, own + " (нет в библиотеке)"));
+        var look = Choice(l, "Вид", sets, c.MotionSet, "Метка без анимации");
+        var picture = new ContentControl(); l.Children.Add(picture);
+        void ShowLook()
+        {
+            picture.Content = ChibiRig.LookOf(look.Value) is { } id && Session.Library.Rig is { } rig && rig.Looks.TryGetValue(id, out var known) && known.Heads.TryGetValue("/neutral", out var cell)
+                ? Preview(Session.Library.RigFilePath(known.Sheet), cell) : null;
+        }
+        ShowLook(); look.SelectionChanged += (_, _) => ShowLook();
+        var tint = Field(l, "Оттенок (#rrggbb)", c.Tint);
+
+        var stats = new GroupBox { Header = "Характеристики" }; var s = new StackPanel(); stats.Content = s; f.Children.Add(stats);
+        var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Агрессия, м", c.AggroRadius);
+        s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя.", true, 11));
+        var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за победу", c.RewardXp);
+        var attack = AttackFields(f, "Обычная атака", c.Attack);
+
+        var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);
+        var weapon = Choice(g, "Оружие", project.Items.Where(i => i.Kind == "weapon").Select(i => (i.Id, i.Name)), c.WeaponItemId, "Без оружия (обычная атака)");
+        var skills = ManyField(g, c.Role == "player" ? "Умения (Q W E R по порядку)" : "Умения", project.Skills.Select(x => (x.Id, x.Name)).ToList(), c.SkillIds, 4);
+        var loot = ManyField(g, "Добыча", project.Items.Select(i => (i.Id, i.Name)).ToList(), c.LootItemIds);
+        var dialogue = Field(f, "Реплика без квеста", c.Dialogue, true);
+
+        CharacterDefinition Read() => c with
+        {
+            Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
+            MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
+            MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000),
+            RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Attack = attack(), WeaponItemId = weapon.Value,
+            SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue)
+        };
+        f.Children.Add(Ui.Row(
+            Ui.Button("💾 Сохранить персонажа", () => SaveDraft()),
+            Ui.Button("Сделать героем", () =>
+            {
+                SaveDraft();
+                var current = Session.Project;
+                if (current is null) return;
+                var value = current.Characters.First(x => x.Id == c.Id);
+                var gameplay = current.Gameplay ?? new GameplaySettings { PlayerCharacterId = c.Id, StartingGold = 0 };
+                Session.Apply([EditorSession.Op("character.upsert") with { Character = value with { Role = "player" } }, EditorSession.Op("gameplay.set") with { Gameplay = gameplay with { PlayerCharacterId = c.Id } }], $"{value.Name} теперь герой игры.");
+            }),
+            Ui.Button(isHero ? "Поставить точку появления" : "Поставить на карту", () =>
+            {
+                SaveDraft();
+                Session.StartPlacing(Session.Project?.Characters.First(x => x.Id == c.Id) ?? c, isHero);
+            }, isHero ? "Клик по карте ставит точку появления героя. Старая точка заменяется." : "Клик по карте ставит персонажа, ещё клик — ещё одного. ПКМ — закончить.")));
+        return (f, Read);
+    }
+}
+
+/// <summary>Items: weapons, armor, consumables, quest items, materials; what a weapon or armor looks like on the character.</summary>
+public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefinition>(session, "Предметы", Kinds)
+{
+    private static readonly (string Id, string Name)[] Kinds = [("weapon", "Оружие"), ("armor", "Броня и одежда"), ("consumable", "Расходник"), ("quest", "Квестовый"), ("material", "Материал")];
+    protected override string Section => "items";
+    protected override string Id(ItemDefinition value) => value.Id;
+    protected override string NameOf(ItemDefinition value) => value.Name;
+    protected override string Group(ItemDefinition value) => value.Kind;
+    protected override IReadOnlyList<ItemDefinition> Values(ProjectDocument project) => project.Items;
+    protected override IEnumerable<EditOperation> SaveOperations(ItemDefinition value) => [EditorSession.Op("item.upsert") with { Item = value }];
+    protected override void Actions(WrapPanel row)
+    {
+        foreach (var (kind, label) in new[] { ("weapon", "＋ Оружие"), ("armor", "＋ Броня"), ("consumable", "＋ Зелье"), ("quest", "＋ Квестовый"), ("material", "＋ Материал") })
+            row.Children.Add(Ui.Button(label, () =>
+            {
+                if (Session.Project is not { } p) return;
+                var value = ContentAuthoring.NewItem(p, kind);
+                if (Session.Apply([.. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
+            }));
+        row.Children.Add(Ui.Button("Дублировать", () =>
+        {
+            if (Session.Project is not { } p || Current is null) return;
+            SaveDraft();
+            var copy = ContentAuthoring.Copy(p, Current);
+            if (Session.Apply([.. SaveOperations(copy)], $"Создана копия: {copy.Name}.")) Select(copy.Id);
+        }));
+        row.Children.Add(Ui.Button("Удалить", () =>
+        {
+            if (SelectedId is { } id && Session.Apply([EditorSession.Op("item.remove") with { DefinitionId = id }], "Предмет удалён.")) Select(null);
+        }, "Не удалит предмет, который используется: скажет, где именно."));
+    }
+    protected override (UIElement Form, Func<ItemDefinition> Read) BuildForm(ProjectDocument project, ItemDefinition i)
+    {
+        var f = new StackPanel();
+        f.Children.Add(Ui.Label($"ID: {i.Id}", true, 11));
+        var name = Field(f, "Название", i.Name);
+        var kind = Choice(f, "Тип", Kinds, i.Kind, null);
+        var description = Field(f, "Описание", i.Description, true);
+        var price = Number(f, "Цена", i.Price);
+        var attack = i.Kind == "weapon" ? AttackFields(f, "Удар этим оружием", i.Attack ?? ContentAuthoring.NewItem(project, "weapon").Attack!) : null;
+        var armor = i.Kind == "armor" ? Number(f, "Броня", i.Armor ?? 0) : null;
+        var heal = i.Kind == "consumable" ? Number(f, "Лечит, ед.", i.Heal ?? 0) : null;
+        RefCombo? view = null;
+        if (i.Kind is "weapon" or "armor" && Session.Library.Rig is { } rig)
+        {
+            var box = new GroupBox { Header = "Вид на персонаже" }; var v = new StackPanel(); box.Content = v; f.Children.Add(box);
+            string[] slots = i.Kind == "weapon" ? ["token_main", "token_off"] : ["token_torso", "token_headgear"];
+            var modules = rig.Modules.Values.Where(m => slots.Contains(m.Slot) && m.Local is not null).OrderBy(m => m.Slot).ThenBy(m => m.Name).ToList();
+            view = Choice(v, "Модель", modules.Select(m => (m.Id, m.Name)), i.VisualModuleId, "Как у внешности персонажа");
+            var picture = new ContentControl(); v.Children.Add(picture);
+            void Show() => picture.Content = view.Value is { } id && rig.Modules.TryGetValue(id, out var module) ? Preview(Session.Library.RigFilePath(rig.AtlasFile(module.Atlas)), module.Rect) : null;
+            Show(); view.SelectionChanged += (_, _) => Show();
+        }
+        ItemDefinition Read() => i with
+        {
+            Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : i.Name, Kind = kind.Value ?? i.Kind, Description = Optional(description),
+            Price = (long)Clamped(price, i.Price, 0, 1000000000), Attack = attack is not null ? attack() : i.Attack ?? ((kind.Value ?? i.Kind) == "weapon" ? ContentAuthoring.NewItem(project, "weapon").Attack : null),
+            Armor = armor is not null ? Clamped(armor, 0, 0, 10000) : i.Armor, Heal = heal is not null ? Clamped(heal, 0, 0, 1000000) : i.Heal, VisualModuleId = view is not null ? view.Value : i.VisualModuleId
+        };
+        f.Children.Add(Ui.Button("💾 Сохранить предмет", () => SaveDraft()));
+        return (f, Read);
+    }
+}
