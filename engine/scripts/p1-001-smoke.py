@@ -649,6 +649,42 @@ if phase == 'first':
         press('Библиотека: поиск', 'set', ''); time.sleep(.3)
         window.click(view, 1100, 300); time.sleep(.3)
 
+    @scenario('S140', 'P1-006: раскладки и клавиши')
+    def _():
+        map_before = window.viewport(EDITOR); revision = doc()['revision']
+        results = {}
+        for name in ('Геймплей', 'Контент', 'Анимация', 'Мир'):
+            done = press('Раскладка: ' + name); time.sleep(1)
+            alive = call('GET', '/api/host/metrics')['error'] is None
+            results[name] = (done, alive)
+            shot('layout-' + name.encode().hex()) if name == 'Геймплей' else None
+        frame_after = frame()
+        view_same = window.viewport(EDITOR) == map_before
+        row('S140', 'P1-006: готовые раскладки', 'Геймплей, Контент, Анимация, Мир', 'панели меняются, карта рисует, проект не меняется', f"{results}, окно карты то же {view_same}, ревизий {doc()['revision'] - revision}", 'ok' if all(d == 'ok' and a for d, a in results.values()) and view_same and doc()['revision'] == revision and frame_after.size[0] > 100 else 'defect')
+        press('Название раскладки', 'set', 'Проверка'); saved = press('Сохранить раскладку'); time.sleep(.5)
+        press('Раскладка: Контент'); time.sleep(1)
+        applied = press('Раскладка: Проверка'); time.sleep(1)
+        scene_back = press('Сцена: поиск', 'exists') if False else press('Сцена: поиск', 'get')
+        row('S141', 'P1-006: своя раскладка', 'сохранить, перейти на другую, вернуть', 'панели как при сохранении', f"{saved} {applied}, панель «Сцена» {scene_back != 'not-found'}, карта {call('GET', '/api/host/metrics')['error'] is None}", 'ok' if saved == 'ok' and applied == 'ok' and scene_back != 'not-found' else 'defect')
+        press('Раскладка: Мир'); time.sleep(1)
+        press('Название раскладки', 'set', 'Только мир'); press('Сохранить раскладку'); time.sleep(.5)
+        press('Раскладка: Стандартная'); time.sleep(1)
+        # Keys.
+        before = len(doc()['placements'])
+        placement = by_id(state['a']); press('Вся карта'); time.sleep(.3)
+        window.click(view, 1100, 300); time.sleep(.2); window.click(view, *to_px(placement['x'], placement['z'])); time.sleep(.4)
+        press('Клавиша: Дублировать', 'set', 'W'); clash = press('Применить клавиши'); time.sleep(.3)
+        combo(key=0x57)
+        row('S142', 'P1-006: конфликт клавиш', 'Дублировать на W', 'отказ, W по-прежнему двигать, копии нет', f"объектов {before} → {len(doc()['placements'])}, инструмент {call('GET', '/api/host/selection')['gizmo']}", 'ok' if len(doc()['placements']) == before and call('GET', '/api/host/selection')['gizmo'] == 'move' else 'defect')
+        press('Клавиша: Дублировать', 'set', 'Ctrl+J'); press('Применить клавиши'); time.sleep(.3)
+        combo(key=0x44); old_key = len(doc()['placements'])
+        combo(key=0x4A); new_key = len(doc()['placements'])
+        settings = json.loads((Path(os.environ['THEEND_SETTINGS_ROOT']) / 'editor-settings.json').read_text(encoding='utf-8'))
+        row('S143', 'P1-006: своя клавиша', 'Дублировать на Ctrl+J', 'старая не работает, новая работает, хранится в настройках', f"Ctrl+D {old_key - before}, Ctrl+J {new_key - old_key}, в настройках {settings.get('Keys')}", 'ok' if old_key == before and new_key == before + 1 and settings.get('Keys', {}).get('edit.duplicate') == 'Ctrl+J' else 'defect')
+        combo(key=0x5A)
+        state['custom_key'] = True
+        window.click(view, 1100, 300); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
@@ -722,6 +758,17 @@ elif phase == 'reopen':
         door = next((p for p in now['placements'] if p['id'] == kept.get('door')), None)
         source = next((c for c in now.get('compositePrefabs', []) if c['name'] == kept.get('name')), None)
         row('S107', 'P1-011: после перезапуска', 'новый процесс', 'основа, экземпляр и своя дверь на месте', f"основа {bool(source)}, версия {source and source['revision']}, дверь {door and door['z'] == kept.get('door_z')}", 'ok' if source and door and door['z'] == kept.get('door_z') and door.get('compositeInstanceId') else 'defect')
+
+    @scenario('S144', 'P1-006: после перезапуска')
+    def _():
+        layouts = (Path(os.environ['THEEND_SETTINGS_ROOT']) / 'layouts' / 'Проверка.xml').exists()
+        hidden_kept = (Path(os.environ['THEEND_SETTINGS_ROOT']) / 'layouts' / 'Только мир.xml').read_text(encoding='utf-8')
+        hidden_kept = 'ContentId="characters"' in hidden_kept[hidden_kept.index('<Hidden>'):]
+        before = len(doc()['placements']); first = doc()['placements'][0]
+        window.click(view, 1100, 300); time.sleep(.3)
+        key_kept = press('Клавиша: Дублировать', 'get')
+        row('S144', 'P1-006: после перезапуска', 'новый процесс', 'своя раскладка и клавиша на месте', f'раскладка {layouts}, скрытые остаются скрытыми {hidden_kept}, клавиша {key_kept}', 'ok' if layouts and hidden_kept and key_kept == 'Ctrl+J' else 'defect')
+        press('Клавиши по умолчанию'); time.sleep(.3)
 
     @scenario('S29', 'Изоляция Play')
     def _():

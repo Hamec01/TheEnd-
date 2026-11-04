@@ -74,6 +74,8 @@ public sealed class EditorShell : Window
         Register("quests", "Квесты", new QuestsPanel(session));
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
         Register("composites", "Составные", new CompositePanel(session));
+        Register("settings", "Настройки", new EditorSettingsPanel(session, [.. LayoutPresets.Keys], UserLayouts, ApplyLayout, SaveUserLayout, RemoveUserLayout));
+        session.KeysChanged += () => { foreach (var (item, command) in menuGestures) item.InputGestureText = session.Keys.Keys(command); };
         Register("play", "Игра", playPanel);
         Register("content", "Контент (веб, временно)", new Border { Background = Ui.Background, Child = Ui.Label("Загрузка…", true) });
 
@@ -96,11 +98,7 @@ public sealed class EditorShell : Window
         session.RevealInLibrary += _ => Show("library", activate: false);
         session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush?.Any(item => item.DefinitionId is null && item.Kind != "spawn") == true) Show("brush", activate: false); }; // Placing a character keeps its form in view.
         WireViewport();
-        InputBindings.Add(new KeyBinding(new Command(session.Undo), Key.Z, ModifierKeys.Control));
-        InputBindings.Add(new KeyBinding(new Command(session.Redo), Key.Y, ModifierKeys.Control));
-        InputBindings.Add(new KeyBinding(new Command(session.Save), Key.S, ModifierKeys.Control));
-        InputBindings.Add(new KeyBinding(new Command(() => _ = playPanel.Start()), Key.F5, ModifierKeys.None));
-        InputBindings.Add(new KeyBinding(new Command(playPanel.Stop), Key.F5, ModifierKeys.Shift));
+        KeyDown += WindowKeyDown;
         external.Tick += (_, _) => WatchExternalEdits(); external.Start();
         Loaded += async (_, _) =>
         {
@@ -142,16 +140,17 @@ public sealed class EditorShell : Window
         var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) };
         left.Children.Add(Pane("library", "terrain")); left.Children.Add(Pane("scene"));
         var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) };
-        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "project", "content"));
+        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "project", "content", "settings"));
         var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
         var middle = new LayoutPanel { Orientation = Orientation.Horizontal }; middle.Children.Add(left); middle.Children.Add(map); middle.Children.Add(right);
         var bottom = Pane("play"); bottom.DockHeight = new GridLength(230);
         var rootPanel = new LayoutPanel { Orientation = Orientation.Vertical }; rootPanel.Children.Add(middle); rootPanel.Children.Add(bottom);
         dock.Layout = new LayoutRoot { RootPanel = rootPanel };
     }
-    private bool LoadLayout()
+    private bool LoadLayout() => LoadLayout(LayoutPath);
+    private bool LoadLayout(string path)
     {
-        if (!File.Exists(LayoutPath)) return false;
+        if (!File.Exists(path)) return false;
         try
         {
             var serializer = new XmlLayoutSerializer(dock);
@@ -161,7 +160,8 @@ public sealed class EditorShell : Window
                 if (e.Model.ContentId is { } id && panels.TryGetValue(id, out var panel)) { e.Content = panel.Content; if (e.Model is LayoutAnchorable a) anchorables[id] = a; }
                 else e.Cancel = true;
             };
-            serializer.Deserialize(LayoutPath);
+            serializer.Deserialize(path);
+            BringFloatingBack();
             // Panels added in newer builds appear docked on the right.
             foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id))) Show(id, activate: false);
             return dock.Layout.Descendents().OfType<LayoutDocument>().Any(d => d.ContentId == "map");
@@ -175,7 +175,7 @@ public sealed class EditorShell : Window
     }
     private void ResetLayout()
     {
-        foreach (var a in anchorables.Values) a.Content = null;
+        ReleasePanels();
         DefaultLayout(); status.Text = "Раскладка сброшена.";
     }
     /// <summary>Shows a panel: restores it if hidden, docks it on the right if it was never placed.</summary>
@@ -201,6 +201,7 @@ public sealed class EditorShell : Window
         MenuItem Item(string header, Action action, string? gesture = null)
         {
             var item = new MenuItem { Header = header, InputGestureText = gesture ?? "", Foreground = Ui.Text, Background = Ui.Panel };
+            if (gesture is not null && KeyMap.Commands.FirstOrDefault(c => c.DefaultKeys == gesture) is { } known) { item.InputGestureText = session.Keys.Keys(known.Id); menuGestures.Add((item, known.Id)); }
             item.Click += (_, _) => action(); return item;
         }
         MenuItem Top(string header, params object[] items)
@@ -218,11 +219,11 @@ public sealed class EditorShell : Window
         foreach (var (id, panel) in panels) windows.Items.Add(Item(panel.Title, () => Show(id)));
         windows.Items.Add(new Separator());
         windows.Items.Add(Item("Asset Composer (окно)", OpenComposer));
+        foreach (var name in LayoutPresets.Keys) windows.Items.Add(Item("Раскладка «" + name + "»", () => ApplyLayout(name)));
         windows.Items.Add(Item("Сбросить раскладку", ResetLayout));
         menu.Items.Add(windows);
         menu.Items.Add(Top("Игра", Item("▶ Играть", () => _ = playPanel.Start(), "F5"), Item("■ Стоп", playPanel.Stop, "Shift+F5")));
         menu.Items.Add(Top("Справка", Item("Горячие клавиши", ShowHotkeys, "F1")));
-        InputBindings.Add(new KeyBinding(new Command(ShowHotkeys), Key.F1, ModifierKeys.None));
         return menu;
     }
     private ToolBar BuildToolbar()
@@ -354,6 +355,42 @@ public sealed class EditorShell : Window
         if (placement is null) { status.Text = type is "collect" or "deliver" or "useItem" ? "Это предмет — его нет на карте как объекта." : "Цель не поставлена на карту."; return; }
         session.Select(placement.Id); Viewport.FocusObject(placement.Id);
     }
+    private void Run(string command)
+    {
+        switch (command)
+        {
+            case "gizmo.move": SetGizmo("move"); break;
+            case "gizmo.rotate": SetGizmo("rotate"); break;
+            case "gizmo.scale": SetGizmo("scale"); break;
+            case "tool.select": session.SetBrush(null); Viewport.SetTool("select", "grass", 2, 0, 15); status.Text = "Инструмент выбора."; break;
+            case "mode.collider": SetColliderMode(!Viewport.ColliderMode); break;
+            case "mode.zones": SetZoneMode(!Viewport.ZoneMode); break;
+            case "camera.focus": if (session.SelectedId is { } id) Viewport.FocusObject(id); break;
+            case "edit.delete": session.DeleteSelected(); break;
+            case "edit.duplicate": session.DuplicateSelected(); break;
+            case "edit.copy": session.CopySelection(); break;
+            case "edit.cut": session.CutSelection(); break;
+            case "edit.paste": session.Paste(Viewport.CursorWorld); break;
+            case "edit.group": session.GroupSelection(); break;
+            case "edit.ungroup": session.UngroupSelection(); break;
+            case "edit.undo": session.Undo(); break;
+            case "edit.redo" or "edit.redo2": session.Redo(); break;
+            case "project.save": session.Save(); break;
+            case "play.start": _ = playPanel.Start(); break;
+            case "play.stop": playPanel.Stop(); break;
+            case "help.keys": ShowHotkeys(); break;
+        }
+    }
+    /// <summary>The keys that work from a panel too. A text field keeps its own Ctrl+Z, Ctrl+Y and typing: it never reaches the world from there.</summary>
+    private void WindowKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Handled) return;
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+        var command = session.Keys.Find(KeyInterop.VirtualKeyFromKey(key), (Keyboard.Modifiers & ModifierKeys.Control) != 0, (Keyboard.Modifiers & ModifierKeys.Shift) != 0);
+        if (command is null || !KeyMap.Global.Contains(command)) return;
+        if (command is "edit.undo" or "edit.redo" && Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase) return;
+        Run(command); e.Handled = true;
+    }
     /// <summary>Diagnostics: the same handler a key on the map reaches, with modifiers that do not depend on the desktop's keyboard.</summary>
     public void PressKey(int key, bool ctrl, bool shift) => Viewport.PressKey(key, ctrl, shift);
     public ScenePanel? Scene { get; private set; }
@@ -371,11 +408,76 @@ public sealed class EditorShell : Window
         for (var i = 0; i < 3; i++) gizmoButtons[i].IsChecked = modes[i] == Viewport.Gizmo;
         status.Text = mode switch { "rotate" => "Поворот: тяните розовую ручку.", "scale" => "Масштаб: тяните угловую ручку.", _ => "Перемещение: тяните объект." };
     }
-    private void ShowHotkeys() => MessageBox.Show(this, string.Join(Environment.NewLine,
-        "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать много · ПКМ / Esc — снять кисть",
-        "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  W / E / R — двигать / вращать / масштаб · Q — выбор (снять кисть) · C — правка коллизии · Z — зоны (Enter замыкает многоугольник)", "  Del — удалить · Ctrl+D — дублировать · F — к выбранному",
-        "  Ctrl+G — группа: клик берёт её целиком, второй клик — один объект · Ctrl+Shift+G — разгруппировать", "  Ctrl+C / X / V — копировать, вырезать, вставить у курсора · Ctrl+D — дублировать · Del — удалить", "  Ctrl+Z / Ctrl+Y — отменить / повторить · Ctrl+S — сохранить", "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
-        "Игра (F5 / Shift+F5, Esc — выйти, Tab — панель игры)", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп"), "Горячие клавиши", MessageBoxButton.OK);
+    private readonly List<(MenuItem Item, string Command)> menuGestures = [];
+    private void ShowHotkeys() => MessageBox.Show(this, string.Join(Environment.NewLine, new[] { "Назначено сейчас (меняется в панели «Настройки»)" }
+        .Concat(KeyMap.Commands.Select(c => $"  {session.Keys.Keys(c.Id)} — {c.Title}")).Concat([
+        "", "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать · ПКМ или Esc — снять кисть",
+        "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  Группа: клик берёт её целиком, второй клик — один объект",
+        "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
+        "", "Игра", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
+
+    // ---------- Arrangements of panels ----------
+    private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()
+    {
+        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "items", "quests", "composites", "project", "content", "settings"], ["play"]),
+        ["Мир"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["composites", "project", "settings"], ["play"]),
+        ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones"], ["characters", "items", "quests", "settings"], []),
+        ["Контент"] = (["characters"], ["items"], ["quests"], ["content", "project", "settings"], []),
+        ["Анимация"] = (["library"], ["characters"], ["inspector"], ["items", "settings"], [])
+    };
+    private static string UserLayoutFolder => Path.Combine(EditorSession.SettingsFolder, "layouts");
+    private static string UserLayoutFile(string name) => Path.Combine(UserLayoutFolder, string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c)) + ".xml");
+    private IReadOnlyList<string> UserLayouts() => Directory.Exists(UserLayoutFolder) ? [.. Directory.GetFiles(UserLayoutFolder, "*.xml").Select(f => Path.GetFileNameWithoutExtension(f)!).Order()] : [];
+    private void ReleasePanels()
+    {
+        foreach (var a in anchorables.Values) a.Content = null;
+        foreach (var document in dock.Layout.Descendents().OfType<LayoutDocument>().ToList()) document.Content = null;
+        anchorables.Clear();
+    }
+    private void ApplyLayout(string name)
+    {
+        if (Viewport.Playing) { status.Text = "Раскладка меняется после игры."; return; }
+        if (LayoutPresets.TryGetValue(name, out var preset))
+        {
+            ReleasePanels();
+            LayoutAnchorablePane Group(string[] ids) => Pane(ids);
+            var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) }; left.Children.Add(Group(preset.LeftTop)); left.Children.Add(Group(preset.LeftBottom));
+            var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) }; right.Children.Add(Group(preset.RightTop)); right.Children.Add(Group(preset.RightBottom));
+            var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
+            var middle = new LayoutPanel { Orientation = Orientation.Horizontal }; middle.Children.Add(left); middle.Children.Add(map); middle.Children.Add(right);
+            var rootPanel = new LayoutPanel { Orientation = Orientation.Vertical }; rootPanel.Children.Add(middle);
+            if (preset.Bottom.Length > 0) { var bottom = Group(preset.Bottom); bottom.DockHeight = new GridLength(230); rootPanel.Children.Add(bottom); }
+            var root = new LayoutRoot { RootPanel = rootPanel };
+            // The other panels stay known as hidden, so a restart does not bring them back; the Windows menu does.
+            foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id))) root.Hidden.Add(Anchorable(id));
+            dock.Layout = root;
+            status.Text = $"Раскладка «{name}». Остальные панели — в меню «Окна».";
+            return;
+        }
+        var file = UserLayoutFile(name);
+        var before = new XmlLayoutSerializer(dock); var backup = Path.GetTempFileName();
+        before.Serialize(backup);
+        ReleasePanels();
+        // A file that cannot be read must not leave the editor without its panels.
+        if (LoadLayout(file)) status.Text = $"Раскладка «{name}»."; else { anchorables.Clear(); if (!LoadLayout(backup)) DefaultLayout(); status.Text = $"Раскладку «{name}» не удалось прочитать, оставлена прежняя."; }
+        File.Delete(backup);
+    }
+    private void SaveUserLayout(string name)
+    {
+        try { Directory.CreateDirectory(UserLayoutFolder); new XmlLayoutSerializer(dock).Serialize(UserLayoutFile(name)); status.Text = $"Раскладка «{name}» сохранена."; }
+        catch (Exception e) when (e is IOException or InvalidOperationException or UnauthorizedAccessException) { status.Text = "Раскладка не сохранена: " + e.Message; }
+    }
+    private void RemoveUserLayout(string name) { try { File.Delete(UserLayoutFile(name)); } catch (IOException) { } }
+    /// <summary>A panel in its own window left on a monitor that is gone comes back to the screen.</summary>
+    private void BringFloatingBack()
+    {
+        foreach (var content in dock.Layout.Descendents().OfType<LayoutContent>())
+        {
+            if (!content.IsFloating && content.FloatingLeft == 0 && content.FloatingTop == 0) continue;
+            (content.FloatingLeft, content.FloatingTop) = KeyMap.OnScreen(content.FloatingLeft, content.FloatingTop, Math.Max(100, content.FloatingWidth), Math.Max(100, content.FloatingHeight),
+                SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
+        }
+    }
 
     // ---------- Viewport ----------
     private void WireViewport()
@@ -430,31 +532,9 @@ public sealed class EditorShell : Window
         };
         Viewport.KeyPressed += (key, ctrl, shift) =>
         {
-            if (Viewport.Playing && key is not (0x74 or 0x70)) return; // Editing keys do nothing in the game; F5 and F1 stay.
-            switch (key)
-            {
-                case 0x57 when !ctrl: SetGizmo("move"); break;
-                case 0x45 when !ctrl: SetGizmo("rotate"); break;
-                case 0x52 when !ctrl: SetGizmo("scale"); break;
-                case 0x51 when !ctrl: session.SetBrush(null); Viewport.SetTool("select", "grass", 2, 0, 15); status.Text = "Инструмент выбора."; break;
-                case 0x2E: session.DeleteSelected(); break;
-                case 0x44 when ctrl: session.DuplicateSelected(); break;
-                case 0x47 when ctrl && shift: session.UngroupSelection(); break;
-                case 0x47 when ctrl: session.GroupSelection(); break;
-                case 0x43 when ctrl: session.CopySelection(); break;
-                case 0x58 when ctrl: session.CutSelection(); break;
-                case 0x56 when ctrl: session.Paste(Viewport.CursorWorld); break;
-                case 0x5A when ctrl && shift: session.Redo(); break;
-                case 0x5A when ctrl: session.Undo(); break;
-                case 0x59 when ctrl: session.Redo(); break;
-                case 0x53 when ctrl: session.Save(); break;
-                case 0x46 when !ctrl: if (session.SelectedId is { } id) Viewport.FocusObject(id); break;
-                case 0x43 when !ctrl: SetColliderMode(!Viewport.ColliderMode); break;
-                case 0x5A when !ctrl: SetZoneMode(!Viewport.ZoneMode); break;
-                case 0x74 when shift: playPanel.Stop(); break;
-                case 0x74: _ = playPanel.Start(); break;
-                case 0x70: ShowHotkeys(); break;
-            }
+            var command = session.Keys.Find(key, ctrl, shift);
+            if (Viewport.Playing && command is not ("play.start" or "play.stop" or "help.keys")) return; // Editing keys do nothing in the game.
+            if (command is not null) Run(command);
         };
     }
     private void RefreshMap()

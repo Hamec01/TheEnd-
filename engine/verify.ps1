@@ -43,6 +43,8 @@ if ($Composer) {
     Invoke-Section 'composer tests' $composerRoot 'npx.cmd' @('vitest', 'run')
 }
 if ($Live) {
+    # The web panel checks the wire format strictly: an old build refuses projects with newer fields.
+    Invoke-Section 'web panel build' (Join-Path $repo 'apps/frontend') 'npm.cmd' @('run', 'build')
     $slice = Join-Path $engine 'run-e2e-slice.ps1'
     Invoke-Section 'live editor' $engine 'powershell' ($ps + @($slice))
     Invoke-Section 'live editor without web panel' $engine 'powershell' ($ps + @($slice, '-NoWebPanel'))

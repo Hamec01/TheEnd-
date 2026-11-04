@@ -67,7 +67,10 @@ public sealed class LibraryPanel : DockPanel
         Tab(LibraryBrowser.Recent, Names[LibraryBrowser.Recent]);
         foreach (var group in index.Entries.GroupBy(e => e.Category).OrderBy(g => g.Key == "environment" ? 0 : g.Key == "building" ? 1 : 2))
             Tab(group.Key, $"{Names.GetValueOrDefault(group.Key, group.Key)} · {group.Count()}");
-        foreach (var d in index.Diagnostics) categories.Children.Add(Ui.Label(d.Message, true));
+        // Packs not connected are normal on this machine: one line, the names in its tip. Other problems speak in full.
+        var absent = index.Diagnostics.Where(d => d.Code == "library.pack_not_connected").ToList();
+        if (absent.Count > 0) { var line = Ui.Label($"Паков не подключено: {absent.Count}", true, 11); line.ToolTip = string.Join(Environment.NewLine, absent.Select(d => d.Message)); categories.Children.Add(line); }
+        foreach (var d in index.Diagnostics.Except(absent)) categories.Children.Add(Ui.Label(d.Message, true));
         if (packs.Items.Count == 0)
         {
             packs.Items.Add("Все паки");
@@ -145,14 +148,15 @@ public sealed class LibraryPanel : DockPanel
     {
         shown = entry; shownSince = DateTime.UtcNow; shownFrame = -1; previewFlipped = false;
         preview.Children.Clear();
-        previewImage = new Image { Height = 110, Stretch = Stretch.Uniform, RenderTransformOrigin = new Point(.5, .5) };
-        preview.Children.Add(previewImage);
-        preview.Children.Add(Ui.Label(entry.Name, false));
-        preview.Children.Add(Ui.Label($"{entry.Pack} · {entry.Group} · {entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" + (entry.Frames is > 1 ? $" · кадров {entry.Frames}, {entry.Fps ?? 0:0} в секунду" : ""), true, 11));
+        previewImage = new Image { Width = 72, Height = 72, Stretch = Stretch.Uniform, RenderTransformOrigin = new Point(.5, .5), Margin = new Thickness(0, 0, 8, 0) };
+        var strip = new DockPanel(); DockPanel.SetDock(previewImage, Dock.Left); strip.Children.Add(previewImage);
+        var words = new StackPanel(); strip.Children.Add(words);
+        preview.Children.Add(strip);
+        words.Children.Add(Ui.Label(entry.Name, false));
+        words.Children.Add(Ui.Label($"{entry.Pack} · {entry.Group} · {entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" + (entry.Frames is > 1 ? $" · кадров {entry.Frames}, {entry.Fps ?? 0:0} в секунду" : ""), true, 11));
         var problems = LibraryBrowser.Diagnose(entry);
-        if (problems.Count > 0) preview.Children.Add(Ui.Label("⚠ " + string.Join("; ", problems), true, 11));
-        var row = new List<UIElement>();
-        if (entry.Category == "character") preview.Children.Add(Ui.Button("Левый / правый профиль", () => { previewFlipped = !previewFlipped; if (previewImage is { } image) image.RenderTransform = new ScaleTransform(previewFlipped ? -1 : 1, 1); }, "Правый профиль — зеркало левого"));
+        if (problems.Count > 0) words.Children.Add(Ui.Label("⚠ " + string.Join("; ", problems), true, 11));
+        if (entry.Category == "character") words.Children.Add(Ui.Button("Левый / правый профиль", () => { previewFlipped = !previewFlipped; if (previewImage is { } image) image.RenderTransform = new ScaleTransform(previewFlipped ? -1 : 1, 1); }, "Правый профиль — зеркало левого"));
         _ = PlayPreview();
     }
     private async Task PlayPreview()
