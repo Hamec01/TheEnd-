@@ -75,6 +75,7 @@ public sealed class EditorShell : Window
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
         Register("composites", "Составные", new CompositePanel(session));
         Register("history", "История", new HistoryPanel(session));
+        Register("import", "Импорт", new ImportPanel(session));
         Register("settings", "Настройки", new EditorSettingsPanel(session, [.. LayoutPresets.Keys], UserLayouts, ApplyLayout, SaveUserLayout, RemoveUserLayout));
         session.KeysChanged += () => { foreach (var (item, command) in menuGestures) item.InputGestureText = session.Keys.Keys(command); };
         Register("play", "Игра", playPanel);
@@ -141,7 +142,7 @@ public sealed class EditorShell : Window
         var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) };
         left.Children.Add(Pane("library", "terrain")); left.Children.Add(Pane("scene"));
         var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) };
-        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "project", "content", "history", "settings"));
+        right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "import", "project", "content", "history", "settings"));
         var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
         var middle = new LayoutPanel { Orientation = Orientation.Horizontal }; middle.Children.Add(left); middle.Children.Add(map); middle.Children.Add(right);
         var bottom = Pane("play"); bottom.DockHeight = new GridLength(230);
@@ -425,7 +426,7 @@ public sealed class EditorShell : Window
     // ---------- Arrangements of panels ----------
     private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()
     {
-        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "items", "quests", "composites", "project", "content", "history", "settings"], ["play"]),
+        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "items", "quests", "composites", "import", "project", "content", "history", "settings"], ["play"]),
         ["Мир"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["composites", "project", "settings"], ["play"]),
         ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones"], ["characters", "items", "quests", "settings"], []),
         ["Контент"] = (["characters"], ["items"], ["quests"], ["content", "project", "settings"], []),

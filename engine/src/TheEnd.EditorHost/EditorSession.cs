@@ -225,6 +225,62 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, existing, null, layer, null, libraryId);
     }
 
+    public sealed record FileLook(byte[] Picture, string Name, string Description, double WidthMetres, double HeightMetres);
+    /// <summary>What a file on disk would become, without changing anything. Runs on any thread.</summary>
+    public FileLook LookAtFile(string file)
+    {
+        var bytes = File.ReadAllBytes(file);
+        if (file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+        {
+            var package = ProjectRepository.PeekComposerPackage(bytes);
+            return new(package.Image, package.Name, $"пакет Composer, анимаций {package.Clips}, кадр {package.FrameWidth}×{package.FrameHeight}", WorldLaw.Metres(package.FrameWidth), WorldLaw.Metres(package.FrameHeight));
+        }
+        var (width, height) = PngSize(bytes);
+        return new(bytes, Path.GetFileNameWithoutExtension(file), $"рисунок {width}×{height}", WorldLaw.Metres(width), WorldLaw.Metres(height));
+    }
+    private static (int Width, int Height) PngSize(byte[] png)
+    {
+        if (png.Length < 24 || !png.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 })) throw new InvalidDataException("Это не PNG.");
+        var (width, height) = (System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16, 4)), System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20, 4)));
+        if (width <= 0 || height <= 0 || width > 16384 || height > 16384) throw new InvalidDataException("Недопустимый размер картинки.");
+        return (width, height);
+    }
+    /// <summary>A file into the project and the brush. Importing the same file again changes nothing; a changed one updates its picture and the objects keep their places.</summary>
+    public async Task<string> ImportFile(string file, string category, double width)
+    {
+        if (PlaySessionId is not null) return "Идёт игра: импорт после её остановки.";
+        if (Project is not { } p) return "Нет открытого проекта.";
+        var bytes = await File.ReadAllBytesAsync(file);
+        var name = Path.GetFileNameWithoutExtension(file);
+        if (file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+        {
+            var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes))[..16];
+            var before = p.ComposerImports.Count; var revision = p.Revision;
+            Show(Repository.ImportComposerPackage(p.Id, p.Revision, "local-file", "artwork", name, hash, bytes));
+            var receipt = Project!.ComposerImports.Single(i => i.SourceProjectId == "local-file" && i.SourceAssetId == name);
+            StartPlacingImport(receipt.Id, category, width);
+            return Project!.Revision == revision ? $"«{name}» уже импортирован, этот файл не менялся. Он в кисти." : $"«{name}» импортирован, версия {receipt.ImportRevision}. Он в кисти: клик ставит на карту.";
+        }
+        var (pixelWidth, pixelHeight) = PngSize(bytes);
+        var asset = Repository.ImportLibraryStill(p.Id, bytes);
+        SetBrush([ImportedItem(asset.Id, name, category, width, pixelWidth, pixelHeight)]);
+        return $"«{name}» импортирован. Он в кисти: клик ставит на карту.";
+    }
+    private BrushItem ImportedItem(string assetId, string name, string category, double width, double pixelWidth, double pixelHeight)
+    {
+        var worldWidth = width > 0 ? width : WorldLaw.Metres(pixelWidth); var worldHeight = worldWidth * pixelHeight / pixelWidth;
+        var prefabId = ("prefab-import-" + assetId)[..Math.Min(100, ("prefab-import-" + assetId).Length)];
+        var physics = WorldLaw.Footprint(category == "surface" ? "surface" : category == "building" ? "building" : "environment", category == "trees" ? "trees" : "props", worldWidth);
+        var existing = Project?.Prefabs.FirstOrDefault(x => x.Id == prefabId);
+        var prefab = existing ?? new PrefabDefinition { Id = prefabId, Name = name, Kind = "object", Components = new PrefabComponents { Graphics = new() { AssetId = assetId, DefaultClip = "", Autoplay = false }, Physics = physics } };
+        return new(prefabId, assetId, name, "object", worldWidth, worldHeight, prefab, null, category == "surface" ? WorldLaw.GroundLayer : 0);
+    }
+    /// <summary>Something imported earlier back into the brush.</summary>
+    public void StartPlacingImport(string receiptId, string category, double width)
+    {
+        if (Project?.ComposerImports.FirstOrDefault(i => i.Id == receiptId) is not { } receipt) return;
+        SetBrush([ImportedItem(receipt.AtlasAssetId, receipt.SourceAssetId, category, width, receipt.FirstFrameWidth, receipt.FirstFrameHeight)]);
+    }
     public string? ActivePreset { get; private set; }
     /// <summary>Takes a preset into the brush: its pictures are prepared, its rules become the brush settings.</summary>
     public async Task UsePreset(string id)

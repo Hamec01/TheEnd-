@@ -453,6 +453,7 @@ public sealed class ProjectRepository(string root)
     {
         lock (gate)
         {
+            if (playLocked == projectId) throw new InvalidDataException("Идёт игра: проект меняется после её остановки.");
             var store = Load(projectId);
             if (store.Project.Revision != expectedRevision) throw new InvalidDataException("Проект изменён. Откройте актуальную ревизию и повторите импорт.");
             if (string.IsNullOrWhiteSpace(sourceProjectId) || sourceProjectId.Length > 200 || string.IsNullOrWhiteSpace(sourceAssetId) || sourceAssetId.Length > 200 || string.IsNullOrWhiteSpace(sourceRevision) || sourceRevision.Length > 100)
@@ -519,6 +520,23 @@ public sealed class ProjectRepository(string root)
             Persist(store);
             return Snapshot(store);
         }
+    }
+    /// <summary>What a Composer package holds, checked by the same rules as the import, without touching any project.</summary>
+    public static (byte[] Image, string Name, int FrameWidth, int FrameHeight, int Clips) PeekComposerPackage(byte[] bytes)
+    {
+        if (bytes.Length is < 32 or > 134217728) throw new InvalidDataException("Composer: пакет должен быть ZIP до 128 МБ.");
+        using var stream = new MemoryStream(bytes, writable: false);
+        using var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: false);
+        var manifests = archive.Entries.Where(e => e.FullName.EndsWith(".atlas.json", StringComparison.OrdinalIgnoreCase)).ToList();
+        if (manifests.Count != 1) throw new InvalidDataException("Composer: пакет должен содержать один atlas manifest.");
+        var atlas = ReadZipEntry(manifests[0]);
+        using var document = JsonDocument.Parse(atlas, new JsonDocumentOptions { MaxDepth = 64 });
+        var imageName = document.RootElement.GetProperty("meta").GetProperty("image").GetString() ?? throw new InvalidDataException("Composer: в atlas нет изображения.");
+        var image = archive.Entries.SingleOrDefault(e => Path.GetFileName(e.FullName).Equals(imageName, StringComparison.OrdinalIgnoreCase)) ?? throw new InvalidDataException("Composer: изображение atlas отсутствует.");
+        var png = ReadZipEntry(image);
+        ValidateComposerAtlas(document.RootElement, png);
+        var first = ReadComposerFirstFrame(atlas);
+        return (png, Path.GetFileNameWithoutExtension(imageName), checked((int)first.Width), checked((int)first.Height), ReadComposerClips(atlas).Count);
     }
     private static byte[] ReadZipEntry(ZipArchiveEntry entry)
     {

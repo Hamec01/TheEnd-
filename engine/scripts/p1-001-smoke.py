@@ -710,6 +710,51 @@ if phase == 'first':
         combo(key=0x5A); edit({'type': 'object.transform', 'placement': {**by_id(state['a']), 'x': placement['x']}})
         window.click(view, 1100, 300); time.sleep(.3)
 
+    @scenario('S160', 'P1-008: импорт')
+    def _():
+        drawing = WORK / 'мой рисунок.png'
+        Image.new('RGBA', (300, 200), (200, 80, 40, 255)).save(drawing)
+        import zipfile
+        atlas = {'frames': {'hero_idle_000': {'frame': {'x': 0, 'y': 0, 'w': 64, 'h': 96}, 'rotated': False, 'trimmed': False, 'spriteSourceSize': {'x': 0, 'y': 0, 'w': 64, 'h': 96}, 'sourceSize': {'w': 64, 'h': 96}, 'pivot': {'x': .5, 'y': .85}}},
+                 'animations': {'idle': ['hero_idle_000']}, 'clipsMeta': {'idle': {'fps': 8, 'durationMs': 1000, 'loops': True, 'frameCount': 1, 'pivot': {'x': .5, 'y': .85}}},
+                 'meta': {'app': 'Asset Composer', 'version': '1', 'image': 'hero.png', 'format': 'RGBA8888', 'size': {'w': 64, 'h': 96}, 'scale': '1'}}
+        package = WORK / 'hero.zip'
+        buffer = io.BytesIO(); Image.new('RGBA', (64, 96), (40, 80, 200, 255)).save(buffer, 'PNG')
+        with zipfile.ZipFile(package, 'w') as archive:
+            archive.writestr('hero/hero.png', buffer.getvalue()); archive.writestr('hero/hero.atlas.json', json.dumps(atlas)); archive.writestr('hero/hero.entity.json', '{}')
+        broken = WORK / 'испорченный.png'; broken.write_bytes(b'not an image at all, really')
+        count = len(doc()['placements']); rev = doc()['revision']
+        press('Файл для импорта', 'set', str(broken)); looked = press('Посмотреть файл'); time.sleep(1)
+        imported = press('Импортировать и взять в кисть'); time.sleep(1)
+        row('S160', 'P1-008: испорченный файл', 'посмотреть и импортировать не картинку', 'сообщение, редактор работает, проект не менялся', f"{looked} {imported}, работает {call('GET', '/api/host/startup').get('ready')}, ревизий {doc()['revision'] - rev}", 'ok' if call('GET', '/api/host/startup').get('ready') and doc()['revision'] == rev else 'defect')
+        press('Файл для импорта', 'set', str(drawing)); press('Посмотреть файл'); time.sleep(1)
+        assets_before = len(doc()['assets'])
+        press('Импортировать и взять в кисть'); time.sleep(1)
+        spot = (640, 500)
+        window.click(view, *spot); time.sleep(.3); window.key(view, ESC); time.sleep(.3); synced()
+        placed = [p for p in doc()['placements'] if p.get('name') == 'мой рисунок']
+        row('S161', 'P1-008: свой рисунок', 'импорт PNG, клик по карте', 'объект по масштабу мира: 100 единиц = 1 м', f"поставлено {len(placed)}, размер {placed and placed[0]['width']}×{placed and placed[0]['height']}", 'ok' if len(placed) == 1 and placed[0]['width'] == 3 and placed[0]['height'] == 2 else 'defect')
+        press('Импортировать и взять в кисть'); time.sleep(1); window.key(view, ESC); time.sleep(.3)
+        row('S162', 'P1-008: повторный импорт рисунка', 'тот же файл ещё раз', 'картинка не дублируется', f"картинок добавлено {len(doc()['assets']) - assets_before}", 'ok' if len(doc()['assets']) - assets_before == 1 else 'defect')
+        press('Файл для импорта', 'set', str(package)); press('Посмотреть файл'); time.sleep(1)
+        press('Импортировать и взять в кисть'); time.sleep(1.5); synced()
+        receipts = doc().get('composerImports', [])
+        window.click(view, 700, 500); time.sleep(.3); window.key(view, ESC); time.sleep(.3); synced()
+        hero = [p for p in doc()['placements'] if p.get('name') == 'hero']
+        row('S163', 'P1-008: пакет Composer', 'импорт ZIP, клик', 'источник записан, объект стоит', f"импортов {len(receipts)}, источник {receipts and receipts[0]['sourceAssetId']}, версия {receipts and receipts[0]['importRevision']}, поставлено {len(hero)}", 'ok' if len(receipts) == 1 and receipts[0]['sourceAssetId'] == 'hero' and receipts[0]['importRevision'] == 1 and len(hero) == 1 else 'defect')
+        rev = doc()['revision']
+        press('Импортировать и взять в кисть'); time.sleep(1.5); window.key(view, ESC); time.sleep(.3); synced()
+        row('S164', 'P1-008: тот же пакет ещё раз', 'повторный импорт', 'ничего не меняется', f"ревизий {doc()['revision'] - rev}, версия {doc()['composerImports'][0]['importRevision']}", 'ok' if doc()['revision'] == rev and doc()['composerImports'][0]['importRevision'] == 1 else 'defect')
+        buffer = io.BytesIO(); Image.new('RGBA', (64, 96), (40, 200, 80, 255)).save(buffer, 'PNG')
+        with zipfile.ZipFile(package, 'w') as archive:
+            archive.writestr('hero/hero.png', buffer.getvalue()); archive.writestr('hero/hero.atlas.json', json.dumps(atlas)); archive.writestr('hero/hero.entity.json', '{}')
+        where = (hero[0]['x'], hero[0]['z'])
+        press('Импортировать и взять в кисть'); time.sleep(1.5); window.key(view, ESC); time.sleep(.3); synced()
+        same = next((p for p in doc()['placements'] if p['id'] == hero[0]['id']), None)
+        row('S165', 'P1-008: новая версия пакета', 'файл изменён, импорт', 'версия растёт, объект на месте и с тем же ID', f"версия {doc()['composerImports'][0]['importRevision']}, объект {bool(same)}", 'ok' if doc()['composerImports'][0]['importRevision'] == 2 and same and (same['x'], same['z']) == where else 'defect')
+        state['imported'] = {'drawing': placed[0]['id'], 'hero': hero[0]['id']}
+        window.click(view, 1100, 300); time.sleep(.3)
+
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
@@ -740,7 +785,7 @@ if phase == 'first':
     @scenario('S25', 'Глубина Undo')
     def _():
         placement = by_id(state['a']); origin = placement['x']
-        for i in range(1, 31):
+        for i in range(1, 61):
             current = by_id(state['a'])
             call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': pid, 'expectedRevision': doc()['revision'], 'type': 'editor.batch',
                                                       'operations': [op(type='object.transform', placement={**current, 'x': origin + i * .01})]})
@@ -748,7 +793,10 @@ if phase == 'first':
         while project()['canUndo'] and steps < 40:
             call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': pid, 'expectedRevision': doc()['revision'], 'type': 'editor.undo', 'operations': []})
             steps += 1
-        row('S25', 'Глубина Undo', '30 правок, затем Undo до упора', 'справочно: сколько шагов', f'{steps} шагов из 30, x на {by_id(state["a"])["x"] - origin:.2f} м от начала', 'limit' if steps < 30 else 'ok')
+        row('S25', 'Глубина Undo', '60 правок, затем Undo до упора', 'справочно: сколько шагов', f'{steps} шагов из 60, x на {by_id(state["a"])["x"] - origin:.2f} м от начала', 'limit' if steps < 50 else 'ok')
+        # Back up the same way, or the steps made before would stay undone.
+        while project()['canRedo']:
+            call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': pid, 'expectedRevision': doc()['revision'], 'type': 'editor.redo', 'operations': []})
         synced()
         placement = by_id(state['a']); edit({'type': 'object.transform', 'placement': {**placement, 'x': origin}})  # A step to take through the restart.
 
@@ -794,6 +842,11 @@ elif phase == 'reopen':
         key_kept = press('Клавиша: Дублировать', 'get')
         row('S144', 'P1-006: после перезапуска', 'новый процесс', 'своя раскладка и клавиша на месте', f'раскладка {layouts}, скрытые остаются скрытыми {hidden_kept}, клавиша {key_kept}', 'ok' if layouts and hidden_kept and key_kept == 'Ctrl+J' else 'defect')
         press('Клавиши по умолчанию'); time.sleep(.3)
+
+    @scenario('S166', 'P1-008: после перезапуска')
+    def _():
+        kept = state.get('imported') or {}
+        row('S166', 'P1-008: после перезапуска', 'новый процесс', 'импортированное на месте', str({k: by_id(v) is not None for k, v in kept.items()}), 'ok' if kept and all(by_id(v) for v in kept.values()) else 'defect')
 
     @scenario('S29', 'Изоляция Play')
     def _():
