@@ -140,6 +140,9 @@ public sealed class ProjectRepository(string root)
     }
     public ProjectSnapshot Open(string id) { lock (gate) return Snapshot(Load(id)); }
     public DrawList BuildPresentation(string id, int actors) { lock (gate) return ProjectPresentation.BuildValidated(Load(id).Project, actors); }
+    private string? playLocked;
+    /// <summary>While the editor runs a game of this project, commands from any source are refused; null opens it again.</summary>
+    public void LockForPlay(string? projectId) { lock (gate) playLocked = projectId; }
     public ProjectSnapshot Save(string id, long expectedRevision)
     {
         lock (gate)
@@ -164,6 +167,8 @@ public sealed class ProjectRepository(string root)
                 s.Receipts.Add(new(command, result));
                 Persist(s); return Reply(result);
             }
+            // No trace in the project at all: the game plays its own copy, and nothing may reach the original while it runs.
+            if (playLocked == command.ProjectId) return Reply(Result(false, "play.active", "Идёт игра: проект меняется после её остановки."));
             var previous = s.Receipts.SingleOrDefault(r => r.Command.CommandId == command.CommandId);
             if (previous is not null)
                 return Reply(ContractJson.Write(previous.Command) == ContractJson.Write(command) ? previous.Result : Result(false, "command.id_reused", "Этот ID уже использован другой командой."));

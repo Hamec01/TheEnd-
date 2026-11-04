@@ -382,7 +382,7 @@ public sealed partial class NativeViewport
         if (msg == WM_KEYDOWN)
         {
             if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
-            if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z
+            if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
             if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
             if (key == 0x1B) { if (aimingSlot is null) PlayExitRequested?.Invoke(); else aimingSlot = null; return true; } // Esc
             if (key == 0x09) { PlayPanelRequested?.Invoke(); return true; }             // Tab

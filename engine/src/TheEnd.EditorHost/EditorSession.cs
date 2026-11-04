@@ -37,7 +37,9 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     }
     /// <summary>The objects that go together with this one on the map: its group.</summary>
     public IReadOnlyList<string> GroupOf(string id) => Project is { } project ? SceneStructure.Members(project, id) : [id];
-    public string? PlaySessionId { get; set; }
+    /// <summary>While set, the project is closed for changes from everywhere, not only from the panels of this window.</summary>
+    public string? PlaySessionId { get => playSession; set { playSession = value; Repository.LockForPlay(value is null ? null : Project?.Id); } }
+    private string? playSession;
     public event Action? ProjectChanged;
     public event Action? SelectionChanged { add => Selection.Changed += value; remove => Selection.Changed -= value; }
     public event Action<string>? Status;

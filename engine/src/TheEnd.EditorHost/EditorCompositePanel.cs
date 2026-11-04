@@ -36,7 +36,7 @@ public sealed class CompositePanel : ContentControl
         var newName = new TextBox { Text = "Кузница" };
         System.Windows.Automation.AutomationProperties.SetName(newName, "Название нового составного");
         stack.Children.Add(newName);
-        stack.Children.Add(Ui.Button("Создать из выделенного", () => { if (session.CreateComposite(newName.Text.Trim()) is { } made) { chosen = made; Build(); } }));
+        stack.Children.Add(Ui.Button("Собрать из выделенного", () => { if (session.CreateComposite(newName.Text.Trim()) is { } made) { chosen = made; Build(); } }));
 
         if (instance is not null && session.Selected is { } child && project.CompositePrefabs.FirstOrDefault(c => c.Id == instance.CompositeId) is { } source)
             BuildInstance(stack, project, source, instance, child);

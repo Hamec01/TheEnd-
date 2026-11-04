@@ -152,6 +152,17 @@ static class SelectionChecks
         check(Now().Placements.Count == 30 && Now().Placements.Any(p => p.Id == "object-03"), "fifty: deleting the set leaves locked objects");
         Command("editor.undo", []);
         check(Now().Placements.Count == 50, "fifty: one Undo brings all back");
+        // P1-013: while the editor runs a game, the project takes nothing from anywhere.
+        repository.LockForPlay(id);
+        var locked = Now(); var file = File.ReadAllBytes(Path.Combine(repository.DirectoryFor(id), "project.json"));
+        var refused = Command("editor.batch", [Op("object.remove") with { PlacementId = editable[0].Id }]);
+        check(!refused.Result.Accepted && refused.Result.Diagnostics.Single().Code == "play.active", "play: a command during the game is refused");
+        check(!Command("editor.undo", []).Result.Accepted, "play: Undo during the game is refused");
+        check(File.ReadAllBytes(Path.Combine(repository.DirectoryFor(id), "project.json")).SequenceEqual(file) && Now().Revision == locked.Revision, "play: the refused command leaves no trace in the file");
+        repository.LockForPlay(null);
+        check(Command("editor.batch", [Op("object.transform") with { Placement = Now().Placements[0] with { X = 11 } }]).Result.Accepted, "play: after the game the project takes commands again");
+        Command("editor.undo", []);
+
         var selection = new SelectionModel(); selection.Replace(editable.Select(p => p.Id));
         Command("editor.batch", [Op("object.remove") with { PlacementId = editable[0].Id }]);
         selection.Retain(Now().Placements.Select(p => p.Id).ToHashSet());

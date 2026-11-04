@@ -279,6 +279,7 @@ public sealed class EditorShell : Window
     private void EnterPlayView()
     {
         if (openBeforePlay is not null) return;
+        Title = "▶ ИГРА · " + Title;
         // In tab order, and hidden from the last: each panel remembers its index, so the tabs come back in the same order.
         openBeforePlay = [.. dock.Layout.Descendents().OfType<LayoutAnchorable>().Where(a => !a.IsHidden)];
         selectedBeforePlay = [.. openBeforePlay.Where(a => a.IsSelected)];
@@ -298,6 +299,7 @@ public sealed class EditorShell : Window
     {
         if (openBeforePlay is not { } open) return;
         openBeforePlay = null; banner.IsOpen = false; dock.Margin = new Thickness(0);
+        Title = Title.Replace("▶ ИГРА · ", "");
         foreach (var part in chrome) part.Visibility = Visibility.Visible;
         foreach (var panel in anchorables.Values.Except(open)) if (!panel.IsHidden && panel.Parent is not null) panel.Hide(); // Opened with Tab during the game.
         foreach (var panel in open) if (panel.IsHidden) panel.Show();

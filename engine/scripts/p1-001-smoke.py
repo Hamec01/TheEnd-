@@ -505,7 +505,7 @@ if phase == 'first':
         drag((320, 548), (450, 572), 6); time.sleep(.3)
         taken = selected()['ids']
         press('Название нового составного', 'set', 'Кузница')
-        made = press('Создать из выделенного'); time.sleep(.5); synced()
+        made = press('Собрать из выделенного'); time.sleep(.5); synced()
         source = next((c for c in doc().get('compositePrefabs', []) if c['name'] == 'Кузница'), None)
         row('S100', 'P1-011: создать из выделенного', 'рамка по 7 объектам, кнопка', 'основа из 7 деталей, объекты на месте', f"{made}, выделено {len(taken)}, деталей {source and len(source['nodes'])}", 'ok' if source and len(source['nodes']) == 7 and all(by_id(p['id']) for p in parts) else 'defect')
         window.click(view, 1100, 300); time.sleep(.3)
@@ -713,9 +713,15 @@ elif phase == 'reopen':
         bad = [k for k, v in results.items() if not v.startswith('мир не тронут')]
         row('S30', 'Клавиши правки в Play', 'Del, Ctrl+D, Ctrl+Y, Ctrl+S во время игры', 'спецификация P1-013: исходный мир не меняется', results, 'defect' if bad else 'ok')
         window.key(view, 0x43); time.sleep(.3); window.key(view, 0x46); time.sleep(.3)
+        current = doc()
+        reply = call('POST', '/api/foundation/commands', {'protocolVersion': 1, 'commandId': 'cmd-' + uuid.uuid4().hex, 'projectId': pid, 'expectedRevision': current['revision'], 'type': 'editor.batch', 'operations': [op(type='object.remove', placementId=current['placements'][0]['id'])]})
+        accepted = reply['result']['accepted']; shown_title = window.title(EDITOR)
+        row('S120', 'P1-013: команда извне в игре', 'команда по HTTP во время игры', 'отказ, в заголовке виден режим игры', f"принята {accepted}, код {reply['result']['diagnostics'][0]['code'] if reply['result']['diagnostics'] else '-'}, заголовок «{shown_title[:20]}»", 'ok' if not accepted and 'ИГРА' in shown_title else 'defect')
+        selected_in_play = call('GET', '/api/host/selection')['ids']
         window.right_click(view, 700, 450); time.sleep(1.5)
         window.key(view, ESC); out = wait_until(lambda: press('Играть (F5)', 'enabled') == 'true', 10)
         row('S31', 'Esc выходит из игры', 'Esc', 'панели вернулись', 'да' if out else 'нет', 'ok' if out else 'defect')
+        row('S121', 'P1-013: возврат из игры', 'Esc', 'выделение то же, заголовок без режима игры, команды снова идут', f"выделение {call('GET', '/api/host/selection')['ids'] == selected_in_play}, заголовок «{window.title(EDITOR)[:20]}»", 'ok' if call('GET', '/api/host/selection')['ids'] == selected_in_play and 'ИГРА' not in window.title(EDITOR) else 'defect')
         synced()
         changed_now = json.dumps(doc(), sort_keys=True) != keep
         row('S32', 'Мир после игры', 'игрок ходил, игра остановлена', 'проект как до игры', 'изменился' if changed_now else 'без изменений', 'defect' if changed_now else 'ok')
