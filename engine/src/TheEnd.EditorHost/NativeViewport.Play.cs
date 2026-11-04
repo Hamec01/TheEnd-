@@ -43,10 +43,21 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        play = new(sessionId, sessions, package, library); aimingSlot = null; renderDirty = true; drawnLeft.Clear();
+        play = new(sessionId, sessions, package, library); aimingSlot = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null;
         if (child != IntPtr.Zero) SetFocus(child);
     }
     public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; }
+
+    /// <summary>Events new since the last frame, oldest first. Hits are left out: they would drown what the player must read.</summary>
+    public event Action<string, string>? PlayEvent;
+    private GameEvent? lastEvent;
+    private void ReportEvents(GameWorldState world)
+    {
+        var log = world.Log;
+        var start = lastEvent is null ? log.Count : log.FindLastIndex(e => e == lastEvent) + 1;
+        for (var i = start; i < log.Count; i++) if (log[i].Kind != "hit") PlayEvent?.Invoke(log[i].Kind, log[i].Text);
+        if (log.Count > 0) lastEvent = log[^1];
+    }
 
     private Matrix PlayCamera(int width, int height, ActorState hero)
     {
@@ -62,6 +73,7 @@ public sealed partial class NativeViewport
         catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
         if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
         playWorld = world;
+        ReportEvents(world);
         var hero = world.Actors[0];
         var camera = PlayCamera(width, height, hero);
         var px = (float)(1 / camera.M11);
@@ -346,7 +358,8 @@ public sealed partial class NativeViewport
             SetFocus(hwnd); mouse = point; aimingSlot = null;
             var target = Clamp(ScreenToWorld(point, camera));
             var hero = world.Actors[0];
-            var actor = world.Actors.Skip(1).Where(a => a.Action != "dead" && XPoint.Distance(new((float)a.X, (float)a.Z - .8f), target) < 1.0f)
+            // The click area is the drawn figure: from above the head to just below the feet.
+            var actor = world.Actors.Skip(1).Where(a => a.Action != "dead" && Math.Abs(a.X - target.X) < 1.2 && target.Y > a.Z - 2.6 && target.Y < a.Z + .5)
                 .OrderBy(a => XPoint.Distance(new((float)a.X, (float)a.Z), target)).FirstOrDefault();
             if (actor is not null) { Send(new() { Type = actor.Team == "hostile" ? "attack" : "interact", TargetId = actor.Id }); return true; }
             var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })

@@ -346,7 +346,7 @@ public sealed class ProjectPanel : ContentControl
         c.Children.Add(newName); c.Children.Add(nw.Element); c.Children.Add(nd.Element);
         c.Children.Add(Ui.Button("Создать", () => session.CreateProject(newName.Text.Trim().Length > 0 ? newName.Text.Trim() : "Новый мир", Math.Max(1, Ui.Read(nw.Box, 256)), Math.Max(1, Ui.Read(nd.Box, 256)))));
     }
-    private static string Summary(WorldLawPlan plan) => $"Размер по закону: {plan.Resized}, коллайдеров: {plan.Colliders}, не опознано: {plan.Unknown.Count}" + (plan.Unknown.Count > 0 ? " (" + string.Join(", ", plan.Unknown.Take(6)) + ")" : "");
+    private static string Summary(WorldLawPlan plan) => $"Размер по закону: {plan.Resized}, коллайдеров: {plan.Colliders}, поверхностей опущено под персонажей: {plan.Grounded}, не опознано: {plan.Unknown.Count}" + (plan.Unknown.Count > 0 ? " (" + string.Join(", ", plan.Unknown.Take(6)) + ")" : "");
 }
 
 /// <summary>Play: publish + run the C# world in the map; HUD with skills, quests, bag and log.</summary>
@@ -389,11 +389,14 @@ public sealed class PlayPanel : ContentControl
         }
         catch (Exception e) when (e is InvalidDataException or IOException or KeyNotFoundException) { session.Say(e.Message); start.IsEnabled = true; }
     }
+    /// <summary>The game started: its HUD should come into view.</summary>
+    public event Action? Started;
     private void Attach(PlaySnapshot play)
     {
         session.PlaySessionId = play.Session.Id; playing = play.Package.Project;
         viewport.AttachPlay(play.Session.Id, session.Sessions, play.Package, session.Library);
         start.IsEnabled = false; stop.IsEnabled = true; save.IsEnabled = true; timer.Start();
+        Started?.Invoke();
     }
     public void Stop()
     {

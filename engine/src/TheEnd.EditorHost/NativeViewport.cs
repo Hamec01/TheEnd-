@@ -127,7 +127,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     }
     protected override HandleRef BuildWindowCore(HandleRef hwndParent)
     {
-        child = CreateWindowEx(0, "static", "THE END GPU viewport", 0x40000000 | 0x10000000 | 0x04000000 | 0x00010000 | 0x00000100,
+        child = CreateWindowEx(0, "static", "", 0x40000000 | 0x10000000 | 0x04000000 | 0x00010000 | 0x00000100,
             0, 0, 1, 1, hwndParent.Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
         if (child == IntPtr.Zero) throw new InvalidOperationException("Не удалось создать окно viewport.");
         CompositionTarget.Rendering += Render;
@@ -557,6 +557,10 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         if (msg == 0x0084) { handled = true; return new IntPtr(1); } // HTCLIENT: static HWND must receive viewport input.
+        // The system "static" class would paint itself white over the frame, and the map draws only on change, so it stayed white
+        // until the next zoom. Any request to repaint means: draw the frame again.
+        if (msg == 0x0014) { handled = true; return new IntPtr(1); } // WM_ERASEBKGND
+        if (msg == 0x000F) { ValidateRect(hwnd, IntPtr.Zero); renderDirty = true; handled = true; return IntPtr.Zero; } // WM_PAINT
         var point = new XPoint((short)(lParam.ToInt64() & 0xffff), (short)((lParam.ToInt64() >> 16) & 0xffff));
         if (play is not null)
         {
@@ -714,6 +718,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     [StructLayout(LayoutKind.Sequential)] private struct ClientPoint { public int X, Y; }
     [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] private static extern IntPtr CreateWindowEx(int exStyle, string className, string title, int style, int x, int y, int width, int height, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
     [DllImport("user32.dll")] private static extern bool DestroyWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern bool ValidateRect(IntPtr hwnd, IntPtr rect);
     [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hwnd, out ClientRect rect);
     [DllImport("user32.dll")] private static extern bool ScreenToClient(IntPtr hwnd, ref ClientPoint point);
     [DllImport("user32.dll")] private static extern IntPtr SetFocus(IntPtr hwnd);

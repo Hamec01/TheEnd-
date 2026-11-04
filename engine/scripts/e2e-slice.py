@@ -55,6 +55,13 @@ if EDITOR and not NO_COMPOSER:
     view = window.viewport(EDITOR)
     expect(view is not None, 'viewport window found by process id')
     if view:
+        # Regression: the map turned white after any repaint request and stayed so until the next zoom.
+        window.repaint_request(view)
+        time.sleep(.5)
+        width, height = window.size(view)
+        painted = window.pixel(view, width // 2, height // 2)
+        expect(painted != 0xF0F0F0, f'a repaint request does not paint the map white (centre {painted:06x})')
+    if view:
         window.click(view, 500, 300)
         stamped = opened()['project']
         expect(stamped['revision'] == before['revision'] + 1 and len(stamped['placements']) == len(before['placements']) + 1 and len(stamped['prefabs']) == len(before['prefabs']) + 1,

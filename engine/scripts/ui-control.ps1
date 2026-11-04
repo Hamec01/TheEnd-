@@ -40,12 +40,18 @@ if ($Do -eq 'select') {
     $expand = $null
     if ($button.TryGetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern, [ref]$expand)) { $expand.Expand(); Start-Sleep -Milliseconds 300 }
     $byItem = New-Object Windows.Automation.PropertyCondition($auto::ControlTypeProperty, [Windows.Automation.ControlType]::ListItem)
-    foreach ($item in $button.FindAll($tree::Descendants, $byItem)) {
-        if ($item.Current.Name -like "*$Value*") {
-            $item.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
-            if ($expand) { $expand.Collapse() }
-            Write-Output 'ok'; exit 0
+    # A list that has just opened fills in over several frames, longer on a busy machine.
+    for ($try = 0; $try -lt 20; $try++) {
+        # A list closes itself when the editor loses focus to another program: open it again.
+        if ($expand -and $expand.Current.ExpandCollapseState -eq 'Collapsed') { $expand.Expand(); Start-Sleep -Milliseconds 150 }
+        foreach ($item in $button.FindAll($tree::Descendants, $byItem)) {
+            if ($item.Current.Name -like "*$Value*") {
+                $item.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                if ($expand) { $expand.Collapse() }
+                Write-Output 'ok'; exit 0
+            }
         }
+        Start-Sleep -Milliseconds 150
     }
     if ($expand) { $expand.Collapse() }
     Write-Output 'no-item'; exit 5

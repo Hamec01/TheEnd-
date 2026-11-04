@@ -129,15 +129,16 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var png = await Stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, 1024);
         var asset = Repository.ImportLibraryStill(p.Id, png);
         var prefabId = ("prefab-lib-" + entry.Id)[..Math.Min(100, ("prefab-lib-" + entry.Id).Length)];
+        var layer = entry.Category == "surface" ? WorldLaw.GroundLayer : 0;
         var existing = Project!.Prefabs.FirstOrDefault(x => x.Id == prefabId);
         if (existing?.Components.Graphics?.AssetId != asset.Id)
         {
             var physics = existing?.Components.Physics ?? ComposerPackLibrary.FootprintFor(entry, entry.WorldWidth);
             var prefab = new PrefabDefinition { Id = prefabId, Name = existing?.Name ?? entry.Name, Kind = existing?.Kind ?? "object",
                 Components = (existing?.Components ?? new PrefabComponents()) with { Graphics = new() { AssetId = asset.Id, DefaultClip = "", Autoplay = false }, Physics = physics } };
-            return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, prefab);
+            return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, prefab, null, layer);
         }
-        return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, existing);
+        return new(prefabId, asset.Id, entry.Name, "object", entry.WorldWidth, entry.Height ?? entry.WorldWidth * entry.Aspect, existing, null, layer);
     }
 
     /// <summary>Stamps from the viewport brush become one command: a whole Alt+drag stroke is one Undo.</summary>
@@ -153,7 +154,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         {
             Id = "object-" + Guid.NewGuid().ToString("N"), AssetId = stamp.Item.AssetId, PrefabId = stamp.Item.PrefabId.Length > 0 ? stamp.Item.PrefabId : null, SpaceId = p.Spaces[0].Id,
             X = stamp.X, Z = stamp.Z, Width = stamp.Item.Width * stamp.Scale, Height = stamp.Item.Height * stamp.Scale, Rotation = Math.Round(stamp.Rotation, 2),
-            Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = 0, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null,
+            Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = stamp.Item.Layer, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null,
             Overrides = stamp.Item.DefinitionId is { } definition ? new PlacementOverrides { Links = new() { DefinitionId = definition } } : null
         } })).ToList();
         Apply(operations, stamps.Count == 1 ? $"Поставлено: {stamps[0].Item.Name}." : $"Нарисовано объектов: {stamps.Count} (одно «Отменить»).");

@@ -1,7 +1,8 @@
 # Measures a real world on a temporary copy: store timings, then frame time in the real editor while the hero walks.
 # The original is only read and is verified by hash. Close the editor first; a window opens for about a minute.
-# Usage: measure-world-copy.ps1 -ProjectId project-... [-OutFile result.json]
-param([Parameter(Mandatory)][string]$ProjectId, [string]$OutFile)
+# -ApplyWorldLaw presses "Привести мир к закону" on the copy first. -Screenshot saves the game with the hero standing on a surface tile.
+# Usage: measure-world-copy.ps1 -ProjectId project-... [-OutFile result.json] [-ApplyWorldLaw] [-Screenshot play.png]
+param([Parameter(Mandatory)][string]$ProjectId, [string]$OutFile, [switch]$ApplyWorldLaw, [string]$Screenshot)
 $ErrorActionPreference = 'Stop'
 $engine = Split-Path $PSScriptRoot
 $dotnetRoot = Join-Path $engine '.tools/dotnet'
@@ -37,6 +38,11 @@ try {
         Start-Sleep -Milliseconds 250
     }
     $result.startSeconds = [math]::Round(((Get-Date) - $started).TotalSeconds, 1)
+    if ($ApplyWorldLaw) {
+        $revision = (Invoke-RestMethod "$base/api/foundation/projects/$ProjectId").project.revision
+        $result.worldLaw = (Invoke-RestMethod -Method Post "$base/api/foundation/projects/$ProjectId/world-law?revision=$revision&apply=true" -ContentType 'application/json' -Body '{}') | ConvertTo-Json -Depth 3 -Compress
+        Start-Sleep -Seconds 3
+    }
     # The editor draws only on change, so frames are requested to time the map at rest.
     Invoke-RestMethod -Method Post "$base/api/host/redraw?frames=400" | Out-Null
     Start-Sleep -Seconds 12
@@ -58,6 +64,13 @@ try {
             Start-Sleep -Seconds 3
         }
         $result.play = Invoke-RestMethod "$base/api/host/metrics"
+        if ($Screenshot) {
+            $tile = $project.placements | Where-Object { $_.prefabId -like '*road*' } | Select-Object -First 1
+            $body = @{ type = 'moveTo'; x = $tile.x; z = $tile.z } | ConvertTo-Json -Compress
+            Invoke-RestMethod -Method Post "$base/api/foundation/sessions/$session/input" -ContentType 'application/json' -Body $body | Out-Null
+            Start-Sleep -Seconds 8
+            Invoke-WebRequest -UseBasicParsing "$base/api/host/screenshot" -OutFile $Screenshot
+        }
         $result.editorMemoryMb = [math]::Round((Get-Process -Id $editor.Id).WorkingSet64 / 1MB)
     }
 } finally {

@@ -63,6 +63,26 @@ def right_click(hwnd, x, y):
     user32.PostMessageW(hwnd, 0x0205, 0, spot); time.sleep(.2)
 
 
+def repaint_request(hwnd):
+    """What Windows does when something uncovers the window: asks it to paint itself."""
+    user32.InvalidateRect.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_bool]
+    user32.UpdateWindow.argtypes = [ctypes.c_void_p]
+    user32.InvalidateRect(hwnd, None, True)
+    user32.UpdateWindow(hwnd)
+
+
+def pixel(hwnd, x, y):
+    """Colour painted into this window, as 0xBBGGRR. The system "static" background reads as light grey."""
+    user32.GetDC.argtypes = [ctypes.c_void_p]; user32.GetDC.restype = ctypes.c_void_p
+    user32.ReleaseDC.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    gdi = ctypes.windll.gdi32
+    gdi.GetPixel.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]; gdi.GetPixel.restype = ctypes.c_uint32
+    dc = user32.GetDC(hwnd)
+    color = gdi.GetPixel(dc, x, y)
+    user32.ReleaseDC(hwnd, dc)
+    return color
+
+
 def key(hwnd, code):
     user32.PostMessageW(hwnd, 0x0100, code, 0)
 
@@ -75,7 +95,7 @@ def control(process, name, action='invoke', value=None):
     return done.stdout.strip()
 
 
-def capture(process, path):
+def capture(process, path, popup=False):
     """Picture of this editor window only, by process id; never the desktop. The MonoGame map stays blank in it, panels are the point."""
     gdi = ctypes.windll.gdi32
     gdi.CreateCompatibleDC.argtypes = [ctypes.c_void_p]; gdi.CreateCompatibleDC.restype = ctypes.c_void_p
@@ -83,7 +103,12 @@ def capture(process, path):
     gdi.CreateDIBSection.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p, ctypes.c_uint]; gdi.CreateDIBSection.restype = ctypes.c_void_p
     user32.GetWindowRect.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.wintypes.RECT)]
     user32.PrintWindow.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint]
-    hwnd = top_windows(process)[0]
+    # A popup is a top window of the process too; the main window is the largest one.
+    def area(window):
+        rect = ctypes.wintypes.RECT(); user32.GetWindowRect.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.wintypes.RECT)]; user32.GetWindowRect(window, ctypes.byref(rect))
+        return (rect.right - rect.left) * (rect.bottom - rect.top)
+    windows = sorted(top_windows(process), key=area)
+    hwnd = windows[0] if popup else windows[-1]
     rect = ctypes.wintypes.RECT(); user32.GetWindowRect(hwnd, ctypes.byref(rect))
     width, height = rect.right - rect.left, rect.bottom - rect.top
     header = (ctypes.c_uint32 * 10)(40, width, -height & 0xFFFFFFFF, 32 << 16 | 1, 0, 0, 0, 0, 0, 0)

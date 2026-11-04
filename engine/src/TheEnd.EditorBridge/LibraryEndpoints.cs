@@ -37,7 +37,7 @@ public static class LibraryEndpoints
                 if (project.Revision != revision) return Problem(new InvalidDataException("Проект изменён. Откройте актуальную ревизию."), 400);
                 var plan = WorldLawCommand.Plan(project, library);
                 var summary = new Diagnostic { Code = "world-law.summary", Path = "placements",
-                    Message = $"Размер по закону: {plan.Resized}; коллайдеров: {plan.Colliders}; не опознано: {plan.Unknown.Count}" + (plan.Unknown.Count > 0 ? " (" + string.Join(", ", plan.Unknown.Take(8)) + ")" : "") };
+                    Message = $"Размер по закону: {plan.Resized}; коллайдеров: {plan.Colliders}; поверхностей опущено под персонажей: {plan.Grounded}; не опознано: {plan.Unknown.Count}" + (plan.Unknown.Count > 0 ? " (" + string.Join(", ", plan.Unknown.Take(8)) + ")" : "") };
                 if (!apply || plan.Operations.Count == 0) return Results.Json(summary, ContractJson.Options);
                 var response = repository.Apply(new EditorCommand { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = projectId,
                     ExpectedRevision = revision, Type = "editor.batch", Operations = plan.Operations });

@@ -229,18 +229,38 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
     private void Create(string role)
     {
         if (Session.Project is not { } p) return;
-        var value = ContentAuthoring.NewCharacter(p, role);
+        // A new character looks like someone right away; the look is changed in the form.
+        var value = ContentAuthoring.NewCharacter(p, role, Session.Library.CharacterMotionSets().Select(x => x.MotionSet).FirstOrDefault() ?? ComposerPackLibrary.BareMotionSet);
         if (Session.Apply([.. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
     }
     protected override (UIElement Form, Func<CharacterDefinition> Read) BuildForm(ProjectDocument project, CharacterDefinition c)
     {
         var f = new StackPanel();
+        // The main actions stay at the top: the form is long.
+        var isHeroNow = project.Gameplay?.PlayerCharacterId == c.Id;
+        f.Children.Add(Ui.Row(
+            Ui.Button("💾 Сохранить персонажа", () => SaveDraft()),
+            Ui.Button(isHeroNow ? "Поставить точку появления" : "Поставить на карту", () =>
+            {
+                SaveDraft();
+                Session.StartPlacing(Session.Project?.Characters.First(x => x.Id == c.Id) ?? c, isHeroNow);
+            }, isHeroNow ? "Клик по карте ставит точку появления героя. Старая точка заменяется." : "Клик по карте ставит персонажа, ещё клик — ещё одного. ПКМ — закончить.")));
         f.Children.Add(Ui.Label($"ID: {c.Id}", true, 11));
         var name = Field(f, "Имя", c.Name);
         var role = Choice(f, "Роль", Roles, c.Role, null);
         var isHero = project.Gameplay?.PlayerCharacterId == c.Id;
         var placed = ContentAuthoring.PlacedCount(project, c.Id);
         f.Children.Add(Ui.Label(isHero ? "Это герой игры." : $"На карте: {placed}. Все они берут значения отсюда и делят одну внешность.", true, 11));
+        if (!isHero) f.Children.Add(Ui.Button("Сделать героем игры…", () =>
+        {
+            SaveDraft();
+            if (Session.Project is not { } current) return;
+            var value = current.Characters.First(x => x.Id == c.Id);
+            var changes = ContentAuthoring.HeroConsequences(current, value);
+            if (changes.Count > 0 && MessageBox.Show($"Сделать «{value.Name}» героем вместо нынешнего?\n\n• " + string.Join("\n• ", changes), "THE END", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            var gameplay = current.Gameplay ?? new GameplaySettings { PlayerCharacterId = c.Id, StartingGold = 0 };
+            Session.Apply([EditorSession.Op("character.upsert") with { Character = value with { Role = "player" } }, EditorSession.Op("gameplay.set") with { Gameplay = gameplay with { PlayerCharacterId = c.Id } }], $"{value.Name} теперь герой игры.");
+        }, "Управляет этим персонажем игрок. Ctrl+Z отменит."));
 
         var looks = new GroupBox { Header = "Внешность" }; var l = new StackPanel(); looks.Content = l; f.Children.Add(looks);
         var sets = new List<(string Id, string Name)> { (ComposerPackLibrary.BareMotionSet, "Чиби без внешности") };
@@ -276,22 +296,6 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
             RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Attack = attack(), WeaponItemId = weapon.Value,
             SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue)
         };
-        f.Children.Add(Ui.Row(
-            Ui.Button("💾 Сохранить персонажа", () => SaveDraft()),
-            Ui.Button("Сделать героем", () =>
-            {
-                SaveDraft();
-                var current = Session.Project;
-                if (current is null) return;
-                var value = current.Characters.First(x => x.Id == c.Id);
-                var gameplay = current.Gameplay ?? new GameplaySettings { PlayerCharacterId = c.Id, StartingGold = 0 };
-                Session.Apply([EditorSession.Op("character.upsert") with { Character = value with { Role = "player" } }, EditorSession.Op("gameplay.set") with { Gameplay = gameplay with { PlayerCharacterId = c.Id } }], $"{value.Name} теперь герой игры.");
-            }),
-            Ui.Button(isHero ? "Поставить точку появления" : "Поставить на карту", () =>
-            {
-                SaveDraft();
-                Session.StartPlacing(Session.Project?.Characters.First(x => x.Id == c.Id) ?? c, isHero);
-            }, isHero ? "Клик по карте ставит точку появления героя. Старая точка заменяется." : "Клик по карте ставит персонажа, ещё клик — ещё одного. ПКМ — закончить.")));
         return (f, Read);
     }
 }
@@ -330,6 +334,7 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
     protected override (UIElement Form, Func<ItemDefinition> Read) BuildForm(ProjectDocument project, ItemDefinition i)
     {
         var f = new StackPanel();
+        f.Children.Add(Ui.Button("💾 Сохранить предмет", () => SaveDraft()));
         f.Children.Add(Ui.Label($"ID: {i.Id}", true, 11));
         var name = Field(f, "Название", i.Name);
         var kind = Choice(f, "Тип", Kinds, i.Kind, null);
@@ -355,7 +360,6 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             Price = (long)Clamped(price, i.Price, 0, 1000000000), Attack = attack is not null ? attack() : i.Attack ?? ((kind.Value ?? i.Kind) == "weapon" ? ContentAuthoring.NewItem(project, "weapon").Attack : null),
             Armor = armor is not null ? Clamped(armor, 0, 0, 10000) : i.Armor, Heal = heal is not null ? Clamped(heal, 0, 0, 1000000) : i.Heal, VisualModuleId = view is not null ? view.Value : i.VisualModuleId
         };
-        f.Children.Add(Ui.Button("💾 Сохранить предмет", () => SaveDraft()));
         return (f, Read);
     }
 }

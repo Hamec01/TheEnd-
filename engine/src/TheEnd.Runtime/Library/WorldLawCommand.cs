@@ -3,7 +3,7 @@ using TheEnd.Runtime.Foundation;
 
 namespace TheEnd.Runtime.Library;
 
-public sealed record WorldLawPlan(List<EditOperation> Operations, int Resized, int Colliders, List<string> Unknown);
+public sealed record WorldLawPlan(List<EditOperation> Operations, int Resized, int Colliders, List<string> Unknown, int Grounded = 0);
 
 /// <summary>
 /// Brings an existing world under <see cref="WorldLaw"/>: lawful size for every placement whose art is a
@@ -22,7 +22,7 @@ public static class WorldLawCommand
             if (placement.PrefabId is { } prefabId && prefabId.StartsWith("prefab-lib-", StringComparison.Ordinal) && entries.TryGetValue(prefabId["prefab-lib-".Length..], out var fromLibrary)) return fromLibrary;
             return null;
         }
-        var operations = new List<EditOperation>(); var unknown = new SortedSet<string>(); var resized = 0; var colliders = 0;
+        var operations = new List<EditOperation>(); var unknown = new SortedSet<string>(); var resized = 0; var colliders = 0; var grounded = 0;
         var prefabPhysics = new Dictionary<string, PhysicsComponent?>(StringComparer.Ordinal);
         foreach (var placement in project.Placements)
         {
@@ -32,6 +32,11 @@ public static class WorldLawCommand
             // Gameplay markers (arena rings) and surfaces keep their authored size.
             if (components.Links?.DefinitionId is { Length: > 0 }) continue;
             if (EntryFor(placement, components) is not { } entry) { unknown.Add(placement.Name ?? placement.Id); continue; }
+            if (entry.Category == "surface" && placement.Layer is null or >= 0)
+            {
+                operations.Add(Op("object.transform") with { Placement = placement with { Layer = WorldLaw.GroundLayer } }); grounded++;
+                continue;
+            }
             if (entry.Category is "surface" or "vfx" or "character") continue;
             var width = entry.WorldWidth; var height = entry.Height ?? width * entry.Aspect;
             var lawful = placement with { Width = width, Height = height };
@@ -55,7 +60,7 @@ public static class WorldLawCommand
                 operations.Add(Op("object.transform") with { Placement = lawful });
             }
         }
-        return new(operations, resized, colliders, [.. unknown]);
+        return new(operations, resized, colliders, [.. unknown], grounded);
     }
     private static EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
 }

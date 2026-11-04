@@ -29,8 +29,9 @@ public static class ContentAuthoring
         for (var n = 2; ; n++) if (!used.Contains($"{name} {n}")) return $"{name} {n}";
     }
 
-    public static CharacterDefinition NewCharacter(ProjectDocument p, string role = "neutral") => new()
+    public static CharacterDefinition NewCharacter(ProjectDocument p, string role = "neutral", string? look = null) => new()
     {
+        MotionSet = look,
         Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(c => c.Name), role switch { "player" => "Герой", "hostile" => "Новый враг", _ => "Новый персонаж" }), Role = role,
         MaxHp = role == "player" ? 100 : 50, Armor = 0, MoveSpeed = role == "player" ? 5 : 3, AggroRadius = role == "hostile" ? 8 : 0, RewardGold = 0, RewardXp = 0, Attack = Fists
     };
@@ -40,7 +41,18 @@ public static class ContentAuthoring
         Name = FreeName(p.Items.Select(i => i.Name), kind switch { "weapon" => "Новое оружие", "armor" => "Новая броня", "consumable" => "Новое зелье", "quest" => "Квестовый предмет", _ => "Новый материал" }),
         Kind = kind, Price = 0, Attack = kind == "weapon" ? Blade : null, Armor = kind == "armor" ? 2 : null, Heal = kind == "consumable" ? 25 : null
     };
-    public static CharacterDefinition Copy(ProjectDocument p, CharacterDefinition c) => c with { Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(x => x.Name), c.Name) };
+    /// <summary>There is one hero: a copy of the hero is an ordinary character.</summary>
+    public static CharacterDefinition Copy(ProjectDocument p, CharacterDefinition c) => c with { Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(x => x.Name), c.Name), Role = c.Role == "player" ? "neutral" : c.Role };
+    /// <summary>What making this character the hero would change for the author; empty when nothing depends on it.</summary>
+    public static List<string> HeroConsequences(ProjectDocument p, CharacterDefinition c)
+    {
+        var result = new List<string>();
+        if (c.Role == "hostile") result.Add("перестанет быть врагом");
+        var placed = PlacedCount(p, c.Id);
+        if (placed > 0) result.Add($"на карте стоит {placed} шт.: они станут союзниками");
+        result.AddRange(GameplayRules.Usages(p, c.Id).Where(u => !u.StartsWith("объект на карте", StringComparison.Ordinal)).Select(u => "используется: " + u));
+        return result;
+    }
     public static ItemDefinition Copy(ProjectDocument p, ItemDefinition i) => i with { Id = NewId(p, i.Kind == "weapon" ? "weapon" : i.Kind == "armor" ? "armor" : "item"), Name = FreeName(p.Items.Select(x => x.Name), i.Name) };
 
     public static bool Matches(string search, string id, string name)

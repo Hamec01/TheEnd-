@@ -26,6 +26,17 @@ static class LibraryChecks
         check(ComposerPackLibrary.FootprintFor(cottage, cottage.WorldWidth) is { Shape: "box", Solid: true } && ComposerPackLibrary.FootprintFor(index.Entries.Single(e => e.Id == "nature_v1_daisies"), 2) is null,
             "houses block with a foundation box; flowers stay walkable");
         var userRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects");
+        // Surfaces are walked on: no collider, and the law puts old ones under everything, once.
+        var road = index.Entries.First(e => e.Category == "surface" && e.Group == "roads");
+        check(ComposerPackLibrary.FootprintFor(road, road.WorldWidth) is null, "surfaces have no collider");
+        var tile = new TheEnd.Contracts.Foundation.WorldPlacement { Id = "tile", AssetId = "a", PrefabId = "prefab-lib-" + road.Id, SpaceId = "world-main", X = 10, Z = 30, Width = road.WorldWidth, Height = road.WorldWidth, Rotation = 0, Kind = "object", Layer = 0 };
+        var world = new TheEnd.Contracts.Foundation.ProjectDocument { SchemaVersion = 1, Id = "project-ground", Name = "Земля", Revision = 1,
+            Spaces = [new() { Id = "world-main", Width = 100, Depth = 100, ChunkSize = 64, ReferenceAssetId = null }], Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+            Prefabs = [new() { Id = tile.PrefabId, Name = "Дорога", Kind = "object", Components = new() }], Placements = [tile] };
+        var grounded = WorldLawCommand.Plan(world, library);
+        check(grounded.Grounded == 1 && grounded.Operations.Single().Placement!.Layer == WorldLaw.GroundLayer, "the world law lays an old surface under everything");
+        check(WorldLawCommand.Plan(world with { Placements = [tile with { Layer = WorldLaw.GroundLayer }] }, library).Operations.Count == 0, "a surface already under everything is left alone");
+
         // Opt-in: opening a project may compact its history on disk.
         foreach (var dir in Environment.GetEnvironmentVariable("THEEND_CHECK_USER_WORLDS") == "1" && Directory.Exists(userRoot) ? Directory.GetDirectories(userRoot, "project-*") : [])
         {

@@ -77,7 +77,7 @@ public sealed class EditorShell : Window
         session.ZoneSelectionChanged += () => Viewport.SelectZone(session.SelectedZoneId);
         session.FocusRequested += FocusTarget;
         session.SelectionChanged += () => Viewport.SelectObject(session.SelectedId);
-        session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush is not null) Show("brush", activate: false); };
+        session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush?.Any(item => item.DefinitionId is null && item.Kind != "spawn") == true) Show("brush", activate: false); }; // Placing a character keeps its form in view.
         WireViewport();
         InputBindings.Add(new KeyBinding(new Command(session.Undo), Key.Z, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new Command(session.Redo), Key.Y, ModifierKeys.Control));
@@ -234,6 +234,30 @@ public sealed class EditorShell : Window
         if (on) { Show("zones"); status.Text = "Зоны: клик — выбрать, тянуть — двигать, жёлтые ручки — размер. Новая зона — кнопками в панели «Зоны». Z — выйти."; }
         else status.Text = "Режим зон выключен.";
     }
+    // A popup, because nothing drawn by WPF can lie over the map's own window.
+    private readonly System.Windows.Controls.Primitives.Popup banner = new() { Placement = System.Windows.Controls.Primitives.PlacementMode.Relative, AllowsTransparency = true, IsHitTestVisible = false };
+    private readonly TextBlock bannerText = new() { Foreground = Ui.Text, FontSize = 15, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, TextAlignment = TextAlignment.Center };
+    private readonly System.Windows.Threading.DispatcherTimer bannerTimer = new();
+    /// <summary>What just happened in the game, over the map: a line of dialogue or a quest cannot be missed behind another tab.</summary>
+    private void ShowPlayEvent(string kind, string text)
+    {
+        status.Text = text;
+        if (banner.Child is null)
+        {
+            banner.Child = new Border { Background = Ui.Panel, BorderBrush = Ui.Accent, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4), Padding = new Thickness(14, 8, 14, 8), Child = bannerText };
+            banner.PlacementTarget = Viewport;
+            bannerTimer.Tick += (_, _) => { bannerTimer.Stop(); banner.IsOpen = false; };
+            Deactivated += (_, _) => banner.IsOpen = false; // A popup would otherwise float over other programs.
+        }
+        if (!IsActive || !Viewport.Playing) return;
+        bannerText.Text = text;
+        bannerTimer.Stop(); bannerTimer.Interval = TimeSpan.FromSeconds(kind == "dialogue" ? Math.Clamp(text.Length / 15.0, 3, 9) : 3); bannerTimer.Start();
+        banner.IsOpen = false;
+        banner.Child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        banner.HorizontalOffset = Math.Max(0, (Viewport.ActualWidth - banner.Child.DesiredSize.Width) / 2);
+        banner.VerticalOffset = 14;
+        banner.IsOpen = true;
+    }
     private void FocusTarget(string type, string id)
     {
         if (session.Project is not { } p) return;
@@ -274,6 +298,9 @@ public sealed class EditorShell : Window
         Viewport.ObjectSelected += id => session.Select(id);
         Viewport.Picked += p => status.Text = $"X={p.X:0.00}  Z={p.Y:0.00}";
         Viewport.PlayMessage += text => status.Text = text;
+        // Never from inside the map's frame callback: opening a window there stops the frames.
+        Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));
+        playPanel.Started += () => Show("play", activate: false);
         Viewport.BrushStamped += session.PlaceStamps;
         Viewport.BrushCancelled += () => { session.SetBrush(null); status.Text = "Кисть снята."; };
         Viewport.StrokeCommitted += (points, material, radius) =>
