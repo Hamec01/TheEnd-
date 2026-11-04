@@ -1,0 +1,123 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Library;
+
+/// <summary>P1-002: one selection for every panel, and group actions that keep distances exact, leave locked objects alone and are one Undo.</summary>
+static class SelectionChecks
+{
+    static EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
+
+    public static void Run(Action<bool, string> check)
+    {
+        Model(check);
+        Gestures(check);
+        Rectangle(check);
+        var root = Path.Combine(Path.GetTempPath(), "theend-selection-" + Guid.NewGuid().ToString("N"));
+        try { Fifty(root, check); }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    static void Model(Action<bool, string> check)
+    {
+        var selection = new SelectionModel(); var changes = 0; selection.Changed += () => changes++;
+        selection.Replace(["a", "b", "c"]);
+        check(selection.Count == 3 && selection.Primary == "c" && selection.Anchor == "c" && changes == 1, "selection: the last chosen is primary");
+        selection.Replace(["a", "b", "c"]);
+        check(changes == 1, "selection: the same set raises no change, so panels do not rebuild for nothing");
+        selection.Toggle("b");
+        check(!selection.Contains("b") && selection.Count == 2 && selection.Primary == "c", "selection: Ctrl+click takes an object out, the primary stays");
+        selection.Toggle("c");
+        check(selection.Ids.SequenceEqual(["a"]) && selection.Primary == "a", "selection: taking out the primary moves it to what is left");
+        selection.Toggle("d");
+        check(selection.Primary == "d" && selection.Ids.SequenceEqual(["a", "d"]), "selection: an added object becomes primary");
+        selection.Replace(["a", "a", "", "d"], "a");
+        check(selection.Ids.SequenceEqual(["a", "d"]) && selection.Primary == "a", "selection: duplicates and empty IDs do not enter");
+        selection.Retain(["d", "x"]);
+        check(selection.Ids.SequenceEqual(["d"]) && selection.Primary == "d", "selection: a deleted object leaves the selection, the primary moves");
+        selection.Retain([]);
+        check(selection.Count == 0 && selection.Primary is null, "selection: another project empties it");
+    }
+
+    static WorldPlacement Placed(string id, double x, double z, bool locked = false) =>
+        new() { Id = id, AssetId = "a", SpaceId = "world-main", X = x, Z = z, Width = 15.53026196928636, Height = 2, Rotation = 0, Kind = "object", Locked = locked };
+
+    static void Gestures(Action<bool, string> check)
+    {
+        var p = Placed("p", 10, 20);
+        var moved = GroupEdits.Apply(p, new("move", Dx: 3, Dz: -1));
+        check(moved.X == 13 && moved.Z == 19 && moved.Width == p.Width && moved.Height == p.Height && moved.Rotation == 0, "group: moving changes nothing but the position, a size keeps every bit");
+        var scaled = GroupEdits.Apply(p, new("scale", Factor: 2, PivotX: 0, PivotZ: 0));
+        check(scaled.X == 20 && scaled.Z == 40 && scaled.Width == p.Width * 2 && scaled.Height == 4, "group: scale moves away from the pivot and resizes");
+        var turned = GroupEdits.Apply(p, new("rotate", Degrees: 90, PivotX: 10, PivotZ: 10));
+        check(Math.Abs(turned.X) < 1e-9 && Math.Abs(turned.Z - 10) < 1e-9 && turned.Rotation == 90, "group: rotate turns around the pivot and turns the object itself");
+        var pivot = GroupEdits.Apply(p, new("rotate", Degrees: 33, PivotX: 10, PivotZ: 20));
+        check(pivot.X == 10 && pivot.Z == 20, "group: the primary object stays exactly on its place while the set turns around it");
+        check(GroupEdits.NormalizeDegrees(190) == -170 && GroupEdits.NormalizeDegrees(-190) == 170 && GroupEdits.NormalizeDegrees(360) == 0, "group: angles stay in the allowed range");
+        check(GroupEdits.ClampMove([(5, 5), (95, 50)], 100, 100, 20, 0) == (5, 0), "group: the set stops at the edge as a whole");
+        check(GroupEdits.ClampMove([(5, 5), (95, 50)], 100, 100, -20, -20) == (-5, -5), "group: the same at the other edge");
+        check(GroupEdits.ClampMove([(120, 5)], 100, 100, 5, 0) == (0, 0) && GroupEdits.ClampMove([(120, 5)], 100, 100, -5, 0) == (-5, 0), "group: an object already outside may only come closer");
+        var next = 0;
+        var copies = GroupEdits.Duplicates([Placed("a", 1, 1), Placed("b", 2, 2, locked: true), Placed("c", 3, 3) with { Kind = "spawn" }], 1, .5, () => "new" + next++);
+        check(copies.Count == 1 && copies[0].Id == "new0" && copies[0].X == 2 && copies[0].Z == 1.5, "group: copies skip the locked object and the hero's starting point");
+    }
+
+    static DrawSprite Sprite(string id, double x, double z, long layer = 0, bool locked = false, string kind = "object", double rotation = 0) =>
+        new() { Id = id, TextureId = "t", X = x, Z = z, Width = 2, Height = 2, PivotX = .5, PivotY = 1, Frame = 0, Layer = layer, Rotation = rotation, Fit = "stretch", Kind = kind, Locked = locked };
+
+    static void Rectangle(Action<bool, string> check)
+    {
+        var sprites = new[] { Sprite("near", 10, 10), Sprite("far", 50, 50), Sprite("locked", 12, 10, locked: true), Sprite("tile", 11, 11, WorldLaw.GroundLayer), Sprite("reference", 10, 10, WorldLaw.ReferenceLayer) };
+        check(GroupEdits.InRectangle(sprites, 0, 0, 20, 20).SequenceEqual(["near"]), "rectangle: takes what stands inside, skips the locked object, the tile under it and the reference image");
+        check(GroupEdits.InRectangle(sprites, 20, 20, 0, 0).SequenceEqual(["near"]), "rectangle: the direction of the drag does not matter");
+        check(GroupEdits.InRectangle([sprites[3]], 0, 0, 20, 20).SequenceEqual(["tile"]), "rectangle: only ground inside means the ground is what the author wants");
+        check(GroupEdits.InRectangle(sprites, 9, 9, 9.5, 9.5).SequenceEqual(["near"]), "rectangle: touching an object is enough");
+        check(GroupEdits.InRectangle(sprites, 30, 30, 40, 40).Count == 0, "rectangle: an empty place takes nothing");
+        check(GroupEdits.InRectangle([Sprite("npc", 10, 10, kind: "npc")], 9, 8.5, 11, 9.5).SequenceEqual(["npc"]) && GroupEdits.InRectangle([Sprite("npc", 10, 10, kind: "npc")], 9, 10.5, 11, 12).Count == 0, "rectangle: a character is anchored at the feet, as on the map");
+        check(GroupEdits.InRectangle([Sprite("tall", 10, 10, rotation: 45) with { Width = 10, Height = .1 }], 13, 13, 13.2, 13.2).SequenceEqual(["tall"]), "rectangle: a turned object is measured turned");
+    }
+
+    /// <summary>The acceptance of the specification, on the data path: 50 objects, 20 chosen, moved, undone, redone.</summary>
+    static void Fifty(string root, Action<bool, string> check)
+    {
+        var repository = new ProjectRepository(root);
+        var id = repository.Create(new() { Name = "Выделение", Width = 200, Depth = 200 }).Project.Id;
+        var art = repository.ImportMarker(id, "npc");
+        ProjectDocument Now() => repository.Open(id).Project;
+        EditResponse Command(string type, IEnumerable<EditOperation> operations) => repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = id,
+            ExpectedRevision = Now().Revision, Type = type, Operations = [.. operations] });
+        var space = Now().Spaces[0].Id;
+        Command("editor.batch", Enumerable.Range(0, 50).Select(i => Op("object.place") with { Placement = new WorldPlacement { Id = $"object-{i:00}", AssetId = art.Id, SpaceId = space,
+            X = 10 + i * 3, Z = 10 + i % 5, Width = 1.1, Height = 1.3, Rotation = 0, Kind = "object", Locked = i is 3 or 7 } }));
+        var before = Now();
+        var chosen = before.Placements.Take(22).ToList();
+        var editable = GroupEdits.Editable(chosen);
+        check(editable.Count == 20, "fifty: two locked objects leave the set of 22");
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var moved = Command("editor.batch", editable.Select(p => Op("object.transform") with { Placement = GroupEdits.Apply(p, new("move", Dx: 5.25, Dz: -2.5)) }));
+        check(moved.Result.Accepted && moved.Snapshot.Project.Revision == before.Revision + 1, $"fifty: 20 objects moved by one command, one revision, {clock.ElapsedMilliseconds} ms");
+        var after = Now();
+        check(after.Placements.Select(p => p.Id).SequenceEqual(before.Placements.Select(p => p.Id)), "fifty: no ID lost or changed");
+        var inSet = editable.Select(p => p.Id).ToHashSet();
+        check(after.Placements.Where(p => inSet.Contains(p.Id)).All(p => before.Placements.First(o => o.Id == p.Id) is var o && p.X == o.X + 5.25 && p.Z == o.Z - 2.5 && p.Width == o.Width && p.Height == o.Height), "fifty: all 20 moved by the same distance, sizes intact");
+        check(after.Placements.Where(p => !inSet.Contains(p.Id)).All(p => before.Placements.First(o => o.Id == p.Id) == p), "fifty: locked and unselected objects are not touched");
+        Command("editor.undo", []);
+        check(Now().Placements.SequenceEqual(before.Placements), "fifty: one Undo restores all 20");
+        Command("editor.redo", []);
+        check(Now().Placements.SequenceEqual(after.Placements), "fifty: one Redo repeats exactly");
+
+        var copies = GroupEdits.Duplicates(chosen, 1, 1, () => "object-" + Guid.NewGuid().ToString("N"));
+        var withCopies = Command("editor.batch", copies.Select(p => Op("object.place") with { Placement = p }));
+        var ids = Now().Placements.Select(p => p.Id).ToList();
+        check(withCopies.Result.Accepted && ids.Count == 70 && ids.Distinct().Count() == 70, "fifty: copying the set is one command with new IDs");
+        Command("editor.undo", []);
+        check(Now().Placements.Count == 50, "fifty: one Undo removes all copies");
+        Command("editor.batch", editable.Select(p => Op("object.remove") with { PlacementId = p.Id }));
+        check(Now().Placements.Count == 30 && Now().Placements.Any(p => p.Id == "object-03"), "fifty: deleting the set leaves locked objects");
+        Command("editor.undo", []);
+        check(Now().Placements.Count == 50, "fifty: one Undo brings all back");
+        var selection = new SelectionModel(); selection.Replace(editable.Select(p => p.Id));
+        Command("editor.batch", [Op("object.remove") with { PlacementId = editable[0].Id }]);
+        selection.Retain(Now().Placements.Select(p => p.Id).ToHashSet());
+        check(selection.Count == 19 && !selection.Contains(editable[0].Id), "fifty: an object deleted by anyone leaves the selection");
+    }
+}

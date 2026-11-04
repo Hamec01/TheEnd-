@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
 using XColor = Microsoft.Xna.Framework.Color;
 using XPoint = Microsoft.Xna.Framework.Vector2;
 using XRectangle = Microsoft.Xna.Framework.Rectangle;
@@ -50,7 +51,24 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private XPoint? drag;
     private List<XPoint>? terrainDrag;
     private ObjectTransform? objectTransform;
-    private string? selectedObjectId;
+    private SelectionModel selection = new();
+    /// <summary>The session's selection. The map keeps no copy, so it cannot disagree with the panels.</summary>
+    public SelectionModel Selection
+    {
+        get => selection;
+        set { selection.Changed -= SelectionMoved; selection = value; selection.Changed += SelectionMoved; renderDirty = true; }
+    }
+    private void SelectionMoved() => renderDirty = true;
+    private string? selectedObjectId => selection.Primary;
+    private Dictionary<string, DrawSprite> spriteById = new(StringComparer.Ordinal);
+    private XPoint? marqueeStart, marqueeEnd;
+    private DrawSprite? marqueeClick; // Pressed on a ground tile: without a drag this click selects the tile.
+    private string? collapseTo; // Pressed on one object of a set: without a drag this click leaves only it.
+    private const long MkControl = 0x0008;
+    /// <summary>Diagnostics: a key press without the desktop's keyboard state.</summary>
+    public void PressKey(int key, bool ctrl, bool shift) => KeyPressed?.Invoke(key, ctrl, shift);
+    /// <summary>Diagnostics: Alt for the brush, since mouse messages do not carry it.</summary>
+    public bool AltHeldForChecks { get; set; }
     private string activeTool = "select";
     private string terrainMaterial = "grass";
     private double terrainRadius = 2;
@@ -67,8 +85,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     public event Action? PlacementCancelled;
     public event Action<string, string?>? SpritePreloadFinished;
     public event Action<IReadOnlyList<XPoint>, string, double>? StrokeCommitted;
-    public event Action<string>? ObjectSelected;
-    public event Action<string, double, double, double, double, double>? ObjectTransformed;
+    /// <summary>A finished gesture on the set: the change, the object under the handle, its exact size.</summary>
+    public event Action<GroupChange, string, double, double>? SelectionTransformed;
     public void SetTool(string tool, string material, double radius, double snap, double angleSnap)
     {
         if (tool is not ("select" or "terrain" or "place")) throw new InvalidDataException("Неизвестный инструмент карты.");
@@ -96,11 +114,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         renderDirty = true;
     }
     private bool pendingFrame;
-    public void SelectObject(string? id) { selectedObjectId = string.IsNullOrEmpty(id) ? null : id; renderDirty = true; }
     public void FocusObject(string id)
     {
         if (drawList?.Sprites.SingleOrDefault(sprite => sprite.Id == id) is not { } sprite || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
-        selectedObjectId = id;
         var fit = Math.Min(rect.Right / drawList.Width, rect.Bottom / drawList.Depth) * .94;
         var size = Math.Max(.01, Math.Max(sprite.Width, sprite.Height));
         zoom = Math.Clamp(180 / (fit * size), .1, 4096);
@@ -125,6 +141,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             textureSignatures[spec.Id] = signature;
         }
         drawList = list; renderDirty = true;
+        spriteById = list.Sprites.ToDictionary(s => s.Id, StringComparer.Ordinal);
         belowTerrain = [.. list.Sprites.Where(s => s.Layer < TheEnd.Runtime.Library.WorldLaw.GroundLayer)];
         ground = [.. list.Sprites.Where(s => s.Layer >= TheEnd.Runtime.Library.WorldLaw.GroundLayer && s.Layer < 0).OrderBy(s => TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height))];
         if (projectChanged) FrameContent();
@@ -278,10 +295,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         {
             if (oversizedTextures.Contains(sprite.TextureId))
             {
-                var fallbackTransform = objectTransform is { } oversizedTransform && oversizedTransform.Id == sprite.Id ? oversizedTransform : null;
-                var fallbackWidth = fallbackTransform?.Width ?? (float)sprite.Width; var fallbackHeight = fallbackTransform?.Height ?? (float)sprite.Height;
-                var fallbackPosition = fallbackTransform?.Position ?? new XPoint((float)sprite.X, (float)sprite.Z);
-                var fallbackRotation = fallbackTransform?.Rotation ?? sprite.Rotation;
+                var (fallbackPosition, fallbackWidth, fallbackHeight, fallbackRotation) = Live(sprite);
                 if (sprite.Kind == "object") fallbackPosition = LocalToWorld(new(((float)sprite.PivotX - .5f) * fallbackWidth, ((float)sprite.PivotY - .5f) * fallbackHeight), fallbackPosition, fallbackRotation);
                 batch!.Draw(whitePixel!, fallbackPosition, null, new XColor(190, 50, 70, 180), MathHelper.ToRadians((float)fallbackRotation),
                     new XPoint((float)sprite.PivotX, (float)sprite.PivotY), new XPoint(fallbackWidth, fallbackHeight), SpriteEffects.None, 0);
@@ -314,11 +328,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             }
             sourceX = cropped.Source.X; sourceY = cropped.Source.Y; w = cropped.Source.Width; h = cropped.Source.Height;
             pivotX = cropped.Pivot.X; pivotY = cropped.Pivot.Y;
-            var preview = objectTransform is { } changing && changing.Id == sprite.Id ? changing : null;
-            var width = preview?.Width ?? (float)sprite.Width; var height = preview?.Height ?? (float)sprite.Height;
-            var rotation = preview?.Rotation ?? sprite.Rotation;
+            var (position, width, height, rotation) = Live(sprite);
             var sx = width / w; var sy = height / h;
-            var position = preview?.Position ?? new XPoint((float)sprite.X, (float)sprite.Z);
             // Mirrored placements flip around their own pivot, so the object stays where it was put.
             var flip = sprite.FlipX == true;
             if (flip) pivotX = 1 - pivotX;
@@ -328,14 +339,43 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 new XPoint((float)(pivotX * w), (float)(pivotY * h)), new XPoint(sx, sy), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
     }
+    /// <summary>Where a sprite is right now: the same rule as the command that will be sent when the mouse is released.</summary>
+    private (XPoint Position, float Width, float Height, double Rotation) Live(DrawSprite sprite)
+    {
+        var position = new XPoint((float)sprite.X, (float)sprite.Z);
+        if (objectTransform is not { } drag || !drag.Group.Contains(sprite.Id)) return (position, (float)sprite.Width, (float)sprite.Height, sprite.Rotation);
+        if (drag.Id == sprite.Id) return (drag.Position, drag.Width, drag.Height, drag.Rotation);
+        switch (drag.Mode)
+        {
+            case "move": return (position + drag.Position - drag.StartPosition, (float)sprite.Width, (float)sprite.Height, sprite.Rotation);
+            case "scale":
+                var factor = drag.Width / drag.StartWidth;
+                return (drag.StartPosition + (position - drag.StartPosition) * factor, (float)sprite.Width * factor, (float)sprite.Height * factor, sprite.Rotation);
+            default:
+                var degrees = drag.Rotation - drag.StartRotation;
+                return (LocalToWorld(position - drag.StartPosition, drag.StartPosition, degrees), (float)sprite.Width, (float)sprite.Height, GroupEdits.NormalizeDegrees(sprite.Rotation + degrees));
+        }
+    }
     private void DrawSelectionHandles(float worldUnitsPerPixel)
     {
-        if (selectedObjectId is null || drawList?.Sprites.SingleOrDefault(s => s.Id == selectedObjectId) is not { } sprite) return;
-        var preview = objectTransform is { } changing && changing.Id == sprite.Id ? changing : null;
-        var position = preview?.Position ?? new XPoint((float)sprite.X, (float)sprite.Z);
-        var width = preview?.Width ?? (float)sprite.Width; var height = preview?.Height ?? (float)sprite.Height;
-        var rotation = preview?.Rotation ?? sprite.Rotation; var handle = Math.Max(worldUnitsPerPixel * 8, .05f);
-        var components = drawList.Placements.SingleOrDefault(item => item.Id == sprite.Id)?.Components;
+        // Every member gets a frame; only the primary object carries the handles.
+        foreach (var id in selection.Ids)
+        {
+            if (id == selectedObjectId || !spriteById.TryGetValue(id, out var member)) continue;
+            var (memberPosition, memberWidth, memberHeight, memberRotation) = Live(member);
+            var frame = SelectionCorners(PlacementPivot(member), memberPosition, memberWidth, memberHeight, memberRotation);
+            var memberColor = member.Locked is true ? new XColor(150, 150, 150) : new XColor(96, 165, 250);
+            for (var i = 0; i < 4; i++) DrawLine(frame[i], frame[(i + 1) % 4], Math.Max(worldUnitsPerPixel * 1.5f, .015f), memberColor);
+        }
+        if (marqueeStart is { } from && marqueeEnd is { } to)
+        {
+            var box = new[] { from, new XPoint(to.X, from.Y), to, new XPoint(from.X, to.Y) };
+            for (var i = 0; i < 4; i++) DrawLine(box[i], box[(i + 1) % 4], Math.Max(worldUnitsPerPixel * 1.5f, .015f), new XColor(255, 255, 255, 220));
+        }
+        if (selectedObjectId is null || !spriteById.TryGetValue(selectedObjectId, out var sprite)) return;
+        var (position, width, height, rotation) = Live(sprite);
+        var handle = Math.Max(worldUnitsPerPixel * 8, .05f);
+        var components = drawList?.Placements.SingleOrDefault(item => item.Id == sprite.Id)?.Components;
         if (!colliderMode) DrawComponentShapes(components, position, rotation, worldUnitsPerPixel, sprite.Kind, height, sprite.FlipX == true);
         var pivot = PlacementPivot(sprite);
         var corners = SelectionCorners(pivot, position, width, height, rotation);
@@ -398,9 +438,32 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         var pivot = PlacementPivot(sprite);
         return local.X >= -pivot.X * sprite.Width && local.X <= (1 - pivot.X) * sprite.Width && local.Y >= -pivot.Y * sprite.Height && local.Y <= (1 - pivot.Y) * sprite.Height;
     }
-    private static double NormalizeRotation(double value)
+    private static double NormalizeRotation(double value) => GroupEdits.NormalizeDegrees(value);
+    /// <summary>The unlocked part of the selection: what a gesture moves.</summary>
+    private HashSet<string> EditableIds() => [.. selection.Ids.Where(id => spriteById.TryGetValue(id, out var s) && s.Locked is not true)];
+    private ObjectTransform StartTransform(DrawSprite primary, string mode, XPoint offset, float startDistance, float startAngle)
     {
-        value %= 360; if (value > 180) value -= 360; if (value < -180) value += 360; return value;
+        var position = new XPoint((float)primary.X, (float)primary.Z);
+        return new(primary.Id, mode, offset, position, position, (float)primary.Width, (float)primary.Height, (float)primary.Width, (float)primary.Height,
+            primary.Rotation, primary.Rotation, startDistance, startAngle, EditableIds());
+    }
+    private void FinishMarquee(XPoint world, float worldUnitsPerPixel, bool add)
+    {
+        if (marqueeStart is not { } start) return;
+        var click = marqueeClick; marqueeStart = marqueeEnd = null; marqueeClick = null; ReleaseCapture(); renderDirty = true;
+        // A drag of a few pixels is a shaky click, not a rectangle.
+        if (XPoint.Distance(start, world) < worldUnitsPerPixel * 4)
+        {
+            if (click is not null) selection.Replace([click.Id], click.Id);
+            else
+            {
+                if (!add) selection.Clear();
+                Picked?.Invoke(world);
+            }
+            return;
+        }
+        var taken = GroupEdits.InRectangle(drawList!.Sprites, start.X, start.Y, world.X, world.Y);
+        if (add) selection.Add(taken); else selection.Replace(taken);
     }
     private void DrawStroke(IReadOnlyList<XPoint> points, double radius, XColor color)
     {
@@ -603,7 +666,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         }
         if (msg == 0x0204) // WM_RBUTTONDOWN: cancel placement without editing the world.
         {
-            activeTool = "select"; selectedObjectId = null; terrainDrag = null; objectTransform = null;
+            activeTool = "select"; selection.Clear(); terrainDrag = null; objectTransform = null; marqueeStart = marqueeEnd = null; marqueeClick = null; collapseTo = null;
             ReleaseCapture(); renderDirty = true; PlacementCancelled?.Invoke(); handled = true;
         }
         else if (msg == 0x0201)
@@ -612,43 +675,45 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (drawList is not null && GetClientRect(hwnd, out var rect))
             {
                 var world = XPoint.Transform(point, Matrix.Invert(Camera(rect.Right, rect.Bottom)));
-                if (world.X >= 0 && world.Y >= 0 && world.X <= drawList.Width && world.Y <= drawList.Depth)
+                var inside = world.X >= 0 && world.Y >= 0 && world.X <= drawList.Width && world.Y <= drawList.Depth;
+                if (activeTool == "terrain") { if (inside) { terrainDrag = [world]; SetCapture(hwnd); renderDirty = true; } }
+                else if (activeTool == "place") { if (inside) Picked?.Invoke(world); }
+                else
                 {
-                    if (activeTool == "terrain") { terrainDrag = [world]; SetCapture(hwnd); renderDirty = true; }
-                    else if (activeTool == "place") Picked?.Invoke(world);
+                    var worldUnitsPerPixel = (float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11));
+                    var ctrl = (wParam.ToInt64() & MkControl) != 0; // From the message itself: the state of Ctrl at the moment of this press.
+                    var selected = selectedObjectId is not null && spriteById.TryGetValue(selectedObjectId, out var primarySprite) ? primarySprite : null;
+                    if (selected is not null && selected.Locked is not true && !ctrl)
+                    {
+                        var position = new XPoint((float)selected.X, (float)selected.Z); var handle = Math.Max(worldUnitsPerPixel * 8, .05f);
+                        var handles = SelectionHandles(PlacementPivot(selected), position, (float)selected.Width, (float)selected.Height, selected.Rotation, handle * 3);
+                        if (gizmo == "scale" && XPoint.Distance(world, handles.Scale) <= handle * 1.6f)
+                        {
+                            objectTransform = StartTransform(selected, "scale", XPoint.Zero, Math.Max(.001f, XPoint.Distance(world, position)), 0);
+                            SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
+                        }
+                        if (gizmo == "rotate" && XPoint.Distance(world, handles.Rotate) <= handle * 1.6f)
+                        {
+                            objectTransform = StartTransform(selected, "rotate", XPoint.Zero, 0, MathF.Atan2(world.Y - position.Y, world.X - position.X));
+                            SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
+                        }
+                    }
+                    var hit = inside ? drawList.Sprites.Where(s => s.Id != "reference").Reverse().FirstOrDefault(s => Hit(s, world)) : null;
+                    if (hit is not null && ctrl) { selection.Toggle(hit.Id); }
+                    // Roads cover the map: a press on a tile that is not selected may start a rectangle, or else no rectangle could ever start there.
+                    else if (hit is null || (GroupEdits.IsGround(hit) && !selection.Contains(hit.Id)))
+                    {
+                        marqueeStart = marqueeEnd = world; marqueeClick = hit; SetCapture(hwnd); renderDirty = true;
+                    }
                     else
                     {
-                        var worldUnitsPerPixel = (float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11));
-                        var selected = selectedObjectId is null ? null : drawList.Sprites.SingleOrDefault(s => s.Id == selectedObjectId);
-                        if (selected is not null && selected.Locked is not true)
+                        if (!selection.Contains(hit.Id)) selection.Replace([hit.Id], hit.Id);
+                        else if (selection.Count > 1) collapseTo = hit.Id;
+                        if (hit.Locked is not true)
                         {
-                            var position = new XPoint((float)selected.X, (float)selected.Z); var handle = Math.Max(worldUnitsPerPixel * 8, .05f);
-                            var handles = SelectionHandles(PlacementPivot(selected), position, (float)selected.Width, (float)selected.Height, selected.Rotation, handle * 3);
-                            if (gizmo == "scale" && XPoint.Distance(world, handles.Scale) <= handle * 1.6f)
-                            {
-                                objectTransform = new(selected.Id, "scale", XPoint.Zero, position, position, (float)selected.Width, (float)selected.Height,
-                                    (float)selected.Width, (float)selected.Height, selected.Rotation, selected.Rotation, Math.Max(.001f, XPoint.Distance(world, position)), 0);
-                                SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
-                            }
-                            if (gizmo == "rotate" && XPoint.Distance(world, handles.Rotate) <= handle * 1.6f)
-                            {
-                                objectTransform = new(selected.Id, "rotate", XPoint.Zero, position, position, (float)selected.Width, (float)selected.Height,
-                                    (float)selected.Width, (float)selected.Height, selected.Rotation, selected.Rotation, 0, MathF.Atan2(world.Y - position.Y, world.X - position.X));
-                                SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
-                            }
-                        }
-                        var hit = drawList.Sprites.Where(s => s.Id != "reference").Reverse().FirstOrDefault(s => Hit(s, world));
-                        if (hit is null) { selectedObjectId = null; ObjectSelected?.Invoke(""); Picked?.Invoke(world); }
-                        else
-                        {
-                            selectedObjectId = hit.Id; ObjectSelected?.Invoke(hit.Id);
-                            if (hit.Locked is not true)
-                            {
-                                var position = new XPoint((float)hit.X, (float)hit.Z);
-                                objectTransform = new(hit.Id, "move", world - position, position, position, (float)hit.Width, (float)hit.Height,
-                                    (float)hit.Width, (float)hit.Height, hit.Rotation, hit.Rotation, 0, 0);
-                                SetCapture(hwnd); renderDirty = true;
-                            }
+                            var position = new XPoint((float)hit.X, (float)hit.Z);
+                            objectTransform = StartTransform(hit, "move", world - position, 0, 0);
+                            SetCapture(hwnd); renderDirty = true;
                         }
                     }
                 }
@@ -662,6 +727,17 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (stroke.Count < 4096 && XPoint.DistanceSquared(stroke[^1], world) >= Math.Pow(Math.Max(.05, terrainRadius * .15), 2)) stroke.Add(world);
             renderDirty = true; handled = true;
         }
+        else if (msg == 0x0200 && marqueeStart is not null && GetClientRect(hwnd, out var marqueeRect))
+        {
+            marqueeEnd = XPoint.Transform(point, Matrix.Invert(Camera(marqueeRect.Right, marqueeRect.Bottom)));
+            renderDirty = true; handled = true;
+        }
+        else if (msg == 0x0202 && marqueeStart is not null && drawList is not null && GetClientRect(hwnd, out var finishRect))
+        {
+            var camera = Camera(finishRect.Right, finishRect.Bottom);
+            FinishMarquee(XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)), (wParam.ToInt64() & MkControl) != 0);
+            handled = true;
+        }
         else if (msg == 0x0200 && objectTransform is { } changing && drawList is not null && GetClientRect(hwnd, out var objectRect))
         {
             var world = XPoint.Transform(point, Matrix.Invert(Camera(objectRect.Right, objectRect.Bottom)));
@@ -669,8 +745,10 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             {
                 world -= changing.Offset;
                 if (objectSnap > 0) { world.X = (float)(Math.Round(world.X / objectSnap) * objectSnap); world.Y = (float)(Math.Round(world.Y / objectSnap) * objectSnap); }
-                world.X = Math.Clamp(world.X, 0, (float)drawList.Width); world.Y = Math.Clamp(world.Y, 0, (float)drawList.Depth);
-                objectTransform = changing with { Position = world };
+                // The set stops at the edge as a whole, so the distances inside it stay exact.
+                var points = changing.Group.Select(id => spriteById.TryGetValue(id, out var s) ? (s.X, s.Z) : (changing.StartPosition.X, changing.StartPosition.Y)).ToList();
+                var (dx, dz) = GroupEdits.ClampMove(points, drawList.Width, drawList.Depth, world.X - changing.StartPosition.X, world.Y - changing.StartPosition.Y);
+                objectTransform = changing with { Position = changing.StartPosition + new XPoint((float)dx, (float)dz) };
             }
             else if (changing.Mode == "scale")
             {
@@ -694,10 +772,24 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         }
         else if (msg == 0x0202 && objectTransform is { } changed)
         {
-            objectTransform = null; ReleaseCapture();
-            if (XPoint.DistanceSquared(changed.StartPosition, changed.Position) > .000001f || Math.Abs(changed.StartWidth - changed.Width) > .000001f ||
-                Math.Abs(changed.StartHeight - changed.Height) > .000001f || Math.Abs(changed.StartRotation - changed.Rotation) > .000001)
-                ObjectTransformed?.Invoke(changed.Id, changed.Position.X, changed.Position.Y, changed.Width, changed.Height, changed.Rotation);
+            // Releasing the capture sends its own message at once, and that one clears the gesture: keep what is needed first.
+            var clickedMember = collapseTo; objectTransform = null; ReleaseCapture(); renderDirty = true;
+            var moved = XPoint.DistanceSquared(changed.StartPosition, changed.Position) > .000001f || Math.Abs(changed.StartWidth - changed.Width) > .000001f ||
+                Math.Abs(changed.StartHeight - changed.Height) > .000001f || Math.Abs(changed.StartRotation - changed.Rotation) > .000001;
+            if (moved)
+            {
+                var pivot = spriteById.TryGetValue(changed.Id, out var primary) ? primary : null;
+                var (pivotX, pivotZ) = (pivot?.X ?? changed.StartPosition.X, pivot?.Z ?? changed.StartPosition.Y);
+                GroupChange change = changed.Mode switch
+                {
+                    "move" => new("move", Dx: changed.Position.X - changed.StartPosition.X, Dz: changed.Position.Y - changed.StartPosition.Y),
+                    "scale" => new("scale", Factor: changed.Width / changed.StartWidth, PivotX: pivotX, PivotZ: pivotZ),
+                    _ => new("rotate", Degrees: changed.Rotation - changed.StartRotation, PivotX: pivotX, PivotZ: pivotZ)
+                };
+                SelectionTransformed?.Invoke(change, changed.Id, changed.Width, changed.Height);
+            }
+            else if (clickedMember is { } only && (wParam.ToInt64() & MkControl) == 0) selection.Replace([only], only); // A click on a member without a drag leaves only it.
+            collapseTo = null;
             handled = true;
         }
         else if (msg == 0x0207) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; }
@@ -710,7 +802,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             ZoomAt(new(wheelPoint.X, wheelPoint.Y), Math.Pow(1.12, (short)(wParam.ToInt64() >> 16) / 120.0), wheelRect.Right, wheelRect.Bottom);
             handled = true;
         }
-        else if (msg == 0x0215) { terrainDrag = null; objectTransform = null; drag = null; }
+        else if (msg == 0x0215) { terrainDrag = null; objectTransform = null; drag = null; marqueeStart = marqueeEnd = null; marqueeClick = null; collapseTo = null; renderDirty = true; }
         return base.WndProc(hwnd, msg, wParam, lParam, ref handled);
     }
     private void WriteReport()
@@ -730,6 +822,6 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     [DllImport("user32.dll")] private static extern IntPtr SetCapture(IntPtr hwnd);
     [DllImport("user32.dll")] private static extern bool ReleaseCapture();
     private sealed record ObjectTransform(string Id, string Mode, XPoint Offset, XPoint Position, XPoint StartPosition, float Width, float Height,
-        float StartWidth, float StartHeight, double Rotation, double StartRotation, float StartDistance, float StartAngle);
+        float StartWidth, float StartHeight, double Rotation, double StartRotation, float StartDistance, float StartAngle, IReadOnlySet<string> Group);
     private sealed record AtlasFrame(XRectangle Source, XPoint Pivot);
 }

@@ -146,6 +146,7 @@ public sealed class InspectorPanel : ContentControl
             stack.Children.Add(Ui.Label("Кликните объект на карте или в панели «Сцена».", true));
             return;
         }
+        if (session.Selection.Count > 1) { BuildForSet(stack); return; }
         var prefab = p.PrefabId is null ? null : project.Prefabs.FirstOrDefault(x => x.Id == p.PrefabId);
         var resolved = ProjectPresentation.ResolveComponents(p, prefab);
         stack.Children.Add(Ui.Title(p.Name ?? p.Id));
@@ -226,6 +227,17 @@ public sealed class InspectorPanel : ContentControl
             Ui.Button("Дублировать (Ctrl+D)", session.DuplicateSelected),
             Ui.Button("Удалить (Del)", session.DeleteSelected)));
     }
+    /// <summary>Several objects: what holds for all of them. Fields of one object would be a lie here.</summary>
+    private void BuildForSet(StackPanel stack)
+    {
+        var selected = session.SelectedPlacements; var locked = selected.Count(p => p.Locked == true);
+        stack.Children.Add(Ui.Title($"Выделено: {selected.Count}"));
+        stack.Children.Add(Ui.Label(locked > 0 ? $"Из них заблокировано: {locked}. Групповые действия их не затрагивают." : "Двигайте на карте за любой объект, ручки у основного.", true, 11));
+        foreach (var kinds in selected.GroupBy(p => p.Name ?? p.Kind ?? "объект").OrderByDescending(g => g.Count()).Take(12))
+            stack.Children.Add(Ui.Label($"{kinds.Key} · {kinds.Count()}", true, 11));
+        stack.Children.Add(Ui.Row(Ui.Button("Заблокировать все", () => session.SetSelectionLocked(true)), Ui.Button("Разблокировать все", () => session.SetSelectionLocked(false))));
+        stack.Children.Add(Ui.Row(Ui.Button("Дублировать (Ctrl+D)", session.DuplicateSelected), Ui.Button("Удалить (Del)", session.DeleteSelected)));
+    }
     private static LibraryEntry? LawEntry(ProjectDocument project, WorldPlacement placement, PrefabComponents components) =>
         LawLookup?.Invoke(project, placement, components);
     /// <summary>Set by the shell: finds the library entry behind a placement (Composer import or library prefab).</summary>
@@ -245,7 +257,7 @@ public sealed class InspectorPanel : ContentControl
 public sealed class ScenePanel : DockPanel
 {
     private readonly EditorSession session;
-    private readonly ListBox list = new() { BorderThickness = new Thickness(0) };
+    private readonly ListBox list = new() { BorderThickness = new Thickness(0), SelectionMode = SelectionMode.Extended };
     private readonly TextBox search = new() { Margin = new Thickness(6) };
     private readonly TextBlock count = Ui.Label("", true, 11);
     private bool updating;
@@ -253,13 +265,31 @@ public sealed class ScenePanel : DockPanel
     public ScenePanel(EditorSession session)
     {
         this.session = session; Background = Ui.Background;
+        System.Windows.Automation.AutomationProperties.SetName(list, "Сцена: список");
         var top = new StackPanel(); top.Children.Add(search); count.Margin = new Thickness(8, 0, 8, 4); top.Children.Add(count);
         SetDock(top, Dock.Top); Children.Add(top); Children.Add(list);
         search.TextChanged += (_, _) => Fill();
         session.ProjectChanged += Fill;
-        session.SelectionChanged += () => { updating = true; list.SelectedItem = list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == session.SelectedId); list.ScrollIntoView(list.SelectedItem ?? list); updating = false; };
-        list.SelectionChanged += (_, _) => { if (!updating && list.SelectedItem is ListBoxItem item) { session.Select((string)item.Tag); FocusRequested?.Invoke((string)item.Tag); } };
+        session.SelectionChanged += ShowSelection;
+        list.SelectionChanged += (_, e) =>
+        {
+            if (updating) return;
+            var chosen = list.SelectedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).ToList();
+            // Objects hidden by the search stay selected: filtering the list is not deselecting.
+            var hidden = session.Selection.Ids.Where(id => list.Items.Cast<ListBoxItem>().All(i => (string)i.Tag != id));
+            var added = e.AddedItems.Cast<ListBoxItem>().Select(i => (string)i.Tag).LastOrDefault();
+            session.Selection.Replace(hidden.Concat(chosen), added ?? session.Selection.Primary);
+            if (chosen.Count == 1) FocusRequested?.Invoke(chosen[0]);
+        };
         Fill();
+    }
+    private void ShowSelection()
+    {
+        if (updating) return;
+        updating = true;
+        foreach (ListBoxItem item in list.Items) item.IsSelected = session.Selection.Contains((string)item.Tag);
+        if (list.Items.Cast<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == session.SelectedId) is { } main) list.ScrollIntoView(main);
+        updating = false;
     }
     private void Fill()
     {
@@ -270,9 +300,9 @@ public sealed class ScenePanel : DockPanel
         {
             var label = $"{(p.Kind == "npc" ? "👤" : p.Kind == "spawn" ? "⚑" : "▫")} {p.Name ?? p.Id}{(p.Visible == false ? " (скрыт)" : "")}{(p.Locked == true ? " 🔒" : "")}";
             if (needle.Length > 0 && !label.ToLowerInvariant().Contains(needle)) continue;
-            list.Items.Add(new ListBoxItem { Content = label, Tag = p.Id, Foreground = Ui.Text, IsSelected = p.Id == session.SelectedId });
+            list.Items.Add(new ListBoxItem { Content = label, Tag = p.Id, Foreground = Ui.Text, IsSelected = session.Selection.Contains(p.Id) });
         }
-        count.Text = $"Объектов: {placements.Count} · показано {list.Items.Count}. Поиск по имени.";
+        count.Text = $"Объектов: {placements.Count} · показано {list.Items.Count}. Поиск по имени. Ctrl и Shift — несколько.";
         updating = false;
     }
 }

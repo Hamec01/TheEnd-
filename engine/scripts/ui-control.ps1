@@ -1,6 +1,6 @@
 # Finds a control of the editor by process id through UI Automation; never touches the mouse, keyboard or other windows.
 # Usage: ui-control.ps1 -EditorPid <id> -Name <part of the text> -Do invoke|enabled|exists, or -Do set|select -Value <text> for a field or a list
-param([Parameter(Mandatory)][int]$EditorPid, [Parameter(Mandatory)][string]$Name, [ValidateSet('invoke', 'enabled', 'exists', 'set', 'get', 'select', 'focus')][string]$Do = 'invoke', [string]$Value)
+param([Parameter(Mandatory)][int]$EditorPid, [Parameter(Mandatory)][string]$Name, [ValidateSet('invoke', 'enabled', 'exists', 'set', 'get', 'select', 'add', 'focus')][string]$Do = 'invoke', [string]$Value)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $auto = [Windows.Automation.AutomationElement]
@@ -13,9 +13,9 @@ function Find-Control($type) {
     foreach ($item in $window.FindAll($tree::Descendants, $byType)) { if ($item.Current.Name -like "*$Name*") { return $item } }
     return $null
 }
-$kind = switch ($Do) { 'set' { [Windows.Automation.ControlType]::Edit } 'get' { [Windows.Automation.ControlType]::Edit } 'focus' { [Windows.Automation.ControlType]::Edit } 'select' { $null } default { [Windows.Automation.ControlType]::Button } }
+$kind = switch ($Do) { 'set' { [Windows.Automation.ControlType]::Edit } 'get' { [Windows.Automation.ControlType]::Edit } 'focus' { [Windows.Automation.ControlType]::Edit } 'select' { $null } 'add' { $null } default { [Windows.Automation.ControlType]::Button } }
 function Find-Target {
-    if ($Do -ne 'select') { return Find-Control $kind }
+    if ($Do -notin 'select', 'add') { return Find-Control $kind }
     $found = Find-Control ([Windows.Automation.ControlType]::ComboBox)
     if ($found) { return $found }
     return Find-Control ([Windows.Automation.ControlType]::List)
@@ -37,7 +37,7 @@ if ($Do -eq 'enabled') { Write-Output $button.Current.IsEnabled.ToString().ToLow
 if ($Do -eq 'exists') { Write-Output 'true'; exit 0 }
 if ($Do -eq 'get') { [Console]::OutputEncoding = [Text.Encoding]::UTF8; Write-Output $button.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).Current.Value; exit 0 }
 if ($Do -eq 'set') { $button.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($Value); Write-Output 'ok'; exit 0 }
-if ($Do -eq 'select') {
+if ($Do -in 'select', 'add') {
     $expand = $null
     if ($button.TryGetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern, [ref]$expand)) { $expand.Expand(); Start-Sleep -Milliseconds 300 }
     $byItem = New-Object Windows.Automation.PropertyCondition($auto::ControlTypeProperty, [Windows.Automation.ControlType]::ListItem)
@@ -47,7 +47,8 @@ if ($Do -eq 'select') {
         if ($expand -and $expand.Current.ExpandCollapseState -eq 'Collapsed') { $expand.Expand(); Start-Sleep -Milliseconds 150 }
         foreach ($item in $button.FindAll($tree::Descendants, $byItem)) {
             if ($item.Current.Name -like "*$Value*") {
-                $item.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                $pick = $item.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern)
+                if ($Do -eq 'add') { $pick.AddToSelection() } else { $pick.Select() }
                 if ($expand) { $expand.Collapse() }
                 Write-Output 'ok'; exit 0
             }

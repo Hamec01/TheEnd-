@@ -18,17 +18,20 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public SpriteStills Stills { get; } = stills;
     public ProjectSnapshot? Snapshot { get; private set; }
     public ProjectDocument? Project => Snapshot?.Project;
-    public string? SelectedId { get; private set; }
+    /// <summary>One selection for the map, the Scene panel and the Inspector.</summary>
+    public SelectionModel Selection { get; } = new();
+    public string? SelectedId => Selection.Primary;
     public WorldPlacement? Selected => Project?.Placements.FirstOrDefault(p => p.Id == SelectedId);
+    public List<WorldPlacement> SelectedPlacements => Project is { } project ? [.. project.Placements.Where(p => Selection.Contains(p.Id))] : [];
     public string? PlaySessionId { get; set; }
     public event Action? ProjectChanged;
-    public event Action? SelectionChanged;
+    public event Action? SelectionChanged { add => Selection.Changed += value; remove => Selection.Changed -= value; }
     public event Action<string>? Status;
     public event Action<IReadOnlyList<BrushItem>?>? BrushChanged;
     public BrushSettings BrushSettings { get; private set; } = LoadBrushSettings();
     public IReadOnlyList<BrushItem>? Brush { get; private set; }
 
-    private static readonly string SettingsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-settings.json");
+    private static readonly string SettingsPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-settings.json");
     private sealed record Settings(string? LastProject, BrushSettings Brush);
     private static Settings ReadSettings()
     {
@@ -53,7 +56,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     }
     public void Open(string id)
     {
-        Show(Repository.Open(id)); SelectedId = null; SelectionChanged?.Invoke();
+        Show(Repository.Open(id)); Selection.Clear();
         if (Repository.LostHistorySnapshots(id) is > 0 and var lost) Say($"Проект открыт. Часть истории Undo не прочитана (снимков: {lost}), отменить можно меньше шагов.");
     }
     public void CreateProject(string name, double width, double depth) { Show(Repository.Create(new() { Name = name, Width = width, Depth = depth })); }
@@ -64,7 +67,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var changedProject = Snapshot?.Project.Id != snapshot.Project.Id;
         Snapshot = snapshot;
         if (changedProject) { WriteSettings(); SetBrush(null); }
-        if (SelectedId is not null && snapshot.Project.Placements.All(p => p.Id != SelectedId)) { SelectedId = null; SelectionChanged?.Invoke(); }
+        Selection.Retain(snapshot.Project.Placements.Select(p => p.Id).ToHashSet(StringComparer.Ordinal));
         ProjectChanged?.Invoke();
     }
 
@@ -100,12 +103,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     }
     public void Save() { if (PlayGuard()) return; if (Project is { } p) { Show(Repository.Save(p.Id, p.Revision)); Say("Проект сохранён."); } }
 
-    public void Select(string? id)
-    {
-        id = string.IsNullOrEmpty(id) ? null : id;
-        if (SelectedId == id) return;
-        SelectedId = id; SelectionChanged?.Invoke();
-    }
+    public void Select(string? id) { if (string.IsNullOrEmpty(id)) Selection.Clear(); else Selection.Replace([id], id); }
 
     public string? SelectedZoneId { get; private set; }
     public event Action? ZoneSelectionChanged;
@@ -175,16 +173,56 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         }
         catch (Exception e) when (e is IOException or InvalidDataException) { Say(e.Message); }
     }
+    private static string Objects(int count) => count % 10 == 1 && count % 100 != 11 ? $"{count} объект" : count % 10 is >= 2 and <= 4 && count % 100 is < 12 or > 14 ? $"{count} объекта" : $"{count} объектов";
+    /// <summary>The set without locked objects; says so when that leaves nothing to do.</summary>
+    private List<WorldPlacement> EditableSelection()
+    {
+        var selected = SelectedPlacements; var editable = GroupEdits.Editable(selected);
+        if (selected.Count > 0 && editable.Count == 0) Say("Выделенное заблокировано.");
+        return editable;
+    }
     public void DeleteSelected()
     {
-        if (Selected is not { } s) return;
-        if (Apply([Op("object.remove") with { PlacementId = s.Id }], $"Удалено: {s.Name ?? s.Id}.")) Select(null);
+        var editable = EditableSelection();
+        if (editable.Count == 0) return;
+        Apply([.. editable.Select(p => Op("object.remove") with { PlacementId = p.Id })], editable.Count == 1 ? $"Удалено: {editable[0].Name ?? editable[0].Id}." : $"Удалено: {Objects(editable.Count)}.");
     }
     public void DuplicateSelected()
     {
-        if (Selected is not { } s) return;
-        var copy = s with { Id = "object-" + Guid.NewGuid().ToString("N"), X = s.X + Math.Max(.5, s.Width * .3), Z = s.Z + .5, Locked = false };
-        if (Apply([Op("object.place") with { Placement = copy }], "Дубликат создан.")) Select(copy.Id);
+        var source = EditableSelection();
+        if (source.Count == 0) return;
+        var main = source.FirstOrDefault(p => p.Id == SelectedId) ?? source[0];
+        var copies = GroupEdits.Duplicates(source, Math.Max(.5, main.Width * .3), .5, () => "object-" + Guid.NewGuid().ToString("N"));
+        if (copies.Count == 0) { Say("Точка появления героя одна, её не копируют."); return; }
+        if (Apply([.. copies.Select(p => Op("object.place") with { Placement = p })], copies.Count == 1 ? "Дубликат создан." : $"Создано копий: {copies.Count}."))
+            Selection.Replace(copies.Select(p => p.Id));
+    }
+    /// <summary>A gesture on the map becomes one command for the whole set: one Undo.</summary>
+    public void TransformSelection(GroupChange change, string? primaryId = null, double? primaryWidth = null, double? primaryHeight = null)
+    {
+        var editable = EditableSelection();
+        if (editable.Count == 0) return;
+        // The map computes in single precision; the edge of the world is checked again on the exact coordinates.
+        if (change.Mode == "move" && Project is { } world)
+        {
+            var (dx, dz) = GroupEdits.ClampMove([.. editable.Select(p => (p.X, p.Z))], world.Spaces[0].Width, world.Spaces[0].Depth, change.Dx, change.Dz);
+            change = change with { Dx = dx, Dz = dz };
+        }
+        var label = change.Mode switch { "scale" => "Масштаб", "rotate" => "Поворот", _ => "Перемещено" };
+        var operations = editable.Select(p =>
+        {
+            var next = GroupEdits.Apply(p, change);
+            // A snapped size of the object under the handle is exact, not a product.
+            if (p.Id == primaryId && primaryWidth is { } width && primaryHeight is { } height) next = next with { Width = width, Height = height };
+            return Op("object.transform") with { Placement = next };
+        }).ToList();
+        Apply(operations, editable.Count > 1 ? $"{label}: {Objects(editable.Count)}." : null);
+    }
+    /// <summary>The same flag for the whole set, one Undo.</summary>
+    public void SetSelectionLocked(bool locked)
+    {
+        var changing = SelectedPlacements.Where(p => (p.Locked == true) != locked).ToList();
+        if (changing.Count > 0) Apply([.. changing.Select(p => Op("object.transform") with { Placement = p with { Locked = locked } })], $"{(locked ? "Заблокировано" : "Разблокировано")}: {Objects(changing.Count)}.");
     }
     public void UpdatePlacement(WorldPlacement placement, string? done = null) => Apply([Op("object.transform") with { Placement = placement }], done);
 }

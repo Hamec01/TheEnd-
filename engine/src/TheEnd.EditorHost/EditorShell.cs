@@ -37,8 +37,21 @@ public sealed class EditorShell : Window
     private readonly DispatcherTimer external = new() { Interval = TimeSpan.FromMilliseconds(400) };
     private readonly string webRoot;
     private WebView2? contentWeb;
-    private static readonly string LayoutPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-layout-v1.xml");
+    private static readonly string LayoutPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-layout-v1.xml");
 
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    /// <summary>Checks run while the author works: their window goes behind everything and takes no focus. It keeps drawing, and the real mouse never reaches it.</summary>
+    private void StayBehindIfAsked()
+    {
+        if (Environment.GetEnvironmentVariable("THEEND_QUIET_WINDOW") != "1") return;
+        // A maximized window cannot be shown without activating it, so this one is simply as large as the screen.
+        ShowActivated = false; WindowState = WindowState.Normal; WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = SystemParameters.WorkArea.Left; Top = SystemParameters.WorkArea.Top; Width = SystemParameters.WorkArea.Width; Height = SystemParameters.WorkArea.Height;
+        void Behind() => SetWindowPos(new System.Windows.Interop.WindowInteropHelper(this).Handle, new IntPtr(1), 0, 0, 0, 0, 0x0002 | 0x0001 | 0x0010); // HWND_BOTTOM, SWP_NOSIZE, SWP_NOMOVE, SWP_NOACTIVATE
+        SourceInitialized += (_, _) => Behind();
+        Loaded += (_, _) => Behind();
+        ContentRendered += (_, _) => Behind();
+    }
     public EditorShell(EditorSession session, SpriteStills stills, string webRoot, string? report)
     {
         this.session = session; this.webRoot = webRoot;
@@ -77,7 +90,7 @@ public sealed class EditorShell : Window
         session.ProjectChanged += () => Viewport.SetZones(session.Project?.Zones ?? []);
         session.ZoneSelectionChanged += () => Viewport.SelectZone(session.SelectedZoneId);
         session.FocusRequested += FocusTarget;
-        session.SelectionChanged += () => Viewport.SelectObject(session.SelectedId);
+        Viewport.Selection = session.Selection;
         session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush?.Any(item => item.DefinitionId is null && item.Kind != "spawn") == true) Show("brush", activate: false); }; // Placing a character keeps its form in view.
         WireViewport();
         InputBindings.Add(new KeyBinding(new Command(session.Undo), Key.Z, ModifierKeys.Control));
@@ -91,6 +104,7 @@ public sealed class EditorShell : Window
             try { session.OpenLastOrFirst(); } catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Проект не открыт: " + e.Message; }
             await StartContentWeb();
         };
+        StayBehindIfAsked();
         Closing += (_, _) => { LeavePlayView(); SaveLayout(); }; // Hidden panels must not be remembered as the author's layout.
         PreviewKeyDown += (_, e) =>
         {
@@ -320,6 +334,10 @@ public sealed class EditorShell : Window
         if (placement is null) { status.Text = type is "collect" or "deliver" or "useItem" ? "Это предмет — его нет на карте как объекта." : "Цель не поставлена на карту."; return; }
         session.Select(placement.Id); Viewport.FocusObject(placement.Id);
     }
+    /// <summary>Diagnostics: the same handler a key on the map reaches, with modifiers that do not depend on the desktop's keyboard.</summary>
+    public void PressKey(int key, bool ctrl, bool shift) => Viewport.PressKey(key, ctrl, shift);
+    /// <summary>Diagnostics: what is selected, as the model holds it.</summary>
+    public object SelectionState => new { ids = session.Selection.Ids, primary = session.Selection.Primary, gizmo = Viewport.Gizmo };
     private void SetColliderMode(bool on)
     {
         Viewport.ColliderMode = on; if (colliderButton is not null) colliderButton.IsChecked = on;
@@ -334,14 +352,13 @@ public sealed class EditorShell : Window
     }
     private void ShowHotkeys() => MessageBox.Show(this, string.Join(Environment.NewLine,
         "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать много · ПКМ / Esc — снять кисть",
-        "  W / E / R — двигать / вращать / масштаб · Q — выбор (снять кисть) · C — правка коллизии · Z — зоны (Enter замыкает многоугольник)", "  Del — удалить · Ctrl+D — дублировать · F — к выбранному",
+        "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  W / E / R — двигать / вращать / масштаб · Q — выбор (снять кисть) · C — правка коллизии · Z — зоны (Enter замыкает многоугольник)", "  Del — удалить · Ctrl+D — дублировать · F — к выбранному",
         "  Ctrl+Z / Ctrl+Y — отменить / повторить · Ctrl+S — сохранить", "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
         "Игра (F5 / Shift+F5, Esc — выйти, Tab — панель игры)", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп"), "Горячие клавиши", MessageBoxButton.OK);
 
     // ---------- Viewport ----------
     private void WireViewport()
     {
-        Viewport.ObjectSelected += id => session.Select(id);
         Viewport.Picked += p => status.Text = $"X={p.X:0.00}  Z={p.Y:0.00}";
         Viewport.PlayMessage += text => Dispatcher.BeginInvoke(() => ShowPlayEvent("message", text)); // The status bar is hidden in the game.
         // Never from inside the map's frame callback: opening a window there stops the frames.
@@ -358,10 +375,9 @@ public sealed class EditorShell : Window
             session.Apply([EditorSession.Op("terrain.paint") with { TerrainStroke = new TerrainStroke { Id = "terrain-" + Guid.NewGuid().ToString("N"), SpaceId = p.Spaces[0].Id,
                 Material = material, Radius = radius, Points = points.Select(x => new WorldPoint { X = x.X, Z = x.Y }).ToList() } }], "Мазок поверхности сохранён.");
         };
-        Viewport.ObjectTransformed += (id, x, z, width, height, rotation) =>
+        Viewport.SelectionTransformed += (change, primary, width, height) =>
         {
-            if (session.Project?.Placements.FirstOrDefault(p => p.Id == id) is { } placement)
-                session.UpdatePlacement(placement with { X = x, Z = z, Width = width, Height = height, Rotation = rotation });
+            if (change.Mode == "scale") session.TransformSelection(change, primary, width, height); else session.TransformSelection(change);
         };
         Viewport.ColliderEdited += (id, physics) =>
         {

@@ -23,6 +23,8 @@ foreach ($name in $settings) { $file = Join-Path $userData $name; if (Test-Path 
 
 $env:THEEND_PROJECTS_ROOT = $projects
 $env:DOTNET_ROOT = $dotnetRoot
+$env:THEEND_QUIET_WINDOW = '1' # The window stays behind the author's programs.
+$env:THEEND_SETTINGS_ROOT = Join-Path $work 'editor-settings' # The author's layout and settings are not touched at all.
 $code = 0
 try {
     foreach ($phase in 'author', 'reopen', 'load') {

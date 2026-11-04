@@ -28,6 +28,8 @@ try {
     $result.store = ($json -join "`n") | ConvertFrom-Json
 
     $env:THEEND_PROJECTS_ROOT = $live; $env:DOTNET_ROOT = $dotnetRoot
+    $env:THEEND_QUIET_WINDOW = '1' # The window stays behind the author's programs.
+    $env:THEEND_SETTINGS_ROOT = Join-Path $work 'editor-settings'
     $exe = Join-Path $engine 'src/TheEnd.EditorHost/bin/Debug/net10.0-windows/TheEnd.EditorHost.exe'
     $web = Join-Path (Split-Path $engine) 'apps/frontend/dist'
     $started = Get-Date

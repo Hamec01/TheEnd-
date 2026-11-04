@@ -69,6 +69,9 @@ public static class Program
         var window = new EditorShell(session, stills, webRoot, Value(args, "--report"));
         server.MapGet("/api/host/metrics", () => window.Viewport.Metrics);
         server.MapGet("/api/host/startup", () => window.StartupStatus);
+        server.MapGet("/api/host/selection", () => window.Dispatcher.Invoke(() => window.SelectionState));
+        server.MapPost("/api/host/key", (int key, bool ctrl, bool shift) => { window.Dispatcher.Invoke(() => window.PressKey(key, ctrl, shift)); return Microsoft.AspNetCore.Http.Results.Ok(); });
+        server.MapPost("/api/host/alt", (bool held) => { window.Viewport.AltHeldForChecks = held; return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapGet("/api/host/screenshot", async () => Microsoft.AspNetCore.Http.Results.File(await window.Dispatcher.InvokeAsync(window.Viewport.CaptureAsync).Task.Unwrap(), "image/png"));
         server.MapPost("/api/host/brush", async (string entryId) => await window.Dispatcher.InvokeAsync(() => window.BrushFromLibrary(entryId)).Task.Unwrap() ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
         server.MapPost("/api/host/redraw", (int frames) => { window.Viewport.RequestFrames(frames); return Microsoft.AspNetCore.Http.Results.Ok(); });

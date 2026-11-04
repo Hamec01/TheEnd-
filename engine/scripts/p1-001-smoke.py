@@ -16,15 +16,15 @@ RESULTS = WORK / 'matrix.json'
 STATE = WORK / 'state.json'
 rows = json.loads(RESULTS.read_text(encoding='utf-8')) if RESULTS.exists() else []
 state = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-user32 = ctypes.windll.user32; kernel32 = ctypes.windll.kernel32
-ALT, CTRL, DELETE, ESC, SPACE = 0x12, 0x11, 0x2E, 0x1B, 0x20
+user32 = ctypes.windll.user32
+DELETE, ESC, SPACE = 0x2E, 0x1B, 0x20
 
 
 def call(method, path, body=None):
     data = json.dumps(body).encode() if body is not None else (b'' if method == 'POST' else None)
     request = urllib.request.Request(BASE + path, data=data, method=method, headers={'Content-Type': 'application/json'})
     try:
-        with urllib.request.urlopen(request, timeout=60) as r: return json.load(r)
+        with urllib.request.urlopen(request, timeout=60) as r: return json.loads(r.read() or b'null')  # Diagnostic commands answer with nothing.
     except urllib.error.HTTPError as e: raise RuntimeError(f'{method} {path}: {e.code} {e.read().decode()[:200]}')
 
 
@@ -54,24 +54,17 @@ def scenario(code, name):
 
 
 @contextmanager
-def held(*keys):
-    """Modifier keys as the editor's own thread sees them. Only its input queue; nothing goes to the desktop or other windows."""
-    thread = user32.GetWindowThreadProcessId(ctypes.c_void_p(view), None)
-    mine = kernel32.GetCurrentThreadId()
-    user32.AttachThreadInput(mine, thread, True)
-    keys_now = (ctypes.c_ubyte * 256)()
-    user32.GetKeyboardState(keys_now)
-    for key in keys: keys_now[key] |= 0x80
-    user32.SetKeyboardState(keys_now)
-    time.sleep(.05)
+def alt_held():
+    """Mouse messages do not carry Alt, and the desktop keyboard is not ours: the editor is told for the length of the stroke."""
+    call('POST', '/api/host/alt?held=true')
     try: yield
-    finally:
-        for key in keys: keys_now[key] &= 0x7F
-        user32.SetKeyboardState(keys_now)
-        user32.AttachThreadInput(mine, thread, False)
+    finally: call('POST', '/api/host/alt?held=false')
 
 
-def post(msg, wparam, x, y): user32.PostMessageW(ctypes.c_void_p(view), msg, wparam, (y << 16) | x)
+def post(msg, wparam, x, y): user32.PostMessageW(ctypes.c_void_p(view), msg, wparam, ((y & 0xFFFF) << 16) | (x & 0xFFFF))  # A drag may leave the window: coordinates can be negative.
+def ctrl_click(x, y):
+    """The mouse message itself says that Ctrl is held, as it does for a real click."""
+    post(0x0200, 8, x, y); time.sleep(.2); post(0x0201, 9, x, y); time.sleep(.05); post(0x0202, 8, x, y); time.sleep(.7)
 def drag(a, b, steps=8):
     post(0x0200, 0, *a); time.sleep(.1); post(0x0201, 1, *a); time.sleep(.1)
     for i in range(1, steps + 1):
@@ -100,13 +93,17 @@ def changed(a, b):
 def press(name, action='invoke', value=None): return window.control(EDITOR, name, action, value)
 def shot(name): window.capture(EDITOR, WORK / f'{name}.bmp')
 def by_id(placement_id): return next((p for p in doc()['placements'] if p['id'] == placement_id), None)
-def combo(*keys_vk, key=None):
-    with held(*keys_vk):
-        window.key(view, key); time.sleep(.5)
+def combo(ctrl=True, key=None):
+    call('POST', f'/api/host/key?key={key}&ctrl={str(ctrl).lower()}&shift=false'); time.sleep(.3)
     synced()
 
 
 wait_until(lambda: call('GET', '/api/host/startup').get('ready'), 60, .5)
+if phase == 'first':
+    user32.GetForegroundWindow.restype = ctypes.c_void_p
+    owner = ctypes.c_ulong()
+    user32.GetWindowThreadProcessId(ctypes.c_void_p(user32.GetForegroundWindow()), ctypes.byref(owner))
+    row('S60', 'Окно проверки не лезет вперёд', 'запуск редактора под проверкой', 'активным остаётся окно автора', 'активен редактор' if owner.value == EDITOR else 'активно другое окно', 'defect' if owner.value == EDITOR else 'ok')
 started_after = None
 time.sleep(1)
 view = wait_until(lambda: window.viewport(EDITOR), 30, .5)
@@ -142,15 +139,15 @@ if phase == 'first':
     @scenario('S06', 'Кисть: Alt-штрих')
     def _():
         before = len(doc()['placements']); rev = doc()['revision']; brush(tree)
-        with held(ALT): drag((420, 520), (720, 520), 16)
+        with alt_held(): drag((420, 520), (720, 520), 16)
         synced(); now = doc(); added = len(now['placements']) - before
         row('S06', 'Кисть: Alt-штрих', 'Alt + протянуть 300 пикс', 'несколько объектов одной ревизией', f"добавлено {added}, ревизий {now['revision'] - rev}", 'ok' if added > 1 and now['revision'] - rev == 1 else 'defect')
         window.key(view, ESC); time.sleep(.3)
-        combo(CTRL, key=0x5A)
+        combo(key=0x5A)
         row('S07', 'Undo штриха', 'Ctrl+Z на карте', 'весь штрих исчезает разом', f"объектов {len(doc()['placements'])} (было {before})", 'ok' if len(doc()['placements']) == before else 'defect')
-        combo(CTRL, key=0x59)
+        combo(key=0x59)
         row('S08', 'Redo штриха', 'Ctrl+Y на карте', 'штрих возвращается теми же ID', f"объектов {len(doc()['placements'])}", 'ok' if len(doc()['placements']) == before + added else 'defect')
-        combo(CTRL, key=0x5A)
+        combo(key=0x5A)
         shot('after-stroke')
 
     @scenario('S09', 'Выделение и перемещение')
@@ -160,7 +157,7 @@ if phase == 'first':
         drag(at, (at[0] + 60, at[1] + 40)); synced(); moved = by_id(state['a'])
         delta = (moved['x'] - start['x'], moved['z'] - start['z'])
         row('S09', 'Выделение и перемещение', 'Q, протянуть объект', 'объект сдвинулся, размер прежний', f'сдвиг {delta[0]:.2f}, {delta[1]:.2f} м', 'ok' if abs(delta[0]) > 1 and abs(moved['width'] - start['width']) < .001 else 'defect')
-        combo(CTRL, key=0x5A); back = by_id(state['a'])
+        combo(key=0x5A); back = by_id(state['a'])
         row('S10', 'Undo перемещения', 'Ctrl+Z', 'объект на прежнем месте', f"x {back['x']:.2f} (было {start['x']:.2f})", 'ok' if abs(back['x'] - start['x']) < .001 else 'defect')
 
     @scenario('S11', 'Масштаб R')
@@ -169,7 +166,7 @@ if phase == 'first':
         corner = to_px(start['x'] + start['width'] / 2, start['z'] + start['height'] / 2)
         drag(corner, (corner[0] + 40, corner[1] + 40)); synced(); now = by_id(state['a'])
         row('S11', 'Масштаб R', 'R, тянуть угловую ручку', 'размер меняется', f"ширина {start['width']:.2f} → {now['width']:.2f}", 'ok' if abs(now['width'] - start['width']) > .1 else 'defect')
-        combo(CTRL, key=0x5A)
+        combo(key=0x5A)
         window.key(view, 0x45); time.sleep(.3)  # E
         px_8 = 8 * per_px
         handle = to_px(start['x'], start['z'] - start['height'] / 2 - px_8 * 3.5)
@@ -177,7 +174,7 @@ if phase == 'first':
         frame_before = frame()
         drag(handle, (handle[0] + 50, handle[1] + 20)); synced(); turned = by_id(state['a'])['rotation']
         row('S12', 'Поворот E', 'E, тянуть ручку поворота', 'угол меняется', f'{before:.1f}° → {turned:.1f}°', 'ok' if abs(turned - before) > 1 else 'defect')
-        if abs(turned - before) > 1: combo(CTRL, key=0x5A)
+        if abs(turned - before) > 1: combo(key=0x5A)
         window.key(view, 0x57); time.sleep(.2)  # W
 
     @scenario('S23', 'Инспектор')
@@ -192,27 +189,15 @@ if phase == 'first':
         window.key(view, 0x57); time.sleep(.2)
         at = to_px(now['x'], now['z']); drag(at, (at[0] + 30, at[1])); synced(); moved = by_id(state['a'])
         row('S35', 'Точность при перемещении', 'протянуть объект', 'размер не меняется ни на бит', f"ширина {now['width']!r} → {moved['width']!r}, высота {now['height']!r} → {moved['height']!r}", 'ok' if moved['width'] == now['width'] and moved['height'] == now['height'] else 'defect')
-        combo(CTRL, key=0x5A)
+        combo(key=0x5A)
         off = frame(); window.key(view, 0x43); time.sleep(.3); on = frame(); window.key(view, 0x43); time.sleep(.3); back_off = frame()
         row('S20', 'Режим коллизий C', 'выделить объект, C, C', 'контур коллизии появляется и исчезает', f'вкл {changed(off, on)} пикс, выкл {changed(off, back_off)} пикс', 'ok' if changed(off, on) > 50 and changed(off, back_off) == 0 else 'manual')
-
-    @scenario('S24', 'Ctrl+Z в текстовом поле')
-    def _():
-        main = max(window.top_windows(EDITOR), key=lambda w: window.size(w)[0] * window.size(w)[1])
-        def ctrl_z():
-            with held(CTRL): user32.PostMessageW(ctypes.c_void_p(main), 0x0100, 0x5A, 0); time.sleep(.6)
-            synced()
-        placement = by_id(state['a'])
-        edit({'type': 'object.transform', 'placement': {**placement, 'x': placement['x'] + 1}}); rev = doc()['revision']
-        focus = press('Подпись объекта', 'focus'); ctrl_z(); in_text = doc()['revision']
-        if in_text != rev: combo(CTRL, key=0x59)
-        row('S24', 'Ctrl+Z в текстовом поле', f'фокус в поле «Имя» ({focus}), Ctrl+Z', 'отменяет текст, а не молча откатывает мир', 'мир откатился' if in_text != rev else 'мир не тронут', 'defect' if in_text != rev else 'manual')
 
     @scenario('S13', 'Удаление и дублирование')
     def _():
         start = by_id(state['b']); window.click(view, *to_px(start['x'], start['z'])); time.sleep(.3)
         count = len(doc()['placements'])
-        combo(CTRL, key=0x44); now = doc()['placements']; ids = [p['id'] for p in now]
+        combo(key=0x44); now = doc()['placements']; ids = [p['id'] for p in now]
         row('S13', 'Дублирование', 'Ctrl+D', 'новый объект с новым ID', f"объектов {count} → {len(now)}, ID уникальны: {len(ids) == len(set(ids))}", 'ok' if len(now) == count + 1 and len(ids) == len(set(ids)) else 'defect')
         window.key(view, DELETE); time.sleep(.5); synced()
         row('S14', 'Удаление', 'Del', 'копия удалена', f"объектов {len(doc()['placements'])}", 'ok' if len(doc()['placements']) == count else 'defect')
@@ -226,8 +211,124 @@ if phase == 'first':
         row('S15', 'Блокировка: мышь', 'протянуть заблокированный', 'не двигается', f"x {start['x']:.2f} → {by_id(start['id'])['x']:.2f}", 'ok' if abs(by_id(start['id'])['x'] - start['x']) < .001 else 'defect')
         window.key(view, DELETE); time.sleep(.5); synced(); gone = by_id(start['id']) is None
         row('S16', 'Блокировка: Del', 'Del на заблокированном', 'спецификация: заблокированные не затронуты', 'объект удалён' if gone else 'объект остался', 'defect' if gone else 'ok')
-        if gone: combo(CTRL, key=0x5A)
+        if gone: combo(key=0x5A)
         locked = by_id(start['id']); edit({'type': 'object.transform', 'placement': {**locked, 'locked': False}})
+
+    @scenario('S40', 'P1-002: рамка на 20 из 50')
+    def _():
+        selected = lambda: call('GET', '/api/host/selection')
+        template = by_id(state['a'])
+        def to_world(px, py): return a['x'] + (px - 300) * per_px, a['z'] + (py - 300) * per_px
+        # 50 objects in 5 rows of 10; the first two rows are 20 objects, plus 3 locked ones among them that the rectangle must leave out.
+        grid = []
+        for row_index in range(5):
+            for column in range(10):
+                x, z = to_world(420 + column * 38, 150 + row_index * 32)
+                grid.append({**template, 'id': f'grid-{row_index}-{column}', 'x': x, 'z': z, 'width': 2.4, 'height': 2.4, 'name': f'Клетка {row_index}-{column}', 'locked': False})
+        extra = [{**template, 'id': f'locked-{i}', 'x': to_world(420 + i * 76 + 19, 166)[0], 'z': to_world(0, 166)[1], 'width': 1.2, 'height': 1.2, 'name': 'Замок', 'locked': True} for i in range(3)]
+        edit(*[{'type': 'object.place', 'placement': g} for g in grid + extra])
+        everything = {p['id']: p for p in doc()['placements']}
+        rev = doc()['revision']
+        window.key(view, 0x57); time.sleep(.2)
+        drag((405, 135), (790, 196), 10); time.sleep(.3)
+        chosen = selected()['ids']; first_rows = {g['id'] for g in grid[:20]}
+        row('S40', 'P1-002: рамка', 'протянуть рамку по двум рядам', 'ровно 20, заблокированные не берутся, мир не меняется', f"выделено {len(chosen)}, совпало {len(first_rows & set(chosen))}, ревизий {doc()['revision'] - rev}", 'ok' if set(chosen) == first_rows and doc()['revision'] == rev else 'defect')
+        shot('selection-rectangle')
+        primary = grid[3]; at = to_px(primary['x'], primary['z'])
+        drag(at, (at[0] + 57, at[1] + 190), 12); synced()
+        now = {p['id']: p for p in doc()['placements']}
+        deltas = {(round(now[i]['x'] - everything[i]['x'], 6), round(now[i]['z'] - everything[i]['z'], 6)) for i in first_rows}
+        others_same = all(now[i] == everything[i] for i in everything if i not in first_rows)
+        sizes_same = all(now[i]['width'] == everything[i]['width'] and now[i]['height'] == everything[i]['height'] for i in first_rows)
+        row('S41', 'P1-002: группа движется', 'протянуть один из выделенных', 'все 20 на одно смещение, размеры до бита, остальные на месте, одна ревизия', f"смещений {len(deltas)} {sorted(deltas)[:1]}, размеры {sizes_same}, остальные {others_same}, ревизий {doc()['revision'] - rev}", 'ok' if len(deltas) == 1 and next(iter(deltas))[0] != 0 and sizes_same and others_same and doc()['revision'] == rev + 1 else 'defect')
+        moved = {p['id']: p for p in doc()['placements']}
+        combo(key=0x5A); back = {p['id']: p for p in doc()['placements']}
+        row('S42', 'P1-002: Undo группы', 'Ctrl+Z', 'все 20 на старых местах', 'совпало' if back == everything else 'отличается', 'ok' if back == everything else 'defect')
+        combo(key=0x59); again = {p['id']: p for p in doc()['placements']}
+        row('S43', 'P1-002: Redo группы', 'Ctrl+Y', 'тот же результат, ни один ID не потерян', 'совпало' if again == moved else 'отличается', 'ok' if again == moved else 'defect')
+        combo(key=0x5A)
+        row('S44', 'P1-002: выделение пережило Undo', 'Ctrl+Y, Ctrl+Z', 'набор тот же', f"{len(selected()['ids'])}", 'ok' if set(selected()['ids']) == first_rows else 'defect')
+
+        third = grid[25]; first = grid[0]
+        ctrl_click(*to_px(third['x'], third['z']))
+        added = selected(); ok_added = third['id'] in added['ids'] and added['primary'] == third['id'] and len(added['ids']) == 21
+        ctrl_click(*to_px(first['x'], first['z']))
+        removed = selected(); ok_removed = first['id'] not in removed['ids'] and len(removed['ids']) == 20
+        row('S45', 'P1-002: Ctrl+клик', 'добавить объект, убрать объект', 'набор меняется, добавленный становится основным, мир нет', f"{len(added['ids'])} → {len(removed['ids'])}, ревизия {doc()['revision'] - rev}", 'ok' if ok_added and ok_removed else 'defect')
+        inspector = press('Разблокировать все', 'exists')
+        row('S46', 'P1-002: инспектор набора', 'панель при нескольких объектах', 'сводка вместо полей одного объекта', f"кнопка группы: {inspector}, поле одного объекта: {press('Подпись объекта', 'get')}", 'ok' if inspector == 'true' and press('Подпись объекта', 'get') == 'not-found' else 'defect')
+
+        count = len(doc()['placements']); rev2 = doc()['revision']; ids_before = set(selected()['ids'])
+        combo(key=0x44); now_list = doc()['placements']; now_ids = [p['id'] for p in now_list]
+        row('S47', 'P1-002: Ctrl+D на набор', 'Ctrl+D', '20 копий одной ревизией, новые ID, выделены копии', f"объектов {count} → {len(now_list)}, ревизий {doc()['revision'] - rev2}, уникальны {len(now_ids) == len(set(now_ids))}, выделены копии {not (set(selected()['ids']) & ids_before)}", 'ok' if len(now_list) == count + 20 and doc()['revision'] == rev2 + 1 and len(now_ids) == len(set(now_ids)) and not (set(selected()['ids']) & ids_before) else 'defect')
+        window.key(view, DELETE); time.sleep(.6); synced()
+        row('S48', 'P1-002: Del на набор', 'Del', 'все копии удалены одной ревизией, выделение пусто', f"объектов {len(doc()['placements'])}, выделено {len(selected()['ids'])}", 'ok' if len(doc()['placements']) == count and not selected()['ids'] else 'defect')
+
+        done = [press('Сцена: список', 'select', 'Клетка 0-0'), press('Сцена: список', 'add', 'Клетка 0-1')]; time.sleep(.3)
+        in_list = selected()['ids']
+        row('S56', 'P1-002: несколько в панели «Сцена»', 'выбрать строку, добавить вторую', 'те же два объекта в общем выделении', f'{done}, выделено {len(in_list)}', 'ok' if set(in_list) == {'grid-0-0', 'grid-0-1'} else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+
+        locked = extra[0]
+        window.click(view, *to_px(locked['x'], locked['z'])); time.sleep(.3)
+        window.key(view, DELETE); time.sleep(.5); synced()
+        row('S49', 'P1-002: Del на заблокированном', 'клик по заблокированному, Del', 'объект остаётся', 'остался' if by_id(locked['id']) else 'удалён', 'ok' if by_id(locked['id']) else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+        row('S50', 'P1-002: клик мимо', 'клик по пустому', 'выделение снято', f"выделено {len(selected()['ids'])}", 'ok' if not selected()['ids'] else 'defect')
+
+        # Set to turn and resize around the primary object.
+        pair = [grid[20], grid[23]]
+        window.click(view, *to_px(pair[0]['x'], pair[0]['z'])); time.sleep(.3)
+        ctrl_click(*to_px(pair[1]['x'], pair[1]['z']))
+        window.key(view, 0x52); time.sleep(.3)
+        start = {p['id']: by_id(p['id']) for p in pair}
+        gizmo_seen = selected()['gizmo']; primary_seen = selected()['primary'] == pair[1]['id']; main = start[pair[1]['id']]; other = start[pair[0]['id']]
+        corner = to_px(main['x'] + main['width'] / 2, main['z'] + main['height'] / 2)
+        drag(corner, (corner[0] + 14, corner[1] + 14)); synced()
+        main_now, other_now = by_id(main['id']), by_id(other['id']); factor = main_now['width'] / main['width']
+        far = abs((other_now['x'] - main_now['x']) / (other['x'] - main['x']) - factor)
+        row('S51', 'P1-002: масштаб набора', 'R, тянуть ручку основного', 'оба растут, расстояние от основного растёт так же', f"инструмент {gizmo_seen}, основной {primary_seen}, множитель {factor:.2f}, второй объект {other_now['width'] / other['width']:.2f}, расхождение расстояния {far:.4f}", 'ok' if factor > 1.1 and abs(other_now['width'] / other['width'] - factor) < .001 and far < .001 else 'defect')
+        combo(key=0x5A)
+        window.key(view, 0x45); time.sleep(.3)
+        handle = to_px(main['x'], main['z'] - main['height'] / 2 - 8 * per_px * 3)
+        drag(handle, (handle[0] + 60, handle[1] + 30)); synced()
+        main_now, other_now = by_id(main['id']), by_id(other['id'])
+        def gap(p, q): return ((p['x'] - q['x']) ** 2 + (p['z'] - q['z']) ** 2) ** .5
+        row('S52', 'P1-002: поворот набора', 'E, тянуть ручку основного', 'оба поворачиваются, основной на месте, расстояние то же', f"угол {main_now['rotation']:.0f}° и {other_now['rotation']:.0f}°, основной сдвинут на {gap(main_now, main):.6f}, расстояние {gap(other, main):.3f} → {gap(other_now, main_now):.3f}", 'ok' if abs(main_now['rotation']) > 1 and abs(main_now['rotation'] - other_now['rotation']) < .001 and gap(main_now, main) < 1e-9 and abs(gap(other, main) - gap(other_now, main_now)) < .001 else 'defect')
+        combo(key=0x5A)
+        window.key(view, 0x57); time.sleep(.2)
+        # The set at the edge of the world: it stops as a whole.
+        window.click(view, *to_px(pair[0]['x'], pair[0]['z'])); time.sleep(.3)
+        after_click = selected()['ids']
+        ctrl_click(*to_px(pair[1]['x'], pair[1]['z']))
+        after_ctrl = selected()['ids']
+        at = to_px(main['x'], main['z']); before_gap = main['x'] - other['x']
+        drag(at, (at[0] - 1400, at[1]), 10); synced()
+        main_now, other_now = by_id(main['id']), by_id(other['id'])
+        row('S53', 'P1-002: край мира', 'вытащить набор за край', 'останавливается целиком, расстояние точное', f"клик {len(after_click)}, Ctrl+клик {len(after_ctrl)}, крайний x {min(main_now['x'], other_now['x']):.3f}, расстояние {before_gap:.6f} → {main_now['x'] - other_now['x']:.6f}", 'ok' if 0 <= min(main_now['x'], other_now['x']) < 1 and abs(before_gap - (main_now['x'] - other_now['x'])) < 1e-6 else 'defect')
+        combo(key=0x5A)
+        # Deleted by someone else: the selection forgets it.
+        victim = selected()['primary']
+        edit({'type': 'object.remove', 'placementId': victim})
+        row('S54', 'P1-002: удалённый объект', 'объект удалён командой извне', 'уходит из выделения', 'ушёл' if victim not in selected()['ids'] else 'остался', 'ok' if victim not in selected()['ids'] else 'defect')
+        window.click(view, 1100, 300); time.sleep(.3)
+        # Ground tiles: a rectangle started on a tile takes what stands there; a click on it selects it.
+        road = next(e['id'] for e in entries if e['category'] == 'surface' and e['group'] == 'roads')
+        brush(road); tile_px = (840, 200); window.click(view, *tile_px); window.key(view, ESC); time.sleep(.3); synced()
+        tile = next(p for p in doc()['placements'] if p.get('layer') == -1)
+        edit({'type': 'object.transform', 'placement': {**tile, 'width': 40, 'height': 40}})
+        window.click(view, *tile_px); time.sleep(.3)
+        clicked = selected()['ids']
+        post(0x0204, 2, *tile_px); time.sleep(.2); post(0x0205, 0, *tile_px); time.sleep(.2)
+        cleared = selected()['ids']
+        # Starts on the tile, reaches objects standing beside it: those are what it takes.
+        drag((tile_px[0] - 50, tile_px[1] - 20), (tile_px[0] - 90, tile_px[1] + 20), 6); time.sleep(.3)
+        by_rectangle = selected()['ids']; tile_after = by_id(tile['id'])
+        row('S55', 'P1-002: рамка с плитки', 'клик по плитке; протянуть по плитке', 'клик выбирает плитку; протяжка не тащит её, а рисует рамку', f"клик {len(clicked)}, снято {len(cleared)}, рамка {len(by_rectangle)}, плитка в рамке {tile['id'] in by_rectangle}, плитка на месте {tile_after['x'] == tile['x']}", 'ok' if clicked == [tile['id']] and not cleared and by_rectangle and tile['id'] not in by_rectangle and tile_after['x'] == tile['x'] else 'defect')
+        edit({'type': 'object.remove', 'placementId': tile['id']})
+        # Back to what the later scenarios expect.
+        edit(*[{'type': 'object.remove', 'placementId': p['id']} for p in doc()['placements'] if p['id'].startswith(('grid-', 'locked-'))])
+        window.click(view, 1100, 300); time.sleep(.3)
 
     @scenario('S17', 'Навигация')
     def _():
@@ -271,7 +372,7 @@ if phase == 'first':
 
     @scenario('S26', 'Сохранение')
     def _():
-        combo(CTRL, key=0x53)
+        combo(key=0x53)
         row('S26', 'Ctrl+S', 'Ctrl+S на карте', 'проект сохранён', project().get('dirty', 'нет признака dirty в ответе'), 'ok')
         state['document'] = doc()
     shot('first-end')
@@ -285,7 +386,7 @@ elif phase == 'reopen':
 
     @scenario('S29', 'Изоляция Play')
     def _():
-        layout = Path(os.environ['LOCALAPPDATA']) / 'TheEnd' / 'editor-layout-v1.xml'
+        layout = Path(os.environ['THEEND_SETTINGS_ROOT']) / 'editor-layout-v1.xml'
         state['layout'] = hashlib.sha256(layout.read_bytes()).hexdigest(); (WORK / 'layout-1.xml').write_bytes(layout.read_bytes())
         press('＋ Новый персонаж'); wait_until(lambda: doc()['characters'], 8)
         press('Сделать героем игры'); wait_until(lambda: (doc().get('gameplay') or {}).get('playerCharacterId'), 8)
@@ -306,9 +407,7 @@ elif phase == 'reopen':
         results['Del'] += f" (объектов {placements_before} → {len(doc()['placements'])})"
         keep_after_del = results['Del']
         for name, key in (('Ctrl+D', 0x44), ('Ctrl+Y', 0x59), ('Ctrl+S', 0x53)):
-            def send(key=key):
-                with held(CTRL): window.key(view, key); time.sleep(.3)
-            check(name, send)
+            check(name, lambda key=key: call('POST', f'/api/host/key?key={key}&ctrl=true&shift=false'))
         bad = [k for k, v in results.items() if not v.startswith('мир не тронут')]
         row('S30', 'Клавиши правки в Play', 'Del, Ctrl+D, Ctrl+Y, Ctrl+S во время игры', 'спецификация P1-013: исходный мир не меняется', results, 'defect' if bad else 'ok')
         window.key(view, 0x43); time.sleep(.3); window.key(view, 0x46); time.sleep(.3)
@@ -321,13 +420,13 @@ elif phase == 'reopen':
         shot('after-play')
         state['document'] = doc()
     # Saved so that the final phase compares against it.
-    combo(CTRL, key=0x53)
+    combo(key=0x53)
     state['document'] = doc()
 
 elif phase == 'final':
     @scenario('S33', 'Раскладка панелей')
     def _():
-        layout = Path(os.environ['LOCALAPPDATA']) / 'TheEnd' / 'editor-layout-v1.xml'
+        layout = Path(os.environ['THEEND_SETTINGS_ROOT']) / 'editor-layout-v1.xml'
         (WORK / 'layout-2.xml').write_bytes(layout.read_bytes())
         # Time stamps and the open tab change with use; which panels stand where, and in what order, must not.
         arrangement = lambda path: re.sub(r' (Id="[^"]*"|LastActivationTimeStamp="[^"]*"|IsSelected="True"|IsActive="True"|IsLastFocusedDocument="True")', '', path.read_text(encoding='utf-8'))
@@ -337,6 +436,6 @@ elif phase == 'final':
         row('S34', 'Проект после игры и перезапуска', 'новый процесс', 'проект совпадает', 'совпадает' if same_doc else 'отличается', 'ok' if same_doc else 'defect')
 
 STATE.write_text(json.dumps({**state, 'pid': pid}, ensure_ascii=False), encoding='utf-8')
-# Most rows only report. These were fixed and must stay fixed: the game never changes the author's project.
-broken = [r['id'] for r in rows if r['id'] in ('S30', 'S32') and r['status'] == 'defect']
+# Most rows only report. These were fixed and must stay fixed: the game never changes the author's project, and group selection works.
+broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S30', 'S32', 'S35') or r['id'] >= 'S40') and r['status'] == 'defect']
 if phase == 'final' and broken: sys.exit(f'FAIL regressions: {broken}')

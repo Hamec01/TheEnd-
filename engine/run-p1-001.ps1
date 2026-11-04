@@ -1,5 +1,5 @@
 # P1-001: the existing editor, scenario by scenario, on an isolated projects folder. Real worlds are never opened.
-# It reports what is, so a defect does not fail the run; only a broken run does. Close your editor first. Editor settings are restored afterwards.
+# It reports what is, so a defect does not fail the run; only a broken run does. Close your editor first. It starts from the default layout in its own folder.
 param([string]$Evidence)
 $ErrorActionPreference = 'Stop'
 $engineRoot = $PSScriptRoot
@@ -15,11 +15,9 @@ New-Item -ItemType Directory -Force $work | Out-Null
 $projects = Join-Path $work 'projects'; New-Item -ItemType Directory -Force $projects | Out-Null
 function Get-WorldHashes { Get-ChildItem (Join-Path $userData 'projects') -Recurse -Filter project.json -ErrorAction SilentlyContinue | ForEach-Object { (Get-FileHash -LiteralPath $_.FullName).Hash } }
 $before = @(Get-WorldHashes)
-$settings = 'editor-settings.json', 'editor-layout-v1.xml'
-foreach ($name in $settings) { $file = Join-Path $userData $name; if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file (Join-Path $work $name) } }
-# The default layout, not the owner's: a panel they keep hidden must not change what is tested.
-foreach ($name in $settings) { $file = Join-Path $userData $name; if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file } }
 $env:THEEND_PROJECTS_ROOT = $projects; $env:DOTNET_ROOT = $dotnetRoot
+$env:THEEND_QUIET_WINDOW = '1' # The window stays behind the author's programs.
+$env:THEEND_SETTINGS_ROOT = Join-Path $work 'editor-settings' # The author's layout and settings are not touched at all.
 $code = 0
 try {
     foreach ($phase in 'first', 'reopen', 'final') {
@@ -37,11 +35,7 @@ try {
         }
     }
 } finally {
-    Remove-Item Env:\THEEND_PROJECTS_ROOT
-    foreach ($name in $settings) {
-        $saved = Join-Path $work $name; $file = Join-Path $userData $name
-        if (Test-Path -LiteralPath $saved) { Copy-Item -LiteralPath $saved $file -Force } elseif (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file }
-    }
+    Remove-Item Env:\THEEND_PROJECTS_ROOT, Env:\THEEND_SETTINGS_ROOT, Env:\THEEND_QUIET_WINDOW
 }
 if (Compare-Object $before @(Get-WorldHashes)) { Write-Output 'FAIL real worlds changed'; $code = 1 } else { Write-Output 'Real worlds unchanged.' }
 Remove-Item -LiteralPath $projects -Recurse -Force -ErrorAction SilentlyContinue

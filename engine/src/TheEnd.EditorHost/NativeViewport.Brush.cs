@@ -77,7 +77,7 @@ public sealed partial class NativeViewport
             case WM_LBUTTONDOWN:
                 SetFocus(hwnd);
                 var stamp = NextStamp(world);
-                if ((GetKeyState(0x12) & 0x8000) != 0) { scattering = true; pendingStamps.Clear(); pendingStamps.Add(stamp); SetCapture(hwnd); }
+                if ((GetKeyState(0x12) & 0x8000) != 0 || AltHeldForChecks) { scattering = true; pendingStamps.Clear(); pendingStamps.Add(stamp); SetCapture(hwnd); }
                 // A plain click is exact: under the cursor, lawful size, no mirror or tilt. Variety is for Alt+drag painting.
                 else BrushStamped?.Invoke([stamp with { X = world.X, Z = world.Y, Scale = 1, FlipX = false, Rotation = 0 }]);
                 renderDirty = true; return true;
