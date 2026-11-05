@@ -131,11 +131,19 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.CompositePrefabs.Count == 0) node.Remove("compositePrefabs");
         if (project.CompositeInstances.Count == 0) node.Remove("compositeInstances");
         if (project.BrushPresets.Count == 0) node.Remove("brushPresets");
-        // Quest fields added with steps/zones: absent in older packages, so empty ones must not change their hash.
+        if (project.QuestInteractions.Count == 0) node.Remove("questInteractions");
+        if (project.DynamicQuestTemplates.Count == 0) node.Remove("dynamicQuestTemplates");
+        // Quest fields added with steps/zones/P2: absent in older packages, so empty ones must not change their hash.
         if (node["quests"] is System.Text.Json.Nodes.JsonArray quests)
             foreach (var quest in quests.OfType<System.Text.Json.Nodes.JsonObject>())
-                foreach (var field in new[] { "steps", "conditions", "triggers", "rewardFlags" })
+            {
+                if (quest["steps"] is System.Text.Json.Nodes.JsonArray steps)
+                    foreach (var step in steps.OfType<System.Text.Json.Nodes.JsonObject>())
+                        foreach (var stepField in new[] { "transitions", "onEnterEffects", "onCompleteEffects" })
+                            if (step[stepField] is System.Text.Json.Nodes.JsonArray { Count: 0 }) step.Remove(stepField);
+                foreach (var field in new[] { "steps", "conditions", "triggers", "rewardFlags", "revealConditions", "dependencies", "outcomes", "completionEffects" })
                     if (quest[field] is System.Text.Json.Nodes.JsonArray { Count: 0 }) quest.Remove(field);
+            }
         // The prefix is frozen, not GameVersions.Rules: published packages must keep verifying.
         // Without visuals the hash is what it always was, so older packages keep verifying.
         var visualsPart = visuals is { Count: > 0 } ? "\n" + string.Join("\n", visuals.Select(ContractJson.Write<PackageVisual>)) : "";

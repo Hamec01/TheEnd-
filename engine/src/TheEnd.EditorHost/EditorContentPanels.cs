@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Gameplay;
 
 namespace TheEnd.EditorHost;
 
@@ -18,7 +19,7 @@ public sealed class RefCombo : ComboBox
     public string? Value => SelectedIndex >= 0 && options[SelectedIndex].Id.Length > 0 ? options[SelectedIndex].Id : null;
 }
 
-/// <summary>Zones: list, creation tools and every zone property from the old Zone Editor.</summary>
+/// <summary>Zones: list, creation tools and every zone property from the old Zone Editor plus P2 passability layers and priority.</summary>
 public sealed class ZonesPanel : ContentControl
 {
     private readonly EditorSession session;
@@ -48,7 +49,7 @@ public sealed class ZonesPanel : ContentControl
         if (session.Project is not { } project) return;
         var list = new ListBox { MaxHeight = 180, Margin = new Thickness(0, 4, 0, 4) };
         foreach (var zone in project.Zones.OrderBy(z => z.Name))
-            list.Items.Add(new ListBoxItem { Content = $"{zone.Name} · {Types.FirstOrDefault(t => t.Id == zone.Type).Name}", Tag = zone.Id, Foreground = Ui.Text, IsSelected = zone.Id == session.SelectedZoneId });
+            list.Items.Add(new ListBoxItem { Content = $"{zone.Name} · {Types.FirstOrDefault(t => t.Id == zone.Type).Name}{(zone.Priority is { } pr && pr != 0 ? $" · приоритет {pr}" : "")}", Tag = zone.Id, Foreground = Ui.Text, IsSelected = zone.Id == session.SelectedZoneId });
         list.SelectionChanged += (_, _) => { if (list.SelectedItem is ListBoxItem item && (string)item.Tag != session.SelectedZoneId) session.SelectZone((string)item.Tag, focus: true); };
         stack.Children.Add(Ui.Label($"Зон: {project.Zones.Count}", true, 11)); stack.Children.Add(list);
         if (project.Zones.FirstOrDefault(z => z.Id == session.SelectedZoneId) is { } z) stack.Children.Add(Form(project, z));
@@ -61,7 +62,7 @@ public sealed class ZonesPanel : ContentControl
         var name = new TextBox { Text = z.Name };
         var type = new RefCombo(Types, z.Type, null);
         var color = new TextBox { Text = z.Color ?? "", ToolTip = "#rrggbb, пусто — цвет по типу" };
-        var priority = Ui.Number("Приоритет", z.Priority ?? 0);
+        var priority = Ui.Number("Приоритет (перекрытие)", z.Priority ?? 0);
         var description = new TextBox { Text = z.Description ?? "", TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, MinHeight = 44 };
         var tooltip = new TextBox { Text = z.Tooltip ?? "" };
         form.Children.Add(Ui.Title(z.Name));
@@ -80,12 +81,24 @@ public sealed class ZonesPanel : ContentControl
         if (z.Shape == "rect") { sh.Children.Add(width.Element); sh.Children.Add(depth.Element); }
         sh.Children.Add(Ui.Label("На карте в режиме «Зоны»: тянуть внутри — сдвиг, жёлтые ручки — размер и вершины.", true, 11));
 
-        var rules = new GroupBox { Header = "Правила" }; var r = new StackPanel(); rules.Content = r; form.Children.Add(rules);
-        var passability = new RefCombo([("free", "Проходимо"), ("slow", "Замедляет (×0.5)"), ("blocked", "Непроходимо")], z.Passability ?? "free", null);
+        var rules = new GroupBox { Header = "Правила и проходимость (P2)" }; var r = new StackPanel(); rules.Content = r; form.Children.Add(rules);
+        var passability = new RefCombo([
+            ("free", "Проходимо (по умолчанию)"),
+            ("walkable", "Проходимо (мост поверх препятствий)"),
+            ("road", "Дорога (ускорение ×1.25)"),
+            ("sand", "Песок (×0.85)"),
+            ("swamp", "Болото (×0.55)"),
+            ("slow", "Замедляет (×0.5)"),
+            ("danger", "Опасная земля (×0.9)"),
+            ("water", "Вода (непроходимо)"),
+            ("blocked", "Непроходимо")
+        ], z.Passability ?? "free", null);
+        var speedMult = Ui.Number("Множитель скорости (0 — по типу)", z.SpeedMultiplier ?? 0);
         var safe = new CheckBox { Content = "Безопасная: враги здесь не нападают", IsChecked = z.Safe == true };
         var danger = Ui.Number("Опасность 0–10", z.DangerLevel ?? 0); var recommended = Ui.Number("Рекоменд. уровень", z.RecommendedLevel ?? 0);
         var discovery = new CheckBox { Content = "Открывается при первом входе", IsChecked = z.RequiresDiscovery == true };
-        r.Children.Add(Ui.Label("Проходимость")); r.Children.Add(passability); r.Children.Add(safe); r.Children.Add(danger.Element); r.Children.Add(recommended.Element); r.Children.Add(discovery);
+        r.Children.Add(Ui.Label("Проходимость")); r.Children.Add(passability); r.Children.Add(speedMult.Element);
+        r.Children.Add(safe); r.Children.Add(danger.Element); r.Children.Add(recommended.Element); r.Children.Add(discovery);
 
         var entry = new GroupBox { Header = "Условия входа" }; var e = new StackPanel(); entry.Content = e; form.Children.Add(entry);
         var level = Ui.Number("Нужен уровень", z.RequiredLevel ?? 0);
@@ -129,7 +142,9 @@ public sealed class ZonesPanel : ContentControl
                 X = z.Shape == "polygon" ? z.X : Ui.Read(x.Box, z.X), Z = z.Shape == "polygon" ? z.Z : Ui.Read(zz.Box, z.Z),
                 Radius = z.Shape == "circle" ? Math.Max(.2, Ui.Read(radius.Box, 5)) : z.Radius,
                 Width = z.Shape == "rect" ? Math.Max(.2, Ui.Read(width.Box, 10)) : z.Width, Depth = z.Shape == "rect" ? Math.Max(.2, Ui.Read(depth.Box, 10)) : z.Depth,
-                Passability = passability.Value is "free" ? null : passability.Value, Safe = safe.IsChecked == true ? true : null,
+                Passability = passability.Value is "free" ? null : passability.Value,
+                SpeedMultiplier = Ui.Read(speedMult.Box, 0) is var sm && sm >= 0.05 ? Math.Clamp(sm, 0.05, 5.0) : null,
+                Safe = safe.IsChecked == true ? true : null,
                 DangerLevel = Math.Clamp((long)Math.Round(Ui.Read(danger.Box, 0)), 0, 10) is var dl && dl > 0 ? dl : null, RecommendedLevel = Whole(recommended.Box),
                 RequiresDiscovery = discovery.IsChecked == true ? true : null, RequiredLevel = Whole(level.Box),
                 RequiredQuestId = requiredQuest.Value, RequiredQuestStatus = requiredQuest.Value is null ? null : requiredStatus.Value,
@@ -145,37 +160,52 @@ public sealed class ZonesPanel : ContentControl
     }
 }
 
-/// <summary>Quest editor rebuilt from the old admin: steps with objectives, start conditions and triggers, rewards and flags.</summary>
+/// <summary>Quest editor supporting P2 branching steps, dependencies, start modes, deadlines, navigation hints, scripted interactions, and dynamic templates.</summary>
 public sealed class QuestsPanel : ContentControl
 {
     private readonly EditorSession session;
     private string? selected;
     private QuestDefinition? draft;
     private static readonly (string Id, string Name)[] ObjectiveTypes =
-        [("talk", "Поговорить"), ("defeat", "Победить"), ("winArena", "Победить на арене"), ("collect", "Собрать предмет"), ("deliver", "Принести предмет квестодателю"),
-         ("useItem", "Использовать предмет"), ("payGold", "Заплатить золото"), ("enterZone", "Войти в зону"), ("inspect", "Осмотреть объект")];
+        [("talk", "Поговорить"), ("defeat", "Победить"), ("kill", "Убить"), ("winArena", "Победить на арене"), ("collect", "Собрать предмет"), ("deliver", "Принести предмет квестодателю"),
+         ("useItem", "Использовать предмет"), ("payGold", "Заплатить золото"), ("enterZone", "Войти в зону"), ("discoverZone", "Открыть зону"), ("reachMarker", "Дойти до точки"), ("inspect", "Осмотреть объект"), ("interact", "Взаимодействовать"), ("choice", "Выбор в событии")];
     private static readonly (string Id, string Name)[] ConditionTypes =
-        [("questCompleted", "Квест выполнен"), ("questNotCompleted", "Квест не выполнен"), ("questActive", "Квест активен"), ("hasItem", "Есть предмет"),
-         ("hasNotItem", "Нет предмета"), ("goldAtLeast", "Золота не меньше"), ("flagTrue", "Флаг есть"), ("flagFalse", "Флага нет")];
+        [("questCompleted", "Квест выполнен"), ("questNotCompleted", "Квест не выполнен"), ("questActive", "Квест активен"), ("questFailed", "Квест провален"), ("questOutcome", "Исход квеста"),
+         ("hasItem", "Есть предмет"), ("hasNotItem", "Нет предмета"), ("goldAtLeast", "Золота не меньше"), ("levelAtLeast", "Уровень не меньше"),
+         ("flagTrue", "Флаг есть"), ("flagFalse", "Флага нет"), ("zoneDiscovered", "Зона открыта"), ("npcAlive", "Персонаж жив"), ("npcDead", "Персонаж мёртв"), ("heroKnowsFact", "Герой знает факт")];
     private static readonly (string Id, string Name)[] TriggerTypes =
-        [("talk", "Разговор с"), ("enterZone", "Вход в зону"), ("useItem", "Использование предмета"), ("defeat", "Победа над"), ("inspect", "Осмотр объекта")];
+        [("talk", "Разговор с"), ("enterZone", "Вход в зону"), ("useItem", "Использование предмета"), ("defeat", "Победа над"), ("inspect", "Осмотр объекта"), ("itemAcquire", "Получение предмета")];
+    private static readonly (string Id, string Name)[] StartModes =
+        [("auto_start", "Автостарт (сразу при разговоре / триггере)"), ("offer_and_accept", "Предложение (Принять / Отклонить)"), ("hidden_start", "Скрытый старт (проявится по условию)")];
+    private static readonly (string Id, string Name)[] HintModes =
+        [("exact_marker", "Точная метка"), ("approximate_area", "Примерная область поиска"), ("text_only", "Только текст в журнале"), ("hidden", "Скрытая цель")];
+    private static readonly (string Id, string Name)[] DependencyPolicies =
+        [("protected", "Защищён сюжетом (нельзя убить)"), ("alternate_path", "Запасной путь (переход на другой этап)"), ("allow_permanent_loss", "Разрешить потерю (провал / недоступность)")];
+    private static readonly (string Id, string Name)[] NotificationPolicies =
+        [("immediate", "Сразу"), ("on_witness", "Если герой свидетель"), ("on_discovery", "При обнаружении на месте"), ("on_region_entry", "При входе в регион"), ("on_message", "Через письмо / гонца"), ("on_rumor", "Через слух в диалоге"), ("silent", "Без уведомления")];
+
     public QuestsPanel(EditorSession session)
     {
         this.session = session;
         session.ProjectChanged += () => { if (session.Project?.Quests.FirstOrDefault(q => q.Id == selected) is { } fresh) draft = fresh; Build(); };
         Build();
     }
+
     private List<(string Id, string Name)> Targets(ProjectDocument p, string type) => type switch
     {
         "talk" or "payGold" => p.Characters.Where(c => c.Role is not "hostile" and not "player").Select(c => (c.Id, c.Name)).ToList(),
-        "defeat" => p.Characters.Where(c => c.Role == "hostile").Select(c => (c.Id, c.Name)).ToList(),
+        "defeat" or "kill" => p.Characters.Where(c => c.Role == "hostile").Select(c => (c.Id, c.Name)).ToList(),
+        "npcAlive" or "npcDead" => p.Characters.Where(c => c.Role != "player").Select(c => (c.Id, c.Name)).ToList(),
         "winArena" => p.Arenas.Select(a => (a.Id, a.Name)).ToList(),
-        "collect" or "deliver" or "useItem" or "hasItem" or "hasNotItem" => p.Items.Select(i => (i.Id, i.Name)).ToList(),
-        "enterZone" => p.Zones.Select(z => (z.Id, z.Name)).ToList(),
-        "inspect" => p.Placements.Where(x => x.Kind == "object").Select(x => (x.Id, x.Name ?? x.Id)).ToList(),
-        "questCompleted" or "questNotCompleted" or "questActive" => p.Quests.Where(q => q.Id != draft?.Id).Select(q => (q.Id, q.Name)).ToList(),
+        "collect" or "deliver" or "useItem" or "itemAcquire" or "hasItem" or "hasNotItem" => p.Items.Select(i => (i.Id, i.Name)).ToList(),
+        "enterZone" or "discoverZone" or "reachMarker" or "zoneDiscovered" => p.Zones.Select(z => (z.Id, z.Name)).ToList(),
+        "inspect" or "interact" => p.Placements.Where(x => x.Kind == "object").Select(x => (x.Id, x.Name ?? x.Id))
+            .Concat(p.Zones.Select(z => (z.Id, "Зона: " + z.Name)))
+            .Concat(p.QuestInteractions.Select(i => (i.Id, "Событие: " + i.Name))).ToList(),
+        "questCompleted" or "questNotCompleted" or "questActive" or "questFailed" or "questOutcome" => p.Quests.Where(q => q.Id != draft?.Id).Select(q => (q.Id, q.Name)).ToList(),
         _ => []
     };
+
     private void Build()
     {
         var stack = new StackPanel(); Content = Ui.Scroll(stack);
@@ -183,29 +213,47 @@ public sealed class QuestsPanel : ContentControl
         if (session.Project is not { } project) return;
         var list = new ListBox { MaxHeight = 160, Margin = new Thickness(0, 4, 0, 4) };
         foreach (var quest in project.Quests.OrderBy(q => q.Name))
-            list.Items.Add(new ListBoxItem { Content = $"{quest.Name} · этапов {Math.Max(quest.Steps.Count, quest.Objectives.Count)}", Tag = quest.Id, Foreground = Ui.Text, IsSelected = quest.Id == selected });
+            list.Items.Add(new ListBoxItem { Content = $"{quest.Name} · этапов {Math.Max(quest.Steps.Count, quest.Objectives.Count)}{(quest.StartMode is { } sm ? $" · {sm}" : "")}", Tag = quest.Id, Foreground = Ui.Text, IsSelected = quest.Id == selected });
         list.SelectionChanged += (_, _) => { if (list.SelectedItem is ListBoxItem item && (string)item.Tag != selected) { selected = (string)item.Tag; draft = project.Quests.First(q => q.Id == selected); Build(); } };
         stack.Children.Add(list);
         stack.Children.Add(Ui.Row(Ui.Button("＋ Новый квест", () =>
         {
-            var id = "quest_" + Guid.NewGuid().ToString("N")[..8];
+            var id = ContentAuthoring.NewId(project, "quest");
             draft = new QuestDefinition { Id = id, Name = "Новый квест", GiverCharacterId = project.Characters.FirstOrDefault(c => c.Role is "neutral" or "ally")?.Id ?? "", OfferText = "", ProgressText = "", CompleteText = "",
                 RewardGold = 0, RewardXp = 0, Steps = [new() { Id = "step_1", Title = "Этап 1", Objectives = [new() { Id = "obj_1", Type = "talk", TargetId = project.Characters.FirstOrDefault()?.Id ?? "x", Count = 1, Text = "Поговорить" }] }] };
             selected = id; Build();
         })));
-        if (draft is null || selected is null) return;
-        stack.Children.Add(Editor(project, draft));
+        if (draft is not null && selected is not null)
+        {
+            stack.Children.Add(Editor(project, draft));
+        }
+        stack.Children.Add(InteractionsSection(project));
+        stack.Children.Add(DynamicTemplatesSection(project));
     }
+
     private void Change(Func<QuestDefinition, QuestDefinition> update, bool rebuild = false) { draft = update(draft!); if (rebuild) Build(); }
+
     private UIElement Editor(ProjectDocument p, QuestDefinition q)
     {
         var form = new StackPanel();
-        // Simple quests (one objective per stage) are shown as stages so everything is edited the same way.
         if (q.Steps.Count == 0 && q.Objectives.Count > 0)
         {
-            q = q with { Steps = q.Objectives.Select((o, i) => new QuestStep { Id = "step_" + o.Id, Title = o.Text, Objectives = [o] }).ToList(), Objectives = [] };
+            q = q with { Steps = q.Objectives.Select(o => new QuestStep { Id = "step_" + o.Id, Title = o.Text, Objectives = [o] }).ToList(), Objectives = [] };
             draft = q;
         }
+
+        // Show live diagnostics for this quest
+        var problems = ContentAuthoring.Problems(p, "quests", q.Id);
+        if (problems.Count > 0)
+        {
+            var diagBox = new GroupBox { Header = $"Диагностика квеста ({problems.Count})" };
+            var dp = new StackPanel(); diagBox.Content = dp; form.Children.Add(diagBox);
+            foreach (var diag in problems)
+            {
+                dp.Children.Add(new TextBlock { Text = $"• [{diag.Code}] {diag.Message} ({diag.Path})", Foreground = Ui.Bad, TextWrapping = TextWrapping.Wrap, FontSize = 11 });
+            }
+        }
+
         TextBox Field(string label, string value, Func<QuestDefinition, string, QuestDefinition> set, bool multi = false)
         {
             var box = new TextBox { Text = value, TextWrapping = TextWrapping.Wrap, AcceptsReturn = multi, MinHeight = multi ? 40 : 0 };
@@ -216,6 +264,15 @@ public sealed class QuestsPanel : ContentControl
         var category = new RefCombo([("main", "Сюжетный"), ("side", "Побочный"), ("city", "Городской"), ("faction", "Фракции"), ("profession", "Профессия"), ("lore", "Лор"), ("random", "Случайный"), ("hidden", "Скрытый"), ("repeatable", "Повторяемый")], q.Category, "— без категории —");
         category.SelectionChanged += (_, _) => Change(d => d with { Category = category.Value });
         form.Children.Add(Ui.Label("Категория")); form.Children.Add(category);
+
+        var startMode = new RefCombo(StartModes, q.StartMode, "— по умолчанию (автостарт) —");
+        startMode.SelectionChanged += (_, _) => Change(d => d with { StartMode = startMode.Value });
+        form.Children.Add(Ui.Label("Режим старта (ADR-P2-03)")); form.Children.Add(startMode);
+
+        var navHint = new RefCombo(HintModes, q.NavigationHint, "— по умолчанию (точная метка) —");
+        navHint.SelectionChanged += (_, _) => Change(d => d with { NavigationHint = navHint.Value });
+        form.Children.Add(Ui.Label("Навигационная подсказка (ADR-P2-04)")); form.Children.Add(navHint);
+
         var giver = new RefCombo(p.Characters.Where(c => c.Role != "hostile" && c.Role != "player").Select(c => (c.Id, c.Name)), q.GiverCharacterId, null);
         giver.SelectionChanged += (_, _) => Change(d => d with { GiverCharacterId = giver.Value ?? d.GiverCharacterId });
         form.Children.Add(Ui.Label("Квестодатель")); form.Children.Add(giver);
@@ -227,8 +284,10 @@ public sealed class QuestsPanel : ContentControl
         form.Children.Add(repeat);
 
         // Stages and objectives.
-        var stepsBox = new GroupBox { Header = $"Этапы · {q.Steps.Count}" }; var steps = new StackPanel(); stepsBox.Content = steps; form.Children.Add(stepsBox);
+        var stepsBox = new GroupBox { Header = $"Этапы и переходы · {q.Steps.Count}" }; var steps = new StackPanel(); stepsBox.Content = steps; form.Children.Add(stepsBox);
         var stepRefs = q.Steps.Select(s => (s.Id, s.Title.Length > 0 ? s.Title : s.Id)).ToList();
+        var outcomeRefs = q.Outcomes.Select(o => (o.Id, o.Title)).ToList();
+
         for (var si = 0; si < q.Steps.Count; si++)
         {
             var index = si; var step = q.Steps[si];
@@ -236,10 +295,17 @@ public sealed class QuestsPanel : ContentControl
             var c = new StackPanel(); card.Child = c; steps.Children.Add(card);
             QuestDefinition SetStep(QuestDefinition d, QuestStep s) => d with { Steps = d.Steps.Select((x, i) => i == index ? s : x).ToList() };
             var title = new TextBox { Text = step.Title }; title.TextChanged += (_, _) => Change(d => SetStep(d, d.Steps[index] with { Title = title.Text }));
-            c.Children.Add(Ui.Label($"Этап {index + 1}")); c.Children.Add(title);
+            c.Children.Add(Ui.Label($"Этап {index + 1} ({step.Id})")); c.Children.Add(title);
             var journal = new TextBox { Text = step.JournalText ?? "", TextWrapping = TextWrapping.Wrap, ToolTip = "Текст в журнале при начале этапа" };
             journal.TextChanged += (_, _) => Change(d => SetStep(d, d.Steps[index] with { JournalText = journal.Text.Length > 0 ? journal.Text : null }));
             c.Children.Add(Ui.Label("Журнал", true, 11)); c.Children.Add(journal);
+
+            var logicOp = new RefCombo([("and", "Все обязательные цели (И)"), ("or", "Любая из целей (ИЛИ)")], step.LogicalOperator ?? "and", null);
+            logicOp.SelectionChanged += (_, _) => Change(d => SetStep(d, d.Steps[index] with { LogicalOperator = logicOp.Value == "and" ? null : logicOp.Value }));
+            var revealOnEnter = new CheckBox { Content = "Раскрывать скрытый квест на этом этапе", IsChecked = step.RevealOnEnter == true };
+            revealOnEnter.Click += (_, _) => Change(d => SetStep(d, d.Steps[index] with { RevealOnEnter = revealOnEnter.IsChecked == true ? true : null }));
+            c.Children.Add(Ui.Row(Ui.Label("Логика целей:"), logicOp, revealOnEnter));
+
             for (var oi = 0; oi < step.Objectives.Count; oi++)
             {
                 var oIndex = oi; var o = step.Objectives[oi];
@@ -248,18 +314,38 @@ public sealed class QuestsPanel : ContentControl
                 var type = new RefCombo(ObjectiveTypes, o.Type, null);
                 var target = new RefCombo(Targets(p, o.Type), o.TargetId, "— цель —");
                 var count = new TextBox { Text = o.Count.ToString(), Width = 50, ToolTip = o.Type == "payGold" ? "Сумма" : "Количество" };
-                var text = new TextBox { Text = o.Text, MinWidth = 160, ToolTip = "Текст цели в журнале" };
+                var text = new TextBox { Text = o.Text, MinWidth = 140, ToolTip = "Текст цели в журнале" };
+                var objHint = new RefCombo(HintModes, o.NavigationHint, "— подсказка как у квеста —");
                 var optional = new CheckBox { Content = "необяз.", IsChecked = o.Optional == true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
                 type.SelectionChanged += (_, _) => Change(d => SetObjective(d, d.Steps[index].Objectives[oIndex] with { Type = type.Value ?? "talk", TargetId = "x" }), rebuild: true);
                 target.SelectionChanged += (_, _) => Change(d => SetObjective(d, d.Steps[index].Objectives[oIndex] with { TargetId = target.Value ?? "x" }));
                 count.TextChanged += (_, _) => Change(d => SetObjective(d, d.Steps[index].Objectives[oIndex] with { Count = Math.Max(1, (long)Math.Round(Ui.Read(count, 1))) }));
                 text.TextChanged += (_, _) => Change(d => SetObjective(d, d.Steps[index].Objectives[oIndex] with { Text = text.Text }));
+                objHint.SelectionChanged += (_, _) => Change(d => SetObjective(d, d.Steps[index].Objectives[oIndex] with { NavigationHint = objHint.Value }));
                 optional.Click += (_, _) => Change(d => SetObjective(d, d.Steps[index].Objectives[oIndex] with { Optional = optional.IsChecked == true ? true : null }));
-                row.Children.Add(type); row.Children.Add(target); row.Children.Add(count); row.Children.Add(text); row.Children.Add(optional);
+                row.Children.Add(type); row.Children.Add(target); row.Children.Add(count); row.Children.Add(text); row.Children.Add(objHint); row.Children.Add(optional);
                 row.Children.Add(Ui.Button("🎯", () => session.FocusTarget(o.Type, o.TargetId), "Показать цель на карте"));
                 row.Children.Add(Ui.Button("✕", () => Change(d => SetStep(d, d.Steps[index] with { Objectives = d.Steps[index].Objectives.Where((_, i) => i != oIndex).ToList() }), rebuild: true), "Удалить цель"));
                 c.Children.Add(row);
             }
+
+            // Branching Transitions
+            for (var tri = 0; tri < step.Transitions.Count; tri++)
+            {
+                var tIndex = tri; var tr = step.Transitions[tri];
+                QuestDefinition SetTransition(QuestDefinition d, QuestTransition value) => SetStep(d, d.Steps[index] with { Transitions = d.Steps[index].Transitions.Select((x, i) => i == tIndex ? value : x).ToList() });
+                var trStep = new RefCombo(stepRefs.Where(s => s.Id != step.Id), tr.TargetStepId, "— к этапу —");
+                var trOutcome = new RefCombo(outcomeRefs, tr.OutcomeId, "— или к финалу —");
+                var trPrio = new TextBox { Text = tr.Priority.ToString(), Width = 45, ToolTip = "Приоритет ветки" };
+                var trFallback = new CheckBox { Content = "fallback", IsChecked = tr.IsFallback == true, VerticalAlignment = VerticalAlignment.Center };
+                trStep.SelectionChanged += (_, _) => Change(d => SetTransition(d, d.Steps[index].Transitions[tIndex] with { TargetStepId = trStep.Value }));
+                trOutcome.SelectionChanged += (_, _) => Change(d => SetTransition(d, d.Steps[index].Transitions[tIndex] with { OutcomeId = trOutcome.Value }));
+                trPrio.TextChanged += (_, _) => Change(d => SetTransition(d, d.Steps[index].Transitions[tIndex] with { Priority = (long)Math.Round(Ui.Read(trPrio, 0)) }));
+                trFallback.Click += (_, _) => Change(d => SetTransition(d, d.Steps[index].Transitions[tIndex] with { IsFallback = trFallback.IsChecked == true ? true : null }));
+                c.Children.Add(Ui.Row(Ui.Label("Ветка:"), trStep, trOutcome, Ui.Label("Приор.:"), trPrio, trFallback,
+                    Ui.Button("✕", () => Change(d => SetStep(d, d.Steps[index] with { Transitions = d.Steps[index].Transitions.Where((_, i) => i != tIndex).ToList() }), rebuild: true))));
+            }
+
             var next = new RefCombo(stepRefs.Where(s => s.Id != step.Id), step.NextStepId, "— следующий по порядку / конец —");
             next.SelectionChanged += (_, _) => Change(d => SetStep(d, d.Steps[index] with { NextStepId = next.Value }));
             var fail = new RefCombo(stepRefs.Where(s => s.Id != step.Id), step.FailureStepId, "— при поражении: без провала —");
@@ -267,10 +353,90 @@ public sealed class QuestsPanel : ContentControl
             c.Children.Add(Ui.Row(Ui.Label("Дальше:"), next)); c.Children.Add(Ui.Row(Ui.Label("Если герой пал:"), fail));
             c.Children.Add(Ui.Row(
                 Ui.Button("＋ Цель", () => Change(d => SetStep(d, d.Steps[index] with { Objectives = [.. d.Steps[index].Objectives, new QuestObjective { Id = "obj_" + Guid.NewGuid().ToString("N")[..6], Type = "talk", TargetId = "x", Count = 1, Text = "Новая цель" }] }), rebuild: true)),
+                Ui.Button("＋ Ветка перехода", () => Change(d => SetStep(d, d.Steps[index] with { Transitions = [.. d.Steps[index].Transitions, new QuestTransition { Id = "tr_" + Guid.NewGuid().ToString("N")[..6], Priority = 10 }] }), rebuild: true)),
                 Ui.Button("Удалить этап", () => Change(d => d with { Steps = d.Steps.Where((_, i) => i != index).ToList() }, rebuild: true))));
         }
         steps.Children.Add(Ui.Button("＋ Этап", () => Change(d => d with { Steps = [.. d.Steps, new QuestStep { Id = "step_" + Guid.NewGuid().ToString("N")[..6], Title = $"Этап {d.Steps.Count + 1}",
             Objectives = [new QuestObjective { Id = "obj_" + Guid.NewGuid().ToString("N")[..6], Type = "talk", TargetId = "x", Count = 1, Text = "Новая цель" }] }] }, rebuild: true)));
+
+        // Story Dependencies (ADR-P2-01 & ADR-P2-06)
+        var depBox = new GroupBox { Header = $"Сюжетные зависимости и защита NPC · {q.Dependencies.Count}" }; var depStack = new StackPanel(); depBox.Content = depStack; form.Children.Add(depBox);
+        for (var di = 0; di < q.Dependencies.Count; di++)
+        {
+            var dIdx = di; var dep = q.Dependencies[di];
+            QuestDefinition SetDep(QuestDefinition d, QuestDependencyPolicy val) => d with { Dependencies = d.Dependencies.Select((x, i) => i == dIdx ? val : x).ToList() };
+            var targetNpc = new RefCombo(p.Characters.Where(c => c.Role != "player").Select(c => (c.Id, c.Name)), dep.TargetId, "— NPC —");
+            var policy = new RefCombo(DependencyPolicies, dep.Policy, null);
+            var notif = new RefCombo(NotificationPolicies, dep.NotificationPolicy ?? "immediate", null);
+            var altStep = new RefCombo(stepRefs, dep.AlternateStepId, "— запасной этап —");
+            targetNpc.SelectionChanged += (_, _) => Change(d => SetDep(d, d.Dependencies[dIdx] with { TargetId = targetNpc.Value ?? "x" }));
+            policy.SelectionChanged += (_, _) => Change(d => SetDep(d, d.Dependencies[dIdx] with { Policy = policy.Value ?? "protected" }), rebuild: true);
+            notif.SelectionChanged += (_, _) => Change(d => SetDep(d, d.Dependencies[dIdx] with { NotificationPolicy = notif.Value }));
+            altStep.SelectionChanged += (_, _) => Change(d => SetDep(d, d.Dependencies[dIdx] with { AlternateStepId = altStep.Value }));
+            depStack.Children.Add(Ui.Row(targetNpc, policy, notif, altStep,
+                Ui.Button("✕", () => Change(d => d with { Dependencies = d.Dependencies.Where((_, i) => i != dIdx).ToList() }, rebuild: true))));
+        }
+        depStack.Children.Add(Ui.Button("＋ Зависимость NPC", () => Change(d => d with
+        {
+            Dependencies = [.. d.Dependencies, new QuestDependencyPolicy
+            {
+                Id = "dep_" + Guid.NewGuid().ToString("N")[..6],
+                TargetKind = "character",
+                TargetId = p.Characters.FirstOrDefault(c => c.Role != "player")?.Id ?? "x",
+                Policy = "protected",
+                Scope = "while_quest_active",
+                NotificationPolicy = "immediate"
+            }]
+        }, rebuild: true)));
+
+        // Outcomes (ADR-P2-02)
+        var outBox = new GroupBox { Header = $"Финалы и развилки наград · {q.Outcomes.Count}" }; var outStack = new StackPanel(); outBox.Content = outStack; form.Children.Add(outBox);
+        for (var oi = 0; oi < q.Outcomes.Count; oi++)
+        {
+            var oIdx = oi; var oc = q.Outcomes[oi];
+            QuestDefinition SetOut(QuestDefinition d, QuestOutcomeDefinition val) => d with { Outcomes = d.Outcomes.Select((x, i) => i == oIdx ? val : x).ToList() };
+            var oTitle = new TextBox { Text = oc.Title, MinWidth = 120 };
+            var oStatus = new RefCombo([("completed", "Выполнен"), ("failed", "Провален")], oc.Status, null);
+            var oGold = new TextBox { Text = oc.RewardGold.ToString(), Width = 60, ToolTip = "Золото" };
+            var oXp = new TextBox { Text = oc.RewardXp.ToString(), Width = 60, ToolTip = "Опыт" };
+            oTitle.TextChanged += (_, _) => Change(d => SetOut(d, d.Outcomes[oIdx] with { Title = oTitle.Text }));
+            oStatus.SelectionChanged += (_, _) => Change(d => SetOut(d, d.Outcomes[oIdx] with { Status = oStatus.Value ?? "completed" }));
+            oGold.TextChanged += (_, _) => Change(d => SetOut(d, d.Outcomes[oIdx] with { RewardGold = Math.Max(0, (long)Ui.Read(oGold, 0)) }));
+            oXp.TextChanged += (_, _) => Change(d => SetOut(d, d.Outcomes[oIdx] with { RewardXp = Math.Max(0, (long)Ui.Read(oXp, 0)) }));
+            outStack.Children.Add(Ui.Row(Ui.Label(oc.Id), oTitle, oStatus, Ui.Label("Зол:"), oGold, Ui.Label("Оп:"), oXp,
+                Ui.Button("✕", () => Change(d => d with { Outcomes = d.Outcomes.Where((_, i) => i != oIdx).ToList() }, rebuild: true))));
+        }
+        outStack.Children.Add(Ui.Button("＋ Финал (Outcome)", () => Change(d => d with
+        {
+            Outcomes = [.. d.Outcomes, new QuestOutcomeDefinition
+            {
+                Id = "outcome_" + (d.Outcomes.Count + 1),
+                Title = $"Финал {d.Outcomes.Count + 1}",
+                Status = "completed",
+                RewardGold = d.RewardGold,
+                RewardXp = d.RewardXp
+            }]
+        }, rebuild: true)));
+
+        // Deadline (ADR-P2-07)
+        var dlBox = new GroupBox { Header = "Дедлайн (игровые такты, 30 тактов = 1 сек)" }; var dlStack = new StackPanel(); dlBox.Content = dlStack; form.Children.Add(dlBox);
+        var hasDl = new CheckBox { Content = "Ограничить время выполнения", IsChecked = q.Deadline is not null };
+        hasDl.Click += (_, _) => Change(d => d with { Deadline = hasDl.IsChecked == true ? new QuestDeadline { StartTrigger = "on_accept", DurationTicks = 30 * 60, Outcome = "fail" } : null }, rebuild: true);
+        dlStack.Children.Add(hasDl);
+        if (q.Deadline is { } dl)
+        {
+            var dlTrig = new RefCombo([("on_accept", "При принятии"), ("on_offer", "При предложении"), ("on_world_event", "По событию мира")], dl.StartTrigger, null);
+            var dlTicks = Ui.Number("Длительность, тактов", dl.DurationTicks);
+            var dlOut = new RefCombo([("fail", "Провал квеста"), ("unavailable", "Сделать недоступным"), ("alternate_path", "Переход на запасной этап"), ("skip_step", "Пропустить этап"), ("change_reward", "Изменить награду")], dl.Outcome, null);
+            var dlStep = new RefCombo(stepRefs, dl.TargetStepId, "— целевой этап —");
+            dlTrig.SelectionChanged += (_, _) => Change(d => d with { Deadline = d.Deadline! with { StartTrigger = dlTrig.Value ?? "on_accept" } });
+            dlTicks.Box.TextChanged += (_, _) => Change(d => d with { Deadline = d.Deadline! with { DurationTicks = Math.Max(1, (long)Ui.Read(dlTicks.Box, 300)) } });
+            dlOut.SelectionChanged += (_, _) => Change(d => d with { Deadline = d.Deadline! with { Outcome = dlOut.Value ?? "fail" } });
+            dlStep.SelectionChanged += (_, _) => Change(d => d with { Deadline = d.Deadline! with { TargetStepId = dlStep.Value } });
+            dlStack.Children.Add(Ui.Row(Ui.Label("Старт:"), dlTrig, Ui.Label("Исход:"), dlOut));
+            dlStack.Children.Add(dlTicks.Element);
+            dlStack.Children.Add(Ui.Row(Ui.Label("Этап при истечении:"), dlStep));
+        }
 
         // Start rules.
         var start = new GroupBox { Header = "Когда квест можно начать" }; var st = new StackPanel(); start.Content = st; form.Children.Add(start);
@@ -279,11 +445,11 @@ public sealed class QuestsPanel : ContentControl
         {
             var i0 = ci; var cnd = q.Conditions[ci];
             var type = new RefCombo(ConditionTypes, cnd.Type, null);
-            FrameworkElement target = cnd.Type is "goldAtLeast" ? new TextBox { Text = (cnd.Value ?? 0).ToString(), Width = 80 } : cnd.Type is "flagTrue" or "flagFalse" ? new TextBox { Text = cnd.TargetId ?? "", Width = 120 } : new RefCombo(Targets(p, cnd.Type), cnd.TargetId, "— выбрать —");
+            FrameworkElement target = cnd.Type is "goldAtLeast" or "levelAtLeast" ? new TextBox { Text = (cnd.Value ?? 0).ToString(), Width = 80 } : cnd.Type is "flagTrue" or "flagFalse" or "heroKnowsFact" ? new TextBox { Text = cnd.TargetId ?? "", Width = 120 } : new RefCombo(Targets(p, cnd.Type), cnd.TargetId, "— выбрать —");
             QuestDefinition Set(QuestDefinition d, QuestCondition v) => d with { Conditions = d.Conditions.Select((x, i) => i == i0 ? v : x).ToList() };
             type.SelectionChanged += (_, _) => Change(d => Set(d, new QuestCondition { Type = type.Value ?? "flagTrue" }), rebuild: true);
             if (target is RefCombo combo) combo.SelectionChanged += (_, _) => Change(d => Set(d, d.Conditions[i0] with { TargetId = combo.Value }));
-            else if (target is TextBox box) box.TextChanged += (_, _) => Change(d => Set(d, cnd.Type == "goldAtLeast" ? d.Conditions[i0] with { Value = Math.Max(0, Ui.Read(box, 0)) } : d.Conditions[i0] with { TargetId = box.Text.Trim().Length > 0 ? box.Text.Trim() : null }));
+            else if (target is TextBox box) box.TextChanged += (_, _) => Change(d => Set(d, cnd.Type is "goldAtLeast" or "levelAtLeast" ? d.Conditions[i0] with { Value = Math.Max(0, Ui.Read(box, 0)) } : d.Conditions[i0] with { TargetId = box.Text.Trim().Length > 0 ? box.Text.Trim() : null }));
             st.Children.Add(Ui.Row(type, target, Ui.Button("✕", () => Change(d => d with { Conditions = d.Conditions.Where((_, i) => i != i0).ToList() }, rebuild: true))));
         }
         for (var ti = 0; ti < q.Triggers.Count; ti++)
@@ -315,7 +481,78 @@ public sealed class QuestsPanel : ContentControl
         form.Children.Add(Ui.Row(
             Ui.Button("💾 Сохранить квест", () => session.Apply([EditorSession.Op("quest.upsert") with { Quest = draft! }], $"Квест «{draft!.Name}» сохранён.")),
             Ui.Button("Удалить квест", () => { if (session.Apply([EditorSession.Op("quest.remove") with { DefinitionId = q.Id }], "Квест удалён.")) { selected = null; draft = null; Build(); } })));
-        form.Children.Add(Ui.Label("Ошибки ссылок (нет цели, NPC не на карте) показываются при «▶ Играть» — пакет не публикуется, пока они есть.", true, 11));
+        form.Children.Add(Ui.Label("Ошибки ссылок (нет цели, NPC не на карте, конфликты политик) показываются при «▶ Играть» — пакет не публикуется, пока они есть.", true, 11));
         return form;
+    }
+
+    private UIElement InteractionsSection(ProjectDocument p)
+    {
+        var box = new GroupBox { Header = $"Сценарные взаимодействия · {p.QuestInteractions.Count}" };
+        var s = new StackPanel(); box.Content = s;
+        foreach (var inter in p.QuestInteractions)
+        {
+            var cur = inter;
+            s.Children.Add(Ui.Row(
+                Ui.Label($"{cur.Name} ({cur.TriggerType} → {cur.TargetId}) · вариантов: {cur.Choices.Count}"),
+                Ui.Button("Удалить", () => session.Apply([EditorSession.Op("interaction.remove") with { DefinitionId = cur.Id }], "Взаимодействие удалено."))));
+        }
+        s.Children.Add(Ui.Button("＋ Новое взаимодействие", () =>
+        {
+            var id = ContentAuthoring.NewId(p, "inter");
+            var targetId = p.Zones.FirstOrDefault()?.Id ?? p.Characters.FirstOrDefault()?.Id ?? "target_1";
+            var inter = new QuestInteractionDefinition
+            {
+                Id = id,
+                Name = "Осмотр места",
+                TriggerType = p.Zones.Count > 0 ? "zone_inspect" : "npc_interact",
+                TargetId = targetId,
+                Prompt = "Осмотреть",
+                Description = "Вы замечаете следы у дороги.",
+                ConsumeOnUse = true,
+                Choices = [new() { Id = "choice_1", Text = "Изучить следы", ResultText = "Найдена улика." }]
+            };
+            session.Apply([EditorSession.Op("interaction.upsert") with { Interaction = inter }], $"Создано взаимодействие «{inter.Name}».");
+        }));
+        return box;
+    }
+
+    private UIElement DynamicTemplatesSection(ProjectDocument p)
+    {
+        var box = new GroupBox { Header = $"Шаблоны динамических квестов · {p.DynamicQuestTemplates.Count}" };
+        var s = new StackPanel(); box.Content = s;
+        foreach (var tpl in p.DynamicQuestTemplates)
+        {
+            var cur = tpl;
+            s.Children.Add(Ui.Row(
+                Ui.Label($"{cur.Name} ({cur.WorldEventType}) · макс. {cur.MaxActiveInstances}"),
+                Ui.Button("Удалить", () => session.Apply([EditorSession.Op("dynamicTemplate.remove") with { DefinitionId = cur.Id }], "Шаблон удалён."))));
+        }
+        s.Children.Add(Ui.Button("＋ Новый шаблон", () =>
+        {
+            var id = ContentAuthoring.NewId(p, "dyntpl");
+            var giverId = p.Characters.FirstOrDefault(c => c.Role is "neutral" or "ally")?.Id;
+            var itemId = p.Items.FirstOrDefault()?.Id;
+            var tpl = new DynamicQuestTemplate
+            {
+                Id = id,
+                Name = "Поставка припасов",
+                WorldEventType = "resource_deficit",
+                StartMode = "offer_and_accept",
+                GiverCharacterId = giverId,
+                TargetItemId = itemId,
+                ObjectiveType = "deliver",
+                TargetCount = 3,
+                TitleTemplate = "Поставка: {item}",
+                OfferTextTemplate = "Нам срочно требуется {item}.",
+                ProgressTextTemplate = "Ждём поставку {item}.",
+                CompleteTextTemplate = "Спасибо за выручку!",
+                RewardGold = 25,
+                RewardXp = 40,
+                CooldownTicks = 30 * 60,
+                MaxActiveInstances = 1
+            };
+            session.Apply([EditorSession.Op("dynamicTemplate.upsert") with { DynamicTemplate = tpl }], $"Создан шаблон «{tpl.Name}».");
+        }));
+        return box;
     }
 }

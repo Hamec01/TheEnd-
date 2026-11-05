@@ -750,17 +750,79 @@ public sealed class PlayPanel : ContentControl
                 Child = new TextBlock { Text = $"{keys[i]}\n{skill?.Name ?? "—"}\n{(cd > 0 ? $"{cd:0.0} с" : skill is null ? "" : "готово")}", TextAlignment = TextAlignment.Center, Foreground = Ui.Text, FontSize = 11, TextWrapping = TextWrapping.Wrap } });
         }
         hud.Children.Add(skills);
-        hud.Children.Add(Ui.Title("Задания"));
-        if (world.Quests.Count == 0) hud.Children.Add(Ui.Label("Поговорите с персонажами (ПКМ).", true));
-        foreach (var q in world.Quests)
+        if (world.ActiveInteraction is { } activeInter)
         {
-            var def = package.Quests.FirstOrDefault(x => x.Id == q.QuestId);
-            if (def is null) continue;
-            if (q.Status != "active") { hud.Children.Add(Ui.Label(q.Status == "completed" ? $"✓ {def.Name}" : $"✗ {def.Name} (провален)", true)); continue; }
+            var interBox = new GroupBox { Header = $"Событие: {activeInter.Title}", Margin = new Thickness(0, 4, 0, 4) };
+            var ib = new StackPanel(); interBox.Content = ib;
+            ib.Children.Add(new TextBlock { Text = activeInter.Description, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text, Margin = new Thickness(0, 0, 0, 4) });
+            foreach (var ch in activeInter.Choices)
+            {
+                var choiceId = ch.Id;
+                var btn = Ui.Button(ch.Available ? $"▶ {ch.Text}" : $"🔒 {ch.Text} ({ch.LockedReason})", () =>
+                {
+                    if (session.PlaySessionId is not { } sid) return;
+                    try { session.Sessions.Input(sid, new PlayerInput { Type = "chooseInteraction", InteractionId = activeInter.InteractionId, ChoiceId = choiceId }); }
+                    catch (InvalidDataException e) { session.Say(e.Message); }
+                });
+                btn.IsEnabled = ch.Available;
+                ib.Children.Add(btn);
+            }
+            ib.Children.Add(Ui.Button("Закрыть", () =>
+            {
+                if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "closeInteraction" });
+            }));
+            hud.Children.Add(interBox);
+        }
+        hud.Children.Add(Ui.Title("Задания"));
+        var hintRow = new WrapPanel { Margin = new Thickness(0, 0, 0, 4) };
+        hintRow.Children.Add(Ui.Label("Подсказки: ", true, 11));
+        foreach (var (prefId, prefLabel) in new[] { ("all", "Все"), ("approximate", "Область"), ("text_only", "Текст"), ("off", "Выкл") })
+        {
+            var pId = prefId;
+            var btn = Ui.Button((world.NavigationHintPreference ?? "all") == pId ? $"[{prefLabel}]" : prefLabel, () =>
+            {
+                if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "setNavigationHintPreference", HintPreference = pId });
+            });
+            hintRow.Children.Add(btn);
+        }
+        hud.Children.Add(hintRow);
+        var allQuestDefs = package.Quests.Concat(world.DynamicQuests.Select(d => d.Quest)).ToList();
+        var visibleQuests = world.Quests.Where(q => q.IsHidden != true).ToList();
+        if (visibleQuests.Count == 0) hud.Children.Add(Ui.Label("Поговорите с персонажами (ПКМ).", true));
+        foreach (var q in visibleQuests)
+        {
+            var def = allQuestDefs.FirstOrDefault(x => x.Id == q.QuestId);
+            if (def is null)
+            {
+                hud.Children.Add(Ui.Label($"⚠ {q.QuestId} (описание отсутствует)", true));
+                continue;
+            }
+            var visStatus = q.KnownStatus ?? q.Status;
+            var visStepId = q.KnownStepId ?? q.StepId;
+            if (visStatus == "offered")
+            {
+                hud.Children.Add(Ui.Label($"❗ Предложено: {def.Name}"));
+                if (def.OfferText.Length > 0) hud.Children.Add(Ui.Label($"    «{def.OfferText}»", true, 11));
+                var qId = q.QuestId;
+                hud.Children.Add(Ui.Row(
+                    Ui.Button("✓ Принять", () => { if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "acceptQuest", QuestId = qId }); }),
+                    Ui.Button("✕ Отклонить", () => { if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "declineQuest", QuestId = qId }); })));
+                continue;
+            }
+            if (visStatus != "active")
+            {
+                hud.Children.Add(Ui.Label(visStatus == "completed" ? $"✓ {def.Name}" : visStatus == "unavailable" ? $"⊘ {def.Name} (недоступен)" : $"✗ {def.Name} (провален)", true));
+                continue;
+            }
             // Current stage: explicit steps or the simple objective chain.
-            var step = def.Steps.FirstOrDefault(x => x.Id == q.StepId);
+            var step = def.Steps.FirstOrDefault(x => x.Id == visStepId);
             var objectives = step?.Objectives ?? (q.ObjectiveIndex < def.Objectives.Count ? [def.Objectives[(int)q.ObjectiveIndex]] : []);
-            hud.Children.Add(Ui.Label($"• {def.Name}{(step is not null && step.Title.Length > 0 ? " — " + step.Title : "")}"));
+            var dueTick = q.StepDeadlineDueTick ?? q.DeadlineDueTick;
+            var dlVisibility = step?.Deadline?.Visibility ?? def.Deadline?.Visibility ?? "timer";
+            var timerText = dueTick is { } due && dlVisibility != "hidden"
+                ? $" · ⏳ {Math.Max(0, (due - save.WorldTick) / 30.0):0.0} с"
+                : "";
+            hud.Children.Add(Ui.Label($"• {def.Name}{(step is not null && step.Title.Length > 0 ? " — " + step.Title : "")}{timerText}"));
             foreach (var o in objectives)
             {
                 var count = q.Counts.FirstOrDefault(c => c.ObjectiveId == o.Id)?.Count ?? (step is null ? q.Count : 0);
@@ -775,8 +837,8 @@ public sealed class PlayPanel : ContentControl
         foreach (var itemId in world.Bag.Distinct())
         {
             var def = package.Items.FirstOrDefault(i => i.Id == itemId); var n = world.Bag.Count(x => x == itemId);
-            var action = def?.Kind is "weapon" or "armor" ? "equip" : def?.Kind == "consumable" ? "use" : null;
-            var button = Ui.Button($"{def?.Name ?? itemId}{(n > 1 ? $" ×{n}" : "")}{(action == "equip" ? " · надеть" : action == "use" ? " · использовать" : "")}", () =>
+            var action = def?.Kind is "weapon" or "armor" ? "equip" : def?.Kind is "consumable" or "quest" ? "use" : null;
+            var button = Ui.Button($"{def?.Name ?? itemId}{(n > 1 ? $" ×{n}" : "")}{(def?.Kind == "quest" ? " 🔑" : "")}{(action == "equip" ? " · надеть" : action == "use" ? " · использовать" : "")}", () =>
             {
                 if (action is null || session.PlaySessionId is not { } sid) return;
                 try { session.Sessions.Input(sid, new PlayerInput { Type = action, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }

@@ -354,11 +354,37 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             void Show() => picture.Content = view.Value is { } id && rig.Modules.TryGetValue(id, out var module) ? Preview(Session.Library.RigFilePath(rig.AtlasFile(module.Atlas)), module.Rect) : null;
             Show(); view.SelectionChanged += (_, _) => Show();
         }
+        RefCombo? linkedQuest = null;
+        CheckBox? canDrop = null, canSell = null, canTrade = null, removeOnComplete = null, showInQuestInv = null;
+        TextBox? knowledgeFact = null;
+        if (i.Kind == "quest" || i.LinkedQuestId is not null)
+        {
+            var qBox = new GroupBox { Header = "Квестовые правила предмета" }; var qv = new StackPanel(); qBox.Content = qv; f.Children.Add(qBox);
+            linkedQuest = Choice(qv, "Связанный квест", project.Quests.Select(q => (q.Id, q.Name)), i.LinkedQuestId, "— нет —");
+            canDrop = new CheckBox { Content = "Разрешить выбросить", IsChecked = i.CanDrop == true };
+            canSell = new CheckBox { Content = "Разрешить продать", IsChecked = i.CanSell == true };
+            canTrade = new CheckBox { Content = "Разрешить передать", IsChecked = i.CanTrade == true };
+            removeOnComplete = new CheckBox { Content = "Удалять по завершении квеста", IsChecked = i.RemoveOnQuestComplete ?? true };
+            showInQuestInv = new CheckBox { Content = "Показывать в квестовом кармане", IsChecked = i.ShowInQuestInventory ?? true };
+            foreach (var cb in new[] { canDrop, canSell, canTrade, removeOnComplete, showInQuestInv })
+            {
+                cb.Click += (_, _) => MarkDirty();
+                qv.Children.Add(cb);
+            }
+            knowledgeFact = Field(qv, "Открывает факт знания при чтении/использовании (ID)", i.KnowledgeFactId);
+        }
         ItemDefinition Read() => i with
         {
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : i.Name, Kind = kind.Value ?? i.Kind, Description = Optional(description),
             Price = (long)Clamped(price, i.Price, 0, 1000000000), Attack = attack is not null ? attack() : i.Attack ?? ((kind.Value ?? i.Kind) == "weapon" ? ContentAuthoring.NewItem(project, "weapon").Attack : null),
-            Armor = armor is not null ? Clamped(armor, 0, 0, 10000) : i.Armor, Heal = heal is not null ? Clamped(heal, 0, 0, 1000000) : i.Heal, VisualModuleId = view is not null ? view.Value : i.VisualModuleId
+            Armor = armor is not null ? Clamped(armor, 0, 0, 10000) : i.Armor, Heal = heal is not null ? Clamped(heal, 0, 0, 1000000) : i.Heal, VisualModuleId = view is not null ? view.Value : i.VisualModuleId,
+            LinkedQuestId = linkedQuest is not null ? linkedQuest.Value : i.LinkedQuestId,
+            CanDrop = canDrop is not null ? canDrop.IsChecked == true : i.CanDrop,
+            CanSell = canSell is not null ? canSell.IsChecked == true : i.CanSell,
+            CanTrade = canTrade is not null ? canTrade.IsChecked == true : i.CanTrade,
+            RemoveOnQuestComplete = removeOnComplete is not null ? removeOnComplete.IsChecked == true : i.RemoveOnQuestComplete,
+            ShowInQuestInventory = showInQuestInv is not null ? showInQuestInv.IsChecked == true : i.ShowInQuestInventory,
+            KnowledgeFactId = knowledgeFact is not null ? Optional(knowledgeFact) : i.KnowledgeFactId
         };
         return (f, Read);
     }

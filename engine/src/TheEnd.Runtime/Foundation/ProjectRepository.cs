@@ -272,7 +272,9 @@ public sealed class ProjectRepository(string root)
                             "quest.upsert" => UpsertDefinition(next, op.Quest!.Id, n => n with { Quests = [.. n.Quests.Where(x => x.Id != op.Quest.Id), op.Quest] }),
                             "skill.upsert" => UpsertDefinition(next, op.Skill!.Id, n => n with { Skills = [.. n.Skills.Where(x => x.Id != op.Skill.Id), op.Skill] }),
                             "zone.upsert" => UpsertDefinition(next, op.Zone!.Id, n => n with { Zones = [.. n.Zones.Where(x => x.Id != op.Zone.Id), op.Zone] }),
-                            "item.remove" or "character.remove" or "arena.remove" or "quest.remove" or "skill.remove" or "zone.remove" => RemoveDefinition(next, op.Type, op.DefinitionId!),
+                            "interaction.upsert" => UpsertDefinition(next, op.Interaction!.Id, n => n with { QuestInteractions = [.. n.QuestInteractions.Where(x => x.Id != op.Interaction.Id), op.Interaction] }),
+                            "dynamicTemplate.upsert" => UpsertDefinition(next, op.DynamicTemplate!.Id, n => n with { DynamicQuestTemplates = [.. n.DynamicQuestTemplates.Where(x => x.Id != op.DynamicTemplate.Id), op.DynamicTemplate] }),
+                            "item.remove" or "character.remove" or "arena.remove" or "quest.remove" or "skill.remove" or "zone.remove" or "interaction.remove" or "dynamicTemplate.remove" => RemoveDefinition(next, op.Type, op.DefinitionId!),
                             "gameplay.set" => next with { Gameplay = op.Gameplay },
                             "folder.upsert" => next with { SceneFolders = [.. next.SceneFolders.Where(x => x.Id != op.Folder!.Id), op.Folder!] },
                             "folder.remove" => SceneStructure.RemoveFolder(next, op.DefinitionId!),
@@ -321,6 +323,8 @@ public sealed class ProjectRepository(string root)
         ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
         ["folder.upsert"] = ["folder"], ["folder.remove"] = ["definitionId"], ["group.upsert"] = ["group"], ["group.remove"] = ["definitionId"],
         ["brush.upsert"] = ["brush"], ["brush.remove"] = ["definitionId"],
+        ["interaction.upsert"] = ["interaction"], ["interaction.remove"] = ["definitionId"],
+        ["dynamicTemplate.upsert"] = ["dynamicTemplate"], ["dynamicTemplate.remove"] = ["definitionId"],
         ["composite.upsert"] = ["composite"], ["composite.remove"] = ["definitionId"], ["composite.place"] = ["compositeInstance"], ["composite.instance.set"] = ["compositeInstance"], ["composite.detach"] = ["definitionId"],
     };
     /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
@@ -330,7 +334,7 @@ public sealed class ProjectRepository(string root)
         var present = new (string Name, bool Set)[] { ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
-            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null) };
+            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
         // gameplay.set with null clears the settings; world.reference with null detaches the underlay.
@@ -338,7 +342,7 @@ public sealed class ProjectRepository(string root)
             if (name is not ("gameplay" or "assetId") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
     }
     private static IEnumerable<string> DefinitionIds(ProjectDocument p) =>
-        p.Items.Select(x => x.Id).Concat(p.Characters.Select(x => x.Id)).Concat(p.Arenas.Select(x => x.Id)).Concat(p.Quests.Select(x => x.Id)).Concat(p.Skills.Select(x => x.Id)).Concat(p.Zones.Select(x => x.Id));
+        p.Items.Select(x => x.Id).Concat(p.Characters.Select(x => x.Id)).Concat(p.Arenas.Select(x => x.Id)).Concat(p.Quests.Select(x => x.Id)).Concat(p.Skills.Select(x => x.Id)).Concat(p.Zones.Select(x => x.Id)).Concat(p.QuestInteractions.Select(x => x.Id)).Concat(p.DynamicQuestTemplates.Select(x => x.Id));
     private static ProjectDocument UpsertDefinition(ProjectDocument p, string id, Func<ProjectDocument, ProjectDocument> upsert)
     {
         var next = upsert(p);
@@ -349,10 +353,11 @@ public sealed class ProjectRepository(string root)
     private static ProjectDocument RemoveDefinition(ProjectDocument p, string type, string id)
     {
         var exists = type switch { "item.remove" => p.Items.Any(x => x.Id == id), "character.remove" => p.Characters.Any(x => x.Id == id),
-            "arena.remove" => p.Arenas.Any(x => x.Id == id), "skill.remove" => p.Skills.Any(x => x.Id == id), "zone.remove" => p.Zones.Any(x => x.Id == id), _ => p.Quests.Any(x => x.Id == id) };
+            "arena.remove" => p.Arenas.Any(x => x.Id == id), "skill.remove" => p.Skills.Any(x => x.Id == id), "zone.remove" => p.Zones.Any(x => x.Id == id),
+            "interaction.remove" => p.QuestInteractions.Any(x => x.Id == id), "dynamicTemplate.remove" => p.DynamicQuestTemplates.Any(x => x.Id == id), _ => p.Quests.Any(x => x.Id == id) };
         if (!exists) throw new InvalidDataException("Определение не найдено.");
         var usages = TheEnd.Runtime.Gameplay.GameplayRules.Usages(p, id);
-        if (type != "quest.remove" && usages.Count > 0) throw new InvalidDataException("Определение используется: " + string.Join(", ", usages.Take(5)) + ". Сначала уберите ссылки.");
+        if (type is not ("quest.remove" or "interaction.remove" or "dynamicTemplate.remove") && usages.Count > 0) throw new InvalidDataException("Определение используется: " + string.Join(", ", usages.Take(5)) + ". Сначала уберите ссылки.");
         return type switch
         {
             "item.remove" => p with { Items = p.Items.Where(x => x.Id != id).ToList() },
@@ -360,6 +365,8 @@ public sealed class ProjectRepository(string root)
             "arena.remove" => p with { Arenas = p.Arenas.Where(x => x.Id != id).ToList() },
             "skill.remove" => p with { Skills = p.Skills.Where(x => x.Id != id).ToList() },
             "zone.remove" => p with { Zones = p.Zones.Where(x => x.Id != id).ToList() },
+            "interaction.remove" => p with { QuestInteractions = p.QuestInteractions.Where(x => x.Id != id).ToList() },
+            "dynamicTemplate.remove" => p with { DynamicQuestTemplates = p.DynamicQuestTemplates.Where(x => x.Id != id).ToList() },
             _ => p with { Quests = p.Quests.Where(x => x.Id != id).ToList() }
         };
     }

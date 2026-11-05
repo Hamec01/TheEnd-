@@ -100,6 +100,7 @@ public sealed partial class NativeViewport
         foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
         if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(new((float)ox, (float)oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
         if (aimingSlot is { } slot && SkillFor(attachment.Project, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
+        DrawQuestMarkers(world, px);
         // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses.
         var actorPlacements = world.Actors.Select(a => a.PlacementId).OfType<string>().ToHashSet(StringComparer.Ordinal);
         var drawables = new List<(double Z, Action Draw)>();
@@ -109,6 +110,76 @@ public sealed partial class NativeViewport
         foreach (var actor in world.Actors) drawables.Add((actor.Z, () => DrawActor(actor, attachment.Project, px, actor.Id == hero.Id)));
         foreach (var (_, draw) in drawables.OrderBy(d => d.Z)) draw();
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
+        batch.End();
+        DrawMinimapOverlay(width, height, attachment.Project, world, hero);
+    }
+
+    private void DrawQuestMarkers(GameWorldState world, float px)
+    {
+        foreach (var m in world.QuestMarkers)
+        {
+            var pos = new XPoint((float)m.X, (float)m.Z);
+            if (m.Kind == "objective_area")
+            {
+                var rad = (float)Math.Max(2.0, m.Radius);
+                batch!.Draw(circle!, pos, null, new XColor(245, 200, 75, 45), 0, new XPoint(CircleSize / 2f), new XPoint(rad * 2f / CircleSize), SpriteEffects.None, 0);
+                DrawRing(pos, rad, Math.Max(px * 2, .05f), new XColor(245, 200, 75, 190));
+            }
+            else if (m.Kind == "quest_offer")
+            {
+                DrawRing(pos, .85f, Math.Max(px * 2.5f, .05f), new XColor(255, 215, 60, 230));
+            }
+            else
+            {
+                DrawRing(pos, .75f, Math.Max(px * 2.5f, .05f), new XColor(90, 230, 255, 230));
+                batch!.Draw(circle!, pos, null, new XColor(90, 230, 255, 160), 0, new XPoint(CircleSize / 2f), new XPoint(.4f / CircleSize), SpriteEffects.None, 0);
+            }
+        }
+    }
+
+    private void DrawMinimapOverlay(int width, int height, ProjectDocument project, GameWorldState world, ActorState hero)
+    {
+        if (width < 260 || height < 260) return;
+        const float mapSize = 136f, pad = 12f;
+        var origin = new XPoint(width - mapSize - pad, pad);
+        var space = project.Spaces[0];
+        var sx = mapSize / (float)Math.Max(1.0, space.Width);
+        var sz = mapSize / (float)Math.Max(1.0, space.Depth);
+        XPoint MapPt(double wx, double wz) => origin + new XPoint((float)wx * sx, (float)wz * sz);
+
+        batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
+        batch.Draw(whitePixel!, origin, null, new XColor(18, 24, 22, 210), 0, XPoint.Zero, new XPoint(mapSize, mapSize), SpriteEffects.None, 0);
+
+        foreach (var zone in project.Zones)
+        {
+            if (zone.RequiresDiscovery == true && !world.DiscoveredZoneIds.Contains(zone.Id)) continue;
+            var zp = MapPt(zone.X, zone.Z);
+            var zCol = zone.Safe == true || zone.Type == "safe"
+                ? new XColor(80, 200, 120, 90)
+                : zone.Passability == "blocked"
+                    ? new XColor(180, 70, 70, 90)
+                    : new XColor(140, 170, 210, 75);
+            var rPx = (float)Math.Max(3.0, (zone.Radius ?? Math.Max(zone.Width ?? 6, zone.Depth ?? 6) * 0.5) * Math.Min(sx, sz));
+            batch.Draw(circle!, zp, null, zCol, 0, new XPoint(CircleSize / 2f), new XPoint(rPx * 2f / CircleSize), SpriteEffects.None, 0);
+        }
+
+        foreach (var m in world.QuestMarkers)
+        {
+            var mp = MapPt(m.X, m.Z);
+            if (m.Kind == "objective_area")
+            {
+                var rPx = (float)Math.Max(5.0, m.Radius * Math.Min(sx, sz));
+                batch.Draw(circle!, mp, null, new XColor(245, 200, 75, 95), 0, new XPoint(CircleSize / 2f), new XPoint(rPx * 2f / CircleSize), SpriteEffects.None, 0);
+            }
+            else
+            {
+                var col = m.Kind == "quest_offer" ? new XColor(255, 215, 60, 255) : new XColor(90, 230, 255, 255);
+                batch.Draw(circle!, mp, null, col, 0, new XPoint(CircleSize / 2f), new XPoint(7f / CircleSize), SpriteEffects.None, 0);
+            }
+        }
+
+        var hp = MapPt(hero.X, hero.Z);
+        batch.Draw(circle!, hp, null, new XColor(255, 255, 255, 255), 0, new XPoint(CircleSize / 2f), new XPoint(6f / CircleSize), SpriteEffects.None, 0);
         batch.End();
     }
 

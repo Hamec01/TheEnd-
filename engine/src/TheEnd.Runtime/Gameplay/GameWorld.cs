@@ -46,6 +46,8 @@ public sealed partial class GameWorld
     private readonly List<Effect> effects = [];
     private const double SkillRecoverySeconds = .15, ImpactSeconds = .45;
     private readonly List<QuestDefinition> questDefinitions;
+    private readonly List<QuestInteractionDefinition> interactionDefinitions;
+    private readonly List<DynamicQuestTemplate> dynamicTemplates;
     private readonly Dictionary<string, (WorldPlacement Placement, PrefabComponents Components)> placements = new(StringComparer.Ordinal);
     private readonly ChunkGrid<Obstacle> obstacles;
     private readonly ulong seed;
@@ -75,7 +77,9 @@ public sealed partial class GameWorld
         foreach (var character in project.Characters) characters[character.Id] = character;
         foreach (var definition in project.Arenas) arenas[definition.Id] = definition;
         foreach (var skill in project.Skills) skills[skill.Id] = skill;
-        questDefinitions = project.Quests;
+        questDefinitions = [.. project.Quests];
+        interactionDefinitions = [.. project.QuestInteractions];
+        dynamicTemplates = [.. project.DynamicQuestTemplates];
         var hero = project.Gameplay is { } gameplay && characters.TryGetValue(gameplay.PlayerCharacterId, out var chosen) ? chosen : DefaultHero;
         characters.TryAdd(hero.Id, hero);
         foreach (var placement in project.Placements)
@@ -105,6 +109,7 @@ public sealed partial class GameWorld
         Gold = project.Gameplay?.StartingGold ?? 0;
         foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.ContainsKey(id)) Bag.Add(id);
         EquipBest();
+        InitializeHiddenAutoQuests();
         Event("info", "Мир запущен. ПКМ — идти, атаковать или говорить; Z — достать/убрать оружие.");
     }
 
@@ -136,7 +141,7 @@ public sealed partial class GameWorld
                 player.Order = "attack"; player.OrderTargetId = target; break;
             case "interact" when input.TargetId is { } other:
                 if (!player.Alive) return;
-                if (Find(other) is null && !placements.ContainsKey(other)) { Event("error", "Объект не найден."); return; }
+                if (Find(other) is null && !placements.ContainsKey(other) && !zones.ContainsKey(other)) { Event("error", "Объект не найден."); return; }
                 player.Order = "interact"; player.OrderTargetId = other; CancelWindup(player); break;
             case "cast" when input.SkillId is { } skillId && input.X is { } cx && input.Z is { } cz:
                 if (!player.Alive) return;
@@ -154,6 +159,16 @@ public sealed partial class GameWorld
             case "equip" when input.ItemId is { } equip: Equip(equip); break;
             case "unequip" when input.ItemId is { } unequip: Unequip(unequip); break;
             case "use" when input.ItemId is { } use: Use(use); break;
+            case "dropItem" when input.ItemId is { } drop: DropItem(drop); break;
+            case "sellItem" when input.ItemId is { } sell: SellItem(sell); break;
+            case "tradeItem" when input.ItemId is { } trade: TradeItem(trade); break;
+            case "acceptQuest": AcceptQuest(input.QuestId); break;
+            case "declineQuest": DeclineQuest(input.QuestId); break;
+            case "chooseInteraction": ChooseInteraction(input.InteractionId, input.ChoiceId); break;
+            case "closeInteraction": activeInteraction = null; break;
+            case "inspectZone" when input.TargetId is { } iz: InspectZone(iz); break;
+            case "setNavigationHintPreference": navigationHintPreference = input.HintPreference ?? "all"; break;
+            case "triggerWorldEvent" when input.EventType is { } ev: TriggerWorldEvent(ev, input.SubjectId ?? "world", input.TargetId); break;
             default: throw new InvalidDataException("Неполная команда игрока.");
         }
     }
@@ -183,6 +198,7 @@ public sealed partial class GameWorld
         UpdateEffects(dt);
         UpdateArena(dt);
         UpdateZones(dt);
+        UpdateP2Systems();
     }
 
     private void PlayerOrders(Actor player, double dt)
@@ -200,7 +216,9 @@ public sealed partial class GameWorld
             case "interact":
                 var id = player.OrderTargetId!;
                 var (tx, tz, reach) = Find(id) is { } npc ? (npc.X, npc.Z, InteractDistance)
-                    : placements.TryGetValue(id, out var p) ? (p.Placement.X, p.Placement.Z, Math.Max(InteractDistance, p.Components.Interaction?.Radius ?? 0) + (arenaOf(p) is not null ? 1.5 : 0)) : (player.X, player.Z, 0);
+                    : placements.TryGetValue(id, out var p) ? (p.Placement.X, p.Placement.Z, Math.Max(InteractDistance, p.Components.Interaction?.Radius ?? 0) + (arenaOf(p) is not null ? 1.5 : 0))
+                    : zones.TryGetValue(id, out var zn) ? (zn.X, zn.Z, Math.Max(InteractDistance, zn.Radius ?? 2.5))
+                    : (player.X, player.Z, 0);
                 if (Distance(player.X, player.Z, tx, tz) <= reach) { player.Order = "none"; Interact(id); }
                 else if (player.Action == "idle" && !MoveToward(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
                 break;
@@ -214,19 +232,30 @@ public sealed partial class GameWorld
         if (actor.Team != "hostile") return;
         var character = characters[actor.CharacterId];
         var player = Player;
-        var engaged = player.Alive && !InSafeZone(player) && (actor.ArenaRunId is not null ? actor.ArenaRunId == player.ArenaRunId
-            : player.ArenaRunId is null && Distance(actor, player) <= character.AggroRadius);
-        if (!engaged)
+        Actor? target = null;
+        if (player.Alive && !InSafeZone(player) && (actor.ArenaRunId is not null ? actor.ArenaRunId == player.ArenaRunId
+            : player.ArenaRunId is null && Distance(actor, player) <= character.AggroRadius))
+        {
+            target = player;
+        }
+        else if (actor.ArenaRunId is null)
+        {
+            target = actors
+                .Where(a => a.Alive && a.Team == "ally" && !InSafeZone(a) && Distance(actor, a) <= character.AggroRadius)
+                .OrderBy(a => Distance(actor, a))
+                .FirstOrDefault();
+        }
+        if (target is null)
         {
             if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) MoveToward(actor, actor.HomeX, actor.HomeZ, dt);
             return;
         }
         // Enemies use their skills too, with the same visible windup the hero can dodge.
         if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
-                && Distance(actor, player) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, player) > Attack(actor).Range * .6) is { } ready)
-        { StartCast(actor, ready, player.X, player.Z); return; }
-        if (Distance(actor, player) > Attack(actor).Range + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, player.X, player.Z, dt); }
-        else StartAttack(actor, player);
+                && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Attack(actor).Range * .6) is { } ready)
+        { StartCast(actor, ready, target.X, target.Z); return; }
+        if (Distance(actor, target) > Attack(actor).Range + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
+        else StartAttack(actor, target);
     }
 
     private AttackProfile Attack(Actor actor)
@@ -289,6 +318,12 @@ public sealed partial class GameWorld
     {
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)));
+        if (target.Hp - damage <= 0 && target.Id != PlayerId && IsCharacterProtected(target.CharacterId, out var protReason))
+        {
+            target.Hp = 1; target.LastAttackerId = attacker.Id;
+            Event("info", protReason, target.X, target.Z);
+            return;
+        }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
         log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage }); TrimLog();
         if (target.Hp <= 0) Die(target);
@@ -396,9 +431,11 @@ public sealed partial class GameWorld
             if (character.RewardGold + character.RewardXp > 0) Event("item", $"+{character.RewardGold} золота, +{character.RewardXp} опыта.");
             foreach (var loot in character.LootItemIds) AddItem(loot);
             QuestEvent("defeat", character.Id);
+            QuestEvent("kill", character.Id);
         }
-        // World enemies come back; arena enemies are cleared with their wave.
-        if (actor.ArenaRunId is null) actor.Respawn = 90;
+        OnCharacterDied(actor, witnessed: actor.LastAttackerId == PlayerId || Distance(Player, actor) <= 18.0);
+        // World enemies come back; arena enemies and permanently lost story NPCs do not.
+        if (actor.ArenaRunId is null && !HasPermanentLossPolicy(actor.CharacterId)) actor.Respawn = 90;
     }
     private const int MaxCorpses = 40;
     private void LeaveCorpse(Actor actor)
@@ -427,12 +464,32 @@ public sealed partial class GameWorld
     {
         if (Find(id) is { } npc)
         {
+            if (!npc.Alive)
+            {
+                DiscoverFactsAboutSubject(npc.CharacterId, "discovery");
+                return;
+            }
             if (Hostile(Player, npc)) { Event("error", "Враг не будет разговаривать."); return; }
-            Talk(characters[npc.CharacterId]); return;
+            Talk(characters[npc.CharacterId]);
+            TryTriggerQuestInteraction("npc_interact", npc.CharacterId);
+            return;
+        }
+        if (zones.TryGetValue(id, out var z))
+        {
+            InspectZone(z.Id);
+            return;
         }
         var (placement, components) = placements[id];
         if (arenaOf((placement, components)) is { } definition) { StartArena(placement, definition); return; }
-        if (QuestEvent("inspect", placement.Id)) return;
+        var handled = QuestEvent("inspect", placement.Id) | QuestEvent("interact", placement.Id);
+        if (TryTriggerQuestInteraction("object_interact", placement.Id)) return;
+        if (components.Links?.DefinitionId is { } defId)
+        {
+            handled |= QuestEvent("inspect", defId) | QuestEvent("interact", defId);
+            DiscoverFactsAboutSubject(defId, "discovery");
+            if (TryTriggerQuestInteraction("object_interact", defId)) return;
+        }
+        if (handled) return;
         Event("info", components.Interaction?.Prompt is { Length: > 0 } prompt ? $"{placement.Name ?? "Объект"}: {prompt}" : $"{placement.Name ?? "Объект"}: ничего интересного.");
     }
     private void StartArena(WorldPlacement placement, ArenaDefinition definition)
@@ -497,6 +554,7 @@ public sealed partial class GameWorld
         if (!items.TryGetValue(id, out var item)) return;
         if (Bag.Count >= 1000) { Event("error", "Сумка переполнена."); return; }
         Bag.Add(id); Event("item", $"Получено: {item.Name}.");
+        Triggers("itemAcquire", id);
         RecheckQuests();
     }
     private void Equip(string id)
@@ -518,11 +576,38 @@ public sealed partial class GameWorld
         if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || item.Kind is not ("consumable" or "quest")) { Event("error", "Этот предмет нельзя использовать."); return; }
         var player = Player;
         if (!player.Alive) return;
+        if (!string.IsNullOrEmpty(item.KnowledgeFactId)) GrantKnowledge(item.KnowledgeFactId, "message");
         QuestEvent("useItem", id);
+        TryTriggerQuestInteraction("item_use", id);
         if (item.Kind == "quest") { Event("item", $"Использовано: {item.Name}."); return; }
         Bag.Remove(id);
         var healed = Math.Min(player.MaxHp - player.Hp, item.Heal ?? 0); player.Hp += healed;
         Event("item", $"{item.Name}: +{healed:0} здоровья.");
+    }
+    private void DropItem(string id)
+    {
+        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item)) return;
+        if (!(item.CanDrop ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя выбросить."); return; }
+        Bag.Remove(id);
+        Event("item", $"Выброшено: {item.Name}.");
+        RecheckQuests();
+    }
+    private void SellItem(string id)
+    {
+        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item)) return;
+        if (!(item.CanSell ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя продать."); return; }
+        Bag.Remove(id);
+        Gold += item.Price;
+        Event("item", $"Продано: {item.Name} (+{item.Price} золота).");
+        RecheckQuests();
+    }
+    private void TradeItem(string id)
+    {
+        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item)) return;
+        if (!(item.CanTrade ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя передать."); return; }
+        Bag.Remove(id);
+        Event("item", $"Передано: {item.Name}.");
+        RecheckQuests();
     }
 
     // ---------- Geometry ----------
@@ -542,8 +627,8 @@ public sealed partial class GameWorld
     }
     private bool CanStand(Actor actor, double x, double z)
     {
-        if (x < 0 || z < 0 || x > Width || z > Depth || IsWater(x, z)) return false;
-        if (!ZonesAllow(actor, x, z)) return false;
+        if (x < 0 || z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
+        if (IsWater(x, z) && !ZoneOverridesWalkable(x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
         foreach (var obstacle in obstacles.Near(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
         return true;
@@ -556,12 +641,14 @@ public sealed partial class GameWorld
     }
     public bool IsWater(double x, double z)
     {
-        // The latest stroke covering the point wins, so grass painted over a river restores passage.
+        // The latest stroke covering the point wins, so grass or walkable painted over a river restores passage.
         for (var i = strokes.Count - 1; i >= 0; i--)
         {
             var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
             if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
-            return stroke.Material == "water";
+            if (stroke.Passability is "walkable" or "road" or "sand" or "swamp") return false;
+            if (stroke.Passability is "blocked" or "water") return true;
+            return stroke.Material is "water" or "blocked";
         }
         return false;
     }
@@ -612,6 +699,15 @@ public sealed partial class GameWorld
         Quests = QuestStates(),
         DiscoveredZoneIds = [.. discoveredZones], Flags = [.. flags], ZoneIds = [.. currentZones],
         ZoneCooldowns = zoneCooldowns.Select(c => new ZoneCooldown { ZoneId = c.Key, Remaining = c.Value }).ToList(),
+        RewardReceiptIds = [.. rewardReceipts],
+        ConsumedInteractionIds = [.. consumedInteractions],
+        WorldFacts = [.. worldFacts],
+        HeroKnowledge = [.. heroKnowledge],
+        DynamicQuests = [.. dynamicQuests],
+        DynamicCooldowns = dynamicCooldowns.Select(c => new DynamicCooldownState { Key = c.Key, AvailableAtTick = c.Value }).ToList(),
+        ActiveInteraction = activeInteraction,
+        QuestMarkers = ComputeQuestMarkers(),
+        NavigationHintPreference = navigationHintPreference,
         Actors = actors.Select(a => new ActorState
         {
             Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
@@ -633,8 +729,6 @@ public sealed partial class GameWorld
                 throw new InvalidDataException($"Сохранение не подходит к пакету: персонаж {a.Id}.");
         foreach (var id in state.Bag.Concat(new[] { state.EquippedWeaponId, state.EquippedArmorId }.OfType<string>()))
             if (!world.items.ContainsKey(id)) throw new InvalidDataException($"Сохранение: неизвестный предмет {id}.");
-        foreach (var q in state.Quests)
-            if (world.questDefinitions.All(d => d.Id != q.QuestId)) throw new InvalidDataException($"Сохранение: неизвестный квест {q.QuestId}.");
         if (state.Arena is { } run && (!world.arenas.ContainsKey(run.ArenaId) || run.Wave >= world.arenas[run.ArenaId].Waves.Count)) throw new InvalidDataException("Сохранение: неизвестная арена.");
         world.actors.Clear();
         world.actors.AddRange(state.Actors.Select(a => new Actor
@@ -654,12 +748,12 @@ public sealed partial class GameWorld
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds] }));
         world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
         world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.CombatMode = state.CombatMode;
-        world.RestoreQuests(state.Quests);
+        world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
+        world.RestoreQuests(state);
         world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
         world.flags.Clear(); world.flags.UnionWith(state.Flags);
         world.currentZones.Clear(); world.currentZones.UnionWith(state.ZoneIds.Where(id => world.zones.ContainsKey(id)));
         world.zoneCooldowns.Clear(); foreach (var c in state.ZoneCooldowns) world.zoneCooldowns[c.ZoneId] = c.Remaining;
-        world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         return world;
     }
 }

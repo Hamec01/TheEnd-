@@ -234,7 +234,11 @@
             "sand",
             "water",
             "road",
-            "erase"
+            "erase",
+            "swamp",
+            "blocked",
+            "walkable",
+            "danger"
           ]
         },
         "radius": {
@@ -249,6 +253,29 @@
           },
           "minItems": 1,
           "maxItems": 4096
+        },
+        "passability": {
+          "type": "string",
+          "enum": [
+            "automatic",
+            "walkable",
+            "blocked",
+            "water",
+            "swamp",
+            "road",
+            "sand",
+            "danger"
+          ]
+        },
+        "speedMultiplier": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        },
+        "dangerLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
         }
       }
     },
@@ -804,6 +831,20 @@
           "items": {
             "$ref": "#/$defs/BrushPreset"
           }
+        },
+        "questInteractions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestInteractionDefinition"
+          },
+          "maxItems": 10000
+        },
+        "dynamicQuestTemplates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DynamicQuestTemplate"
+          },
+          "maxItems": 10000
         }
       }
     },
@@ -880,7 +921,11 @@
             "composite.instance.set",
             "composite.detach",
             "brush.upsert",
-            "brush.remove"
+            "brush.remove",
+            "interaction.upsert",
+            "interaction.remove",
+            "dynamicTemplate.upsert",
+            "dynamicTemplate.remove"
           ]
         },
         "name": {
@@ -980,6 +1025,12 @@
         },
         "brush": {
           "$ref": "#/$defs/BrushPreset"
+        },
+        "interaction": {
+          "$ref": "#/$defs/QuestInteractionDefinition"
+        },
+        "dynamicTemplate": {
+          "$ref": "#/$defs/DynamicQuestTemplate"
         }
       }
     },
@@ -1784,6 +1835,29 @@
           "minLength": 1,
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "linkedQuestId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "canDrop": {
+          "type": "boolean"
+        },
+        "canSell": {
+          "type": "boolean"
+        },
+        "canTrade": {
+          "type": "boolean"
+        },
+        "removeOnQuestComplete": {
+          "type": "boolean"
+        },
+        "showInQuestInventory": {
+          "type": "boolean"
+        },
+        "knowledgeFactId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -2007,7 +2081,13 @@
             "inspect",
             "useItem",
             "payGold",
-            "deliver"
+            "deliver",
+            "choice",
+            "reachMarker",
+            "discoverZone",
+            "escort",
+            "kill",
+            "interact"
           ]
         },
         "targetId": {
@@ -2027,6 +2107,30 @@
         },
         "optional": {
           "type": "boolean"
+        },
+        "navigationHint": {
+          "type": "string",
+          "enum": [
+            "exact_marker",
+            "approximate_area",
+            "text_only",
+            "hidden"
+          ]
+        },
+        "targetX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "targetZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "searchRadius": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10000
         }
       }
     },
@@ -2154,6 +2258,54 @@
         },
         "hidden": {
           "type": "boolean"
+        },
+        "startMode": {
+          "type": "string",
+          "enum": [
+            "offer_and_accept",
+            "auto_start",
+            "hidden_start"
+          ]
+        },
+        "revealConditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestDependencyPolicy"
+          },
+          "maxItems": 50
+        },
+        "deadline": {
+          "$ref": "#/$defs/QuestDeadline"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestOutcomeDefinition"
+          },
+          "maxItems": 50
+        },
+        "completionEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        },
+        "navigationHint": {
+          "type": "string",
+          "enum": [
+            "exact_marker",
+            "approximate_area",
+            "text_only",
+            "hidden"
+          ]
         }
       }
     },
@@ -2394,7 +2546,10 @@
           "enum": [
             "active",
             "completed",
-            "failed"
+            "failed",
+            "offered",
+            "unavailable",
+            "definition_missing"
           ]
         },
         "objectiveIndex": {
@@ -2427,6 +2582,54 @@
             "$ref": "#/$defs/ObjectiveCount"
           },
           "maxItems": 1000
+        },
+        "isHidden": {
+          "type": "boolean"
+        },
+        "outcomeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "startedAtTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "deadlineDueTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "stepDeadlineDueTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "deadlineExpired": {
+          "type": "boolean"
+        },
+        "rewardChanged": {
+          "type": "boolean"
+        },
+        "dynamicInstanceId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "titleOverride": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pendingFactId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "knownStatus": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "knownStepId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -2673,6 +2876,71 @@
             "$ref": "#/$defs/ZoneCooldown"
           },
           "maxItems": 10000
+        },
+        "rewardReceiptIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 10000
+        },
+        "consumedInteractionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 10000
+        },
+        "worldFacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorldFactState"
+          },
+          "maxItems": 10000
+        },
+        "heroKnowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HeroKnowledgeState"
+          },
+          "maxItems": 10000
+        },
+        "dynamicQuests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DynamicQuestInstance"
+          },
+          "maxItems": 1000
+        },
+        "dynamicCooldowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DynamicCooldownState"
+          },
+          "maxItems": 10000
+        },
+        "activeInteraction": {
+          "$ref": "#/$defs/PendingInteractionState"
+        },
+        "questMarkers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestMapMarker"
+          },
+          "maxItems": 1000
+        },
+        "navigationHintPreference": {
+          "type": "string",
+          "enum": [
+            "all",
+            "approximate",
+            "text_only",
+            "off"
+          ]
         }
       }
     },
@@ -2694,7 +2962,17 @@
             "equip",
             "unequip",
             "use",
-            "cast"
+            "cast",
+            "acceptQuest",
+            "declineQuest",
+            "chooseInteraction",
+            "closeInteraction",
+            "dropItem",
+            "sellItem",
+            "tradeItem",
+            "inspectZone",
+            "setNavigationHintPreference",
+            "triggerWorldEvent"
           ]
         },
         "x": {
@@ -2718,6 +2996,35 @@
         "skillId": {
           "type": "string",
           "maxLength": 100
+        },
+        "questId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "interactionId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "choiceId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "eventType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "hintPreference": {
+          "type": "string",
+          "enum": [
+            "all",
+            "approximate",
+            "text_only",
+            "off"
+          ]
         }
       }
     },
@@ -3232,7 +3539,13 @@
           "enum": [
             "free",
             "blocked",
-            "slow"
+            "slow",
+            "walkable",
+            "water",
+            "swamp",
+            "road",
+            "sand",
+            "danger"
           ]
         },
         "safe": {
@@ -3324,6 +3637,15 @@
         "ambientId": {
           "type": "string",
           "maxLength": 100
+        },
+        "speedMultiplier": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        },
+        "surfaceMaterial": {
+          "type": "string",
+          "maxLength": 40
         }
       }
     },
@@ -3365,6 +3687,68 @@
         "failureStepId": {
           "type": "string",
           "maxLength": 100
+        },
+        "logicalOperator": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or"
+          ]
+        },
+        "isTerminal": {
+          "type": "boolean"
+        },
+        "terminalStatus": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "failed"
+          ]
+        },
+        "outcomeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "navigationHint": {
+          "type": "string",
+          "enum": [
+            "exact_marker",
+            "approximate_area",
+            "text_only",
+            "hidden"
+          ]
+        },
+        "searchRadius": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10000
+        },
+        "revealOnEnter": {
+          "type": "boolean"
+        },
+        "deadline": {
+          "$ref": "#/$defs/QuestDeadline"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestTransition"
+          },
+          "maxItems": 50
+        },
+        "onEnterEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        },
+        "onCompleteEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
         }
       }
     },
@@ -3385,7 +3769,19 @@
             "hasNotItem",
             "goldAtLeast",
             "flagTrue",
-            "flagFalse"
+            "flagFalse",
+            "questFailed",
+            "questUnavailable",
+            "zoneDiscovered",
+            "zoneNotDiscovered",
+            "npcAlive",
+            "npcDead",
+            "worldFact",
+            "notWorldFact",
+            "heroKnowledge",
+            "notHeroKnowledge",
+            "clockAfterTick",
+            "clockBeforeTick"
           ]
         },
         "targetId": {
@@ -3396,6 +3792,10 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1000000000
+        },
+        "expectedValue": {
+          "type": "string",
+          "maxLength": 200
         }
       }
     },
@@ -3414,7 +3814,12 @@
             "enterZone",
             "useItem",
             "defeat",
-            "inspect"
+            "inspect",
+            "worldEvent",
+            "zoneEnter",
+            "itemAcquire",
+            "interaction",
+            "clockTick"
           ]
         },
         "targetId": {
@@ -3866,6 +4271,956 @@
             "type": "string",
             "maxLength": 40
           }
+        }
+      }
+    },
+    "QuestEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "targetId"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "set_flag",
+            "clear_flag",
+            "grant_item",
+            "remove_item",
+            "grant_gold",
+            "take_gold",
+            "grant_xp",
+            "start_quest",
+            "offer_quest",
+            "complete_quest",
+            "fail_quest",
+            "advance_quest_step",
+            "record_world_fact",
+            "grant_knowledge",
+            "spawn_npc",
+            "despawn_npc",
+            "kill_npc",
+            "change_zone_danger",
+            "trigger_world_event",
+            "log_message"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "notificationPolicy": {
+          "type": "string",
+          "enum": [
+            "immediate",
+            "on_witness",
+            "on_discovery",
+            "on_message",
+            "on_rumor",
+            "on_region_entry",
+            "silent"
+          ]
+        },
+        "discoveryZoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "discoveryItemId": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "QuestTransition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "targetStepId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "outcomeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "terminalStatus": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "failed"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "isFallback": {
+          "type": "boolean"
+        },
+        "requireObjectives": {
+          "type": "boolean"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "QuestOutcomeDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "rewardGold",
+        "rewardXp"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "failed"
+          ]
+        },
+        "completeText": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "rewardGold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "rewardXp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "rewardItemIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 200
+        },
+        "rewardFlags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 50
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "QuestDependencyPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "targetKind",
+        "targetId",
+        "policy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "targetKind": {
+          "type": "string",
+          "enum": [
+            "character",
+            "zone",
+            "placement",
+            "settlement"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "policy": {
+          "type": "string",
+          "enum": [
+            "protected",
+            "alternate_path",
+            "allow_permanent_loss"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "while_quest_active",
+            "until_step",
+            "always"
+          ]
+        },
+        "untilStepId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "alternateStepId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lossStatus": {
+          "type": "string",
+          "enum": [
+            "failed",
+            "unavailable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "notificationPolicy": {
+          "type": "string",
+          "enum": [
+            "immediate",
+            "on_witness",
+            "on_discovery",
+            "on_message",
+            "on_rumor",
+            "on_region_entry",
+            "silent"
+          ]
+        },
+        "discoveryZoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "discoveryItemId": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "QuestDeadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startTrigger",
+        "durationTicks",
+        "outcome"
+      ],
+      "properties": {
+        "startTrigger": {
+          "type": "string",
+          "enum": [
+            "on_world_event",
+            "on_offer",
+            "on_accept",
+            "on_step_start"
+          ]
+        },
+        "durationTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "fail",
+            "unavailable",
+            "alternate_path",
+            "skip_step",
+            "change_reward"
+          ]
+        },
+        "targetStepId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "outcomeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "alternateRewardGold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "alternateRewardXp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "alternateRewardItemIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 200
+        },
+        "alternateRewardFlags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 50
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate",
+            "hidden"
+          ]
+        },
+        "expiredText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "QuestInteractionChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "resultText": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "QuestInteractionDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "triggerType",
+        "targetId",
+        "prompt",
+        "description",
+        "consumeOnUse"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": [
+            "zone_inspect",
+            "zone_enter",
+            "object_interact",
+            "item_use",
+            "npc_interact",
+            "marker_reached"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "linkedQuestId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "linkedStepId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "consumeOnUse": {
+          "type": "boolean"
+        },
+        "hideWhenUnavailable": {
+          "type": "boolean"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestInteractionChoice"
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "DynamicQuestTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "worldEventType",
+        "startMode",
+        "objectiveType",
+        "targetCount",
+        "titleTemplate",
+        "offerTextTemplate",
+        "progressTextTemplate",
+        "completeTextTemplate",
+        "rewardGold",
+        "rewardXp",
+        "cooldownTicks",
+        "maxActiveInstances"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "worldEventType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "startMode": {
+          "type": "string",
+          "enum": [
+            "offer_and_accept",
+            "auto_start",
+            "hidden_start"
+          ]
+        },
+        "giverCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetZoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetItemId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "objectiveType": {
+          "type": "string",
+          "enum": [
+            "talk",
+            "defeat",
+            "winArena",
+            "collect",
+            "enterZone",
+            "inspect",
+            "useItem",
+            "payGold",
+            "deliver",
+            "choice",
+            "reachMarker",
+            "discoverZone",
+            "escort",
+            "kill",
+            "interact"
+          ]
+        },
+        "targetCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "titleTemplate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "offerTextTemplate": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "progressTextTemplate": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "completeTextTemplate": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "rewardGold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "rewardXp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "rewardItemIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 200
+        },
+        "rewardFlags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 50
+        },
+        "cooldownTicks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        "maxActiveInstances": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "deadlineTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "deadlineOutcome": {
+          "type": "string",
+          "enum": [
+            "fail",
+            "unavailable",
+            "alternate_path",
+            "skip_step",
+            "change_reward"
+          ]
+        },
+        "navigationHint": {
+          "type": "string",
+          "enum": [
+            "exact_marker",
+            "approximate_area",
+            "text_only",
+            "hidden"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "WorldFactState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "subjectId",
+        "value",
+        "tick",
+        "notificationPolicy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "notificationPolicy": {
+          "type": "string",
+          "enum": [
+            "immediate",
+            "on_witness",
+            "on_discovery",
+            "on_message",
+            "on_rumor",
+            "on_region_entry",
+            "silent"
+          ]
+        },
+        "discoveryZoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "discoveryItemId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        }
+      }
+    },
+    "HeroKnowledgeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "factId",
+        "learnedAtTick",
+        "channel"
+      ],
+      "properties": {
+        "factId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "learnedAtTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      }
+    },
+    "DynamicQuestInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instanceId",
+        "templateId",
+        "worldEventId",
+        "subjectId",
+        "createdAtTick",
+        "seed",
+        "quest"
+      ],
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "worldEventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAtTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "quest": {
+          "$ref": "#/$defs/QuestDefinition"
+        }
+      }
+    },
+    "DynamicCooldownState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "availableAtTick"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "availableAtTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "PendingInteractionChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "available"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "lockedReason": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "PendingInteractionState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interactionId",
+        "title",
+        "description",
+        "choices"
+      ],
+      "properties": {
+        "interactionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PendingInteractionChoice"
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "QuestMapMarker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "questId",
+        "kind",
+        "label",
+        "x",
+        "z",
+        "radius"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "questId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "objectiveId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "quest_offer",
+            "quest_turn_in",
+            "objective_exact",
+            "objective_area",
+            "interaction"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
         }
       }
     }

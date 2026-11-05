@@ -5,7 +5,8 @@ namespace TheEnd.Runtime.Gameplay;
 /// <summary>
 /// Zones rebuilt from the old Zone Editor (apps/frontend/src/worldmap/zoneEditorTypes.ts): circle/rect/polygon
 /// areas with entry conditions, discovery, quest-dependent visibility, quest launch, random quests,
-/// passability (blocked / slow) and safe areas. Same geometry for the editor overlay and for Play.
+/// passability layers (walkable / blocked / water / swamp / road / sand / danger / slow) with priority resolution, and safe areas.
+/// Same geometry for the editor overlay and for Play.
 /// </summary>
 public sealed partial class GameWorld
 {
@@ -29,11 +30,12 @@ public sealed partial class GameWorld
                 return points.Count >= 3 && inside;
         }
     }
+
     /// <summary>Quest-dependent visibility; a hidden zone has no effect at all.</summary>
     private bool ZoneActive(ZoneDefinition zone)
     {
         if (zone.VisibleWhenQuestId is not { Length: > 0 } questId) return true;
-        quests.TryGetValue(questId, out var state);
+        var state = FindQuestState(questId);
         return zone.VisibleWhenQuestStatus switch
         {
             "completed" => state?.Status == "completed",
@@ -41,45 +43,118 @@ public sealed partial class GameWorld
             _ => state?.Status == "active"
         };
     }
+
     private string? EntryRefusal(ZoneDefinition zone)
     {
         if (zone.RequiredLevel is > 0 and var level && Level < level) return $"Нужен уровень {level}.";
         if (zone.RequiredQuestId is { Length: > 0 } quest)
         {
-            quests.TryGetValue(quest, out var state);
+            var state = FindQuestState(quest);
             var ok = zone.RequiredQuestStatus == "completed" ? state?.Status == "completed" : state?.Status is "active" or "completed";
-            if (!ok) return "Сначала нужно задание «" + (questDefinitions.FirstOrDefault(q => q.Id == quest)?.Name ?? quest) + "».";
+            if (!ok) return "Сначала нужно задание «" + (AllQuestDefinitions().FirstOrDefault(q => q.Id == quest)?.Name ?? quest) + "».";
         }
         if (zone.RequiredItemId is { Length: > 0 } item && Have(item) == 0) return "Нужен предмет «" + (items.TryGetValue(item, out var def) ? def.Name : item) + "».";
         if (zone.RequiredFlag is { Length: > 0 } flag && !flags.Contains(flag)) return "Путь пока закрыт.";
         return zone.Type == "locked" ? "Закрыто." : null;
     }
 
-    /// <summary>Blocked areas stop everyone; a zone with unmet entry conditions stops the hero at its border.</summary>
+    private List<ZoneDefinition> ActiveZonesAt(double x, double z) =>
+        zones.Values
+            .Where(zone => ZoneActive(zone) && Contains(zone, x, z))
+            .OrderByDescending(zone => zone.Priority ?? 0)
+            .ThenBy(zone => zone.Id, StringComparer.Ordinal)
+            .ToList();
+
+    private bool ZoneOverridesWalkable(double x, double z)
+    {
+        var active = ActiveZonesAt(x, z);
+        var topPassability = active.FirstOrDefault(z => !string.IsNullOrEmpty(z.Passability))?.Passability;
+        return topPassability is "walkable" or "free" or "road" or "sand" or "swamp" or "slow";
+    }
+
+    /// <summary>
+    /// Priority-ordered zone passability and entry conditions.
+    /// Higher-priority walkable zones (e.g. a bridge) override lower-priority blocked/water zones;
+    /// unmet entry conditions always stop the hero at the zone border.
+    /// </summary>
     private bool ZonesAllow(Actor actor, double x, double z)
     {
-        foreach (var zone in zones.Values)
+        var matching = ActiveZonesAt(x, z);
+        if (matching.Count == 0) return true;
+
+        foreach (var zone in matching)
         {
-            if (!ZoneActive(zone) || !Contains(zone, x, z)) continue;
-            if (zone.Passability == "blocked") return false;
             if (actor.Id != PlayerId || Contains(zone, actor.X, actor.Z) || EntryRefusal(zone) is not { } reason) continue;
-            if (blockedMessageCooldown <= 0) { Event("error", $"{zone.Name}: {(zone.BlockedMessage is { Length: > 0 } custom ? custom : reason)}"); blockedMessageCooldown = 2; }
+            if (blockedMessageCooldown <= 0)
+            {
+                Event("error", $"{zone.Name}: {(zone.BlockedMessage is { Length: > 0 } custom ? custom : reason)}");
+                blockedMessageCooldown = 2;
+            }
             return false;
+        }
+
+        var topWithPassability = matching.FirstOrDefault(zone => !string.IsNullOrEmpty(zone.Passability));
+        if (topWithPassability is not null)
+        {
+            return topWithPassability.Passability is not ("blocked" or "water");
         }
         return true;
     }
-    private double ZoneSpeed(double x, double z) => zones.Values.Any(zone => zone.Passability == "slow" && ZoneActive(zone) && Contains(zone, x, z)) ? .5 : 1;
-    private bool InSafeZone(Actor actor) => zones.Values.Any(zone => (zone.Safe == true || zone.Type == "safe") && ZoneActive(zone) && Contains(zone, actor.X, actor.Z));
+
+    private double ZoneSpeed(double x, double z)
+    {
+        var matching = ActiveZonesAt(x, z);
+        foreach (var zone in matching)
+        {
+            if (zone.SpeedMultiplier is > 0 and var mult) return mult;
+            if (!string.IsNullOrEmpty(zone.Passability))
+            {
+                return zone.Passability switch
+                {
+                    "slow" => 0.5,
+                    "swamp" => 0.55,
+                    "water" => 0.45,
+                    "sand" => 0.85,
+                    "road" => 1.25,
+                    "danger" => 0.9,
+                    _ => 1.0
+                };
+            }
+        }
+
+        for (var i = strokes.Count - 1; i >= 0; i--)
+        {
+            var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
+            if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
+            if (stroke.SpeedMultiplier is > 0 and var sMult) return sMult;
+            var mode = stroke.Passability ?? stroke.Material;
+            return mode switch
+            {
+                "slow" => 0.5,
+                "swamp" => 0.55,
+                "sand" => 0.85,
+                "road" => 1.2,
+                _ => 1.0
+            };
+        }
+        return 1.0;
+    }
+
+    private bool InSafeZone(Actor actor) =>
+        zones.Values.Any(zone => (zone.Safe == true || zone.Type == "safe") && ZoneActive(zone) && Contains(zone, actor.X, actor.Z));
 
     private void UpdateZones(double dt)
     {
         blockedMessageCooldown = Math.Max(0, blockedMessageCooldown - dt);
-        foreach (var key in zoneCooldowns.Keys.ToList()) if ((zoneCooldowns[key] -= dt) <= 0) zoneCooldowns.Remove(key);
+        foreach (var key in zoneCooldowns.Keys.ToList())
+            if ((zoneCooldowns[key] -= dt) <= 0) zoneCooldowns.Remove(key);
         var hero = Player;
-        var now = zones.Values.Where(zone => ZoneActive(zone) && Contains(zone, hero.X, hero.Z)).OrderByDescending(z => z.Priority ?? 0).ToList();
+        var now = ActiveZonesAt(hero.X, hero.Z);
         foreach (var zone in now.Where(zone => !currentZones.Contains(zone.Id))) EnterZone(zone);
-        currentZones.Clear(); currentZones.UnionWith(now.Select(z => z.Id));
+        currentZones.Clear();
+        currentZones.UnionWith(now.Select(z => z.Id));
     }
+
     /// <summary>Stateless roll in [0, 1): FNV-1a of seed, tick and key. string.GetHashCode differs per process, so it is not used here.</summary>
     private double Roll(string key)
     {
@@ -90,20 +165,48 @@ public sealed partial class GameWorld
         foreach (var value in System.Text.Encoding.UTF8.GetBytes(key)) Mix(value);
         return (hash >> 11) * (1.0 / (1UL << 53));
     }
+
     private void EnterZone(ZoneDefinition zone)
     {
-        if (discoveredZones.Add(zone.Id) && zone.RequiresDiscovery == true) Event("info", $"Открыто место: {zone.Name}.");
+        var firstDiscovery = discoveredZones.Add(zone.Id);
+        if (firstDiscovery && zone.RequiresDiscovery == true) Event("info", $"Открыто место: {zone.Name}.");
         else if (zone.Tooltip is { Length: > 0 } tip) Event("info", $"{zone.Name}: {tip}");
         if (zone.DangerLevel is > 0 and var danger) Event("info", $"Опасность: {danger}/10" + (zone.RecommendedLevel is > 0 and var lvl ? $", рекомендуемый уровень {lvl}." : "."));
+
+        CheckRegionEntryKnowledge(zone.Id);
+        if (firstDiscovery) QuestEvent("discoverZone", zone.Id);
         QuestEvent("enterZone", zone.Id);
-        if (zone.LaunchQuestId is { Length: > 0 } launch && questDefinitions.FirstOrDefault(q => q.Id == launch) is { } quest && CanStart(quest)) StartQuest(quest, null);
+        TryTriggerQuestInteraction("zone_enter", zone.Id);
+        TryTriggerQuestInteraction("marker_reached", zone.Id);
+
+        if (zone.LaunchQuestId is { Length: > 0 } launch && AllQuestDefinitions().FirstOrDefault(q => q.Id == launch) is { } quest && CanStart(quest))
+        {
+            StartOrRevealQuestFromTrigger(quest, null);
+        }
         if (zone.RandomQuestIds.Count > 0 && !zoneCooldowns.ContainsKey(zone.Id))
         {
             zoneCooldowns[zone.Id] = Math.Max(1, zone.RandomCooldownSeconds ?? 60);
             // The same seed, zone and tick give the same outcome in any process.
             if (Roll(zone.Id) * 100 < (zone.RandomChancePercent ?? 0))
                 foreach (var id in zone.RandomQuestIds)
-                    if (questDefinitions.FirstOrDefault(q => q.Id == id) is { } random && CanStart(random)) { StartQuest(random, null); break; }
+                    if (AllQuestDefinitions().FirstOrDefault(q => q.Id == id) is { } random && CanStart(random))
+                    {
+                        StartOrRevealQuestFromTrigger(random, null);
+                        break;
+                    }
+        }
+    }
+
+    private void InspectZone(string zoneId)
+    {
+        if (!zones.TryGetValue(zoneId, out var zone) || !ZoneActive(zone)) return;
+        discoveredZones.Add(zone.Id);
+        DiscoverFactsInZone(zone.Id, "discovery");
+        var handled = QuestEvent("inspect", zone.Id) | QuestEvent("interact", zone.Id);
+        if (TryTriggerQuestInteraction("zone_inspect", zone.Id)) return;
+        if (!handled)
+        {
+            Event("info", zone.Tooltip is { Length: > 0 } tip ? $"{zone.Name}: {tip}" : $"Осмотрено место: {zone.Name}.");
         }
     }
 }

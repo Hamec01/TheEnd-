@@ -10,7 +10,7 @@ public static class ContentAuthoring
 
     /// <summary>All definitions share one ID space.</summary>
     public static HashSet<string> AllIds(ProjectDocument p) =>
-        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id)];
+        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id)];
 
     public static string NewId(ProjectDocument p, string prefix)
     {
