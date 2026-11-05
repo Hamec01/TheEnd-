@@ -199,7 +199,7 @@ public sealed class EditorShell : Window
         DefaultLayout(); status.Text = "Раскладка сброшена.";
     }
     /// <summary>Shows a panel: restores it if hidden, docks it on the right if it was never placed.</summary>
-    private void Show(string id, bool activate = true)
+    public void Show(string id, bool activate = true)
     {
         var anchorable = Anchorable(id);
         if (anchorable.Parent is null)

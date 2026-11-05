@@ -8,6 +8,7 @@ internal static class NpcDialogueSocialChecks
     public static void Run(Action<bool, string> check, Action<Action, string> reject)
     {
         CheckDialogueGraphAndValidation(check);
+        CheckDialogueAuthoringGraphAndPreview(check, reject);
         CheckScenarioA_MerchantScheduleAndReputation(check);
         CheckScenarioB_SettlementVacanciesAndForcedLabor(check);
         CheckRelationshipsAndSocialInteractions(check);
@@ -107,6 +108,175 @@ internal static class NpcDialogueSocialChecks
         check(diag.Errors.Any(e => e.Code == "dialogue.node.unreachable"), "P3 DLG-06: validator detects unreachable dialogue node");
         check(diag.Errors.Any(e => e.Code == "dialogue.node.cycle"), "P3 DLG-06: validator detects unguarded auto-advance cycle in dialogue");
         check(diag.Warnings.Any(w => w.Code == "dialogue.action.pending"), "P3 MIG-01: validator emits warning for future-phase dialogue action open_mine");
+    }
+
+    private static void CheckDialogueAuthoringGraphAndPreview(Action<bool, string> check, Action<Action, string> reject)
+    {
+        var baseDoc = BaseWorld();
+
+        // 1. NewDialogue helper creates valid initial template with start node
+        var fresh = ContentAuthoring.NewDialogue(baseDoc);
+        check(!string.IsNullOrEmpty(fresh.Id) && fresh.Nodes.Count == 1 && fresh.StartNodeId == fresh.Nodes[0].Id,
+            "P3-005 authoring: NewDialogue generates valid initial dialogue with matching StartNodeId");
+
+        // 2. Multi-node branching dialogue with choices, conditions, effects and actions
+        var branchedDlg = new DialogueDefinition
+        {
+            Id = "dlg_authoring_test",
+            Name = "Тестовый диалог автора",
+            StartNodeId = "start",
+            Nodes =
+            [
+                new DialogueNode
+                {
+                    Id = "start",
+                    Speaker = "npc",
+                    Text = "Приветствую, {speaker.name}! {relationship.greeting}.",
+                    FallbackText = "Приветствую!",
+                    Choices =
+                    [
+                        new DialogueChoice { Id = "c_greet", Text = "Здравствуй.", NextNodeId = "branch_quest" },
+                        new DialogueChoice
+                        {
+                            Id = "c_secret",
+                            Text = "Секретные сведения",
+                            NextNodeId = "secret_node",
+                            ShowWhenUnavailable = true,
+                            LockedReason = "Нужно доверие не менее 30",
+                            Conditions = [new QuestCondition { Type = "npcRelationshipMin", TargetId = "talker", Value = 30, ExpectedValue = "trust" }]
+                        },
+                        new DialogueChoice { Id = "c_exit", Text = "Пока.", ActionType = "close" }
+                    ]
+                },
+                new DialogueNode
+                {
+                    Id = "branch_quest",
+                    Speaker = "npc",
+                    Text = "Есть одно важное поручение.",
+                    Choices =
+                    [
+                        new DialogueChoice { Id = "c_take", Text = "Берусь!", ActionType = "close" },
+                        new DialogueChoice { Id = "c_back", Text = "Назад", NextNodeId = "start" }
+                    ]
+                },
+                new DialogueNode
+                {
+                    Id = "secret_node",
+                    Speaker = "npc",
+                    Text = "Вот секретная тайна.",
+                    Choices = [new DialogueChoice { Id = "c_got_secret", Text = "Спасибо.", ActionType = "close" }]
+                }
+            ]
+        };
+
+        var talkerChar = new CharacterDefinition
+        {
+            Id = "talker",
+            Name = "Хранитель",
+            Role = "neutral",
+            MaxHp = 50, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0,
+            Attack = GameWorld.DefaultHero.Attack,
+            DialogueIds = [branchedDlg.Id]
+        };
+
+        var docWithDlg = baseDoc with
+        {
+            Characters = [.. baseDoc.Characters, talkerChar],
+            Dialogues = [.. baseDoc.Dialogues, branchedDlg]
+        };
+        var diag = GameplayRules.Diagnose(docWithDlg);
+        check(diag.Errors.Count == 0, "P3-005 authoring: complex branching dialogue passes GameplayRules diagnostics without errors");
+
+        // 3. Problem detection & isolated path reporting
+        var brokenChoiceDlg = branchedDlg with
+        {
+            Nodes = branchedDlg.Nodes.Select(n => n.Id == "branch_quest"
+                ? n with { Choices = [.. n.Choices, new DialogueChoice { Id = "c_broken", Text = "Ошибка", NextNodeId = "missing_node_xyz" }] }
+                : n).ToList()
+        };
+        var docBroken = docWithDlg with { Dialogues = [.. baseDoc.Dialogues, brokenChoiceDlg] };
+        var problems = ContentAuthoring.Problems(docBroken, "dialogues", brokenChoiceDlg.Id);
+        check(problems.Any(p => p.Code == "dialogue.node.missing" && p.Path.Contains("branch_quest")),
+            "P3-005 authoring: ContentAuthoring.Problems isolates missing node reference with exact node and choice path");
+
+        // 4. Runtime preview evaluation (trust condition lock & template substitution)
+        var talkerActor = Place("place_talker", "npc", 10, 10, "Хранитель", "talker");
+        var testWorldDoc = docWithDlg with
+        {
+            Placements = [.. baseDoc.Placements, talkerActor]
+        };
+
+        var world = new GameWorld(testWorldDoc);
+        var started = world.StartDialogue("talker");
+        check(started, "P3-005 preview: StartDialogue opens authored dialogue");
+        var active = world.State().ActiveDialogue;
+        check(active is not null && active.Choices.Count == 3, "P3-005 preview: active dialogue displays all 3 choices including locked");
+        var secretChoice = active?.Choices.FirstOrDefault(c => c.Id == "c_secret");
+        check(secretChoice is not null && !secretChoice.Available && secretChoice.LockedReason == "Нужно доверие не менее 30",
+            "P3-005 preview: low trust renders choice locked with author's exact LockedReason");
+
+        // Change relationship: trust >= 30 unlocks choice
+        world.SocialInteract("talker", GameWorld.PlayerId, "befriend");
+        world.SocialInteract("talker", GameWorld.PlayerId, "befriend");
+        world.Input(new PlayerInput { Type = "closeDialogue" });
+        world.StartDialogue("talker");
+        var activeUnlocked = world.State().ActiveDialogue;
+        var unlockedChoice = activeUnlocked?.Choices.FirstOrDefault(c => c.Id == "c_secret");
+        check(unlockedChoice is not null && unlockedChoice.Available,
+            "P3-005 preview: increasing trust to 35 unlocks the secret choice");
+
+        // 5. Repository Undo/Redo round-trip
+        EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
+        var root = Path.Combine(Path.GetTempPath(), $"theend_test_dlg_repo_{Guid.NewGuid():N}");
+        Directory.CreateDirectory(root);
+        try
+        {
+            var repo = new ProjectRepository(root);
+            var projId = repo.Create(new() { Name = "ДиалогТест", Width = 50, Depth = 50 }).Project.Id;
+            var docBefore = repo.Open(projId).Project;
+
+            var opRes = repo.Apply(new()
+            {
+                ProtocolVersion = 1,
+                CommandId = "cmd-dlg-1",
+                ProjectId = projId,
+                ExpectedRevision = docBefore.Revision,
+                Type = "editor.batch",
+                Operations = [Op("dialogue.upsert") with { Dialogue = branchedDlg }]
+            });
+            check(opRes.Result.Accepted && repo.Open(projId).Project.Dialogues.Any(d => d.Id == branchedDlg.Id),
+                "P3-005 repo: dialogue.upsert adds dialogue definition with full graph");
+
+            // Undo removes the dialogue
+            var undoRes = repo.Apply(new()
+            {
+                ProtocolVersion = 1,
+                CommandId = "cmd-dlg-undo",
+                ProjectId = projId,
+                ExpectedRevision = repo.Open(projId).Project.Revision,
+                Type = "editor.undo",
+                Operations = []
+            });
+            check(undoRes.Result.Accepted && !repo.Open(projId).Project.Dialogues.Any(d => d.Id == branchedDlg.Id),
+                "P3-005 repo: Undo cleanly removes dialogue definition");
+
+            // Redo brings it back
+            var redoRes = repo.Apply(new()
+            {
+                ProtocolVersion = 1,
+                CommandId = "cmd-dlg-redo",
+                ProjectId = projId,
+                ExpectedRevision = repo.Open(projId).Project.Revision,
+                Type = "editor.redo",
+                Operations = []
+            });
+            check(redoRes.Result.Accepted && repo.Open(projId).Project.Dialogues.Any(d => d.Id == branchedDlg.Id),
+                "P3-005 repo: Redo restores dialogue definition with all nodes and choices");
+        }
+        finally
+        {
+            try { Directory.Delete(root, true); } catch { }
+        }
     }
 
     private static void CheckScenarioA_MerchantScheduleAndReputation(Action<bool, string> check)

@@ -965,6 +965,22 @@ elif phase == 'reopen':
             try: call('POST', f'/api/foundation/sessions/{sid}/stop', {})
             except Exception: pass
             wait_until(lambda: press('Играть (F5)', 'enabled') == 'true', 10)
+
+    @scenario('S205', 'P3-005: редактор диалогов (граф и предпросмотр)')
+    def _():
+        call('POST', '/api/host/panel?id=dialogues')
+        opened = wait_until(lambda: press('📊 Граф', 'exists') == 'true' or press('💬 Предпросмотр', 'exists') == 'true', 10, .5)
+        graph_mode = press('📊 Граф', 'exists') == 'true'
+        press('💬 Предпросмотр')
+        preview_mode = wait_until(lambda: press('🔄 Начать заново', 'exists') == 'true', 10, .5)
+        press('📊 Граф')
+        back_to_graph = wait_until(lambda: press('＋ Новый', 'exists') == 'true', 10, .5)
+        d = doc()
+        dlgs_count = len(d.get('dialogues', []))
+        row('S205', 'P3-005: редактор диалогов', 'панель диалогов, граф, переключение в предпросмотр и обратно',
+            'панель открыта, граф и предпросмотр доступны',
+            f'панель {opened}, граф {graph_mode}, превью {preview_mode}, возврат {back_to_graph}, диалогов {dlgs_count}',
+            'ok' if opened and preview_mode and back_to_graph and dlgs_count > 0 else 'defect')
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()

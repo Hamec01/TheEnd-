@@ -70,6 +70,7 @@ public static class Program
         server.MapGet("/api/host/metrics", () => window.Viewport.Metrics);
         server.MapGet("/api/host/startup", () => window.StartupStatus);
         server.MapGet("/api/host/play-session", () => new { sessionId = session.PlaySessionId });
+        server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapGet("/api/host/selection", () => window.Dispatcher.Invoke(() => window.SelectionState));
         server.MapPost("/api/host/key", (int key, bool ctrl, bool shift) => { window.Dispatcher.Invoke(() => window.PressKey(key, ctrl, shift)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/scene-add", (string id) => { window.Dispatcher.Invoke(() => window.Scene?.AddRowForChecks(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
