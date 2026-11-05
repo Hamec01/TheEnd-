@@ -10,7 +10,8 @@ const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().slice(0, 8)}`
 const ROLE: Record<CharacterDefinition['role'], string> = { player: 'Игрок', ally: 'Союзник', neutral: 'Мирный', hostile: 'Враг' };
 const SHAPE: Record<SkillDefinition['shape'], string> = { projectile: 'Снаряд (скиллшот)', area: 'Область с задержкой', cone: 'Конус перед собой', dash: 'Рывок' };
 const OBJECTIVE: Record<QuestObjective['type'], string> = { talk: 'Поговорить', defeat: 'Победить', winArena: 'Победить на арене', collect: 'Собрать предмет',
-  deliver: 'Принести предмет', useItem: 'Использовать предмет', payGold: 'Заплатить', enterZone: 'Войти в зону', inspect: 'Осмотреть объект' };
+  deliver: 'Принести предмет', useItem: 'Использовать предмет', payGold: 'Заплатить', enterZone: 'Войти в зону', inspect: 'Осмотреть объект',
+  kill: 'Убить', choice: 'Сделать выбор', reachMarker: 'Дойти до точки', discoverZone: 'Открыть зону', interact: 'Взаимодействовать', escort: 'Сопроводить (пока не работает)' };
 const ATTACK: AttackProfile = { damage: 10, range: 1.5, arcDegrees: 90, windupMs: 300, activeMs: 120, recoveryMs: 300 };
 
 export type MapPlacementRequest = { marker: 'arena' | 'spawn' | 'npc' | 'enemy'; definitionId: string | null; name: string; kind: 'object' | 'npc' | 'spawn'; size: number };
