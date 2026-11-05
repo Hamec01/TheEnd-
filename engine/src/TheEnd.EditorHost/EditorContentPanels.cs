@@ -556,3 +556,156 @@ public sealed class QuestsPanel : ContentControl
         return box;
     }
 }
+
+/// <summary>P3-005 Native Dialogue Graph Editor & Contextual Template Preview panel.</summary>
+public sealed class DialoguesPanel : ContentControl
+{
+    private readonly EditorSession session;
+    private string? selected;
+    public DialoguesPanel(EditorSession session)
+    {
+        this.session = session;
+        session.ProjectChanged += Build;
+        Build();
+    }
+
+    private void Build()
+    {
+        var stack = new StackPanel(); Content = Ui.Scroll(stack);
+        stack.Children.Add(Ui.Title("Диалоги (P3)"));
+        stack.Children.Add(Ui.Label("Деревья диалогов с условиями, эффектами и контекстными шаблонами ({speaker.name}, {relationship.greeting}, {rumor.subject}, {shop.next_open_time}, {settlement.needed_job}).", true, 11));
+        if (session.Project is not { } p) return;
+
+        stack.Children.Add(Ui.Button("＋ Новый диалог", () =>
+        {
+            var dlg = ContentAuthoring.NewDialogue(p);
+            if (session.Apply([EditorSession.Op("dialogue.upsert") with { Dialogue = dlg }], $"Создан диалог «{dlg.Name}»."))
+            {
+                selected = dlg.Id;
+                Build();
+            }
+        }));
+
+        var list = new ListBox { MaxHeight = 150, Margin = new Thickness(0, 4, 0, 4) };
+        foreach (var d in p.Dialogues.OrderBy(x => x.Name))
+        {
+            var npcName = d.NpcCharacterId is { } cid ? p.Characters.FirstOrDefault(c => c.Id == cid)?.Name ?? cid : "общий";
+            list.Items.Add(new ListBoxItem { Content = $"{d.Name} · {npcName} ({d.Nodes.Count} узл.)", Tag = d.Id, Foreground = Ui.Text, IsSelected = d.Id == selected });
+        }
+        list.SelectionChanged += (_, _) => { if (list.SelectedItem is ListBoxItem { Tag: string id } && id != selected) { selected = id; Build(); } };
+        stack.Children.Add(list);
+
+        if (p.Dialogues.FirstOrDefault(d => d.Id == selected) is not { } cur) return;
+
+        foreach (var diag in ContentAuthoring.Problems(p, "dialogues", cur.Id))
+            stack.Children.Add(new TextBlock { Text = $"⚠ {diag.Message}", Foreground = Ui.Bad, FontSize = 11, TextWrapping = TextWrapping.Wrap });
+
+        var name = new TextBox { Text = cur.Name };
+        var npc = new RefCombo(p.Characters.Where(c => c.Role != "player").Select(c => (c.Id, c.Name)), cur.NpcCharacterId);
+        var startNode = new TextBox { Text = cur.StartNodeId };
+        stack.Children.Add(Ui.Label("Название диалога")); stack.Children.Add(name);
+        stack.Children.Add(Ui.Label("Персонаж (NPC)")); stack.Children.Add(npc);
+        stack.Children.Add(Ui.Label("Стартовый узел")); stack.Children.Add(startNode);
+
+        var nodesPanel = new StackPanel();
+        var editedNodes = cur.Nodes.Select(n => n with { Choices = [.. n.Choices] }).ToList();
+        for (var i = 0; i < editedNodes.Count; i++)
+        {
+            var idx = i;
+            var n = editedNodes[idx];
+            var nBox = new GroupBox { Header = $"Узел [{n.Id}] ({n.Speaker})", Margin = new Thickness(0, 4, 0, 4) };
+            var ns = new StackPanel(); nBox.Content = ns;
+            var nText = new TextBox { Text = n.Text, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, MinHeight = 40 };
+            var nFallback = new TextBox { Text = n.FallbackText ?? "" };
+            ns.Children.Add(Ui.Label("Текст реплики (поддерживает {шаблоны})")); ns.Children.Add(nText);
+            ns.Children.Add(Ui.Label("Запасной текст (fallback, если у NPC нет данных для шаблона)")); ns.Children.Add(nFallback);
+            foreach (var ch in n.Choices)
+            {
+                ns.Children.Add(Ui.Label($"  ↳ [{ch.Id}] «{ch.Text}» → {ch.NextNodeId ?? ch.ActionType ?? "конец"}", true, 11));
+            }
+            nText.TextChanged += (_, _) => editedNodes[idx] = editedNodes[idx] with { Text = nText.Text };
+            nFallback.TextChanged += (_, _) => editedNodes[idx] = editedNodes[idx] with { FallbackText = nFallback.Text.Trim().Length > 0 ? nFallback.Text.Trim() : null };
+            nodesPanel.Children.Add(nBox);
+        }
+        stack.Children.Add(nodesPanel);
+
+        stack.Children.Add(Ui.Row(
+            Ui.Button("＋ Узел", () =>
+            {
+                var nextId = $"node_{cur.Nodes.Count + 1}";
+                var updated = cur with { Nodes = [.. editedNodes, new DialogueNode { Id = nextId, Speaker = "npc", Text = "Новая реплика.", Choices = [new DialogueChoice { Id = "c1", Text = "Понятно.", ActionType = "close" }] }] };
+                session.Apply([EditorSession.Op("dialogue.upsert") with { Dialogue = updated }], "Добавлен узел диалога.");
+            }),
+            Ui.Button("💾 Сохранить диалог", () =>
+            {
+                var updated = cur with
+                {
+                    Name = name.Text.Trim().Length > 0 ? name.Text.Trim() : cur.Name,
+                    NpcCharacterId = npc.Value,
+                    StartNodeId = startNode.Text.Trim().Length > 0 ? startNode.Text.Trim() : cur.StartNodeId,
+                    Nodes = editedNodes
+                };
+                session.Apply([EditorSession.Op("dialogue.upsert") with { Dialogue = updated }], $"Диалог «{updated.Name}» сохранён.");
+            }),
+            Ui.Button("Удалить", () =>
+            {
+                if (session.Apply([EditorSession.Op("dialogue.remove") with { DefinitionId = cur.Id }], "Диалог удалён.")) { selected = null; Build(); }
+            })));
+    }
+}
+
+/// <summary>P3-006 & P3-015 Native Settlements, Vacancies & Spawn Sources Editor panel.</summary>
+public sealed class SettlementsAndSpawnsPanel : ContentControl
+{
+    private readonly EditorSession session;
+    public SettlementsAndSpawnsPanel(EditorSession session)
+    {
+        this.session = session;
+        session.ProjectChanged += Build;
+        Build();
+    }
+
+    private void Build()
+    {
+        var stack = new StackPanel(); Content = Ui.Scroll(stack);
+        stack.Children.Add(Ui.Title("Поселения и точки спавна (P3)"));
+        if (session.Project is not { } p) return;
+
+        var stBox = new GroupBox { Header = $"Поселения и вакансии · {p.Settlements.Count}", Margin = new Thickness(0, 4, 0, 6) };
+        var sts = new StackPanel(); stBox.Content = sts;
+        foreach (var st in p.Settlements)
+        {
+            var cur = st;
+            sts.Children.Add(Ui.Row(
+                Ui.Label($"{cur.Name} (зона: {cur.ZoneId ?? "—"}, вакансий: {cur.Vacancies.Count})"),
+                Ui.Button("＋ Вакансия", () =>
+                {
+                    var v = new SettlementVacancyDefinition { Id = $"vac_{cur.Vacancies.Count + 1}", Role = "blacksmith", AllowSpawnReplacement = true };
+                    session.Apply([EditorSession.Op("settlement.upsert") with { Settlement = cur with { Vacancies = [.. cur.Vacancies, v] } }], "Вакансия добавлена.");
+                }),
+                Ui.Button("Удалить", () => session.Apply([EditorSession.Op("settlement.remove") with { DefinitionId = cur.Id }], "Поселение удалено."))));
+        }
+        sts.Children.Add(Ui.Button("＋ Новое поселение", () =>
+        {
+            var st = ContentAuthoring.NewSettlement(p);
+            session.Apply([EditorSession.Op("settlement.upsert") with { Settlement = st }], $"Создано поселение «{st.Name}».");
+        }));
+        stack.Children.Add(stBox);
+
+        var spBox = new GroupBox { Header = $"Источники спавна (Spawn Point / Zone / Lair) · {p.SpawnSources.Count}" };
+        var sps = new StackPanel(); spBox.Content = sps;
+        foreach (var sp in p.SpawnSources)
+        {
+            var cur = sp;
+            sps.Children.Add(Ui.Row(
+                Ui.Label($"{cur.Name} [{cur.Kind}] ({cur.X:0},{cur.Z:0} r={cur.Radius:0}) · макс. живых: {cur.MaxAlive} · {cur.RespawnPolicy}"),
+                Ui.Button("Удалить", () => session.Apply([EditorSession.Op("spawnSource.remove") with { DefinitionId = cur.Id }], "Источник спавна удалён."))));
+        }
+        sps.Children.Add(Ui.Button("＋ Новый источник спавна", () =>
+        {
+            var sp = ContentAuthoring.NewSpawnSource(p);
+            session.Apply([EditorSession.Op("spawnSource.upsert") with { SpawnSource = sp }], $"Создан источник спавна «{sp.Name}».");
+        }));
+        stack.Children.Add(spBox);
+    }
+}

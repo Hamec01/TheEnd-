@@ -110,6 +110,7 @@ public sealed partial class GameWorld
         foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.ContainsKey(id)) Bag.Add(id);
         EquipBest();
         InitializeHiddenAutoQuests();
+        InitializeP3Systems();
         Event("info", "Мир запущен. ПКМ — идти, атаковать или говорить; Z — достать/убрать оружие.");
     }
 
@@ -169,6 +170,14 @@ public sealed partial class GameWorld
             case "inspectZone" when input.TargetId is { } iz: InspectZone(iz); break;
             case "setNavigationHintPreference": navigationHintPreference = input.HintPreference ?? "all"; break;
             case "triggerWorldEvent" when input.EventType is { } ev: TriggerWorldEvent(ev, input.SubjectId ?? "world", input.TargetId); break;
+            case "startDialogue": StartDialogue(input.TargetId, input.DialogueId); break;
+            case "chooseDialogue": ChooseDialogue(input.DialogueId, input.ChoiceId); break;
+            case "closeDialogue": activeDialogue = null; break;
+            case "setWorldHour" when input.WorldHour is { } wh: SetWorldHour(wh); break;
+            case "assignVacancy" when input.SettlementId is { } sid && input.VacancyId is { } vid && input.TargetId is { } tid: AssignVacancy(sid, vid, tid, input.Forced == true); break;
+            case "reportSettlementDeficit" when input.SettlementId is { } sid && input.DeficitKind is { } dk: ReportSettlementDeficit(sid, dk, 30); break;
+            case "presentEvidence" when input.TargetId is { } tid: PresentEvidence(tid, input.SubjectId ?? "", input.ItemId); break;
+            case "socialInteract" when input.TargetId is { } tid && input.SocialInteractionKind is { } sik: SocialInteract(input.SubjectId ?? PlayerId, tid, sik, input.DialogueId); break;
             default: throw new InvalidDataException("Неполная команда игрока.");
         }
     }
@@ -199,6 +208,7 @@ public sealed partial class GameWorld
         UpdateArena(dt);
         UpdateZones(dt);
         UpdateP2Systems();
+        UpdateP3Systems(dt);
     }
 
     private void PlayerOrders(Actor player, double dt)
@@ -434,8 +444,7 @@ public sealed partial class GameWorld
             QuestEvent("kill", character.Id);
         }
         OnCharacterDied(actor, witnessed: actor.LastAttackerId == PlayerId || Distance(Player, actor) <= 18.0);
-        // World enemies come back; arena enemies and permanently lost story NPCs do not.
-        if (actor.ArenaRunId is null && !HasPermanentLossPolicy(actor.CharacterId)) actor.Respawn = 90;
+        HandleActorMortalityAndRespawn(actor, character);
     }
     private const int MaxCorpses = 40;
     private void LeaveCorpse(Actor actor)
@@ -708,6 +717,16 @@ public sealed partial class GameWorld
         ActiveInteraction = activeInteraction,
         QuestMarkers = ComputeQuestMarkers(),
         NavigationHintPreference = navigationHintPreference,
+        WorldHour = WorldHour,
+        WorldDay = WorldDay,
+        ActiveDialogue = activeDialogue,
+        NpcSocialStates = [.. npcStates.Values],
+        Relationships = [.. relationships],
+        NpcMemories = [.. npcMemories],
+        NpcBeliefs = [.. npcBeliefs],
+        Settlements = [.. settlements.Values],
+        SpawnLedgers = [.. spawnLedgers.Values],
+        PermanentDeadNpcIds = [.. permanentDeadNpcIds],
         Actors = actors.Select(a => new ActorState
         {
             Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
@@ -750,6 +769,7 @@ public sealed partial class GameWorld
         world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
+        world.RestoreP3State(state);
         world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
         world.flags.Clear(); world.flags.UnionWith(state.Flags);
         world.currentZones.Clear(); world.currentZones.UnionWith(state.ZoneIds.Where(id => world.zones.ContainsKey(id)));

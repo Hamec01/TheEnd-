@@ -738,7 +738,42 @@ public sealed class PlayPanel : ContentControl
         hud.Children.Clear();
         var hero = world.Actors[0];
         hud.Children.Add(new ProgressBar { Minimum = 0, Maximum = hero.MaxHp, Value = hero.Hp, Height = 14, Foreground = Ui.Good, Background = Ui.Field, Margin = new Thickness(0, 6, 0, 2) });
-        hud.Children.Add(Ui.Label($"Здоровье {Math.Ceiling(hero.Hp)}/{hero.MaxHp} · Золото {world.Gold} · Опыт {world.Xp}{(world.Arena is { } a ? $" · Арена: волна {a.Wave + 1}" : "")}{(world.CombatMode ? " · ⚔" : "")}"));
+        hud.Children.Add(Ui.Label($"Здоровье {Math.Ceiling(hero.Hp)}/{hero.MaxHp} · Золото {world.Gold} · Опыт {world.Xp} · 🕒 {world.WorldHour ?? 8:00}:00 (День {world.WorldDay ?? 1}){(world.Arena is { } a ? $" · Арена: волна {a.Wave + 1}" : "")}{(world.CombatMode ? " · ⚔" : "")}"));
+        var clockRow = new WrapPanel { Margin = new Thickness(0, 2, 0, 2) };
+        clockRow.Children.Add(Ui.Label("Время суток: ", true, 11));
+        foreach (var (hr, label) in new[] { (8L, "Утро 08:00"), (14L, "День 14:00"), (20L, "Вечер 20:00"), (23L, "Ночь 23:00") })
+        {
+            var hVal = hr;
+            clockRow.Children.Add(Ui.Button(label, () =>
+            {
+                if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "setWorldHour", WorldHour = hVal });
+            }));
+        }
+        hud.Children.Add(clockRow);
+
+        if (world.ActiveDialogue is { } activeDlg)
+        {
+            var dlgBox = new GroupBox { Header = $"💬 Диалог: {activeDlg.SpeakerName}", Margin = new Thickness(0, 4, 0, 4) };
+            var db = new StackPanel(); dlgBox.Content = db;
+            db.Children.Add(new TextBlock { Text = activeDlg.Text, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text, Margin = new Thickness(0, 0, 0, 6) });
+            foreach (var ch in activeDlg.Choices)
+            {
+                var choiceId = ch.Id;
+                var btn = Ui.Button(ch.Available ? $"▶ {ch.Text}" : $"🔒 {ch.Text} ({ch.LockedReason})", () =>
+                {
+                    if (session.PlaySessionId is not { } sid) return;
+                    try { session.Sessions.Input(sid, new PlayerInput { Type = "chooseDialogue", DialogueId = activeDlg.DialogueId, ChoiceId = choiceId }); }
+                    catch (InvalidDataException e) { session.Say(e.Message); }
+                });
+                btn.IsEnabled = ch.Available;
+                db.Children.Add(btn);
+            }
+            db.Children.Add(Ui.Button("Завершить разговор", () =>
+            {
+                if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "closeDialogue" });
+            }));
+            hud.Children.Add(dlgBox);
+        }
         var heroDef = package.Characters.FirstOrDefault(c => c.Id == hero.CharacterId);
         var skills = new UniformGrid { Columns = 4, Margin = new Thickness(0, 4, 0, 4) };
         string[] keys = ["Q", "W", "E", "R"];

@@ -1,0 +1,1795 @@
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Gameplay;
+
+/// <summary>
+/// Phase 3 (P3) runtime systems:
+/// - Authoritative World Clock (WorldHour, WorldDay) and NPC daily schedules (P3-009)
+/// - NPC archetypes, personality profiles, needs, wellbeing, and utility/hysteresis goals (P3-007, P3-008)
+/// - Settlements, vacancies, voluntary vs forced job assignment (P3-010)
+/// - Directed asymmetric relationships (P3-011)
+/// - Three-layer information model: WorldFacts, NpcMemories, NpcBeliefs & rumors (P3-012)
+/// - Authored dialogue graphs and speaker-isolated contextual templates (P3-004)
+/// - Mortality policies (permanent_death vs replacement vs hostile respawn) & SpawnSources (P3-013, P3-014)
+/// - Multi-tier simulation scaling (active, nearby, distant, paused) (P3-016)
+/// </summary>
+public sealed partial class GameWorld
+{
+    public const long TicksPerHour = 900; // 30 seconds at 30 Hz = 1 in-game hour
+    private const int MaxMemoriesPerNpc = 24;
+
+    private readonly Dictionary<string, DialogueDefinition> dialogues = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, NpcArchetypeDefinition> archetypes = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, SettlementDefinition> settlementDefs = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, SpawnSourceDefinition> spawnSourceDefs = new(StringComparer.Ordinal);
+
+    private readonly Dictionary<string, NpcSocialState> npcStates = new(StringComparer.Ordinal);
+    private readonly List<RelationshipEdge> relationships = [];
+    private readonly List<NpcMemoryFact> npcMemories = [];
+    private readonly List<NpcBeliefState> npcBeliefs = [];
+    private readonly Dictionary<string, SettlementRuntimeState> settlements = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, SpawnLedgerEntry> spawnLedgers = new(StringComparer.Ordinal);
+    private readonly HashSet<string> permanentDeadNpcIds = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, long> rumorRateLimits = new(StringComparer.Ordinal);
+    private readonly HashSet<string> missingWorkplaceWarned = new(StringComparer.Ordinal);
+
+    private ActiveDialogueState? activeDialogue;
+    private long hourOffsetTicks = 8 * TicksPerHour; // Start at 08:00 on Day 1 by default
+
+    public long WorldHour => ((Tick + hourOffsetTicks) / TicksPerHour % 24 + 24) % 24;
+    public long WorldDay => 1 + Math.Max(0, (Tick + hourOffsetTicks) / (24 * TicksPerHour));
+
+    // ---------- Initialization ----------
+    private void InitializeP3Systems()
+    {
+        foreach (var d in project.Dialogues) dialogues[d.Id] = d;
+        foreach (var a in project.NpcArchetypes) archetypes[a.Id] = a;
+        foreach (var s in project.Settlements) settlementDefs[s.Id] = s;
+        foreach (var sp in project.SpawnSources) spawnSourceDefs[sp.Id] = sp;
+
+        // Initialize settlements
+        foreach (var sDef in project.Settlements)
+        {
+            var vacancies = sDef.Vacancies.Select(v => v with { }).ToList();
+            settlements[sDef.Id] = new SettlementRuntimeState
+            {
+                SettlementId = sDef.Id,
+                Name = sDef.Name,
+                Prosperity = 60,
+                FoodSupply = 70,
+                MedicineSupply = 70,
+                DefenseLevel = 65,
+                Morale = 70,
+                Vacancies = vacancies,
+                OpenVacancyIds = vacancies.Where(v => string.IsNullOrEmpty(v.HolderCharacterId)).Select(v => v.Id).ToList(),
+                NeededRole = vacancies.FirstOrDefault(v => string.IsNullOrEmpty(v.HolderCharacterId))?.Role
+            };
+        }
+
+        // Materialize social state for placed non-player characters
+        var charCounts = actors.Where(a => a.Id != PlayerId).GroupBy(a => a.CharacterId).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+        var genIdx = 0L;
+        foreach (var actor in actors)
+        {
+            if (actor.Id == PlayerId) continue;
+            if (!characters.TryGetValue(actor.CharacterId, out var cDef)) continue;
+            // Named/unique characters use CharacterId as their primary NpcId so quests/dialogues/tests can address them directly.
+            var npcId = charCounts.GetValueOrDefault(actor.CharacterId) == 1 ? actor.CharacterId : actor.Id;
+            var state = CreateNpcSocialState(npcId, actor, cDef, "placed", ++genIdx);
+            npcStates[npcId] = state;
+            BindInitialSettlementJob(npcId);
+        }
+
+        // Initialize spawn source ledgers
+        foreach (var sp in project.SpawnSources)
+        {
+            var isEnabled = sp.Enabled ?? true;
+            spawnLedgers[sp.Id] = new SpawnLedgerEntry
+            {
+                SourceId = sp.Id,
+                Enabled = isEnabled,
+                GenerationIndex = 0,
+                TotalSpawned = 0,
+                TotalDeaths = 0,
+                ActiveActorIds = [],
+                LastStatusReason = isEnabled ? "ready" : "disabled"
+            };
+        }
+
+        UpdateSimulationTiers();
+        UpdateNpcSchedules(forceImmediate: true);
+        UpdateSpawnSources(initial: true);
+    }
+
+    private NpcSocialState CreateNpcSocialState(string npcId, Actor actor, CharacterDefinition cDef, string sourceId, long genIndex)
+    {
+        archetypes.TryGetValue(cDef.ArchetypeId ?? "", out var arch);
+        var npcSeed = ComputeNpcSeed(sourceId + ":" + npcId, genIndex);
+        var personality = MaterializePersonality(cDef.Personality ?? arch?.Personality, npcSeed);
+        var capabilities = MaterializeCapabilities(cDef, arch);
+        var mortality = cDef.MortalityPolicy
+            ?? arch?.MortalityPolicy
+            ?? (cDef.Role == "hostile" ? "timed_respawn" : "permanent_death");
+        var autonomy = cDef.AutonomyMode
+            ?? arch?.AutonomyMode
+            ?? (capabilities.IsScriptCritical ? "scripted" : cDef.Role == "hostile" ? "scripted" : "guided");
+        var role = cDef.SocialRole ?? arch?.Role ?? cDef.Role;
+        var preferred = cDef.PreferredJobs.Count > 0 ? cDef.PreferredJobs : arch?.PreferredJobs ?? [role];
+        var disliked = cDef.DislikedJobs.Count > 0 ? cDef.DislikedJobs : arch?.DislikedJobs ?? [];
+
+        return new NpcSocialState
+        {
+            NpcId = npcId,
+            CharacterId = cDef.Id,
+            Name = cDef.Name,
+            ArchetypeId = cDef.ArchetypeId,
+            SettlementId = cDef.SettlementId,
+            HomePlacementId = cDef.HomePlacementId,
+            WorkplacePlacementId = cDef.WorkplacePlacementId,
+            CurrentRole = role,
+            AssignedJobId = null,
+            AssignmentMode = "initial",
+            AutonomyMode = autonomy,
+            MortalityPolicy = mortality,
+            SimulationTier = "active",
+            CurrentGoal = "follow_schedule",
+            CurrentActivity = "idle",
+            GoalHoldUntilTick = 0,
+            Alive = actor.Alive,
+            SpawnSourceId = sourceId == "placed" ? null : sourceId,
+            GenerationIndex = genIndex,
+            Seed = (long)(npcSeed & 0x7FFFFFFFFFFFFFFFUL),
+            Personality = personality,
+            Capabilities = capabilities,
+            Needs = new NpcNeedsState
+            {
+                Hunger = 15,
+                Fatigue = 15,
+                Safety = 85,
+                Social = 75,
+                Income = 70,
+                JobSatisfaction = 75,
+                Stress = 10,
+                Wellbeing = 80
+            },
+            PreferredJobs = [.. preferred],
+            DislikedJobs = [.. disliked]
+        };
+    }
+
+    private static NpcPersonalityProfile MaterializePersonality(NpcPersonalityProfile? authored, ulong npcSeed)
+    {
+        int Roll(int slot) => (int)((npcSeed >> (slot * 8)) % 41) - 20;
+        if (authored is not null)
+        {
+            return new NpcPersonalityProfile
+            {
+                Courage = Math.Clamp(authored.Courage, -100, 100),
+                Greed = Math.Clamp(authored.Greed, -100, 100),
+                Honesty = Math.Clamp(authored.Honesty, -100, 100),
+                Sociability = Math.Clamp(authored.Sociability, -100, 100),
+                Industriousness = Math.Clamp(authored.Industriousness, -100, 100),
+                Curiosity = Math.Clamp(authored.Curiosity, -100, 100),
+                Loyalty = Math.Clamp(authored.Loyalty, -100, 100),
+                Suspicion = Math.Clamp(authored.Suspicion, -100, 100)
+            };
+        }
+        return new NpcPersonalityProfile
+        {
+            Courage = Roll(0),
+            Greed = Roll(1),
+            Honesty = Roll(2),
+            Sociability = Roll(3),
+            Industriousness = Roll(4),
+            Curiosity = Roll(5),
+            Loyalty = Roll(6),
+            Suspicion = Roll(7)
+        };
+    }
+
+    private static NpcCapabilities MaterializeCapabilities(CharacterDefinition cDef, NpcArchetypeDefinition? arch)
+    {
+        var src = cDef.Capabilities ?? arch?.Capabilities;
+        if (src is not null) return src;
+        var isHostile = cDef.Role == "hostile";
+        return new NpcCapabilities
+        {
+            CanChangeJob = !isHostile,
+            CanRelocate = false,
+            CanFormRelationships = !isHostile,
+            CanSpreadRumors = !isHostile,
+            CanLie = false,
+            CanBreakSchedule = !isHostile,
+            CanAbandonRole = false,
+            IsScriptCritical = false
+        };
+    }
+
+    private void BindInitialSettlementJob(string npcId)
+    {
+        if (!npcStates.TryGetValue(npcId, out var npc)) return;
+        if (string.IsNullOrEmpty(npc.SettlementId) || !settlements.TryGetValue(npc.SettlementId, out var st)) return;
+        var vacancies = st.Vacancies.ToList();
+        for (var i = 0; i < vacancies.Count; i++)
+        {
+            var v = vacancies[i];
+            if (v.HolderCharacterId == npc.NpcId || v.HolderCharacterId == npc.CharacterId
+                || (string.IsNullOrEmpty(v.HolderCharacterId) && v.Role == npc.CurrentRole && !string.IsNullOrEmpty(npc.WorkplacePlacementId) && v.WorkplacePlacementId == npc.WorkplacePlacementId))
+            {
+                vacancies[i] = v with { HolderCharacterId = npc.NpcId };
+                npcStates[npcId] = npc with
+                {
+                    AssignedJobId = v.Id,
+                    WorkplacePlacementId = string.IsNullOrEmpty(npc.WorkplacePlacementId) ? v.WorkplacePlacementId : npc.WorkplacePlacementId
+                };
+                break;
+            }
+        }
+        settlements[st.SettlementId] = WithRefreshedVacancies(st, vacancies);
+    }
+
+    private static SettlementRuntimeState WithRefreshedVacancies(SettlementRuntimeState st, List<SettlementVacancyDefinition>? updatedVacancies = null)
+    {
+        var vacs = updatedVacancies ?? st.Vacancies.ToList();
+        var openIds = vacs.Where(v => string.IsNullOrEmpty(v.HolderCharacterId)).Select(v => v.Id).ToList();
+        var needed = vacs.FirstOrDefault(v => string.IsNullOrEmpty(v.HolderCharacterId))?.Role;
+        return st with
+        {
+            Vacancies = vacs,
+            OpenVacancyIds = openIds,
+            NeededRole = needed
+        };
+    }
+
+    private ulong ComputeNpcSeed(string key, long generationIndex)
+    {
+        var hash = 14695981039346656037UL;
+        void Mix(byte b) { hash ^= b; hash *= 1099511628211UL; }
+        for (var i = 0; i < 8; i++) Mix((byte)(seed >> (8 * i)));
+        for (var i = 0; i < 8; i++) Mix((byte)((ulong)generationIndex >> (8 * i)));
+        foreach (var b in System.Text.Encoding.UTF8.GetBytes(key)) Mix(b);
+        return hash;
+    }
+
+    private NpcSocialState? ResolveNpcState(string? id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        if (npcStates.TryGetValue(id, out var direct)) return direct;
+        return npcStates.Values.FirstOrDefault(s => s.CharacterId == id && s.Alive)
+            ?? npcStates.Values.FirstOrDefault(s => s.CharacterId == id);
+    }
+
+    private Actor? ResolveNpcActor(NpcSocialState state) =>
+        actors.FirstOrDefault(a => a.Id == state.NpcId && a.Alive)
+        ?? actors.FirstOrDefault(a => a.CharacterId == state.CharacterId && a.Alive)
+        ?? actors.FirstOrDefault(a => a.Id == state.NpcId || a.CharacterId == state.CharacterId);
+
+    // ---------- Per-Tick Social Simulation & Tiers ----------
+    private void UpdateP3Systems(double dt)
+    {
+        if (Tick % 15 == 0) UpdateSimulationTiers();
+        if (Tick % 10 == 0) UpdateNpcSchedules(forceImmediate: false);
+        UpdateNpcRoutineMovement(dt);
+        if (Tick % 30 == 0) UpdateSocialNeedsAndGoals();
+        if (Tick % 15 == 0) UpdateSpawnSources(initial: false);
+    }
+
+    private void UpdateSimulationTiers()
+    {
+        var player = Player;
+        foreach (var npcId in npcStates.Keys.ToList())
+        {
+            var state = npcStates[npcId];
+            if (!state.Alive)
+            {
+                if (state.SimulationTier != "paused")
+                    npcStates[npcId] = state with { SimulationTier = "paused" };
+                continue;
+            }
+            var actor = ResolveNpcActor(state);
+            if (actor is null)
+            {
+                if (state.SimulationTier != "distant")
+                    npcStates[npcId] = state with { SimulationTier = "distant" };
+                continue;
+            }
+            var dist = Distance(player.X, player.Z, actor.X, actor.Z);
+            var tier = dist <= 28.0 ? "active" : dist <= 65.0 ? "nearby" : "distant";
+            if (state.SimulationTier != tier)
+                npcStates[npcId] = state with { SimulationTier = tier };
+        }
+    }
+
+    public void SetWorldHour(long targetHour)
+    {
+        var clamped = ((targetHour % 24) + 24) % 24;
+        var currentDay = Math.Max(0, (Tick + hourOffsetTicks) / (24 * TicksPerHour));
+        hourOffsetTicks = currentDay * 24 * TicksPerHour + clamped * TicksPerHour - Tick;
+        UpdateNpcSchedules(forceImmediate: true);
+        UpdateSpawnSources(initial: false);
+        Event("info", $"Время мира установлено: {WorldHour:00}:00 (День {WorldDay}).");
+    }
+
+    private IReadOnlyList<NpcScheduleEntry> GetScheduleFor(NpcSocialState state)
+    {
+        if (characters.TryGetValue(state.CharacterId, out var cDef) && cDef.Schedule.Count > 0)
+            return cDef.Schedule;
+        if (!string.IsNullOrEmpty(state.ArchetypeId) && archetypes.TryGetValue(state.ArchetypeId, out var arch) && arch.DefaultSchedule.Count > 0)
+            return arch.DefaultSchedule;
+        return [];
+    }
+
+    private static bool IsHourInWindow(long hour, long startHour, long endHour)
+    {
+        if (startHour == endHour) return true;
+        if (startHour < endHour) return hour >= startHour && hour < endHour;
+        return hour >= startHour || hour < endHour; // Overnight window e.g. 22 -> 6
+    }
+
+    private NpcScheduleEntry? FindActiveScheduleEntry(NpcSocialState state, long hour)
+    {
+        var schedule = GetScheduleFor(state);
+        if (schedule.Count == 0) return null;
+        return schedule
+            .Where(s => IsHourInWindow(hour, s.StartHour, s.EndHour) && s.Conditions.All(Condition))
+            .OrderByDescending(s => s.Priority ?? 0)
+            .FirstOrDefault();
+    }
+
+    private bool IsNpcShopOpen(NpcSocialState state, out long nextOpenHour)
+    {
+        nextOpenHour = 8;
+        var schedule = GetScheduleFor(state);
+        if (schedule.Count == 0) return true;
+        var shopEntries = schedule.Where(s => s.ShopOpen == true || s.Activity is "shop" or "work").ToList();
+        if (shopEntries.Count == 0) return true;
+        nextOpenHour = shopEntries.OrderBy(s => ((s.StartHour - WorldHour + 24) % 24)).First().StartHour;
+        var current = FindActiveScheduleEntry(state, WorldHour);
+        if (current is null) return false;
+        if (current.ShopOpen.HasValue) return current.ShopOpen.Value;
+        return current.Activity is "shop" or "work";
+    }
+
+    private void UpdateNpcSchedules(bool forceImmediate)
+    {
+        var hour = WorldHour;
+        foreach (var npcId in npcStates.Keys.ToList())
+        {
+            var state = npcStates[npcId];
+            if (!state.Alive) continue;
+
+            // Emergency needs override if allowed to break schedule
+            if (!forceImmediate && state.Capabilities.CanBreakSchedule && state.AutonomyMode is "autonomous" or "guided")
+            {
+                if (state.Needs.Safety < 25)
+                {
+                    npcStates[npcId] = state with { CurrentGoal = "seek_safety", CurrentActivity = "flee", GoalHoldUntilTick = Tick + 90 };
+                    continue;
+                }
+                if (state.Needs.Hunger > 85)
+                {
+                    npcStates[npcId] = state with { CurrentGoal = "satisfy_hunger", CurrentActivity = "eat", GoalHoldUntilTick = Tick + 60 };
+                    continue;
+                }
+                if (state.Needs.Fatigue > 90)
+                {
+                    npcStates[npcId] = state with { CurrentGoal = "recover_fatigue", CurrentActivity = "sleep", GoalHoldUntilTick = Tick + 90 };
+                    continue;
+                }
+            }
+
+            if (!forceImmediate && state.GoalHoldUntilTick > Tick && state.CurrentGoal != "follow_schedule")
+                continue;
+
+            var entry = FindActiveScheduleEntry(state, hour);
+            if (entry is null)
+            {
+                if (state.CurrentGoal == "follow_schedule" && state.CurrentActivity != "idle")
+                {
+                    npcStates[npcId] = state with { CurrentActivity = "idle" };
+                }
+                continue;
+            }
+
+            var targetPlaceId = entry.TargetPlacementId
+                ?? (entry.Activity is "work" or "shop" ? state.WorkplacePlacementId : entry.Activity is "sleep" or "rest" ? state.HomePlacementId : null);
+
+            if (!string.IsNullOrEmpty(targetPlaceId) && !placements.ContainsKey(targetPlaceId) && !zones.ContainsKey(targetPlaceId))
+            {
+                if (missingWorkplaceWarned.Add($"{state.NpcId}:{targetPlaceId}"))
+                {
+                    Event("warning", $"Место «{targetPlaceId}» для NPC «{state.Name}» недоступно или удалено; NPC переведён в безопасное ожидание.");
+                }
+                npcStates[npcId] = state with { CurrentGoal = "idle_safe", CurrentActivity = "idle" };
+                continue;
+            }
+
+            npcStates[npcId] = state with { CurrentGoal = "follow_schedule", CurrentActivity = entry.Activity };
+
+            var actor = ResolveNpcActor(state);
+            if (actor is not null && actor.Alive && ResolveScheduleCoordinates(entry, state, out var tx, out var tz))
+            {
+                actor.HomeX = tx;
+                actor.HomeZ = tz;
+                if (forceImmediate && CanStand(actor, tx, tz))
+                {
+                    actor.X = tx;
+                    actor.Z = tz;
+                }
+            }
+        }
+    }
+
+    private bool ResolveScheduleCoordinates(NpcScheduleEntry entry, NpcSocialState state, out double x, out double z)
+    {
+        x = 0; z = 0;
+        var placeId = entry.TargetPlacementId
+            ?? (entry.Activity is "work" or "shop" ? state.WorkplacePlacementId : entry.Activity is "sleep" or "rest" ? state.HomePlacementId : null);
+        if (!string.IsNullOrEmpty(placeId))
+        {
+            if (placements.TryGetValue(placeId, out var pl))
+            {
+                x = pl.Placement.X; z = pl.Placement.Z;
+                return true;
+            }
+            if (zones.TryGetValue(placeId, out var zn))
+            {
+                x = zn.X; z = zn.Z;
+                return true;
+            }
+        }
+        if (!string.IsNullOrEmpty(entry.TargetZoneId) && zones.TryGetValue(entry.TargetZoneId, out var targetZn))
+        {
+            x = targetZn.X; z = targetZn.Z;
+            return true;
+        }
+        return false;
+    }
+
+    private void UpdateNpcRoutineMovement(double dt)
+    {
+        foreach (var state in npcStates.Values)
+        {
+            if (!state.Alive || state.SimulationTier is "distant" or "paused") continue;
+            var actor = ResolveNpcActor(state);
+            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle") continue;
+            if (Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > 0.35)
+            {
+                MoveToward(actor, actor.HomeX, actor.HomeZ, dt);
+            }
+        }
+    }
+
+    private void UpdateSocialNeedsAndGoals()
+    {
+        foreach (var npcId in npcStates.Keys.ToList())
+        {
+            var state = npcStates[npcId];
+            if (!state.Alive) continue;
+            // Distant tier updates less frequently in aggregated steps
+            if (state.SimulationTier == "distant" && (Tick / 30) % 4 != 0) continue;
+            var stepScale = state.SimulationTier == "distant" ? 4.0 : 1.0;
+
+            var n = state.Needs;
+            var fatigue = state.CurrentActivity == "sleep"
+                ? Math.Max(0, n.Fatigue - 4.0 * stepScale)
+                : Math.Min(100, n.Fatigue + 0.5 * stepScale);
+            var stress = state.CurrentActivity == "sleep"
+                ? Math.Max(0, n.Stress - 2.0 * stepScale)
+                : n.Stress;
+            var hunger = state.CurrentActivity == "eat"
+                ? Math.Max(0, n.Hunger - 10.0 * stepScale)
+                : Math.Min(100, n.Hunger + 0.4 * stepScale);
+            var income = state.CurrentActivity is "work" or "shop"
+                ? Math.Min(100, n.Income + 1.0 * stepScale)
+                : n.Income;
+
+            if (state.CurrentActivity is "work" or "shop" && state.AssignmentMode == "forced")
+            {
+                stress = Math.Min(100, stress + 1.5 * stepScale);
+            }
+
+            var wellbeing = Math.Clamp(
+                (100 - hunger) * 0.2
+                + (100 - fatigue) * 0.2
+                + n.Safety * 0.2
+                + n.JobSatisfaction * 0.25
+                + (100 - stress) * 0.15,
+                0, 100);
+
+            npcStates[npcId] = state with
+            {
+                Needs = n with
+                {
+                    Fatigue = fatigue,
+                    Hunger = hunger,
+                    Stress = stress,
+                    Income = income,
+                    Wellbeing = wellbeing
+                }
+            };
+        }
+
+        // Autonomous settlement vacancy evaluation
+        foreach (var stId in settlements.Keys.ToList())
+        {
+            if (settlements[stId].OpenVacancyIds.Count > 0)
+            {
+                EvaluateSettlementVacancies(stId);
+            }
+        }
+    }
+
+    // ---------- Settlements & Vacancies (P3-010) ----------
+    public void ReportSettlementDeficit(string settlementId, string deficitKind, double amount)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st))
+        {
+            Event("error", $"Поселение «{settlementId}» не найдено.");
+            return;
+        }
+        var delta = Math.Abs(amount > 0 ? amount : 25);
+        string neededRole;
+        switch (deficitKind)
+        {
+            case "food" or "farmer" or "baker":
+                st = st with { FoodSupply = Math.Max(0, st.FoodSupply - delta) };
+                neededRole = deficitKind == "food" ? "farmer" : deficitKind;
+                break;
+            case "medicine" or "healer" or "herbalist":
+                st = st with { MedicineSupply = Math.Max(0, st.MedicineSupply - delta) };
+                neededRole = deficitKind == "medicine" ? "healer" : deficitKind;
+                break;
+            case "defense" or "guard" or "blacksmith":
+                st = st with { DefenseLevel = Math.Max(0, st.DefenseLevel - delta) };
+                neededRole = deficitKind == "defense" ? "guard" : deficitKind;
+                break;
+            default:
+                st = st with { Prosperity = Math.Max(0, st.Prosperity - delta * 0.5) };
+                neededRole = deficitKind;
+                break;
+        }
+        settlements[settlementId] = st;
+        EnsureOpenVacancyForRole(settlementId, neededRole);
+        EvaluateSettlementVacancies(settlementId);
+    }
+
+    private void EnsureOpenVacancyForRole(string settlementId, string role)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st)) return;
+        var vacs = st.Vacancies.ToList();
+        if (!vacs.Any(v => v.Role == role && string.IsNullOrEmpty(v.HolderCharacterId)))
+        {
+            var vacId = $"vac_{role}_{vacs.Count + 1}";
+            vacs.Add(new SettlementVacancyDefinition
+            {
+                Id = vacId,
+                Role = role,
+                Priority = 80,
+                AllowSpawnReplacement = true
+            });
+        }
+        var updated = WithRefreshedVacancies(st, vacs) with { NeededRole = role };
+        settlements[settlementId] = updated;
+    }
+
+    private void EvaluateSettlementVacancies(string settlementId)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st)) return;
+        st = WithRefreshedVacancies(st);
+        settlements[settlementId] = st;
+        if (st.OpenVacancyIds.Count == 0) return;
+
+        var candidates = npcStates.Values
+            .Where(n => n.Alive && n.SettlementId == st.SettlementId && n.AutonomyMode == "autonomous"
+                && n.Capabilities.CanChangeJob && !n.Capabilities.IsScriptCritical)
+            .ToList();
+
+        foreach (var vac in st.Vacancies.Where(v => string.IsNullOrEmpty(v.HolderCharacterId)).OrderByDescending(v => v.Priority ?? 50).ToList())
+        {
+            var match = candidates.FirstOrDefault(c =>
+                c.CurrentRole != vac.Role
+                && !c.DislikedJobs.Contains(vac.Role)
+                && (c.PreferredJobs.Contains(vac.Role) || string.IsNullOrEmpty(c.AssignedJobId)));
+            if (match is not null)
+            {
+                AssignVacancy(st.SettlementId, vac.Id, match.NpcId, forced: false);
+                candidates.Remove(match);
+            }
+        }
+    }
+
+    public bool AssignVacancy(string settlementId, string vacancyId, string npcId, bool forced)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st))
+        {
+            Event("error", $"Поселение «{settlementId}» не найдено.");
+            return false;
+        }
+        var vacs = st.Vacancies.ToList();
+        var vacIndex = vacs.FindIndex(v => v.Id == vacancyId || v.Role == vacancyId);
+        if (vacIndex < 0)
+        {
+            Event("error", $"Вакансия «{vacancyId}» не найдена в поселении «{st.Name}».");
+            return false;
+        }
+        var vac = vacs[vacIndex];
+        var npc = ResolveNpcState(npcId);
+        if (npc is null || !npc.Alive)
+        {
+            Event("error", $"Житель «{npcId}» не найден или мёртв.");
+            return false;
+        }
+
+        if (!forced)
+        {
+            if (!npc.Capabilities.CanChangeJob || npc.Capabilities.IsScriptCritical || npc.DislikedJobs.Contains(vac.Role))
+            {
+                Event("info", $"{npc.Name} отказывается добровольно занять должность «{vac.Role}».");
+                return false;
+            }
+        }
+
+        // Release previous vacancy if any
+        for (var i = 0; i < vacs.Count; i++)
+        {
+            if (vacs[i].HolderCharacterId == npc.NpcId)
+                vacs[i] = vacs[i] with { HolderCharacterId = null };
+        }
+
+        vacs[vacIndex] = vac with { HolderCharacterId = npc.NpcId };
+        st = WithRefreshedVacancies(st, vacs);
+
+        var updatedNpc = npc with
+        {
+            SettlementId = settlementId,
+            AssignedJobId = vac.Id,
+            CurrentRole = vac.Role,
+            WorkplacePlacementId = !string.IsNullOrEmpty(vac.WorkplacePlacementId) ? vac.WorkplacePlacementId : npc.WorkplacePlacementId
+        };
+
+        if (forced)
+        {
+            updatedNpc = updatedNpc with
+            {
+                AssignmentMode = "forced",
+                CurrentGoal = "forced_labor",
+                Needs = updatedNpc.Needs with
+                {
+                    JobSatisfaction = Math.Max(0, updatedNpc.Needs.JobSatisfaction - 40),
+                    Stress = Math.Min(100, updatedNpc.Needs.Stress + 30),
+                    Wellbeing = Math.Max(0, updatedNpc.Needs.Wellbeing - 25)
+                }
+            };
+            npcStates[npc.NpcId] = updatedNpc;
+            settlements[settlementId] = st with { Morale = Math.Max(0, st.Morale - 10) };
+
+            RecordNpcMemory(npc.NpcId, "forced_job", vac.Role, $"Принудительно назначен на роль {vac.Role}", importance: 90, pinned: true);
+            AdjustRelationship(npc.NpcId, PlayerId, trustDelta: -25, affectionDelta: -20, respectDelta: -15, fearDelta: 15, resentmentDelta: 35, familiarityDelta: 5, forcedKind: "rival");
+            if (settlementDefs.TryGetValue(settlementId, out var sDef) && !string.IsNullOrEmpty(sDef.LeaderCharacterId))
+            {
+                AdjustRelationship(npc.NpcId, sDef.LeaderCharacterId, trustDelta: -25, affectionDelta: -20, respectDelta: -15, fearDelta: 15, resentmentDelta: 35, familiarityDelta: 5, forcedKind: "rival");
+            }
+            Event("info", $"{npc.Name} принудительно назначен на должность «{vac.Role}» (недовольство выросло).");
+        }
+        else
+        {
+            updatedNpc = updatedNpc with
+            {
+                AssignmentMode = "voluntary",
+                CurrentGoal = $"work_as_{vac.Role}",
+                Needs = updatedNpc.Needs with
+                {
+                    JobSatisfaction = Math.Min(100, updatedNpc.Needs.JobSatisfaction + 20),
+                    Stress = Math.Max(0, updatedNpc.Needs.Stress - 10),
+                    Wellbeing = Math.Min(100, updatedNpc.Needs.Wellbeing + 15)
+                }
+            };
+            npcStates[npc.NpcId] = updatedNpc;
+            settlements[settlementId] = st with { Morale = Math.Min(100, st.Morale + 5) };
+
+            RecordNpcMemory(npc.NpcId, "voluntary_job", vac.Role, $"Добровольно занял должность {vac.Role}", importance: 70, pinned: false);
+            Event("info", $"{npc.Name} добровольно занял должность «{vac.Role}».");
+        }
+        UpdateNpcSchedules(forceImmediate: false);
+        return true;
+    }
+
+    // ---------- Directed Relationships (P3-011) ----------
+    public RelationshipEdge GetRelationship(string fromNpcId, string toNpcId)
+    {
+        var from = ResolveNpcState(fromNpcId)?.NpcId ?? fromNpcId;
+        var to = ResolveNpcState(toNpcId)?.NpcId ?? toNpcId;
+        return relationships.FirstOrDefault(r => r.FromNpcId == from && r.ToNpcId == to)
+            ?? new RelationshipEdge
+            {
+                FromNpcId = from,
+                ToNpcId = to,
+                Kind = "stranger",
+                Trust = 0,
+                Affection = 0,
+                Respect = 0,
+                Fear = 0,
+                Resentment = 0,
+                Familiarity = 0
+            };
+    }
+
+    private RelationshipEdge AdjustRelationship(
+        string fromNpcId,
+        string toNpcId,
+        long trustDelta = 0,
+        long affectionDelta = 0,
+        long respectDelta = 0,
+        long fearDelta = 0,
+        long resentmentDelta = 0,
+        long familiarityDelta = 0,
+        string? forcedKind = null)
+    {
+        var from = ResolveNpcState(fromNpcId)?.NpcId ?? fromNpcId;
+        var to = ResolveNpcState(toNpcId)?.NpcId ?? toNpcId;
+        var idx = relationships.FindIndex(r => r.FromNpcId == from && r.ToNpcId == to);
+        var existing = idx >= 0
+            ? relationships[idx]
+            : new RelationshipEdge { FromNpcId = from, ToNpcId = to, Kind = "stranger" };
+
+        var trust = Math.Clamp((existing.Trust ?? 0) + trustDelta, -100, 100);
+        var affection = Math.Clamp((existing.Affection ?? 0) + affectionDelta, -100, 100);
+        var respect = Math.Clamp((existing.Respect ?? 0) + respectDelta, -100, 100);
+        var fear = Math.Clamp((existing.Fear ?? 0) + fearDelta, 0, 100);
+        var resentment = Math.Clamp((existing.Resentment ?? 0) + resentmentDelta, 0, 100);
+        var familiarity = Math.Clamp((existing.Familiarity ?? 0) + familiarityDelta, 0, 100);
+
+        var kind = existing.Kind;
+        if (!string.IsNullOrEmpty(forcedKind))
+        {
+            kind = forcedKind!;
+        }
+        else if (resentment >= 35 || trust <= -35)
+        {
+            kind = "rival";
+        }
+        else if (affection >= 65 && trust >= 40)
+        {
+            kind = "partner";
+        }
+        else if (trust >= 30 || affection >= 30)
+        {
+            kind = "friend";
+        }
+        else if (familiarity >= 15)
+        {
+            kind = "acquaintance";
+        }
+
+        var updated = existing with
+        {
+            Kind = kind,
+            Trust = trust,
+            Affection = affection,
+            Respect = respect,
+            Fear = fear,
+            Resentment = resentment,
+            Familiarity = familiarity,
+            UpdatedAtTick = Tick
+        };
+
+        if (idx >= 0) relationships[idx] = updated;
+        else relationships.Add(updated);
+
+        return updated;
+    }
+
+    public void SocialInteract(string fromNpcId, string toNpcId, string kind, string? subjectId = null)
+    {
+        var from = ResolveNpcState(fromNpcId)?.NpcId ?? fromNpcId;
+        var to = ResolveNpcState(toNpcId)?.NpcId ?? toNpcId;
+        switch (kind)
+        {
+            case "chat" or "befriend":
+                AdjustRelationship(from, to, trustDelta: 15, affectionDelta: 15, respectDelta: 5, familiarityDelta: 20);
+                RecordNpcMemory(from, "social_chat", to, $"Дружеский разговор с {to}", importance: 35, pinned: false);
+                break;
+            case "romance":
+                AdjustRelationship(from, to, trustDelta: 20, affectionDelta: 35, familiarityDelta: 25);
+                RecordNpcMemory(from, "romance", to, $"Симпатия к {to}", importance: 75, pinned: true);
+                break;
+            case "quarrel" or "insult":
+                AdjustRelationship(from, to, trustDelta: -30, affectionDelta: -25, respectDelta: -15, resentmentDelta: 40, familiarityDelta: 10, forcedKind: "rival");
+                RecordNpcMemory(from, "quarrel", to, $"Ссора с {to}", importance: 80, pinned: true);
+                break;
+            case "reconcile" or "apologize":
+                AdjustRelationship(from, to, trustDelta: 20, affectionDelta: 15, resentmentDelta: -35, familiarityDelta: 10, forcedKind: "acquaintance");
+                RecordNpcMemory(from, "reconcile", to, $"Примирение с {to}", importance: 60, pinned: false);
+                break;
+            case "share_rumor":
+                if (!string.IsNullOrEmpty(subjectId))
+                {
+                    PropagateRumor(from, to, subjectId);
+                }
+                break;
+        }
+    }
+
+    // ---------- Memory, Beliefs & Rumors (P3-012) ----------
+    public void RecordNpcMemory(string npcId, string kind, string subjectId, string value, long importance = 50, bool pinned = false)
+    {
+        var resolvedId = ResolveNpcState(npcId)?.NpcId ?? npcId;
+        var idx = npcMemories.FindIndex(m => m.NpcId == resolvedId && m.Kind == kind && m.SubjectId == subjectId && !m.Pinned);
+        if (idx >= 0 && !pinned)
+        {
+            var existing = npcMemories[idx];
+            npcMemories[idx] = existing with
+            {
+                Value = value,
+                Tick = Tick,
+                Importance = Math.Max(existing.Importance, importance),
+                Occurrences = existing.Occurrences + 1
+            };
+            return;
+        }
+
+        npcMemories.Add(new NpcMemoryFact
+        {
+            Id = $"mem_{resolvedId}_{++serial}",
+            NpcId = resolvedId,
+            Kind = kind,
+            SubjectId = subjectId,
+            Value = value,
+            Tick = Tick,
+            Importance = Math.Clamp(importance, 0, 100),
+            Occurrences = 1,
+            Pinned = pinned
+        });
+
+        // Bounded memory cleanup per NPC: never evict pinned memories
+        var forNpc = npcMemories.Where(m => m.NpcId == resolvedId).ToList();
+        if (forNpc.Count > MaxMemoriesPerNpc)
+        {
+            var victim = forNpc
+                .Where(m => !m.Pinned)
+                .OrderBy(m => m.Importance)
+                .ThenBy(m => m.Tick)
+                .FirstOrDefault();
+            if (victim is not null) npcMemories.Remove(victim);
+        }
+    }
+
+    public NpcBeliefState RecordNpcBelief(
+        string npcId,
+        string factId,
+        string subjectId,
+        string believedValue,
+        string channel,
+        long confidence = 80,
+        string? sourceNpcId = null,
+        bool isDistorted = false,
+        bool isIntentionalLie = false)
+    {
+        var resolvedId = ResolveNpcState(npcId)?.NpcId ?? npcId;
+        var idx = npcBeliefs.FindIndex(b => b.NpcId == resolvedId && b.FactId == factId);
+        var created = new NpcBeliefState
+        {
+            NpcId = resolvedId,
+            FactId = factId,
+            SubjectId = subjectId,
+            BelievedValue = believedValue,
+            Channel = channel,
+            Confidence = Math.Clamp(confidence, 0, 100),
+            SourceNpcId = sourceNpcId,
+            IsDistorted = isDistorted,
+            IsIntentionalLie = isIntentionalLie,
+            LearnedAtTick = Tick
+        };
+        if (idx >= 0) npcBeliefs[idx] = created;
+        else npcBeliefs.Add(created);
+        return created;
+    }
+
+    public bool PropagateRumor(string speakerNpcId, string listenerNpcId, string factId)
+    {
+        var speaker = ResolveNpcState(speakerNpcId);
+        var listener = ResolveNpcState(listenerNpcId);
+        var fromId = speaker?.NpcId ?? speakerNpcId;
+        var toId = listener?.NpcId ?? listenerNpcId;
+
+        if (speaker is not null && !speaker.Capabilities.CanSpreadRumors) return false;
+        var rateKey = $"{fromId}->{toId}:{factId}";
+        if (rumorRateLimits.TryGetValue(rateKey, out var nextAllowed) && Tick < nextAllowed) return false;
+
+        var belief = npcBeliefs.FirstOrDefault(b => b.NpcId == fromId && b.FactId == factId);
+        if (belief is null) return false;
+
+        rumorRateLimits[rateKey] = Tick + 60;
+
+        var valueToTell = belief.BelievedValue;
+        var distorted = belief.IsDistorted;
+        var intentionalLie = false;
+
+        if (speaker is not null && speaker.Capabilities.CanLie)
+        {
+            var relToSubject = GetRelationship(fromId, belief.SubjectId);
+            var relToListener = GetRelationship(fromId, toId);
+            if (speaker.Personality.Honesty < -25 || (relToSubject.Resentment ?? 0) >= 30 || (relToListener.Trust ?? 0) < -20)
+            {
+                valueToTell = belief.BelievedValue.StartsWith("distorted:", StringComparison.Ordinal)
+                    ? belief.BelievedValue
+                    : $"distorted:{belief.BelievedValue}";
+                distorted = true;
+                intentionalLie = true;
+            }
+        }
+
+        var passedConfidence = Math.Max(20, belief.Confidence - (distorted ? 25 : 10));
+        RecordNpcBelief(toId, factId, belief.SubjectId, valueToTell, "rumor", passedConfidence, fromId, distorted, intentionalLie);
+        RecordNpcMemory(toId, "heard_rumor", belief.SubjectId, valueToTell, importance: 45, pinned: false);
+        return true;
+    }
+
+    public bool PresentEvidence(string targetNpcId, string factId, string? itemId = null)
+    {
+        var npc = ResolveNpcState(targetNpcId);
+        if (npc is null || !npc.Alive) return false;
+
+        var resolvedFactId = factId;
+        if (string.IsNullOrEmpty(resolvedFactId) && !string.IsNullOrEmpty(itemId) && items.TryGetValue(itemId, out var itemDef) && !string.IsNullOrEmpty(itemDef.KnowledgeFactId))
+        {
+            resolvedFactId = itemDef.KnowledgeFactId;
+        }
+        var objectiveFact = worldFacts.FirstOrDefault(f => f.Id == resolvedFactId || f.SubjectId == resolvedFactId);
+        var truthValue = objectiveFact?.Value ?? "verified_truth";
+        var subjectId = objectiveFact?.SubjectId ?? resolvedFactId;
+
+        RecordNpcBelief(npc.NpcId, objectiveFact?.Id ?? resolvedFactId, subjectId, truthValue, "evidence", confidence: 100, sourceNpcId: PlayerId, isDistorted: false, isIntentionalLie: false);
+        RecordNpcMemory(npc.NpcId, "evidence_presented", subjectId, truthValue, importance: 90, pinned: true);
+        AdjustRelationship(npc.NpcId, PlayerId, trustDelta: 15, respectDelta: 10, resentmentDelta: -20);
+        Event("dialogue", $"{npc.Name} изучает улику и меняет своё убеждение о «{subjectId}».");
+        RecheckQuests();
+        return true;
+    }
+
+    private void RecordLocalWitnessedWorldFact(WorldFactState fact, double eventX, double eventZ)
+    {
+        foreach (var state in npcStates.Values)
+        {
+            if (!state.Alive) continue;
+            var actor = ResolveNpcActor(state);
+            if (actor is null) continue;
+            if (Distance(actor.X, actor.Z, eventX, eventZ) <= 20.0)
+            {
+                RecordNpcBelief(state.NpcId, fact.Id, fact.SubjectId, fact.Value, "direct_observation", confidence: 100);
+                RecordNpcMemory(state.NpcId, fact.Kind, fact.SubjectId, fact.Value, importance: 85, pinned: true);
+            }
+        }
+    }
+
+    // ---------- Authored Dialogue Graph & Contextual Templates (P3-004) ----------
+    public bool StartDialogue(string? npcIdOrCharId, string? explicitDialogueId = null)
+    {
+        var npcState = ResolveNpcState(npcIdOrCharId);
+        var charId = npcState?.CharacterId ?? npcIdOrCharId ?? "";
+        characters.TryGetValue(charId, out var cDef);
+        var speakerName = npcState?.Name ?? cDef?.Name ?? charId;
+        var speakerId = npcState?.NpcId ?? charId;
+
+        DialogueDefinition? dlg = null;
+        if (!string.IsNullOrEmpty(explicitDialogueId) && dialogues.TryGetValue(explicitDialogueId, out var foundExplicit))
+        {
+            dlg = foundExplicit;
+        }
+        else if (cDef is not null)
+        {
+            foreach (var dId in cDef.DialogueIds)
+            {
+                if (dialogues.TryGetValue(dId, out var candidate)) { dlg = candidate; break; }
+            }
+            dlg ??= dialogues.Values.FirstOrDefault(d => d.NpcCharacterId == cDef.Id);
+        }
+
+        // Check if NPC's shop/work is closed by schedule when no authored dialogue handles it
+        var shopOpen = npcState is null || IsNpcShopOpen(npcState, out _);
+        long nextOpenHour = 8;
+        if (npcState is not null) IsNpcShopOpen(npcState, out nextOpenHour);
+
+        if (dlg is null)
+        {
+            if (!shopOpen)
+            {
+                var closedLine = $"Сегодня лавка закрыта. Приходи в {nextOpenHour:00}:00.";
+                Event("dialogue", $"{speakerName}: {closedLine}");
+                return false;
+            }
+            return false;
+        }
+
+        var startNode = ResolveDialogueNode(dlg, dlg.StartNodeId, speakerId);
+        if (startNode is null)
+        {
+            if (!shopOpen)
+            {
+                Event("dialogue", $"{speakerName}: Сегодня лавка закрыта. Приходи в {nextOpenHour:00}:00.");
+            }
+            return false;
+        }
+
+        EnterDialogueNode(dlg, startNode, speakerId, speakerName, cDef?.AssetId);
+        return true;
+    }
+
+    private DialogueNode? ResolveDialogueNode(DialogueDefinition dlg, string nodeId, string speakerId)
+    {
+        var node = dlg.Nodes.FirstOrDefault(n => n.Id == nodeId);
+        if (node is null) return null;
+        if (EvaluateDialogueConditions(node.Conditions, speakerId)) return node;
+
+        // If the requested node's conditions fail, check if another root/fallback node in the dialogue passes
+        var alt = dlg.Nodes.FirstOrDefault(n => n.Id != nodeId && n.Conditions.Count > 0 && EvaluateDialogueConditions(n.Conditions, speakerId))
+            ?? dlg.Nodes.FirstOrDefault(n => n.Id != nodeId && n.Conditions.Count == 0);
+        return alt ?? node;
+    }
+
+    private void EnterDialogueNode(DialogueDefinition dlg, DialogueNode node, string speakerId, string speakerName, string? portraitAssetId)
+    {
+        // Follow automatic chain transitions if node has no choices, is not terminal, and has a valid NextNodeId
+        var current = node;
+        var guard = 0;
+        while (guard++ < 16)
+        {
+            ApplyEffects(current.OnEnterEffects, dlg.Id, $"node-{current.Id}");
+            if (current.Choices.Count == 0 && current.IsTerminal != true && !string.IsNullOrEmpty(current.NextNodeId))
+            {
+                var next = dlg.Nodes.FirstOrDefault(n => n.Id == current.NextNodeId);
+                if (next is not null && EvaluateDialogueConditions(next.Conditions, speakerId))
+                {
+                    current = next;
+                    continue;
+                }
+            }
+            break;
+        }
+
+        var useFallback = !EvaluateDialogueConditions(current.Conditions, speakerId);
+        var rawText = useFallback && !string.IsNullOrEmpty(current.FallbackText) ? current.FallbackText! : current.Text;
+        var renderedText = FormatContextualDialogueText(rawText, current.FallbackText, speakerId, speakerName);
+
+        var choicesView = new List<ActiveDialogueChoiceView>();
+        foreach (var ch in current.Choices)
+        {
+            if (ch.VisibilityConditions.Count > 0 && !EvaluateDialogueConditions(ch.VisibilityConditions, speakerId))
+                continue;
+            var ok = EvaluateDialogueConditions(ch.Conditions, speakerId);
+            if (!ok && ch.ShowWhenUnavailable != true && string.IsNullOrEmpty(ch.LockedReason))
+                continue;
+            choicesView.Add(new ActiveDialogueChoiceView
+            {
+                Id = ch.Id,
+                Text = FormatContextualDialogueText(ch.Text, null, speakerId, speakerName),
+                Available = ok,
+                LockedReason = ok ? null : (ch.LockedReason ?? "Не выполнены условия"),
+                ActionType = ch.ActionType
+            });
+        }
+
+        activeDialogue = new ActiveDialogueState
+        {
+            DialogueId = dlg.Id,
+            NodeId = current.Id,
+            NpcId = speakerId,
+            SpeakerName = speakerName,
+            PortraitAssetId = portraitAssetId,
+            Text = renderedText,
+            Choices = choicesView
+        };
+
+        Event("dialogue", $"{speakerName}: {renderedText}");
+    }
+
+    public void ChooseDialogue(string? dialogueId, string? choiceId)
+    {
+        if (activeDialogue is null || string.IsNullOrEmpty(choiceId)) return;
+        if (!string.IsNullOrEmpty(dialogueId) && activeDialogue.DialogueId != dialogueId) return;
+        if (!dialogues.TryGetValue(activeDialogue.DialogueId, out var dlg)) { activeDialogue = null; return; }
+        var node = dlg.Nodes.FirstOrDefault(n => n.Id == activeDialogue.NodeId);
+        var choice = node?.Choices.FirstOrDefault(c => c.Id == choiceId);
+        if (node is null || choice is null) return;
+
+        var speakerId = activeDialogue.NpcId;
+        var speakerName = activeDialogue.SpeakerName;
+        var portraitId = activeDialogue.PortraitAssetId;
+
+        if (!EvaluateDialogueConditions(choice.Conditions, speakerId))
+        {
+            Event("error", choice.LockedReason ?? "Этот вариант ответа сейчас недоступен.");
+            return;
+        }
+
+        ApplyEffects(choice.Effects, dlg.Id, $"choice-{node.Id}-{choice.Id}");
+        QuestEvent("choice", choice.Id);
+        if (ResolveNpcState(speakerId) is { } stNpc)
+        {
+            QuestEvent("talk", stNpc.CharacterId);
+        }
+
+        switch (choice.ActionType)
+        {
+            case "start_quest":
+                if (!string.IsNullOrEmpty(choice.ActionTargetId) && FindQuestDefinition(choice.ActionTargetId) is { } qStart && CanStart(qStart))
+                    StartQuest(qStart, speakerName);
+                break;
+            case "offer_quest":
+                if (!string.IsNullOrEmpty(choice.ActionTargetId) && FindQuestDefinition(choice.ActionTargetId) is { } qOffer && CanStart(qOffer))
+                    OfferQuest(qOffer, speakerName);
+                break;
+            case "complete_quest":
+                if (!string.IsNullOrEmpty(choice.ActionTargetId) && FindQuestDefinition(choice.ActionTargetId) is { } qComp && quests.TryGetValue(qComp.Id, out var qsComp))
+                    CompleteWithOutcome(qComp, qsComp, null, "completed");
+                break;
+            case "share_rumor":
+                ShareRumorInDialogue(speakerId);
+                break;
+            case "present_evidence":
+                if (!string.IsNullOrEmpty(choice.ActionTargetId))
+                    PresentEvidence(speakerId, choice.ActionTargetId);
+                break;
+            case "open_shop":
+                if (ResolveNpcState(speakerId) is { } shopNpc && !IsNpcShopOpen(shopNpc, out var openAt))
+                {
+                    Event("dialogue", $"{speakerName}: Сегодня лавка закрыта. Приходи в {openAt:00}:00.");
+                }
+                else
+                {
+                    Event("dialogue", $"{speakerName}: Посмотри мои товары.");
+                }
+                break;
+            case "open_mine" or "change_citizenship" or "open_custom_ui":
+                Event("info", $"Действие «{choice.ActionType}» зарезервировано для следующей фазы.");
+                break;
+            case "close":
+                activeDialogue = null;
+                return;
+        }
+
+        if (string.IsNullOrEmpty(choice.NextNodeId))
+        {
+            activeDialogue = null;
+            return;
+        }
+
+        var nextNode = dlg.Nodes.FirstOrDefault(n => n.Id == choice.NextNodeId);
+        if (nextNode is null)
+        {
+            activeDialogue = null;
+            return;
+        }
+
+        EnterDialogueNode(dlg, nextNode, speakerId, speakerName, portraitId);
+    }
+
+    private void ShareRumorInDialogue(string speakerId)
+    {
+        var belief = npcBeliefs.Where(b => b.NpcId == speakerId).OrderByDescending(b => b.LearnedAtTick).FirstOrDefault();
+        if (belief is not null && !heroKnowledge.Any(k => k.FactId == belief.FactId))
+        {
+            GrantKnowledge(belief.FactId, "rumor");
+        }
+    }
+
+    private string FormatContextualDialogueText(string template, string? fallbackText, string speakerId, string speakerName)
+    {
+        if (string.IsNullOrEmpty(template)) return fallbackText ?? "…";
+        if (!template.Contains('{')) return template;
+
+        var npc = ResolveNpcState(speakerId);
+        var rel = GetRelationship(speakerId, PlayerId);
+        var greeting = (rel.Resentment ?? 0) >= 30 || (rel.Trust ?? 0) <= -20
+            ? "Чего тебе нужно"
+            : (rel.Trust ?? 0) >= 30 || (rel.Affection ?? 0) >= 30
+                ? "Рад видеть тебя, друг"
+                : (rel.Familiarity ?? 0) >= 15
+                    ? "Здравствуй, знакомый"
+                    : "Приветствую, путник";
+
+        // Speaker-isolated rumor lookup: ONLY what this specific NPC believes or remembers!
+        var speakerBelief = npcBeliefs
+            .Where(b => b.NpcId == (npc?.NpcId ?? speakerId))
+            .OrderByDescending(b => b.LearnedAtTick)
+            .FirstOrDefault();
+        var speakerMem = npcMemories
+            .Where(m => m.NpcId == (npc?.NpcId ?? speakerId))
+            .OrderByDescending(m => m.Importance)
+            .ThenByDescending(m => m.Tick)
+            .FirstOrDefault();
+
+        var hasRumor = speakerBelief is not null || speakerMem is not null;
+        if ((template.Contains("{rumor.subject}", StringComparison.Ordinal) || template.Contains("{rumor.when}", StringComparison.Ordinal)) && !hasRumor)
+        {
+            if (!string.IsNullOrEmpty(fallbackText))
+            {
+                return FormatContextualDialogueText(fallbackText!, null, speakerId, speakerName);
+            }
+        }
+
+        var rumorSubject = speakerBelief is not null
+            ? $"{speakerBelief.SubjectId} ({speakerBelief.BelievedValue})"
+            : speakerMem is not null
+                ? $"{speakerMem.SubjectId} ({speakerMem.Value})"
+                : "спокойной жизни в округе";
+        var rumorTick = speakerBelief?.LearnedAtTick ?? speakerMem?.Tick ?? Tick;
+        var rumorWhen = Tick - rumorTick < TicksPerHour ? "совсем недавно" : "сегодня";
+
+        long nextOpen = 8;
+        if (npc is not null) IsNpcShopOpen(npc, out nextOpen);
+
+        SettlementRuntimeState? st = null;
+        if (npc?.SettlementId is { Length: > 0 } stId) settlements.TryGetValue(stId, out st);
+        st ??= settlements.Values.FirstOrDefault();
+        var neededJob = st?.NeededRole ?? st?.Vacancies.FirstOrDefault(v => string.IsNullOrEmpty(v.HolderCharacterId))?.Role;
+        if (template.Contains("{settlement.needed_job}", StringComparison.Ordinal) && string.IsNullOrEmpty(neededJob) && !string.IsNullOrEmpty(fallbackText))
+        {
+            return FormatContextualDialogueText(fallbackText!, null, speakerId, speakerName);
+        }
+
+        var playerName = characters.TryGetValue(Player.CharacterId, out var pDef) ? pDef.Name : "Герой";
+        var result = template
+            .Replace("{speaker.name}", speakerName, StringComparison.Ordinal)
+            .Replace("{player.name}", playerName, StringComparison.Ordinal)
+            .Replace("{relationship.greeting}", greeting, StringComparison.Ordinal)
+            .Replace("{rumor.subject}", rumorSubject, StringComparison.Ordinal)
+            .Replace("{rumor.when}", rumorWhen, StringComparison.Ordinal)
+            .Replace("{shop.next_open_time}", nextOpen.ToString("00"), StringComparison.Ordinal)
+            .Replace("{settlement.needed_job}", neededJob ?? "помощник", StringComparison.Ordinal)
+            .Replace("{settlement.name}", st?.Name ?? "поселение", StringComparison.Ordinal)
+            .Replace("{world.hour}", WorldHour.ToString("00"), StringComparison.Ordinal)
+            .Replace("{world.day}", WorldDay.ToString(), StringComparison.Ordinal)
+            .Replace("{npc.role}", npc?.CurrentRole ?? "житель", StringComparison.Ordinal)
+            .Replace("{npc.job}", npc?.AssignedJobId ?? npc?.CurrentRole ?? "свободный", StringComparison.Ordinal);
+
+        // Safety net: never leak raw {placeholder} to player UI
+        while (result.IndexOf('{') is >= 0 and var start)
+        {
+            var end = result.IndexOf('}', start + 1);
+            if (end < 0) break;
+            if (!string.IsNullOrEmpty(fallbackText) && fallbackText != template)
+                return FormatContextualDialogueText(fallbackText!, null, speakerId, speakerName);
+            result = result[..start] + "…" + result[(end + 1)..];
+        }
+        return result;
+    }
+
+    private bool EvaluateDialogueConditions(IReadOnlyList<QuestCondition> conds, string speakerId)
+    {
+        foreach (var c in conds)
+        {
+            if (!ConditionWithSpeaker(c, speakerId)) return false;
+        }
+        return true;
+    }
+
+    private bool ConditionWithSpeaker(QuestCondition c, string? defaultSpeakerId = null)
+    {
+        var subjId = !string.IsNullOrEmpty(c.SecondaryId) ? c.SecondaryId! : (defaultSpeakerId ?? c.TargetId ?? "");
+        switch (c.Type)
+        {
+            case "worldHourBetween":
+            case "timeOfDayBetween":
+                var startH = (long)(c.Value ?? 0);
+                var endH = long.TryParse(c.ExpectedValue, out var parsedEnd) ? parsedEnd : 24L;
+                return IsHourInWindow(WorldHour, startH, endH);
+            case "npcActivityIs":
+                var actNpc = ResolveNpcState(c.TargetId ?? defaultSpeakerId);
+                return actNpc is not null && actNpc.CurrentActivity == (c.ExpectedValue ?? "");
+            case "npcGoalIs":
+                var goalNpc = ResolveNpcState(c.TargetId ?? defaultSpeakerId);
+                return goalNpc is not null && goalNpc.CurrentGoal == (c.ExpectedValue ?? "");
+            case "npcRoleIs":
+                var roleNpc = ResolveNpcState(c.TargetId ?? defaultSpeakerId);
+                return roleNpc is not null && roleNpc.CurrentRole == (c.ExpectedValue ?? "");
+            case "npcRelationshipMin":
+            case "relationshipAtLeast":
+                var relMin = GetRelationship(c.TargetId ?? defaultSpeakerId ?? "", string.IsNullOrEmpty(c.SecondaryId) ? PlayerId : c.SecondaryId!);
+                var metricMin = GetRelationshipMetric(relMin, c.ExpectedValue);
+                return metricMin >= (c.Value ?? 0);
+            case "npcRelationshipMax":
+                var relMax = GetRelationship(c.TargetId ?? defaultSpeakerId ?? "", string.IsNullOrEmpty(c.SecondaryId) ? PlayerId : c.SecondaryId!);
+                var metricMax = GetRelationshipMetric(relMax, c.ExpectedValue);
+                return metricMax <= (c.Value ?? 0);
+            case "npcRelationshipKind":
+                var relK = GetRelationship(c.TargetId ?? defaultSpeakerId ?? "", string.IsNullOrEmpty(c.SecondaryId) ? PlayerId : c.SecondaryId!);
+                return relK.Kind == (c.ExpectedValue ?? "");
+            case "npcHasMemory":
+            case "npcKnowsFact":
+                var memNpc = ResolveNpcState(subjId)?.NpcId ?? subjId;
+                return npcMemories.Any(m => m.NpcId == memNpc && (m.SubjectId == c.TargetId || m.Kind == c.TargetId)
+                    && (string.IsNullOrEmpty(c.ExpectedValue) || m.Value == c.ExpectedValue));
+            case "npcBelieves":
+            case "npcBelievesFact":
+                var belNpc = ResolveNpcState(subjId)?.NpcId ?? subjId;
+                return npcBeliefs.Any(b => b.NpcId == belNpc && (b.FactId == c.TargetId || b.SubjectId == c.TargetId)
+                    && (string.IsNullOrEmpty(c.ExpectedValue) || b.BelievedValue == c.ExpectedValue)
+                    && b.Confidence >= (long)(c.Value ?? 1));
+            case "npcNotBelieves":
+                var notBelNpc = ResolveNpcState(subjId)?.NpcId ?? subjId;
+                return !npcBeliefs.Any(b => b.NpcId == notBelNpc && (b.FactId == c.TargetId || b.SubjectId == c.TargetId)
+                    && (string.IsNullOrEmpty(c.ExpectedValue) || b.BelievedValue == c.ExpectedValue));
+            case "settlementHasVacancy":
+                return settlements.TryGetValue(c.TargetId ?? "", out var stVac)
+                    && (string.IsNullOrEmpty(c.ExpectedValue)
+                        ? stVac.OpenVacancyIds.Count > 0
+                        : stVac.Vacancies.Any(v => v.Role == c.ExpectedValue && string.IsNullOrEmpty(v.HolderCharacterId)));
+            case "settlementNeedBelow":
+                if (!settlements.TryGetValue(c.TargetId ?? "", out var stNeed)) return false;
+                var metric = (c.ExpectedValue ?? "food") switch
+                {
+                    "food" => stNeed.FoodSupply,
+                    "medicine" => stNeed.MedicineSupply,
+                    "defense" => stNeed.DefenseLevel,
+                    "morale" => stNeed.Morale,
+                    _ => stNeed.Prosperity
+                };
+                return metric < (c.Value ?? 50);
+            case "spawnSourceActive":
+                return spawnLedgers.TryGetValue(c.TargetId ?? "", out var ledAct) && ledAct.Enabled && ledAct.ActiveActorIds.Count > 0;
+            case "spawnSourceCleared":
+                return spawnLedgers.TryGetValue(c.TargetId ?? "", out var ledClr) && ledClr.ActiveActorIds.Count == 0 && ledClr.TotalSpawned > 0;
+            default:
+                return Condition(c);
+        }
+    }
+
+    private static long GetRelationshipMetric(RelationshipEdge rel, string? metricName) => (metricName ?? "trust") switch
+    {
+        "affection" => rel.Affection ?? 0,
+        "respect" => rel.Respect ?? 0,
+        "fear" => rel.Fear ?? 0,
+        "resentment" => rel.Resentment ?? 0,
+        "familiarity" => rel.Familiarity ?? 0,
+        _ => rel.Trust ?? 0
+    };
+
+    // ---------- Mortality, Permanent Resident Death, Replacement & Spawn Sources (P3-013, P3-014) ----------
+    private void HandleActorMortalityAndRespawn(Actor actor, CharacterDefinition character)
+    {
+        if (actor.ArenaRunId is not null)
+        {
+            actor.Respawn = 0;
+            return;
+        }
+
+        var social = ResolveNpcState(actor.Id) ?? (actor.PlacementId is not null ? ResolveNpcState(actor.CharacterId) : null);
+        var npcId = social?.NpcId ?? actor.Id;
+
+        var policy = social?.MortalityPolicy
+            ?? character.MortalityPolicy
+            ?? (character.Role == "hostile" ? "timed_respawn" : "permanent_death");
+        if (HasPermanentLossPolicy(actor.CharacterId))
+        {
+            policy = "permanent_death";
+        }
+
+        // Notify spawn ledger if this actor came from a SpawnSource
+        SpawnLedgerEntry? sourceLedger = null;
+        foreach (var srcId in spawnLedgers.Keys.ToList())
+        {
+            var ledger = spawnLedgers[srcId];
+            if (ledger.ActiveActorIds.Contains(actor.Id))
+            {
+                var remaining = ledger.ActiveActorIds.Where(id => id != actor.Id).ToList();
+                sourceLedger = ledger with
+                {
+                    ActiveActorIds = remaining,
+                    TotalDeaths = ledger.TotalDeaths + 1,
+                    LastDeathTick = Tick
+                };
+                spawnLedgers[srcId] = sourceLedger;
+                break;
+            }
+        }
+
+        // Permanent residents / non-hostile citizens never resurrect with the same npcId!
+        if (policy is "permanent_death" or "spawn_replacement" || (character.Role != "hostile" && policy != "timed_respawn" && policy != "conditional_respawn"))
+        {
+            actor.Respawn = 0;
+            permanentDeadNpcIds.Add(npcId);
+            permanentDeadNpcIds.Add(actor.Id);
+            if (social is not null)
+            {
+                var deadState = social with
+                {
+                    Alive = false,
+                    CurrentActivity = "dead",
+                    CurrentGoal = "dead",
+                    SimulationTier = "paused"
+                };
+                npcStates[social.NpcId] = deadState;
+                HandleResidentDeathInSettlement(deadState, character, forceReplacement: policy == "spawn_replacement");
+            }
+            return;
+        }
+
+        // If managed by a SpawnSource, the SpawnSource controls respawn delay & conditions
+        if (sourceLedger is not null && spawnSourceDefs.TryGetValue(sourceLedger.SourceId, out var spDef))
+        {
+            actor.Respawn = 0;
+            var delaySeconds = spDef.RespawnDelaySeconds ?? spDef.CooldownSeconds;
+            var nextTick = Math.Max(sourceLedger.NextSpawnTick ?? 0, Tick + (long)Math.Round(delaySeconds / TickSeconds));
+            var updatedLedger = sourceLedger with { NextSpawnTick = nextTick };
+            if (spDef.RespawnPolicy == "never")
+            {
+                updatedLedger = updatedLedger with { Enabled = false, LastStatusReason = "respawn_disabled" };
+            }
+            spawnLedgers[sourceLedger.SourceId] = updatedLedger;
+            return;
+        }
+
+        // Standalone hostile enemy respawn
+        if (policy == "script_controlled")
+        {
+            actor.Respawn = 0;
+            return;
+        }
+        actor.Respawn = character.RespawnSeconds ?? 90;
+    }
+
+    private void HandleResidentDeathInSettlement(NpcSocialState deadNpc, CharacterDefinition templateChar, bool forceReplacement)
+    {
+        if (string.IsNullOrEmpty(deadNpc.SettlementId) || !settlements.TryGetValue(deadNpc.SettlementId, out var st))
+            return;
+
+        var vacs = st.Vacancies.ToList();
+        SettlementVacancyDefinition? openedVacancy = null;
+        for (var i = 0; i < vacs.Count; i++)
+        {
+            var v = vacs[i];
+            if (v.HolderCharacterId == deadNpc.NpcId || v.HolderCharacterId == deadNpc.CharacterId)
+            {
+                openedVacancy = v with { HolderCharacterId = null };
+                vacs[i] = openedVacancy;
+                break;
+            }
+        }
+
+        if (openedVacancy is null && !string.IsNullOrEmpty(deadNpc.CurrentRole) && deadNpc.CurrentRole != "neutral")
+        {
+            openedVacancy = new SettlementVacancyDefinition
+            {
+                Id = $"vac_{deadNpc.CurrentRole}_{++serial}",
+                Role = deadNpc.CurrentRole,
+                WorkplacePlacementId = deadNpc.WorkplacePlacementId,
+                Priority = 75,
+                AllowSpawnReplacement = forceReplacement
+            };
+            vacs.Add(openedVacancy);
+        }
+
+        st = WithRefreshedVacancies(st, vacs) with { Morale = Math.Max(0, st.Morale - 10) };
+        settlements[st.SettlementId] = st;
+
+        settlementDefs.TryGetValue(st.SettlementId, out var sDef);
+        var shouldSpawnReplacement = forceReplacement
+            || (openedVacancy?.AllowSpawnReplacement == true && sDef?.AllowAutomaticReplacement != false);
+
+        if (shouldSpawnReplacement && openedVacancy is not null)
+        {
+            SpawnReplacementResident(st.SettlementId, openedVacancy, templateChar, deadNpc);
+        }
+    }
+
+    private void SpawnReplacementResident(string settlementId, SettlementVacancyDefinition vacancy, CharacterDefinition baseChar, NpcSocialState predecessor)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st)) return;
+        var genIdx = predecessor.GenerationIndex + 1 + (++serial);
+        var newNpcId = $"npc_repl_{st.SettlementId}_{vacancy.Id}_{genIdx}";
+        var spawnPos = ResolveReplacementPosition(st, vacancy, predecessor);
+
+        var newActor = new Actor
+        {
+            Id = newNpcId,
+            CharacterId = baseChar.Id,
+            PlacementId = null,
+            Team = TeamOf(baseChar),
+            X = spawnPos.X,
+            Z = spawnPos.Z,
+            HomeX = spawnPos.X,
+            HomeZ = spawnPos.Z,
+            Hp = baseChar.MaxHp,
+            MaxHp = baseChar.MaxHp
+        };
+        actors.Add(newActor);
+
+        var newSocial = CreateNpcSocialState(newNpcId, newActor, baseChar, $"replacement:{st.SettlementId}:{vacancy.Id}", genIdx) with
+        {
+            Name = $"{baseChar.Name} (сменщик #{genIdx})",
+            SettlementId = st.SettlementId,
+            CurrentRole = vacancy.Role,
+            AssignedJobId = vacancy.Id,
+            AssignmentMode = "replacement",
+            WorkplacePlacementId = vacancy.WorkplacePlacementId ?? predecessor.WorkplacePlacementId,
+            ArchetypeId = !string.IsNullOrEmpty(vacancy.ReplacementArchetypeId) ? vacancy.ReplacementArchetypeId : predecessor.ArchetypeId
+        };
+        npcStates[newNpcId] = newSocial;
+
+        var vacs = st.Vacancies.ToList();
+        var vacIdx = vacs.FindIndex(v => v.Id == vacancy.Id);
+        if (vacIdx >= 0)
+        {
+            vacs[vacIdx] = vacs[vacIdx] with { HolderCharacterId = newNpcId };
+        }
+        settlements[settlementId] = WithRefreshedVacancies(st, vacs);
+        Event("info", $"В поселение «{st.Name}» прибыл новый житель «{newSocial.Name}» на вакансию «{vacancy.Role}».");
+    }
+
+    private (double X, double Z) ResolveReplacementPosition(SettlementRuntimeState st, SettlementVacancyDefinition vacancy, NpcSocialState predecessor)
+    {
+        if (!string.IsNullOrEmpty(vacancy.WorkplacePlacementId) && placements.TryGetValue(vacancy.WorkplacePlacementId, out var wp))
+            return (wp.Placement.X, wp.Placement.Z);
+        if (!string.IsNullOrEmpty(predecessor.HomePlacementId) && placements.TryGetValue(predecessor.HomePlacementId, out var hp))
+            return (hp.Placement.X, hp.Placement.Z);
+        if (settlementDefs.TryGetValue(st.SettlementId, out var sDef) && !string.IsNullOrEmpty(sDef.ZoneId) && zones.TryGetValue(sDef.ZoneId, out var zn))
+            return (zn.X, zn.Z);
+        return (spawnX, spawnZ);
+    }
+
+    private void UpdateSpawnSources(bool initial)
+    {
+        var player = Player;
+        foreach (var sp in project.SpawnSources)
+        {
+            if (!spawnLedgers.TryGetValue(sp.Id, out var ledger)) continue;
+
+            // Prune dead or removed actors
+            var activeIds = ledger.ActiveActorIds.Where(id => Find(id) is { Alive: true }).ToList();
+            ledger = ledger with { ActiveActorIds = activeIds };
+
+            if (!ledger.Enabled)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "disabled" };
+                continue;
+            }
+            if (sp.StartHour.HasValue && sp.EndHour.HasValue && !IsHourInWindow(WorldHour, sp.StartHour.Value, sp.EndHour.Value))
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "out_of_schedule" };
+                continue;
+            }
+            if (sp.Conditions.Count > 0 && !sp.Conditions.All(Condition))
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "condition_blocked" };
+                continue;
+            }
+            if (sp.RespawnPolicy == "never" && ledger.TotalSpawned > 0 && activeIds.Count == 0)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "respawn_disabled" };
+                continue;
+            }
+            if (sp.MaxRespawns is >= 0 and var maxResp && ledger.TotalDeaths > maxResp)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "max_respawns_reached" };
+                continue;
+            }
+            if (sp.MaxTotalSpawns is >= 0 and var maxTotal && ledger.TotalSpawned >= maxTotal)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "max_total_spawns_reached" };
+                continue;
+            }
+            if (activeIds.Count >= sp.MaxAlive)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "at_max_alive" };
+                continue;
+            }
+            var minAlive = sp.MinAlive ?? 0;
+            if (!initial && Tick < (ledger.NextSpawnTick ?? 0) && activeIds.Count >= minAlive)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "cooldown" };
+                continue;
+            }
+            if (!initial && sp.SafeRadiusFromPlayer is > 0 and var safeRad && Distance(player.X, player.Z, sp.X, sp.Z) < safeRad)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "player_too_close" };
+                continue;
+            }
+
+            var toSpawn = initial ? Math.Max(1L, minAlive > 0 ? minAlive : 1L) : 1L;
+            toSpawn = Math.Min(toSpawn, sp.MaxAlive - activeIds.Count);
+            if (sp.MaxTotalSpawns is >= 0 and var capTotal)
+                toSpawn = Math.Min(toSpawn, capTotal - ledger.TotalSpawned);
+
+            var spawnedAny = false;
+            var genIdx = ledger.GenerationIndex;
+            var totalSpawned = ledger.TotalSpawned;
+            var statusReason = ledger.LastStatusReason;
+
+            for (var s = 0L; s < toSpawn; s++)
+            {
+                var nextGen = genIdx + 1;
+                var entry = SelectSpawnEntry(sp, nextGen);
+                if (entry is null)
+                {
+                    statusReason = "no_valid_entry";
+                    break;
+                }
+                var cDef = ResolveSpawnCharacter(entry);
+                if (cDef is null)
+                {
+                    statusReason = "character_missing";
+                    break;
+                }
+                if (!TryFindSpawnPosition(sp, cDef, nextGen, initial, out var sx, out var sz))
+                {
+                    statusReason = "blocked_collision";
+                    break;
+                }
+
+                genIdx = nextGen;
+                totalSpawned++;
+                var actorId = $"spawn_{sp.Id}_{nextGen}";
+                var newActor = new Actor
+                {
+                    Id = actorId,
+                    CharacterId = cDef.Id,
+                    PlacementId = null,
+                    Team = TeamOf(cDef),
+                    X = sx,
+                    Z = sz,
+                    HomeX = sx,
+                    HomeZ = sz,
+                    Hp = cDef.MaxHp,
+                    MaxHp = cDef.MaxHp
+                };
+                actors.Add(newActor);
+                activeIds.Add(actorId);
+
+                if (cDef.Role != "hostile" || !string.IsNullOrEmpty(entry.ArchetypeId) || !string.IsNullOrEmpty(cDef.ArchetypeId))
+                {
+                    var social = CreateNpcSocialState(actorId, newActor, cDef, sp.Id, nextGen);
+                    if (!string.IsNullOrEmpty(entry.ArchetypeId))
+                        social = social with { ArchetypeId = entry.ArchetypeId };
+                    npcStates[actorId] = social;
+                }
+                spawnedAny = true;
+            }
+
+            if (spawnedAny)
+            {
+                ledger = ledger with
+                {
+                    GenerationIndex = genIdx,
+                    TotalSpawned = totalSpawned,
+                    ActiveActorIds = activeIds,
+                    LastSpawnTick = Tick,
+                    NextSpawnTick = Tick + (long)Math.Round(sp.CooldownSeconds / TickSeconds),
+                    LastStatusReason = "active"
+                };
+            }
+            else
+            {
+                ledger = ledger with
+                {
+                    ActiveActorIds = activeIds,
+                    LastStatusReason = statusReason
+                };
+            }
+            spawnLedgers[sp.Id] = ledger;
+        }
+    }
+
+    private SpawnSourceEntry? SelectSpawnEntry(SpawnSourceDefinition sp, long genIndex)
+    {
+        if (sp.Entries.Count == 0) return null;
+        if (sp.Entries.Count == 1) return sp.Entries[0];
+        var totalWeight = sp.Entries.Sum(e => Math.Max(0.01, e.Weight));
+        var hash = ComputeNpcSeed(sp.Id, genIndex);
+        var pick = (hash % 10000UL) / 10000.0 * totalWeight;
+        var accum = 0.0;
+        foreach (var entry in sp.Entries)
+        {
+            accum += Math.Max(0.01, entry.Weight);
+            if (pick <= accum) return entry;
+        }
+        return sp.Entries[^1];
+    }
+
+    private CharacterDefinition? ResolveSpawnCharacter(SpawnSourceEntry entry)
+    {
+        if (!string.IsNullOrEmpty(entry.CharacterId) && characters.TryGetValue(entry.CharacterId, out var c))
+            return c;
+        if (!string.IsNullOrEmpty(entry.ArchetypeId) && archetypes.TryGetValue(entry.ArchetypeId, out var arch))
+        {
+            return characters.Values.FirstOrDefault(ch => ch.ArchetypeId == arch.Id)
+                ?? characters.Values.FirstOrDefault(ch => ch.Role == arch.Role);
+        }
+        return null;
+    }
+
+    private bool TryFindSpawnPosition(SpawnSourceDefinition sp, CharacterDefinition cDef, long genIndex, bool ignorePlayerRadius, out double x, out double z)
+    {
+        var probe = new Actor { Id = "_probe", CharacterId = cDef.Id, Team = TeamOf(cDef), Hp = cDef.MaxHp, MaxHp = cDef.MaxHp };
+        var safeRad = ignorePlayerRadius ? 0.0 : (sp.SafeRadiusFromPlayer ?? 0.0);
+
+        for (var attempt = 0; attempt < 12; attempt++)
+        {
+            var h = ComputeNpcSeed($"{sp.Id}:pos:{attempt}", genIndex);
+            var angle = (h % 3600UL) / 3600.0 * Math.PI * 2.0;
+            var rFrac = attempt == 0 && sp.Kind == "point" ? 0.0 : ((h >> 16) % 1000UL) / 1000.0;
+            var dist = sp.Radius * Math.Sqrt(rFrac);
+            var cx = Math.Clamp(sp.X + Math.Cos(angle) * dist, 0.5, Width - 0.5);
+            var cz = Math.Clamp(sp.Z + Math.Sin(angle) * dist, 0.5, Depth - 0.5);
+
+            if (!CanStand(probe, cx, cz)) continue;
+            if (cDef.Role == "hostile" && InSafeZone(cx, cz)) continue;
+            if (safeRad > 0 && Distance(Player.X, Player.Z, cx, cz) < safeRad) continue;
+            x = cx; z = cz;
+            return true;
+        }
+        x = sp.X; z = sp.Z;
+        return false;
+    }
+
+    private bool InSafeZone(double x, double z) =>
+        zones.Values.Any(zn => zn.Safe == true && Contains(zn, x, z));
+
+    // ---------- Bulk Crowd Generation for Scale / Multi-Tier Testing (P3-016) ----------
+    public void PopulateSimulatedCrowd(int count)
+    {
+        var baseChar = characters.Values.FirstOrDefault(c => c.Role != "player" && c.Role != "hostile")
+            ?? characters.Values.First();
+        for (var i = 1; i <= count; i++)
+        {
+            var npcId = $"crowd_npc_{i}";
+            if (npcStates.ContainsKey(npcId)) continue;
+            var gx = (i * 17) % (int)Math.Max(10, Width - 4) + 2;
+            var gz = (i * 31) % (int)Math.Max(10, Depth - 4) + 2;
+            var actor = new Actor
+            {
+                Id = npcId,
+                CharacterId = baseChar.Id,
+                Team = "neutral",
+                X = gx,
+                Z = gz,
+                HomeX = gx,
+                HomeZ = gz,
+                Hp = baseChar.MaxHp,
+                MaxHp = baseChar.MaxHp
+            };
+            // Keep actors on map for active/nearby/distant tier transitions
+            actors.Add(actor);
+            var state = CreateNpcSocialState(npcId, actor, baseChar, "crowd", i) with
+            {
+                Name = $"Житель #{i}"
+            };
+            npcStates[npcId] = state;
+        }
+        UpdateSimulationTiers();
+    }
+
+    // ---------- Save / Restore P3 State ----------
+    private void RestoreP3State(GameWorldState state)
+    {
+        hourOffsetTicks = (state.WorldDay is > 0 and var d ? (d - 1) * 24 * TicksPerHour : 0)
+            + (state.WorldHour ?? 8) * TicksPerHour
+            - Tick;
+        activeDialogue = state.ActiveDialogue;
+
+        if (state.NpcSocialStates.Count > 0)
+        {
+            npcStates.Clear();
+            foreach (var s in state.NpcSocialStates) npcStates[s.NpcId] = s;
+        }
+        relationships.Clear();
+        relationships.AddRange(state.Relationships);
+        npcMemories.Clear();
+        npcMemories.AddRange(state.NpcMemories);
+        npcBeliefs.Clear();
+        npcBeliefs.AddRange(state.NpcBeliefs);
+        if (state.Settlements.Count > 0)
+        {
+            settlements.Clear();
+            foreach (var st in state.Settlements) settlements[st.SettlementId] = st;
+        }
+        if (state.SpawnLedgers.Count > 0)
+        {
+            spawnLedgers.Clear();
+            foreach (var sl in state.SpawnLedgers) spawnLedgers[sl.SourceId] = sl;
+        }
+        permanentDeadNpcIds.Clear();
+        permanentDeadNpcIds.UnionWith(state.PermanentDeadNpcIds);
+    }
+}

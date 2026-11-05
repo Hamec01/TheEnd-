@@ -288,13 +288,36 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var loot = ManyField(g, "Добыча", project.Items.Select(i => (i.Id, i.Name)).ToList(), c.LootItemIds);
         var dialogue = Field(f, "Реплика без квеста", c.Dialogue, true);
 
+        var socialBox = new GroupBox { Header = "Жизнь NPC, расписание, диалоги и смертность (P3)" };
+        var sb = new StackPanel(); socialBox.Content = sb; f.Children.Add(socialBox);
+        var socialRole = Choice(sb, "Социальная роль / профессия",
+            [("citizen", "Житель"), ("merchant", "Торговец"), ("blacksmith", "Кузнец"), ("healer", "Лекарь"), ("guard", "Стражник"),
+             ("farmer", "Фермер"), ("baker", "Пекарь"), ("herbalist", "Травник"), ("miner", "Шахтёр"), ("innkeeper", "Трактирщик"),
+             ("elder", "Староста"), ("bandit", "Бандит"), ("wildlife", "Зверь")],
+            c.SocialRole, "— по боевой роли —");
+        var autonomy = Choice(sb, "Режим автономности",
+            [("scripted", "Сценарный (scripted)"), ("guided", "Направляемый (guided)"), ("autonomous", "Автономный (autonomous)"), ("ambient", "Фоновый (ambient)")],
+            c.AutonomyMode, "— по умолчанию —");
+        var mortality = Choice(sb, "Политика смертности и возрождения",
+            [("permanent_death", "Окончательная смерть (жители)"), ("spawn_replacement", "Смерть + спавн нового сменщика"),
+             ("timed_respawn", "Возрождение по таймеру (враги)"), ("conditional_respawn", "Условное возрождение"), ("script_controlled", "Управляется сценарием")],
+            c.MortalityPolicy, "— по роли (житель: навсегда, враг: 90 с) —");
+        var settlement = Choice(sb, "Поселение", project.Settlements.Select(st => (st.Id, st.Name)), c.SettlementId);
+        var placeOptions = project.Placements.Select(pl => (pl.Id, $"{pl.Name ?? pl.Id} ({pl.X:0},{pl.Z:0})")).ToList();
+        var workplace = Choice(sb, "Место работы (объект на карте)", placeOptions, c.WorkplacePlacementId);
+        var homePlace = Choice(sb, "Дом / ночлег (объект на карте)", placeOptions, c.HomePlacementId);
+        var dlgRefs = ManyField(sb, "Деревья диалогов", project.Dialogues.Select(d => (d.Id, d.Name)).ToList(), c.DialogueIds);
+
         CharacterDefinition Read() => c with
         {
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
             MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
             MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000),
             RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Attack = attack(), WeaponItemId = weapon.Value,
-            SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue)
+            SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue),
+            SocialRole = socialRole.Value, AutonomyMode = autonomy.Value, MortalityPolicy = mortality.Value,
+            SettlementId = settlement.Value, WorkplacePlacementId = workplace.Value, HomePlacementId = homePlace.Value,
+            DialogueIds = dlgRefs()
         };
         return (f, Read);
     }

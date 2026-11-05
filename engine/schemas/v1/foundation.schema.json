@@ -845,6 +845,34 @@
             "$ref": "#/$defs/DynamicQuestTemplate"
           },
           "maxItems": 10000
+        },
+        "dialogues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DialogueDefinition"
+          },
+          "maxItems": 10000
+        },
+        "npcArchetypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NpcArchetypeDefinition"
+          },
+          "maxItems": 5000
+        },
+        "settlements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SettlementDefinition"
+          },
+          "maxItems": 1000
+        },
+        "spawnSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpawnSourceDefinition"
+          },
+          "maxItems": 5000
         }
       }
     },
@@ -925,7 +953,15 @@
             "interaction.upsert",
             "interaction.remove",
             "dynamicTemplate.upsert",
-            "dynamicTemplate.remove"
+            "dynamicTemplate.remove",
+            "dialogue.upsert",
+            "dialogue.remove",
+            "npcArchetype.upsert",
+            "npcArchetype.remove",
+            "settlement.upsert",
+            "settlement.remove",
+            "spawnSource.upsert",
+            "spawnSource.remove"
           ]
         },
         "name": {
@@ -1031,6 +1067,18 @@
         },
         "dynamicTemplate": {
           "$ref": "#/$defs/DynamicQuestTemplate"
+        },
+        "dialogue": {
+          "$ref": "#/$defs/DialogueDefinition"
+        },
+        "npcArchetype": {
+          "$ref": "#/$defs/NpcArchetypeDefinition"
+        },
+        "settlement": {
+          "$ref": "#/$defs/SettlementDefinition"
+        },
+        "spawnSource": {
+          "$ref": "#/$defs/SpawnSourceDefinition"
         }
       }
     },
@@ -1971,6 +2019,121 @@
         "tint": {
           "type": "string",
           "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "archetypeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "autonomyMode": {
+          "type": "string",
+          "enum": [
+            "scripted",
+            "guided",
+            "autonomous",
+            "ambient"
+          ]
+        },
+        "mortalityPolicy": {
+          "type": "string",
+          "enum": [
+            "permanent_death",
+            "timed_respawn",
+            "conditional_respawn",
+            "script_controlled",
+            "spawn_replacement",
+            "allow_permanent_loss",
+            "protected"
+          ]
+        },
+        "respawnSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "respawnConditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "settlementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "professionId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "jobRole": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "homePlacementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "workplacePlacementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "shopOpenHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "shopCloseHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "canInterruptForDialogue": {
+          "type": "boolean"
+        },
+        "dialogueIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 50
+        },
+        "personality": {
+          "$ref": "#/$defs/NpcPersonalityProfile"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/NpcCapabilities"
+        },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NpcScheduleEntry"
+          },
+          "maxItems": 48
+        },
+        "socialRole": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "preferredJobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
+        },
+        "dislikedJobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
         }
       }
     },
@@ -2941,6 +3104,71 @@
             "text_only",
             "off"
           ]
+        },
+        "worldHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "worldDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationshipEdge"
+          },
+          "maxItems": 50000
+        },
+        "npcMemories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NpcMemoryFact"
+          },
+          "maxItems": 50000
+        },
+        "npcBeliefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NpcBeliefState"
+          },
+          "maxItems": 50000
+        },
+        "settlements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SettlementRuntimeState"
+          },
+          "maxItems": 1000
+        },
+        "permanentDeadNpcIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 20000
+        },
+        "activeDialogue": {
+          "$ref": "#/$defs/ActiveDialogueState"
+        },
+        "npcSocialStates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NpcSocialState"
+          },
+          "maxItems": 20000
+        },
+        "spawnLedgers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpawnLedgerEntry"
+          },
+          "maxItems": 5000
         }
       }
     },
@@ -2972,7 +3200,15 @@
             "tradeItem",
             "inspectZone",
             "setNavigationHintPreference",
-            "triggerWorldEvent"
+            "triggerWorldEvent",
+            "chooseDialogue",
+            "closeDialogue",
+            "setWorldHour",
+            "assignVacancy",
+            "reportSettlementDeficit",
+            "socialInteract",
+            "presentEvidence",
+            "startDialogue"
           ]
         },
         "x": {
@@ -3025,6 +3261,34 @@
             "text_only",
             "off"
           ]
+        },
+        "dialogueId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "worldHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "settlementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "vacancyId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "forced": {
+          "type": "boolean"
+        },
+        "deficitKind": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "socialInteractionKind": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3781,7 +4045,29 @@
             "heroKnowledge",
             "notHeroKnowledge",
             "clockAfterTick",
-            "clockBeforeTick"
+            "clockBeforeTick",
+            "questOutcome",
+            "heroKnowsFact",
+            "levelAtLeast",
+            "npcKnowsFact",
+            "npcBelievesFact",
+            "relationshipAtLeast",
+            "timeOfDayBetween",
+            "shopIsOpen",
+            "settlementHasVacancy",
+            "worldHourBetween",
+            "npcActivityIs",
+            "npcGoalIs",
+            "npcRoleIs",
+            "npcRelationshipMin",
+            "npcRelationshipMax",
+            "npcRelationshipKind",
+            "npcHasMemory",
+            "npcBelieves",
+            "npcNotBelieves",
+            "settlementNeedBelow",
+            "spawnSourceActive",
+            "spawnSourceCleared"
           ]
         },
         "targetId": {
@@ -3796,6 +4082,10 @@
         "expectedValue": {
           "type": "string",
           "maxLength": 200
+        },
+        "secondaryId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -4304,7 +4594,25 @@
             "kill_npc",
             "change_zone_danger",
             "trigger_world_event",
-            "log_message"
+            "log_message",
+            "change_relationship",
+            "spread_rumor",
+            "present_evidence",
+            "assign_job",
+            "open_vacancy",
+            "trigger_quarrel",
+            "reconcile_npcs",
+            "open_shop",
+            "open_training",
+            "open_mine",
+            "change_citizenship",
+            "start_dialogue",
+            "assign_vacancy",
+            "change_settlement_metric",
+            "record_npc_memory",
+            "change_npc_goal",
+            "enable_spawn_source",
+            "disable_spawn_source"
           ]
         },
         "targetId": {
@@ -4338,6 +4646,10 @@
           "maxLength": 100
         },
         "discoveryItemId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "secondaryId": {
           "type": "string",
           "maxLength": 100
         }
@@ -5221,6 +5533,1311 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000
+        }
+      }
+    },
+    "NpcPersonalityProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "courage",
+        "greed",
+        "honesty",
+        "sociability",
+        "industriousness",
+        "curiosity",
+        "loyalty",
+        "suspicion"
+      ],
+      "properties": {
+        "courage": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "greed": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "honesty": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "sociability": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "industriousness": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "curiosity": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "loyalty": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "suspicion": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "personalGoal": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "NpcCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canChangeJob",
+        "canRelocate",
+        "canFormRelationships",
+        "canSpreadRumors",
+        "canLie",
+        "canBreakSchedule",
+        "canAbandonRole",
+        "isScriptCritical"
+      ],
+      "properties": {
+        "canChangeJob": {
+          "type": "boolean"
+        },
+        "canRelocate": {
+          "type": "boolean"
+        },
+        "canFormRelationships": {
+          "type": "boolean"
+        },
+        "canSpreadRumors": {
+          "type": "boolean"
+        },
+        "canLie": {
+          "type": "boolean"
+        },
+        "canBreakSchedule": {
+          "type": "boolean"
+        },
+        "canAbandonRole": {
+          "type": "boolean"
+        },
+        "isScriptCritical": {
+          "type": "boolean"
+        }
+      }
+    },
+    "NpcScheduleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "startHour",
+        "endHour",
+        "activity"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "startHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "endHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "activity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "targetPlacementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetZoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "shopOpen": {
+          "type": "boolean"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "NpcArchetypeDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "autonomyMode": {
+          "type": "string",
+          "enum": [
+            "scripted",
+            "guided",
+            "autonomous",
+            "ambient"
+          ]
+        },
+        "mortalityPolicy": {
+          "type": "string",
+          "enum": [
+            "permanent_death",
+            "timed_respawn",
+            "conditional_respawn",
+            "script_controlled",
+            "spawn_replacement",
+            "allow_permanent_loss",
+            "protected"
+          ]
+        },
+        "respawnSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "baseCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "preferredJobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
+        },
+        "dislikedJobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
+        },
+        "personality": {
+          "$ref": "#/$defs/NpcPersonalityProfile"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/NpcCapabilities"
+        },
+        "defaultSchedule": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NpcScheduleEntry"
+          },
+          "maxItems": 48
+        }
+      }
+    },
+    "DialogueChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "nextNodeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "actionType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "actionTargetId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "showWhenUnavailable": {
+          "type": "boolean"
+        },
+        "lockedReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "visibilityConditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "DialogueNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "speaker",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "speaker": {
+          "type": "string",
+          "enum": [
+            "npc",
+            "player",
+            "narrator",
+            "system"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "fallbackText": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "nextNodeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isTerminal": {
+          "type": "boolean"
+        },
+        "portraitAssetId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "onEnterEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DialogueChoice"
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "DialogueDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "startNodeId",
+        "nodes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "npcCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "startNodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DialogueNode"
+          },
+          "maxItems": 200,
+          "minItems": 1
+        }
+      }
+    },
+    "SettlementVacancyDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "holderCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "workplacePlacementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "wage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "allowSpawnReplacement": {
+          "type": "boolean"
+        },
+        "replacementArchetypeId": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "SettlementDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "zoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "leaderCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "allowAutomaticReplacement": {
+          "type": "boolean"
+        },
+        "residentCharacterIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 2000
+        },
+        "vacancies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SettlementVacancyDefinition"
+          },
+          "maxItems": 500
+        }
+      }
+    },
+    "SpawnSourceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "weight"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "characterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "archetypeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    },
+    "SpawnSourceDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "x",
+        "z",
+        "radius",
+        "maxAlive",
+        "cooldownSeconds",
+        "entries"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "point",
+            "zone",
+            "lair",
+            "event",
+            "wave"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "zoneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10000
+        },
+        "minAlive": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "maxAlive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "maxTotalSpawns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "maxRespawns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "cooldownSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "respawnDelaySeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "respawnPolicy": {
+          "type": "string",
+          "enum": [
+            "timed_respawn",
+            "conditional_respawn",
+            "spawn_replacement",
+            "never",
+            "script_controlled"
+          ]
+        },
+        "safeRadiusFromPlayer": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "startHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "endHour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 50
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SpawnSourceEntry"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "NpcNeedsState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hunger",
+        "fatigue",
+        "safety",
+        "social",
+        "income",
+        "jobSatisfaction",
+        "stress",
+        "wellbeing"
+      ],
+      "properties": {
+        "hunger": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fatigue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "safety": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "social": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "income": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "jobSatisfaction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "stress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "wellbeing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "NpcSocialState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "npcId",
+        "characterId",
+        "name",
+        "currentRole",
+        "assignmentMode",
+        "autonomyMode",
+        "mortalityPolicy",
+        "simulationTier",
+        "currentGoal",
+        "currentActivity",
+        "goalHoldUntilTick",
+        "alive",
+        "generationIndex",
+        "seed",
+        "personality",
+        "capabilities",
+        "needs"
+      ],
+      "properties": {
+        "npcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "characterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "archetypeId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "settlementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "homePlacementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "workplacePlacementId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "currentRole": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "assignedJobId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "assignmentMode": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "autonomyMode": {
+          "type": "string",
+          "enum": [
+            "scripted",
+            "guided",
+            "autonomous",
+            "ambient"
+          ]
+        },
+        "mortalityPolicy": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "simulationTier": {
+          "type": "string",
+          "enum": [
+            "active",
+            "nearby",
+            "distant",
+            "paused"
+          ]
+        },
+        "currentGoal": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "currentActivity": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "goalHoldUntilTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "alive": {
+          "type": "boolean"
+        },
+        "spawnSourceId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "generationIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "personality": {
+          "$ref": "#/$defs/NpcPersonalityProfile"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/NpcCapabilities"
+        },
+        "needs": {
+          "$ref": "#/$defs/NpcNeedsState"
+        },
+        "preferredJobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
+        },
+        "dislikedJobs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "RelationshipEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromNpcId",
+        "toNpcId",
+        "kind"
+      ],
+      "properties": {
+        "fromNpcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "toNpcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "stranger",
+            "acquaintance",
+            "friend",
+            "partner",
+            "family",
+            "rival",
+            "colleague",
+            "authority"
+          ]
+        },
+        "trust": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "affection": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "respect": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "fear": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "resentment": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "familiarity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "updatedAtTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "NpcMemoryFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "npcId",
+        "kind",
+        "subjectId",
+        "value",
+        "tick",
+        "importance",
+        "occurrences",
+        "pinned"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "npcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "importance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "occurrences": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "pinned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "NpcBeliefState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "npcId",
+        "factId",
+        "subjectId",
+        "believedValue",
+        "channel",
+        "confidence",
+        "isDistorted",
+        "isIntentionalLie",
+        "learnedAtTick"
+      ],
+      "properties": {
+        "npcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "factId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "believedValue": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "direct_observation",
+            "conversation",
+            "rumor",
+            "letter",
+            "official_announcement",
+            "trade_route",
+            "scripted_delivery",
+            "evidence"
+          ]
+        },
+        "confidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sourceNpcId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isDistorted": {
+          "type": "boolean"
+        },
+        "isIntentionalLie": {
+          "type": "boolean"
+        },
+        "learnedAtTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "SettlementRuntimeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settlementId",
+        "name",
+        "prosperity",
+        "foodSupply",
+        "medicineSupply",
+        "defenseLevel",
+        "morale",
+        "vacancies",
+        "openVacancyIds"
+      ],
+      "properties": {
+        "settlementId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "prosperity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "foodSupply": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "medicineSupply": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "defenseLevel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "morale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "neededRole": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "vacancies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SettlementVacancyDefinition"
+          },
+          "maxItems": 500
+        },
+        "openVacancyIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 500
+        }
+      }
+    },
+    "SpawnLedgerEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "enabled",
+        "generationIndex",
+        "totalSpawned",
+        "totalDeaths",
+        "activeActorIds",
+        "lastStatusReason"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "generationIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "totalSpawned": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "totalDeaths": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "nextSpawnTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "lastSpawnTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "lastDeathTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "activeActorIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 1000
+        },
+        "lastStatusReason": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "ActiveDialogueChoiceView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "available"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "lockedReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "actionType": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "ActiveDialogueState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialogueId",
+        "nodeId",
+        "npcId",
+        "speakerName",
+        "text",
+        "choices"
+      ],
+      "properties": {
+        "dialogueId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "npcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "speakerName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "portraitAssetId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActiveDialogueChoiceView"
+          },
+          "maxItems": 20
         }
       }
     }

@@ -133,6 +133,14 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.BrushPresets.Count == 0) node.Remove("brushPresets");
         if (project.QuestInteractions.Count == 0) node.Remove("questInteractions");
         if (project.DynamicQuestTemplates.Count == 0) node.Remove("dynamicQuestTemplates");
+        if (project.Dialogues.Count == 0) node.Remove("dialogues");
+        if (project.NpcArchetypes.Count == 0) node.Remove("npcArchetypes");
+        if (project.Settlements.Count == 0) node.Remove("settlements");
+        if (project.SpawnSources.Count == 0) node.Remove("spawnSources");
+        if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)
+            foreach (var ch in chars.OfType<System.Text.Json.Nodes.JsonObject>())
+                foreach (var chField in new[] { "dialogueIds", "schedule" })
+                    if (ch[chField] is System.Text.Json.Nodes.JsonArray { Count: 0 }) ch.Remove(chField);
         // Quest fields added with steps/zones/P2: absent in older packages, so empty ones must not change their hash.
         if (node["quests"] is System.Text.Json.Nodes.JsonArray quests)
             foreach (var quest in quests.OfType<System.Text.Json.Nodes.JsonObject>())

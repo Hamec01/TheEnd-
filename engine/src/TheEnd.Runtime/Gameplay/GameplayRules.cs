@@ -16,6 +16,10 @@ public static class GameplayRules
         var zoneIds = p.Zones.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var questIds = p.Quests.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var interactionIds = p.QuestInteractions.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        var dialogueIds = p.Dialogues.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        var archetypeIds = p.NpcArchetypes.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        var settlementIds = p.Settlements.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        var spawnSourceIds = p.SpawnSources.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
 
         void ItemRef(string path, string id, string? kind = null)
         {
@@ -36,6 +40,27 @@ public static class GameplayRules
             foreach (var skill in c.SkillIds)
                 if (!p.Skills.Any(s => s.Id == skill)) Error($"characters[{c.Id}].skillIds", $"У «{c.Name}» неизвестное умение «{skill}».");
             if (c.AssetId is { Length: > 0 } asset && !p.Assets.Any(a => a.Id == asset)) Error($"characters[{c.Id}].assetId", $"У «{c.Name}» отсутствует изображение.");
+            if (c.ArchetypeId is { Length: > 0 } arch && !archetypeIds.Contains(arch))
+                Error($"characters[{c.Id}].archetypeId", $"У «{c.Name}» неизвестный архетип «{arch}».", "npc.archetype.missing");
+            if (c.SettlementId is { Length: > 0 } settl && !settlementIds.Contains(settl))
+                Error($"characters[{c.Id}].settlementId", $"У «{c.Name}» неизвестное поселение «{settl}».", "npc.settlement.missing");
+            if (c.HomePlacementId is { Length: > 0 } home && !placementIds.Contains(home))
+                Error($"characters[{c.Id}].homePlacementId", $"У «{c.Name}» отсутствует место дома «{home}».", "npc.home.missing");
+            if (c.WorkplacePlacementId is { Length: > 0 } work && !placementIds.Contains(work) && !zoneIds.Contains(work))
+                Error($"characters[{c.Id}].workplacePlacementId", $"У «{c.Name}» отсутствует место работы «{work}».", "npc.workplace.missing");
+            foreach (var dlgId in c.DialogueIds)
+                if (!dialogueIds.Contains(dlgId)) Error($"characters[{c.Id}].dialogueIds", $"У «{c.Name}» неизвестный диалог «{dlgId}».", "npc.dialogue.missing");
+            foreach (var sched in c.Schedule)
+            {
+                if (sched.StartHour is < 0 or > 23 || sched.EndHour is < 0 or > 24)
+                    Error($"characters[{c.Id}].schedule[{sched.Id}]", $"У «{c.Name}» некорректное время в расписании «{sched.Id}».", "npc.schedule.hours");
+                if (sched.TargetPlacementId is { Length: > 0 } tp && !placementIds.Contains(tp))
+                    Error($"characters[{c.Id}].schedule[{sched.Id}].targetPlacementId", $"Расписание «{c.Name}» ссылается на несуществующий объект «{tp}».", "npc.schedule.target_missing");
+                if (sched.TargetZoneId is { Length: > 0 } tz && !zoneIds.Contains(tz))
+                    Error($"characters[{c.Id}].schedule[{sched.Id}].targetZoneId", $"Расписание «{c.Name}» ссылается на несуществующую зону «{tz}».", "npc.schedule.zone_missing");
+            }
+            if (c.Capabilities is { IsScriptCritical: true, CanAbandonRole: true })
+                Error($"characters[{c.Id}].capabilities", $"Критичный для сюжета NPC «{c.Name}» не может иметь разрешение бросать роль (canAbandonRole).", "npc.capabilities.conflict");
         }
         foreach (var a in p.Arenas)
         {
@@ -57,7 +82,7 @@ public static class GameplayRules
                 else Error($"placements[{placement.Id}].links", $"NPC «{label}» ссылается на неизвестного персонажа «{id}».");
             }
             else if (arenas.ContainsKey(id)) placedArenas.Add(id);
-            else if (!items.ContainsKey(id) && !characters.ContainsKey(id) && !questIds.Contains(id) && !zoneIds.Contains(id) && !interactionIds.Contains(id))
+            else if (!items.ContainsKey(id) && !characters.ContainsKey(id) && !questIds.Contains(id) && !zoneIds.Contains(id) && !interactionIds.Contains(id) && !dialogueIds.Contains(id) && !settlementIds.Contains(id) && !spawnSourceIds.Contains(id))
                 Error($"placements[{placement.Id}].links", $"Объект «{label}» ссылается на неизвестное определение «{id}».");
         }
 
@@ -78,10 +103,25 @@ public static class GameplayRules
                 if (string.IsNullOrEmpty(c.TargetId) || !zoneIds.Contains(c.TargetId))
                     Error(path, $"«{ownerName}»: условие ссылается на неизвестную зону.");
             }
-            else if (c.Type is "npcAlive" or "npcDead")
+            else if (c.Type is "npcAlive" or "npcDead" or "npcRelationshipMin" or "npcRelationshipMax" or "npcRelationshipKind")
             {
                 if (string.IsNullOrEmpty(c.TargetId) || !characters.ContainsKey(c.TargetId))
                     Error(path, $"«{ownerName}»: условие ссылается на неизвестного персонажа.");
+            }
+            else if (c.Type is "npcHasMemory" or "npcBelieves" or "npcNotBelieves")
+            {
+                if (!string.IsNullOrEmpty(c.SecondaryId) && !characters.ContainsKey(c.SecondaryId))
+                    Error(path, $"«{ownerName}»: условие памяти/убеждения ссылается на неизвестного персонажа «{c.SecondaryId}».");
+            }
+            else if (c.Type is "settlementHasVacancy" or "settlementNeedBelow")
+            {
+                if (string.IsNullOrEmpty(c.TargetId) || !settlementIds.Contains(c.TargetId))
+                    Error(path, $"«{ownerName}»: условие ссылается на неизвестное поселение.");
+            }
+            else if (c.Type is "spawnSourceActive" or "spawnSourceCleared")
+            {
+                if (string.IsNullOrEmpty(c.TargetId) || !spawnSourceIds.Contains(c.TargetId))
+                    Error(path, $"«{ownerName}»: условие ссылается на неизвестный источник спавна.");
             }
         }
 
@@ -101,8 +141,17 @@ public static class GameplayRules
                             Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на несуществующий шаг «{eff.Value}».");
                     }
                     break;
-                case "spawn_npc" or "despawn_npc" or "kill_npc":
+                case "spawn_npc" or "despawn_npc" or "kill_npc" or "change_relationship" or "trigger_quarrel" or "reconcile_npcs" or "change_npc_goal" or "record_npc_memory":
                     if (!characters.ContainsKey(eff.TargetId)) Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестного персонажа «{eff.TargetId}».");
+                    break;
+                case "start_dialogue":
+                    if (!dialogueIds.Contains(eff.TargetId)) Error(path, $"«{ownerName}»: эффект 'start_dialogue' ссылается на неизвестный диалог «{eff.TargetId}».");
+                    break;
+                case "open_vacancy" or "assign_vacancy" or "change_settlement_metric":
+                    if (!settlementIds.Contains(eff.TargetId)) Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестное поселение «{eff.TargetId}».");
+                    break;
+                case "enable_spawn_source" or "disable_spawn_source":
+                    if (!spawnSourceIds.Contains(eff.TargetId)) Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестный источник спавна «{eff.TargetId}».");
                     break;
                 case "change_zone_danger":
                     if (!zoneIds.Contains(eff.TargetId)) Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестную зону «{eff.TargetId}».");
@@ -417,6 +466,209 @@ public static class GameplayRules
             CheckPlaceholders(tpl.CompleteTextTemplate, tPath + ".completeTextTemplate", tpl);
         }
 
+        // Validate NpcArchetypes (P3-002 / P3-007)
+        foreach (var arch in p.NpcArchetypes)
+        {
+            var aPath = $"npcArchetypes[{arch.Id}]";
+            foreach (var sched in arch.DefaultSchedule)
+            {
+                if (sched.StartHour is < 0 or > 23 || sched.EndHour is < 0 or > 24)
+                    Error($"{aPath}.defaultSchedule[{sched.Id}]", $"Архетип «{arch.Name}»: некорректные часы расписания.", "npc.schedule.hours");
+                if (sched.TargetPlacementId is { Length: > 0 } tp && !placementIds.Contains(tp))
+                    Error($"{aPath}.defaultSchedule[{sched.Id}].targetPlacementId", $"Архетип «{arch.Name}»: объект расписания «{tp}» не найден.", "npc.schedule.target_missing");
+                if (sched.TargetZoneId is { Length: > 0 } tz && !zoneIds.Contains(tz))
+                    Error($"{aPath}.defaultSchedule[{sched.Id}].targetZoneId", $"Архетип «{arch.Name}»: зона расписания «{tz}» не найдена.", "npc.schedule.zone_missing");
+            }
+        }
+
+        // Validate Dialogues (P3-004 / P3-005 / DLG-01..DLG-06)
+        var allowedDialogueTokens = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "speaker.name", "player.name", "relationship.greeting", "rumor.subject", "rumor.when",
+            "shop.next_open_time", "settlement.needed_job", "world.hour", "world.day", "settlement.name", "npc.role", "npc.job"
+        };
+        void CheckDialogueTemplate(string text, string path, string dlgName)
+        {
+            var pos = 0;
+            while ((pos = text.IndexOf('{', pos)) >= 0)
+            {
+                var end = text.IndexOf('}', pos + 1);
+                if (end < 0) { Error(path, $"Диалог «{dlgName}»: незакрытая скобка шаблона.", "dialogue.template.invalid"); break; }
+                var token = text[(pos + 1)..end];
+                if (!allowedDialogueTokens.Contains(token))
+                    Error(path, $"Диалог «{dlgName}»: неизвестный токен шаблона '{{{token}}}'.", "dialogue.template.invalid");
+                pos = end + 1;
+            }
+        }
+        foreach (var dlg in p.Dialogues)
+        {
+            var dPath = $"dialogues[{dlg.Id}]";
+            if (!string.IsNullOrEmpty(dlg.NpcCharacterId) && !characters.ContainsKey(dlg.NpcCharacterId))
+                Error(dPath + ".npcCharacterId", $"Диалог «{dlg.Name}»: персонаж «{dlg.NpcCharacterId}» не существует.", "dialogue.npc.missing");
+            if (dlg.Nodes.Count == 0)
+            {
+                Error(dPath + ".nodes", $"Диалог «{dlg.Name}» не содержит узлов.", "dialogue.nodes.empty");
+                continue;
+            }
+            var nodeIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var n in dlg.Nodes)
+                if (!nodeIds.Add(n.Id))
+                    Error($"{dPath}.nodes[{n.Id}]", $"Диалог «{dlg.Name}»: дублируется ID узла «{n.Id}».", "dialogue.node.duplicate");
+
+            if (!nodeIds.Contains(dlg.StartNodeId))
+                Error(dPath + ".startNodeId", $"Диалог «{dlg.Name}»: стартовый узел «{dlg.StartNodeId}» не существует.", "dialogue.start.missing");
+
+            foreach (var n in dlg.Nodes)
+            {
+                var nPath = $"{dPath}.nodes[{n.Id}]";
+                CheckDialogueTemplate(n.Text, nPath + ".text", dlg.Name);
+                if (!string.IsNullOrEmpty(n.NextNodeId) && !nodeIds.Contains(n.NextNodeId))
+                    Error(nPath + ".nextNodeId", $"Диалог «{dlg.Name}»: узел «{n.Id}» ведёт на несуществующий узел «{n.NextNodeId}».", "dialogue.node.missing");
+                foreach (var cond in n.Conditions)
+                    CheckCondition(cond, nPath + ".conditions", dlg.Name);
+                for (var i = 0; i < n.OnEnterEffects.Count; i++)
+                {
+                    CheckEffect(n.OnEnterEffects[i], $"{nPath}.onEnterEffects[{i}]", dlg.Name);
+                    if (n.OnEnterEffects[i].Type == "kill_npc") lethalTargets.Add((dlg.Id, n.OnEnterEffects[i].TargetId, nPath, []));
+                }
+
+                var choiceIds = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var ch in n.Choices)
+                {
+                    var cPath = $"{nPath}.choices[{ch.Id}]";
+                    if (!choiceIds.Add(ch.Id))
+                        Error(cPath, $"Диалог «{dlg.Name}»: дублируется ответ «{ch.Id}» в узле «{n.Id}».", "dialogue.choice.duplicate");
+                    CheckDialogueTemplate(ch.Text, cPath + ".text", dlg.Name);
+                    if (!string.IsNullOrEmpty(ch.NextNodeId) && !nodeIds.Contains(ch.NextNodeId))
+                        Error(cPath + ".nextNodeId", $"Диалог «{dlg.Name}»: ответ «{ch.Id}» ведёт на несуществующий узел «{ch.NextNodeId}».", "dialogue.node.missing");
+                    if (ch.ActionType is "open_mine" or "change_citizenship" or "open_custom_ui")
+                        Warn(cPath + ".actionType", $"Диалог «{dlg.Name}»: действие '{ch.ActionType}' относится к будущей фазе и пока не активно в рантайме.", "dialogue.action.pending");
+                    foreach (var cond in ch.Conditions)
+                        CheckCondition(cond, cPath + ".conditions", dlg.Name);
+                    foreach (var vcond in ch.VisibilityConditions)
+                        CheckCondition(vcond, cPath + ".visibilityConditions", dlg.Name);
+                    for (var i = 0; i < ch.Effects.Count; i++)
+                    {
+                        CheckEffect(ch.Effects[i], $"{cPath}.effects[{i}]", dlg.Name);
+                        if (ch.Effects[i].Type == "kill_npc") lethalTargets.Add((dlg.Id, ch.Effects[i].TargetId, cPath, []));
+                    }
+                }
+            }
+
+            if (nodeIds.Count == dlg.Nodes.Count && nodeIds.Contains(dlg.StartNodeId))
+            {
+                var nodeMap = dlg.Nodes.ToDictionary(n => n.Id, StringComparer.Ordinal);
+                var reachable = new HashSet<string>(StringComparer.Ordinal);
+                var queue = new Queue<string>();
+                void EnqueueNode(string? id)
+                {
+                    if (!string.IsNullOrEmpty(id) && nodeMap.ContainsKey(id) && reachable.Add(id))
+                        queue.Enqueue(id);
+                }
+                EnqueueNode(dlg.StartNodeId);
+                if (nodeMap[dlg.StartNodeId].Conditions.Count > 0)
+                {
+                    foreach (var cn in dlg.Nodes.Where(n => n.Conditions.Count > 0))
+                        EnqueueNode(cn.Id);
+                }
+                while (queue.Count > 0)
+                {
+                    var cur = nodeMap[queue.Dequeue()];
+                    EnqueueNode(cur.NextNodeId);
+                    foreach (var ch in cur.Choices) EnqueueNode(ch.NextNodeId);
+                }
+                foreach (var n in dlg.Nodes)
+                    if (!reachable.Contains(n.Id))
+                        Error($"{dPath}.nodes[{n.Id}]", $"Диалог «{dlg.Name}»: узел «{n.Id}» недостижим из стартового узла.", "dialogue.node.unreachable");
+
+                foreach (var startNode in dlg.Nodes)
+                {
+                    var visited = new HashSet<string>(StringComparer.Ordinal);
+                    var cur = startNode.Id;
+                    while (!string.IsNullOrEmpty(cur) && nodeMap.TryGetValue(cur, out var nd))
+                    {
+                        if (!visited.Add(cur))
+                        {
+                            if (cur == startNode.Id)
+                                Error($"{dPath}.nodes[{startNode.Id}]", $"Диалог «{dlg.Name}»: бесконечный цикл автопереходов без условий в узле «{startNode.Id}».", "dialogue.node.cycle");
+                            break;
+                        }
+                        cur = nd.Choices.Count == 0 && nd.IsTerminal != true && nd.Conditions.Count == 0 ? nd.NextNodeId : null;
+                    }
+                }
+            }
+        }
+
+        // Validate Settlements (P3-010)
+        foreach (var st in p.Settlements)
+        {
+            var sPath = $"settlements[{st.Id}]";
+            if (!string.IsNullOrEmpty(st.ZoneId) && !zoneIds.Contains(st.ZoneId))
+                Error(sPath + ".zoneId", $"Поселение «{st.Name}»: зона «{st.ZoneId}» не существует.", "settlement.zone.missing");
+            if (!string.IsNullOrEmpty(st.LeaderCharacterId) && !characters.ContainsKey(st.LeaderCharacterId))
+                Error(sPath + ".leaderCharacterId", $"Поселение «{st.Name}»: лидер «{st.LeaderCharacterId}» не существует.", "settlement.leader.missing");
+            var vacIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var v in st.Vacancies)
+            {
+                var vPath = $"{sPath}.vacancies[{v.Id}]";
+                if (!vacIds.Add(v.Id))
+                    Error(vPath, $"Поселение «{st.Name}»: дублируется вакансия «{v.Id}».", "settlement.vacancy.duplicate");
+                if (!string.IsNullOrEmpty(v.WorkplacePlacementId) && !placementIds.Contains(v.WorkplacePlacementId) && !zoneIds.Contains(v.WorkplacePlacementId))
+                    Error(vPath + ".workplacePlacementId", $"Поселение «{st.Name}»: рабочее место вакансии «{v.WorkplacePlacementId}» не существует.", "settlement.workplace.missing");
+                if (!string.IsNullOrEmpty(v.HolderCharacterId) && !characters.ContainsKey(v.HolderCharacterId))
+                    Error(vPath + ".holderCharacterId", $"Поселение «{st.Name}»: занимающий вакансию NPC «{v.HolderCharacterId}» не существует.", "settlement.holder.missing");
+                if (!string.IsNullOrEmpty(v.ReplacementArchetypeId) && !archetypeIds.Contains(v.ReplacementArchetypeId))
+                    Error(vPath + ".replacementArchetypeId", $"Поселение «{st.Name}»: архетип замены «{v.ReplacementArchetypeId}» не существует.", "settlement.archetype.missing");
+            }
+        }
+
+        // Validate SpawnSources & Mortality Policy Conflicts (P3-013 / P3-014)
+        var protectedNpcIds = allPolicies
+            .Where(x => x.Policy.Policy == "protected" && x.Policy.TargetKind is "character" or "npc")
+            .Select(x => x.Policy.TargetId)
+            .ToHashSet(StringComparer.Ordinal);
+
+        foreach (var c in p.Characters)
+        {
+            if (protectedNpcIds.Contains(c.Id) && c.MortalityPolicy == "allow_permanent_loss")
+                Error($"characters[{c.Id}].mortalityPolicy", $"Конфликт политики смертности NPC «{c.Name}»: персонаж защищён квестом (protected), но его mortalityPolicy = 'allow_permanent_loss'.", "npc.mortality.conflict");
+        }
+
+        foreach (var sp in p.SpawnSources)
+        {
+            var spPath = $"spawnSources[{sp.Id}]";
+            if (!string.IsNullOrEmpty(sp.ZoneId) && !zoneIds.Contains(sp.ZoneId))
+                Error(spPath + ".zoneId", $"Источник спавна «{sp.Name}»: зона «{sp.ZoneId}» не существует.", "spawn.zone.missing");
+            if (sp.MaxAlive <= 0 || sp.MinAlive > sp.MaxAlive)
+                Error(spPath + ".maxAlive", $"Источник спавна «{sp.Name}»: некорректные лимиты (minAlive={sp.MinAlive}, maxAlive={sp.MaxAlive}).", "spawn.limits.invalid");
+            if (sp.Entries.Count == 0)
+                Error(spPath + ".entries", $"Источник спавна «{sp.Name}» не содержит ни одного шаблона спавна.", "spawn.entries.empty");
+            foreach (var entry in sp.Entries)
+            {
+                var ePath = $"{spPath}.entries[{entry.Id}]";
+                if (entry.Weight <= 0)
+                    Error(ePath + ".weight", $"Источник спавна «{sp.Name}»: вес записи «{entry.Id}» должен быть больше 0.", "spawn.entry.weight");
+                if (string.IsNullOrEmpty(entry.CharacterId) && string.IsNullOrEmpty(entry.ArchetypeId))
+                    Error(ePath, $"Источник спавна «{sp.Name}»: запись «{entry.Id}» не указывает ни characterId, ни archetypeId.", "spawn.entry.empty");
+                if (!string.IsNullOrEmpty(entry.CharacterId))
+                {
+                    if (!characters.TryGetValue(entry.CharacterId, out var ch))
+                        Error(ePath + ".characterId", $"Источник спавна «{sp.Name}»: персонаж «{entry.CharacterId}» не существует.", "spawn.entry.character_missing");
+                    else
+                    {
+                        if (protectedNpcIds.Contains(ch.Id) && (sp.MaxAlive > 1 || sp.RespawnPolicy == "timed_respawn"))
+                            Error(ePath + ".characterId", $"Источник спавна «{sp.Name}»: сюжетно защищённый персонаж «{ch.Name}» не может спавниться потоком или по таймеру.", "spawn.policy.conflict");
+                        if (ch.Role != "hostile" && (ch.MortalityPolicy == "permanent_death" || ch.MortalityPolicy is null) && sp.RespawnPolicy == "timed_respawn" && string.IsNullOrEmpty(entry.ArchetypeId))
+                            Error(ePath + ".characterId", $"Источник спавна «{sp.Name}»: постоянный житель «{ch.Name}» (permanent_death) не может воскрешаться с тем же ID через timed_respawn; используйте spawn_replacement или архетип.", "spawn.policy.conflict");
+                    }
+                }
+                if (!string.IsNullOrEmpty(entry.ArchetypeId) && !archetypeIds.Contains(entry.ArchetypeId))
+                    Error(ePath + ".archetypeId", $"Источник спавна «{sp.Name}»: архетип «{entry.ArchetypeId}» не существует.", "spawn.entry.archetype_missing");
+            }
+            foreach (var cond in sp.Conditions)
+                CheckCondition(cond, spPath + ".conditions", sp.Name);
+        }
+
         foreach (var z in p.Zones)
         {
             var at = $"zones[{z.Id}]";
@@ -443,7 +695,13 @@ public static class GameplayRules
         foreach (var i in p.Items)
             if (i.LinkedQuestId == id) result.Add("предмет " + i.Name);
         foreach (var c in p.Characters)
-            if (c.WeaponItemId == id || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id)) result.Add("персонаж " + c.Name);
+            if (c.WeaponItemId == id || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id) || c.ArchetypeId == id || c.SettlementId == id || c.DialogueIds.Contains(id)) result.Add("персонаж " + c.Name);
+        foreach (var dlg in p.Dialogues)
+            if (dlg.NpcCharacterId == id) result.Add("диалог " + dlg.Name);
+        foreach (var st in p.Settlements)
+            if (st.ZoneId == id || st.LeaderCharacterId == id || st.Vacancies.Any(v => v.HolderCharacterId == id || v.ReplacementArchetypeId == id)) result.Add("поселение " + st.Name);
+        foreach (var sp in p.SpawnSources)
+            if (sp.ZoneId == id || sp.Entries.Any(e => e.CharacterId == id || e.ArchetypeId == id)) result.Add("спавнер " + sp.Name);
         foreach (var a in p.Arenas)
             if (a.Waves.Any(w => w.CharacterId == id) || a.RewardItemIds.Contains(id)) result.Add("арена " + a.Name);
         foreach (var q in p.Quests)

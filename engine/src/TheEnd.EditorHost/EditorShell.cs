@@ -70,6 +70,8 @@ public sealed class EditorShell : Window
         Register("inspector", "Инспектор", new InspectorPanel(session));
         Register("project", "Проект", new ProjectPanel(session));
         Register("characters", "Персонажи", new CharactersPanel(session));
+        Register("dialogues", "Диалоги", new DialoguesPanel(session));
+        Register("social", "Поселения и спавн", new SettlementsAndSpawnsPanel(session));
         Register("items", "Предметы", new ItemsPanel(session));
         Register("quests", "Квесты", new QuestsPanel(session));
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
@@ -427,10 +429,10 @@ public sealed class EditorShell : Window
     // ---------- Arrangements of panels ----------
     private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()
     {
-        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "items", "quests", "composites", "import", "project", "content", "history", "settings"], ["play"]),
-        ["Мир"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["composites", "project", "settings"], ["play"]),
-        ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones"], ["characters", "items", "quests", "settings"], []),
-        ["Контент"] = (["characters"], ["items"], ["quests"], ["content", "project", "settings"], []),
+        ["Стандартная"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["characters", "dialogues", "social", "items", "quests", "composites", "import", "project", "content", "history", "settings"], ["play"]),
+        ["Мир"] = (["library", "terrain"], ["scene"], ["inspector", "brush", "zones"], ["composites", "social", "project", "settings"], ["play"]),
+        ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones"], ["characters", "dialogues", "social", "items", "quests", "settings"], []),
+        ["Контент"] = (["characters", "dialogues"], ["items", "social"], ["quests"], ["content", "project", "settings"], []),
         ["Анимация"] = (["library"], ["characters"], ["inspector"], ["items", "settings"], [])
     };
     private static string UserLayoutFolder => Path.Combine(EditorSession.SettingsFolder, "layouts");

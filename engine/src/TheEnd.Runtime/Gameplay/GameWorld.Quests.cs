@@ -115,7 +115,7 @@ public sealed partial class GameWorld
         "npcDead" => worldFacts.Any(f => f.Kind == "npc_dead" && f.SubjectId == (c.TargetId ?? ""))
             || (actors.Any(a => a.CharacterId == (c.TargetId ?? "")) && actors.Where(a => a.CharacterId == (c.TargetId ?? "")).All(a => !a.Alive)),
         "heroKnowsFact" => heroKnowledge.Any(k => k.FactId == (c.TargetId ?? "")),
-        _ => false
+        _ => ConditionWithSpeaker(c)
     };
 
     private long Have(string itemId) =>
@@ -688,6 +688,7 @@ public sealed partial class GameWorld
                 X = actor.X,
                 Z = actor.Z
             });
+            RecordLocalWitnessedWorldFact(worldFacts[^1], actor.X, actor.Z);
         }
 
         foreach (var quest in AllQuestDefinitions().ToList())
@@ -1203,6 +1204,112 @@ public sealed partial class GameWorld
                         Event("info", effect.Value);
                     }
                     break;
+                case "kill_npc":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        var targetActor = actors.FirstOrDefault(a => (a.Id == effect.TargetId || a.CharacterId == effect.TargetId) && a.Alive);
+                        if (targetActor is not null)
+                        {
+                            if (IsCharacterProtected(targetActor.CharacterId, out var protMsg))
+                            {
+                                Event("info", protMsg, targetActor.X, targetActor.Z);
+                            }
+                            else
+                            {
+                                targetActor.Hp = 0;
+                                Die(targetActor);
+                            }
+                        }
+                    }
+                    break;
+                case "start_dialogue":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        StartDialogue(effect.SecondaryId ?? effect.Value, effect.TargetId);
+                    }
+                    break;
+                case "change_relationship":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        var delta = effect.Amount ?? 15;
+                        AdjustRelationship(effect.TargetId, string.IsNullOrEmpty(effect.SecondaryId) ? PlayerId : effect.SecondaryId!,
+                            trustDelta: delta, affectionDelta: delta, familiarityDelta: 10, forcedKind: effect.Value);
+                    }
+                    break;
+                case "trigger_quarrel":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        SocialInteract(effect.TargetId, string.IsNullOrEmpty(effect.SecondaryId) ? PlayerId : effect.SecondaryId!, "quarrel");
+                    }
+                    break;
+                case "reconcile_npcs":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        SocialInteract(effect.TargetId, string.IsNullOrEmpty(effect.SecondaryId) ? PlayerId : effect.SecondaryId!, "reconcile");
+                    }
+                    break;
+                case "spread_rumor":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        if (!string.IsNullOrEmpty(effect.SecondaryId))
+                        {
+                            PropagateRumor(effect.TargetId, effect.SecondaryId!, effect.Value ?? effect.TargetId);
+                        }
+                        else
+                        {
+                            RecordNpcBelief(effect.TargetId, effect.Value ?? "rumor_fact", effect.TargetId, effect.Value ?? "rumor", "rumor", confidence: 75);
+                        }
+                    }
+                    break;
+                case "record_npc_memory":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        RecordNpcMemory(effect.TargetId, "quest_event", effect.SecondaryId ?? effect.TargetId, effect.Value ?? "event", importance: effect.Amount ?? 75, pinned: true);
+                    }
+                    break;
+                case "change_npc_goal":
+                    if (!string.IsNullOrEmpty(effect.TargetId) && ResolveNpcState(effect.TargetId) is { } goalNpc)
+                    {
+                        npcStates[goalNpc.NpcId] = goalNpc with
+                        {
+                            CurrentGoal = effect.Value ?? "custom_goal",
+                            GoalHoldUntilTick = Tick + (effect.Amount ?? 300)
+                        };
+                    }
+                    break;
+                case "open_vacancy":
+                    if (!string.IsNullOrEmpty(effect.TargetId) && settlements.TryGetValue(effect.TargetId, out var stOpen))
+                    {
+                        EnsureOpenVacancyForRole(stOpen.SettlementId, effect.Value ?? "worker");
+                        if (settlements.TryGetValue(effect.TargetId, out var stOpenUpd))
+                            EvaluateSettlementVacancies(stOpenUpd.SettlementId);
+                    }
+                    break;
+                case "assign_vacancy":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        AssignVacancy(effect.TargetId, effect.Value ?? "", effect.SecondaryId ?? "", forced: (effect.Amount ?? 0) < 0);
+                    }
+                    break;
+                case "change_settlement_metric":
+                    if (!string.IsNullOrEmpty(effect.TargetId))
+                    {
+                        ReportSettlementDeficit(effect.TargetId, effect.Value ?? "food", Math.Abs(effect.Amount ?? 25));
+                    }
+                    break;
+                case "enable_spawn_source":
+                    if (!string.IsNullOrEmpty(effect.TargetId) && spawnLedgers.TryGetValue(effect.TargetId, out var slEn))
+                    {
+                        spawnLedgers[slEn.SourceId] = slEn with { Enabled = true, LastStatusReason = "enabled" };
+                        UpdateSpawnSources(initial: false);
+                    }
+                    break;
+                case "disable_spawn_source":
+                    if (!string.IsNullOrEmpty(effect.TargetId) && spawnLedgers.TryGetValue(effect.TargetId, out var slDis))
+                    {
+                        spawnLedgers[slDis.SourceId] = slDis with { Enabled = false, LastStatusReason = "disabled" };
+                    }
+                    break;
             }
         }
     }
@@ -1574,6 +1681,14 @@ public sealed partial class GameWorld
         }
 
         var said = QuestEvent("talk", npc.Id);
+        if (StartDialogue(npc.Id))
+        {
+            said = true;
+        }
+        else if (ResolveNpcState(npc.Id) is { } shopNpc && !IsNpcShopOpen(shopNpc, out _))
+        {
+            said = true;
+        }
         foreach (var quest in AllQuestDefinitions().ToList())
         {
             if (!quests.TryGetValue(quest.Id, out var state) || state.Status != "active" || StepOf(quest, state) is not { } step) continue;

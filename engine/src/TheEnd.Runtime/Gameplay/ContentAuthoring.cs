@@ -10,7 +10,7 @@ public static class ContentAuthoring
 
     /// <summary>All definitions share one ID space.</summary>
     public static HashSet<string> AllIds(ProjectDocument p) =>
-        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id)];
+        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id), .. p.Dialogues.Select(x => x.Id), .. p.NpcArchetypes.Select(x => x.Id), .. p.Settlements.Select(x => x.Id), .. p.SpawnSources.Select(x => x.Id)];
 
     public static string NewId(ProjectDocument p, string prefix)
     {
@@ -54,6 +54,56 @@ public static class ContentAuthoring
         return result;
     }
     public static ItemDefinition Copy(ProjectDocument p, ItemDefinition i) => i with { Id = NewId(p, i.Kind == "weapon" ? "weapon" : i.Kind == "armor" ? "armor" : "item"), Name = FreeName(p.Items.Select(x => x.Name), i.Name) };
+
+    public static DialogueDefinition NewDialogue(ProjectDocument p, string? npcId = null) => new()
+    {
+        Id = NewId(p, "dlg"),
+        Name = FreeName(p.Dialogues.Select(d => d.Name), "Новый диалог"),
+        NpcCharacterId = npcId ?? p.Characters.FirstOrDefault(c => c.Role != "player")?.Id,
+        StartNodeId = "start",
+        Nodes =
+        [
+            new DialogueNode
+            {
+                Id = "start",
+                Speaker = "npc",
+                Text = "Приветствую, путник! Чем могу помочь?",
+                FallbackText = "Приветствую!",
+                Choices =
+                [
+                    new DialogueChoice { Id = "choice_1", Text = "До встречи.", ActionType = "close" }
+                ]
+            }
+        ]
+    };
+
+    public static SettlementDefinition NewSettlement(ProjectDocument p) => new()
+    {
+        Id = NewId(p, "settlement"),
+        Name = FreeName(p.Settlements.Select(s => s.Name), "Новое поселение"),
+        ZoneId = p.Zones.FirstOrDefault()?.Id,
+        AllowAutomaticReplacement = true,
+        Vacancies = []
+    };
+
+    public static SpawnSourceDefinition NewSpawnSource(ProjectDocument p) => new()
+    {
+        Id = NewId(p, "spawner"),
+        Name = FreeName(p.SpawnSources.Select(s => s.Name), "Точка спавна"),
+        Kind = "zone",
+        X = 32,
+        Z = 32,
+        Radius = 6,
+        MinAlive = 0,
+        MaxAlive = 3,
+        CooldownSeconds = 10,
+        RespawnPolicy = "timed_respawn",
+        RespawnDelaySeconds = 30,
+        SafeRadiusFromPlayer = 4,
+        Entries = p.Characters.FirstOrDefault(c => c.Role == "hostile") is { } host
+            ? [new SpawnSourceEntry { Id = "entry_1", CharacterId = host.Id, Weight = 1 }]
+            : []
+    };
 
     public static bool Matches(string search, string id, string name)
     {
