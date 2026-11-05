@@ -308,6 +308,221 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var homePlace = Choice(sb, "Дом / ночлег (объект на карте)", placeOptions, c.HomePlacementId);
         var dlgRefs = ManyField(sb, "Деревья диалогов", project.Dialogues.Select(d => (d.Id, d.Name)).ToList(), c.DialogueIds);
 
+        // --- P3 Archetypes, Templates & Overrides ---
+        var archGroup = new GroupBox { Header = "Шаблоны и архетипы жителей (P3)", Margin = new Thickness(0, 6, 0, 6) };
+        var ap = new StackPanel { Margin = new Thickness(4) }; archGroup.Content = ap;
+        sb.Children.Add(archGroup);
+
+        var archOptions = project.NpcArchetypes.Select(a => (a.Id, a.Name)).ToList();
+        var archetypeChoice = Choice(ap, "Шаблон персонажа", archOptions, c.ArchetypeId, "— Без шаблона —");
+
+        // --- P3 Personality Profile ---
+        Slider MakeSlider(StackPanel parent, string title, long val)
+        {
+            var pnl = new DockPanel { Margin = new Thickness(0, 2, 0, 2) };
+            var lbl = Ui.Label($"{title}: {val}", true, 11); lbl.Width = 160;
+            DockPanel.SetDock(lbl, Dock.Left);
+            var sl = new Slider { Minimum = 0, Maximum = 100, Value = val, TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(6, 0, 6, 0) };
+            sl.ValueChanged += (_, _) => { lbl.Text = $"{title}: {(long)sl.Value}"; MarkDirty(); };
+            pnl.Children.Add(lbl); pnl.Children.Add(sl);
+            parent.Children.Add(pnl);
+            return sl;
+        }
+
+        var pGroup = new GroupBox { Header = "Характер и личные цели (P3)", Margin = new Thickness(0, 6, 0, 6) };
+        var pPanel = new StackPanel { Margin = new Thickness(4) }; pGroup.Content = pPanel;
+        sb.Children.Add(pGroup);
+
+        var courageSlider = MakeSlider(pPanel, "Смелость (Courage)", c.Personality?.Courage ?? 50);
+        var greedSlider = MakeSlider(pPanel, "Жадность (Greed)", c.Personality?.Greed ?? 30);
+        var honestySlider = MakeSlider(pPanel, "Честность (Honesty)", c.Personality?.Honesty ?? 70);
+        var sociabilitySlider = MakeSlider(pPanel, "Общительность (Sociability)", c.Personality?.Sociability ?? 60);
+        var industriousSlider = MakeSlider(pPanel, "Трудолюбие (Industriousness)", c.Personality?.Industriousness ?? 60);
+        var curiositySlider = MakeSlider(pPanel, "Любопытство (Curiosity)", c.Personality?.Curiosity ?? 50);
+        var loyaltySlider = MakeSlider(pPanel, "Верность (Loyalty)", c.Personality?.Loyalty ?? 60);
+        var suspicionSlider = MakeSlider(pPanel, "Подозрительность (Suspicion)", c.Personality?.Suspicion ?? 30);
+        var goalBox = Field(pPanel, "Личная цель персонажа (Personal Goal)", c.Personality?.PersonalGoal);
+
+        // --- P3 Capabilities ---
+        var capGroup = new GroupBox { Header = "Возможности симуляции (P3)", Margin = new Thickness(0, 6, 0, 6) };
+        var capPanel = new StackPanel { Margin = new Thickness(4) }; capGroup.Content = capPanel;
+        sb.Children.Add(capGroup);
+
+        CheckBox MakeCap(string title, bool initial)
+        {
+            var cb = new CheckBox { Content = title, IsChecked = initial, Foreground = Ui.Text, Margin = new Thickness(0, 2, 0, 2) };
+            cb.Click += (_, _) => MarkDirty();
+            capPanel.Children.Add(cb);
+            return cb;
+        }
+
+        var cap = c.Capabilities;
+        var canChangeJob = MakeCap("Может менять профессию (CanChangeJob)", cap?.CanChangeJob ?? true);
+        var canRelocate = MakeCap("Может переезжать в другое поселение (CanRelocate)", cap?.CanRelocate ?? true);
+        var canFormRel = MakeCap("Заводит отношения: дружба, любовь, ссоры (CanFormRelationships)", cap?.CanFormRelationships ?? true);
+        var canSpreadRumors = MakeCap("Распространяет слухи среди жителей (CanSpreadRumors)", cap?.CanSpreadRumors ?? true);
+        var canLie = MakeCap("Способен сознательно искажать сведения / лгать (CanLie)", cap?.CanLie ?? false);
+        var canBreakSched = MakeCap("Может нарушать расписание при сильных потребностях (CanBreakSchedule)", cap?.CanBreakSchedule ?? false);
+        var canAbandonRole = MakeCap("Может бросать должность / работу (CanAbandonRole)", cap?.CanAbandonRole ?? false);
+        var isCritical = MakeCap("Сюжетно важный (IsScriptCritical — защита сюжета P2)", cap?.IsScriptCritical ?? false);
+
+        // --- P3 Schedule Editor ---
+        var scheduleEntries = c.Schedule.Select(s => s with { }).ToList();
+        var schedBox = new GroupBox { Header = $"Суточное расписание ({scheduleEntries.Count})", Margin = new Thickness(0, 6, 0, 6) };
+        var scb = new StackPanel { Margin = new Thickness(4) }; schedBox.Content = scb;
+        sb.Children.Add(schedBox);
+
+        var zoneOptions = project.Zones.Select(z => (z.Id, z.Name)).ToList();
+        var actOptions = new[]
+        {
+            ("work", "Работа (work)"), ("sleep", "Сон (sleep)"), ("shop", "Торговля (shop)"),
+            ("rest", "Отдых (rest)"), ("patrol", "Патруль (patrol)"), ("wander", "Прогулка (wander)"),
+            ("socialize", "Общение (socialize)"), ("eat", "Приём пищи (eat)")
+        };
+
+        void RenderSchedule()
+        {
+            scb.Children.Clear();
+            for (var i = 0; i < scheduleEntries.Count; i++)
+            {
+                var sIdx = i;
+                var entry = scheduleEntries[i];
+                var card = new Border
+                {
+                    Background = Ui.Panel,
+                    BorderBrush = Ui.Border,
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(4),
+                    Padding = new Thickness(6),
+                    Margin = new Thickness(0, 2, 0, 4)
+                };
+                var cs = new StackPanel(); card.Child = cs;
+
+                var r1 = new WrapPanel { Margin = new Thickness(0, 0, 0, 4) };
+                var startBox = new TextBox { Text = entry.StartHour.ToString(), Width = 35, Margin = new Thickness(2, 0, 4, 0) };
+                var endBox = new TextBox { Text = entry.EndHour.ToString(), Width = 35, Margin = new Thickness(2, 0, 6, 0) };
+                var actCombo = new RefCombo(actOptions, entry.Activity, null);
+                var shopCheck = new CheckBox { Content = "Лавка открыта", IsChecked = entry.ShopOpen ?? false, Foreground = Ui.Text, Margin = new Thickness(6, 0, 6, 0) };
+
+                startBox.TextChanged += (_, _) => { if (long.TryParse(startBox.Text, out var sh)) scheduleEntries[sIdx] = scheduleEntries[sIdx] with { StartHour = sh }; MarkDirty(); };
+                endBox.TextChanged += (_, _) => { if (long.TryParse(endBox.Text, out var eh)) scheduleEntries[sIdx] = scheduleEntries[sIdx] with { EndHour = eh }; MarkDirty(); };
+                actCombo.SelectionChanged += (_, _) => { scheduleEntries[sIdx] = scheduleEntries[sIdx] with { Activity = actCombo.Value ?? "work" }; MarkDirty(); };
+                shopCheck.Click += (_, _) => { scheduleEntries[sIdx] = scheduleEntries[sIdx] with { ShopOpen = shopCheck.IsChecked == true }; MarkDirty(); };
+
+                r1.Children.Add(Ui.Label($"Часы {i + 1}: "));
+                r1.Children.Add(startBox);
+                r1.Children.Add(Ui.Label("➔"));
+                r1.Children.Add(endBox);
+                r1.Children.Add(actCombo);
+                r1.Children.Add(shopCheck);
+                r1.Children.Add(Ui.Button("🗑", () => { scheduleEntries.RemoveAt(sIdx); MarkDirty(); RenderSchedule(); }, "Удалить пункт"));
+                cs.Children.Add(r1);
+
+                var r2 = new WrapPanel();
+                var placeCombo = new RefCombo(placeOptions, entry.TargetPlacementId, "— объект на карте —");
+                var zCombo = new RefCombo(zoneOptions, entry.TargetZoneId, "— зона на карте —");
+                placeCombo.SelectionChanged += (_, _) => { scheduleEntries[sIdx] = scheduleEntries[sIdx] with { TargetPlacementId = placeCombo.Value }; MarkDirty(); };
+                zCombo.SelectionChanged += (_, _) => { scheduleEntries[sIdx] = scheduleEntries[sIdx] with { TargetZoneId = zCombo.Value }; MarkDirty(); };
+
+                r2.Children.Add(Ui.Label("Место: ")); r2.Children.Add(placeCombo);
+                r2.Children.Add(Ui.Label(" Зона: ")); r2.Children.Add(zCombo);
+                cs.Children.Add(r2);
+
+                scb.Children.Add(card);
+            }
+
+            var btnRow = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+            btnRow.Children.Add(Ui.Button("＋ Добавить пункт", () =>
+            {
+                scheduleEntries.Add(new NpcScheduleEntry
+                {
+                    Id = $"s_{scheduleEntries.Count + 1}",
+                    StartHour = 8,
+                    EndHour = 18,
+                    Activity = "work"
+                });
+                MarkDirty();
+                RenderSchedule();
+            }));
+            btnRow.Children.Add(Ui.Button("Шаблон: Житель", () =>
+            {
+                scheduleEntries.Clear();
+                scheduleEntries.Add(new NpcScheduleEntry { Id = "s_work", StartHour = 8, EndHour = 18, Activity = "work", TargetPlacementId = workplace.Value });
+                scheduleEntries.Add(new NpcScheduleEntry { Id = "s_rest", StartHour = 18, EndHour = 22, Activity = "rest" });
+                scheduleEntries.Add(new NpcScheduleEntry { Id = "s_sleep", StartHour = 22, EndHour = 8, Activity = "sleep", TargetPlacementId = homePlace.Value });
+                MarkDirty();
+                RenderSchedule();
+            }));
+            btnRow.Children.Add(Ui.Button("Шаблон: Торговец", () =>
+            {
+                scheduleEntries.Clear();
+                scheduleEntries.Add(new NpcScheduleEntry { Id = "s_shop", StartHour = 8, EndHour = 20, Activity = "shop", TargetPlacementId = workplace.Value, ShopOpen = true });
+                scheduleEntries.Add(new NpcScheduleEntry { Id = "s_sleep", StartHour = 20, EndHour = 8, Activity = "sleep", TargetPlacementId = homePlace.Value, ShopOpen = false });
+                MarkDirty();
+                RenderSchedule();
+            }));
+            scb.Children.Add(btnRow);
+        }
+        RenderSchedule();
+
+        var archBtns = new WrapPanel { Margin = new Thickness(0, 4, 0, 2) };
+        archBtns.Children.Add(Ui.Button("📋 Применить шаблон", () =>
+        {
+            if (archetypeChoice.Value is { } pickedArchId && project.NpcArchetypes.FirstOrDefault(a => a.Id == pickedArchId) is { } pickedArch)
+            {
+                if (pickedArch.Personality is { } p)
+                {
+                    courageSlider.Value = p.Courage; greedSlider.Value = p.Greed; honestySlider.Value = p.Honesty;
+                    sociabilitySlider.Value = p.Sociability; industriousSlider.Value = p.Industriousness;
+                    curiositySlider.Value = p.Curiosity; loyaltySlider.Value = p.Loyalty; suspicionSlider.Value = p.Suspicion;
+                    if (p.PersonalGoal is not null) goalBox.Text = p.PersonalGoal;
+                }
+                if (pickedArch.Capabilities is { } cp)
+                {
+                    canChangeJob.IsChecked = cp.CanChangeJob; canRelocate.IsChecked = cp.CanRelocate;
+                    canFormRel.IsChecked = cp.CanFormRelationships; canSpreadRumors.IsChecked = cp.CanSpreadRumors;
+                    canLie.IsChecked = cp.CanLie; canBreakSched.IsChecked = cp.CanBreakSchedule;
+                    canAbandonRole.IsChecked = cp.CanAbandonRole; isCritical.IsChecked = cp.IsScriptCritical;
+                }
+                if (pickedArch.DefaultSchedule.Count > 0)
+                {
+                    scheduleEntries.Clear();
+                    scheduleEntries.AddRange(pickedArch.DefaultSchedule.Select(s => s with { }));
+                    RenderSchedule();
+                }
+                MarkDirty();
+                Session.Say($"Параметры шаблона «{pickedArch.Name}» применены к персонажу.");
+            }
+        }, "Копирует характер, возможности и расписание из выбранного шаблона."));
+
+        archBtns.Children.Add(Ui.Button("💾 Сохранить как шаблон", () =>
+        {
+            var newArch = ContentAuthoring.NewArchetype(project, c with
+            {
+                Personality = new NpcPersonalityProfile
+                {
+                    Courage = (long)courageSlider.Value, Greed = (long)greedSlider.Value, Honesty = (long)honestySlider.Value,
+                    Sociability = (long)sociabilitySlider.Value, Industriousness = (long)industriousSlider.Value,
+                    Curiosity = (long)curiositySlider.Value, Loyalty = (long)loyaltySlider.Value, Suspicion = (long)suspicionSlider.Value,
+                    PersonalGoal = Optional(goalBox)
+                },
+                Capabilities = new NpcCapabilities
+                {
+                    CanChangeJob = canChangeJob.IsChecked == true, CanRelocate = canRelocate.IsChecked == true,
+                    CanFormRelationships = canFormRel.IsChecked == true, CanSpreadRumors = canSpreadRumors.IsChecked == true,
+                    CanLie = canLie.IsChecked == true, CanBreakSchedule = canBreakSched.IsChecked == true,
+                    CanAbandonRole = canAbandonRole.IsChecked == true, IsScriptCritical = isCritical.IsChecked == true
+                },
+                Schedule = [.. scheduleEntries]
+            });
+            Session.Apply([EditorSession.Op("npcArchetype.upsert") with { NpcArchetype = newArch }], $"Создан шаблон жителя «{newArch.Name}».");
+        }, "Создаёт новый NpcArchetypeDefinition с текущими настройками."));
+        ap.Children.Add(archBtns);
+
+        var prefJobsBox = Field(sb, "Предпочтительные профессии (через запятую)", string.Join(", ", c.PreferredJobs));
+        var disJobsBox = Field(sb, "Нежелательные профессии (через запятую)", string.Join(", ", c.DislikedJobs));
+        var respawnSecBox = Number(sb, "Время возрождения моба, сек", c.RespawnSeconds ?? 90);
+
         CharacterDefinition Read() => c with
         {
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
@@ -317,7 +532,26 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
             SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue),
             SocialRole = socialRole.Value, AutonomyMode = autonomy.Value, MortalityPolicy = mortality.Value,
             SettlementId = settlement.Value, WorkplacePlacementId = workplace.Value, HomePlacementId = homePlace.Value,
-            DialogueIds = dlgRefs()
+            DialogueIds = dlgRefs(),
+            ArchetypeId = archetypeChoice.Value,
+            Personality = new NpcPersonalityProfile
+            {
+                Courage = (long)courageSlider.Value, Greed = (long)greedSlider.Value, Honesty = (long)honestySlider.Value,
+                Sociability = (long)sociabilitySlider.Value, Industriousness = (long)industriousSlider.Value,
+                Curiosity = (long)curiositySlider.Value, Loyalty = (long)loyaltySlider.Value, Suspicion = (long)suspicionSlider.Value,
+                PersonalGoal = Optional(goalBox)
+            },
+            Capabilities = new NpcCapabilities
+            {
+                CanChangeJob = canChangeJob.IsChecked == true, CanRelocate = canRelocate.IsChecked == true,
+                CanFormRelationships = canFormRel.IsChecked == true, CanSpreadRumors = canSpreadRumors.IsChecked == true,
+                CanLie = canLie.IsChecked == true, CanBreakSchedule = canBreakSched.IsChecked == true,
+                CanAbandonRole = canAbandonRole.IsChecked == true, IsScriptCritical = isCritical.IsChecked == true
+            },
+            Schedule = [.. scheduleEntries],
+            PreferredJobs = [.. prefJobsBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)],
+            DislikedJobs = [.. disJobsBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)],
+            RespawnSeconds = double.TryParse(respawnSecBox.Text, out var rSec) ? rSec : c.RespawnSeconds
         };
         return (f, Read);
     }

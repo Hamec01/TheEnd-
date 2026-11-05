@@ -39,6 +39,13 @@ public sealed partial class GameWorld
     public long WorldHour => ((Tick + hourOffsetTicks) / TicksPerHour % 24 + 24) % 24;
     public long WorldDay => 1 + Math.Max(0, (Tick + hourOffsetTicks) / (24 * TicksPerHour));
 
+    public IReadOnlyList<RelationshipEdge> Relationships => relationships;
+    public IReadOnlyDictionary<string, SpawnLedgerEntry> SpawnLedgers => spawnLedgers;
+    public IReadOnlyDictionary<string, SettlementRuntimeState> SettlementStates => settlements;
+    public IReadOnlyDictionary<string, NpcSocialState> NpcStates => npcStates;
+    public IReadOnlyList<NpcBeliefState> NpcBeliefs => npcBeliefs;
+    public IReadOnlyList<NpcMemoryFact> NpcMemories => npcMemories;
+
     // ---------- Initialization ----------
     private void InitializeP3Systems()
     {

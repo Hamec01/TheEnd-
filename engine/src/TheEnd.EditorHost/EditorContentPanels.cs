@@ -17,6 +17,7 @@ public sealed class RefCombo : ComboBox
         MinWidth = 150; Margin = new Thickness(0, 2, 0, 2);
     }
     public string? Value => SelectedIndex >= 0 && options[SelectedIndex].Id.Length > 0 ? options[SelectedIndex].Id : null;
+    public void Select(string? id) => SelectedIndex = Math.Max(0, options.FindIndex(o => o.Id == (id ?? "")));
 }
 
 /// <summary>Zones: list, creation tools and every zone property from the old Zone Editor plus P2 passability layers and priority.</summary>
@@ -566,58 +567,11 @@ public sealed class DialoguesPanel : ContentControl
     }
 }
 
-/// <summary>P3-006 & P3-015 Native Settlements, Vacancies & Spawn Sources Editor panel.</summary>
+/// <summary>P3-006 & P3-015 Native Settlements, Vacancies, Spawn Sources & Social Simulation panel.</summary>
 public sealed class SettlementsAndSpawnsPanel : ContentControl
 {
-    private readonly EditorSession session;
-    public SettlementsAndSpawnsPanel(EditorSession session)
+    public SettlementsAndSpawnsPanel(EditorSession session, NativeViewport viewport)
     {
-        this.session = session;
-        session.ProjectChanged += Build;
-        Build();
-    }
-
-    private void Build()
-    {
-        var stack = new StackPanel(); Content = Ui.Scroll(stack);
-        stack.Children.Add(Ui.Title("Поселения и точки спавна (P3)"));
-        if (session.Project is not { } p) return;
-
-        var stBox = new GroupBox { Header = $"Поселения и вакансии · {p.Settlements.Count}", Margin = new Thickness(0, 4, 0, 6) };
-        var sts = new StackPanel(); stBox.Content = sts;
-        foreach (var st in p.Settlements)
-        {
-            var cur = st;
-            sts.Children.Add(Ui.Row(
-                Ui.Label($"{cur.Name} (зона: {cur.ZoneId ?? "—"}, вакансий: {cur.Vacancies.Count})"),
-                Ui.Button("＋ Вакансия", () =>
-                {
-                    var v = new SettlementVacancyDefinition { Id = $"vac_{cur.Vacancies.Count + 1}", Role = "blacksmith", AllowSpawnReplacement = true };
-                    session.Apply([EditorSession.Op("settlement.upsert") with { Settlement = cur with { Vacancies = [.. cur.Vacancies, v] } }], "Вакансия добавлена.");
-                }),
-                Ui.Button("Удалить", () => session.Apply([EditorSession.Op("settlement.remove") with { DefinitionId = cur.Id }], "Поселение удалено."))));
-        }
-        sts.Children.Add(Ui.Button("＋ Новое поселение", () =>
-        {
-            var st = ContentAuthoring.NewSettlement(p);
-            session.Apply([EditorSession.Op("settlement.upsert") with { Settlement = st }], $"Создано поселение «{st.Name}».");
-        }));
-        stack.Children.Add(stBox);
-
-        var spBox = new GroupBox { Header = $"Источники спавна (Spawn Point / Zone / Lair) · {p.SpawnSources.Count}" };
-        var sps = new StackPanel(); spBox.Content = sps;
-        foreach (var sp in p.SpawnSources)
-        {
-            var cur = sp;
-            sps.Children.Add(Ui.Row(
-                Ui.Label($"{cur.Name} [{cur.Kind}] ({cur.X:0},{cur.Z:0} r={cur.Radius:0}) · макс. живых: {cur.MaxAlive} · {cur.RespawnPolicy}"),
-                Ui.Button("Удалить", () => session.Apply([EditorSession.Op("spawnSource.remove") with { DefinitionId = cur.Id }], "Источник спавна удалён."))));
-        }
-        sps.Children.Add(Ui.Button("＋ Новый источник спавна", () =>
-        {
-            var sp = ContentAuthoring.NewSpawnSource(p);
-            session.Apply([EditorSession.Op("spawnSource.upsert") with { SpawnSource = sp }], $"Создан источник спавна «{sp.Name}».");
-        }));
-        stack.Children.Add(spBox);
+        Content = new SocialEditorPanel(session, viewport);
     }
 }

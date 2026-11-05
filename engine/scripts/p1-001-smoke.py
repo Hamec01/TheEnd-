@@ -981,6 +981,22 @@ elif phase == 'reopen':
             'панель открыта, граф и предпросмотр доступны',
             f'панель {opened}, граф {graph_mode}, превью {preview_mode}, возврат {back_to_graph}, диалогов {dlgs_count}',
             'ok' if opened and preview_mode and back_to_graph and dlgs_count > 0 else 'defect')
+
+    @scenario('S206', 'P3-015: редакторы NPC, поселений и спавна')
+    def _():
+        call('POST', '/api/host/panel?id=characters')
+        char_opened = wait_until(lambda: press('Новый персонаж', 'exists') == 'true', 10, .5)
+        call('POST', '/api/host/panel?id=social')
+        social_opened = wait_until(lambda: press('Spawn Point', 'exists') == 'true' or press('Новое поселение', 'exists') == 'true', 10, .5)
+        current_doc = doc()
+        settlements = current_doc.get('settlements', [])
+        spawners = current_doc.get('spawnSources', [])
+        archetypes = current_doc.get('npcArchetypes', [])
+        row('S206', 'P3-015: редакторы NPC, поселений и спавна',
+            'открытие панели персонажей и панели поселений/спавна',
+            'панели открываются, элементы управления доступны в интерфейсе',
+            f'персонажи {char_opened}, поселения/спавн {social_opened}, поселений {len(settlements)}, спавнеров {len(spawners)}, архетипов {len(archetypes)}',
+            'ok' if char_opened and social_opened else 'defect')
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()

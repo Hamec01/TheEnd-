@@ -71,7 +71,7 @@ public sealed class EditorShell : Window
         Register("project", "Проект", new ProjectPanel(session));
         Register("characters", "Персонажи", new CharactersPanel(session));
         Register("dialogues", "Диалоги", new DialoguesPanel(session));
-        Register("social", "Поселения и спавн", new SettlementsAndSpawnsPanel(session));
+        Register("social", "Поселения и спавн", new SettlementsAndSpawnsPanel(session, Viewport));
         Register("items", "Предметы", new ItemsPanel(session));
         Register("quests", "Квесты", new QuestsPanel(session));
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
@@ -96,6 +96,8 @@ public sealed class EditorShell : Window
         session.ProjectChanged += RefreshMap;
         session.ProjectChanged += () => Viewport.SetZones(session.Project?.Zones ?? []);
         session.ZoneSelectionChanged += () => Viewport.SelectZone(session.SelectedZoneId);
+        session.ProjectChanged += () => Viewport.SetSpawnSources(session.Project?.SpawnSources ?? []);
+        session.SpawnSourceSelectionChanged += () => Viewport.SelectSpawnSource(session.SelectedSpawnSourceId);
         session.FocusRequested += FocusTarget;
         Viewport.Selection = session.Selection;
         Viewport.GroupOf = session.GroupOf;
@@ -378,6 +380,12 @@ public sealed class EditorShell : Window
             Viewport.SelectZone(zone.Id); Viewport.FocusPoint(cx, cz, size); return;
         }
         if (type == "enterZone") { session.SelectZone(id, focus: true); return; }
+        if (type == "spawnSource" && p.SpawnSources.FirstOrDefault(s => s.Id == id) is { } sp)
+        {
+            Viewport.SelectSpawnSource(sp.Id);
+            Viewport.FocusPoint(sp.X, sp.Z, Math.Max(2, sp.Radius * 2));
+            return;
+        }
         // Characters and arenas are on the map through the placement that links them.
         var placement = type == "inspect" ? p.Placements.FirstOrDefault(x => x.Id == id)
             : p.Placements.FirstOrDefault(x => (x.Overrides?.Links?.DefinitionId ?? p.Prefabs.FirstOrDefault(f => f.Id == x.PrefabId)?.Components.Links?.DefinitionId) == id);
@@ -562,6 +570,16 @@ public sealed class EditorShell : Window
                 X = Math.Round(centre.X, 3), Z = Math.Round(centre.Y, 3), Width = shape == "rect" ? Math.Round(width, 3) : null, Depth = shape == "rect" ? Math.Round(depth, 3) : null,
                 Radius = shape == "circle" ? Math.Round(radius, 3) : null, Points = points.Select(x => new WorldPoint { X = Math.Round(x.X, 3), Z = Math.Round(x.Y, 3) }).ToList() };
             if (session.Apply([EditorSession.Op("zone.upsert") with { Zone = zone }], $"Создана «{zone.Name}». Настройте её в панели «Зоны».")) { session.SelectZone(zone.Id); Show("zones"); }
+        };
+        Viewport.SpawnSourceSelected += id => { session.SelectSpawnSource(id); if (id.Length > 0) Show("social"); };
+        Viewport.SpawnSourceEdited += sp => session.Apply([EditorSession.Op("spawnSource.upsert") with { SpawnSource = sp }], $"Источник спавна «{sp.Name}» изменён.");
+        Viewport.SpawnSourceCreated += sp =>
+        {
+            if (session.Apply([EditorSession.Op("spawnSource.upsert") with { SpawnSource = sp }], $"Создан источник спавна «{sp.Name}»."))
+            {
+                session.SelectSpawnSource(sp.Id);
+                Show("social");
+            }
         };
         Viewport.KeyPressed += (key, ctrl, shift) =>
         {

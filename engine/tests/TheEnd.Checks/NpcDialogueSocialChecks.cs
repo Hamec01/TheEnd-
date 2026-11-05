@@ -17,6 +17,7 @@ internal static class NpcDialogueSocialChecks
         CheckStoryMortalityProtectionAndConflicts(check);
         CheckScenarioE_SpawnSourcesAndLairDestruction(check);
         CheckScenarioF_SimulationTiersScaleSaveAndLegacyImport(check, reject);
+        CheckNpcSettlementAndSpawnAuthoring(check, reject);
     }
 
     private static WorldPlacement Place(string id, string kind, double x, double z, string? name = null, string? defId = null) => new()
@@ -1002,5 +1003,148 @@ internal static class NpcDialogueSocialChecks
         check(report.Fields.Any(f => f.Status == "skipped_by_design" && f.FieldName == "actionType")
             && report.Diagnostics.Warnings.Any(w => w.Code == "dialogue.action.pending"),
             "P3 MIG-01: LegacyNpcDialogueImporter classifies future-phase action open_mine as skipped_by_design with diagnostic warning");
+    }
+
+    private static void CheckNpcSettlementAndSpawnAuthoring(Action<bool, string> check, Action<Action, string> reject)
+    {
+        var baseDoc = BaseWorld();
+
+        // 1. NewArchetype authoring and defaults
+        var arch = ContentAuthoring.NewArchetype(baseDoc);
+        check(!string.IsNullOrEmpty(arch.Id) && arch.Personality != null && arch.Capabilities != null && arch.DefaultSchedule.Count == 3,
+            "P3-015 ARCH-01: ContentAuthoring.NewArchetype produces valid archetype with default personality, capabilities, and schedule");
+
+        // 2. Character personality, capabilities, schedule authoring
+        var customChar = new CharacterDefinition
+        {
+            Id = "npc_artisan",
+            Name = "Мастер Данила",
+            Role = "neutral",
+            SocialRole = "blacksmith",
+            MaxHp = 80,
+            Armor = 2,
+            MoveSpeed = 3.5,
+            AggroRadius = 0,
+            RewardGold = 10,
+            RewardXp = 20,
+            Attack = GameWorld.DefaultHero.Attack,
+            Personality = new NpcPersonalityProfile
+            {
+                Courage = 70, Greed = 25, Honesty = 85, Sociability = 55,
+                Industriousness = 90, Curiosity = 40, Loyalty = 80, Suspicion = 20,
+                PersonalGoal = "Выковать лучший клинок"
+            },
+            Capabilities = new NpcCapabilities
+            {
+                CanChangeJob = true, CanRelocate = false, CanFormRelationships = true,
+                CanSpreadRumors = true, CanLie = false, CanBreakSchedule = false,
+                CanAbandonRole = false, IsScriptCritical = true
+            },
+            Schedule =
+            [
+                new NpcScheduleEntry { Id = "s_danila_work", StartHour = 7, EndHour = 19, Activity = "work", TargetPlacementId = "forge_placement" },
+                new NpcScheduleEntry { Id = "s_danila_sleep", StartHour = 19, EndHour = 7, Activity = "sleep", TargetPlacementId = "house_placement" }
+            ],
+            PreferredJobs = ["blacksmith", "miner"],
+            DislikedJobs = ["innkeeper"]
+        };
+
+        var derivedArch = ContentAuthoring.NewArchetype(baseDoc, customChar);
+        check(derivedArch.Personality?.Industriousness == 90 && derivedArch.Capabilities?.IsScriptCritical == true && derivedArch.DefaultSchedule.Count == 2,
+            "P3-015 ARCH-02: ContentAuthoring.NewArchetype derives template properties from existing character definition");
+
+        // 3. Settlement authoring with vacancies
+        var settlement = ContentAuthoring.NewSettlement(baseDoc) with
+        {
+            Name = "Кузнечный Посад",
+            Vacancies =
+            [
+                new SettlementVacancyDefinition
+                {
+                    Id = "vac_smith",
+                    Role = "blacksmith",
+                    HolderCharacterId = "npc_artisan",
+                    WorkplacePlacementId = "forge_placement",
+                    Wage = 25,
+                    Priority = 1,
+                    AllowSpawnReplacement = true
+                },
+                new SettlementVacancyDefinition
+                {
+                    Id = "vac_apprentice",
+                    Role = "miner",
+                    HolderCharacterId = null,
+                    Wage = 10,
+                    Priority = 2,
+                    AllowSpawnReplacement = true
+                }
+            ]
+        };
+
+        // 4. Spawn source authoring (Point and Zone with archetype entries)
+        var spPoint = ContentAuthoring.NewSpawnSource(baseDoc) with
+        {
+            Id = "sp_guard_point",
+            Name = "Пост стражи",
+            Kind = "point",
+            X = 25,
+            Z = 25,
+            Radius = 1.0,
+            MaxAlive = 1,
+            CooldownSeconds = 30,
+            RespawnPolicy = "timed_respawn",
+            Entries = [new SpawnSourceEntry { Id = "ep1", ArchetypeId = derivedArch.Id, Weight = 1.0 }]
+        };
+        var spZone = ContentAuthoring.NewSpawnSource(baseDoc) with
+        {
+            Id = "sp_wolf_zone",
+            Name = "Волчья поляна",
+            Kind = "zone",
+            X = 50,
+            Z = 50,
+            Radius = 10.0,
+            MaxAlive = 4,
+            CooldownSeconds = 45,
+            RespawnPolicy = "timed_respawn",
+            Entries = [new SpawnSourceEntry { Id = "e1", ArchetypeId = derivedArch.Id, Weight = 1.0 }]
+        };
+
+        var docWithSocial = baseDoc with
+        {
+            Placements =
+            [
+                Place("place_spawn", "spawn", 20, 20),
+                Place("forge_placement", "object", 22, 20, "Кузня"),
+                Place("house_placement", "object", 24, 20, "Дом Данилы"),
+                Place("npc_danila_placed", "npc", 22, 20, "Мастер Данила", "npc_artisan")
+            ],
+            Characters = [.. baseDoc.Characters, customChar],
+            NpcArchetypes = [derivedArch],
+            Settlements = [settlement],
+            SpawnSources = [spPoint, spZone]
+        };
+
+        var diag = GameplayRules.Diagnose(docWithSocial);
+        check(diag.Errors.Count == 0, "P3-015 AUTH-01: valid authored character, settlement vacancies and spawn sources pass Diagnose with 0 errors");
+
+        // 5. Spawn ledger LastStatusReason checks
+        var world = new GameWorld(docWithSocial, seed: 101);
+        var ledgers = world.SpawnLedgers;
+        check(ledgers.ContainsKey("sp_guard_point") && ledgers.ContainsKey("sp_wolf_zone"),
+            "P3-015 LEDGER-01: GameWorld registers spawn ledgers for all authored spawn sources");
+        check(ledgers["sp_guard_point"].LastStatusReason is "ready" or "active",
+            "P3-015 LEDGER-02: spawner ledger accurately diagnoses readiness / status reason");
+
+        // 6. Isolated 1-day simulation report
+        var report = ContentAuthoring.SimulateOneDay(docWithSocial, days: 1, seed: 42);
+        check(report.StartDay == 1 && report.EndDay == 2 && report.TotalTicks == 24 * GameWorld.TicksPerHour,
+            "P3-015 PREVIEW-01: SimulateOneDay advances isolated GameWorld exactly 24 hours (21600 ticks)");
+        check(report.Settlements.Count == 1 && report.Settlements[0].TotalVacancies == 2 && report.Settlements[0].FilledVacancies == 1,
+            "P3-015 PREVIEW-02: SimulateOneDay correctly reports settlement vacancies status (1 filled, 1 open)");
+        check(report.Npcs.Any(n => n.NpcId == "npc_artisan" && n.Wellbeing > 0),
+            "P3-015 PREVIEW-03: SimulateOneDay tracks Danila's social needs and wellbeing across 24 hours");
+        // Verify base document was untouched (isolation)
+        check(docWithSocial.Settlements[0].Vacancies.Count == 2 && docWithSocial.Characters.Count == 2,
+            "P3-015 PREVIEW-04: SimulateOneDay preserves authoring ProjectDocument immutability without side-effects");
     }
 }

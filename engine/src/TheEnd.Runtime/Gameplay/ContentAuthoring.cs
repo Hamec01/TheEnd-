@@ -86,6 +86,37 @@ public static class ContentAuthoring
         Vacancies = []
     };
 
+    public static NpcArchetypeDefinition NewArchetype(ProjectDocument p, CharacterDefinition? source = null) => new()
+    {
+        Id = NewId(p, "archetype"),
+        Name = source is not null ? $"Шаблон: {source.Name}" : FreeName(p.NpcArchetypes.Select(a => a.Name), "Новый шаблон жителя"),
+        Role = source?.Role ?? "neutral",
+        AutonomyMode = source?.AutonomyMode ?? "autonomous",
+        MortalityPolicy = source?.MortalityPolicy ?? "permanent_death",
+        RespawnSeconds = source?.RespawnSeconds,
+        BaseCharacterId = source?.Id,
+        PreferredJobs = source?.PreferredJobs != null ? [.. source.PreferredJobs] : [],
+        DislikedJobs = source?.DislikedJobs != null ? [.. source.DislikedJobs] : [],
+        Personality = source?.Personality ?? new NpcPersonalityProfile
+        {
+            Courage = 50, Greed = 30, Honesty = 70, Sociability = 60,
+            Industriousness = 65, Curiosity = 45, Loyalty = 60, Suspicion = 30,
+            PersonalGoal = "Мирная жизнь в поселении"
+        },
+        Capabilities = source?.Capabilities ?? new NpcCapabilities
+        {
+            CanChangeJob = true, CanRelocate = true, CanFormRelationships = true,
+            CanSpreadRumors = true, CanLie = false, CanBreakSchedule = false,
+            CanAbandonRole = false, IsScriptCritical = false
+        },
+        DefaultSchedule = source?.Schedule != null && source.Schedule.Count > 0 ? [.. source.Schedule.Select(s => s with { })] :
+        [
+            new NpcScheduleEntry { Id = "s_work", StartHour = 8, EndHour = 18, Activity = "work" },
+            new NpcScheduleEntry { Id = "s_rest", StartHour = 18, EndHour = 22, Activity = "rest" },
+            new NpcScheduleEntry { Id = "s_sleep", StartHour = 22, EndHour = 8, Activity = "sleep" }
+        ]
+    };
+
     public static SpawnSourceDefinition NewSpawnSource(ProjectDocument p) => new()
     {
         Id = NewId(p, "spawner"),
@@ -121,4 +152,175 @@ public static class ContentAuthoring
     /// <summary>Copies of a character on the map: they all share its definition and look.</summary>
     public static int PlacedCount(ProjectDocument p, string characterId) =>
         p.Placements.Count(x => x.Kind == "npc" && (x.Overrides?.Links?.DefinitionId ?? p.Prefabs.SingleOrDefault(f => f.Id == x.PrefabId)?.Components.Links?.DefinitionId) == characterId);
+
+    /// <summary>P3 isolated 1-day demographic & social simulation: advances a sandbox copy of GameWorld without touching the authoring document.</summary>
+    public static DaySimulationReport SimulateOneDay(ProjectDocument project, int days = 1, ulong seed = 42)
+    {
+        var world = new GameWorld(project, seed: seed);
+        var startDay = world.WorldDay;
+        var startHour = world.WorldHour;
+        var events = new List<string>();
+
+        var ticksToRun = days * 24 * GameWorld.TicksPerHour;
+        for (var i = 0; i < ticksToRun; i++)
+        {
+            world.Step();
+        }
+
+        var state = world.State();
+        foreach (var log in state.Log)
+        {
+            events.Add($"[Т={log.Tick}] {log.Text}");
+        }
+
+        var settlements = state.Settlements.Select(s => new SettlementSimulationSummary
+        {
+            SettlementId = s.SettlementId,
+            Name = s.Name,
+            TotalVacancies = s.Vacancies.Count,
+            FilledVacancies = s.Vacancies.Count(v => !string.IsNullOrEmpty(v.HolderCharacterId)),
+            OpenVacancies = s.OpenVacancyIds.Count,
+            NeededRole = s.NeededRole,
+            Prosperity = s.Prosperity,
+            FoodSupply = s.FoodSupply,
+            DefenseLevel = s.DefenseLevel,
+            Morale = s.Morale
+        }).ToList();
+
+        var npcs = state.NpcSocialStates.Select(n => new NpcSimulationSummary
+        {
+            NpcId = n.NpcId,
+            Name = n.Name,
+            CurrentRole = n.CurrentRole,
+            AssignedJobId = n.AssignedJobId,
+            Activity = n.CurrentActivity,
+            CurrentGoal = n.CurrentGoal,
+            Hunger = n.Needs.Hunger,
+            Fatigue = n.Needs.Fatigue,
+            Social = n.Needs.Social,
+            Safety = n.Needs.Safety,
+            JobSatisfaction = n.Needs.JobSatisfaction,
+            Stress = n.Needs.Stress,
+            Wellbeing = n.Needs.Wellbeing
+        }).ToList();
+
+        var relationships = state.Relationships.Select(r => new RelationshipSimulationSummary
+        {
+            FromNpcId = r.FromNpcId,
+            ToNpcId = r.ToNpcId,
+            Kind = r.Kind,
+            Trust = r.Trust ?? 0,
+            Affection = r.Affection ?? 0,
+            Respect = r.Respect ?? 0,
+            Resentment = r.Resentment ?? 0,
+            Fear = r.Fear ?? 0,
+            Familiarity = r.Familiarity ?? 0
+        }).ToList();
+
+        var spawners = project.SpawnSources.Select(sp =>
+        {
+            var ledger = state.SpawnLedgers.FirstOrDefault(l => l.SourceId == sp.Id);
+            return new SpawnLedgerSummary
+            {
+                SpawnerId = sp.Id,
+                Name = sp.Name,
+                Kind = sp.Kind,
+                Enabled = ledger?.Enabled ?? (sp.Enabled ?? true),
+                ActiveCount = ledger?.ActiveActorIds.Count ?? 0,
+                MaxAlive = sp.MaxAlive,
+                TotalSpawned = ledger?.TotalSpawned ?? 0,
+                TotalDeaths = ledger?.TotalDeaths ?? 0,
+                LastStatusReason = ledger?.LastStatusReason ?? "unknown"
+            };
+        }).ToList();
+
+        var rumors = state.NpcBeliefs.Select(b => $"{b.NpcId}: «{b.FactId}» = {b.BelievedValue} ({b.Confidence}%, {b.Channel})").ToList();
+
+        return new DaySimulationReport
+        {
+            StartDay = startDay,
+            StartHour = startHour,
+            EndDay = world.WorldDay,
+            EndHour = world.WorldHour,
+            TotalTicks = ticksToRun,
+            Events = events,
+            Settlements = settlements,
+            Npcs = npcs,
+            Relationships = relationships,
+            Spawners = spawners,
+            RumorsKnown = rumors
+        };
+    }
+}
+
+public sealed record SettlementSimulationSummary
+{
+    public required string SettlementId { get; init; }
+    public required string Name { get; init; }
+    public required int TotalVacancies { get; init; }
+    public required int FilledVacancies { get; init; }
+    public required int OpenVacancies { get; init; }
+    public string? NeededRole { get; init; }
+    public required double Prosperity { get; init; }
+    public required double FoodSupply { get; init; }
+    public required double DefenseLevel { get; init; }
+    public required double Morale { get; init; }
+}
+
+public sealed record NpcSimulationSummary
+{
+    public required string NpcId { get; init; }
+    public required string Name { get; init; }
+    public required string CurrentRole { get; init; }
+    public string? AssignedJobId { get; init; }
+    public required string Activity { get; init; }
+    public required string CurrentGoal { get; init; }
+    public required double Hunger { get; init; }
+    public required double Fatigue { get; init; }
+    public required double Social { get; init; }
+    public required double Safety { get; init; }
+    public required double JobSatisfaction { get; init; }
+    public required double Stress { get; init; }
+    public required double Wellbeing { get; init; }
+}
+
+public sealed record RelationshipSimulationSummary
+{
+    public required string FromNpcId { get; init; }
+    public required string ToNpcId { get; init; }
+    public required string Kind { get; init; }
+    public long Trust { get; init; }
+    public long Affection { get; init; }
+    public long Respect { get; init; }
+    public long Resentment { get; init; }
+    public long Fear { get; init; }
+    public long Familiarity { get; init; }
+}
+
+public sealed record SpawnLedgerSummary
+{
+    public required string SpawnerId { get; init; }
+    public required string Name { get; init; }
+    public required string Kind { get; init; }
+    public required bool Enabled { get; init; }
+    public required int ActiveCount { get; init; }
+    public required long MaxAlive { get; init; }
+    public required long TotalSpawned { get; init; }
+    public required long TotalDeaths { get; init; }
+    public required string LastStatusReason { get; init; }
+}
+
+public sealed record DaySimulationReport
+{
+    public required long StartDay { get; init; }
+    public required long StartHour { get; init; }
+    public required long EndDay { get; init; }
+    public required long EndHour { get; init; }
+    public required long TotalTicks { get; init; }
+    public required List<string> Events { get; init; }
+    public required List<SettlementSimulationSummary> Settlements { get; init; }
+    public required List<NpcSimulationSummary> Npcs { get; init; }
+    public required List<RelationshipSimulationSummary> Relationships { get; init; }
+    public required List<SpawnLedgerSummary> Spawners { get; init; }
+    public required List<string> RumorsKnown { get; init; }
 }

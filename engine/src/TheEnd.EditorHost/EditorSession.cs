@@ -189,6 +189,8 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public void Select(string? id) { if (string.IsNullOrEmpty(id)) Selection.Clear(); else Selection.Replace([id], id); }
 
     public string? SelectedZoneId { get; private set; }
+    public string? SelectedSpawnSourceId { get; private set; }
+    public event Action? SpawnSourceSelectionChanged;
     public event Action? ZoneSelectionChanged;
     /// <summary>Ask the map to show something: ("zone" | objective type, id).</summary>
     public event Action<string, string>? FocusRequested;
@@ -197,6 +199,12 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         id = string.IsNullOrEmpty(id) ? null : id;
         if (SelectedZoneId != id) { SelectedZoneId = id; ZoneSelectionChanged?.Invoke(); }
         if (focus && id is not null) FocusRequested?.Invoke("zone", id);
+    }
+    public void SelectSpawnSource(string? id, bool focus = false)
+    {
+        id = string.IsNullOrEmpty(id) ? null : id;
+        if (SelectedSpawnSourceId != id) { SelectedSpawnSourceId = id; SpawnSourceSelectionChanged?.Invoke(); }
+        if (focus && id is not null) FocusRequested?.Invoke("spawnSource", id);
     }
     public void FocusTarget(string type, string id) => FocusRequested?.Invoke(type, id);
 

@@ -312,6 +312,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 DrawSnapGrid(rect.Right, rect.Bottom);
                 DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                DrawSpawnSources((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawColliders((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawBrush((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 batch.End();
@@ -717,6 +718,11 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         {
             var camera = Camera(zoneRect.Right, zoneRect.Bottom);
             if (ZoneInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)))) { handled = true; return IntPtr.Zero; }
+        }
+        if ((spawnMode || spawnTool != "select") && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0204 && drag is null && GetClientRect(hwnd, out var spawnRect))
+        {
+            var camera = Camera(spawnRect.Right, spawnRect.Bottom);
+            if (SpawnSourceInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)))) { handled = true; return IntPtr.Zero; }
         }
         if (colliderMode && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 && GetClientRect(hwnd, out var colliderRect))
         {
