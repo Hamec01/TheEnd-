@@ -64,7 +64,10 @@ public sealed partial class NativeViewport
         var start = lastEvent is null ? log.Count : log.FindLastIndex(e => e == lastEvent) + 1;
         for (var i = start; i < log.Count; i++) if (log[i].Kind != "hit") PlayEvent?.Invoke(log[i].Kind, log[i].Text);
         if (log.Count > 0) lastEvent = log[^1];
+        if (play is { } attachment) PlayState?.Invoke(world, attachment.Project);
     }
+    /// <summary>Every frame's state of the game, for what must be answered on the whole window (conversation, event, quest offer).</summary>
+    public event Action<GameWorldState, ProjectDocument>? PlayState;
 
     private Matrix PlayCamera(int width, int height, ActorState hero)
     {
@@ -455,7 +458,21 @@ public sealed partial class NativeViewport
             if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
             if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
             if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
-            if (key == 0x1B) { if (aimingSlot is null) PlayExitRequested?.Invoke(); else aimingSlot = null; return true; } // Esc
+            if (key == 0x1B)   // Esc: first closes a conversation or event, only then leaves the game
+            {
+                if (aimingSlot is not null) aimingSlot = null;
+                else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
+                else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });
+                else PlayExitRequested?.Invoke();
+                return true;
+            }
+            if (key is >= 0x31 and <= 0x39 && (world.ActiveDialogue is not null || world.ActiveInteraction is not null))   // 1..9 choose the answer
+            {
+                var index = key - 0x31;
+                if (world.ActiveDialogue is { } dlg && index < dlg.Choices.Count && dlg.Choices[index].Available) Send(new() { Type = "chooseDialogue", DialogueId = dlg.DialogueId, ChoiceId = dlg.Choices[index].Id });
+                else if (world.ActiveInteraction is { } inter && index < inter.Choices.Count && inter.Choices[index].Available) Send(new() { Type = "chooseInteraction", InteractionId = inter.InteractionId, ChoiceId = inter.Choices[index].Id });
+                return true;
+            }
             if (key == 0x09) { PlayPanelRequested?.Invoke(); return true; }             // Tab
             return false;
         }

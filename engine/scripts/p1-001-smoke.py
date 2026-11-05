@@ -902,6 +902,69 @@ elif phase == 'reopen':
         row('S32', 'Мир после игры', 'игрок ходил, игра остановлена', 'проект как до игры', 'изменился' if changed_now else 'без изменений', 'defect' if changed_now else 'ok')
         shot('after-play')
         state['document'] = doc()
+
+    @scenario('S200', 'P3-006: разговор на полном экране')
+    def _():
+        d = doc()
+        spawn = next((p for p in d.get('placements', []) if p.get('kind') == 'spawn'), None)
+        if spawn is None:
+            first = d['placements'][0] if d.get('placements') else {'spaceId': 'world-main', 'assetId': 'art-cube-gray'}
+            spawn = {'id': 'spawn-1', 'x': 50.0, 'z': 50.0, 'width': 1.0, 'height': 2.0, 'rotation': 0, 'spaceId': first.get('spaceId', 'world-main'), 'assetId': first.get('assetId', 'art-cube-gray')}
+        talker = {'id': 'talker', 'name': 'Хранитель', 'role': 'neutral', 'maxHp': 50, 'armor': 0, 'moveSpeed': 3, 'aggroRadius': 0, 'rewardGold': 0, 'rewardXp': 0,
+                  'attack': {'damage': 5, 'range': 1.3, 'arcDegrees': 90, 'windupMs': 250, 'activeMs': 120, 'recoveryMs': 350}, 'dialogueIds': ['talk_main']}
+        dialogue = {'id': 'talk_main', 'name': 'Разговор с хранителем', 'npcCharacterId': 'talker', 'startNodeId': 'start', 'nodes': [
+            {'id': 'start', 'speaker': 'npc', 'text': 'Приветствую, путник! Чем могу помочь?', 'choices': [
+                {'id': 'c_work', 'text': 'Есть для меня работа?', 'actionType': 'offer_quest', 'actionTargetId': 'talk_quest'},
+                {'id': 'c_vip', 'text': 'Особый товар', 'nextNodeId': 'vip', 'showWhenUnavailable': True, 'lockedReason': 'Нужна дружба',
+                 'conditions': [{'type': 'npcRelationshipMin', 'targetId': 'talker', 'expectedValue': 'trust', 'value': 30}]},
+                {'id': 'c_bye', 'text': 'До встречи', 'actionType': 'close'}]},
+            {'id': 'vip', 'speaker': 'npc', 'text': 'Лучшее достаётся друзьям.', 'choices': [{'id': 'c_ok', 'text': 'Ладно', 'actionType': 'close'}]}]}
+        quest = {'id': 'talk_quest', 'name': 'Поручение хранителя', 'giverCharacterId': 'talker', 'offerText': 'Нужна помощь по хозяйству.', 'progressText': 'Жду.', 'completeText': 'Спасибо.',
+                 'startMode': 'offer_and_accept', 'rewardGold': 5, 'rewardXp': 5, 'steps': [{'id': 's1', 'title': 'Найти припасы', 'objectives': [{'id': 'o1', 'type': 'collect', 'targetId': 'item_sample', 'count': 1, 'text': 'Найти припасы'}]}]}
+        placed = {'id': 'talker-placed', 'kind': 'npc', 'name': 'Хранитель', 'x': spawn['x'] + 1.6, 'z': spawn['z'], 'width': 1.0, 'height': 2.0, 'rotation': 0, 'spaceId': spawn.get('spaceId', 'world-main'), 'assetId': spawn.get('assetId', 'art-cube-gray'), 'overrides': {'links': {'definitionId': 'talker'}}}
+        sample_item = {'id': 'item_sample', 'name': 'Припасы', 'kind': 'quest', 'price': 10}
+        reply = edit({'type': 'item.upsert', 'item': sample_item}, {'type': 'character.upsert', 'character': talker}, {'type': 'dialogue.upsert', 'dialogue': dialogue}, {'type': 'quest.upsert', 'quest': quest}, {'type': 'object.place', 'placement': placed})
+        accepted = reply['result']['accepted']
+        if not accepted: row('S200', 'P3-006: подготовка', 'персонаж, диалог, квест и NPC командой', 'принято', reply['result']['diagnostics'], 'defect'); return
+        window.key(view, 0x74)
+        started = wait_until(lambda: press('Сохранить игру', 'enabled') == 'not-found' and call('GET', '/api/host/metrics'), 30, .5)
+        sid = wait_until(lambda: call('GET', '/api/host/play-session').get('sessionId'), 10)
+        try:
+            live = lambda: call('GET', f'/api/foundation/sessions/{sid}')['world']
+            w, h = window.size(view); scale = h / 18
+            def on_screen(x, z):
+                me = live()['actors'][0]; return int(w / 2 + (x - me['x']) * scale), int(h / 2 + (z - me['z']) * scale)
+            def talk():
+                window.click(view, 5, 5); npc = next(a for a in live()['actors'] if a['characterId'] == 'talker')
+                window.right_click(view, *on_screen(npc['x'], npc['z'] - .8))
+                return wait_until(lambda: live().get('activeDialogue') is not None and (press('Завершить разговор', 'exists') == 'true' or press('До встречи', 'exists') == 'true'), 25, .5)
+            def quest_state(): return next((q['status'] for q in live().get('quests', []) if q['questId'] == 'talk_quest'), None)
+            panel_hidden = press('Сохранить игру', 'enabled') == 'not-found'
+            opened = talk()
+            row('S200', 'P3-006: разговор без панели игры', 'ПКМ по NPC на полном экране', 'реплика и ответы на экране, панель игры скрыта (без Tab)', f"окно {opened}, панель скрыта {panel_hidden}, реплика «{(live().get('activeDialogue') or {}).get('text', '')[:30]}»", 'ok' if started and opened and panel_hidden else 'defect')
+            locked = press('Нужна дружба', 'enabled'); forced = press('Особый товар', 'invoke')
+            node = (live().get('activeDialogue') or {}).get('nodeId')
+            row('S201', 'P3-006: заблокированный ответ', 'ответ с условием дружбы', 'виден, с причиной, нажатие не продвигает диалог', f'доступен={locked}, нажатие={forced}, узел={node}', 'ok' if locked == 'false' and node == 'start' else 'defect')
+            press('Есть для меня работа')
+            offered = wait_until(lambda: quest_state() == 'offered' and press('Отклонить', 'exists') == 'true', 15, .5)
+            press('Отклонить'); declined = wait_until(lambda: press('Принять', 'exists') == 'not-found', 15, .5)
+            again = talk() and (press('Есть для меня работа') == 'ok') and wait_until(lambda: press('Принять', 'exists') == 'true', 15, .5)
+            row('S202', 'P3-006: предложение квеста', 'предложено → Отклонить → снова предложено', 'отказ оставляет квест доступным', f'предложено {bool(offered)}, окно закрыто {bool(declined)}, снова предложено {bool(again)}', 'ok' if offered and declined and again else 'defect')
+            press('Принять'); accepted_quest = wait_until(lambda: quest_state() == 'active', 15, .5)
+            row('S203', 'P3-006: принять квест', 'Принять на полном экране', 'квест активен', quest_state(), 'ok' if accepted_quest else 'defect')
+            call('POST', f'/api/foundation/sessions/{sid}/input', {'type': 'interact', 'targetId': 'talker-placed'})
+            opened_again = wait_until(lambda: live().get('activeDialogue') is not None, 15, .5)
+            time.sleep(.5)
+            window.key(view, ESC)
+            closed = wait_until(lambda: live().get('activeDialogue') is None, 10, .5)
+            in_play = call('GET', '/api/host/play-session').get('sessionId') == sid
+            row('S204', 'P3-006: Esc в разговоре', 'Esc при открытом диалоге', 'закрывает разговор, игра идёт', f'открыт {bool(opened_again)}, закрыт {bool(closed)}, игра идёт {in_play}', 'ok' if opened_again and closed and in_play else 'defect')
+        finally:
+            window.key(view, ESC); time.sleep(.5)
+            window.key(view, ESC); time.sleep(.5)
+            try: call('POST', f'/api/foundation/sessions/{sid}/stop', {})
+            except Exception: pass
+            wait_until(lambda: press('Играть (F5)', 'enabled') == 'true', 10)
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()

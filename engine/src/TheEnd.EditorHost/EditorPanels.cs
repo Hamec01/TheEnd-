@@ -749,7 +749,8 @@ public sealed class PlayPanel : ContentControl
                 if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "setWorldHour", WorldHour = hVal });
             }));
         }
-        hud.Children.Add(clockRow);
+        // Time of day is the world's own business; the buttons are a tool for the author checking a schedule (THEEND_DEBUG_CLOCK=1).
+        if (Environment.GetEnvironmentVariable("THEEND_DEBUG_CLOCK") == "1") hud.Children.Add(clockRow);
 
         if (world.ActiveDialogue is { } activeDlg)
         {

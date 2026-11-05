@@ -116,7 +116,22 @@ public sealed class EditorShell : Window
         {
             // The same keys while the keyboard is in the game panel; an open list keeps its own Esc.
             if (!Viewport.Playing || e.OriginalSource is ComboBox or ComboBoxItem) return;
-            if (e.Key == Key.Escape) { playPanel.Stop(); e.Handled = true; }
+            if (e.Key == Key.Escape)
+            {
+                if (conversation?.IsOpen == true && session.PlaySessionId is { } sid)
+                {
+                    try
+                    {
+                        session.Sessions.Input(sid, new PlayerInput { Type = "closeDialogue" });
+                        session.Sessions.Input(sid, new PlayerInput { Type = "closeInteraction" });
+                    }
+                    catch (Exception) { }
+                    e.Handled = true;
+                    return;
+                }
+                playPanel.Stop();
+                e.Handled = true;
+            }
             else if (e.Key == Key.Tab) { TogglePlayPanel(); e.Handled = true; }
         };
         Closed += (_, _) => { external.Stop(); playPanel.Stop(); contentWeb?.Dispose(); Viewport.Dispose(); if (composerProcess is { HasExited: false } started) started.Kill(entireProcessTree: true); };
@@ -325,6 +340,10 @@ public sealed class EditorShell : Window
         Viewport.FocusMap();
     }
 
+    private ConversationOverlay? conversation;
+    private ConversationOverlay Conversation() => conversation ??= new ConversationOverlay(Viewport,
+        input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } },
+        Viewport.FocusMap);
     // A popup, because nothing drawn by WPF can lie over the map's own window.
     private readonly System.Windows.Controls.Primitives.Popup banner = new() { Placement = System.Windows.Controls.Primitives.PlacementMode.Relative, AllowsTransparency = true, IsHitTestVisible = false };
     private readonly TextBlock bannerText = new() { Foreground = Ui.Text, FontSize = 15, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, TextAlignment = TextAlignment.Center };
@@ -497,7 +516,11 @@ public sealed class EditorShell : Window
         // Never from inside the map's frame callback: opening a window there stops the frames.
         Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));
         playPanel.Started += EnterPlayView;
-        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(LeavePlayView);
+        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(() => { conversation?.Reset(); LeavePlayView(); });
+        // Never from inside the map's frame: the state is only handed over, the window is built by the interface thread.
+        Viewport.PlayState += (world, project) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => { if (Viewport.Playing) Conversation().Update(world, project); });
+        Activated += (_, _) => { if (Viewport.Playing) conversation?.Activated(); };
+        Deactivated += (_, _) => { if (!Viewport.Playing) conversation?.Hide(); };
         Viewport.PlayExitRequested += () => Dispatcher.BeginInvoke(playPanel.Stop);
         Viewport.PlayPanelRequested += () => Dispatcher.BeginInvoke(TogglePlayPanel);
         Viewport.BrushStamped += session.PlaceStamps;
