@@ -95,7 +95,10 @@ public sealed partial class GameWorld
     }
 
     // ---------- Conditions, Start Modes, Triggers ----------
-    private bool Condition(QuestCondition c) => c.Type switch
+    private bool Condition(QuestCondition c) => PlainCondition(c) ?? ConditionWithSpeaker(c);
+
+    /// <summary>Conditions that need no speaker; null means the type is answered by ConditionWithSpeaker.</summary>
+    private bool? PlainCondition(QuestCondition c) => c.Type switch
     {
         "questCompleted" => quests.TryGetValue(c.TargetId ?? "", out var s) && s.Status == "completed"
             && (string.IsNullOrEmpty(c.ExpectedValue) || s.OutcomeId == c.ExpectedValue),
@@ -115,7 +118,7 @@ public sealed partial class GameWorld
         "npcDead" => worldFacts.Any(f => f.Kind == "npc_dead" && f.SubjectId == (c.TargetId ?? ""))
             || (actors.Any(a => a.CharacterId == (c.TargetId ?? "")) && actors.Where(a => a.CharacterId == (c.TargetId ?? "")).All(a => !a.Alive)),
         "heroKnowsFact" => heroKnowledge.Any(k => k.FactId == (c.TargetId ?? "")),
-        _ => ConditionWithSpeaker(c)
+        _ => null
     };
 
     private long Have(string itemId) =>
@@ -1069,12 +1072,22 @@ public sealed partial class GameWorld
         QuestEvent("inspect", inter.Id);
     }
 
+    // Allowed by the schema but not implemented yet. GameplayRules warns the author about them.
+    internal static readonly HashSet<string> UnsupportedQuestEffects = new(StringComparer.Ordinal) { "spawn_npc", "despawn_npc", "change_zone_danger", "assign_job", "open_training" };
+    internal static readonly HashSet<string> UnsupportedQuestTriggers = new(StringComparer.Ordinal) { "zoneEnter", "worldEvent", "interaction", "clockTick" };
+    internal const string UnsupportedQuestObjective = "escort";
+
     private void ApplyEffects(IReadOnlyList<QuestEffect> effectsList, string contextId, string subId)
     {
         for (var i = 0; i < effectsList.Count; i++)
         {
             var effect = effectsList[i];
             var receiptKey = $"effect-{contextId}-{subId}-{i}-{effect.Type}-{effect.TargetId}";
+            if (UnsupportedQuestEffects.Contains(effect.Type))
+            {
+                Event("warning", $"Эффект «{effect.Type}» пока не работает и пропущен.");
+                continue;
+            }
 
             switch (effect.Type)
             {

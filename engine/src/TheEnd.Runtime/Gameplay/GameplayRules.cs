@@ -88,6 +88,12 @@ public static class GameplayRules
 
         void CheckCondition(QuestCondition c, string path, string ownerName)
         {
+            if (c.Type is "worldFact" or "notWorldFact" or "heroKnowledge" or "notHeroKnowledge" && string.IsNullOrEmpty(c.TargetId))
+                Error(path, $"«{ownerName}»: условие '{c.Type}' не указывает факт.");
+            if (c.Type is "clockAfterTick" or "clockBeforeTick" && c.Value is null)
+                Error(path, $"«{ownerName}»: условие '{c.Type}' не указывает момент времени.");
+            if (c.Type == "shopIsOpen" && !string.IsNullOrEmpty(c.TargetId) && !characters.ContainsKey(c.TargetId))
+                Error(path, $"«{ownerName}»: условие ссылается на неизвестного торговца.");
             if (c.Type is "questCompleted" or "questNotCompleted" or "questActive" or "questFailed" or "questUnavailable")
             {
                 if (string.IsNullOrEmpty(c.TargetId) || !questIds.Contains(c.TargetId))
@@ -127,6 +133,8 @@ public static class GameplayRules
 
         void CheckEffect(QuestEffect eff, string path, string ownerName)
         {
+            if (GameWorld.UnsupportedQuestEffects.Contains(eff.Type))
+                Warn(path, $"«{ownerName}»: эффект '{eff.Type}' пока не работает: в игре он ничего не сделает.", "quest.effect.unsupported");
             switch (eff.Type)
             {
                 case "grant_item" or "remove_item":
@@ -296,6 +304,8 @@ public static class GameplayRules
                     _ => true
                 };
                 if (badTrigger) Error($"{path}.triggers", $"Квест «{q.Name}»: запуск ссылается на отсутствующую цель «{t.TargetId}».");
+                if (GameWorld.UnsupportedQuestTriggers.Contains(t.Type))
+                    Warn($"{path}.triggers", $"Квест «{q.Name}»: запуск '{t.Type}' пока не работает: так квест не начнётся.", "quest.trigger.unsupported");
             }
             foreach (var c in q.Conditions) CheckCondition(c, $"{path}.conditions", q.Name);
             foreach (var rc in q.RevealConditions) CheckCondition(rc, $"{path}.revealConditions", q.Name);
@@ -316,6 +326,8 @@ public static class GameplayRules
             foreach (var o in q.Objectives.Concat(q.Steps.SelectMany(s => s.Objectives)))
             {
                 var at = $"{path}.objectives[{o.Id}]";
+                if (o.Type == GameWorld.UnsupportedQuestObjective)
+                    Warn(at, $"Квест «{q.Name}»: цель '{o.Type}' пока не работает: выполнить её в игре нельзя.", "quest.objective.unsupported");
                 switch (o.Type)
                 {
                     case "talk" or "defeat" or "kill" or "escort" when !characters.ContainsKey(o.TargetId): Error(at, $"Квест «{q.Name}»: персонаж «{o.TargetId}» не существует."); break;

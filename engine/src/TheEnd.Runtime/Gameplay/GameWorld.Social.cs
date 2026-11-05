@@ -1331,10 +1331,33 @@ public sealed partial class GameWorld
                 return spawnLedgers.TryGetValue(c.TargetId ?? "", out var ledAct) && ledAct.Enabled && ledAct.ActiveActorIds.Count > 0;
             case "spawnSourceCleared":
                 return spawnLedgers.TryGetValue(c.TargetId ?? "", out var ledClr) && ledClr.ActiveActorIds.Count == 0 && ledClr.TotalSpawned > 0;
+            case "questUnavailable":
+                return quests.TryGetValue(c.TargetId ?? "", out var unavailable) && unavailable.Status == "unavailable";
+            case "zoneNotDiscovered":
+                return !discoveredZones.Contains(c.TargetId ?? "");
+            case "worldFact":
+                return HasWorldFact(c);
+            case "notWorldFact":
+                return !HasWorldFact(c);
+            case "heroKnowledge":
+                return heroKnowledge.Any(k => k.FactId == (c.TargetId ?? ""));
+            case "notHeroKnowledge":
+                return heroKnowledge.All(k => k.FactId != (c.TargetId ?? ""));
+            case "clockAfterTick":
+                return Tick >= (long)(c.Value ?? 0);
+            case "clockBeforeTick":
+                return Tick < (long)(c.Value ?? 0);
+            case "shopIsOpen":
+                return ResolveNpcState(c.TargetId ?? defaultSpeakerId) is { } shopkeeper && IsNpcShopOpen(shopkeeper, out _);
             default:
-                return Condition(c);
+                // Never back into Condition: an unknown type must be false, not an endless loop that kills the process.
+                return PlainCondition(c) ?? false;
         }
     }
+
+    private bool HasWorldFact(QuestCondition c) =>
+        worldFacts.Any(f => (f.Id == c.TargetId || f.Kind == c.TargetId)
+            && (string.IsNullOrEmpty(c.ExpectedValue) || f.Value == c.ExpectedValue));
 
     private static long GetRelationshipMetric(RelationshipEdge rel, string? metricName) => (metricName ?? "trust") switch
     {
@@ -1763,9 +1786,12 @@ public sealed partial class GameWorld
     // ---------- Save / Restore P3 State ----------
     private void RestoreP3State(GameWorldState state)
     {
-        hourOffsetTicks = (state.WorldDay is > 0 and var d ? (d - 1) * 24 * TicksPerHour : 0)
-            + (state.WorldHour ?? 8) * TicksPerHour
-            - Tick;
+        // Saves written before WorldClockTicks hold only whole hours; they lose the part of the hour once.
+        hourOffsetTicks = state.WorldClockTicks is { } clock
+            ? clock - Tick
+            : (state.WorldDay is > 0 and var d ? (d - 1) * 24 * TicksPerHour : 0)
+                + (state.WorldHour ?? 8) * TicksPerHour
+                - Tick;
         activeDialogue = state.ActiveDialogue;
 
         if (state.NpcSocialStates.Count > 0)

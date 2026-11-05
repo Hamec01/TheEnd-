@@ -719,6 +719,7 @@ public sealed partial class GameWorld
         NavigationHintPreference = navigationHintPreference,
         WorldHour = WorldHour,
         WorldDay = WorldDay,
+        WorldClockTicks = Tick + hourOffsetTicks,
         ActiveDialogue = activeDialogue,
         NpcSocialStates = [.. npcStates.Values],
         Relationships = [.. relationships],

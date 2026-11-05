@@ -69,6 +69,7 @@ GameplayChecks.Run(Check, Reject);
 SkillChecks.Run(Check);
 ZoneQuestChecks.Run(Check);
 NpcDialogueSocialChecks.Run(Check, Reject);
+QuestRuntimeRepairChecks.Run(Check);
 DataModelChecks.Run(Check, Reject);
 WorldPartitionChecks.Run(Check, Reject);
 EditorOperationChecks.Run(Check);
