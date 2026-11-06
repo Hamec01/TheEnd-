@@ -39,7 +39,7 @@ public static class Program
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hwnd, int command);
     private static void Run(string[] args)
     {
-        var application = new Application();
+        var application = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
         // Errors inside the running editor are reported and the editor keeps working.
         application.DispatcherUnhandledException += (_, e) => { Crash(e.Exception, "работа редактора"); e.Handled = true; };
         Ui.Apply(application);
@@ -79,6 +79,7 @@ public static class Program
         server.MapPost("/api/host/brush", async (string entryId) => await window.Dispatcher.InvokeAsync(() => window.BrushFromLibrary(entryId)).Task.Unwrap() ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
         server.MapPost("/api/host/redraw", (int frames) => { window.Viewport.RequestFrames(frames); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/play", (string sessionId) => window.Dispatcher.Invoke(() => window.AttachPlay(sessionId)) ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
+        server.MapPost("/api/host/close", () => { window.Dispatcher.Invoke(() => window.Close()); return Microsoft.AspNetCore.Http.Results.Ok(); });
         try
         {
             server.StartAsync().GetAwaiter().GetResult();

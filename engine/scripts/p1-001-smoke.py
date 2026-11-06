@@ -157,8 +157,11 @@ if phase == 'first':
         drag(at, (at[0] + 60, at[1] + 40)); synced(); moved = by_id(state['a'])
         delta = (moved['x'] - start['x'], moved['z'] - start['z'])
         row('S09', 'Выделение и перемещение', 'Q, протянуть объект', 'объект сдвинулся, размер прежний', f'сдвиг {delta[0]:.2f}, {delta[1]:.2f} м', 'ok' if abs(delta[0]) > 1 and abs(moved['width'] - start['width']) < .001 else 'defect')
-        combo(key=0x5A); back = by_id(state['a'])
-        row('S10', 'Undo перемещения', 'Ctrl+Z', 'объект на прежнем месте', f"x {back['x']:.2f} (было {start['x']:.2f})", 'ok' if abs(back['x'] - start['x']) < .001 else 'defect')
+        if abs(delta[0]) > 1:
+            combo(key=0x5A); back = by_id(state['a'])
+            row('S10', 'Undo перемещения', 'Ctrl+Z', 'объект на прежнем месте', f"x {back['x']:.2f} (было {start['x']:.2f})", 'ok' if abs(back['x'] - start['x']) < .001 else 'defect')
+        else:
+            row('S10', 'Undo перемещения', 'Ctrl+Z', 'объект на прежнем месте', 'пропущено (не сдвинут)', 'defect')
 
     @scenario('S11', 'Масштаб R')
     def _():
@@ -166,15 +169,19 @@ if phase == 'first':
         corner = to_px(start['x'] + start['width'] / 2, start['z'] + start['height'] / 2)
         drag(corner, (corner[0] + 40, corner[1] + 40)); synced(); now = by_id(state['a'])
         row('S11', 'Масштаб R', 'R, тянуть угловую ручку', 'размер меняется', f"ширина {start['width']:.2f} → {now['width']:.2f}", 'ok' if abs(now['width'] - start['width']) > .1 else 'defect')
-        combo(key=0x5A)
+        if abs(now['width'] - start['width']) > .1: combo(key=0x5A)
         window.key(view, 0x45); time.sleep(.3)  # E
         px_8 = 8 * per_px
         handle = to_px(start['x'], start['z'] - start['height'] / 2 - px_8 * 3.5)
-        before = by_id(state['a'])['rotation']
-        frame_before = frame()
-        drag(handle, (handle[0] + 50, handle[1] + 20)); synced(); turned = by_id(state['a'])['rotation']
-        row('S12', 'Поворот E', 'E, тянуть ручку поворота', 'угол меняется', f'{before:.1f}° → {turned:.1f}°', 'ok' if abs(turned - before) > 1 else 'defect')
-        if abs(turned - before) > 1: combo(key=0x5A)
+        cur_a = by_id(state['a'])
+        if cur_a:
+            before = cur_a['rotation']
+            frame_before = frame()
+            drag(handle, (handle[0] + 50, handle[1] + 20)); synced(); turned = by_id(state['a'])['rotation']
+            row('S12', 'Поворот E', 'E, тянуть ручку поворота', 'угол меняется', f'{before:.1f}° → {turned:.1f}°', 'ok' if abs(turned - before) > 1 else 'defect')
+            if abs(turned - before) > 1: combo(key=0x5A)
+        else:
+            row('S12', 'Поворот E', 'E, тянуть ручку поворота', 'угол меняется', 'пропущено: объект не найден', 'defect')
         window.key(view, 0x57); time.sleep(.2)  # W
 
     @scenario('S23', 'Инспектор')

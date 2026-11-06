@@ -259,8 +259,11 @@ public sealed class DialogueGraphEditor : ContentControl
         var allDialogues = p.Dialogues.OrderBy(d => d.Name).ToList();
         if (allDialogues.Count == 0)
         {
-            var def = ContentAuthoring.NewDialogue(p);
-            session.Apply([EditorSession.Op("dialogue.upsert") with { Dialogue = def }], "Создан первый диалог.");
+            selectedDialogueId = null;
+            dialogueSelector.Items.Add(new ComboBoxItem { Content = "(Нет диалогов)", IsSelected = true });
+            graph.SetNodes([]);
+            inspectorStack.Children.Clear();
+            inspectorStack.Children.Add(Ui.Label("В проекте пока нет диалогов. Нажмите «＋ Новый диалог», чтобы создать первый диалог."));
             return;
         }
 

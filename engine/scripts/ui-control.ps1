@@ -6,7 +6,17 @@ Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $auto = [Windows.Automation.AutomationElement]
 $tree = [Windows.Automation.TreeScope]
 $byPid = New-Object Windows.Automation.PropertyCondition($auto::ProcessIdProperty, $EditorPid)
-$window = $auto::RootElement.FindFirst($tree::Children, $byPid)
+$allWindows = $auto::RootElement.FindAll($tree::Children, $byPid)
+$window = $null
+$maxArea = -1.0
+foreach ($w in $allWindows) {
+    $rect = $w.Current.BoundingRectangle
+    $area = [double]$rect.Width * [double]$rect.Height
+    if ($area -gt $maxArea) {
+        $maxArea = $area
+        $window = $w
+    }
+}
 if (-not $window) { Write-Output 'no-window'; exit 2 }
 function Find-Control($type) {
     $byType = New-Object Windows.Automation.PropertyCondition($auto::ControlTypeProperty, $type)

@@ -15,6 +15,37 @@ New-Item -ItemType Directory -Force $work | Out-Null
 $projects = Join-Path $work 'projects'; New-Item -ItemType Directory -Force $projects | Out-Null
 function Get-WorldHashes { Get-ChildItem (Join-Path $userData 'projects') -Recurse -Filter project.json -ErrorAction SilentlyContinue | ForEach-Object { (Get-FileHash -LiteralPath $_.FullName).Hash } }
 $before = @(Get-WorldHashes)
+function Close-EditorGracefully($proc) {
+    if (-not $proc -or $proc.HasExited) { return }
+    try {
+        $req = [System.Net.WebRequest]::Create('http://127.0.0.1:5388/api/host/close')
+        $req.Method = 'POST'; $req.Timeout = 2000
+        $req.GetResponse().Close()
+        if ($proc.WaitForExit(3000)) { return }
+    } catch { }
+    try {
+        Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes -ErrorAction SilentlyContinue
+        $auto = [Windows.Automation.AutomationElement]
+        $tree = [Windows.Automation.TreeScope]
+        $byPid = New-Object Windows.Automation.PropertyCondition($auto::ProcessIdProperty, $proc.Id)
+        $windows = $auto::RootElement.FindAll($tree::Children, $byPid)
+        $mainWin = $null; $maxArea = -1.0
+        foreach ($w in $windows) {
+            $rect = $w.Current.BoundingRectangle
+            $area = [double]$rect.Width * [double]$rect.Height
+            if ($area -gt $maxArea) { $maxArea = $area; $mainWin = $w }
+        }
+        if ($mainWin) {
+            $pattern = $null
+            if ($mainWin.TryGetCurrentPattern([Windows.Automation.WindowPattern]::Pattern, [ref]$pattern)) {
+                $pattern.Close()
+                return
+            }
+        }
+    } catch { }
+    [void]$proc.CloseMainWindow()
+}
+
 $env:THEEND_PROJECTS_ROOT = $projects; $env:DOTNET_ROOT = $dotnetRoot
 $env:THEEND_QUIET_WINDOW = '1' # The window stays behind the author's programs.
 $env:THEEND_SETTINGS_ROOT = Join-Path $work 'editor-settings' # The author's layout and settings are not touched at all.
@@ -31,7 +62,7 @@ try {
             $ErrorActionPreference = 'Stop'
         } finally {
             if (-not $editor.HasExited) {
-                [void]$editor.CloseMainWindow()
+                Close-EditorGracefully $editor
                 if (-not $editor.WaitForExit(15000)) { Stop-Process -Id $editor.Id -Force; Write-Output "FAIL editor did not close after $phase"; $code = 1 }
             } else { Write-Output "FAIL editor exited during $phase"; $code = 1 }
         }
