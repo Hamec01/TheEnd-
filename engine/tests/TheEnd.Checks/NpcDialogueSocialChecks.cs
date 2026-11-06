@@ -19,6 +19,7 @@ internal static class NpcDialogueSocialChecks
         CheckScenarioF_SimulationTiersScaleSaveAndLegacyImport(check, reject);
         CheckNpcSettlementAndSpawnAuthoring(check, reject);
         CheckScenarioB_AutonomousLifeAndRelationships(check);
+        CheckTask5_AmbientAndWaveSpawnSources(check);
     }
 
     private static WorldPlacement Place(string id, string kind, double x, double z, string? name = null, string? defId = null) => new()
@@ -1340,5 +1341,104 @@ internal static class NpcDialogueSocialChecks
         var seedB = worldB.NpcStates["villager_alice"].Seed;
         check(seedA == seedB && seedA != 0,
             "P3-007 AUTO-08: NPC seed is strictly deterministic from world seed and source without depending on arbitrary ID strings");
+    }
+
+    private static void CheckTask5_AmbientAndWaveSpawnSources(Action<bool, string> check)
+    {
+        var baseDoc = BaseWorld();
+
+        // 1. Ambient mode warning in GameplayRules.Diagnose
+        var docWithAmbient = baseDoc with
+        {
+            Characters =
+            [
+                .. baseDoc.Characters,
+                new CharacterDefinition
+                {
+                    Id = "ambient_crowd", Name = "Горожанин в толпе", Role = "neutral",
+                    AutonomyMode = "ambient",
+                    MaxHp = 50, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack
+                }
+            ],
+            NpcArchetypes =
+            [
+                new NpcArchetypeDefinition
+                {
+                    Id = "arch_ambient", Name = "Фоновый житель", Role = "neutral",
+                    AutonomyMode = "ambient"
+                }
+            ]
+        };
+        var diagAmbient = GameplayRules.Diagnose(docWithAmbient);
+        check(diagAmbient.Warnings.Any(w => w.Code == "character.autonomy.ambient_unsupported" && w.Path.Contains("ambient_crowd")),
+            "P3-008 AMBIENT-01: GameplayRules.Diagnose warns author when character autonomyMode is set to ambient");
+        check(diagAmbient.Warnings.Any(w => w.Code == "archetype.autonomy.ambient_unsupported" && w.Path.Contains("arch_ambient")),
+            "P3-008 AMBIENT-02: GameplayRules.Diagnose warns author when archetype autonomyMode is set to ambient");
+
+        // 2. Ambient NPC capabilities in runtime: decorative, cannot break schedule, cannot form relations or spread rumors
+        var worldAmbient = new GameWorld(docWithAmbient with
+        {
+            Placements = [Place("pl_sp", "spawn", 0, 0), Place("pl_amb", "npc", 5, 5, null, "ambient_crowd")]
+        }, seed: 123);
+        var ambState = worldAmbient.NpcStates["ambient_crowd"];
+        check(!ambState.Capabilities.CanBreakSchedule && !ambState.Capabilities.CanFormRelationships && !ambState.Capabilities.CanSpreadRumors,
+            "P3-008 AMBIENT-03: ambient NPC runtime capabilities restrict relationship mutations and schedule breaking");
+
+        // 3. Wave spawn source (spawns full wave at once, waits for wave defeat before next cooldown)
+        var waveDoc = baseDoc with
+        {
+            Placements = [Place("pl_sp", "spawn", 40, 40)],
+            Characters =
+            [
+                .. baseDoc.Characters,
+                new CharacterDefinition
+                {
+                    Id = "wave_goblin", Name = "Гоблин волны", Role = "hostile",
+                    MaxHp = 15, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 2, RewardXp = 5, Attack = GameWorld.DefaultHero.Attack
+                }
+            ],
+            SpawnSources =
+            [
+                new SpawnSourceDefinition
+                {
+                    Id = "src_waves", Name = "Волновой спавн", Kind = "zone",
+                    X = 40, Z = 40, Radius = 3, MinAlive = 3, MaxAlive = 3,
+                    CooldownSeconds = 1, RespawnDelaySeconds = 1,
+                    RespawnPolicy = "wave",
+                    Entries = [new SpawnSourceEntry { Id = "e_gob", CharacterId = "wave_goblin", Weight = 1 }]
+                }
+            ]
+        };
+        var worldWave = new GameWorld(waveDoc, seed: 42);
+        var waveLedger0 = worldWave.SpawnLedgers["src_waves"];
+        check(waveLedger0.ActiveActorIds.Count == 3, "P3 SPAWN-WAVE-01: wave spawn source spawns entire wave of 3 enemies simultaneously");
+
+        // Defeat 1 goblin: wave is still in progress, does NOT spawn replacement trickle
+        var g1 = waveLedger0.ActiveActorIds[0];
+        for (var i = 0; i < 40 && worldWave.State().Actors.Any(a => a.Id == g1 && a.Hp > 0); i++)
+        {
+            worldWave.Input(new PlayerInput { Type = "attack", TargetId = g1 });
+            worldWave.Step();
+        }
+        for (var s = 0; s < 15; s++) worldWave.Step();
+        var waveLedger1 = worldWave.SpawnLedgers["src_waves"];
+        check(waveLedger1.ActiveActorIds.Count == 2 && waveLedger1.LastStatusReason == "wave_in_progress",
+            "P3 SPAWN-WAVE-02: wave spawn source waits for all active wave members to be defeated (wave_in_progress)");
+
+        // Defeat remaining 2 goblins
+        foreach (var gid in waveLedger1.ActiveActorIds.ToList())
+        {
+            for (var i = 0; i < 40 && worldWave.State().Actors.Any(a => a.Id == gid && a.Hp > 0); i++)
+            {
+                worldWave.Input(new PlayerInput { Type = "attack", TargetId = gid });
+                worldWave.Step();
+            }
+        }
+        for (var s = 0; s < 15; s++) worldWave.Step();
+        // Advance past cooldown (1s = 30 ticks)
+        for (var t = 0; t < 45; t++) worldWave.Step();
+        var waveLedger2 = worldWave.SpawnLedgers["src_waves"];
+        check(waveLedger2.ActiveActorIds.Count == 3 && waveLedger2.TotalSpawned == 6,
+            "P3 SPAWN-WAVE-03: next wave of 3 enemies spawns simultaneously after cooldown");
     }
 }

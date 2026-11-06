@@ -644,6 +644,13 @@ public static class GameplayRules
         {
             if (protectedNpcIds.Contains(c.Id) && c.MortalityPolicy == "allow_permanent_loss")
                 Error($"characters[{c.Id}].mortalityPolicy", $"Конфликт политики смертности NPC «{c.Name}»: персонаж защищён квестом (protected), но его mortalityPolicy = 'allow_permanent_loss'.", "npc.mortality.conflict");
+            if (c.AutonomyMode == "ambient")
+                Warn($"characters[{c.Id}].autonomyMode", $"Персонаж «{c.Name}»: режим автономности 'ambient' пока не имеет отдельного ИИ толпы и работает как декоративный сценарный режим.", "character.autonomy.ambient_unsupported");
+        }
+        foreach (var arch in p.NpcArchetypes)
+        {
+            if (arch.AutonomyMode == "ambient")
+                Warn($"npcArchetypes[{arch.Id}].autonomyMode", $"Шаблон NPC «{arch.Name}»: режим автономности 'ambient' пока не имеет отдельного ИИ толпы и работает как декоративный сценарный режим.", "archetype.autonomy.ambient_unsupported");
         }
 
         foreach (var sp in p.SpawnSources)

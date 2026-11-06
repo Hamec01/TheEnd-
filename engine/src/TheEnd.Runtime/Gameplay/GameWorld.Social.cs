@@ -203,14 +203,15 @@ public sealed partial class GameWorld
         var src = cDef.Capabilities ?? arch?.Capabilities;
         if (src is not null) return src;
         var isHostile = cDef.Role == "hostile";
+        var isAmbient = cDef.AutonomyMode == "ambient" || arch?.AutonomyMode == "ambient";
         return new NpcCapabilities
         {
-            CanChangeJob = !isHostile,
+            CanChangeJob = !isHostile && !isAmbient,
             CanRelocate = false,
-            CanFormRelationships = !isHostile,
-            CanSpreadRumors = !isHostile,
+            CanFormRelationships = !isHostile && !isAmbient,
+            CanSpreadRumors = !isHostile && !isAmbient,
             CanLie = false,
-            CanBreakSchedule = !isHostile,
+            CanBreakSchedule = !isHostile && !isAmbient,
             CanAbandonRole = false,
             IsScriptCritical = false
         };
@@ -219,6 +220,7 @@ public sealed partial class GameWorld
     private void BindInitialSettlementJob(string npcId)
     {
         if (!npcStates.TryGetValue(npcId, out var npc)) return;
+        if (npc.AutonomyMode == "ambient") return;
         if (string.IsNullOrEmpty(npc.SettlementId) || !settlements.TryGetValue(npc.SettlementId, out var st)) return;
         var vacancies = st.Vacancies.ToList();
         for (var i = 0; i < vacancies.Count; i++)
@@ -1854,6 +1856,11 @@ public sealed partial class GameWorld
                 spawnLedgers[sp.Id] = ledger with { LastStatusReason = "at_max_alive" };
                 continue;
             }
+            if (!initial && sp.RespawnPolicy == "wave" && activeIds.Count > 0)
+            {
+                spawnLedgers[sp.Id] = ledger with { LastStatusReason = "wave_in_progress" };
+                continue;
+            }
             var minAlive = sp.MinAlive ?? 0;
             if (!initial && Tick < (ledger.NextSpawnTick ?? 0) && activeIds.Count >= minAlive)
             {
@@ -1866,7 +1873,7 @@ public sealed partial class GameWorld
                 continue;
             }
 
-            var toSpawn = initial ? Math.Max(1L, minAlive > 0 ? minAlive : 1L) : 1L;
+            var toSpawn = (initial || sp.RespawnPolicy == "wave") ? Math.Max(1L, minAlive > 0 ? minAlive : sp.MaxAlive) : 1L;
             toSpawn = Math.Min(toSpawn, sp.MaxAlive - activeIds.Count);
             if (sp.MaxTotalSpawns is >= 0 and var capTotal)
                 toSpawn = Math.Min(toSpawn, capTotal - ledger.TotalSpawned);
