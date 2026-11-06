@@ -25,8 +25,11 @@ public sealed partial class GameWorld
 
     private readonly Dictionary<string, NpcSocialState> npcStates = new(StringComparer.Ordinal);
     private readonly List<RelationshipEdge> relationships = [];
+    private readonly Dictionary<(string From, string To), int> relationshipIndexByPair = new();
     private readonly List<NpcMemoryFact> npcMemories = [];
+    private readonly Dictionary<string, List<NpcMemoryFact>> memoriesByNpc = new(StringComparer.Ordinal);
     private readonly List<NpcBeliefState> npcBeliefs = [];
+    private readonly Dictionary<string, List<NpcBeliefState>> beliefsByNpc = new(StringComparer.Ordinal);
     private readonly Dictionary<string, SettlementRuntimeState> settlements = new(StringComparer.Ordinal);
     private readonly Dictionary<string, SpawnLedgerEntry> spawnLedgers = new(StringComparer.Ordinal);
     private readonly HashSet<string> permanentDeadNpcIds = new(StringComparer.Ordinal);
@@ -35,6 +38,7 @@ public sealed partial class GameWorld
     private readonly Dictionary<string, long> socialPairCooldowns = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Actor> npcActorCache = new(StringComparer.Ordinal);
     private readonly HashSet<string> missingWorkplaceWarned = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> settlementInteractionsThisTick = new(StringComparer.Ordinal);
 
     private ActiveDialogueState? activeDialogue;
     private long hourOffsetTicks = 8 * TicksPerHour; // Start at 08:00 on Day 1 by default
@@ -274,12 +278,15 @@ public sealed partial class GameWorld
 
     private Actor? ResolveNpcActor(NpcSocialState state)
     {
-        if (npcActorCache.TryGetValue(state.NpcId, out var cached) && cached.Alive)
+        if (npcActorCache.TryGetValue(state.NpcId, out var cached))
             return cached;
 
-        var found = actors.FirstOrDefault(a => a.Id == state.NpcId && a.Alive)
-            ?? actors.FirstOrDefault(a => a.CharacterId == state.CharacterId && a.Alive)
-            ?? actors.FirstOrDefault(a => a.Id == state.NpcId || a.CharacterId == state.CharacterId);
+        var found = Find(state.NpcId);
+        if (found is null && characters.ContainsKey(state.CharacterId))
+        {
+            found = actors.FirstOrDefault(a => a.CharacterId == state.CharacterId && a.Alive)
+                ?? actors.FirstOrDefault(a => a.CharacterId == state.CharacterId);
+        }
 
         if (found is not null)
             npcActorCache[state.NpcId] = found;
@@ -833,6 +840,10 @@ public sealed partial class GameWorld
         var livingNpcs = npcStates.Values.Where(s => s.Alive && s.SimulationTier != "paused").ToList();
         if (livingNpcs.Count < 2) return;
 
+        settlementInteractionsThisTick.Clear();
+        List<NpcSocialState>? activeOrNearby = null;
+        Dictionary<string, List<NpcSocialState>>? bySettlement = null;
+
         foreach (var npcA in livingNpcs)
         {
             if (npcA.CurrentActivity is "sleep" or "flee" or "combat") continue;
@@ -843,6 +854,13 @@ public sealed partial class GameWorld
 
             if (!npcA.Capabilities.CanFormRelationships && !npcA.Capabilities.CanSpreadRumors) continue;
 
+            // Throttle distant settlements: at most 2 autonomous interactions per settlement per social tick
+            if (npcA.SimulationTier == "distant" && !string.IsNullOrEmpty(npcA.SettlementId))
+            {
+                if (settlementInteractionsThisTick.GetValueOrDefault(npcA.SettlementId) >= 2)
+                    continue;
+            }
+
             // Personal interaction cooldown
             if (npcSocialCooldowns.TryGetValue(npcA.NpcId, out var cdA) && Tick < cdA) continue;
 
@@ -851,13 +869,50 @@ public sealed partial class GameWorld
             var roll = ((ulong)Tick * 6364136223846793005UL + (ulong)npcA.Seed) % 1000UL / 1000.0;
             if (roll > Math.Clamp(sociabilityFactor * 1.5, 0.20, 0.90)) continue;
 
+            // Lazily build spatial partitions only when needed
+            if (activeOrNearby is null)
+            {
+                activeOrNearby = [];
+                bySettlement = new(StringComparer.Ordinal);
+                foreach (var s in livingNpcs)
+                {
+                    if (s.SimulationTier != "distant")
+                        activeOrNearby.Add(s);
+                    if (!string.IsNullOrEmpty(s.SettlementId))
+                    {
+                        if (!bySettlement.TryGetValue(s.SettlementId, out var list))
+                        {
+                            list = [];
+                            bySettlement[s.SettlementId] = list;
+                        }
+                        list.Add(s);
+                    }
+                }
+            }
+
             var actorA = ResolveNpcActor(npcA);
 
-            // Find candidate partner npcB
+            // Find candidate partner npcB from relevant partition
             NpcSocialState? chosenB = null;
             var bestScore = double.MinValue;
 
-            foreach (var npcB in livingNpcs)
+            IEnumerable<NpcSocialState> candidates;
+            if (npcA.SimulationTier != "distant")
+            {
+                if (!string.IsNullOrEmpty(npcA.SettlementId) && bySettlement!.TryGetValue(npcA.SettlementId, out var peers))
+                    candidates = activeOrNearby.Concat(peers).DistinctBy(p => p.NpcId);
+                else
+                    candidates = activeOrNearby;
+            }
+            else
+            {
+                if (!string.IsNullOrEmpty(npcA.SettlementId) && bySettlement!.TryGetValue(npcA.SettlementId, out var peers))
+                    candidates = peers;
+                else
+                    continue; // Distant NPC without settlement cannot interact
+            }
+
+            foreach (var npcB in candidates)
             {
                 if (npcB.NpcId == npcA.NpcId) continue;
                 if (npcB.CurrentActivity is "sleep" or "flee" or "combat") continue;
@@ -903,6 +958,8 @@ public sealed partial class GameWorld
             if (chosenB is null) continue;
 
             ExecuteAutonomousInteraction(npcA, chosenB);
+            if (!string.IsNullOrEmpty(npcA.SettlementId))
+                settlementInteractionsThisTick[npcA.SettlementId] = settlementInteractionsThisTick.GetValueOrDefault(npcA.SettlementId) + 1;
         }
     }
 
@@ -983,21 +1040,29 @@ public sealed partial class GameWorld
             {
                 if (a.Personality.Curiosity > -30)
                 {
-                    var aBelief = npcBeliefs.FirstOrDefault(bl => bl.NpcId == a.NpcId
-                        && !npcBeliefs.Any(otherBl => otherBl.NpcId == b.NpcId && otherBl.FactId == bl.FactId));
-                    if (aBelief is not null)
+                    var aBeliefs = beliefsByNpc.GetValueOrDefault(a.NpcId);
+                    var bBeliefs = beliefsByNpc.GetValueOrDefault(b.NpcId);
+                    if (aBeliefs is not null && aBeliefs.Count > 0)
                     {
-                        PropagateRumor(a.NpcId, b.NpcId, aBelief.FactId);
+                        var aBelief = aBeliefs.FirstOrDefault(bl => bBeliefs is null || !bBeliefs.Any(otherBl => otherBl.FactId == bl.FactId));
+                        if (aBelief is not null)
+                        {
+                            PropagateRumor(a.NpcId, b.NpcId, aBelief.FactId);
+                        }
                     }
                 }
 
                 if (b.Personality.Curiosity > -30)
                 {
-                    var bBelief = npcBeliefs.FirstOrDefault(bl => bl.NpcId == b.NpcId
-                        && !npcBeliefs.Any(otherBl => otherBl.NpcId == a.NpcId && otherBl.FactId == bl.FactId));
-                    if (bBelief is not null)
+                    var aBeliefs = beliefsByNpc.GetValueOrDefault(a.NpcId);
+                    var bBeliefs = beliefsByNpc.GetValueOrDefault(b.NpcId);
+                    if (bBeliefs is not null && bBeliefs.Count > 0)
                     {
-                        PropagateRumor(b.NpcId, a.NpcId, bBelief.FactId);
+                        var bBelief = bBeliefs.FirstOrDefault(bl => aBeliefs is null || !aBeliefs.Any(otherBl => otherBl.FactId == bl.FactId));
+                        if (bBelief is not null)
+                        {
+                            PropagateRumor(b.NpcId, a.NpcId, bBelief.FactId);
+                        }
                     }
                 }
             }
@@ -1009,19 +1074,20 @@ public sealed partial class GameWorld
     {
         var from = ResolveNpcState(fromNpcId)?.NpcId ?? fromNpcId;
         var to = ResolveNpcState(toNpcId)?.NpcId ?? toNpcId;
-        return relationships.FirstOrDefault(r => r.FromNpcId == from && r.ToNpcId == to)
-            ?? new RelationshipEdge
-            {
-                FromNpcId = from,
-                ToNpcId = to,
-                Kind = "stranger",
-                Trust = 0,
-                Affection = 0,
-                Respect = 0,
-                Fear = 0,
-                Resentment = 0,
-                Familiarity = 0
-            };
+        if (relationshipIndexByPair.TryGetValue((from, to), out var idx) && idx < relationships.Count)
+            return relationships[idx];
+        return new RelationshipEdge
+        {
+            FromNpcId = from,
+            ToNpcId = to,
+            Kind = "stranger",
+            Trust = 0,
+            Affection = 0,
+            Respect = 0,
+            Fear = 0,
+            Resentment = 0,
+            Familiarity = 0
+        };
     }
 
     private RelationshipEdge AdjustRelationship(
@@ -1037,8 +1103,9 @@ public sealed partial class GameWorld
     {
         var from = ResolveNpcState(fromNpcId)?.NpcId ?? fromNpcId;
         var to = ResolveNpcState(toNpcId)?.NpcId ?? toNpcId;
-        var idx = relationships.FindIndex(r => r.FromNpcId == from && r.ToNpcId == to);
-        var existing = idx >= 0
+        var key = (from, to);
+        var hasExisting = relationshipIndexByPair.TryGetValue(key, out var idx) && idx < relationships.Count;
+        var existing = hasExisting
             ? relationships[idx]
             : new RelationshipEdge { FromNpcId = from, ToNpcId = to, Kind = "stranger" };
 
@@ -1083,8 +1150,15 @@ public sealed partial class GameWorld
             UpdatedAtTick = Tick
         };
 
-        if (idx >= 0) relationships[idx] = updated;
-        else relationships.Add(updated);
+        if (hasExisting)
+        {
+            relationships[idx] = updated;
+        }
+        else
+        {
+            relationshipIndexByPair[key] = relationships.Count;
+            relationships.Add(updated);
+        }
 
         return updated;
     }
@@ -1124,21 +1198,30 @@ public sealed partial class GameWorld
     public void RecordNpcMemory(string npcId, string kind, string subjectId, string value, long importance = 50, bool pinned = false)
     {
         var resolvedId = ResolveNpcState(npcId)?.NpcId ?? npcId;
-        var idx = npcMemories.FindIndex(m => m.NpcId == resolvedId && m.Kind == kind && m.SubjectId == subjectId && !m.Pinned);
+        if (!memoriesByNpc.TryGetValue(resolvedId, out var npcList))
+        {
+            npcList = [];
+            memoriesByNpc[resolvedId] = npcList;
+        }
+
+        var idx = npcList.FindIndex(m => m.Kind == kind && m.SubjectId == subjectId && !m.Pinned);
         if (idx >= 0 && !pinned)
         {
-            var existing = npcMemories[idx];
-            npcMemories[idx] = existing with
+            var existing = npcList[idx];
+            var updated = existing with
             {
                 Value = value,
                 Tick = Tick,
                 Importance = Math.Max(existing.Importance, importance),
                 Occurrences = existing.Occurrences + 1
             };
+            npcList[idx] = updated;
+            var gIdx = npcMemories.FindIndex(m => m.Id == existing.Id);
+            if (gIdx >= 0) npcMemories[gIdx] = updated;
             return;
         }
 
-        npcMemories.Add(new NpcMemoryFact
+        var newMem = new NpcMemoryFact
         {
             Id = $"mem_{resolvedId}_{++serial}",
             NpcId = resolvedId,
@@ -1149,18 +1232,23 @@ public sealed partial class GameWorld
             Importance = Math.Clamp(importance, 0, 100),
             Occurrences = 1,
             Pinned = pinned
-        });
+        };
+        npcList.Add(newMem);
+        npcMemories.Add(newMem);
 
         // Bounded memory cleanup per NPC: never evict pinned memories
-        var forNpc = npcMemories.Where(m => m.NpcId == resolvedId).ToList();
-        if (forNpc.Count > MaxMemoriesPerNpc)
+        if (npcList.Count > MaxMemoriesPerNpc)
         {
-            var victim = forNpc
+            var victim = npcList
                 .Where(m => !m.Pinned)
                 .OrderBy(m => m.Importance)
                 .ThenBy(m => m.Tick)
                 .FirstOrDefault();
-            if (victim is not null) npcMemories.Remove(victim);
+            if (victim is not null)
+            {
+                npcList.Remove(victim);
+                npcMemories.Remove(victim);
+            }
         }
     }
 
@@ -1176,7 +1264,13 @@ public sealed partial class GameWorld
         bool isIntentionalLie = false)
     {
         var resolvedId = ResolveNpcState(npcId)?.NpcId ?? npcId;
-        var idx = npcBeliefs.FindIndex(b => b.NpcId == resolvedId && b.FactId == factId);
+        if (!beliefsByNpc.TryGetValue(resolvedId, out var npcList))
+        {
+            npcList = [];
+            beliefsByNpc[resolvedId] = npcList;
+        }
+
+        var idx = npcList.FindIndex(b => b.FactId == factId);
         var created = new NpcBeliefState
         {
             NpcId = resolvedId,
@@ -1190,8 +1284,18 @@ public sealed partial class GameWorld
             IsIntentionalLie = isIntentionalLie,
             LearnedAtTick = Tick
         };
-        if (idx >= 0) npcBeliefs[idx] = created;
-        else npcBeliefs.Add(created);
+        if (idx >= 0)
+        {
+            var old = npcList[idx];
+            npcList[idx] = created;
+            var gIdx = npcBeliefs.FindIndex(b => b.NpcId == old.NpcId && b.FactId == old.FactId);
+            if (gIdx >= 0) npcBeliefs[gIdx] = created;
+        }
+        else
+        {
+            npcList.Add(created);
+            npcBeliefs.Add(created);
+        }
         return created;
     }
 
@@ -1206,7 +1310,9 @@ public sealed partial class GameWorld
         var rateKey = $"{fromId}->{toId}:{factId}";
         if (rumorRateLimits.TryGetValue(rateKey, out var nextAllowed) && Tick < nextAllowed) return false;
 
-        var belief = npcBeliefs.FirstOrDefault(b => b.NpcId == fromId && b.FactId == factId);
+        var belief = beliefsByNpc.TryGetValue(fromId, out var speakerBeliefs)
+            ? speakerBeliefs.FirstOrDefault(b => b.FactId == factId)
+            : npcBeliefs.FirstOrDefault(b => b.NpcId == fromId && b.FactId == factId);
         if (belief is null) return false;
 
         rumorRateLimits[rateKey] = Tick + 60;
@@ -1826,7 +1932,7 @@ public sealed partial class GameWorld
             Hp = baseChar.MaxHp,
             MaxHp = baseChar.MaxHp
         };
-        actors.Add(newActor);
+        AddActor(newActor);
 
         var newSocial = CreateNpcSocialState(newNpcId, newActor, baseChar, $"replacement:{st.SettlementId}:{vacancy.Id}", genIdx) with
         {
@@ -1971,7 +2077,7 @@ public sealed partial class GameWorld
                     Hp = cDef.MaxHp,
                     MaxHp = cDef.MaxHp
                 };
-                actors.Add(newActor);
+                AddActor(newActor);
                 activeIds.Add(actorId);
 
                 if (cDef.Role != "hostile" || !string.IsNullOrEmpty(entry.ArchetypeId) || !string.IsNullOrEmpty(cDef.ArchetypeId))
@@ -2064,10 +2170,75 @@ public sealed partial class GameWorld
         zones.Values.Any(zn => zn.Safe == true && Contains(zn, x, z));
 
     // ---------- Bulk Crowd Generation for Scale / Multi-Tier Testing (P3-016) ----------
-    public void PopulateSimulatedCrowd(int count)
+    public void PopulateSimulatedCrowd(int count, bool withSettlementsAndSpawn = true)
     {
         var baseChar = characters.Values.FirstOrDefault(c => c.Role != "player" && c.Role != "hostile")
             ?? characters.Values.First();
+
+        if (withSettlementsAndSpawn && settlementDefs.Count == 0)
+        {
+            var settlementCount = Math.Max(4, Math.Min(16, count / 50));
+            for (var s = 1; s <= settlementCount; s++)
+            {
+                var sId = $"settlement_{s}";
+                var sDef = new SettlementDefinition
+                {
+                    Id = sId,
+                    Name = $"Поселение #{s}",
+                    AllowAutomaticReplacement = true,
+                    Vacancies = [
+                        new() { Id = $"{sId}_healer", Role = "healer", Priority = 90 },
+                        new() { Id = $"{sId}_guard", Role = "guard", Priority = 80 },
+                        new() { Id = $"{sId}_farmer", Role = "farmer", Priority = 60 },
+                        new() { Id = $"{sId}_merchant", Role = "merchant", Priority = 70 }
+                    ]
+                };
+                settlementDefs[sId] = sDef;
+                settlements[sId] = new SettlementRuntimeState
+                {
+                    SettlementId = sId,
+                    Name = sDef.Name,
+                    Prosperity = 65,
+                    FoodSupply = 70,
+                    MedicineSupply = 50,
+                    DefenseLevel = 60,
+                    Morale = 70,
+                    Vacancies = sDef.Vacancies.Select(v => v with { }).ToList(),
+                    OpenVacancyIds = sDef.Vacancies.Select(v => v.Id).ToList(),
+                    NeededRole = "healer"
+                };
+            }
+        }
+
+        if (withSettlementsAndSpawn && spawnSourceDefs.Count == 0)
+        {
+            var spDef = new SpawnSourceDefinition
+            {
+                Id = "spawn_source_crowd_wolves",
+                Name = "Волчье логово",
+                Kind = "radius",
+                X = Width * 0.75,
+                Z = Depth * 0.75,
+                Radius = 30.0,
+                MaxAlive = 4,
+                CooldownSeconds = 4.0,
+                Entries = [new() { Id = "crowd_wolves_entry", CharacterId = baseChar.Id, Weight = 1.0 }]
+            };
+            spawnSourceDefs[spDef.Id] = spDef;
+            spawnLedgers[spDef.Id] = new SpawnLedgerEntry
+            {
+                SourceId = spDef.Id,
+                Enabled = true,
+                GenerationIndex = 0,
+                TotalSpawned = 0,
+                TotalDeaths = 0,
+                ActiveActorIds = [],
+                LastStatusReason = "ready"
+            };
+        }
+
+        var settlementIds = settlements.Keys.ToList();
+
         for (var i = 1; i <= count; i++)
         {
             var npcId = $"crowd_npc_{i}";
@@ -2087,15 +2258,71 @@ public sealed partial class GameWorld
                 MaxHp = baseChar.MaxHp
             };
             // Keep actors on map for active/nearby/distant tier transitions
-            actors.Add(actor);
+            AddActor(actor);
+
+            string? assignedSettlementId = null;
+            string? assignedJobId = null;
+            string role = baseChar.Role;
+            if (settlementIds.Count > 0)
+            {
+                assignedSettlementId = settlementIds[(i - 1) % settlementIds.Count];
+                var st = settlements[assignedSettlementId];
+                if (st.OpenVacancyIds.Count > 0 && (i % 7 == 0))
+                {
+                    var vacId = st.OpenVacancyIds[0];
+                    st.OpenVacancyIds.RemoveAt(0);
+                    var vacIdx = st.Vacancies.FindIndex(v => v.Id == vacId);
+                    if (vacIdx >= 0)
+                    {
+                        var vac = st.Vacancies[vacIdx];
+                        st.Vacancies[vacIdx] = vac with { HolderCharacterId = npcId };
+                        assignedJobId = vacId;
+                        role = vac.Role;
+                    }
+                }
+            }
+
             var state = CreateNpcSocialState(npcId, actor, baseChar, "crowd", i) with
             {
-                Name = $"Житель #{i}"
+                Name = $"Житель #{i}",
+                SettlementId = assignedSettlementId,
+                CurrentRole = role,
+                AssignedJobId = assignedJobId,
+                CurrentActivity = (i % 3 == 0) ? "work" : (i % 3 == 1) ? "socialize" : "idle"
             };
             npcStates[npcId] = state;
             npcActorCache[npcId] = actor;
+
+            // Form relationships and memories among neighbors in same settlement
+            if (withSettlementsAndSpawn && i > 1 && assignedSettlementId is not null && i % 4 == 0)
+            {
+                var prevId = $"crowd_npc_{i - 1}";
+                if (npcStates.ContainsKey(prevId))
+                {
+                    var r1 = new RelationshipEdge { FromNpcId = npcId, ToNpcId = prevId, Kind = "friend", Trust = 35, Affection = 40, Respect = 20, Resentment = 0 };
+                    var r2 = new RelationshipEdge { FromNpcId = prevId, ToNpcId = npcId, Kind = "friend", Trust = 35, Affection = 40, Respect = 20, Resentment = 0 };
+                    relationshipIndexByPair[(r1.FromNpcId, r1.ToNpcId)] = relationships.Count;
+                    relationships.Add(r1);
+                    relationshipIndexByPair[(r2.FromNpcId, r2.ToNpcId)] = relationships.Count;
+                    relationships.Add(r2);
+
+                    var mem = new NpcMemoryFact { Id = $"mem_crowd_{i}", NpcId = npcId, Kind = "routine_interaction", SubjectId = prevId, Value = "Соседский разговор", Importance = 10, Occurrences = 1, Tick = Tick, Pinned = false };
+                    npcMemories.Add(mem);
+                    if (!memoriesByNpc.TryGetValue(npcId, out var mList))
+                    {
+                        mList = [];
+                        memoriesByNpc[npcId] = mList;
+                    }
+                    mList.Add(mem);
+                }
+            }
         }
         UpdateSimulationTiers();
+        if (withSettlementsAndSpawn)
+        {
+            UpdateNpcSchedules(forceImmediate: true);
+            UpdateSpawnSources(initial: true);
+        }
     }
 
     // ---------- Save / Restore P3 State ----------
@@ -2115,11 +2342,38 @@ public sealed partial class GameWorld
             foreach (var s in state.NpcSocialStates) npcStates[s.NpcId] = s;
         }
         relationships.Clear();
-        relationships.AddRange(state.Relationships);
+        relationshipIndexByPair.Clear();
+        foreach (var r in state.Relationships)
+        {
+            relationshipIndexByPair[(r.FromNpcId, r.ToNpcId)] = relationships.Count;
+            relationships.Add(r);
+        }
+
         npcMemories.Clear();
-        npcMemories.AddRange(state.NpcMemories);
+        memoriesByNpc.Clear();
+        foreach (var m in state.NpcMemories)
+        {
+            npcMemories.Add(m);
+            if (!memoriesByNpc.TryGetValue(m.NpcId, out var mList))
+            {
+                mList = [];
+                memoriesByNpc[m.NpcId] = mList;
+            }
+            mList.Add(m);
+        }
+
         npcBeliefs.Clear();
-        npcBeliefs.AddRange(state.NpcBeliefs);
+        beliefsByNpc.Clear();
+        foreach (var b in state.NpcBeliefs)
+        {
+            npcBeliefs.Add(b);
+            if (!beliefsByNpc.TryGetValue(b.NpcId, out var bList))
+            {
+                bList = [];
+                beliefsByNpc[b.NpcId] = bList;
+            }
+            bList.Add(b);
+        }
         if (state.Settlements.Count > 0)
         {
             settlements.Clear();

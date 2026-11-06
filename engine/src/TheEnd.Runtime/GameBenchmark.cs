@@ -97,6 +97,79 @@ public static class GameBenchmark
         report.Timings.Add(Timed(scene, "загрузка сохранения", npcs, 5, _ => GameWorld.Restore(project, state, world.Tick, 7)));
     }
 
+    private static void RunSocialSimulation(BenchmarkReport report, string scene, int npcs, int ticks)
+    {
+        var dialogue = new DialogueDefinition
+        {
+            Id = "dlg_benchmark",
+            Name = "Тестовый диалог",
+            StartNodeId = "root",
+            Nodes = [
+                new()
+                {
+                    Id = "root",
+                    Speaker = "npc",
+                    Text = "Приветствую тебя, путник!",
+                    Choices = [
+                        new() { Id = "c_greet", Text = "Здравствуй!", NextNodeId = "node_bye" },
+                        new() { Id = "c_leave", Text = "Бывай.", NextNodeId = "node_bye" }
+                    ]
+                },
+                new()
+                {
+                    Id = "node_bye",
+                    Speaker = "npc",
+                    Text = "Удачи на дорогах.",
+                    Choices = []
+                }
+            ]
+        };
+        var project = World(0, 50, false, false) with
+        {
+            Dialogues = [dialogue]
+        };
+
+        var world = new GameWorld(project, 42);
+        world.PopulateSimulatedCrowd(npcs, withSettlementsAndSpawn: true);
+
+        // Warmup steps
+        for (var i = 0; i < 15; i++) world.Step();
+
+        report.Timings.Add(Timed(scene, "тик правил", npcs, ticks, tick =>
+        {
+            Walk(world, tick, 1024);
+            world.Step();
+        }));
+
+        var dialogueTarget = "crowd_npc_1";
+        report.Timings.Add(Timed(scene, "задержка диалога", npcs, 30, _ =>
+        {
+            world.Input(new() { Type = "startDialogue", TargetId = dialogueTarget, DialogueId = "dlg_benchmark" });
+            world.Input(new() { Type = "closeDialogue" });
+        }));
+
+        report.Timings.Add(Timed(scene, "снимок мира для кадра", npcs, 60, _ => world.State()));
+
+        string saved = "";
+        report.Timings.Add(Timed(scene, "сохранение в активном мире", npcs, 10, _ => saved = ContractJson.Write(world.State())));
+        report.Sizes.Add(new(scene, "размер сохранения", npcs, Math.Max(saved.Length / 1024.0, 0.001), "КБ"));
+
+        var snap = world.State();
+        var activeCount = snap.NpcSocialStates.Count(s => s.SimulationTier == "active");
+        var nearbyCount = snap.NpcSocialStates.Count(s => s.SimulationTier == "nearby");
+        var distantCount = snap.NpcSocialStates.Count(s => s.SimulationTier == "distant");
+        var relCount = snap.Relationships.Count;
+        var memCount = snap.NpcMemories.Count;
+
+        report.Sizes.Add(new(scene, "NPC активных рядом", npcs, Math.Max(activeCount + nearbyCount, 0.001), "персонажей"));
+        report.Sizes.Add(new(scene, "NPC далёких", npcs, Math.Max(distantCount, 0.001), "персонажей"));
+        report.Sizes.Add(new(scene, "отношений в графе", npcs, Math.Max(relCount, 0.001), "связей"));
+        report.Sizes.Add(new(scene, "воспоминаний в мире", npcs, Math.Max(memCount, 0.001), "фактов"));
+
+        var state = ContractJson.Read<GameWorldState>(saved);
+        report.Timings.Add(Timed(scene, "загрузка сохранения", npcs, 5, _ => GameWorld.Restore(project, state, world.Tick, 42)));
+    }
+
     private static void RunStore(BenchmarkReport report, int placements, int edits)
     {
         var root = Path.Combine(Path.GetTempPath(), "theend-benchmark-" + Guid.NewGuid().ToString("N"));
@@ -192,6 +265,8 @@ public static class GameBenchmark
             RunWorld(report, "NPC преследуют и бьют героя", npcs, quick ? 50 : 5000, true, false, ticks);
         foreach (var npcs in quick ? new[] { 10 } : [50, 250])
             RunWorld(report, "NPC стреляют умениями (боевые эффекты)", npcs, quick ? 50 : 5000, true, true, ticks);
+        foreach (var npcs in quick ? new[] { 50 } : [1000, 3000])
+            RunSocialSimulation(report, "P3 симуляция: NPC с расписаниями, поселениями и спавном", npcs, quick ? 30 : ticks);
         // 10000 is the schema limit of ProjectDocument.placements.
         foreach (var placements in quick ? new[] { 20 } : [1000, 9975])
             RunStore(report, placements, quick ? 2 : 20);

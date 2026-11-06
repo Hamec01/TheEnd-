@@ -53,6 +53,9 @@ public sealed partial class GameWorld
     private readonly ulong seed;
     private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
     private readonly List<Actor> actors = [];
+    private readonly Dictionary<string, Actor> actorsById = new(StringComparer.Ordinal);
+    private void AddActor(Actor actor) { actors.Add(actor); actorsById[actor.Id] = actor; }
+    private void RemoveActor(Actor actor) { actors.Remove(actor); actorsById.Remove(actor.Id); }
     private readonly Dictionary<string, QuestState> quests = new(StringComparer.Ordinal);
     private readonly List<GameEvent> log = [];
     private ArenaRun? arena;
@@ -99,7 +102,7 @@ public sealed partial class GameWorld
             strokes.Add((stroke, stroke.Points.Min(p => p.X) - stroke.Radius, stroke.Points.Min(p => p.Z) - stroke.Radius, stroke.Points.Max(p => p.X) + stroke.Radius, stroke.Points.Max(p => p.Z) + stroke.Radius));
         var spawn = project.Placements.FirstOrDefault(p => p.Kind == "spawn");
         (spawnX, spawnZ) = spawn is null ? (Width / 2, Depth / 2) : (spawn.X, spawn.Z);
-        actors.Add(new Actor { Id = PlayerId, CharacterId = hero.Id, Team = "player", X = spawnX, Z = spawnZ, HomeX = spawnX, HomeZ = spawnZ, Hp = hero.MaxHp, MaxHp = hero.MaxHp });
+        AddActor(new Actor { Id = PlayerId, CharacterId = hero.Id, Team = "player", X = spawnX, Z = spawnZ, HomeX = spawnX, HomeZ = spawnZ, Hp = hero.MaxHp, MaxHp = hero.MaxHp });
         foreach (var (placement, components) in placements.Values)
         {
             if (placement.Kind != "npc" || components.Links?.DefinitionId is not { } characterId || !characters.TryGetValue(characterId, out var character)) continue;
@@ -110,7 +113,7 @@ public sealed partial class GameWorld
                 homeX = homePl.Placement.X;
                 homeZ = homePl.Placement.Z;
             }
-            actors.Add(new Actor { Id = placement.Id, CharacterId = character.Id, PlacementId = placement.Id, Team = TeamOf(character),
+            AddActor(new Actor { Id = placement.Id, CharacterId = character.Id, PlacementId = placement.Id, Team = TeamOf(character),
                 X = placement.X, Z = placement.Z, HomeX = homeX, HomeZ = homeZ, Hp = character.MaxHp, MaxHp = character.MaxHp });
         }
         Gold = project.Gameplay?.StartingGold ?? 0;
@@ -460,10 +463,10 @@ public sealed partial class GameWorld
     private const int MaxCorpses = 40;
     private void LeaveCorpse(Actor actor)
     {
-        actors.Add(new Actor { Id = $"{actor.Id}-corpse-{++serial}", CharacterId = actor.CharacterId, PlacementId = actor.PlacementId, Team = actor.Team,
+        AddActor(new Actor { Id = $"{actor.Id}-corpse-{++serial}", CharacterId = actor.CharacterId, PlacementId = actor.PlacementId, Team = actor.Team,
             X = actor.X, Z = actor.Z, HomeX = actor.X, HomeZ = actor.Z, FacingX = actor.FacingX, FacingZ = actor.FacingZ, Hp = 0, MaxHp = actor.MaxHp, Action = "dead" });
         var corpses = actors.Where(a => a.Id.Contains("-corpse-", StringComparison.Ordinal)).ToList();
-        foreach (var old in corpses.Take(Math.Max(0, corpses.Count - MaxCorpses))) actors.Remove(old);
+        foreach (var old in corpses.Take(Math.Max(0, corpses.Count - MaxCorpses))) RemoveActor(old);
     }
     private void Revive(Actor actor)
     {
@@ -516,7 +519,7 @@ public sealed partial class GameWorld
     private void StartArena(WorldPlacement placement, ArenaDefinition definition)
     {
         if (arena is not null) { Event("error", "Бой на арене уже идёт."); return; }
-        actors.RemoveAll(a => a.ArenaRunId is not null && a.Id != PlayerId && !a.Alive);
+        foreach (var dead in actors.Where(a => a.ArenaRunId is not null && a.Id != PlayerId && !a.Alive).ToList()) RemoveActor(dead);
         var player = Player;
         arena = new() { Id = "arena-run-" + (++serial), ArenaId = definition.Id, PlacementId = placement.Id, Wave = 0, CenterX = placement.X, CenterZ = placement.Z,
             Radius = definition.Radius, ReturnX = player.X, ReturnZ = player.Z, NextWaveIn = 0 };
@@ -537,7 +540,7 @@ public sealed partial class GameWorld
         {
             var angle = baseAngle + (i - (count - 1) / 2.0) * Math.Min(.6, Math.PI * 1.4 / Math.Max(1, count));
             var x = Math.Clamp(run.CenterX + Math.Cos(angle) * run.Radius * .6, 0, Width); var z = Math.Clamp(run.CenterZ + Math.Sin(angle) * run.Radius * .6, 0, Depth);
-            actors.Add(new Actor { Id = $"{run.Id}-w{wave}-{i}", CharacterId = character.Id, Team = "hostile", X = x, Z = z, HomeX = x, HomeZ = z,
+            AddActor(new Actor { Id = $"{run.Id}-w{wave}-{i}", CharacterId = character.Id, Team = "hostile", X = x, Z = z, HomeX = x, HomeZ = z,
                 Hp = character.MaxHp, MaxHp = character.MaxHp, ArenaRunId = run.Id, FacingX = -Math.Cos(angle), FacingZ = -Math.Sin(angle) });
         }
         Event("arena", $"Волна {wave + 1}/{definition.Waves.Count}: {character.Name} × {count}.");
@@ -565,7 +568,7 @@ public sealed partial class GameWorld
     {
         if (arena is not { } run) return;
         // The fallen stay on the sand; only fighters still standing leave with the arena.
-        actors.RemoveAll(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive);
+        foreach (var standing in actors.Where(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive).ToList()) RemoveActor(standing);
         Player.ArenaRunId = null; arena = null;
     }
 
@@ -720,7 +723,7 @@ public sealed partial class GameWorld
     {
         var d = Distance(ax, az, bx, bz); return d < 1e-9 ? (1, 0) : ((bx - ax) / d, (bz - az) / d);
     }
-    private Actor? Find(string id) => actors.FirstOrDefault(a => a.Id == id);
+    private Actor? Find(string id) => actorsById.GetValueOrDefault(id);
 
     private void Event(string kind, string text, double? x = null, double? z = null)
     {
@@ -781,15 +784,19 @@ public sealed partial class GameWorld
             if (!world.items.ContainsKey(id)) throw new InvalidDataException($"Сохранение: неизвестный предмет {id}.");
         if (state.Arena is { } run && (!world.arenas.ContainsKey(run.ArenaId) || run.Wave >= world.arenas[run.ArenaId].Waves.Count)) throw new InvalidDataException("Сохранение: неизвестная арена.");
         world.actors.Clear();
-        world.actors.AddRange(state.Actors.Select(a => new Actor
+        world.actorsById.Clear();
+        foreach (var a in state.Actors)
         {
-            Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
-            FacingX = a.FacingX, FacingZ = a.FacingZ, Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = a.ActionTime, ActionId = a.ActionId,
-            AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
-            OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving,
-            Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-            CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0
-        }));
+            world.AddActor(new Actor
+            {
+                Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
+                FacingX = a.FacingX, FacingZ = a.FacingZ, Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = a.ActionTime, ActionId = a.ActionId,
+                AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
+                OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving,
+                Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0
+            });
+        }
         foreach (var a in state.Actors)
             if (a.CastSkillId is { } cast && !world.skills.ContainsKey(cast) || a.Cooldowns.Any(c => !world.skills.ContainsKey(c.SkillId))) throw new InvalidDataException($"Сохранение: неизвестное умение у {a.Id}.");
         foreach (var e in state.Effects)
