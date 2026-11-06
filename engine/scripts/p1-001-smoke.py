@@ -196,13 +196,17 @@ if phase == 'first':
         window.key(view, 0x57); time.sleep(.2)
         at = to_px(now['x'], now['z']); drag(at, (at[0] + 30, at[1])); synced(); moved = by_id(state['a'])
         row('S35', 'Точность при перемещении', 'протянуть объект', 'размер не меняется ни на бит', f"ширина {now['width']!r} → {moved['width']!r}, высота {now['height']!r} → {moved['height']!r}", 'ok' if moved['width'] == now['width'] and moved['height'] == now['height'] else 'defect')
-        combo(key=0x5A)
+        if moved and moved['x'] != now['x']: combo(key=0x5A)
         off = frame(); window.key(view, 0x43); time.sleep(.3); on = frame(); window.key(view, 0x43); time.sleep(.3); back_off = frame()
         row('S20', 'Режим коллизий C', 'выделить объект, C, C', 'контур коллизии появляется и исчезает', f'вкл {changed(off, on)} пикс, выкл {changed(off, back_off)} пикс', 'ok' if changed(off, on) > 50 and changed(off, back_off) == 0 else 'manual')
 
     @scenario('S13', 'Удаление и дублирование')
     def _():
-        start = by_id(state['b']); window.click(view, *to_px(start['x'], start['z'])); time.sleep(.3)
+        start = by_id(state.get('b')) or (doc()['placements'][-1] if doc()['placements'] else None)
+        if not start:
+            row('S13', 'Дублирование', '-', 'объект на карте', 'нет объектов для дублирования', 'defect')
+            return
+        window.click(view, *to_px(start['x'], start['z'])); time.sleep(.3)
         count = len(doc()['placements'])
         combo(key=0x44); now = doc()['placements']; ids = [p['id'] for p in now]
         row('S13', 'Дублирование', 'Ctrl+D', 'новый объект с новым ID', f"объектов {count} → {len(now)}, ID уникальны: {len(ids) == len(set(ids))}", 'ok' if len(now) == count + 1 and len(ids) == len(set(ids)) else 'defect')
@@ -211,7 +215,10 @@ if phase == 'first':
 
     @scenario('S15', 'Заблокированный объект')
     def _():
-        start = by_id(state['b'])
+        start = by_id(state.get('b')) or (doc()['placements'][-1] if doc()['placements'] else None)
+        if not start:
+            row('S15', 'Блокировка: мышь', '-', 'объект на карте', 'нет объектов для блокировки', 'defect')
+            return
         edit({'type': 'object.transform', 'placement': {**start, 'locked': True}})
         at = to_px(start['x'], start['z'])
         drag(at, (at[0] + 50, at[1])); synced()
