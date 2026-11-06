@@ -103,8 +103,15 @@ public sealed partial class GameWorld
         foreach (var (placement, components) in placements.Values)
         {
             if (placement.Kind != "npc" || components.Links?.DefinitionId is not { } characterId || !characters.TryGetValue(characterId, out var character)) continue;
+            var homeX = placement.X;
+            var homeZ = placement.Z;
+            if (!string.IsNullOrEmpty(character.HomePlacementId) && placements.TryGetValue(character.HomePlacementId, out var homePl))
+            {
+                homeX = homePl.Placement.X;
+                homeZ = homePl.Placement.Z;
+            }
             actors.Add(new Actor { Id = placement.Id, CharacterId = character.Id, PlacementId = placement.Id, Team = TeamOf(character),
-                X = placement.X, Z = placement.Z, HomeX = placement.X, HomeZ = placement.Z, Hp = character.MaxHp, MaxHp = character.MaxHp });
+                X = placement.X, Z = placement.Z, HomeX = homeX, HomeZ = homeZ, Hp = character.MaxHp, MaxHp = character.MaxHp });
         }
         Gold = project.Gameplay?.StartingGold ?? 0;
         foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.ContainsKey(id)) Bag.Add(id);
@@ -176,8 +183,12 @@ public sealed partial class GameWorld
             case "setWorldHour" when input.WorldHour is { } wh: SetWorldHour(wh); break;
             case "assignVacancy" when input.SettlementId is { } sid && input.VacancyId is { } vid && input.TargetId is { } tid: AssignVacancy(sid, vid, tid, input.Forced == true); break;
             case "reportSettlementDeficit" when input.SettlementId is { } sid && input.DeficitKind is { } dk: ReportSettlementDeficit(sid, dk, 30); break;
+            case "resolveSettlementDeficit" when input.SettlementId is { } sid && input.DeficitKind is { } dk: ResolveSettlementDeficit(sid, dk, 30); break;
+            case "captureSettlement" when input.SettlementId is { } sid: CaptureSettlement(sid); break;
             case "presentEvidence" when input.TargetId is { } tid: PresentEvidence(tid, input.SubjectId ?? "", input.ItemId); break;
             case "socialInteract" when input.TargetId is { } tid && input.SocialInteractionKind is { } sik: SocialInteract(input.SubjectId ?? PlayerId, tid, sik, input.DialogueId); break;
+            case "setFlag" when input.TargetId is { } flag: flags.Add(flag); RefreshHiddenQuests(); RecheckQuests(); break;
+            case "clearFlag" when input.TargetId is { } flag: flags.Remove(flag); RecheckQuests(); break;
             default: throw new InvalidDataException("Неполная команда игрока.");
         }
     }
@@ -479,6 +490,7 @@ public sealed partial class GameWorld
                 return;
             }
             if (Hostile(Player, npc)) { Event("error", "Враг не будет разговаривать."); return; }
+            DiscoverFactsAboutSubject(npc.CharacterId, "discovery");
             Talk(characters[npc.CharacterId]);
             TryTriggerQuestInteraction("npc_interact", npc.CharacterId);
             return;

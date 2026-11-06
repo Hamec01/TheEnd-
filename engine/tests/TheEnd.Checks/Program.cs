@@ -68,6 +68,7 @@ LibraryChecks.Run(Check);
 GameplayChecks.Run(Check, Reject);
 SkillChecks.Run(Check);
 ZoneQuestChecks.Run(Check);
+BehavioralCoverageChecks.Run(Check);
 NpcDialogueSocialChecks.Run(Check, Reject);
 QuestRuntimeRepairChecks.Run(Check);
 DataModelChecks.Run(Check, Reject);

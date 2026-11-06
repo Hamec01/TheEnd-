@@ -652,6 +652,116 @@ public sealed partial class GameWorld
         return false;
     }
 
+    public bool IsSettlementProtected(string settlementId, out string reason)
+    {
+        foreach (var quest in AllQuestDefinitions())
+        {
+            foreach (var dep in quest.Dependencies)
+            {
+                if (dep.TargetKind is not ("settlement" or "city") || dep.TargetId != settlementId || dep.Policy != "protected") continue;
+                if (dep.Scope == "always")
+                {
+                    if (!quests.TryGetValue(quest.Id, out var s) || s.Status is not ("completed" or "failed" or "unavailable" or "definition_missing"))
+                    {
+                        reason = $"Поселение «{(settlements.TryGetValue(settlementId, out var st) ? st.Name : settlementId)}» защищено сюжетом задания «{quest.Name}».";
+                        return true;
+                    }
+                }
+                else if (quests.TryGetValue(quest.Id, out var state) && IsDependencyActiveForQuest(quest, state, dep))
+                {
+                    reason = $"Поселение «{(settlements.TryGetValue(settlementId, out var st) ? st.Name : settlementId)}» защищено сюжетом задания «{quest.Name}».";
+                    return true;
+                }
+            }
+        }
+        reason = "";
+        return false;
+    }
+
+    public bool CaptureSettlement(string settlementId)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st)) return false;
+        if (IsSettlementProtected(settlementId, out var reason))
+        {
+            Event("quest", reason);
+            return false;
+        }
+
+        settlements[settlementId] = st with { DefenseLevel = 0, Morale = 0, Prosperity = Math.Min(st.Prosperity, 10.0) };
+        Event("world", $"Поселение «{st.Name}» захвачено!");
+
+        var factId = $"settlement_captured_{settlementId}";
+        if (!worldFacts.Any(f => f.Id == factId))
+        {
+            worldFacts.Add(new WorldFactState
+            {
+                Id = factId,
+                Kind = "settlement_captured",
+                SubjectId = settlementId,
+                Value = "captured",
+                Tick = Tick,
+                NotificationPolicy = "immediate",
+                X = Player.X,
+                Z = Player.Z
+            });
+            RecordLocalWitnessedWorldFact(worldFacts[^1], Player.X, Player.Z);
+        }
+
+        OnSettlementCaptured(settlementId, factId);
+        return true;
+    }
+
+    private void OnSettlementCaptured(string settlementId, string factId)
+    {
+        foreach (var quest in AllQuestDefinitions().ToList())
+        {
+            var dep = quest.Dependencies.FirstOrDefault(d => d.TargetKind is ("settlement" or "city") && d.TargetId == settlementId);
+            if (dep is null) continue;
+
+            quests.TryGetValue(quest.Id, out var state);
+            if (state is null)
+            {
+                if (dep.Policy == "allow_permanent_loss")
+                {
+                    var loss = dep.LossStatus == "unavailable" ? "unavailable" : "failed";
+                    var stepId = Steps(quest).FirstOrDefault()?.Id ?? "";
+                    quests[quest.Id] = new QuestState
+                    {
+                        QuestId = quest.Id,
+                        Status = loss,
+                        StepId = stepId,
+                        KnownStatus = loss,
+                        KnownStepId = stepId
+                    };
+                    Event("quest", $"Задание «{quest.Name}» недоступно: поселение захвачено.");
+                }
+                continue;
+            }
+
+            if (state.Status is "completed" or "failed" or "unavailable") continue;
+
+            if (dep.Policy == "alternate_path" && !string.IsNullOrEmpty(dep.AlternateStepId))
+            {
+                var altStep = Steps(quest).FirstOrDefault(s => s.Id == dep.AlternateStepId);
+                if (altStep is not null)
+                {
+                    TransitionToStep(quest, state, altStep, notifyHero: true);
+                    state.KnownStepId = altStep.Id;
+                    state.KnownStatus = state.Status;
+                    Event("quest", $"{quest.Name}: город захвачен, открыт альтернативный путь.");
+                    Advance(quest, state);
+                }
+            }
+            else if (dep.Policy == "allow_permanent_loss")
+            {
+                state.Status = dep.LossStatus ?? "failed";
+                state.KnownStatus = state.Status;
+                CleanupQuestItemsOnTerminal(quest.Id);
+                Event("quest", $"Задание «{quest.Name}» провалено: поселение захвачено.");
+            }
+        }
+    }
+
     private bool HasPermanentLossPolicy(string characterId)
     {
         foreach (var quest in AllQuestDefinitions())
@@ -912,6 +1022,10 @@ public sealed partial class GameWorld
         foreach (var quest in AllQuestDefinitions().ToList())
         {
             if (!quests.TryGetValue(quest.Id, out var state)) continue;
+            if (state.Status is not ("active" or "offered")) continue;
+
+            // TIME-04: Deterministic order: check objective completion before expiration
+            Advance(quest, state);
             if (state.Status is not ("active" or "offered")) continue;
 
             // Step deadline check first
@@ -1420,6 +1534,28 @@ public sealed partial class GameWorld
         if (string.IsNullOrEmpty(targetId)) return null;
         if (string.IsNullOrEmpty(giverId)) giverId = characters.Keys.FirstOrDefault() ?? "";
         if (!characters.ContainsKey(giverId)) return null;
+
+        // DYN-04: If dynamic quest tries to bind to dead NPC
+        var isGiverDead = permanentDeadNpcIds.Contains(giverId)
+            || (npcStates.TryGetValue(giverId, out var gs) && !gs.Alive)
+            || (actors.FirstOrDefault(a => a.CharacterId == giverId || a.Id == giverId) is { } ga && !ga.Alive);
+
+        if (isGiverDead)
+        {
+            var fallbackGiver = bindings.GetValueOrDefault("fallbackGiver");
+            if (!string.IsNullOrEmpty(fallbackGiver) && characters.ContainsKey(fallbackGiver)
+                && !permanentDeadNpcIds.Contains(fallbackGiver)
+                && (!npcStates.TryGetValue(fallbackGiver, out var fgs) || fgs.Alive)
+                && (actors.FirstOrDefault(a => a.CharacterId == fallbackGiver || a.Id == fallbackGiver) is not { Alive: false }))
+            {
+                giverId = fallbackGiver;
+            }
+            else
+            {
+                Event("error", $"Динамическое задание «{tpl.Id}»: квестодатель «{giverId}» мёртв, генерация отклонена без битых ссылок.");
+                return null;
+            }
+        }
 
         var validTarget = tpl.ObjectiveType switch
         {

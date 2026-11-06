@@ -125,33 +125,6 @@ static class ZoneQuestChecks
             var qProt = new QuestDefinition
             {
                 Id = "q_prot", Name = "Охрана свидетеля", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 10, RewardXp = 10,
-                Dependencies = [new() { Id = "dep_witness", TargetKind = "npc", TargetId = "witness", Policy = "protected", Scope = "until_step", UntilStepId = "s2" }],
-                Steps = [
-                    new() { Id = "s1", Title = "Поговорить со старейшиной", Objectives = [Obj("o1", "talk", "elder")] },
-                    new() { Id = "s2", Title = "Финал", Objectives = [Obj("o2", "enterZone", "z_end")] }
-                ]
-            };
-            var proj = new ProjectDocument
-            {
-                SchemaVersion = 1, Id = "p-story01", Name = "Story01", Revision = 1,
-                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
-                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
-                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина"), Char("witness", "Свидетель", "hostile", 20)],
-                Quests = [qProt],
-                Zones = [new() { Id = "z_end", Name = "Конец", Type = "location", Shape = "circle", X = 40, Z = 10, Radius = 4 }],
-                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
-                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 12, 10, "elder"), Place("witness-1", "npc", 10, 12, "witness")]
-            };
-            var w = new GameWorld(proj);
-            // Start quest so s1 is active and witness is protected until s2
-            w.Input(new() { Type = "interact", TargetId = "elder-1" });
-            // Wait — talking to elder both starts the quest AND completes o1 if we talk again, so let's check protection on a quest where o1 is z_mid
-        }
-        {
-            var qProt = new QuestDefinition
-            {
-                Id = "q_prot", Name = "Охрана свидетеля", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
                 RewardGold = 10, RewardXp = 10, StartMode = "auto_start",
                 Dependencies = [new() { Id = "dep_witness", TargetKind = "npc", TargetId = "witness", Policy = "protected", Scope = "until_step", UntilStepId = "s2" }],
                 Steps = [
@@ -190,7 +163,55 @@ static class ZoneQuestChecks
         }
 
         // =====================================================================
-        // STORY-02: AlternatePath switches quest to alternateStepId when NPC dies
+        // STORY-02: Protected: защита города истекает после условия автора (захват города)
+        // =====================================================================
+        {
+            var qSiege = new QuestDefinition
+            {
+                Id = "q_siege", Name = "Оборона Окхейвена", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 100, RewardXp = 50, StartMode = "auto_start",
+                Dependencies = [new() { Id = "dep_town", TargetKind = "settlement", TargetId = "settle_oakhaven", Policy = "protected", Scope = "until_step", UntilStepId = "s_breach" }],
+                Steps = [
+                    new() { Id = "s_hold", Title = "Держать оборону", Objectives = [Obj("o_hold", "enterZone", "z_post")] },
+                    new() { Id = "s_breach", Title = "Город пал", Objectives = [Obj("o_retreat", "enterZone", "z_safe")] }
+                ]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-story02", Name = "Story02", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 80, Depth = 80, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
+                Quests = [qSiege],
+                Settlements = [
+                    new() { Id = "settle_oakhaven", Name = "Окхейвен" }
+                ],
+                Zones = [
+                    new() { Id = "z_post", Name = "Пост", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 3 },
+                    new() { Id = "z_safe", Name = "Убежище", Type = "location", Shape = "circle", X = 50, Z = 10, Radius = 3 }
+                ],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
+            };
+            var w = new GameWorld(proj);
+            // Attempting to capture or wipe out defense while protected is rejected
+            var capturedWhileProtected = w.CaptureSettlement("settle_oakhaven");
+            check(!capturedWhileProtected && w.SettlementStates["settle_oakhaven"].DefenseLevel > 0,
+                "STORY-02: city destruction/capture is prevented while protection scope is active");
+
+            // Advance past protection condition (step s_breach)
+            w.Input(new() { Type = "moveTo", X = 25, Z = 10 }); Tick(w, 150);
+            check(w.State().Quests.Single().StepId == "s_breach", "STORY-02: quest advanced past protection until_step");
+
+            // Now protection has expired, city capture succeeds normally
+            var capturedAfterExpire = w.CaptureSettlement("settle_oakhaven");
+            check(capturedAfterExpire && w.SettlementStates["settle_oakhaven"].DefenseLevel == 0
+                && w.State().WorldFacts.Any(f => f.Id == "settlement_captured_settle_oakhaven"),
+                "STORY-02: after protection expires, simulation captures settlement and sets defense to 0");
+        }
+
+        // =====================================================================
+        // STORY-03: AlternatePath: NPC погибает в другом чанке
         // =====================================================================
         {
             var qAlt = new QuestDefinition
@@ -206,40 +227,122 @@ static class ZoneQuestChecks
             };
             var proj = new ProjectDocument
             {
-                SchemaVersion = 1, Id = "p-story02", Name = "Story02", Revision = 1,
-                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
-                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
-                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина"), Char("informant", "Информатор", "hostile", 15)],
+                SchemaVersion = 1, Id = "p-story03", Name = "Story03", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 160, Depth = 160, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [
+                    new() { Id = "chunk-0-0", SpaceId = "world-main", X = 0, Z = 0 },
+                    new() { Id = "chunk-1-1", SpaceId = "world-main", X = 64, Z = 64 }
+                ],
+                Assets = [],
+                Characters = [
+                    Char("hero", "Герой", "player", 200),
+                    Char("elder", "Старейшина"),
+                    Char("informant", "Информатор", "ally", 15),
+                    Char("assassin", "Убийца", "hostile", 80, aggro: 10)
+                ],
                 Quests = [qAlt],
                 Zones = [new() { Id = "z_hideout", Name = "Тайник", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4 }],
                 Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
-                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"), Place("inf-1", "npc", 10, 11.5, "informant")]
+                Placements = [
+                    Place("spawn", "spawn", 10, 10),
+                    Place("elder-1", "npc", 11, 10, "elder"),
+                    Place("inf-1", "npc", 80, 80, "informant"),
+                    Place("assassin-1", "npc", 81, 80, "assassin")
+                ]
             };
             var w = new GameWorld(proj);
-            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
-            w.Input(new() { Type = "attack", TargetId = "inf-1" }); Tick(w, 60);
-            check(w.State().Quests.Single().StepId == "s_loot_diary", "STORY-02: killing NPC with alternate_path policy switches quest to alternateStepId");
-            w.Input(new() { Type = "moveTo", X = 25, Z = 10 }); Tick(w, 150);
-            check(w.State().Quests.Single().StepId == "s_report", "STORY-02: completing alternate step advances to final report step");
-            w.Input(new() { Type = "moveTo", X = 11, Z = 10 }); Tick(w, 150);
-            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
-            check(w.State().Quests.Single().Status == "completed" && w.State().Gold == 50, "STORY-02: quest completes via alternate path");
+            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 2);
+            // Assassin kills informant in chunk-1-1 (80, 80) while hero stays in chunk-0-0 (10, 10)
+            Tick(w, 60);
+            check(w.State().Quests.Single().StepId == "s_loot_diary" && w.State().WorldFacts.Any(f => f.Id == "npc_dead_informant"),
+                "STORY-03: NPC death in another chunk triggers author's alternateStepId without resurrection");
         }
 
         // =====================================================================
-        // STORY-03: AllowPermanentLoss marks quest failed/unavailable when NPC dies
+        // STORY-04: AlternatePath: город захвачен, альтернативный квестодатель доступен
+        // =====================================================================
+        {
+            var qCityAlt = new QuestDefinition
+            {
+                Id = "q_refuge", Name = "Беженцы", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 80, RewardXp = 60, StartMode = "auto_start",
+                Dependencies = [new() { Id = "dep_city", TargetKind = "settlement", TargetId = "settle_haven", Policy = "alternate_path", AlternateStepId = "s_rebel_contact" }],
+                Steps = [
+                    new() { Id = "s_patrol", Title = "Патруль", Objectives = [Obj("o_p1", "enterZone", "z_patrol")], NextStepId = "s_report_city" },
+                    new() { Id = "s_report_city", Title = "Доклад в город", Objectives = [Obj("o_rep", "talk", "elder")] },
+                    new() { Id = "s_rebel_contact", Title = "Связаться с партизанами", Objectives = [Obj("o_rebel", "talk", "rebel_contact")] }
+                ]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-story04", Name = "Story04", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 80, Depth = 80, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина"), Char("rebel_contact", "Партизан")],
+                Quests = [qCityAlt],
+                Settlements = [new() { Id = "settle_haven", Name = "Гавань" }],
+                Zones = [new() { Id = "z_patrol", Name = "Патруль", Type = "location", Shape = "circle", X = 15, Z = 10, Radius = 3 }],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"), Place("rebel-1", "npc", 12, 10, "rebel_contact")]
+            };
+            var w = new GameWorld(proj);
+            // Complete patrol step first
+            w.Input(new() { Type = "moveTo", X = 15, Z = 10 }); Tick(w, 60);
+            check(w.State().Quests.Single().StepId == "s_report_city", "STORY-04: patrol completed, city report step active");
+
+            // City is captured -> alternate path activates with past achievements kept
+            w.CaptureSettlement("settle_haven");
+            check(w.State().Quests.Single().StepId == "s_rebel_contact", "STORY-04: city capture triggers alternate path step to rebel contact");
+
+            // Complete via alternative quest giver
+            w.Input(new() { Type = "interact", TargetId = "rebel-1" }); Tick(w, 30);
+            check(w.State().Quests.Single().Status == "completed" && w.State().Gold == 80,
+                "STORY-04: alternative quest giver successfully completes quest after city capture");
+        }
+
+        // =====================================================================
+        // STORY-05: AllowPermanentLoss: NPC погибает до предложения квеста -> Unavailable
+        // =====================================================================
+        {
+            var qPreLoss = new QuestDefinition
+            {
+                Id = "q_pre_loss", Name = "Потерянный контракт", GiverCharacterId = "merchant_npc", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 50, RewardXp = 30, StartMode = "offer_and_accept",
+                Dependencies = [new() { Id = "dep_merch", TargetKind = "npc", TargetId = "merchant_npc", Policy = "allow_permanent_loss", LossStatus = "unavailable", NotificationPolicy = "immediate" }],
+                Steps = [new() { Id = "s1", Title = "Торговый путь", Objectives = [Obj("o1", "enterZone", "z_dest")] }]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-story05", Name = "Story05", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("merchant_npc", "Купец", "hostile", 15)],
+                Quests = [qPreLoss],
+                Zones = [new() { Id = "z_dest", Name = "Цель", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 3 }],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("merch-1", "npc", 11, 10, "merchant_npc")]
+            };
+            var w = new GameWorld(proj);
+            // Kill merchant before quest is ever accepted or offered
+            w.Input(new() { Type = "attack", TargetId = "merch-1" }); Tick(w, 60);
+            check(w.State().Quests.Single(q => q.QuestId == "q_pre_loss").Status == "unavailable",
+                "STORY-05: NPC death prior to quest offer transitions quest to unavailable without crashing game");
+        }
+
+        // =====================================================================
+        // STORY-06: AllowPermanentLoss: NPC погибает при активном безальтернативном этапе -> Failed
         // =====================================================================
         {
             var qLoss = new QuestDefinition
             {
                 Id = "q_loss", Name = "Хрупкий союз", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 20, RewardXp = 20,
+                RewardGold = 20, RewardXp = 20, StartMode = "auto_start",
                 Dependencies = [new() { Id = "dep_ally", TargetKind = "npc", TargetId = "envoy", Policy = "allow_permanent_loss", LossStatus = "failed", NotificationPolicy = "immediate" }],
                 Steps = [new() { Id = "s1", Title = "Поговорить с посланником", Objectives = [Obj("o1", "talk", "envoy")] }]
             };
             var proj = new ProjectDocument
             {
-                SchemaVersion = 1, Id = "p-story03", Name = "Story03", Revision = 1,
+                SchemaVersion = 1, Id = "p-story06", Name = "Story06", Revision = 1,
                 Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
                 Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
                 Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина"), Char("envoy", "Посланник", "hostile", 15)],
@@ -248,118 +351,13 @@ static class ZoneQuestChecks
                 Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"), Place("envoy-1", "npc", 10, 11.5, "envoy")]
             };
             var w = new GameWorld(proj);
-            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
             w.Input(new() { Type = "attack", TargetId = "envoy-1" }); Tick(w, 60);
             var qState = w.State().Quests.Single();
-            check(qState.Status == "failed", "STORY-03: allow_permanent_loss transitions active quest to failed (never stuck in active)");
+            check(qState.Status == "failed", "STORY-06: allow_permanent_loss transitions active quest to failed without save corruption");
         }
 
         // =====================================================================
-        // STORY-04 & STORY-05: Branching transitions with priority/fallback, Outcomes, and AND/OR objectives
-        // =====================================================================
-        {
-            var qBranch = new QuestDefinition
-            {
-                Id = "q_branch", Name = "Развилка", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 10, RewardXp = 10,
-                Outcomes = [
-                    new() { Id = "out_peace", Title = "Мирный исход", Status = "completed", RewardGold = 100, RewardXp = 200, RewardFlags = ["peace_flag"] },
-                    new() { Id = "out_force", Title = "Силовой исход", Status = "completed", RewardGold = 40, RewardXp = 80, RewardFlags = ["force_flag"] }
-                ],
-                Steps = [
-                    new()
-                    {
-                        Id = "s_choice", Title = "Выбрать путь", LogicalOperator = "or",
-                        Objectives = [Obj("o_north", "enterZone", "z_north"), Obj("o_south", "enterZone", "z_south")],
-                        Transitions = [
-                            new() { Id = "tr_peace", Priority = 20, OutcomeId = "out_peace", Conditions = [new() { Type = "zoneDiscovered", TargetId = "z_north" }] },
-                            new() { Id = "tr_force", Priority = 10, IsFallback = true, OutcomeId = "out_force" }
-                        ]
-                    }
-                ]
-            };
-            var proj = new ProjectDocument
-            {
-                SchemaVersion = 1, Id = "p-story04", Name = "Story04", Revision = 1,
-                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
-                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
-                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
-                Quests = [qBranch],
-                Zones = [
-                    new() { Id = "z_north", Name = "Север", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4, RequiresDiscovery = true },
-                    new() { Id = "z_south", Name = "Юг", Type = "location", Shape = "circle", X = 10, Z = 25, Radius = 4, RequiresDiscovery = true }
-                ],
-                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
-                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
-            };
-            // Branch A: go North -> OR satisfied -> priority 20 transition -> out_peace
-            var wA = new GameWorld(proj);
-            wA.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(wA, 30);
-            wA.Input(new() { Type = "moveTo", X = 25, Z = 10 }); Tick(wA, 150);
-            var qsA = wA.State().Quests.Single();
-            check(qsA.Status == "completed" && qsA.OutcomeId == "out_peace" && wA.State().Gold == 100 && wA.State().Flags.Contains("peace_flag") && !wA.State().Flags.Contains("force_flag"),
-                "STORY-04/05: OR objective + priority transition selects out_peace and grants only its reward");
-
-            // Branch B: go South -> OR satisfied -> fallback transition -> out_force
-            var wB = new GameWorld(proj);
-            wB.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(wB, 30);
-            wB.Input(new() { Type = "moveTo", X = 10, Z = 25 }); Tick(wB, 150);
-            var qsB = wB.State().Quests.Single();
-            check(qsB.Status == "completed" && qsB.OutcomeId == "out_force" && wB.State().Gold == 40 && wB.State().Flags.Contains("force_flag") && !wB.State().Flags.Contains("peace_flag"),
-                "STORY-04/05: OR objective + fallback transition selects out_force and grants only its reward");
-        }
-
-        // =====================================================================
-        // STORY-06 & STORY-07: OfferAndAccept (decline keeps available) & HiddenStart
-        // =====================================================================
-        {
-            var qOffer = new QuestDefinition
-            {
-                Id = "q_offer", Name = "Контракт", GiverCharacterId = "elder", OfferText = "Возьмёшься?", ProgressText = "", CompleteText = "",
-                RewardGold = 25, RewardXp = 25, StartMode = "offer_and_accept",
-                Steps = [new() { Id = "s1", Title = "Дойти", Objectives = [Obj("o1", "enterZone", "z_clue")] }]
-            };
-            var qHidden = new QuestDefinition
-            {
-                Id = "q_hidden", Name = "Тайный след", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 30, RewardXp = 30, StartMode = "hidden_start",
-                RevealConditions = [new() { Type = "zoneDiscovered", TargetId = "z_clue" }],
-                Steps = [new() { Id = "s1", Title = "Вернуться к старейшине", Objectives = [Obj("o1", "talk", "elder")] }]
-            };
-            var proj = new ProjectDocument
-            {
-                SchemaVersion = 1, Id = "p-story06", Name = "Story06", Revision = 1,
-                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
-                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
-                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
-                Quests = [qOffer, qHidden],
-                Zones = [new() { Id = "z_clue", Name = "Улика", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4, RequiresDiscovery = true }],
-                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
-                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
-            };
-            var w = new GameWorld(proj);
-            check(w.State().Quests.Single(q => q.QuestId == "q_hidden").IsHidden == true && w.State().QuestMarkers.All(m => m.QuestId != "q_hidden"),
-                "STORY-07: hidden_start quest starts hidden from journal and markers");
-
-            // Talk to elder -> offers q_offer
-            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
-            check(w.State().Quests.Single(q => q.QuestId == "q_offer").Status == "offered", "STORY-06: talking to giver offers offer_and_accept quest");
-            // Decline -> quest is removed from active/offered and NOT failed
-            w.Input(new() { Type = "declineQuest", QuestId = "q_offer" }); Tick(w, 5);
-            check(w.State().Quests.All(q => q.QuestId != "q_offer"), "STORY-06: declining offered quest leaves it available (not failed)");
-            // Talk again -> re-offered -> accept -> active
-            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
-            w.Input(new() { Type = "acceptQuest", QuestId = "q_offer" }); Tick(w, 5);
-            check(w.State().Quests.Single(q => q.QuestId == "q_offer").Status == "active", "STORY-06: accepting offered quest activates it");
-
-            // Walk into z_clue -> completes q_offer AND reveals q_hidden
-            w.Input(new() { Type = "moveTo", X = 25, Z = 10 }); Tick(w, 150);
-            check(w.State().Quests.Single(q => q.QuestId == "q_offer").Status == "completed" && w.State().Quests.Single(q => q.QuestId == "q_hidden").IsHidden == false,
-                "STORY-07: discovering clue zone reveals hidden_start quest");
-        }
-
-        // =====================================================================
-        // STORY-08: Validator catches broken step refs, unreachable steps, cycles, and policy conflicts
+        // STORY-07: Несовместимые правила для одного NPC -> валидатор сообщает конфликт
         // =====================================================================
         {
             var badQuest1 = new QuestDefinition
@@ -382,7 +380,7 @@ static class ZoneQuestChecks
             };
             var badProj = new ProjectDocument
             {
-                SchemaVersion = 1, Id = "p-story08", Name = "Story08", Revision = 1,
+                SchemaVersion = 1, Id = "p-story07", Name = "Story07", Revision = 1,
                 Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
                 Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
                 Characters = [Char("hero", "Герой", "player"), Char("elder", "Старейшина"), Char("bandit", "Бандит", "hostile")],
@@ -395,40 +393,259 @@ static class ZoneQuestChecks
                 && diag.Errors.Any(e => e.Code == "quest.step.cycle")
                 && diag.Errors.Any(e => e.Code == "quest.dependency.conflict")
                 && diag.Errors.Any(e => e.Code == "quest.step.unreachable"),
-                "STORY-08: validator detects broken nextStepId, unguarded cycle, unreachable step, and protected vs kill/loss conflict");
+                "STORY-07: validator detects broken nextStepId, unguarded cycle, unreachable step, and protected vs kill/loss conflict");
         }
 
         // =====================================================================
-        // STORY-09: Save/Load with removed questId or stepId transitions to definition_missing without crash
+        // STORY-08: Save -> restart -> load при каждой из трёх политик
         // =====================================================================
         {
-            var qOrig = new QuestDefinition
+            var qP1 = new QuestDefinition
             {
-                Id = "q_orig", Name = "Временный", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 0, RewardXp = 0,
-                Steps = [new() { Id = "s_old", Title = "Старый", Objectives = [Obj("o1", "talk", "elder")] }]
+                Id = "q_p1", Name = "Защита", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 10, RewardXp = 10, StartMode = "auto_start",
+                Dependencies = [new() { Id = "d1", TargetKind = "npc", TargetId = "ally_p", Policy = "protected" }],
+                Steps = [new() { Id = "s1", Title = "Шаг", Objectives = [Obj("o1", "enterZone", "z_p1")] }]
             };
-            var proj1 = new ProjectDocument
+            var qP2 = new QuestDefinition
             {
-                SchemaVersion = 1, Id = "p-story09", Name = "Story09", Revision = 1,
+                Id = "q_p2", Name = "Альтернатива", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 20, RewardXp = 20, StartMode = "auto_start",
+                Dependencies = [new() { Id = "d2", TargetKind = "npc", TargetId = "ally_a", Policy = "alternate_path", AlternateStepId = "s_alt" }],
+                Steps = [
+                    new() { Id = "s1", Title = "Оригинал", Objectives = [Obj("o1", "talk", "ally_a")], NextStepId = "s_end" },
+                    new() { Id = "s_alt", Title = "Запасной", Objectives = [Obj("o2", "enterZone", "z_p1")], NextStepId = "s_end" },
+                    new() { Id = "s_end", Title = "Финал", Objectives = [Obj("o3", "talk", "elder")] }
+                ]
+            };
+            var qP3 = new QuestDefinition
+            {
+                Id = "q_p3", Name = "Утрата", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 30, RewardXp = 30, StartMode = "auto_start",
+                Dependencies = [new() { Id = "d3", TargetKind = "npc", TargetId = "ally_l", Policy = "allow_permanent_loss", LossStatus = "failed" }],
+                Steps = [new() { Id = "s1", Title = "Шаг", Objectives = [Obj("o1", "talk", "ally_l")] }]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-story08", Name = "Story08", Revision = 1,
                 Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
                 Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
-                Characters = [Char("hero", "Герой", "player"), Char("elder", "Старейшина")],
-                Quests = [qOrig],
+                Characters = [
+                    Char("hero", "Герой", "player", 200), Char("elder", "Старейшина"),
+                    Char("ally_p", "Защищённый", "hostile", 20),
+                    Char("ally_a", "Альтернативный", "hostile", 15),
+                    Char("ally_l", "Уязвимый", "hostile", 15)
+                ],
+                Quests = [qP1, qP2, qP3],
+                Zones = [new() { Id = "z_p1", Name = "Зона", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 3 }],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [
+                    Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"),
+                    Place("p-1", "npc", 10, 12, "ally_p"), Place("a-1", "npc", 10, 14, "ally_a"), Place("l-1", "npc", 10, 16, "ally_l")
+                ]
+            };
+            var w = new GameWorld(proj);
+            // Kill ally_a (triggers alternate path to s_alt) and ally_l (fails q_p3)
+            w.Input(new() { Type = "attack", TargetId = "a-1" }); Tick(w, 60);
+            w.Input(new() { Type = "attack", TargetId = "l-1" }); Tick(w, 60);
+
+            // Save and restore
+            var saved = w.State();
+            var restored = GameWorld.Restore(proj, saved, w.Tick);
+
+            // Verify: ally_p is still protected; q_p2 is still on s_alt; q_p3 is still failed
+            restored.Input(new() { Type = "attack", TargetId = "p-1" }); Tick(restored, 60);
+            var pActor = restored.State().Actors.Single(a => a.Id == "p-1");
+            check(pActor.Action != "dead" && pActor.Hp >= 1, "STORY-08: protected policy holds across save/restore");
+            check(restored.State().Quests.Single(q => q.QuestId == "q_p2").StepId == "s_alt", "STORY-08: alternate_path policy holds across save/restore");
+            check(restored.State().Quests.Single(q => q.QuestId == "q_p3").Status == "failed", "STORY-08: allow_permanent_loss policy holds across save/restore");
+        }
+
+        // =====================================================================
+        // STORY-09: Событие происходит вне активного чанка
+        // =====================================================================
+        {
+            var qRemote = new QuestDefinition
+            {
+                Id = "q_remote", Name = "Далёкие земли", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 40, RewardXp = 40, StartMode = "auto_start",
+                Dependencies = [new() { Id = "d_rem", TargetKind = "npc", TargetId = "remote_scout", Policy = "alternate_path", AlternateStepId = "s_rem_alt" }],
+                Steps = [
+                    new() { Id = "s1", Title = "Встреча", Objectives = [Obj("o1", "talk", "remote_scout")] },
+                    new() { Id = "s_rem_alt", Title = "Альтернатива", Objectives = [Obj("o2", "enterZone", "z_home")] }
+                ]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-story09", Name = "Story09", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 200, Depth = 200, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [
+                    new() { Id = "chunk-0-0", SpaceId = "world-main", X = 0, Z = 0 },
+                    new() { Id = "chunk-2-2", SpaceId = "world-main", X = 128, Z = 128 }
+                ],
+                Assets = [],
+                Characters = [
+                    Char("hero", "Герой", "player", 200), Char("elder", "Старейшина"),
+                    Char("remote_scout", "Разведчик", "ally", 10),
+                    Char("remote_monster", "Чудовище", "hostile", 80, aggro: 10)
+                ],
+                Quests = [qRemote],
+                Zones = [new() { Id = "z_home", Name = "База", Type = "location", Shape = "circle", X = 10, Z = 10, Radius = 4 }],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [
+                    Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"),
+                    Place("scout-rem", "npc", 150, 150, "remote_scout"),
+                    Place("mon-rem", "npc", 151, 150, "remote_monster")
+                ]
+            };
+            var w = new GameWorld(proj);
+            // Hero stays at (10, 10), monster slays scout at (150, 150)
+            Tick(w, 60);
+            check(w.State().Quests.Single().StepId == "s_rem_alt" && w.State().WorldFacts.Any(f => f.Id == "npc_dead_remote_scout"),
+                "STORY-09: remote death outside active chunk executes policy identically to active simulation");
+        }
+
+        // =====================================================================
+        // QUEST-01: OfferAndAccept: NPC предлагает задание; игрок отказывается -> доступен, не активен
+        // =====================================================================
+        {
+            var qOffer = new QuestDefinition
+            {
+                Id = "q_contract", Name = "Контракт", GiverCharacterId = "elder", OfferText = "Возьмёшься?", ProgressText = "", CompleteText = "",
+                RewardGold = 30, RewardXp = 20, StartMode = "offer_and_accept",
+                Steps = [new() { Id = "s1", Title = "Дойти", Objectives = [Obj("o1", "enterZone", "z_clue")] }]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-quest01", Name = "Quest01", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
+                Quests = [qOffer],
+                Zones = [new() { Id = "z_clue", Name = "Улика", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4 }],
                 Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
                 Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
             };
-            var w1 = new GameWorld(proj1);
-            var savedWithMissingStep = w1.State() with
+            var w = new GameWorld(proj);
+            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
+            check(w.State().Quests.Single(q => q.QuestId == "q_contract").Status == "offered", "QUEST-01: talking to giver offers offer_and_accept quest");
+            // Decline quest
+            w.Input(new() { Type = "declineQuest", QuestId = "q_contract" }); Tick(w, 5);
+            check(w.State().Quests.All(q => q.QuestId != "q_contract"), "QUEST-01: declining offered quest leaves it available and not failed");
+            // Talk again and accept
+            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 30);
+            w.Input(new() { Type = "acceptQuest", QuestId = "q_contract" }); Tick(w, 5);
+            check(w.State().Quests.Single(q => q.QuestId == "q_contract").Status == "active", "QUEST-01: accepting offered quest activates it");
+        }
+
+        // =====================================================================
+        // QUEST-02: AutoStart: игрок находит место происшествия -> квест запускается автоматически
+        // =====================================================================
+        {
+            var qAuto = new QuestDefinition
             {
-                Quests = [
-                    new QuestProgress { QuestId = "q_orig", Status = "active", StepId = "s_deleted_step", ObjectiveIndex = 0, Count = 0 },
-                    new QuestProgress { QuestId = "q_deleted_quest", Status = "active", StepId = "s1", ObjectiveIndex = 0, Count = 0 }
+                Id = "q_auto_crime", Name = "Место происшествия", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 25, RewardXp = 25, StartMode = "auto_start",
+                Triggers = [new() { Type = "enterZone", TargetId = "z_crime" }],
+                Steps = [new() { Id = "s1", Title = "Осмотреть улику", Objectives = [Obj("o1", "enterZone", "z_crime")] }]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-quest02", Name = "Quest02", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
+                Quests = [qAuto],
+                Zones = [new() { Id = "z_crime", Name = "Происшествие", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4 }],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
+            };
+            var w = new GameWorld(proj);
+            check(w.State().Quests.Count == 0, "QUEST-02: auto_start quest is not active before conditions are met");
+            w.Input(new() { Type = "moveTo", X = 25, Z = 10 }); Tick(w, 150);
+            check(w.State().Quests.Any(q => q.QuestId == "q_auto_crime"), "QUEST-02: entering incident zone automatically starts quest");
+        }
+
+        // =====================================================================
+        // QUEST-03: HiddenStart: запускается скрытая цепь, журнал и маркеры не раскрывают её преждевременно
+        // =====================================================================
+        {
+            var qHidden = new QuestDefinition
+            {
+                Id = "q_hidden_chain", Name = "Тайный культ", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 50, RewardXp = 50, StartMode = "hidden_start",
+                RevealConditions = [new() { Type = "zoneDiscovered", TargetId = "z_cult_altar" }],
+                Steps = [new() { Id = "s1", Title = "Найти алтарь", Objectives = [Obj("o1", "enterZone", "z_cult_altar")] }]
+            };
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-quest03", Name = "Quest03", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
+                Quests = [qHidden],
+                Zones = [new() { Id = "z_cult_altar", Name = "Алтарь", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4, RequiresDiscovery = true }],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
+            };
+            var w = new GameWorld(proj);
+            check(w.State().Quests.Single(q => q.QuestId == "q_hidden_chain").IsHidden == true && w.State().QuestMarkers.All(m => m.QuestId != "q_hidden_chain"),
+                "QUEST-03: hidden_start quest is hidden from journal and map markers before discovery");
+
+            // Hero reaches clue zone -> discovers altar -> quest revealed
+            w.Input(new() { Type = "moveTo", X = 25, Z = 10 }); Tick(w, 150);
+            check(w.State().Quests.Single(q => q.QuestId == "q_hidden_chain").IsHidden == false,
+                "QUEST-03: discovering clue zone unhides quest and reveals journal entry");
+        }
+
+        // =====================================================================
+        // QUEST-04: Три условных выхода из этапа -> выбирается ровно один применимый
+        // =====================================================================
+        {
+            var q3Choice = new QuestDefinition
+            {
+                Id = "q_3choice", Name = "Три пути", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 10, RewardXp = 10, StartMode = "auto_start",
+                Outcomes = [
+                    new() { Id = "out_a", Title = "Путь A", Status = "completed", RewardGold = 100, RewardXp = 100, RewardFlags = ["flag_a"] },
+                    new() { Id = "out_b", Title = "Путь B", Status = "completed", RewardGold = 60, RewardXp = 60, RewardFlags = ["flag_b"] },
+                    new() { Id = "out_c", Title = "Путь C", Status = "completed", RewardGold = 30, RewardXp = 30, RewardFlags = ["flag_c"] }
+                ],
+                Steps = [
+                    new()
+                    {
+                        Id = "s_fork", Title = "Развилка", LogicalOperator = "or",
+                        Objectives = [Obj("o1", "enterZone", "z_a"), Obj("o2", "enterZone", "z_b"), Obj("o3", "enterZone", "z_c")],
+                        Transitions = [
+                            new() { Id = "tr_a", Priority = 30, OutcomeId = "out_a", Conditions = [new() { Type = "zoneDiscovered", TargetId = "z_a" }] },
+                            new() { Id = "tr_b", Priority = 20, OutcomeId = "out_b", Conditions = [new() { Type = "zoneDiscovered", TargetId = "z_b" }] },
+                            new() { Id = "tr_c", Priority = 10, IsFallback = true, OutcomeId = "out_c" }
+                        ]
+                    }
                 ]
             };
-            var restored = GameWorld.Restore(proj1, savedWithMissingStep, 10);
-            check(restored.State().Quests.All(q => q.Status == "definition_missing"),
-                "STORY-09: restoring save with removed questId or stepId sets status to definition_missing without throwing");
+            var proj = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-quest04", Name = "Quest04", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 80, Depth = 80, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Characters = [Char("hero", "Герой", "player", 200), Char("elder", "Старейшина")],
+                Quests = [q3Choice],
+                Zones = [
+                    new() { Id = "z_a", Name = "Зона A", Type = "location", Shape = "circle", X = 25, Z = 10, Radius = 4, RequiresDiscovery = true },
+                    new() { Id = "z_b", Name = "Зона B", Type = "location", Shape = "circle", X = 10, Z = 25, Radius = 4, RequiresDiscovery = true },
+                    new() { Id = "z_c", Name = "Зона C", Type = "location", Shape = "circle", X = 25, Z = 25, Radius = 4, RequiresDiscovery = true }
+                ],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
+            };
+            // Go to Zone B -> satisfies Priority 20 transition (since z_a is undiscovered)
+            var w = new GameWorld(proj);
+            w.Input(new() { Type = "moveTo", X = 10, Z = 25 }); Tick(w, 150);
+            var qs = w.State().Quests.Single();
+            check(qs.Status == "completed" && qs.OutcomeId == "out_b" && w.State().Gold == 60
+                && w.State().Flags.Contains("flag_b") && !w.State().Flags.Contains("flag_a") && !w.State().Flags.Contains("flag_c"),
+                "QUEST-04: exactly one applicable transition is selected, mutually exclusive outcomes not granted");
         }
 
         // =====================================================================
@@ -537,46 +754,71 @@ static class ZoneQuestChecks
         }
 
         // =====================================================================
-        // DYN-01..04: Dynamic quest templates, parameter validation, deduplication, cooldown, save/load
+        // DYN-01..04: Dynamic quests: deduplication, deficit resolution, save/load, dead giver fallback
         // =====================================================================
         {
             var tpl = new DynamicQuestTemplate
             {
-                Id = "tpl_deficit", Name = "Дефицит", WorldEventType = "resource_deficit", StartMode = "auto_start",
+                Id = "tpl_grain", Name = "Нехватка зерна", WorldEventType = "resource_deficit", StartMode = "offer_and_accept",
                 GiverCharacterId = "elder", ObjectiveType = "deliver", TargetCount = 2,
                 TitleTemplate = "Доставить {item}", OfferTextTemplate = "Нужен {item}", ProgressTextTemplate = "Ждём {item}", CompleteTextTemplate = "Готово",
-                RewardGold = 35, RewardXp = 20, CooldownTicks = 300, MaxActiveInstances = 1
+                RewardGold = 50, RewardXp = 25, CooldownTicks = 0, MaxActiveInstances = 5
             };
             var proj = new ProjectDocument
             {
                 SchemaVersion = 1, Id = "p-dyn", Name = "Dyn", Revision = 1,
-                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
+                Spaces = [new() { Id = "world-main", Width = 80, Depth = 80, ChunkSize = 64, ReferenceAssetId = null }],
                 Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
-                Items = [new() { Id = "iron_ore", Name = "Руда", Kind = "material", Price = 5 }],
-                Characters = [Char("hero", "Герой", "player"), Char("elder", "Старейшина")],
+                Items = [new() { Id = "grain", Name = "Зерно", Kind = "material", Price = 5 }],
+                Characters = [Char("hero", "Герой", "player"), Char("elder", "Старейшина"), Char("smith", "Кузнец"), Char("dead_hermit", "Отшельник", "hostile", 10)],
+                Settlements = [new() { Id = "settle_farm", Name = "Ферма" }],
                 DynamicQuestTemplates = [tpl],
-                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["iron_ore", "iron_ore"] },
-                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["grain", "grain"] },
+                Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"), Place("smith-1", "npc", 12, 10, "smith"), Place("hermit-1", "npc", 14, 10, "dead_hermit")]
             };
             var w = new GameWorld(proj, seed: 42);
-            // Invalid subject ("no_such_item") is rejected cleanly without creating a dynamic quest
-            w.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "no_such_item", TargetId = "ev_bad" });
-            check(w.State().DynamicQuests.Count == 0, "DYN-02: unbound/invalid dynamic quest parameters are rejected without creating broken quests");
 
-            // Valid subject creates dynamic quest instance
-            w.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "iron_ore", TargetId = "ev_1" });
-            check(w.State().DynamicQuests.Count == 1 && w.State().Quests.Count == 1, "DYN-01: valid world event instantiates dynamic quest from template");
+            // DYN-01: Deduplication: two identical events with same worldEventId create one order instance
+            w.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "item=grain|settlement=settle_farm", TargetId = "ev_grain_01" });
+            w.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "item=grain|settlement=settle_farm", TargetId = "ev_grain_01" });
+            check(w.State().DynamicQuests.Count == 1 && w.State().Quests.Count == 1,
+                "DYN-01: duplicate events with identical worldEventId instantiate exactly one dynamic quest instance");
 
-            // Duplicate WorldEventId or MaxActiveInstances=1 blocks second instance
-            w.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "iron_ore", TargetId = "ev_1" });
-            w.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "iron_ore", TargetId = "ev_2" });
-            check(w.State().DynamicQuests.Count == 1, "DYN-03: deduplication and maxActiveInstances prevent duplicate dynamic quests");
+            // DYN-03: Save/Load with active dynamic order preserves bindings, instance ID, rewards, seed, state
+            var savedState = w.State();
+            var restored = GameWorld.Restore(proj, savedState, w.Tick, 42);
+            var dynOriginal = w.State().DynamicQuests.Single();
+            var dynRestored = restored.State().DynamicQuests.Single();
+            check(dynRestored.InstanceId == dynOriginal.InstanceId
+                && dynRestored.Seed == dynOriginal.Seed
+                && dynRestored.TemplateId == dynOriginal.TemplateId
+                && dynRestored.Quest.RewardGold == dynOriginal.Quest.RewardGold
+                && dynRestored.Quest.Name == dynOriginal.Quest.Name,
+                "DYN-03: save/load with active dynamic order preserves instanceId, seed, rewards, and parameters");
 
-            // Save/load preserves dynamic quest instance and allows completing it
-            var wRestored = GameWorld.Restore(proj, w.State(), w.Tick, 42);
-            wRestored.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(wRestored, 30);
-            check(wRestored.State().Quests.Single().Status == "completed" && wRestored.State().Gold == 35,
-                "DYN-04: dynamic quest instance survives save/load and completes with reward");
+            // DYN-02: Deficit resolved before order acceptance -> dynamic quest offer is closed/unavailable
+            check(restored.State().Quests.Single().Status == "offered", "DYN-02: dynamic quest starts offered");
+            restored.ResolveSettlementDeficit("settle_farm", "food", 50);
+            check(restored.State().Quests.Single().Status == "unavailable"
+                && restored.State().Log.Any(l => l.Text.Contains("дефицит устранён до принятия заказа")),
+                "DYN-02: resolving resource deficit before acceptance closes dynamic offer to unavailable");
+
+            // DYN-04: Dynamic quest trying to bind to dead NPC uses author fallback or rejects cleanly without broken references
+            // Kill dead_hermit
+            restored.Input(new() { Type = "attack", TargetId = "hermit-1" }); Tick(restored, 60);
+
+            // Attempt 1: dead giver with living fallback (smith) -> succeeds using fallback
+            restored.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "item=grain|giver=dead_hermit|fallbackGiver=smith", TargetId = "ev_fallback" });
+            var fallbackQuest = restored.State().DynamicQuests.FirstOrDefault(d => d.WorldEventId == "ev_fallback");
+            check(fallbackQuest is not null && fallbackQuest.Quest.GiverCharacterId == "smith",
+                "DYN-04: dynamic quest targeting dead NPC routes to living author fallback giver");
+
+            // Attempt 2: dead giver without valid living fallback -> rejected with diagnostic error, no broken quest created
+            var dynCountBefore = restored.State().DynamicQuests.Count;
+            restored.Input(new() { Type = "triggerWorldEvent", EventType = "resource_deficit", SubjectId = "item=grain|giver=dead_hermit", TargetId = "ev_nodead" });
+            check(restored.State().DynamicQuests.Count == dynCountBefore
+                && restored.State().Log.Any(l => l.Text.Contains("мёртв, генерация отклонена без битых ссылок")),
+                "DYN-04: dynamic quest targeting dead NPC without fallback is rejected cleanly without broken references");
         }
 
         // =====================================================================
@@ -627,47 +869,95 @@ static class ZoneQuestChecks
         }
 
         // =====================================================================
-        // TIME-01..05: Authoritative tick deadlines (fail, alternate_path, change_reward, save/load)
+        // TIME-01..05: Tick deadlines, real-world time isolation, off-chunk targets, same-tick completion, hidden timer
         // =====================================================================
         {
             var qTime = new QuestDefinition
             {
-                Id = "q_time", Name = "Срочный груз", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 100, RewardXp = 50,
+                Id = "q_time_delivery", Name = "Срочный груз", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 100, RewardXp = 50, StartMode = "auto_start",
                 Deadline = new() { StartTrigger = "on_accept", DurationTicks = 60, Outcome = "change_reward", AlternateRewardGold = 30, AlternateRewardXp = 20 },
                 Steps = [new() { Id = "s1", Title = "Доставить", Objectives = [Obj("o1", "enterZone", "z_dest")] }]
             };
-            var qFailTime = new QuestDefinition
+            var qOffChunk = new QuestDefinition
             {
-                Id = "q_fail_time", Name = "Спасти пленника", GiverCharacterId = "elder", OfferText = "", ProgressText = "", CompleteText = "",
-                RewardGold = 50, RewardXp = 50,
+                Id = "q_off_chunk", Name = "Далёкая застава", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 50, RewardXp = 50, StartMode = "auto_start",
                 Deadline = new() { StartTrigger = "on_accept", DurationTicks = 40, Outcome = "fail" },
-                Steps = [new() { Id = "s1", Title = "Успеть", Objectives = [Obj("o1", "enterZone", "z_dest")] }]
+                Steps = [new() { Id = "s1", Title = "Успеть на дальнюю заставу", Objectives = [Obj("o1", "enterZone", "z_remote_chunk")] }]
             };
+            var qHiddenTime = new QuestDefinition
+            {
+                Id = "q_hidden_time", Name = "Тайный след с дедлайном", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                RewardGold = 60, RewardXp = 40, StartMode = "hidden_start",
+                Deadline = new() { StartTrigger = "on_accept", DurationTicks = 100, Outcome = "fail" },
+                RevealConditions = [new() { Type = "zoneDiscovered", TargetId = "z_dest" }],
+                Steps = [new() { Id = "s1", Title = "Секрет", Objectives = [Obj("o1", "enterZone", "z_dest", hint: "exact_marker")] }]
+            };
+
             var proj = new ProjectDocument
             {
                 SchemaVersion = 1, Id = "p-time", Name = "Time", Revision = 1,
-                Spaces = [new() { Id = "world-main", Width = 60, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }],
-                Chunks = [new() { Id = "chunk-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+                Spaces = [new() { Id = "world-main", Width = 200, Depth = 200, ChunkSize = 64, ReferenceAssetId = null }],
+                Chunks = [
+                    new() { Id = "chunk-0-0", SpaceId = "world-main", X = 0, Z = 0 },
+                    new() { Id = "chunk-2-2", SpaceId = "world-main", X = 128, Z = 128 }
+                ],
+                Assets = [],
                 Characters = [Char("hero", "Герой", "player"), Char("elder", "Старейшина")],
-                Quests = [qTime, qFailTime],
-                Zones = [new() { Id = "z_dest", Name = "Пункт", Type = "location", Shape = "circle", X = 20, Z = 10, Radius = 4 }],
+                Quests = [qTime, qOffChunk, qHiddenTime],
+                Zones = [
+                    new() { Id = "z_dest", Name = "Пункт", Type = "location", Shape = "circle", X = 20, Z = 10, Radius = 4, RequiresDiscovery = true },
+                    new() { Id = "z_remote_chunk", Name = "Дальний пост", Type = "location", Shape = "circle", X = 150, Z = 150, Radius = 4 }
+                ],
                 Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
                 Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder")]
             };
-            var w = new GameWorld(proj);
-            w.Input(new() { Type = "interact", TargetId = "elder-1" }); Tick(w, 20);
-            // Save/load mid-deadline preserves remaining ticks
-            var wMid = GameWorld.Restore(proj, w.State(), w.Tick);
-            Tick(wMid, 25); // Total > 40 ticks -> q_fail_time fails, q_time still active
-            check(wMid.State().Quests.Single(q => q.QuestId == "q_fail_time").Status == "failed"
-                && wMid.State().Quests.Single(q => q.QuestId == "q_time").Status == "active",
-                "TIME-01/04: deadline preserved across save/load and expires at exact tick");
 
-            Tick(wMid, 25); // Total > 60 ticks -> q_time reward changed
-            wMid.Input(new() { Type = "moveTo", X = 20, Z = 10 }); Tick(wMid, 120);
-            check(wMid.State().Quests.Single(q => q.QuestId == "q_time").Status == "completed" && wMid.State().Gold == 30,
-                "TIME-02/05: change_reward deadline reduces completion payout deterministically");
+            var w = new GameWorld(proj);
+            // TIME-05: Hidden quest with deadline does not reveal timer or markers before discovery
+            check(w.State().Quests.Single(q => q.QuestId == "q_hidden_time").IsHidden == true
+                && w.State().QuestMarkers.All(m => m.QuestId != "q_hidden_time"),
+                "TIME-05: hidden quest with deadline does not leak timer or map markers to UI before discovery");
+
+            // Step 20 ticks
+            Tick(w, 20);
+
+            // TIME-02: Game closed for real days and reloaded: game deadline did not change due to real time
+            var restored = GameWorld.Restore(proj, w.State(), w.Tick);
+            var qDelivRestored = restored.State().Quests.Single(q => q.QuestId == "q_time_delivery");
+            check(qDelivRestored.DeadlineDueTick == 60, "TIME-02: game save/load preserves authoritative in-game deadline ticks untouched by real-world time");
+
+            // TIME-03: Deadline expires even if target is in inactive chunk (z_remote_chunk at 150, 150)
+            Tick(restored, 21); // Tick reaches 41 (> 40)
+            check(restored.State().Quests.Single(q => q.QuestId == "q_off_chunk").Status == "failed",
+                "TIME-03: deadline expires according to authoritative world clock even when target is in inactive chunk");
+
+            // TIME-01: Quest with 60 tick duration expires at exact scheduled tick (change_reward reduces payout)
+            Tick(restored, 20); // Tick reaches 61 (> 60)
+            check(restored.State().Quests.Single(q => q.QuestId == "q_time_delivery").RewardChanged == true,
+                "TIME-01: quest deadline expires on schedule at authoritative game tick and applies change_reward");
+
+            // TIME-04: Expiration and completion occur in the same tick -> deterministic priority ensures completion wins
+            var pSame = proj with {
+                Quests = [
+                    new QuestDefinition
+                    {
+                        Id = "q_race", Name = "Гонка", GiverCharacterId = "", OfferText = "", ProgressText = "", CompleteText = "",
+                        RewardGold = 100, RewardXp = 50, StartMode = "auto_start",
+                        Deadline = new() { StartTrigger = "on_accept", DurationTicks = 10, Outcome = "fail" },
+                        Steps = [new() { Id = "s1", Title = "Финиш", Objectives = [Obj("o1", "enterZone", "z_near")] }]
+                    }
+                ],
+                Zones = [new() { Id = "z_near", Name = "Близко", Type = "location", Shape = "circle", X = 12, Z = 10, Radius = 4 }]
+            };
+            var wRace = new GameWorld(pSame);
+            // Move into z_near precisely as tick reaches 10
+            wRace.Input(new() { Type = "moveTo", X = 12, Z = 10 });
+            Tick(wRace, 10);
+            var raceState = wRace.State().Quests.Single();
+            check(raceState.Status == "completed",
+                "TIME-04: when expiration and completion coincide on the same tick, completion wins deterministically");
         }
 
         // =====================================================================

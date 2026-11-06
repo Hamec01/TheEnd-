@@ -622,7 +622,21 @@ public sealed partial class GameWorld
                 neededRole = deficitKind == "medicine" ? "healer" : deficitKind;
                 break;
             case "defense" or "guard" or "blacksmith":
-                st = st with { DefenseLevel = Math.Max(0, st.DefenseLevel - delta) };
+                if (IsSettlementProtected(settlementId, out var protReason))
+                {
+                    Event("quest", protReason);
+                    st = st with { DefenseLevel = Math.Max(1.0, st.DefenseLevel - delta) };
+                }
+                else
+                {
+                    st = st with { DefenseLevel = Math.Max(0, st.DefenseLevel - delta) };
+                    if (st.DefenseLevel <= 0)
+                    {
+                        settlements[settlementId] = st;
+                        CaptureSettlement(settlementId);
+                        return;
+                    }
+                }
                 neededRole = deficitKind == "defense" ? "guard" : deficitKind;
                 break;
             default:
@@ -633,6 +647,43 @@ public sealed partial class GameWorld
         settlements[settlementId] = st;
         EnsureOpenVacancyForRole(settlementId, neededRole);
         EvaluateSettlementVacancies(settlementId);
+    }
+
+    public void ResolveSettlementDeficit(string settlementId, string deficitKind, double amount = 25)
+    {
+        if (!settlements.TryGetValue(settlementId, out var st)) return;
+        var delta = Math.Abs(amount > 0 ? amount : 25);
+        switch (deficitKind)
+        {
+            case "food" or "farmer" or "baker":
+                st = st with { FoodSupply = Math.Min(100, st.FoodSupply + delta) };
+                break;
+            case "medicine" or "healer" or "herbalist":
+                st = st with { MedicineSupply = Math.Min(100, st.MedicineSupply + delta) };
+                break;
+            case "defense" or "guard" or "blacksmith":
+                st = st with { DefenseLevel = Math.Min(100, st.DefenseLevel + delta) };
+                break;
+            default:
+                st = st with { Prosperity = Math.Min(100, st.Prosperity + delta * 0.5) };
+                break;
+        }
+        settlements[settlementId] = st;
+
+        // DYN-02: If resource deficit is resolved before acceptance, close offered dynamic quests
+        foreach (var inst in dynamicQuests.ToList())
+        {
+            if (quests.TryGetValue(inst.Quest.Id, out var qs) && qs.Status == "offered")
+            {
+                if (inst.SubjectId.Contains(deficitKind, StringComparison.OrdinalIgnoreCase)
+                    || inst.SubjectId.Contains(settlementId, StringComparison.OrdinalIgnoreCase))
+                {
+                    qs.Status = "unavailable";
+                    qs.KnownStatus = "unavailable";
+                    Event("quest", $"Заказ «{inst.Quest.Name}» закрыт: дефицит устранён до принятия заказа.");
+                }
+            }
+        }
     }
 
     private void EnsureOpenVacancyForRole(string settlementId, string role)
