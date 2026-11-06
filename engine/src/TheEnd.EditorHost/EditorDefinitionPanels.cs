@@ -295,8 +295,13 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
              ("farmer", "Фермер"), ("baker", "Пекарь"), ("herbalist", "Травник"), ("miner", "Шахтёр"), ("innkeeper", "Трактирщик"),
              ("elder", "Староста"), ("bandit", "Бандит"), ("wildlife", "Зверь")],
             c.SocialRole, "— по боевой роли —");
-        var autonomy = Choice(sb, "Режим автономности",
-            [("full", "Полная симуляция (full)"), ("autonomous", "Автономный (autonomous)"), ("guided", "Направляемый (guided)"), ("scripted", "Сценарный (scripted)"), ("ambient", "Фоновый (ambient)")],
+        var autonomy = Choice(sb, "Режим автономности и симуляции",
+            [
+                ("autonomous", "🟢 Полная симуляция (контакт с жителями полной симуляции)"),
+                ("scripted", "🔒 Строгие правила / Сюжетный (по сюжету в области)"),
+                ("guided", "🟡 Направляемый (следует расписанию автора)"),
+                ("ambient", "⚪ Фоновый (декоративный житель)")
+            ],
             c.AutonomyMode, "— по умолчанию —");
         var mortality = Choice(sb, "Политика смертности и возрождения",
             [("permanent_death", "Окончательная смерть (жители)"), ("spawn_replacement", "Смерть + спавн нового сменщика"),
@@ -470,6 +475,9 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         {
             if (archetypeChoice.Value is { } pickedArchId && project.NpcArchetypes.FirstOrDefault(a => a.Id == pickedArchId) is { } pickedArch)
             {
+                if (!string.IsNullOrEmpty(pickedArch.AutonomyMode)) autonomy.Select(pickedArch.AutonomyMode);
+                if (!string.IsNullOrEmpty(pickedArch.Role)) socialRole.Select(pickedArch.Role);
+                if (!string.IsNullOrEmpty(pickedArch.MortalityPolicy)) mortality.Select(pickedArch.MortalityPolicy);
                 if (pickedArch.Personality is { } p)
                 {
                     courageSlider.Value = p.Courage; greedSlider.Value = p.Greed; honestySlider.Value = p.Honesty;
@@ -499,6 +507,9 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         {
             var newArch = ContentAuthoring.NewArchetype(project, c with
             {
+                AutonomyMode = autonomy.Value ?? c.AutonomyMode,
+                SocialRole = socialRole.Value ?? c.SocialRole,
+                MortalityPolicy = mortality.Value ?? c.MortalityPolicy,
                 Personality = new NpcPersonalityProfile
                 {
                     Courage = (long)courageSlider.Value, Greed = (long)greedSlider.Value, Honesty = (long)honestySlider.Value,

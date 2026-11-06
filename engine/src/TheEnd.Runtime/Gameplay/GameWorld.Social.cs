@@ -206,18 +206,19 @@ public sealed partial class GameWorld
     {
         var src = cDef.Capabilities ?? arch?.Capabilities;
         if (src is not null) return src;
+        var isScripted = cDef.AutonomyMode == "scripted" || arch?.AutonomyMode == "scripted";
         var isHostile = cDef.Role == "hostile";
         var isAmbient = cDef.AutonomyMode == "ambient" || arch?.AutonomyMode == "ambient";
         return new NpcCapabilities
         {
-            CanChangeJob = !isHostile && !isAmbient,
+            CanChangeJob = !isHostile && !isAmbient && !isScripted,
             CanRelocate = false,
             CanFormRelationships = !isHostile && !isAmbient,
             CanSpreadRumors = !isHostile && !isAmbient,
             CanLie = false,
-            CanBreakSchedule = !isHostile && !isAmbient,
+            CanBreakSchedule = !isHostile && !isAmbient && !isScripted,
             CanAbandonRole = false,
-            IsScriptCritical = false
+            IsScriptCritical = isScripted
         };
     }
 
@@ -849,6 +850,7 @@ public sealed partial class GameWorld
             if (npcA.CurrentActivity is "sleep" or "flee" or "combat") continue;
 
             // Script-critical and scripted NPCs don't initiate random autonomous chatter unless their schedule explicitly says "socialize"
+            var isAFullSim = npcA.AutonomyMode is "autonomous" or "full";
             var isAStrict = npcA.AutonomyMode == "scripted" || npcA.Capabilities.IsScriptCritical;
             if (isAStrict && npcA.CurrentActivity != "socialize") continue;
 
@@ -917,9 +919,21 @@ public sealed partial class GameWorld
                 if (npcB.NpcId == npcA.NpcId) continue;
                 if (npcB.CurrentActivity is "sleep" or "flee" or "combat") continue;
 
-                // Scripted/castle NPCs with strict rules don't get distracted by full-sim villagers unless in socialize window
+                var isBFullSim = npcB.AutonomyMode is "autonomous" or "full";
                 var isBStrict = npcB.AutonomyMode == "scripted" || npcB.Capabilities.IsScriptCritical;
+
+                // An NPC with full simulation contacts only peers with full simulation
+                if (isAFullSim != isBFullSim) continue;
+
+                // Scripted/castle NPCs with strict rules don't get distracted by full-sim villagers unless in socialize window
                 if (isBStrict && npcB.CurrentActivity != "socialize") continue;
+
+                if (isAStrict && isBStrict)
+                {
+                    // Strict story NPCs only converse with peers in the same designated settlement / area
+                    if (!string.IsNullOrEmpty(npcA.SettlementId) && npcA.SettlementId != npcB.SettlementId)
+                        continue;
+                }
 
                 // Mutual pair cooldown
                 var pairKey = string.CompareOrdinal(npcA.NpcId, npcB.NpcId) < 0

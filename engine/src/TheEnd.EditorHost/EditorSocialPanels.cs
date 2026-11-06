@@ -17,8 +17,9 @@ public sealed class SocialEditorPanel : ContentControl
 {
     private readonly EditorSession session;
     private readonly NativeViewport viewport;
-    private string currentTab = "settlements"; // settlements, spawners, debug, relationships, preview
+    private string currentTab = "settlements"; // settlements, archetypes, spawners, debug, relationships, preview
     private string? selectedSettlementId;
+    private string? selectedArchetypeId;
     private string? selectedSpawnerId;
     private DaySimulationReport? lastSimulationReport;
     private int simulationDaysCount = 1;
@@ -70,6 +71,7 @@ public sealed class SocialEditorPanel : ContentControl
             return b;
         }
         tabsRow.Children.Add(TabBtn("settlements", $"🏘 Поселения ({p.Settlements.Count})"));
+        tabsRow.Children.Add(TabBtn("archetypes", $"📋 Шаблоны NPC ({p.NpcArchetypes.Count})"));
         tabsRow.Children.Add(TabBtn("spawners", $"🎯 Источники спавна ({p.SpawnSources.Count})"));
         tabsRow.Children.Add(TabBtn("debug", "🐞 Отладка спавна"));
         tabsRow.Children.Add(TabBtn("relationships", "🕸 Граф отношений"));
@@ -79,6 +81,7 @@ public sealed class SocialEditorPanel : ContentControl
         switch (currentTab)
         {
             case "settlements": BuildSettlementsTab(root, p); break;
+            case "archetypes": BuildArchetypesTab(root, p); break;
             case "spawners": BuildSpawnersTab(root, p); break;
             case "debug": BuildSpawnDebugTab(root, p); break;
             case "relationships": BuildRelationshipsTab(root, p); break;
@@ -261,7 +264,269 @@ public sealed class SocialEditorPanel : ContentControl
     }
 
     // =========================================================================
-    // 2. SPAWN SOURCES TAB
+    // 2. NPC ARCHETYPES & SIMULATION TEMPLATES TAB
+    // =========================================================================
+    private void BuildArchetypesTab(StackPanel root, ProjectDocument p)
+    {
+        var topBar = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
+        topBar.Children.Add(Ui.Button("＋ Новый шаблон NPC", () =>
+        {
+            var arch = ContentAuthoring.NewArchetype(p);
+            if (session.Apply([EditorSession.Op("npcArchetype.upsert") with { NpcArchetype = arch }], $"Создан шаблон «{arch.Name}»."))
+            {
+                selectedArchetypeId = arch.Id;
+                Build();
+            }
+        }, "Создаёт новый чистый шаблон NPC"));
+
+        topBar.Children.Add(Ui.Button("🏰 Замковый стражник (строгие правила)", () =>
+        {
+            var arch = ContentAuthoring.NewCastleGuardArchetype(p);
+            if (session.Apply([EditorSession.Op("npcArchetype.upsert") with { NpcArchetype = arch }], $"Создан шаблон замка «{arch.Name}»."))
+            {
+                selectedArchetypeId = arch.Id;
+                Build();
+            }
+        }, "Шаблон со строгими правилами: следует караулу в замке, не участвует в свободной симуляции"));
+
+        topBar.Children.Add(Ui.Button("🌾 Житель деревни (полная симуляция)", () =>
+        {
+            var arch = ContentAuthoring.NewVillageResidentArchetype(p);
+            if (session.Apply([EditorSession.Op("npcArchetype.upsert") with { NpcArchetype = arch }], $"Создан шаблон деревни «{arch.Name}»."))
+            {
+                selectedArchetypeId = arch.Id;
+                Build();
+            }
+        }, "Шаблон полной симуляции: живёт жизнью деревни, общается только с жителями полной симуляции"));
+
+        root.Children.Add(topBar);
+
+        if (p.NpcArchetypes.Count == 0)
+        {
+            root.Children.Add(Ui.Label("В проекте пока нет шаблонов NPC. Создайте новый шаблон кнопками выше.", true));
+            return;
+        }
+
+        selectedArchetypeId ??= p.NpcArchetypes.First().Id;
+        var currentArch = p.NpcArchetypes.FirstOrDefault(a => a.Id == selectedArchetypeId) ?? p.NpcArchetypes.First();
+        selectedArchetypeId = currentArch.Id;
+
+        // Archetype selector
+        var archCombo = new RefCombo(p.NpcArchetypes.Select(a =>
+        {
+            var icon = a.AutonomyMode == "scripted" ? "🔒" : a.AutonomyMode == "guided" ? "🟡" : a.AutonomyMode == "ambient" ? "⚪" : "🟢";
+            return (a.Id, $"{icon} {a.Name} ({a.Role})");
+        }), selectedArchetypeId, null);
+        archCombo.SelectionChanged += (_, _) =>
+        {
+            if (archCombo.Value is { } id && id != selectedArchetypeId)
+            {
+                selectedArchetypeId = id;
+                Build();
+            }
+        };
+        root.Children.Add(Ui.Row(Ui.Label("Выберите шаблон NPC:"), archCombo));
+
+        // Edit current archetype
+        var editBox = new GroupBox { Header = $"Настройки шаблона: {currentArch.Name}", Margin = new Thickness(0, 6, 0, 6) };
+        var form = new StackPanel { Margin = new Thickness(4) };
+        editBox.Content = form;
+        root.Children.Add(editBox);
+
+        form.Children.Add(Ui.Label($"ID: {currentArch.Id}", true, 11));
+        var nameBox = new TextBox { Text = currentArch.Name, Margin = new Thickness(0, 2, 0, 4) };
+        form.Children.Add(Ui.Label("Название шаблона:")); form.Children.Add(nameBox);
+
+        var roleChoices = new[]
+        {
+            ("citizen", "Житель"), ("merchant", "Торговец"), ("guard", "Стражник"), ("blacksmith", "Кузнец"), ("healer", "Лекарь"),
+            ("farmer", "Фермер"), ("baker", "Пекарь"), ("herbalist", "Травник"), ("miner", "Шахтёр"), ("innkeeper", "Трактирщик"),
+            ("elder", "Староста"), ("bandit", "Бандит"), ("wildlife", "Зверь"), ("neutral", "Нейтральный")
+        };
+        var roleCombo = new RefCombo(roleChoices, currentArch.Role, null);
+        form.Children.Add(Ui.Label("Социальная / боевая роль:")); form.Children.Add(roleCombo);
+
+        var autonomyChoices = new[]
+        {
+            ("autonomous", "🟢 Полная симуляция (контактирует только с жителями полной симуляции)"),
+            ("scripted", "🔒 Строгие правила / Сюжетный (по сюжету автора в заданной области)"),
+            ("guided", "🟡 Направляемый (следует расписанию автора)"),
+            ("ambient", "⚪ Фоновый (декоративный житель)")
+        };
+        var autonomyCombo = new RefCombo(autonomyChoices, currentArch.AutonomyMode ?? "autonomous", null);
+        form.Children.Add(Ui.Label("Режим автономности и симуляции:")); form.Children.Add(autonomyCombo);
+
+        var mortalityChoices = new[]
+        {
+            ("permanent_death", "Окончательная смерть (жители)"),
+            ("spawn_replacement", "Смерть + спавн нового сменщика"),
+            ("timed_respawn", "Возрождение по таймеру"),
+            ("script_controlled", "Управляется сценарием")
+        };
+        var mortalityCombo = new RefCombo(mortalityChoices, currentArch.MortalityPolicy ?? "permanent_death", null);
+        form.Children.Add(Ui.Label("Политика смертности:")); form.Children.Add(mortalityCombo);
+
+        var (respawnEl, respawnBox) = Ui.Number("Время возрождения (сек)", currentArch.RespawnSeconds ?? 60);
+        form.Children.Add(respawnEl);
+
+        // Personality sliders
+        var persBox = new GroupBox { Header = "Характер и личность (Personality Profile)", Margin = new Thickness(0, 6, 0, 6) };
+        var pp = new StackPanel { Margin = new Thickness(4) };
+        persBox.Content = pp;
+        form.Children.Add(persBox);
+
+        var curPers = currentArch.Personality ?? new NpcPersonalityProfile
+        {
+            Courage = 50, Greed = 30, Honesty = 70, Sociability = 60,
+            Industriousness = 65, Curiosity = 45, Loyalty = 60, Suspicion = 30
+        };
+        Slider MakeSlider(string title, long val)
+        {
+            var pnl = new DockPanel { Margin = new Thickness(0, 2, 0, 2) };
+            var lbl = Ui.Label($"{title}: {val}", true, 11); lbl.Width = 160;
+            DockPanel.SetDock(lbl, Dock.Left);
+            var sl = new Slider { Minimum = -100, Maximum = 100, Value = val, TickFrequency = 5, IsSnapToTickEnabled = true, Margin = new Thickness(6, 0, 6, 0) };
+            sl.ValueChanged += (_, e) => lbl.Text = $"{title}: {(long)e.NewValue}";
+            pnl.Children.Add(lbl);
+            pnl.Children.Add(sl);
+            pp.Children.Add(pnl);
+            return sl;
+        }
+
+        var courageSlider = MakeSlider("Храбрость", curPers.Courage);
+        var greedSlider = MakeSlider("Алчность", curPers.Greed);
+        var honestySlider = MakeSlider("Честность", curPers.Honesty);
+        var sociabilitySlider = MakeSlider("Общительность", curPers.Sociability);
+        var industriousSlider = MakeSlider("Трудолюбие", curPers.Industriousness);
+        var curiositySlider = MakeSlider("Любопытство", curPers.Curiosity);
+        var loyaltySlider = MakeSlider("Преданность", curPers.Loyalty);
+        var suspicionSlider = MakeSlider("Подозрительность", curPers.Suspicion);
+        var goalBox = new TextBox { Text = curPers.PersonalGoal ?? "", Margin = new Thickness(0, 2, 0, 4) };
+        pp.Children.Add(Ui.Label("Личная цель:")); pp.Children.Add(goalBox);
+
+        // Capabilities checkboxes
+        var capsBox = new GroupBox { Header = "Возможности и строгие ограничения (Capabilities)", Margin = new Thickness(0, 6, 0, 6) };
+        var cp = new StackPanel { Margin = new Thickness(4) };
+        capsBox.Content = cp;
+        form.Children.Add(capsBox);
+
+        var curCaps = currentArch.Capabilities ?? new NpcCapabilities
+        {
+            CanChangeJob = true, CanRelocate = false, CanFormRelationships = true,
+            CanSpreadRumors = true, CanLie = false, CanBreakSchedule = false,
+            CanAbandonRole = false, IsScriptCritical = false
+        };
+        CheckBox MakeCheck(string text, bool initial)
+        {
+            var cb = new CheckBox { Content = text, IsChecked = initial, Margin = new Thickness(0, 2, 0, 2), Foreground = Ui.Text };
+            cp.Children.Add(cb);
+            return cb;
+        }
+        var canChangeJob = MakeCheck("Может менять профессию при вакансиях (CanChangeJob)", curCaps.CanChangeJob);
+        var canRelocate = MakeCheck("Может переезжать в другое поселение (CanRelocate)", curCaps.CanRelocate);
+        var canFormRel = MakeCheck("Может заводить дружеские/враждебные отношения (CanFormRelationships)", curCaps.CanFormRelationships);
+        var canSpreadRumors = MakeCheck("Может передавать слухи и сплетни (CanSpreadRumors)", curCaps.CanSpreadRumors);
+        var canLie = MakeCheck("Может искажать факты / врать (CanLie)", curCaps.CanLie);
+        var canBreakSched = MakeCheck("Может нарушать расписание при голоде/усталости (CanBreakSchedule)", curCaps.CanBreakSchedule);
+        var canAbandonRole = MakeCheck("Может бросить роль и стать бродягой (CanAbandonRole)", curCaps.CanAbandonRole);
+        var isCritical = MakeCheck("🔒 Сюжетный персонаж — строгие правила без отклонений (IsScriptCritical)", curCaps.IsScriptCritical);
+
+        // Schedule
+        var schedBox = new GroupBox { Header = $"Расписание по умолчанию ({currentArch.DefaultSchedule.Count} интервалов)", Margin = new Thickness(0, 6, 0, 6) };
+        var sp = new StackPanel { Margin = new Thickness(4) };
+        schedBox.Content = sp;
+        form.Children.Add(schedBox);
+
+        var schedList = currentArch.DefaultSchedule.Select(s => s with { }).ToList();
+        var schedContainer = new StackPanel();
+        sp.Children.Add(schedContainer);
+
+        void RenderScheduleItems()
+        {
+            schedContainer.Children.Clear();
+            for (var i = 0; i < schedList.Count; i++)
+            {
+                var idx = i;
+                var item = schedList[i];
+                var row = new WrapPanel { Margin = new Thickness(0, 2, 0, 2) };
+                row.Children.Add(Ui.Label($"{item.StartHour:00}:00 - {item.EndHour:00}:00 | {item.Activity}"));
+                if (!string.IsNullOrEmpty(item.TargetPlacementId)) row.Children.Add(Ui.Label($" | об.: {item.TargetPlacementId}", true, 10));
+                if (!string.IsNullOrEmpty(item.TargetZoneId)) row.Children.Add(Ui.Label($" | зона: {item.TargetZoneId}", true, 10));
+                row.Children.Add(Ui.Button("✕", () => { schedList.RemoveAt(idx); RenderScheduleItems(); }));
+                schedContainer.Children.Add(row);
+            }
+        }
+        RenderScheduleItems();
+
+        var addSchedRow = new WrapPanel { Margin = new Thickness(0, 4, 0, 4) };
+        var startHourBox = new TextBox { Text = "08", Width = 30, Margin = new Thickness(2) };
+        var endHourBox = new TextBox { Text = "18", Width = 30, Margin = new Thickness(2) };
+        var actCombo = new ComboBox { MinWidth = 100, Margin = new Thickness(2) };
+        foreach (var a in new[] { "work", "rest", "sleep", "socialize", "patrol", "shop" })
+            actCombo.Items.Add(new ComboBoxItem { Content = a, IsSelected = a == "work" });
+        addSchedRow.Children.Add(Ui.Label("С "));
+        addSchedRow.Children.Add(startHourBox);
+        addSchedRow.Children.Add(Ui.Label(" до "));
+        addSchedRow.Children.Add(endHourBox);
+        addSchedRow.Children.Add(actCombo);
+        addSchedRow.Children.Add(Ui.Button("＋ Добавить интервал", () =>
+        {
+            if (long.TryParse(startHourBox.Text, out var sh) && long.TryParse(endHourBox.Text, out var eh))
+            {
+                var act = (actCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "work";
+                schedList.Add(new NpcScheduleEntry { Id = "sched_" + Guid.NewGuid().ToString("N")[..6], StartHour = Math.Clamp(sh, 0, 23), EndHour = Math.Clamp(eh, 0, 24), Activity = act });
+                RenderScheduleItems();
+            }
+        }));
+        sp.Children.Add(addSchedRow);
+
+        // Buttons row
+        var actionBtns = new WrapPanel { Margin = new Thickness(0, 8, 0, 4) };
+        actionBtns.Children.Add(Ui.Button("💾 Сохранить шаблон", () =>
+        {
+            var updated = currentArch with
+            {
+                Name = nameBox.Text.Trim().Length > 0 ? nameBox.Text.Trim() : currentArch.Name,
+                Role = roleCombo.Value ?? currentArch.Role,
+                AutonomyMode = autonomyCombo.Value ?? currentArch.AutonomyMode,
+                MortalityPolicy = mortalityCombo.Value ?? currentArch.MortalityPolicy,
+                RespawnSeconds = double.TryParse(respawnBox.Text, out var rs) ? rs : currentArch.RespawnSeconds,
+                Personality = new NpcPersonalityProfile
+                {
+                    Courage = (long)courageSlider.Value, Greed = (long)greedSlider.Value, Honesty = (long)honestySlider.Value,
+                    Sociability = (long)sociabilitySlider.Value, Industriousness = (long)industriousSlider.Value,
+                    Curiosity = (long)curiositySlider.Value, Loyalty = (long)loyaltySlider.Value, Suspicion = (long)suspicionSlider.Value,
+                    PersonalGoal = string.IsNullOrWhiteSpace(goalBox.Text) ? null : goalBox.Text.Trim()
+                },
+                Capabilities = new NpcCapabilities
+                {
+                    CanChangeJob = canChangeJob.IsChecked == true, CanRelocate = canRelocate.IsChecked == true,
+                    CanFormRelationships = canFormRel.IsChecked == true, CanSpreadRumors = canSpreadRumors.IsChecked == true,
+                    CanLie = canLie.IsChecked == true, CanBreakSchedule = canBreakSched.IsChecked == true,
+                    CanAbandonRole = canAbandonRole.IsChecked == true, IsScriptCritical = isCritical.IsChecked == true
+                },
+                DefaultSchedule = [.. schedList]
+            };
+            if (session.Apply([EditorSession.Op("npcArchetype.upsert") with { NpcArchetype = updated }], $"Сохранён шаблон «{updated.Name}»."))
+            {
+                Build();
+            }
+        }, "Сохраняет изменения шаблона"));
+
+        actionBtns.Children.Add(Ui.Button("🗑 Удалить шаблон", () =>
+        {
+            if (session.Apply([EditorSession.Op("npcArchetype.remove") with { DefinitionId = currentArch.Id }], $"Удалён шаблон «{currentArch.Name}»."))
+            {
+                selectedArchetypeId = null;
+                Build();
+            }
+        }, "Удаляет выбранный шаблон из проекта (если на него нет ссылок)"));
+
+        form.Children.Add(actionBtns);
+    }
+
+    // =========================================================================
+    // 3. SPAWN SOURCES TAB
     // =========================================================================
     private void BuildSpawnersTab(StackPanel root, ProjectDocument p)
     {

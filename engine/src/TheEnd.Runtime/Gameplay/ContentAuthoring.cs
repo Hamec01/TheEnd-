@@ -117,6 +117,68 @@ public static class ContentAuthoring
         ]
     };
 
+    public static NpcArchetypeDefinition NewCastleGuardArchetype(ProjectDocument p, string name = "Стражник замка (строгие правила)") => new()
+    {
+        Id = NewId(p, "arch_guard"),
+        Name = FreeName(p.NpcArchetypes.Select(a => a.Name), name),
+        Role = "guard",
+        AutonomyMode = "scripted",
+        MortalityPolicy = "script_controlled",
+        RespawnSeconds = 60,
+        BaseCharacterId = null,
+        PreferredJobs = ["guard"],
+        DislikedJobs = ["citizen", "merchant", "farmer"],
+        Personality = new NpcPersonalityProfile
+        {
+            Courage = 85, Greed = 15, Honesty = 75, Sociability = 20,
+            Industriousness = 80, Curiosity = 20, Loyalty = 90, Suspicion = 60,
+            PersonalGoal = "Охрана замка и безупречное несение караула"
+        },
+        Capabilities = new NpcCapabilities
+        {
+            CanChangeJob = false, CanRelocate = false, CanFormRelationships = false,
+            CanSpreadRumors = false, CanLie = false, CanBreakSchedule = false,
+            CanAbandonRole = false, IsScriptCritical = true
+        },
+        DefaultSchedule =
+        [
+            new NpcScheduleEntry { Id = "guard_patrol_day", StartHour = 8, EndHour = 20, Activity = "work" },
+            new NpcScheduleEntry { Id = "guard_rest", StartHour = 20, EndHour = 22, Activity = "rest" },
+            new NpcScheduleEntry { Id = "guard_sleep", StartHour = 22, EndHour = 8, Activity = "sleep" }
+        ]
+    };
+
+    public static NpcArchetypeDefinition NewVillageResidentArchetype(ProjectDocument p, string name = "Житель деревни (полная симуляция)") => new()
+    {
+        Id = NewId(p, "arch_villager"),
+        Name = FreeName(p.NpcArchetypes.Select(a => a.Name), name),
+        Role = "citizen",
+        AutonomyMode = "autonomous",
+        MortalityPolicy = "permanent_death",
+        RespawnSeconds = null,
+        BaseCharacterId = null,
+        PreferredJobs = ["citizen", "farmer", "baker"],
+        DislikedJobs = ["bandit"],
+        Personality = new NpcPersonalityProfile
+        {
+            Courage = 45, Greed = 35, Honesty = 70, Sociability = 75,
+            Industriousness = 65, Curiosity = 60, Loyalty = 60, Suspicion = 30,
+            PersonalGoal = "Процветание деревни и мирная общинная жизнь"
+        },
+        Capabilities = new NpcCapabilities
+        {
+            CanChangeJob = true, CanRelocate = true, CanFormRelationships = true,
+            CanSpreadRumors = true, CanLie = false, CanBreakSchedule = true,
+            CanAbandonRole = false, IsScriptCritical = false
+        },
+        DefaultSchedule =
+        [
+            new NpcScheduleEntry { Id = "village_work", StartHour = 7, EndHour = 18, Activity = "work" },
+            new NpcScheduleEntry { Id = "village_socialize", StartHour = 18, EndHour = 22, Activity = "socialize" },
+            new NpcScheduleEntry { Id = "village_sleep", StartHour = 22, EndHour = 7, Activity = "sleep" }
+        ]
+    };
+
     public static SpawnSourceDefinition NewSpawnSource(ProjectDocument p) => new()
     {
         Id = NewId(p, "spawner"),

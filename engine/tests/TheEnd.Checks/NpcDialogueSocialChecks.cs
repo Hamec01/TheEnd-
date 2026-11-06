@@ -1440,5 +1440,72 @@ internal static class NpcDialogueSocialChecks
         var waveLedger2 = worldWave.SpawnLedgers["src_waves"];
         check(waveLedger2.ActiveActorIds.Count == 3 && waveLedger2.TotalSpawned == 6,
             "P3 SPAWN-WAVE-03: next wave of 3 enemies spawns simultaneously after cooldown");
+
+        // 4. NPC Full Simulation vs Strict Rules (Castle vs Village)
+        var guardArch = ContentAuthoring.NewCastleGuardArchetype(baseDoc, "Стражник замка");
+        var villagerArch = ContentAuthoring.NewVillageResidentArchetype(baseDoc, "Житель деревни");
+
+        var simDoc = baseDoc with
+        {
+            NpcArchetypes = [guardArch, villagerArch],
+            Settlements =
+            [
+                new SettlementDefinition { Id = "st_castle", Name = "Замок", ZoneId = null, Vacancies = [] },
+                new SettlementDefinition { Id = "st_village", Name = "Деревня", ZoneId = null, Vacancies = [] }
+            ],
+            Placements =
+            [
+                Place("pl_sp", "spawn", 0, 0),
+                Place("pl_guard1", "npc", 5, 5, null, "guard_1"),
+                Place("pl_villager1", "npc", 7, 7, null, "villager_1"),
+                Place("pl_villager2", "npc", 8, 8, null, "villager_2")
+            ],
+            Characters =
+            [
+                .. baseDoc.Characters,
+                new CharacterDefinition
+                {
+                    Id = "guard_1", Name = "Капитан стражи", Role = "guard",
+                    AutonomyMode = "scripted", SettlementId = "st_castle", ArchetypeId = guardArch.Id,
+                    MaxHp = 50, Armor = 5, MoveSpeed = 3, AggroRadius = 0, RewardGold = 10, RewardXp = 20, Attack = GameWorld.DefaultHero.Attack,
+                    Capabilities = guardArch.Capabilities, Personality = guardArch.Personality, Schedule = guardArch.DefaultSchedule
+                },
+                new CharacterDefinition
+                {
+                    Id = "villager_1", Name = "Крестьянин Иван", Role = "citizen",
+                    AutonomyMode = "autonomous", SettlementId = "st_village", ArchetypeId = villagerArch.Id,
+                    MaxHp = 20, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 5, RewardXp = 5, Attack = GameWorld.DefaultHero.Attack,
+                    Capabilities = villagerArch.Capabilities, Personality = villagerArch.Personality, Schedule = villagerArch.DefaultSchedule
+                },
+                new CharacterDefinition
+                {
+                    Id = "villager_2", Name = "Пекарь Пётр", Role = "citizen",
+                    AutonomyMode = "autonomous", SettlementId = "st_village", ArchetypeId = villagerArch.Id,
+                    MaxHp = 20, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 5, RewardXp = 5, Attack = GameWorld.DefaultHero.Attack,
+                    Capabilities = villagerArch.Capabilities, Personality = villagerArch.Personality, Schedule = villagerArch.DefaultSchedule
+                }
+            ]
+        };
+
+        var worldSim = new GameWorld(simDoc, seed: 777);
+        var guardState = worldSim.NpcStates["guard_1"];
+        var v1State = worldSim.NpcStates["villager_1"];
+        var v2State = worldSim.NpcStates["villager_2"];
+
+        check(guardState.AutonomyMode == "scripted" && guardState.Capabilities.IsScriptCritical && !guardState.Capabilities.CanBreakSchedule,
+            "P3-SIM-01: castle guard character has strict scripted rules, is script critical, and cannot break schedule");
+        check(v1State.AutonomyMode == "autonomous" && v2State.AutonomyMode == "autonomous" && v1State.Capabilities.CanFormRelationships,
+            "P3-SIM-02: village characters have full autonomous simulation and relationship capabilities");
+
+        // Step through several social life updates
+        for (var t = 0; t < 200; t++) worldSim.Step();
+
+        // Verify relationships:
+        // Full-simulation villagers interact with each other
+        // Strict castle guard NEVER receives autonomous interactions or relationship edges with villagers
+        var guardVillagerRel = worldSim.GetRelationship("guard_1", "villager_1");
+        var villagerGuardRel = worldSim.GetRelationship("villager_1", "guard_1");
+        check((guardVillagerRel.Familiarity ?? 0) == 0 && (villagerGuardRel.Familiarity ?? 0) == 0,
+            "P3-SIM-03: full-simulation villager never initiates autonomous chatter with strict castle guard");
     }
 }
