@@ -1,8 +1,8 @@
-﻿param([switch]$RebuildFrontend)
+param([switch]$RebuildFrontend)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework
 function Fail([string]$message) {
-    [System.Windows.MessageBox]::Show($message, 'THE END · запуск редактора', 'OK', 'Error') | Out-Null
+    [System.Windows.MessageBox]::Show($message, 'THE END - Editor', 'OK', 'Error') | Out-Null
     exit 1
 }
 
@@ -25,7 +25,7 @@ if ($stale) {
 $port = Get-NetTCPConnection -LocalPort 5388 -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -gt 0 } | Select-Object -First 1
 if ($port) {
     $owner = (Get-Process -Id $port.OwningProcess -ErrorAction SilentlyContinue).ProcessName
-    Fail "Порт 5388 занят программой «$owner» (PID $($port.OwningProcess)). Закройте её и запустите редактор снова."
+    Fail "Port 5388 is occupied by '$owner' (PID $($port.OwningProcess)). Close it and restart the editor."
 }
 
 $repo = Split-Path $PSScriptRoot -Parent
@@ -39,12 +39,12 @@ if (-not $sourcesChanged) {
 if ($RebuildFrontend -or $sourcesChanged) {
     # Only the temporary web "Content" panel needs this build; the native editor does not wait for anything else.
     Push-Location $repo
-    try { & npm run build --workspace '@theend/frontend'; if ($LASTEXITCODE -ne 0) { Fail 'Сборка веб-панели «Контент» не удалась. Подробности — в окне консоли.' } }
+    try { & npm run build --workspace '@theend/frontend'; if ($LASTEXITCODE -ne 0) { Fail 'Building Content web panel failed. See console for details.' } }
     finally { Pop-Location }
 }
 $dotnet = Join-Path $PSScriptRoot '.tools/dotnet/dotnet.exe'
 if (-not (Test-Path $dotnet)) { $dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue).Source }
-if (-not $dotnet) { Fail 'Не найден .NET (engine/.tools/dotnet). Переустановите инструменты движка.' }
+if (-not $dotnet) { Fail 'Could not find .NET (engine/.tools/dotnet). Please reinstall engine tools.' }
 
 # Asset Composer is optional (the library reads its packs from disk): start it in the background, never wait.
 $composerRoot = $env:THEEND_ASSET_COMPOSER_ROOT
@@ -55,14 +55,14 @@ try { $composerUp = (Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:5
 $viteScript = Join-Path $composerRoot 'node_modules/vite/bin/vite.js'
 if (-not $composerUp -and (Test-Path -LiteralPath $viteScript) -and (Get-Command node -ErrorAction SilentlyContinue)) {
     try { $composerProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @($viteScript, '--config', (Join-Path $composerRoot 'vite.config.ts'), '--host', '127.0.0.1', '--port', '5175', '--strictPort') -WorkingDirectory $composerRoot -PassThru -WindowStyle Hidden }
-    catch { Write-Warning "Asset Composer не запущен: $($_.Exception.Message)" }
+    catch { Write-Warning "Asset Composer not started: $($_.Exception.Message)" }
 }
 
 $editorExitCode = 1
 try {
     & $dotnet run --project (Join-Path $PSScriptRoot 'src/TheEnd.EditorHost') --no-launch-profile -- --web-root $webRoot
     $editorExitCode = $LASTEXITCODE
-    if ($editorExitCode -ne 0) { Fail "Редактор завершился с ошибкой (код $editorExitCode). Подробности — в окне консоли выше." }
+    if ($editorExitCode -ne 0) { Fail "Editor exited with error (code $editorExitCode). See console output above." }
 }
 finally {
     if ($composerProcess -and -not $composerProcess.HasExited) { Stop-Process -Id $composerProcess.Id -ErrorAction SilentlyContinue }
