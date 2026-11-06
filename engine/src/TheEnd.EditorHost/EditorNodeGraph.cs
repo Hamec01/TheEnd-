@@ -723,3 +723,4 @@ public sealed class NodeGraphControl : ContentControl
         zoomText.Text = $"{(int)Math.Round(newScale * 100)}%";
     }
 }
+

@@ -31,6 +31,9 @@ public sealed partial class GameWorld
     private readonly Dictionary<string, SpawnLedgerEntry> spawnLedgers = new(StringComparer.Ordinal);
     private readonly HashSet<string> permanentDeadNpcIds = new(StringComparer.Ordinal);
     private readonly Dictionary<string, long> rumorRateLimits = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, long> npcSocialCooldowns = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, long> socialPairCooldowns = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Actor> npcActorCache = new(StringComparer.Ordinal);
     private readonly HashSet<string> missingWorkplaceWarned = new(StringComparer.Ordinal);
 
     private ActiveDialogueState? activeDialogue;
@@ -84,6 +87,7 @@ public sealed partial class GameWorld
             var npcId = charCounts.GetValueOrDefault(actor.CharacterId) == 1 ? actor.CharacterId : actor.Id;
             var state = CreateNpcSocialState(npcId, actor, cDef, "placed", ++genIdx);
             npcStates[npcId] = state;
+            npcActorCache[npcId] = actor;
             BindInitialSettlementJob(npcId);
         }
 
@@ -111,7 +115,7 @@ public sealed partial class GameWorld
     private NpcSocialState CreateNpcSocialState(string npcId, Actor actor, CharacterDefinition cDef, string sourceId, long genIndex)
     {
         archetypes.TryGetValue(cDef.ArchetypeId ?? "", out var arch);
-        var npcSeed = ComputeNpcSeed(sourceId + ":" + npcId, genIndex);
+        var npcSeed = ComputeNpcSeed(sourceId, genIndex);
         var personality = MaterializePersonality(cDef.Personality ?? arch?.Personality, npcSeed);
         var capabilities = MaterializeCapabilities(cDef, arch);
         var mortality = cDef.MortalityPolicy
@@ -266,10 +270,19 @@ public sealed partial class GameWorld
             ?? npcStates.Values.FirstOrDefault(s => s.CharacterId == id);
     }
 
-    private Actor? ResolveNpcActor(NpcSocialState state) =>
-        actors.FirstOrDefault(a => a.Id == state.NpcId && a.Alive)
-        ?? actors.FirstOrDefault(a => a.CharacterId == state.CharacterId && a.Alive)
-        ?? actors.FirstOrDefault(a => a.Id == state.NpcId || a.CharacterId == state.CharacterId);
+    private Actor? ResolveNpcActor(NpcSocialState state)
+    {
+        if (npcActorCache.TryGetValue(state.NpcId, out var cached) && cached.Alive)
+            return cached;
+
+        var found = actors.FirstOrDefault(a => a.Id == state.NpcId && a.Alive)
+            ?? actors.FirstOrDefault(a => a.CharacterId == state.CharacterId && a.Alive)
+            ?? actors.FirstOrDefault(a => a.Id == state.NpcId || a.CharacterId == state.CharacterId);
+
+        if (found is not null)
+            npcActorCache[state.NpcId] = found;
+        return found;
+    }
 
     // ---------- Per-Tick Social Simulation & Tiers ----------
     private void UpdateP3Systems(double dt)
@@ -278,6 +291,7 @@ public sealed partial class GameWorld
         if (Tick % 10 == 0) UpdateNpcSchedules(forceImmediate: false);
         UpdateNpcRoutineMovement(dt);
         if (Tick % 30 == 0) UpdateSocialNeedsAndGoals();
+        if (Tick % 60 == 0) UpdateAutonomousSocialLife();
         if (Tick % 15 == 0) UpdateSpawnSources(initial: false);
     }
 
@@ -366,19 +380,19 @@ public sealed partial class GameWorld
             if (!state.Alive) continue;
 
             // Emergency needs override if allowed to break schedule
-            if (!forceImmediate && state.Capabilities.CanBreakSchedule && state.AutonomyMode is "autonomous" or "guided")
+            if (!forceImmediate && state.Capabilities.CanBreakSchedule && state.AutonomyMode is "autonomous" or "full" or "guided")
             {
                 if (state.Needs.Safety < 25)
                 {
                     npcStates[npcId] = state with { CurrentGoal = "seek_safety", CurrentActivity = "flee", GoalHoldUntilTick = Tick + 90 };
                     continue;
                 }
-                if (state.Needs.Hunger > 85)
+                if (state.Needs.Hunger > 92)
                 {
                     npcStates[npcId] = state with { CurrentGoal = "satisfy_hunger", CurrentActivity = "eat", GoalHoldUntilTick = Tick + 60 };
                     continue;
                 }
-                if (state.Needs.Fatigue > 90)
+                if (state.Needs.Fatigue > 95)
                 {
                     npcStates[npcId] = state with { CurrentGoal = "recover_fatigue", CurrentActivity = "sleep", GoalHoldUntilTick = Tick + 90 };
                     continue;
@@ -418,7 +432,7 @@ public sealed partial class GameWorld
             {
                 actor.HomeX = tx;
                 actor.HomeZ = tz;
-                if (forceImmediate && CanStand(actor, tx, tz))
+                if (forceImmediate && state.SimulationTier != "distant" && CanStand(actor, tx, tz))
                 {
                     actor.X = tx;
                     actor.Z = tz;
@@ -457,12 +471,34 @@ public sealed partial class GameWorld
     {
         foreach (var state in npcStates.Values)
         {
-            if (!state.Alive || state.SimulationTier is "distant" or "paused") continue;
+            if (!state.Alive || state.SimulationTier == "paused") continue;
+            var isDistant = state.SimulationTier == "distant";
+            if (isDistant && ((Tick + state.Seed) % 3 != 0)) continue;
+            var effectiveDt = isDistant ? dt * 3.0 : dt;
+
             var actor = ResolveNpcActor(state);
             if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle") continue;
-            if (Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > 0.35)
+            var dist = Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ);
+            if (dist > 0.35)
             {
-                MoveToward(actor, actor.HomeX, actor.HomeZ, dt);
+                if (isDistant)
+                {
+                    // Distant NPCs steadily advance toward their schedule target at walking speed without teleportation
+                    var dx = actor.HomeX - actor.X;
+                    var dz = actor.HomeZ - actor.Z;
+                    var len = Math.Sqrt(dx * dx + dz * dz);
+                    if (len > 0.001)
+                    {
+                        var speed = characters.TryGetValue(state.CharacterId, out var cDef) ? cDef.MoveSpeed : 3.0;
+                        var step = Math.Min(len, speed * effectiveDt);
+                        actor.X += (dx / len) * step;
+                        actor.Z += (dz / len) * step;
+                    }
+                }
+                else
+                {
+                    MoveToward(actor, actor.HomeX, actor.HomeZ, effectiveDt);
+                }
             }
         }
     }
@@ -478,30 +514,64 @@ public sealed partial class GameWorld
             var stepScale = state.SimulationTier == "distant" ? 4.0 : 1.0;
 
             var n = state.Needs;
-            var fatigue = state.CurrentActivity == "sleep"
-                ? Math.Max(0, n.Fatigue - 4.0 * stepScale)
-                : Math.Min(100, n.Fatigue + 0.5 * stepScale);
-            var stress = state.CurrentActivity == "sleep"
-                ? Math.Max(0, n.Stress - 2.0 * stepScale)
-                : n.Stress;
-            var hunger = state.CurrentActivity == "eat"
-                ? Math.Max(0, n.Hunger - 10.0 * stepScale)
-                : Math.Min(100, n.Hunger + 0.4 * stepScale);
-            var income = state.CurrentActivity is "work" or "shop"
-                ? Math.Min(100, n.Income + 1.0 * stepScale)
+            var isWorking = state.CurrentActivity is "work" or "shop";
+
+            // Fatigue: Awake +0.12/update (~58 over 16h awake), Sleep -0.8/update (fully recovered in ~8h)
+            var fatigueDelta = state.CurrentActivity == "sleep"
+                ? -0.8 * stepScale
+                : (0.12 + (isWorking ? (state.Personality.Industriousness < 0 ? 0.04 : -0.02) : 0)) * stepScale;
+            var fatigue = Math.Clamp(n.Fatigue + fatigueDelta, 0, 100);
+
+            // Hunger: Eat -25.0/update, Awake +0.08/update (~12 between meals)
+            var hungerDelta = state.CurrentActivity == "eat"
+                ? -25.0 * stepScale
+                : 0.08 * stepScale;
+            var hunger = Math.Clamp(n.Hunger + hungerDelta, 0, 100);
+
+            // Social need: Socialize +1.5/update, Awake alone -0.06/update
+            var socialDelta = state.CurrentActivity == "socialize"
+                ? 1.5 * stepScale
+                : (state.Personality.Sociability > 30 ? -0.08 : -0.05) * stepScale;
+            var social = Math.Clamp(n.Social + socialDelta, 0, 100);
+
+            // Stress: Sleep -1.0/update, Social -0.5/update, forced work +0.5/update
+            var stressDelta = state.CurrentActivity == "sleep"
+                ? -1.0 * stepScale
+                : state.CurrentActivity == "socialize"
+                    ? -0.5 * stepScale
+                    : (state.AssignmentMode == "forced" ? 0.5 : -0.05) * stepScale;
+            var stress = Math.Clamp(n.Stress + stressDelta, 0, 100);
+
+            var income = isWorking
+                ? Math.Min(100, n.Income + 0.5 * stepScale)
                 : n.Income;
 
-            if (state.CurrentActivity is "work" or "shop" && state.AssignmentMode == "forced")
+            // Job satisfaction: reflects job preference, assignment mode, industriousness, and greed
+            var jobSatisfaction = n.JobSatisfaction;
+            if (isWorking)
             {
-                stress = Math.Min(100, stress + 1.5 * stepScale);
+                var satDelta = state.AssignmentMode == "forced" ? -0.25 : 0.15;
+                if (state.PreferredJobs.Contains(state.CurrentRole)) satDelta += 0.20;
+                if (state.DislikedJobs.Contains(state.CurrentRole)) satDelta -= 0.35;
+                if (state.Personality.Industriousness > 30) satDelta += 0.10;
+                if (state.Personality.Greed > 30)
+                {
+                    if (!string.IsNullOrEmpty(state.SettlementId) && settlements.TryGetValue(state.SettlementId, out var stState))
+                    {
+                        if (stState.Prosperity >= 70) satDelta += 0.10;
+                        else if (stState.Prosperity < 40) satDelta -= 0.15;
+                    }
+                }
+                jobSatisfaction = Math.Clamp(jobSatisfaction + satDelta * stepScale, 5, 100);
             }
 
             var wellbeing = Math.Clamp(
-                (100 - hunger) * 0.2
-                + (100 - fatigue) * 0.2
-                + n.Safety * 0.2
-                + n.JobSatisfaction * 0.25
-                + (100 - stress) * 0.15,
+                (100 - hunger) * 0.20
+                + (100 - fatigue) * 0.20
+                + n.Safety * 0.15
+                + social * 0.15
+                + jobSatisfaction * 0.20
+                + (100 - stress) * 0.10,
                 0, 100);
 
             npcStates[npcId] = state with
@@ -510,8 +580,10 @@ public sealed partial class GameWorld
                 {
                     Fatigue = fatigue,
                     Hunger = hunger,
+                    Social = social,
                     Stress = stress,
                     Income = income,
+                    JobSatisfaction = jobSatisfaction,
                     Wellbeing = wellbeing
                 }
             };
@@ -588,7 +660,7 @@ public sealed partial class GameWorld
         if (st.OpenVacancyIds.Count == 0) return;
 
         var candidates = npcStates.Values
-            .Where(n => n.Alive && n.SettlementId == st.SettlementId && n.AutonomyMode == "autonomous"
+            .Where(n => n.Alive && n.SettlementId == st.SettlementId && (n.AutonomyMode is "autonomous" or "full")
                 && n.Capabilities.CanChangeJob && !n.Capabilities.IsScriptCritical)
             .ToList();
 
@@ -700,6 +772,183 @@ public sealed partial class GameWorld
         }
         UpdateNpcSchedules(forceImmediate: false);
         return true;
+    }
+
+    // ---------- Autonomous Social Interactions (P3-008, P3-011, P3-012) ----------
+    private void UpdateAutonomousSocialLife()
+    {
+        var livingNpcs = npcStates.Values.Where(s => s.Alive && s.SimulationTier != "paused").ToList();
+        if (livingNpcs.Count < 2) return;
+
+        foreach (var npcA in livingNpcs)
+        {
+            if (npcA.CurrentActivity is "sleep" or "flee" or "combat") continue;
+
+            // Script-critical and scripted NPCs don't initiate random autonomous chatter unless their schedule explicitly says "socialize"
+            var isAStrict = npcA.AutonomyMode == "scripted" || npcA.Capabilities.IsScriptCritical;
+            if (isAStrict && npcA.CurrentActivity != "socialize") continue;
+
+            if (!npcA.Capabilities.CanFormRelationships && !npcA.Capabilities.CanSpreadRumors) continue;
+
+            // Personal interaction cooldown
+            if (npcSocialCooldowns.TryGetValue(npcA.NpcId, out var cdA) && Tick < cdA) continue;
+
+            // Sociability personality check: higher sociability -> more frequent interactions
+            var sociabilityFactor = (npcA.Personality.Sociability + 100) / 200.0;
+            var roll = ((ulong)Tick * 6364136223846793005UL + (ulong)npcA.Seed) % 1000UL / 1000.0;
+            if (roll > Math.Clamp(sociabilityFactor * 1.5, 0.20, 0.90)) continue;
+
+            var actorA = ResolveNpcActor(npcA);
+
+            // Find candidate partner npcB
+            NpcSocialState? chosenB = null;
+            var bestScore = double.MinValue;
+
+            foreach (var npcB in livingNpcs)
+            {
+                if (npcB.NpcId == npcA.NpcId) continue;
+                if (npcB.CurrentActivity is "sleep" or "flee" or "combat") continue;
+
+                // Scripted/castle NPCs with strict rules don't get distracted by full-sim villagers unless in socialize window
+                var isBStrict = npcB.AutonomyMode == "scripted" || npcB.Capabilities.IsScriptCritical;
+                if (isBStrict && npcB.CurrentActivity != "socialize") continue;
+
+                // Mutual pair cooldown
+                var pairKey = string.CompareOrdinal(npcA.NpcId, npcB.NpcId) < 0
+                    ? $"{npcA.NpcId}:{npcB.NpcId}"
+                    : $"{npcB.NpcId}:{npcA.NpcId}";
+                if (socialPairCooldowns.TryGetValue(pairKey, out var pairCd) && Tick < pairCd) continue;
+
+                // Proximity or spatial context check
+                var inProximity = false;
+                if (npcA.SimulationTier != "distant" && npcB.SimulationTier != "distant")
+                {
+                    var actorB = ResolveNpcActor(npcB);
+                    if (actorA is not null && actorB is not null)
+                    {
+                        var dist = Distance(actorA.X, actorA.Z, actorB.X, actorB.Z);
+                        inProximity = dist <= 5.0;
+                    }
+                }
+                else
+                {
+                    // In distant simulation: must share the same settlement, or same workplace
+                    inProximity = !string.IsNullOrEmpty(npcA.SettlementId) && npcA.SettlementId == npcB.SettlementId;
+                }
+
+                if (!inProximity) continue;
+
+                var rel = GetRelationship(npcA.NpcId, npcB.NpcId);
+                var score = 10.0 + (rel.Affection ?? 0) * 0.2 + (rel.Trust ?? 0) * 0.1;
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    chosenB = npcB;
+                }
+            }
+
+            if (chosenB is null) continue;
+
+            ExecuteAutonomousInteraction(npcA, chosenB);
+        }
+    }
+
+    private void ExecuteAutonomousInteraction(NpcSocialState a, NpcSocialState b)
+    {
+        var pairKey = string.CompareOrdinal(a.NpcId, b.NpcId) < 0
+            ? $"{a.NpcId}:{b.NpcId}"
+            : $"{b.NpcId}:{a.NpcId}";
+
+        npcSocialCooldowns[a.NpcId] = Tick + 90;
+        npcSocialCooldowns[b.NpcId] = Tick + 60;
+        socialPairCooldowns[pairKey] = Tick + 360;
+
+        var relAB = GetRelationship(a.NpcId, b.NpcId);
+        var relBA = GetRelationship(b.NpcId, a.NpcId);
+
+        string kind;
+        if ((relAB.Resentment ?? 0) >= 35 || (relBA.Resentment ?? 0) >= 35)
+        {
+            if (a.Personality.Courage > 20)
+                kind = "quarrel";
+            else if (a.Personality.Honesty > 25 && a.Personality.Suspicion < 20)
+                kind = "reconcile";
+            else
+                return;
+        }
+        else if ((relAB.Trust ?? 0) >= 25 && (relAB.Affection ?? 0) >= 35)
+        {
+            if ((relAB.Affection ?? 0) >= 55 && (relBA.Affection ?? 0) >= 35 && a.Personality.Sociability > 20)
+                kind = "romance";
+            else
+                kind = "befriend";
+        }
+        else
+        {
+            kind = "chat";
+        }
+
+        // Primary interaction
+        SocialInteract(a.NpcId, b.NpcId, kind);
+
+        // Reciprocal response from b to a
+        switch (kind)
+        {
+            case "chat":
+                var trustDelta = b.Personality.Suspicion > 30 ? 3 : 7;
+                if (a.Personality.Honesty > 30) trustDelta += 3;
+                AdjustRelationship(b.NpcId, a.NpcId, trustDelta: trustDelta, affectionDelta: 5, familiarityDelta: 15);
+                RecordNpcMemory(b.NpcId, "social_chat", a.NpcId, $"Разговор с {a.Name}", importance: 25);
+                break;
+            case "befriend":
+                AdjustRelationship(b.NpcId, a.NpcId, trustDelta: 10, affectionDelta: 12, respectDelta: 5, familiarityDelta: 20);
+                RecordNpcMemory(b.NpcId, "social_chat", a.NpcId, $"Дружеская беседа с {a.Name}", importance: 40);
+                break;
+            case "romance":
+                AdjustRelationship(b.NpcId, a.NpcId, trustDelta: 12, affectionDelta: 20, familiarityDelta: 20);
+                RecordNpcMemory(b.NpcId, "romance", a.NpcId, $"Взаимная симпатия с {a.Name}", importance: 60, pinned: true);
+                break;
+            case "quarrel":
+                AdjustRelationship(b.NpcId, a.NpcId, trustDelta: -15, affectionDelta: -15, resentmentDelta: 25, familiarityDelta: 10, forcedKind: "rival");
+                RecordNpcMemory(b.NpcId, "quarrel", a.NpcId, $"Ссора с {a.Name}", importance: 70, pinned: true);
+                break;
+            case "reconcile":
+                AdjustRelationship(b.NpcId, a.NpcId, trustDelta: 15, affectionDelta: 10, resentmentDelta: -25, familiarityDelta: 10);
+                RecordNpcMemory(b.NpcId, "reconcile", a.NpcId, $"Примирение с {a.Name}", importance: 50);
+                break;
+        }
+
+        if (npcStates.TryGetValue(a.NpcId, out var stateA))
+            npcStates[a.NpcId] = stateA with { Needs = stateA.Needs with { Social = Math.Min(100, stateA.Needs.Social + 15) } };
+        if (npcStates.TryGetValue(b.NpcId, out var stateB))
+            npcStates[b.NpcId] = stateB with { Needs = stateB.Needs with { Social = Math.Min(100, stateB.Needs.Social + 15) } };
+
+        // Rumor propagation in positive social contacts
+        if (kind is "chat" or "befriend")
+        {
+            if (a.Capabilities.CanSpreadRumors && b.Capabilities.CanSpreadRumors)
+            {
+                if (a.Personality.Curiosity > -30)
+                {
+                    var aBelief = npcBeliefs.FirstOrDefault(bl => bl.NpcId == a.NpcId
+                        && !npcBeliefs.Any(otherBl => otherBl.NpcId == b.NpcId && otherBl.FactId == bl.FactId));
+                    if (aBelief is not null)
+                    {
+                        PropagateRumor(a.NpcId, b.NpcId, aBelief.FactId);
+                    }
+                }
+
+                if (b.Personality.Curiosity > -30)
+                {
+                    var bBelief = npcBeliefs.FirstOrDefault(bl => bl.NpcId == b.NpcId
+                        && !npcBeliefs.Any(otherBl => otherBl.NpcId == a.NpcId && otherBl.FactId == bl.FactId));
+                    if (bBelief is not null)
+                    {
+                        PropagateRumor(b.NpcId, a.NpcId, bBelief.FactId);
+                    }
+                }
+            }
+        }
     }
 
     // ---------- Directed Relationships (P3-011) ----------
@@ -1786,6 +2035,7 @@ public sealed partial class GameWorld
                 Name = $"Житель #{i}"
             };
             npcStates[npcId] = state;
+            npcActorCache[npcId] = actor;
         }
         UpdateSimulationTiers();
     }
@@ -1824,5 +2074,6 @@ public sealed partial class GameWorld
         }
         permanentDeadNpcIds.Clear();
         permanentDeadNpcIds.UnionWith(state.PermanentDeadNpcIds);
+        npcActorCache.Clear();
     }
 }

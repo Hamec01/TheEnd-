@@ -296,7 +296,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
              ("elder", "Староста"), ("bandit", "Бандит"), ("wildlife", "Зверь")],
             c.SocialRole, "— по боевой роли —");
         var autonomy = Choice(sb, "Режим автономности",
-            [("scripted", "Сценарный (scripted)"), ("guided", "Направляемый (guided)"), ("autonomous", "Автономный (autonomous)"), ("ambient", "Фоновый (ambient)")],
+            [("full", "Полная симуляция (full)"), ("autonomous", "Автономный (autonomous)"), ("guided", "Направляемый (guided)"), ("scripted", "Сценарный (scripted)"), ("ambient", "Фоновый (ambient)")],
             c.AutonomyMode, "— по умолчанию —");
         var mortality = Choice(sb, "Политика смертности и возрождения",
             [("permanent_death", "Окончательная смерть (жители)"), ("spawn_replacement", "Смерть + спавн нового сменщика"),

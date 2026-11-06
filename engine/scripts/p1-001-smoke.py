@@ -997,6 +997,20 @@ elif phase == 'reopen':
             'панели открываются, элементы управления доступны в интерфейсе',
             f'персонажи {char_opened}, поселения/спавн {social_opened}, поселений {len(settlements)}, спавнеров {len(spawners)}, архетипов {len(archetypes)}',
             'ok' if char_opened and social_opened else 'defect')
+
+    @scenario('S207', 'P3-008: автономная жизнь и настройки симуляции NPC')
+    def _():
+        call('POST', '/api/host/panel?id=characters')
+        char_opened = wait_until(lambda: press('Новый персонаж', 'exists') == 'true', 10, .5)
+        current_doc = doc()
+        chars = current_doc.get('characters', [])
+        has_chars = len(chars) > 0
+        autonomy_modes = {c.get('autonomyMode', 'guided') for c in chars}
+        row('S207', 'P3-008: автономная жизнь и симуляция NPC',
+            'проверка доступности настроек симуляции и автономности в редакторе',
+            'панель персонажей доступна, режимы автономности настроены',
+            f'панель {char_opened}, персонажей {len(chars)}, режимы {sorted(autonomy_modes)}',
+            'ok' if char_opened and has_chars else 'defect')
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()

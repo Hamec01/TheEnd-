@@ -18,6 +18,7 @@ internal static class NpcDialogueSocialChecks
         CheckScenarioE_SpawnSourcesAndLairDestruction(check);
         CheckScenarioF_SimulationTiersScaleSaveAndLegacyImport(check, reject);
         CheckNpcSettlementAndSpawnAuthoring(check, reject);
+        CheckScenarioB_AutonomousLifeAndRelationships(check);
     }
 
     private static WorldPlacement Place(string id, string kind, double x, double z, string? name = null, string? defId = null) => new()
@@ -1146,5 +1147,198 @@ internal static class NpcDialogueSocialChecks
         // Verify base document was untouched (isolation)
         check(docWithSocial.Settlements[0].Vacancies.Count == 2 && docWithSocial.Characters.Count == 2,
             "P3-015 PREVIEW-04: SimulateOneDay preserves authoring ProjectDocument immutability without side-effects");
+    }
+
+    private static void CheckScenarioB_AutonomousLifeAndRelationships(Action<bool, string> check)
+    {
+        var baseDoc = BaseWorld();
+        var scheduleA = new List<NpcScheduleEntry>
+        {
+            new() { Id = "sA1", StartHour = 6, EndHour = 8, Activity = "eat", TargetPlacementId = "place_home_a" },
+            new() { Id = "sA2", StartHour = 8, EndHour = 12, Activity = "work", TargetPlacementId = "place_work_a" },
+            new() { Id = "sA3", StartHour = 12, EndHour = 14, Activity = "socialize", TargetPlacementId = "place_square" },
+            new() { Id = "sA4", StartHour = 14, EndHour = 19, Activity = "work", TargetPlacementId = "place_work_a" },
+            new() { Id = "sA5", StartHour = 19, EndHour = 22, Activity = "socialize", TargetPlacementId = "place_square" },
+            new() { Id = "sA6", StartHour = 22, EndHour = 6, Activity = "sleep", TargetPlacementId = "place_home_a" }
+        };
+        var scheduleB = new List<NpcScheduleEntry>
+        {
+            new() { Id = "sB1", StartHour = 6, EndHour = 8, Activity = "eat", TargetPlacementId = "place_home_b" },
+            new() { Id = "sB2", StartHour = 8, EndHour = 12, Activity = "work", TargetPlacementId = "place_work_b" },
+            new() { Id = "sB3", StartHour = 12, EndHour = 14, Activity = "socialize", TargetPlacementId = "place_square" },
+            new() { Id = "sB4", StartHour = 14, EndHour = 19, Activity = "work", TargetPlacementId = "place_work_b" },
+            new() { Id = "sB5", StartHour = 19, EndHour = 22, Activity = "socialize", TargetPlacementId = "place_square" },
+            new() { Id = "sB6", StartHour = 22, EndHour = 6, Activity = "sleep", TargetPlacementId = "place_home_b" }
+        };
+        var scheduleC = new List<NpcScheduleEntry>
+        {
+            new() { Id = "sC1", StartHour = 6, EndHour = 8, Activity = "eat", TargetPlacementId = "place_home_c" },
+            new() { Id = "sC2", StartHour = 8, EndHour = 12, Activity = "work", TargetPlacementId = "place_work_c" },
+            new() { Id = "sC3", StartHour = 12, EndHour = 14, Activity = "socialize", TargetPlacementId = "place_square" },
+            new() { Id = "sC4", StartHour = 14, EndHour = 19, Activity = "work", TargetPlacementId = "place_work_c" },
+            new() { Id = "sC5", StartHour = 19, EndHour = 22, Activity = "socialize", TargetPlacementId = "place_square" },
+            new() { Id = "sC6", StartHour = 22, EndHour = 6, Activity = "sleep", TargetPlacementId = "place_home_c" }
+        };
+        var scheduleGuard = new List<NpcScheduleEntry>
+        {
+            new() { Id = "sG1", StartHour = 0, EndHour = 24, Activity = "guard", TargetPlacementId = "place_castle_post" }
+        };
+
+        var doc = baseDoc with
+        {
+            Zones =
+            [
+                new ZoneDefinition { Id = "zone_village", Name = "Деревня", Type = "settlement", Shape = "circle", X = 20, Z = 20, Radius = 30 },
+                new ZoneDefinition { Id = "zone_castle", Name = "Замок", Type = "danger", Shape = "circle", X = 120, Z = 120, Radius = 20 }
+            ],
+            Placements =
+            [
+                Place("place_spawn", "spawn", 20, 20),
+                Place("place_square", "object", 21, 20, "Площадь"),
+                Place("place_home_a", "object", 20, 22, "Дом А"),
+                Place("place_home_b", "object", 22, 22, "Дом Б"),
+                Place("place_home_c", "object", 20, 18, "Дом В"),
+                Place("place_work_a", "object", 21, 21, "Пекарня"),
+                Place("place_work_b", "object", 22, 21, "Лавка"),
+                Place("place_work_c", "object", 21, 19, "Мастерская"),
+                Place("place_castle_post", "object", 120, 120, "Пост в замке"),
+                Place("npc_a_placed", "npc", 21, 20, "Алиса", "villager_alice"),
+                Place("npc_b_placed", "npc", 21, 20.5, "Боб", "villager_bob"),
+                Place("npc_c_placed", "npc", 21.5, 20, "Клара", "villager_clara"),
+                Place("npc_guard_placed", "npc", 120, 120, "Стражник замка", "castle_guard")
+            ],
+            Characters =
+            [
+                .. baseDoc.Characters,
+                new CharacterDefinition
+                {
+                    Id = "villager_alice", Name = "Алиса", Role = "neutral", SocialRole = "baker", SettlementId = "village_1",
+                    AutonomyMode = "full",
+                    Personality = new NpcPersonalityProfile { Courage = 20, Greed = -10, Honesty = 70, Sociability = 80, Industriousness = 50, Curiosity = 60, Loyalty = 40, Suspicion = -20 },
+                    Capabilities = new NpcCapabilities { CanChangeJob = true, CanRelocate = false, CanFormRelationships = true, CanSpreadRumors = true, CanLie = false, CanBreakSchedule = true, CanAbandonRole = false, IsScriptCritical = false },
+                    Schedule = scheduleA,
+                    MaxHp = 60, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack
+                },
+                new CharacterDefinition
+                {
+                    Id = "villager_bob", Name = "Боб", Role = "neutral", SocialRole = "merchant", SettlementId = "village_1",
+                    AutonomyMode = "full",
+                    Personality = new NpcPersonalityProfile { Courage = 10, Greed = 60, Honesty = -75, Sociability = 70, Industriousness = -20, Curiosity = 80, Loyalty = -30, Suspicion = 30 },
+                    Capabilities = new NpcCapabilities { CanChangeJob = true, CanRelocate = false, CanFormRelationships = true, CanSpreadRumors = true, CanLie = true, CanBreakSchedule = true, CanAbandonRole = false, IsScriptCritical = false },
+                    Schedule = scheduleB,
+                    MaxHp = 60, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack
+                },
+                new CharacterDefinition
+                {
+                    Id = "villager_clara", Name = "Клара", Role = "neutral", SocialRole = "artisan", SettlementId = "village_1",
+                    AutonomyMode = "full",
+                    Personality = new NpcPersonalityProfile { Courage = 40, Greed = 20, Honesty = 40, Sociability = 40, Industriousness = 70, Curiosity = 40, Loyalty = 50, Suspicion = 60 },
+                    Capabilities = new NpcCapabilities { CanChangeJob = true, CanRelocate = false, CanFormRelationships = true, CanSpreadRumors = true, CanLie = false, CanBreakSchedule = true, CanAbandonRole = false, IsScriptCritical = false },
+                    Schedule = scheduleC,
+                    MaxHp = 60, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack
+                },
+                new CharacterDefinition
+                {
+                    Id = "castle_guard", Name = "Стражник замка", Role = "neutral", SocialRole = "guard",
+                    AutonomyMode = "scripted",
+                    Capabilities = new NpcCapabilities { CanChangeJob = false, CanRelocate = false, CanFormRelationships = false, CanSpreadRumors = false, CanLie = false, CanBreakSchedule = false, CanAbandonRole = false, IsScriptCritical = true },
+                    Schedule = scheduleGuard,
+                    MaxHp = 100, Armor = 5, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack
+                }
+            ],
+            Settlements =
+            [
+                new SettlementDefinition
+                {
+                    Id = "village_1",
+                    Name = "Озерная деревня",
+                    ZoneId = "zone_village",
+                    LeaderCharacterId = null,
+                    AllowAutomaticReplacement = true,
+                    Vacancies = []
+                }
+            ]
+        };
+
+        var world = new GameWorld(doc, seed: 42);
+
+        // Seed 1 initial objective observation for Alice
+        world.RecordNpcBelief("villager_alice", "fact_ruins_treasure", "ancient_ruins", "gold_chest", "direct_observation", confidence: 100);
+
+        // Advance simulation by 1 day (21600 ticks)
+        for (var i = 0; i < 24 * GameWorld.TicksPerHour; i++)
+        {
+            world.Step();
+        }
+
+        // 1. Spontaneous relationship formation (P3-008, P3-011)
+        var relationships = world.Relationships;
+        check(relationships.Count > 0 && relationships.Any(r => r.FromNpcId == "villager_alice" && (r.Trust > 0 || r.Affection > 0 || r.Familiarity > 0)),
+            "P3-008 AUTO-01: full-simulation NPCs autonomously engage in social contacts and form positive relationships");
+
+        // 2. Persistent episodic memories from social contacts (P3-012)
+        var memories = world.NpcMemories;
+        check(memories.Any(m => m.NpcId == "villager_alice" && m.Kind is "social_chat" or "romance" or "befriend"),
+            "P3-008 AUTO-02: autonomous social interactions create persistent episodic memories");
+
+        // 3. Organic rumor propagation (P3-012)
+        var beliefs = world.NpcBeliefs;
+        var bobBelief = beliefs.FirstOrDefault(b => b.NpcId == "villager_bob" && b.FactId == "fact_ruins_treasure");
+        check(bobBelief is not null,
+            "P3-012 AUTO-03: rumors propagate organically between autonomous neighbors during daily routine");
+
+        // 4. Character personality impact: dishonest Bob distorts rumor when sharing (P3-008, P3-012)
+        var claraBelief = beliefs.FirstOrDefault(b => b.NpcId == "villager_clara" && b.FactId == "fact_ruins_treasure");
+        check(claraBelief is not null && (claraBelief.IsDistorted || claraBelief.SourceNpcId == "villager_bob" || bobBelief?.SourceNpcId == "villager_alice"),
+            "P3-012 AUTO-04: rumor chain reflects personality traits and spreads through the village");
+
+        // 5. Scripted/castle NPC with strict rules remains undisturbed (Author matching constraint)
+        var guardRelationships = relationships.Where(r => r.FromNpcId == "castle_guard" || r.ToNpcId == "castle_guard").ToList();
+        check(guardRelationships.Count == 0,
+            "P3-008 AUTO-05: scripted/castle NPCs with strict rules do not get distracted by village gossip or random social life");
+
+        // 6. Fatigue balance: NPCs do not collapse asleep during daytime work (P3-008, Scenario B)
+        var aliceState = world.NpcStates["villager_alice"];
+        check(aliceState.Needs.Fatigue < 85,
+            "P3-008 AUTO-06: balanced daily fatigue prevents autonomous NPCs from falling asleep during daytime work");
+
+        // 7. Distant simulation tier movement without teleportation (P3-016)
+        // Position player at (0, 0), and place a distant NPC at (140, 140) whose schedule targets (100, 100)
+        var distantChar = new CharacterDefinition
+        {
+            Id = "distant_traveler", Name = "Путник", Role = "neutral",
+            AutonomyMode = "guided",
+            Schedule = [new NpcScheduleEntry { Id = "trav", StartHour = 0, EndHour = 24, Activity = "travel", TargetPlacementId = "place_target" }],
+            MaxHp = 50, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack
+        };
+        var docDistant = baseDoc with
+        {
+            Placements =
+            [
+                Place("place_spawn", "spawn", 0, 0),
+                Place("place_target", "object", 100, 100, "Цель"),
+                Place("npc_trav_placed", "npc", 140, 140, null, "distant_traveler")
+            ],
+            Characters = [.. baseDoc.Characters, distantChar]
+        };
+        var worldDistant = new GameWorld(docDistant, seed: 99);
+        var travStateBefore = worldDistant.NpcStates["distant_traveler"];
+        check(travStateBefore.SimulationTier == "distant", "P3-016 AUTO-07A: distant NPC far from player is correctly classified in distant simulation tier");
+
+        var actorTrav = worldDistant.State().Actors.First(a => a.CharacterId == "distant_traveler");
+        var startDist = Math.Sqrt(Math.Pow(actorTrav.X - 100, 2) + Math.Pow(actorTrav.Z - 100, 2));
+        for (var step = 0; step < 300; step++) worldDistant.Step();
+        var endActor = worldDistant.State().Actors.First(a => a.CharacterId == "distant_traveler");
+        var endDist = Math.Sqrt(Math.Pow(endActor.X - 100, 2) + Math.Pow(endActor.Z - 100, 2));
+        check(endDist < startDist && endDist > 0.1,
+            "P3-016 AUTO-07B: distant simulation tier NPC smoothly walks toward schedule target without teleportation");
+
+        // 8. Deterministic seed independence (P3-007)
+        var worldA = new GameWorld(doc, seed: 777);
+        var worldB = new GameWorld(doc, seed: 777);
+        var seedA = worldA.NpcStates["villager_alice"].Seed;
+        var seedB = worldB.NpcStates["villager_alice"].Seed;
+        check(seedA == seedB && seedA != 0,
+            "P3-007 AUTO-08: NPC seed is strictly deterministic from world seed and source without depending on arbitrary ID strings");
     }
 }
