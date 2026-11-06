@@ -1,4 +1,4 @@
-﻿param([switch]$RebuildFrontend)
+param([switch]$RebuildFrontend)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework
 function Fail([string]$message) {
@@ -14,14 +14,15 @@ if ($running) {
     [TheEnd.Win]::SetForegroundWindow($running.MainWindowHandle) | Out-Null
     exit 0
 }
-$starting = Get-Process TheEnd.EditorHost -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -gt (Get-Date).AddSeconds(-60) }
+$starting = Get-Process TheEnd.EditorHost -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -gt (Get-Date).AddSeconds(-10) -and $_.MainWindowHandle -ne 0 }
 if ($starting) { exit 0 } # just launched, the window is on its way
 $stale = Get-Process TheEnd.EditorHost -ErrorAction SilentlyContinue
 if ($stale) {
     # A copy without a window (crashed or still closing) keeps files and port 5388 busy.
     $stale | ForEach-Object { try { $_.Kill(); $_.WaitForExit(5000) | Out-Null } catch { } }
+    Start-Sleep -Milliseconds 300
 }
-$port = Get-NetTCPConnection -LocalPort 5388 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+$port = Get-NetTCPConnection -LocalPort 5388 -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -gt 0 } | Select-Object -First 1
 if ($port) {
     $owner = (Get-Process -Id $port.OwningProcess -ErrorAction SilentlyContinue).ProcessName
     Fail "Порт 5388 занят программой «$owner» (PID $($port.OwningProcess)). Закройте её и запустите редактор снова."
