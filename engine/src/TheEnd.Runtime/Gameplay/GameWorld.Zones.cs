@@ -16,6 +16,7 @@ public sealed partial class GameWorld
     private readonly HashSet<string> currentZones = new(StringComparer.Ordinal);
     private readonly Dictionary<string, double> zoneCooldowns = new(StringComparer.Ordinal);
     private double blockedMessageCooldown;
+    private double terrainDangerCooldown;
 
     public static bool Contains(ZoneDefinition zone, double x, double z)
     {
@@ -69,7 +70,7 @@ public sealed partial class GameWorld
     {
         var active = ActiveZonesAt(x, z);
         var topPassability = active.FirstOrDefault(z => !string.IsNullOrEmpty(z.Passability))?.Passability;
-        return topPassability is "walkable" or "free" or "road" or "sand" or "swamp" or "slow";
+        return topPassability is "walkable" or "free" or "road" or "sand" or "swamp" or "slow" or "danger";
     }
 
     /// <summary>
@@ -101,7 +102,7 @@ public sealed partial class GameWorld
         return true;
     }
 
-    private double ZoneSpeed(double x, double z)
+    public double ZoneSpeed(double x, double z)
     {
         var matching = ActiveZonesAt(x, z);
         foreach (var zone in matching)
@@ -126,14 +127,17 @@ public sealed partial class GameWorld
         {
             var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
             if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
+            if (stroke.Material == "erase") return 1.0;
             if (stroke.SpeedMultiplier is > 0 and var sMult) return sMult;
             var mode = stroke.Passability ?? stroke.Material;
             return mode switch
             {
                 "slow" => 0.5,
                 "swamp" => 0.55,
+                "water" => 0.45,
                 "sand" => 0.85,
-                "road" => 1.2,
+                "road" => 1.25,
+                "danger" => 0.9,
                 _ => 1.0
             };
         }
@@ -146,9 +150,16 @@ public sealed partial class GameWorld
     private void UpdateZones(double dt)
     {
         blockedMessageCooldown = Math.Max(0, blockedMessageCooldown - dt);
+        terrainDangerCooldown = Math.Max(0, terrainDangerCooldown - dt);
         foreach (var key in zoneCooldowns.Keys.ToList())
             if ((zoneCooldowns[key] -= dt) <= 0) zoneCooldowns.Remove(key);
         var hero = Player;
+        var tDanger = TerrainDangerAt(hero.X, hero.Z);
+        if (tDanger > 0 && terrainDangerCooldown <= 0)
+        {
+            Event("info", $"Опасная местность: {tDanger}/10.");
+            terrainDangerCooldown = 4.0;
+        }
         var now = ActiveZonesAt(hero.X, hero.Z);
         foreach (var zone in now.Where(zone => !currentZones.Contains(zone.Id))) EnterZone(zone);
         currentZones.Clear();

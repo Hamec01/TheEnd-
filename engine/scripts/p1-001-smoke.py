@@ -1011,6 +1011,21 @@ elif phase == 'reopen':
             'панель персонажей доступна, режимы автономности настроены',
             f'панель {char_opened}, персонажей {len(chars)}, режимы {sorted(autonomy_modes)}',
             'ok' if char_opened and has_chars else 'defect')
+
+    @scenario('S208', 'P2-004: кисть проходимости и ландшафта')
+    def _():
+        call('POST', '/api/host/panel?id=terrain')
+        terrain_opened = wait_until(lambda: press('Кисть земли', 'exists') == 'true', 10, .5)
+        walkable_opt = press('Проход', 'exists') == 'true'
+        blocked_opt = press('Преграда', 'exists') == 'true'
+        swamp_opt = press('Болото', 'exists') == 'true'
+        road_opt = press('Дорога', 'exists') == 'true'
+        danger_opt = press('Опасность', 'exists') == 'true'
+        row('S208', 'P2-004: кисть проходимости',
+            'открытие панели ландшафта, выбор материалов и слоёв проходимости',
+            'панель открыта, доступны кисти walkable, blocked, water, swamp, road, danger',
+            f'панель {terrain_opened}, проход {walkable_opt}, преграда {blocked_opt}, болото {swamp_opt}, дорога {road_opt}, опасность {danger_opt}',
+            'ok' if terrain_opened and walkable_opt and blocked_opt and swamp_opt and road_opt and danger_opt else 'defect')
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()

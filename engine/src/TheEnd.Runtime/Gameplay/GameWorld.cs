@@ -634,10 +634,12 @@ public sealed partial class GameWorld
         if (Math.Abs(dz) > .05 && CanStand(actor, actor.X, actor.Z + Math.Sign(dz) * step)) { actor.Z += Math.Sign(dz) * step; actor.Moving = true; return true; }
         return false;
     }
+    public bool CanStand(double x, double z) => CanStand(Player, x, z);
+    public bool CanStand(string actorId, double x, double z) => Find(actorId) is { } a ? CanStand(a, x, z) : CanStand(x, z);
     private bool CanStand(Actor actor, double x, double z)
     {
         if (x < 0 || z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
-        if (IsWater(x, z) && !ZoneOverridesWalkable(x, z)) return false;
+        if (IsBlockedTerrain(x, z) && !ZoneOverridesWalkable(x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
         foreach (var obstacle in obstacles.Near(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
         return true;
@@ -648,18 +650,34 @@ public sealed partial class GameWorld
         double lx = (x - o.X) * o.Cos + (z - o.Z) * o.Sin, lz = -(x - o.X) * o.Sin + (z - o.Z) * o.Cos;
         return Math.Abs(lx) < o.HalfWidth + inflate && Math.Abs(lz) < o.HalfDepth + inflate;
     }
-    public bool IsWater(double x, double z)
+    public bool IsWater(double x, double z) => IsBlockedTerrain(x, z);
+    public bool IsBlockedTerrain(double x, double z)
     {
         // The latest stroke covering the point wins, so grass or walkable painted over a river restores passage.
+        // 'erase' acts as a transparent cut revealing strokes beneath it.
         for (var i = strokes.Count - 1; i >= 0; i--)
         {
             var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
             if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
-            if (stroke.Passability is "walkable" or "road" or "sand" or "swamp") return false;
-            if (stroke.Passability is "blocked" or "water") return true;
-            return stroke.Material is "water" or "blocked";
+            if (stroke.Material == "erase") return false;
+            var pass = stroke.Passability ?? stroke.Material;
+            if (pass is "walkable" or "road" or "sand" or "swamp" or "danger" or "grass" or "dirt") return false;
+            if (pass is "blocked" or "water") return true;
         }
         return false;
+    }
+    public int TerrainDangerAt(double x, double z)
+    {
+        for (var i = strokes.Count - 1; i >= 0; i--)
+        {
+            var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
+            if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
+            if (stroke.Material == "erase") return 0;
+            if (stroke.DangerLevel is > 0 and var lvl) return (int)lvl;
+            if (stroke.Material == "danger" || stroke.Passability == "danger") return 5;
+            break;
+        }
+        return 0;
     }
     private static bool Covers(TerrainStroke stroke, double x, double z)
     {

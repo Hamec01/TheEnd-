@@ -816,5 +816,174 @@ static class ZoneQuestChecks
             check(qsShadow.Status == "completed" && qsShadow.OutcomeId == "ending_shadow" && wShadow.State().Gold == 180 && !wShadow.State().Bag.Contains("caravan_seal"),
                 "QUEST-04: Shadow branch completes with ending_shadow, 180 gold, and removes quest item");
         }
+
+        // =====================================================================
+        // P2-004: Terrain Passability Brush (walkable, blocked, water, swamp, road, danger, erase)
+        // =====================================================================
+        {
+            var pTerrain = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "p-terrain-brush", Name = "Terrain Brush Project", Revision = 1,
+                Spaces = [new() { Id = "world-main", Width = 120, Depth = 120, ChunkSize = 32, ReferenceAssetId = null }],
+                Chunks = [
+                    new() { Id = "chunk-0-0", SpaceId = "world-main", X = 0, Z = 0 },
+                    new() { Id = "chunk-1-0", SpaceId = "world-main", X = 32, Z = 0 }
+                ],
+                Assets = [],
+                Characters = [
+                    Char("hero", "Герой", "player") with { MoveSpeed = 6.0 },
+                    Char("runner", "Бегун", "neutral") with { MoveSpeed = 6.0 }
+                ],
+                TerrainStrokes = [
+                    // Stroke 1: Water river stretching along Z at X = 20
+                    new() {
+                        Id = "str-river", SpaceId = "world-main", Material = "water", Radius = 3.0,
+                        Points = [new() { X = 20, Z = 0 }, new() { X = 20, Z = 50 }],
+                        Passability = "water", SpeedMultiplier = 0.45
+                    },
+                    // Stroke 2: Blocked wall at X = 40, Z in [0..30]
+                    new() {
+                        Id = "str-wall", SpaceId = "world-main", Material = "blocked", Radius = 2.0,
+                        Points = [new() { X = 40, Z = 0 }, new() { X = 40, Z = 30 }],
+                        Passability = "blocked"
+                    },
+                    // Stroke 3: Walkable bridge over the river at Z = 15, crossing X from 15 to 25
+                    new() {
+                        Id = "str-bridge", SpaceId = "world-main", Material = "walkable", Radius = 2.0,
+                        Points = [new() { X = 15, Z = 15 }, new() { X = 25, Z = 15 }],
+                        Passability = "walkable"
+                    },
+                    // Stroke 4: Road running from X = 50 to X = 90 at Z = 15 (accelerates by 1.25)
+                    new() {
+                        Id = "str-road", SpaceId = "world-main", Material = "road", Radius = 2.5,
+                        Points = [new() { X = 50, Z = 15 }, new() { X = 90, Z = 15 }],
+                        Passability = "road", SpeedMultiplier = 1.25
+                    },
+                    // Stroke 5: Swamp at X = 50 to X = 90 at Z = 40 (slows down to 0.55)
+                    new() {
+                        Id = "str-swamp", SpaceId = "world-main", Material = "swamp", Radius = 3.0,
+                        Points = [new() { X = 50, Z = 40 }, new() { X = 90, Z = 40 }],
+                        Passability = "swamp", SpeedMultiplier = 0.55
+                    },
+                    // Stroke 6: Danger hazard area at X = 80, Z = 80
+                    new() {
+                        Id = "str-danger", SpaceId = "world-main", Material = "danger", Radius = 4.0,
+                        Points = [new() { X = 80, Z = 80 }],
+                        Passability = "danger", SpeedMultiplier = 0.9, DangerLevel = 5
+                    },
+                    // Stroke 7: Blocked stroke crossing the chunk border at X = 32
+                    new() {
+                        Id = "str-border-blocked", SpaceId = "world-main", Material = "blocked", Radius = 2.0,
+                        Points = [new() { X = 25, Z = 70 }, new() { X = 39, Z = 70 }],
+                        Passability = "blocked"
+                    }
+                ],
+                Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+                Placements = [
+                    Place("spawn", "spawn", 5, 15),
+                    Place("runner-1", "npc", 5, 30, "runner")
+                ]
+            };
+
+            var w = new GameWorld(pTerrain);
+
+            // TERRAIN-01: Blocked and Water strokes prevent actor standing and passage
+            check(w.IsBlockedTerrain(20, 30), "TERRAIN-01: water stroke is recognized as blocked terrain");
+            check(!w.CanStand(20, 30), "TERRAIN-01: CanStand returns false inside water stroke");
+            check(w.IsBlockedTerrain(40, 15), "TERRAIN-01: blocked stroke is recognized as blocked terrain");
+            check(!w.CanStand(40, 15), "TERRAIN-01: CanStand returns false inside blocked stroke");
+
+            // Hero attempts to walk through the river where there is no bridge (Z = 30)
+            w.Input(new() { Type = "moveTo", X = 30, Z = 30 });
+            Tick(w, 120);
+            check(w.State().Actors[0].X < 18, "TERRAIN-01: player movement stops before water stroke (cannot cross)");
+
+            // TERRAIN-02: Walkable bridge stroke overrides underlying water stroke
+            check(!w.IsBlockedTerrain(20, 15), "TERRAIN-02: walkable bridge painted over river is not blocked");
+            check(w.CanStand(20, 15), "TERRAIN-02: CanStand is true on walkable bridge over water");
+
+            // Hero walks across the bridge at Z = 15
+            w.Input(new() { Type = "moveTo", X = 30, Z = 15 });
+            Tick(w, 150);
+            check(w.State().Actors[0].X > 25, "TERRAIN-02: player successfully walks across walkable bridge over river");
+
+            // TERRAIN-03: Speed multipliers for road (1.25), swamp (0.55), danger (0.9), and normal ground (1.0)
+            check(Math.Abs(w.ZoneSpeed(60, 15) - 1.25) < 1e-6, "TERRAIN-03: road stroke provides 1.25 speed multiplier");
+            check(Math.Abs(w.ZoneSpeed(60, 40) - 0.55) < 1e-6, "TERRAIN-03: swamp stroke provides 0.55 speed multiplier");
+            check(Math.Abs(w.ZoneSpeed(80, 80) - 0.9) < 1e-6, "TERRAIN-03: danger stroke provides 0.9 speed multiplier");
+            check(Math.Abs(w.ZoneSpeed(10, 10) - 1.0) < 1e-6, "TERRAIN-03: unpainted terrain provides 1.0 default speed");
+
+            // Measure actual hero speed difference: road vs swamp
+            var pRoad = pTerrain with { Placements = [Place("spawn", "spawn", 52, 15)] };
+            var wRoad = new GameWorld(pRoad);
+            wRoad.Input(new() { Type = "moveTo", X = 85, Z = 15 });
+            for (var t = 0; t < 60; t++) wRoad.Step();
+            var roadDistance = wRoad.State().Actors[0].X - 52;
+
+            var pSwamp = pTerrain with { Placements = [Place("spawn", "spawn", 52, 40)] };
+            var wSwamp = new GameWorld(pSwamp);
+            wSwamp.Input(new() { Type = "moveTo", X = 85, Z = 40 });
+            for (var t = 0; t < 60; t++) wSwamp.Step();
+            var swampDistance = wSwamp.State().Actors[0].X - 52;
+
+            check(roadDistance > swampDistance * 2.0,
+                $"TERRAIN-03: road movement ({roadDistance:0.00} m) is more than double swamp movement ({swampDistance:0.00} m)");
+
+            // TERRAIN-04: Layer stacking and Erase stroke
+            var eraseProject = pTerrain with
+            {
+                TerrainStrokes = [
+                    .. pTerrain.TerrainStrokes,
+                    // Erase stroke cutting an opening through the blocked wall at X = 40, Z = 15
+                    new() {
+                        Id = "str-erase-wall", SpaceId = "world-main", Material = "erase", Radius = 2.5,
+                        Points = [new() { X = 40, Z = 15 }]
+                    }
+                ]
+            };
+            var wErase = new GameWorld(eraseProject);
+            // Erasing the wall clears the obstacle, making the erased passage walkable
+            check(!wErase.IsBlockedTerrain(40, 15), "TERRAIN-04: erase stroke clears obstacle back to unblocked base ground");
+            check(wErase.CanStand(40, 15), "TERRAIN-04: CanStand is true through erased passage in wall");
+            check(wErase.IsBlockedTerrain(40, 5), "TERRAIN-04: wall outside erase stroke remains blocked");
+
+            // TERRAIN-05: Chunk boundary crossing
+            // Blocked stroke crosses chunk border at X = 32, Z = 70
+            check(!w.CanStand(30, 70), "TERRAIN-05: border stroke blocks on left side of chunk boundary (x=30, chunk 0)");
+            check(!w.CanStand(34, 70), "TERRAIN-05: border stroke blocks on right side of chunk boundary (x=34, chunk 1)");
+
+            // Road crosses chunk boundary seamlessly from X = 25 to X = 45 at Z = 95
+            var borderRoadProject = pTerrain with
+            {
+                Placements = [Place("spawn", "spawn", 26, 95)],
+                TerrainStrokes = [
+                    .. pTerrain.TerrainStrokes,
+                    new() {
+                        Id = "str-border-road", SpaceId = "world-main", Material = "road", Radius = 2.0,
+                        Points = [new() { X = 25, Z = 95 }, new() { X = 45, Z = 95 }],
+                        Passability = "road", SpeedMultiplier = 1.25
+                    }
+                ]
+            };
+            var wBorderRoad = new GameWorld(borderRoadProject);
+            wBorderRoad.Input(new() { Type = "moveTo", X = 40, Z = 95 });
+            Tick(wBorderRoad, 90);
+            check(wBorderRoad.State().Actors[0].X > 35, "TERRAIN-05: hero walks across chunk border at X=32 along road without stopping");
+
+            // TERRAIN-06: Danger level reporting and Save/Restore
+            var pDanger = pTerrain with { Placements = [Place("spawn", "spawn", 80, 80)] };
+            var wDanger = new GameWorld(pDanger);
+            for (var t = 0; t < 10; t++) wDanger.Step();
+            check(wDanger.TerrainDangerAt(80, 80) == 5, "TERRAIN-06: TerrainDangerAt reports correct stroke danger level");
+            check(wDanger.State().Log.Any(l => l.Text.Contains("Опасная местность")), "TERRAIN-06: hero entering danger stroke logs danger warning message");
+
+            // Mid-game Save and Restore preserves all terrain stroke properties
+            var saved = w.State();
+            var restored = GameWorld.Restore(pTerrain, saved, w.Tick);
+            check(restored.IsBlockedTerrain(20, 30) && !restored.IsBlockedTerrain(20, 15),
+                "TERRAIN-06: restored GameWorld maintains identical passability for water and walkable bridge");
+            check(Math.Abs(restored.ZoneSpeed(60, 15) - 1.25) < 1e-6 && Math.Abs(restored.ZoneSpeed(60, 40) - 0.55) < 1e-6,
+                "TERRAIN-06: restored GameWorld maintains identical speed multipliers for road and swamp");
+        }
     }
 }

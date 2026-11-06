@@ -95,7 +95,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     public void SetTool(string tool, string material, double radius, double snap, double angleSnap)
     {
         if (tool is not ("select" or "terrain" or "place")) throw new InvalidDataException("Неизвестный инструмент карты.");
-        if (material is not ("grass" or "dirt" or "sand" or "water" or "road" or "erase") || !double.IsFinite(radius) || radius is < .1 or > 1000) throw new InvalidDataException("Некорректные параметры кисти.");
+        if (material is not ("grass" or "dirt" or "sand" or "water" or "road" or "erase" or "swamp" or "blocked" or "walkable" or "danger") || !double.IsFinite(radius) || radius is < .1 or > 1000) throw new InvalidDataException("Некорректные параметры кисти.");
         if (!double.IsFinite(snap) || snap is < 0 or > 1000) throw new InvalidDataException("Некорректный шаг привязки.");
         if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
         activeTool = tool; terrainMaterial = material; terrainRadius = radius; terrainDrag = null; objectTransform = null; renderDirty = true;
@@ -534,7 +534,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private static XColor TerrainColor(string material) => material switch
     {
         "grass" => new(86, 126, 72), "dirt" => new(124, 88, 58), "sand" => new(205, 180, 113),
-        "water" => new(53, 117, 157), "road" => new(114, 106, 91), "erase" => new(47, 66, 59), _ => XColor.Magenta
+        "water" => new(53, 117, 157), "road" => new(114, 106, 91), "swamp" => new(58, 92, 54),
+        "blocked" => new(140, 40, 40), "walkable" => new(120, 190, 100), "danger" => new(210, 80, 30),
+        "erase" => new(47, 66, 59), _ => XColor.Magenta
     };
     private PresentationParameters Parameters(int width, int height) => new()
     {

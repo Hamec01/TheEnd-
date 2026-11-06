@@ -545,7 +545,10 @@ public sealed class EditorShell : Window
         {
             if (session.Project is not { } p) return;
             session.Apply([EditorSession.Op("terrain.paint") with { TerrainStroke = new TerrainStroke { Id = "terrain-" + Guid.NewGuid().ToString("N"), SpaceId = p.Spaces[0].Id,
-                Material = material, Radius = radius, Points = points.Select(x => new WorldPoint { X = x.X, Z = x.Y }).ToList() } }], "Мазок поверхности сохранён.");
+                Material = material, Radius = radius, Points = points.Select(x => new WorldPoint { X = x.X, Z = x.Y }).ToList(),
+                Passability = material switch { "blocked" => "blocked", "walkable" => "walkable", "water" => "water", "swamp" => "swamp", "road" => "road", "danger" => "danger", "sand" => "sand", _ => "automatic" },
+                SpeedMultiplier = material switch { "swamp" => 0.55, "road" => 1.25, "sand" => 0.85, "danger" => 0.9, "water" => 0.45, _ => null },
+                DangerLevel = material == "danger" ? 5 : null } }], "Мазок поверхности сохранён.");
         };
         Viewport.SelectionTransformed += (change, primary, width, height) =>
         {

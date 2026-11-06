@@ -578,7 +578,7 @@ public sealed class TerrainPanel : ContentControl
     public TerrainPanel(NativeViewport viewport)
     {
         var stack = new StackPanel();
-        stack.Children.Add(Ui.Title("Ландшафт"));
+        stack.Children.Add(Ui.Title("Ландшафт и проходимость"));
         var material = "grass"; double radius = 2; var active = false;
         var state = Ui.Label("Кисть земли выключена.", true);
         void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {Names[material]}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
@@ -595,10 +595,22 @@ public sealed class TerrainPanel : ContentControl
         stack.Children.Add(materials);
         stack.Children.Add(Ui.SliderRow("Радиус, м", .2, 30, radius, "{0:0.0}", v => { radius = Math.Round(v, 1); Push(); }).Element);
         stack.Children.Add(state);
-        stack.Children.Add(Ui.Label("Вода блокирует проход; поздний мазок травы поверх воды открывает его. Один мазок — одно «Отменить».", true, 11));
+        stack.Children.Add(Ui.Label("Кисть проходимости и ландшафта: «Проход» открывает путь поверх воды/преград; «Преграда» и «Вода» блокируют; «Дорога» ускоряет (x1.25); «Болото» замедляет (x0.55); «Опасность» предупреждает и замедляет (x0.9); «Ластик» стирает мазки. Один мазок — одно «Отменить».", true, 11));
         Content = Ui.Scroll(stack);
     }
-    private static readonly Dictionary<string, string> Names = new() { ["grass"] = "Трава", ["dirt"] = "Земля", ["sand"] = "Песок", ["road"] = "Дорога", ["water"] = "Вода", ["erase"] = "Ластик" };
+    private static readonly Dictionary<string, string> Names = new()
+    {
+        ["walkable"] = "Проход",
+        ["blocked"] = "Преграда",
+        ["water"] = "Вода",
+        ["swamp"] = "Болото",
+        ["road"] = "Дорога",
+        ["danger"] = "Опасность",
+        ["grass"] = "Трава",
+        ["dirt"] = "Земля",
+        ["sand"] = "Песок",
+        ["erase"] = "Ластик"
+    };
 }
 
 /// <summary>Project file: open/create, size, underlay, world law, publish.</summary>
