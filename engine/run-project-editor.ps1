@@ -1,4 +1,4 @@
-param([switch]$RebuildFrontend)
+﻿param([switch]$RebuildFrontend)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework
 function Fail([string]$message) {
