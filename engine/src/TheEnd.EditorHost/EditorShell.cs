@@ -56,6 +56,7 @@ public sealed class EditorShell : Window
     public ComposerPanel Composer { get; }
     public EditorShell(EditorSession session, SpriteStills stills, string webRoot, string? report)
     {
+        Ui.Menus(dock.Resources); // the dock theme would otherwise draw its own panel menus light
         this.session = session; this.webRoot = webRoot;
         Title = "THE END · Редактор мира"; Width = 1600; Height = 960; MinWidth = 1100; MinHeight = 650;
         Background = Ui.Background; Foreground = Ui.Text; WindowState = WindowState.Maximized;

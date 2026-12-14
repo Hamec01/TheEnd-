@@ -440,6 +440,8 @@ public sealed class ScenePanel : DockPanel
     public ScenePanel(EditorSession session)
     {
         this.session = session; Background = Ui.Background;
+        // A subclass of ListBox does not get the implicit dark style: without these the empty list is white.
+        list.Background = Ui.Background; list.Foreground = Ui.Text;
         System.Windows.Automation.AutomationProperties.SetName(list, "Сцена: список");
         System.Windows.Automation.AutomationProperties.SetName(search, "Сцена: поиск");
         System.Windows.Automation.AutomationProperties.SetName(kindFilter, "Сцена: тип");

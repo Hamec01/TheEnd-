@@ -56,7 +56,89 @@ public static class Ui
         r[typeof(StatusBar)] = Style<StatusBar>((Control.BackgroundProperty, Panel), (Control.ForegroundProperty, Muted));
         r[typeof(GroupBox)] = Style<GroupBox>((Control.ForegroundProperty, Accent), (Control.BorderBrushProperty, Border), (FrameworkElement.MarginProperty, new Thickness(0, 6, 0, 0)), (Control.PaddingProperty, new Thickness(6)));
         r[typeof(Slider)] = Style<Slider>((FrameworkElement.MarginProperty, new Thickness(0, 2, 0, 2)));
+        Menus(r);
     }
+
+    /// <summary>
+    /// Menus and context menus, the docking panels' own included. The system template paints a light highlight and light popups under our light text,
+    /// so a hovered or opened item could not be read. Also put into the docking manager's resources: its theme would win there otherwise.
+    /// </summary>
+    public static void Menus(ResourceDictionary r)
+    {
+        var item = (Style)System.Windows.Markup.XamlReader.Parse(MenuItemStyle);
+        r[typeof(MenuItem)] = item;
+        var popup = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(ContextMenuTemplate);
+        Style Context(Type type)
+        {
+            var style = new Style(type);
+            style.Setters.Add(new Setter(Control.BackgroundProperty, Panel)); style.Setters.Add(new Setter(Control.ForegroundProperty, Text));
+            style.Setters.Add(new Setter(Control.BorderBrushProperty, Border)); style.Setters.Add(new Setter(Control.TemplateProperty, popup));
+            style.Setters.Add(new Setter(ContextMenu.HasDropShadowProperty, false));
+            // Items of a context menu are made by the menu: they take the item style from here, not from the window.
+            style.Resources[typeof(MenuItem)] = item;
+            return style;
+        }
+        r[typeof(ContextMenu)] = Context(typeof(ContextMenu));
+        r[typeof(AvalonDock.Controls.ContextMenuEx)] = Context(typeof(AvalonDock.Controls.ContextMenuEx));
+        var separator = new Style(typeof(Separator));
+        var line = new FrameworkElementFactory(typeof(System.Windows.Controls.Border));
+        line.SetValue(FrameworkElement.HeightProperty, 1.0); line.SetValue(FrameworkElement.MarginProperty, new Thickness(6, 3, 6, 3));
+        line.SetValue(System.Windows.Controls.Border.BackgroundProperty, Border);
+        separator.Setters.Add(new Setter(Control.TemplateProperty, new ControlTemplate(typeof(Separator)) { VisualTree = line }));
+        r[MenuItem.SeparatorStyleKey] = separator;
+    }
+
+    private const string ContextMenuTemplate = """
+        <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="ContextMenu">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="2">
+            <ItemsPresenter Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+          </Border>
+        </ControlTemplate>
+        """;
+
+    private const string MenuItemStyle = """
+        <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="MenuItem">
+          <Setter Property="Foreground" Value="#E1E1E4"/>
+          <Setter Property="Background" Value="Transparent"/>
+          <Setter Property="Padding" Value="10,4,10,4"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="MenuItem">
+                <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="MenuCheck"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="MenuGesture"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="Check" Text="&#x2713;" Foreground="#E4B454" Margin="0,0,6,0" Visibility="Collapsed" VerticalAlignment="Center"/>
+                    <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="Gesture" Grid.Column="2" Text="{TemplateBinding InputGestureText}" Foreground="#96969E" Margin="24,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="Arrow" Grid.Column="3" Text="&#x25B8;" Margin="10,0,0,0" Visibility="Collapsed" VerticalAlignment="Center"/>
+                    <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Focusable="False" PopupAnimation="None">
+                      <Border Background="#252529" BorderBrush="#3E3E44" BorderThickness="1" Padding="2">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" CanContentScroll="True">
+                          <ItemsPresenter Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle"/>
+                        </ScrollViewer>
+                      </Border>
+                    </Popup>
+                  </Grid>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="Role" Value="TopLevelHeader"><Setter Property="Padding" Value="8,3,8,3"/><Setter TargetName="Gesture" Property="Visibility" Value="Collapsed"/></Trigger>
+                  <Trigger Property="Role" Value="TopLevelItem"><Setter Property="Padding" Value="8,3,8,3"/><Setter TargetName="Gesture" Property="Visibility" Value="Collapsed"/></Trigger>
+                  <Trigger Property="Role" Value="SubmenuHeader"><Setter TargetName="Arrow" Property="Visibility" Value="Visible"/><Setter TargetName="PART_Popup" Property="Placement" Value="Right"/></Trigger>
+                  <Trigger Property="IsChecked" Value="True"><Setter TargetName="Check" Property="Visibility" Value="Visible"/></Trigger>
+                  <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#46381E"/></Trigger>
+                  <Trigger Property="IsSubmenuOpen" Value="True"><Setter TargetName="Bd" Property="Background" Value="#46381E"/></Trigger>
+                  <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#6E6E76"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+        """;
 
     private const string ComboTemplate = """
         <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="ComboBox">
