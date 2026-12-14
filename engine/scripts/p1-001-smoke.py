@@ -28,6 +28,14 @@ def call(method, path, body=None):
     except urllib.error.HTTPError as e: raise RuntimeError(f'{method} {path}: {e.code} {e.read().decode()[:200]}')
 
 
+def composer(request_type, seconds=180, **extra):
+    """A bridge request to the Composer panel; the first start of its browser can take a while, so the wait is its own."""
+    import urllib.parse
+    query = urllib.parse.urlencode({'type': request_type, 'seconds': seconds, **extra})
+    request = urllib.request.Request(f'{BASE}/api/host/composer/request?{query}', data=b'', method='POST')
+    with urllib.request.urlopen(request, timeout=seconds + 180) as r: return json.loads(r.read())
+
+
 def wait_until(check, seconds=8, every=.2):
     end = time.time() + seconds
     while time.time() < end:
@@ -834,6 +842,40 @@ if phase == 'first':
         state['document'] = doc()
     shot('first-end')
 
+    @scenario('S180', 'Composer панелью в редакторе')
+    def _():
+        import socket, urllib.parse
+        info = call('GET', '/api/host/composer')
+        if not info['build']:
+            row('S180', 'Composer: панель без сборки', 'открыть панель', 'редактор работает с готовыми паками и говорит, как собрать', f"сборки нет: {info['buildFolder']}", 'limit'); return
+        call('POST', '/api/host/panel?id=composer')
+        def ask(request_type, seconds=180, **extra): return composer(request_type, seconds, **extra)
+        try: started = ask('project.state', 60)
+        except Exception as e:
+            try: stage = call('GET', '/api/host/composer')
+            except Exception as again: stage = f'редактор не отвечает: {again}'
+            raise RuntimeError(f'{e}; панель: {stage}')
+        with socket.socket() as probe: probe.settimeout(1); served = probe.connect_ex(('127.0.0.1', 5175)) == 0
+        shot('composer-panel')
+        row('S180', 'Composer: панель в окне редактора', 'Окна → Asset Composer', 'Composer отвечает внутри редактора, без node и без сервера на 5175',
+            f"ответ {started.get('type')}, проект {started.get('projectId')}, порт 5175 {'занят' if served else 'свободен'}", 'ok' if started.get('type') == 'project.state' and not served else 'defect')
+        # A small new project first: into its folder and back from it (the Electron bridge, answered by the editor).
+        folder = str(WORK / 'composer-project')
+        saved = ask('project.save', folder=folder)
+        on_disk = (Path(folder) / 'project.json').exists()
+        reopened = ask('project.open-folder', folder=folder) if on_disk else {}
+        state['composer'] = {'projectId': saved.get('projectId'), 'folder': folder}
+        row('S182', 'Composer: проект в папку и из папки', 'сохранить проект Composer в папку, открыть его оттуда', 'project.json в папке, тот же проект открывается (мост вместо Electron)',
+            f"{saved.get('type')} ok {saved.get('ok')} {saved.get('error') or saved.get('message') or ''}, файл {on_disk}, открыт {reopened.get('type')} {reopened.get('message') or ''}",
+            'ok' if saved.get('ok') and on_disk and reopened.get('projectId') == saved.get('projectId') else 'defect')
+        ask('catalog.list')
+        exported = ask('asset.export', kind='entity', id='nature_v1_elm')
+        library = call('GET', '/api/library')['entries']
+        entry = next((e for e in library if e['id'] == 'composer_entity_nature_v1_elm'), None)
+        row('S181', 'Composer: экспорт сразу в библиотеке', 'экспорт «Вяза» из панели', 'ассет в Библиотеке без ручного импорта',
+            f"{exported.get('message') or exported.get('type')}; в библиотеке {entry['pack'] if entry else 'нет'}", 'ok' if entry and exported.get('type') == 'selection.exported' else 'defect')
+        call('POST', '/api/host/panel-hide?id=composer')  # closed by the author: the next start does not load it until it is called
+
 elif phase == 'reopen':
     @scenario('S27', 'Закрыть и открыть')
     def _():
@@ -1043,6 +1085,22 @@ elif phase == 'reopen':
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()
+
+    @scenario('S183', 'Composer: после перезапуска')
+    def _():
+        import urllib.parse
+        before = state.get('composer')
+        if not before: row('S183', 'Composer: после перезапуска', '-', '-', 'сборки Composer нет, проверять нечего', 'limit'); return
+        call('POST', '/api/host/panel?id=composer')
+        def ask(request_type, seconds=180, **extra): return composer(request_type, seconds, **extra)
+        now = ask('project.state', 60)
+        recent = next((r for r in now.get('recent', []) if r['id'] == before['projectId']), None)
+        opened = ask('project.open-folder', folder=before['folder'])
+        entry = any(e['id'] == 'composer_entity_nature_v1_elm' for e in call('GET', '/api/library')['entries'])
+        good = recent is not None and opened.get('projectId') == before['projectId'] and entry
+        row('S183', 'Composer: проект и экспорт после перезапуска', 'новый процесс редактора, открыть папку проекта', 'проект в «Последних», открывается из папки, экспорт в библиотеке',
+            f"в последних {recent is not None}, открыт {opened.get('type')} {opened.get('projectId')}, экспорт {entry}", 'ok' if good else 'defect')
+        call('POST', '/api/host/panel-hide?id=composer')  # the layout stays as the author left it
 
 elif phase == 'final':
     @scenario('S33', 'Раскладка панелей')

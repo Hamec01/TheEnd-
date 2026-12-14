@@ -49,6 +49,8 @@ function Close-EditorGracefully($proc) {
 $env:THEEND_PROJECTS_ROOT = $projects; $env:DOTNET_ROOT = $dotnetRoot
 $env:THEEND_QUIET_WINDOW = '1' # The window stays behind the author's programs.
 $env:THEEND_SETTINGS_ROOT = Join-Path $work 'editor-settings' # The author's layout and settings are not touched at all.
+$env:THEEND_WEBVIEW_ROOT = Join-Path $work 'webview' # Composer's projects of the author (browser profile) are not touched.
+$env:THEEND_COMPOSER_EXPORTS = Join-Path $work 'composer-exports' # Exports from the Composer panel go here, not into the author's packs.
 $code = 0
 try {
     foreach ($phase in 'first', 'reopen', 'final', 'damaged') {
@@ -68,7 +70,7 @@ try {
         }
     }
 } finally {
-    Remove-Item Env:\THEEND_PROJECTS_ROOT, Env:\THEEND_SETTINGS_ROOT, Env:\THEEND_QUIET_WINDOW
+    Remove-Item Env:\THEEND_PROJECTS_ROOT, Env:\THEEND_SETTINGS_ROOT, Env:\THEEND_QUIET_WINDOW, Env:\THEEND_WEBVIEW_ROOT, Env:\THEEND_COMPOSER_EXPORTS
 }
 if (Compare-Object $before @(Get-WorldHashes)) { Write-Output 'FAIL real worlds changed'; $code = 1 } else { Write-Output 'Real worlds unchanged.' }
 Remove-Item -LiteralPath $projects -Recurse -Force -ErrorAction SilentlyContinue
