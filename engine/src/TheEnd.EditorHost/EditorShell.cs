@@ -458,6 +458,11 @@ public sealed class EditorShell : Window
     public void PressKey(int key, bool ctrl, bool shift) => Viewport.PressKey(key, ctrl, shift);
     public ScenePanel? Scene { get; private set; }
     /// <summary>Diagnostics: what is selected, as the model holds it.</summary>
+    public bool SelectForChecks(IReadOnlyList<string> ids)
+    {
+        if (ids.Count == 0 || session.Project is not { } project || ids.Any(id => project.Placements.All(p => p.Id != id))) return false;
+        session.Selection.Replace(ids, ids[0]); return true;
+    }
     public object SelectionState => new { ids = session.Selection.Ids, primary = session.Selection.Primary, gizmo = Viewport.Gizmo };
     private void SetColliderMode(bool on)
     {

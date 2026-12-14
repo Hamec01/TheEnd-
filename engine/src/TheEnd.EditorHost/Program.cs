@@ -73,6 +73,8 @@ public static class Program
         server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/panel-hide", (string id) => { window.Dispatcher.Invoke(() => window.HidePanel(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapGet("/api/host/selection", () => window.Dispatcher.Invoke(() => window.SelectionState));
+        // For checks: the selection a frame drag would make, without the mouse. Only IDs of objects in the open project.
+        server.MapPost("/api/host/select", (string ids) => window.Dispatcher.Invoke(() => window.SelectForChecks(ids.Split(',', StringSplitOptions.RemoveEmptyEntries))) ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
         server.MapPost("/api/host/key", (int key, bool ctrl, bool shift) => { window.Dispatcher.Invoke(() => window.PressKey(key, ctrl, shift)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/scene-add", (string id) => { window.Dispatcher.Invoke(() => window.Scene?.AddRowForChecks(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/alt", (bool held) => { window.Viewport.AltHeldForChecks = held; return Microsoft.AspNetCore.Http.Results.Ok(); });

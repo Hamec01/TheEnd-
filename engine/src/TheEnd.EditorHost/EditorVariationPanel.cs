@@ -63,7 +63,7 @@ public sealed class VariationPanel : ContentControl
         stack.Children.Add(newName);
         stack.Children.Add(Ui.Row(
             Ui.Button("Шаблон из выделенного", () => { if (session.CreateVariationTemplate(newName.Text.Trim(), "object") is { } made) { chosen = made; slot = null; Build(); } }, "Каждый выделенный объект станет слотом: стена, дверь, крыша…"),
-            Ui.Button("Шаблон персонажа", () => { if (session.CreateVariationTemplate(newName.Text.Trim(), "character") is { } made) { chosen = made; slot = null; Build(); } }, "Образ, оружие и одежда — слоты")));
+            Ui.Button("Новый шаблон персонажа", () => { if (session.CreateVariationTemplate(newName.Text.Trim(), "character") is { } made) { chosen = made; slot = null; Build(); } }, "Образ, оружие и одежда — слоты")));
 
         var list = new ListBox { MaxHeight = 150, Margin = new Thickness(0, 6, 0, 2) };
         System.Windows.Automation.AutomationProperties.SetName(list, "Вариации: шаблоны");
@@ -133,13 +133,13 @@ public sealed class VariationPanel : ContentControl
     /// <summary>A character slot is filled from lists: looks from the library, modules of the chibi pack, weapons from the items.</summary>
     private void BuildCharacterPart(StackPanel inside, ProjectDocument project, VariationTemplate template, VariationSlot current, Func<VariationSlot, VariationTemplate> with)
     {
-        var looks = session.Library.CharacterMotionSets().Where(s => s.MotionSet.StartsWith("look:", StringComparison.Ordinal)).Select(s => ((string?)s.MotionSet, s.Name)).ToList();
+        var looks = session.Library.CharacterMotionSets().Where(s => s.MotionSet.StartsWith("look:", StringComparison.Ordinal)).Select(s => ((string?)s.MotionSet, $"{s.Name} · {s.MotionSet["look:".Length..]}")).ToList();
         var rig = session.Library.Rig;
         var modules = rig?.Modules.Values.Where(m => m.Slot == current.Id).OrderBy(m => m.Name).Select(m => ((string?)m.Id, m.Name)).ToList() ?? [];
         var weapons = project.Items.Where(i => i.Kind == "weapon").Select(i => ((string?)i.Id, i.Name)).ToList();
         var (label, choices, kind) = current.Id == "look" ? ("Образ", looks, "look") : current.Id == "token_main" && weapons.Count > 0 ? ("Оружие (предмет)", weapons, "item") : ("Модуль одежды", modules, "module");
         if (choices.Count == 0) { inside.Children.Add(Ui.Label(kind == "module" ? "В паке чиби нет модулей для этого слота." : $"Нет вариантов: {label}.", true, 11)); return; }
-        var box = Combo(label, choices, null);
+        var box = Combo("Вариации: вариант слота", choices, null);
         inside.Children.Add(Ui.Label(label, true, 11)); inside.Children.Add(box);
         inside.Children.Add(Ui.Button("Добавить вариант", () =>
         {
@@ -162,9 +162,9 @@ public sealed class VariationPanel : ContentControl
             var copies = project.Characters.Count(o => o.VariationInstanceId == c.VariationInstanceId) - 1;
             inside.Children.Add(Ui.Row(Ui.Label($"{c.Name}: {look?.MotionSet ?? "—"}{(copies > 0 ? $" · копий {copies}" : "")}", false, 11), Ui.Button("Убрать", () => session.ClearVariation(c.Id))));
         }
-        var characters = Combo("Персонаж", project.Characters.Select(c => ((string?)c.Id, c.Name)), null);
+        var characters = Combo("Вариации: персонаж", project.Characters.Select(c => ((string?)c.Id, c.Name)), null);
         inside.Children.Add(characters);
-        var shareWith = Combo("Как копия персонажа", [(null, "— свой вариант —"), .. project.Characters.Where(c => c.VariationInstanceId is { } id && instances.Contains(id)).Select(c => ((string?)c.VariationInstanceId, "как " + c.Name))], null);
+        var shareWith = Combo("Вариации: как копия", [(null, "— свой вариант —"), .. project.Characters.Where(c => c.VariationInstanceId is { } id && instances.Contains(id)).Select(c => ((string?)c.VariationInstanceId, "как " + c.Name))], null);
         inside.Children.Add(shareWith);
         inside.Children.Add(Ui.Button("Назначить вид", () => { if (Picked(characters) is { } id) session.AssignVariation(id, template.Id, Picked(shareWith)); }, "Копии берут один и тот же вид; оружие, выбранное вручную, остаётся"));
     }

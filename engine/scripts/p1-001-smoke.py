@@ -876,6 +876,80 @@ if phase == 'first':
             f"{exported.get('message') or exported.get('type')}; в библиотеке {entry['pack'] if entry else 'нет'}", 'ok' if entry and exported.get('type') == 'selection.exported' else 'defect')
         call('POST', '/api/host/panel-hide?id=composer')  # closed by the author: the next start does not load it until it is called
 
+    @scenario('S190', 'Вариации: дома, деревья и жители из шаблона')
+    def _():
+        house_art = by_id(state['a'])['assetId']
+        arts = [house_art] + sorted({p['assetId'] for p in doc()['placements'] if p.get('kind') in (None, 'object') and p['assetId'] != house_art})
+        if len(arts) < 3: row('S190', 'Вариации: шаблон из выделенного', '-', '-', f'на карте картинок {len(arts)}, нужно 3', 'limit'); return
+        base = {k: v for k, v in by_id(state['a']).items() if k not in ('groupId', 'compositeInstanceId', 'compositeNodeId', 'variationInstanceId', 'tint', 'prefabId', 'overrides', 'flipX')}
+        x0, z0 = a['x'] + 30, a['z'] - 20
+        wall = {**base, 'id': 'var-wall', 'assetId': arts[0], 'x': x0, 'z': z0, 'width': 3, 'height': 3, 'name': 'Стена', 'layer': 0, 'locked': False}
+        door = {**base, 'id': 'var-door', 'assetId': arts[1], 'x': x0 + .8, 'z': z0 + .2, 'width': 1, 'height': 2, 'name': 'Дверь', 'layer': 1, 'locked': False}
+        other = {**base, 'id': 'var-other', 'assetId': arts[2], 'x': x0 + 8, 'z': z0, 'width': 3, 'height': 3, 'name': 'Стена деревянная', 'layer': 0, 'locked': False}
+        edit(*[{'type': 'object.place', 'placement': p} for p in (wall, door, other)]); synced()
+        call('POST', '/api/host/panel?id=variations')
+        call('POST', '/api/host/select?ids=var-wall,var-door'); time.sleep(.4)
+        press('Название нового шаблона', 'set', 'Дом из частей')
+        made = press('Шаблон из выделенного'); time.sleep(.6); synced()
+        template = next((t for t in doc().get('variationTemplates', []) if t['name'] == 'Дом из частей'), None)
+        row('S190', 'Вариации: шаблон из выделенного', 'выделить стену и дверь, «Шаблон из выделенного»', 'шаблон из 2 слотов, объекты на месте, JSON не правится',
+            f"{made}, слотов {template and len(template['slots'])}", 'ok' if template and len(template['slots']) == 2 and by_id('var-wall') else 'defect')
+        if not template: return
+        picked = press('Вариации: шаблоны', 'select', 'Дом из частей'); time.sleep(.6)
+        slot = press('Вариации: слоты', 'select', 'Стена'); time.sleep(.6)
+        call('POST', '/api/host/select?ids=var-other'); time.sleep(.4)
+        added = press('Добавить выделенный объект как вариант'); time.sleep(.6); synced()
+        for tint in ('#c0d0ff', '#ffe0c0'):
+            press('Оттенок палитры', 'set', tint); press('Добавить палитру'); time.sleep(.6); synced()
+        template = next(t for t in doc()['variationTemplates'] if t['id'] == template['id'])
+        walls = next(sl for sl in template['slots'] if sl['name'] == 'Стена')
+        row('S191', 'Вариации: варианты и палитры', 'выделить другую стену, «Добавить выделенный объект как вариант», две палитры', 'в слоте 2 варианта, 2 палитры',
+            f"{picked} {slot} {added}, вариантов стены {len(walls['parts'])}, палитр {len(template['palettes'])}", 'ok' if len(walls['parts']) == 2 and len(template['palettes']) == 2 else 'defect')
+        before = {i['id'] for i in doc().get('variationInstances', [])}; rev = doc()['revision']
+        painting = press('Рисовать кистью'); time.sleep(.8)
+        with alt_held(): drag((330, 640), (830, 640), 24)
+        window.key(view, ESC); time.sleep(.3); synced()
+        placed = [i for i in doc().get('variationInstances', []) if i['id'] not in before]
+        kids = [p for p in doc()['placements'] if p.get('variationInstanceId') in {i['id'] for i in placed}]
+        looks = {iid: tuple(sorted((k['assetId'], k.get('tint')) for k in kids if k['variationInstanceId'] == iid)) for iid in {i['id'] for i in placed}}
+        row('S192', 'Вариации: кисть ставит разные дома', '«Рисовать кистью», Alt+протянуть', 'несколько экземпляров, дома разные, одно «Отменить»',
+            f"{painting}, экземпляров {len(placed)}, объектов {len(kids)}, разных {len(set(looks.values()))}, ревизий {doc()['revision'] - rev}",
+            'ok' if len(placed) >= 3 and len(set(looks.values())) >= 2 and doc()['revision'] == rev + 1 else 'defect')
+        if placed:
+            one = placed[0]
+            call('POST', f"/api/host/select?ids={next(k['id'] for k in kids if k['variationInstanceId'] == one['id'])}"); time.sleep(.6)
+            again = press('Другой вариант'); time.sleep(.6); synced()
+            now = next(i for i in doc()['variationInstances'] if i['id'] == one['id'])
+            row('S193', 'Вариации: другой вариант', 'выделить дом, «Другой вариант»', 'новое семя, дом собран заново на том же месте',
+                f"{again}, семя {one['seed']} → {now['seed']}, место {(now.get('x'), now.get('z')) == (one.get('x'), one.get('z'))}", 'ok' if now['seed'] != one['seed'] and (now.get('x'), now.get('z')) == (one.get('x'), one.get('z')) else 'defect')
+        # Characters: a template of looks; one gets its own variant, the second is its copy.
+        chars = [c for c in doc()['characters'] if c.get('role') != 'player']
+        attack = {'damage': 1, 'range': 1.2, 'arcDegrees': 90, 'windupMs': 200, 'activeMs': 100, 'recoveryMs': 400}
+        for i in range(len(chars), 2):
+            edit({'type': 'character.upsert', 'character': {'id': f'npc_variant_{i}', 'name': f'Житель {i + 1}', 'role': 'neutral', 'maxHp': 10, 'armor': 0, 'moveSpeed': 2, 'aggroRadius': 0, 'rewardGold': 0, 'rewardXp': 0, 'attack': attack}})
+        chars = [c for c in doc()['characters'] if c.get('role') != 'player'][:2]
+        press('Название нового шаблона', 'set', 'Житель деревни'); press('Новый шаблон персонажа'); time.sleep(.6); synced()
+        press('Вариации: шаблоны', 'select', 'Житель деревни'); time.sleep(.6)
+        press('Вариации: слоты', 'select', 'Образ'); time.sleep(.6)
+        added_looks = []
+        for look in ('knight', 'ranger', 'viking'):
+            got = press('Вариации: вариант слота', 'select', look)
+            if got == 'ok': press('Добавить вариант'); time.sleep(.6); synced()
+            added_looks.append(got)
+        press('Вариации: персонаж', 'select', chars[0]['name']); press('Назначить вид'); time.sleep(.6); synced()
+        press('Вариации: персонаж', 'select', chars[1]['name']); press('Вариации: как копия', 'select', 'как ' + chars[0]['name']); press('Назначить вид'); time.sleep(.6); synced()
+        given = {c['id']: c.get('variationInstanceId') for c in doc()['characters']}
+        shared = given.get(chars[0]['id']) is not None and given.get(chars[0]['id']) == given.get(chars[1]['id'])
+        people = next((t for t in doc()['variationTemplates'] if t['name'] == 'Житель деревни'), None)
+        variants = sum(len(sl['parts']) for sl in people['slots'] if sl['id'] == 'look') if people else 0
+        row('S194', 'Вариации: жители-копии', 'шаблон персонажа, 3 образа из списка, «Назначить вид» двум, второму — как копия', 'у копий один экземпляр вида',
+            f"образы {added_looks}, вариантов {variants}, общий {shared}", 'ok' if shared and variants >= 2 else ('limit' if variants == 0 else 'defect'))
+        shot('variations-panel')
+        state['variations'] = {'placements': sorted([p['id'], p['assetId'], round(p['x'], 3), round(p['z'], 3), p.get('tint')] for p in doc()['placements'] if p.get('variationInstanceId')),
+                               'instances': sorted([i['id'], i['seed']] for i in doc().get('variationInstances', [])), 'characters': given}
+        call('POST', '/api/host/panel-hide?id=variations')
+        synced(); state['document'] = doc()  # S27 compares the reopened world with the last one of this phase
+
 elif phase == 'reopen':
     @scenario('S27', 'Закрыть и открыть')
     def _():
@@ -1101,6 +1175,16 @@ elif phase == 'reopen':
         row('S183', 'Composer: проект и экспорт после перезапуска', 'новый процесс редактора, открыть папку проекта', 'проект в «Последних», открывается из папки, экспорт в библиотеке',
             f"в последних {recent is not None}, открыт {opened.get('type')} {opened.get('projectId')}, экспорт {entry}", 'ok' if good else 'defect')
         call('POST', '/api/host/panel-hide?id=composer')  # the layout stays as the author left it
+
+    @scenario('S195', 'Вариации: после перезапуска')
+    def _():
+        before = state.get('variations')
+        if not before: row('S195', 'Вариации: после перезапуска', '-', '-', 'шаблонов не было', 'limit'); return
+        now = {'placements': sorted([p['id'], p['assetId'], round(p['x'], 3), round(p['z'], 3), p.get('tint')] for p in doc()['placements'] if p.get('variationInstanceId')),
+               'instances': sorted([i['id'], i['seed']] for i in doc().get('variationInstances', []))}
+        same = now['placements'] == before['placements'] and now['instances'] == before['instances'] and all(next((c.get('variationInstanceId') for c in doc()['characters'] if c['id'] == cid), None) == v for cid, v in before['characters'].items())
+        row('S195', 'Вариации: вид после перезапуска', 'новый процесс редактора', 'те же дома, оттенки и виды жителей',
+            f"объектов {len(now['placements'])}, экземпляров {len(now['instances'])}, совпало {same}", 'ok' if same and now['placements'] else 'defect')
 
 elif phase == 'final':
     @scenario('S33', 'Раскладка панелей')

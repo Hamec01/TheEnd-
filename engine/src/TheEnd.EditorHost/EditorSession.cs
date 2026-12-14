@@ -519,7 +519,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public void RemoveVariationTemplate(string id) => Apply([Op("variation.remove") with { DefinitionId = id }], "Шаблон удалён.");
     public void AddSelectedAsVariant(VariationTemplate template, string slotId)
     {
-        if (Selected is not { } picked || picked.VariationInstanceId is not null && SelectedPlacements.Count > 1) { Say("Выделите на карте один объект: он станет ещё одним вариантом слота."); return; }
+        if (Selected is not { } picked || SelectedPlacements.Count != 1) { Say("Выделите на карте один объект: он станет ещё одним вариантом слота."); return; }
         SaveVariationTemplate(Variations.AddPart(template, slotId, picked), $"«{picked.Name ?? picked.AssetId}» — новый вариант слота.");
     }
     public void ReseedVariation(string instanceId)
