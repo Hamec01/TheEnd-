@@ -244,7 +244,7 @@ public sealed class BrushPanel : ContentControl
         var rows = new List<(BrushPresetEntry Entry, TextBox Weight, CheckBox On)>();
         foreach (var entry in active.Entries)
         {
-            var label = entry.LibraryId is { } id ? library.GetValueOrDefault(id, id) : project!.CompositePrefabs.FirstOrDefault(c => c.Id == entry.CompositeId)?.Name ?? entry.CompositeId ?? "";
+            var label = entry.LibraryId is { } id ? library.GetValueOrDefault(id, id) : entry.VariationTemplateId is { } template ? "🎲 " + (project!.VariationTemplates.FirstOrDefault(t => t.Id == template)?.Name ?? template) : project!.CompositePrefabs.FirstOrDefault(c => c.Id == entry.CompositeId)?.Name ?? entry.CompositeId ?? "";
             var weight = Ui.Number("Вес: " + label, entry.Weight); var on = new CheckBox { Content = "использовать", IsChecked = entry.Enabled };
             presets.Children.Add(weight.Element); presets.Children.Add(on);
             rows.Add((entry, weight.Box, on));

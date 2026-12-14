@@ -294,6 +294,7 @@ public sealed class ProjectRepository(string root)
                             "variation.upsert" => Variations.Upsert(next, op.VariationTemplate!),
                             "variation.remove" => Variations.Remove(next, op.DefinitionId!),
                             "variation.place" => Variations.Place(next, op.VariationInstance!),
+                            "variation.instance.set" => Variations.SetInstance(next, op.VariationInstance!),
                             "variation.detach" => Variations.Detach(next, op.DefinitionId!),
                             "project.rename" when op.Name is not null && op.Width is null && op.Depth is null && op.AssetId is null => next with { Name = op.Name.Trim() },
                             "world.resize" when op.Name is null && op.AssetId is null && op.Width is not null && op.Depth is not null => next with { Spaces = [next.Spaces[0] with { Width = op.Width.Value, Depth = op.Depth.Value }] },
@@ -338,7 +339,7 @@ public sealed class ProjectRepository(string root)
         ["settlement.upsert"] = ["settlement"], ["settlement.remove"] = ["definitionId"],
         ["spawnSource.upsert"] = ["spawnSource"], ["spawnSource.remove"] = ["definitionId"],
         ["composite.upsert"] = ["composite"], ["composite.remove"] = ["definitionId"], ["composite.place"] = ["compositeInstance"], ["composite.instance.set"] = ["compositeInstance"], ["composite.detach"] = ["definitionId"],
-        ["variation.upsert"] = ["variationTemplate"], ["variation.remove"] = ["definitionId"], ["variation.place"] = ["variationInstance"], ["variation.detach"] = ["definitionId"],
+        ["variation.upsert"] = ["variationTemplate"], ["variation.remove"] = ["definitionId"], ["variation.place"] = ["variationInstance"], ["variation.instance.set"] = ["variationInstance"], ["variation.detach"] = ["definitionId"],
     };
     /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
     private static void CheckOperationFields(EditOperation op)

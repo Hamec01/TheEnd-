@@ -316,6 +316,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
                 var width = composite.Nodes.Max(n => n.X + n.Width / 2) - composite.Nodes.Min(n => n.X - n.Width / 2); var height = composite.Nodes.Max(n => n.Z + n.Height / 2) - composite.Nodes.Min(n => n.Z - n.Height / 2);
                 items.Add(new BrushItem("", first.AssetId, composite.Name, "object", width, height, null, null, 0, composite.Id, null, entry.Weight, entry.MinScale ?? 1, entry.MaxScale ?? 1));
             }
+            else if (entry.VariationTemplateId is { } templateId && VariationBrushItem(templateId) is { } variation) items.Add(variation with { Weight = entry.Weight, MinScale = entry.MinScale ?? 1, MaxScale = entry.MaxScale ?? 1 });
             else missing++;
         }
         if (items.Count == 0) { Say($"В наборе «{preset.Name}» нечего ставить."); return; }
@@ -325,13 +326,30 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         WriteSettings(); SetBrush(items);
         Say($"Кисть-набор «{preset.Name}»: деталей {items.Count}{(missing > 0 ? $", не найдено {missing}" : "")}. Alt+ведение — рисовать.");
     }
+    /// <summary>A brush item that places a new variant of an object template with every stamp; its picture in the brush is the template's first part.</summary>
+    public BrushItem? VariationBrushItem(string templateId)
+    {
+        if (Project?.VariationTemplates.FirstOrDefault(t => t.Id == templateId && t.Kind == "object") is not { } template) return null;
+        var parts = template.Slots.SelectMany(s => s.Parts).Where(p => p.AssetId is not null && p.Weight > 0).ToList();
+        if (parts.Count == 0) return null;
+        double Left(VariationPart p) => (p.X ?? 0) - (p.Width ?? 1) / 2; double Right(VariationPart p) => (p.X ?? 0) + (p.Width ?? 1) / 2;
+        var width = Math.Max(.5, parts.Max(Right) - parts.Min(Left)); var height = Math.Max(.5, parts.Max(p => p.Height ?? p.Width ?? 1));
+        return new BrushItem("", parts[0].AssetId!, template.Name, "object", width, height, VariationTemplateId: template.Id);
+    }
+    /// <summary>The template in the brush: each click or stroke places other variants.</summary>
+    public void BrushVariations(string templateId)
+    {
+        if (VariationBrushItem(templateId) is not { } item) { Say("В шаблоне нет частей с картинкой и весом."); return; }
+        ActivePreset = null; SetBrush([item]);
+        Say($"Кисть: «{item.Name}», каждый отпечаток — свой вариант. Alt+ведение — рисовать.");
+    }
     /// <summary>The current mix of the brush as a named preset in the project, with its rules.</summary>
     public string? SaveBrushAsPreset(string name)
     {
         if (Brush is not { Count: > 0 } items || name.Length == 0) { Say("Выберите ассеты в библиотеке и введите название набора."); return null; }
         var s = BrushSettings;
         var preset = new BrushPreset { Id = "brush-" + Guid.NewGuid().ToString("N"), Name = name, GeneratorVersion = SmartBrush.GeneratorVersion, FixedSeed = s.FixedSeed, Seed = s.Seed, Spacing = s.Spacing, Scatter = s.ScatterRadius, Density = s.Density, MinDistance = s.MinDistance, PreventOverlap = s.PreventOverlap, RotationJitter = s.RotationJitter, ScaleJitter = s.ScaleJitter, RandomMirror = s.RandomMirror,
-            Entries = [.. items.Select(item => new BrushPresetEntry { LibraryId = item.LibraryId, CompositeId = item.CompositeId, Weight = item.Weight, Enabled = true })] };
+            Entries = [.. items.Select(item => new BrushPresetEntry { LibraryId = item.LibraryId, CompositeId = item.CompositeId, VariationTemplateId = item.VariationTemplateId, Weight = item.Weight, Enabled = true })] };
         if (!Apply([Op("brush.upsert") with { Brush = preset }], $"Набор «{name}» сохранён в проекте.")) return null;
         ActivePreset = preset.Id; return preset.Id;
     }
@@ -346,7 +364,11 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             .Select(prefab => Op("prefab.upsert") with { Prefab = prefab });
         // The hero has one starting point: a new one replaces the old in the same command.
         var composites = stamps.Where(stamp => stamp.Item.CompositeId is not null).Select(stamp => Op("composite.place") with { CompositeInstance = new CompositeInstance { Id = "inst-" + Guid.NewGuid().ToString("N"), CompositeId = stamp.Item.CompositeId!, X = stamp.X, Z = stamp.Z, Rotation = Math.Round(stamp.Rotation, 2), Scale = Math.Max(.05, stamp.Scale) } }).ToList();
-        stamps = [.. stamps.Where(stamp => stamp.Item.CompositeId is null)];
+        // Each stamp of a template is another variant: its seed comes from the brush seed and its place in the stroke, so a fixed seed repeats the village.
+        var variations = stamps.Select((stamp, index) => (stamp, index)).Where(s => s.stamp.Item.VariationTemplateId is not null).Select(s => Op("variation.place") with { VariationInstance = new VariationInstance { Id = "var-" + Guid.NewGuid().ToString("N"), TemplateId = s.stamp.Item.VariationTemplateId!,
+            Seed = Variations.SeedFor(BrushSettings.Seed * 7919 + (long)Math.Round(s.stamp.X * 10) * 31 + (long)Math.Round(s.stamp.Z * 10), s.index), GeneratorVersion = Variations.GeneratorVersion, X = s.stamp.X, Z = s.stamp.Z, Rotation = Math.Round(s.stamp.Rotation, 2), Scale = Math.Max(.05, s.stamp.Scale) } }).ToList();
+        composites.AddRange(variations);
+        stamps = [.. stamps.Where(stamp => stamp.Item.CompositeId is null && stamp.Item.VariationTemplateId is null)];
         var replaced = stamps.Any(stamp => stamp.Item.Kind == "spawn") ? p.Placements.Where(x => x.Kind == "spawn").Select(x => Op("object.remove") with { PlacementId = x.Id }) : [];
         var operations = composites.Concat(prefabs).Concat(replaced).Concat(stamps.Select(stamp => Op("object.place") with { Placement = new WorldPlacement
         {
@@ -480,6 +502,50 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         if (Project is not { } project) return;
         var detach = detachAll ? project.CompositeInstances.Where(i => i.CompositeId == id).Select(i => Op("composite.detach") with { DefinitionId = i.Id }) : [];
         Apply([.. detach, Op("composite.remove") with { DefinitionId = id }], detachAll ? "Составной prefab удалён, объекты на карте стали свободными." : "Составной prefab удалён.");
+    }
+    // ---------- Variation templates: houses, doors, trees, NPCs from parts and a seed ----------
+    public string? CreateVariationTemplate(string name, string kind)
+    {
+        if (Project is null || name.Length == 0) { Say("Введите название шаблона."); return null; }
+        var id = "variation-" + Guid.NewGuid().ToString("N")[..12];
+        var members = kind == "object" ? GroupEdits.Editable(SelectedPlacements).Where(p => p.Kind is null or "object").ToList() : [];
+        if (kind == "object" && members.Count == 0) { Say("Выделите на карте объекты, из которых собрать шаблон: каждый станет слотом."); return null; }
+        var template = kind == "object" ? Variations.FromSelection(members, id, name)
+            : new VariationTemplate { Id = id, Name = name, Kind = "character", Revision = 1, Palettes = [], Slots = [] };
+        if (kind == "character") template = Variations.AddSlot(Variations.AddSlot(Variations.AddSlot(template, "Образ", "look"), "Оружие", "token_main"), "Одежда", "token_torso");
+        return Apply([Op("variation.upsert") with { VariationTemplate = template }], kind == "object" ? $"Шаблон «{name}»: слотов {template.Slots.Count}. Добавляйте варианты в слоты." : $"Шаблон персонажа «{name}»: заполните образ, оружие и одежду.") ? id : null;
+    }
+    public bool SaveVariationTemplate(VariationTemplate template, string? done = null) => Apply([Op("variation.upsert") with { VariationTemplate = template }], done ?? $"Шаблон «{template.Name}» сохранён. Экземпляры на карте обновлены, правки вручную сохранены.");
+    public void RemoveVariationTemplate(string id) => Apply([Op("variation.remove") with { DefinitionId = id }], "Шаблон удалён.");
+    public void AddSelectedAsVariant(VariationTemplate template, string slotId)
+    {
+        if (Selected is not { } picked || picked.VariationInstanceId is not null && SelectedPlacements.Count > 1) { Say("Выделите на карте один объект: он станет ещё одним вариантом слота."); return; }
+        SaveVariationTemplate(Variations.AddPart(template, slotId, picked), $"«{picked.Name ?? picked.AssetId}» — новый вариант слота.");
+    }
+    public void ReseedVariation(string instanceId)
+    {
+        if (Project?.VariationInstances.FirstOrDefault(i => i.Id == instanceId) is not { } instance) return;
+        Apply([Op("variation.instance.set") with { VariationInstance = instance with { Seed = Variations.NextSeed(instance.Seed) } }], "Другой вариант.");
+    }
+    public void DetachVariation(string instanceId) => Apply([Op("variation.detach") with { DefinitionId = instanceId }], "Экземпляр отсоединён: объекты и вид остались, шаблон на них больше не влияет.");
+    /// <summary>A character gets a look from a template: a new instance, or one another character already has, so the copies look alike (Р19).</summary>
+    public void AssignVariation(string characterId, string templateId, string? sharedInstanceId)
+    {
+        if (Project is not { } p || p.Characters.FirstOrDefault(c => c.Id == characterId) is not { } character) return;
+        var operations = new List<EditOperation>();
+        var instanceId = sharedInstanceId;
+        if (instanceId is null)
+        {
+            instanceId = "look-" + Guid.NewGuid().ToString("N")[..12];
+            operations.Add(Op("variation.place") with { VariationInstance = new VariationInstance { Id = instanceId, TemplateId = templateId, Seed = Random.Shared.NextInt64(0, uint.MaxValue), GeneratorVersion = Variations.GeneratorVersion } });
+        }
+        operations.Add(Op("character.upsert") with { Character = character with { VariationInstanceId = instanceId } });
+        Apply(operations, sharedInstanceId is null ? $"«{character.Name}» получил свой вариант." : $"«{character.Name}» выглядит как копия.");
+    }
+    public void ClearVariation(string characterId)
+    {
+        if (Project?.Characters.FirstOrDefault(c => c.Id == characterId) is not { } character) return;
+        Apply([Op("character.upsert") with { Character = character with { VariationInstanceId = null } }], $"«{character.Name}» больше не берёт вид из шаблона.");
     }
     public void DetachInstance(string id) => Apply([Op("composite.detach") with { DefinitionId = id }], "Экземпляр отсоединён: объекты на месте, основа на них больше не влияет.");
     public void RevertCompositeChild(WorldPlacement child)

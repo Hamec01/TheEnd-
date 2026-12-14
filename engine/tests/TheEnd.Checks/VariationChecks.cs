@@ -112,6 +112,28 @@ static class VariationChecks
         check(Command(Op("variation.detach") with { DefinitionId = "guard-a" }).Result.Accepted && Now().Characters.Single(c => c.Id == "npc_guard_2") is { VariationInstanceId: null } freed && freed.MotionSet == one.MotionSet && freed.WeaponItemId == one.WeaponItemId,
             "variation: a detached character keeps the look it had");
 
+        // Authoring with buttons: a tree template from two objects on the map, a second crown as a variant, a new seed.
+        var trunk = new WorldPlacement { Id = "t1", AssetId = wood, SpaceId = "world-main", X = 300, Z = 300, Width = 1, Height = 4, Rotation = 0, Name = "Ствол", Layer = 0 };
+        var crown = trunk with { Id = "t2", AssetId = stone, Z = 299, Width = 3, Height = 3, Name = "Крона", Layer = 1 };
+        var tree = Variations.FromSelection([crown, trunk], "tree", "Дерево");
+        check(tree.Slots.Count == 2 && tree.Slots[0].Name == "Ствол" && tree.Slots.All(sl => sl.Parts.Count == 1) && Math.Abs(tree.Slots[1].Parts[0].Z!.Value + .5) < 1e-9, "variation: a template from selected objects, one slot each, around their middle");
+        var other = crown with { Id = "t3", AssetId = wood, X = 10, Z = 10, Width = 4, Name = "Крона осенняя" };
+        tree = Variations.AddPart(tree, tree.Slots[1].Id, other);
+        var second = tree.Slots[1].Parts[1];
+        check(second.Id == "part-2" && second.AssetId == wood && second.Width == 4 && second.X == tree.Slots[1].Parts[0].X && second.Z == tree.Slots[1].Parts[0].Z && second.Layer == 1, "variation: an object from the map becomes a variant in the slot's place");
+        check(Variations.AddSlot(tree, "Вывеска").Slots[^1] is { Id: "slot", Parts.Count: 0 } && Variations.AddSlot(tree, "Sign").Slots[^1].Id == "sign" && Variations.Tags(" камень, дерево ,камень;") is ["камень", "дерево"], "variation: slots and tags from plain words");
+        check(Command(Op("variation.upsert") with { VariationTemplate = tree }, Op("variation.place") with { VariationInstance = new() { Id = "tree-1", TemplateId = "tree", Seed = 1, GeneratorVersion = 1, X = 250, Z = 250 } }).Result.Accepted, "variation: the tree is placed");
+        var crowns = new HashSet<string>();
+        for (var i = 0; i < 12; i++)
+        {
+            var current = Now().VariationInstances.Single(x => x.Id == "tree-1");
+            check(Command(Op("variation.instance.set") with { VariationInstance = current with { Seed = Variations.NextSeed(current.Seed) } }).Result.Accepted, "variation: another variant is one command");
+            var kids = Now().Placements.Where(o => o.VariationInstanceId == "tree-1").ToList();
+            if (kids.Count != 2) { check(false, "variation: a new seed keeps one object per slot"); break; }
+            crowns.Add(kids.Single(k => k.Layer == 1).AssetId);
+        }
+        check(crowns.Count == 2, "variation: \"another variant\" reaches both crowns");
+
         // Validation.
         var bad = Command(Op("variation.upsert") with { VariationTemplate = house with { Id = "bad", Slots = [new() { Id = "x", Name = "X", Optional = false, Parts = [Part("p", "missing", 1, 0)] }] } });
         check(!bad.Result.Accepted, "variation: a part with a missing picture is refused");

@@ -977,6 +977,7 @@
             "variation.upsert",
             "variation.remove",
             "variation.place",
+            "variation.instance.set",
             "variation.detach"
           ]
         },

@@ -136,6 +136,47 @@ public static class Variations
     public static ProjectDocument Bake(ProjectDocument p) =>
         p.Characters.Any(c => c.VariationInstanceId is not null) ? p with { Characters = [.. p.Characters.Select(c => Apply(p, c))] } : p;
 
+    // ---------- Authoring without JSON ----------
+    private static string Slug(string text, string fallback)
+    {
+        var slug = new string([.. text.ToLowerInvariant().Select(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' ? c : '-')]).Trim('-');
+        return slug.Length == 0 ? fallback : slug.Length > 40 ? slug[..40] : slug;
+    }
+    /// <summary>An object template from selected objects: each object is a slot with one part, placed around their middle. Variants are added to slots later.</summary>
+    public static VariationTemplate FromSelection(IReadOnlyList<WorldPlacement> selected, string id, string name)
+    {
+        if (selected.Count == 0) throw new InvalidDataException("Выделите объекты для шаблона.");
+        var middleX = (selected.Min(p => p.X) + selected.Max(p => p.X)) / 2; var middleZ = (selected.Min(p => p.Z) + selected.Max(p => p.Z)) / 2;
+        var slots = new List<VariationSlot>();
+        foreach (var (p, i) in selected.OrderBy(p => p.Layer ?? 0).ThenBy(p => p.Z).Select((p, i) => (p, i)))
+        {
+            var slotId = $"slot-{i + 1}";
+            slots.Add(new() { Id = slotId, Name = p.Name ?? $"Деталь {i + 1}", Optional = false, Parts = [PartOf(p, "part-1", p.X - middleX, p.Z - middleZ)] });
+        }
+        return new() { Id = id, Name = name, Kind = "object", Revision = 1, Slots = slots, Palettes = [] };
+    }
+    private static VariationPart PartOf(WorldPlacement p, string id, double x, double z) =>
+        new() { Id = id, Name = p.Name ?? p.AssetId, Weight = 1, AssetId = p.AssetId, PrefabId = p.PrefabId, X = Math.Round(x, 3), Z = Math.Round(z, 3), Width = p.Width, Height = p.Height, Layer = p.Layer };
+    /// <summary>One more variant for a slot from an object on the map: it stands where the slot's first part stands, with its own size.</summary>
+    public static VariationTemplate AddPart(VariationTemplate template, string slotId, WorldPlacement placement)
+    {
+        if (template.Slots.FirstOrDefault(s => s.Id == slotId) is not { } slot) throw new InvalidDataException("Слот не найден.");
+        var first = slot.Parts.FirstOrDefault();
+        var id = Enumerable.Range(1, 1000).Select(n => "part-" + n).First(n => slot.Parts.All(p => p.Id != n));
+        var part = PartOf(placement, id, first?.X ?? 0, first?.Z ?? 0) with { Layer = first?.Layer ?? placement.Layer };
+        return template with { Slots = [.. template.Slots.Select(s => s.Id == slotId ? s with { Parts = [.. s.Parts, part] } : s)] };
+    }
+    /// <summary>A new empty slot with a free ID.</summary>
+    public static VariationTemplate AddSlot(VariationTemplate template, string name, string? wanted = null)
+    {
+        var id = wanted is { Length: > 0 } && template.Slots.All(s => s.Id != wanted) ? wanted : Enumerable.Range(1, 1000).Select(n => Slug(name, "slot") + (n == 1 ? "" : "-" + n)).First(n => template.Slots.All(s => s.Id != n));
+        return template with { Slots = [.. template.Slots, new() { Id = id, Name = name, Optional = false, Parts = [] }] };
+    }
+    /// <summary>Tags typed by the author as "камень, дерево".</summary>
+    public static List<string> Tags(string text) => [.. text.Split(',', ';').Select(t => t.Trim()).Where(t => t.Length > 0).Distinct(StringComparer.Ordinal).Take(32)];
+    /// <summary>A seed nobody typed: the next variant for the "другой вариант" button.</summary>
+    public static long NextSeed(long seed) => (long)(uint)(Roll("next", seed, "") * uint.MaxValue);
+
     // ---------- Commands ----------
     public static ProjectDocument Upsert(ProjectDocument p, VariationTemplate template)
     {
@@ -181,6 +222,17 @@ public static class Variations
         var children = template.Kind == "object" ? Expand(p, template, placed) : [];
         if (template.Kind == "object" && children.Count == 0) throw new InvalidDataException($"«{template.Name}» с этим семенем не даёт ни одной картинки.");
         return p with { VariationInstances = [.. p.VariationInstances, placed], Placements = [.. p.Placements, .. children] };
+    }
+    /// <summary>Another seed or place for an instance: its objects are generated anew, the template stays.</summary>
+    public static ProjectDocument SetInstance(ProjectDocument p, VariationInstance instance)
+    {
+        if (p.VariationInstances.FirstOrDefault(i => i.Id == instance.Id) is not { } old) throw new InvalidDataException("Экземпляр не найден.");
+        if (old.TemplateId != instance.TemplateId) throw new InvalidDataException("Экземпляр не меняет шаблон.");
+        var template = p.VariationTemplates.Single(t => t.Id == instance.TemplateId);
+        var next = instance with { GeneratorVersion = GeneratorVersion };
+        var children = template.Kind == "object" ? Expand(p, template, next) : [];
+        if (template.Kind == "object" && children.Count == 0) throw new InvalidDataException($"«{template.Name}» с этим семенем не даёт ни одной картинки.");
+        return p with { VariationInstances = [.. p.VariationInstances.Select(i => i.Id == instance.Id ? next : i)], Placements = [.. p.Placements.Where(o => o.VariationInstanceId != instance.Id), .. children] };
     }
     /// <summary>Objects stay where they are and become free; characters keep the look they had, written into them.</summary>
     public static ProjectDocument Detach(ProjectDocument p, string instanceId)
