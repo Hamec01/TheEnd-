@@ -30,10 +30,47 @@ static class LibraryChecks
         check(LibraryBrowser.FrameCell(clip with { Columns = null }, 2, 0, 0, 400, 50) == (200, 0, 100, 50), "library browser: the frame's cell in a strip");
     }
 
+    /// <summary>A Composer export from the embedded panel lands in the library at once; a new export of the same asset replaces it; a broken one changes nothing.</summary>
+    static void Exports(Action<bool, string> check)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "theend-exports-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Combine(root, "nature-expansion-v1"));
+        static byte[] Package(int width)
+        {
+            var png = new byte[] { 137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, (byte)width, 0, 0, 0, 2, 8, 6, 0, 0, 0, 0, 0, 0, 0 };
+            var atlas = """{"frames":{"bush_rest_000":{"frame":{"x":0,"y":0,"w":WIDTH,"h":2},"pivot":{"x":0.5,"y":1.0}}},"animations":{},"clipsMeta":{},"meta":{"image":"bush.png","size":{"w":WIDTH,"h":2}}}""".Replace("WIDTH", width.ToString());
+            using var stream = new MemoryStream();
+            using (var zip = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Create, leaveOpen: true))
+                foreach (var (name, bytes) in new[] { ("bush/bush.png", png), ("bush/bush.atlas.json", System.Text.Encoding.UTF8.GetBytes(atlas)) })
+                { using var entry = zip.CreateEntry(name).Open(); entry.Write(bytes); }
+            return stream.ToArray();
+        }
+        var library = new ComposerPackLibrary(root);
+        check(library.Index().Entries.Count == 0, "exports: an empty library before the first export");
+        var source = new ComposerExports.Source("composer-project-1", "item", "bush-1", "1:static-world-v2", "Куст", "object");
+        var id = ComposerExports.Save(library.ExportsFolder, source, Package(4));
+        var entry = library.Index().Entries.SingleOrDefault(e => e.Id == id);
+        check(entry is { Pack: ComposerExports.PackFolder, Category: "environment", Name: "Куст" } && library.Find(id) is { Width: 4, Height: 2 } found && File.Exists(found.File),
+            "exports: a Composer export is in the library at once, with its picture");
+        ComposerExports.Save(library.ExportsFolder, source with { Revision = "2:static-world-v2", Name = "Куст 2" }, Package(6));
+        var again = library.Index().Entries.Where(e => e.Pack == ComposerExports.PackFolder).ToList();
+        check(again.Count == 1 && again[0].Name == "Куст 2" && library.Find(id).Width == 6, "exports: a new export of the same asset replaces it");
+        check(ComposerExports.SourceOf(library.ExportsFolder, id) is { AssetId: "bush-1", Kind: "item", ProjectId: "composer-project-1" } && ComposerExports.SourceOf(library.ExportsFolder, "nature_v1_elm") is null,
+            "exports: the library knows which Composer asset to open again");
+        ComposerExports.Save(library.ExportsFolder, source with { Kind = "entity", AssetId = "hero", Name = "Герой", PlacementKind = "npc" }, Package(4));
+        check(library.Index().Entries.Single(e => e.Name == "Герой").Category == "character", "exports: a character goes with the characters");
+        var threw = false;
+        try { ComposerExports.Save(library.ExportsFolder, source with { AssetId = "broken" }, [1, 2, 3]); } catch (InvalidDataException) { threw = true; }
+        check(threw && library.Index().Entries.Count(e => e.Pack == ComposerExports.PackFolder) == 2 && Directory.Exists(Path.Combine(root, "nature-expansion-v1")),
+            "exports: a broken package is refused and nothing else changes");
+        Directory.Delete(root, true);
+    }
+
     public static void Run(Action<bool, string> check)
     {
         var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
         check(missing.Entries.Count == 0 && missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "missing Composer pack folder reported, not thrown");
+        Exports(check);
         var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());
         if (!Directory.Exists(library.Root)) { Console.WriteLine("SKIP real Composer packs not found: " + library.Root); return; }
         var timer = Stopwatch.StartNew();

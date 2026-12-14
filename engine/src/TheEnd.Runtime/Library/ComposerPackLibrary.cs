@@ -22,6 +22,8 @@ public sealed class ComposerPackLibrary(string root)
     private readonly object gate = new();
     private (DateTime Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources)? cached;
     public string Root { get; } = Path.GetFullPath(root);
+    /// <summary>Exports from the Composer panel: in the packs folder unless THEEND_COMPOSER_EXPORTS puts them elsewhere (checks keep the author's packs untouched).</summary>
+    public string ExportsFolder { get; } = Path.GetFullPath(Environment.GetEnvironmentVariable("THEEND_COMPOSER_EXPORTS") ?? Path.Combine(root, ComposerExports.PackFolder));
 
     public static string DefaultRoot() => Environment.GetEnvironmentVariable("THEEND_COMPOSER_PACKS")
         ?? Path.Combine(Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer", "public", "asset-packs");
@@ -57,6 +59,8 @@ public sealed class ComposerPackLibrary(string root)
     {
         var stamp = Directory.Exists(Root) ? Directory.GetFiles(Root, "manifest.json", SearchOption.AllDirectories)
             .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max() : DateTime.MinValue;
+        var exportsManifest = Path.Combine(ExportsFolder, "manifest.json");
+        if (File.Exists(exportsManifest) && File.GetLastWriteTimeUtc(exportsManifest) > stamp) stamp = File.GetLastWriteTimeUtc(exportsManifest);
         if (cached is { } value && value.Stamp == stamp) return value;
         var sources = new List<LibrarySource>(); var diagnostics = new List<Diagnostic>();
         if (!Directory.Exists(Root))
@@ -64,12 +68,13 @@ public sealed class ComposerPackLibrary(string root)
         else
             foreach (var (pack, reader) in Readers)
             {
-                var manifest = Path.Combine(Root, pack, "manifest.json");
+                var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
+                var manifest = Path.Combine(dir, "manifest.json");
                 if (!File.Exists(manifest)) continue;
                 try
                 {
                     using var document = JsonDocument.Parse(File.ReadAllText(manifest));
-                    sources.AddRange(reader(Path.Combine(Root, pack), document.RootElement).Where(item => File.Exists(item.File)));
+                    sources.AddRange(reader(dir, document.RootElement).Where(item => File.Exists(item.File)));
                 }
                 catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
                 { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack, Message = "Манифест пака не прочитан: " + error.Message }); }
@@ -182,6 +187,12 @@ public sealed class ComposerPackLibrary(string root)
                 0, 0, w * a.GetProperty("frames").GetInt32(), h, .5, .5, a.GetProperty("worldWidth").GetDouble(), 0);
             return source with { Entry = source.Entry with { Aspect = (double)h / w, Frames = a.GetProperty("frames").GetInt32(),
                 Fps = a.GetProperty("fps").GetDouble(), Loop = a.GetProperty("loop").GetBoolean() } };
+        })),
+        (ComposerExports.PackFolder, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            var rect = a.GetProperty("sourceRect"); var npc = a.GetProperty("placementKind").GetString() == "npc";
+            return Rect(dir, ComposerExports.PackFolder, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, npc ? "character" : "environment", "composer",
+                a.GetProperty("file").GetString()!, rect, a.GetProperty("pivot"), WorldLaw.Metres(rect[2].GetInt32()), 0);
         })),
         ("metallurgy-v1", (dir, root) => root.GetProperty("buildings").EnumerateObject().Select(b =>
         {
