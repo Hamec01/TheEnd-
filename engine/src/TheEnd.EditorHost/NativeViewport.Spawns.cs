@@ -13,7 +13,9 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     private List<SpawnSourceDefinition> spawnSources = [];
-    private bool spawnMode = true;
+    // On only while a spawn tool from the panel is in hand: when it stayed on, every press on the map went here
+    // and the terrain brush, selection and dragging never got it.
+    private bool spawnMode;
     private bool showSpawnSources = true;
     private string spawnTool = "select"; // "select", "point", "zone"
     private string? selectedSpawnSourceId;
@@ -128,7 +130,9 @@ public sealed partial class NativeViewport
 
         if (msg == WM_RBUTTONDOWN)
         {
+            if (!spawnMode && spawnTool == "select") return false;
             spawnDragStart = null;
+            spawnMode = false;
             spawnTool = "select";
             renderDirty = true;
             return true;
@@ -153,7 +157,7 @@ public sealed partial class NativeViewport
                     Entries = []
                 };
                 SpawnSourceCreated?.Invoke(newSource);
-                spawnTool = "select";
+                spawnTool = "select"; spawnMode = false;
                 renderDirty = true;
                 return true;
             }
@@ -189,7 +193,7 @@ public sealed partial class NativeViewport
                     Entries = []
                 };
                 spawnDragStart = null;
-                spawnTool = "select";
+                spawnTool = "select"; spawnMode = false;
                 SpawnSourceCreated?.Invoke(newSource);
                 renderDirty = true;
                 return true;
@@ -224,7 +228,9 @@ public sealed partial class NativeViewport
                 }
             }
 
-            var hit = spawnSources.Where(s => InsideSpawn(s, world)).OrderBy(s => s.Radius).FirstOrDefault();
+            var hit = showSpawnSources || spawnMode ? spawnSources.Where(s => InsideSpawn(s, world)).OrderBy(s => s.Radius).FirstOrDefault() : null;
+            // Outside the spawn tool a press that hits no source belongs to the map: selection, the terrain brush, dragging.
+            if (hit is null && !spawnMode) { if (selectedSpawnSourceId is not null) { selectedSpawnSourceId = null; renderDirty = true; } return false; }
             selectedSpawnSourceId = hit?.Id;
             SpawnSourceSelected?.Invoke(hit?.Id ?? "");
             renderDirty = true;

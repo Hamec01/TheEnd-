@@ -587,7 +587,8 @@ public sealed class TerrainPanel : ContentControl
         var state = Ui.Label("Кисть земли выключена.", true);
         void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {Names[material]}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
         var toggle = new ToggleButton { Content = "Кисть земли", Margin = new Thickness(2), Padding = new Thickness(8, 4, 8, 4), Foreground = Ui.Text, Background = Ui.Field };
-        toggle.Click += (_, _) => { active = toggle.IsChecked == true; Push(); };
+        // Checked/Unchecked, not Click: switching it from the keyboard or by UI Automation must turn the brush on too.
+        toggle.Checked += (_, _) => { active = true; Push(); }; toggle.Unchecked += (_, _) => { active = false; Push(); };
         stack.Children.Add(toggle);
         var materials = new WrapPanel();
         foreach (var (key, label) in Names)
