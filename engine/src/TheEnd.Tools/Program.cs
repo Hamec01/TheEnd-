@@ -12,6 +12,12 @@ try
         Console.WriteLine(JsonSerializer.Serialize(TheEnd.Runtime.EditorBenchmark.Run([100, 1000, 5000, 10000], quick: false), new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     else if (args is ["benchmark-game"])
         Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.Run(quick: false), new JsonSerializerOptions { WriteIndented = true }));
+    else if (args is ["benchmark-variations", .. var rest])
+    {
+        // An optional folder of Composer packs: with the chibi pack the frame assembly is measured too.
+        var rig = rest is [var packs] ? new TheEnd.Runtime.Library.ComposerPackLibrary(packs).Rig : null;
+        Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.RunVariations(rig, quick: false), new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+    }
     else if (args is ["benchmark-project-copy", var copyRoot, var projectId])
         Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.RunProjectCopy(copyRoot, projectId), new JsonSerializerOptions { WriteIndented = true }));
     else if (args is ["import-map", var input, var output])

@@ -43,6 +43,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private DrawList? drawList;
     // Bottom to top: the reference image, painted terrain, ground tiles, then everything that stands on them sorted by depth.
     private List<DrawSprite> belowTerrain = [], ground = [];
+    private Dictionary<string, DrawTexture> textureSpecs = [];
+    private Dictionary<string, string> actorTextureOf = [];
+    private Dictionary<string, DrawSprite> definitionSprite = [];
     private string? projectDirectory;
     private readonly List<double> samples = [];
     private long frames;
@@ -194,6 +197,12 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         }
         drawList = list; renderDirty = true;
         spriteById = list.Sprites.ToDictionary(s => s.Id, StringComparer.Ordinal);
+        textureSpecs = list.Textures.ToDictionary(t => t.Id, StringComparer.Ordinal);
+        // An actor without its own placement (the hero) looks like the first object that names its definition: found once, not per frame.
+        definitionSprite = [];
+        foreach (var placement in list.Placements)
+            if (placement.Components.Links?.DefinitionId is { } definition && !definitionSprite.ContainsKey(definition) && spriteById.TryGetValue(placement.Id, out var linked)) definitionSprite[definition] = linked;
+        actorTextureOf = list.ActorTextures.GroupBy(t => t.CharacterId, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().TextureId, StringComparer.Ordinal);
         belowTerrain = [.. list.Sprites.Where(s => s.Layer < TheEnd.Runtime.Library.WorldLaw.GroundLayer)];
         ground = [.. list.Sprites.Where(s => s.Layer >= TheEnd.Runtime.Library.WorldLaw.GroundLayer && s.Layer < 0).OrderBy(s => TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height))];
         if (projectChanged) FrameContent();
@@ -366,7 +375,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                     new XPoint((float)sprite.PivotX, (float)sprite.PivotY), new XPoint((float)sprite.Width, (float)sprite.Height), SpriteEffects.None, 0);
                 continue;
             }
-            var spec = drawList!.Textures.Single(t => t.Id == sprite.TextureId);
+            var spec = textureSpecs[sprite.TextureId];
             var columns = (int)spec.Columns; var rows = (spec.Sources.Count + columns - 1) / columns;
             var w = sprite.SourceWidth is { } sourceWidth ? checked((int)sourceWidth) : texture.Width / columns;
             var h = sprite.SourceHeight is { } sourceHeight ? checked((int)sourceHeight) : texture.Height / rows;

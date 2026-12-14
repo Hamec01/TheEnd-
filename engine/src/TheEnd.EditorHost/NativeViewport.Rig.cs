@@ -62,16 +62,30 @@ public sealed partial class NativeViewport
         catch (Exception e) when (e is IOException or InvalidOperationException or NotSupportedException) { }
     }
 
-    private Dictionary<string, string?>? RigOverrides(ChibiRig loaded, ActorState actor, CharacterDefinition character, ProjectDocument project)
+    /// <summary>What an NPC wears does not change during a session: worked out once per character, with its key for the frame cache.</summary>
+    private readonly Dictionary<string, (Dictionary<string, string?>? Overrides, string Key)> npcWear = [];
+    private ProjectDocument? npcWearOf;
+    private (Dictionary<string, string?>? Overrides, string Key) RigOverrides(ChibiRig loaded, ActorState actor, CharacterDefinition character, ProjectDocument project)
     {
         var player = actor.Id == TheEnd.Runtime.Gameplay.GameWorld.PlayerId && playWorld is not null;
-        return RigWear.Overrides(loaded, project, character, player, player ? playWorld!.EquippedWeaponId : null, player ? playWorld!.EquippedArmorId : null);
+        if (player)
+        {
+            var worn = RigWear.Overrides(loaded, project, character, true, playWorld!.EquippedWeaponId, playWorld.EquippedArmorId);
+            return (worn, ChibiRig.WornKey(worn));
+        }
+        if (!ReferenceEquals(npcWearOf, project)) { npcWearOf = project; npcWear.Clear(); }
+        if (!npcWear.TryGetValue(character.Id, out var known))
+        {
+            var worn = RigWear.Overrides(loaded, project, character, false);
+            npcWear[character.Id] = known = (worn, ChibiRig.WornKey(worn));
+        }
+        return known;
     }
 
     private bool DrawRig(string lookId, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
     {
         if (play is not { } attachment || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
-        var overrides = RigOverrides(loaded, actor, character, project);
+        var (overrides, wornKey) = RigOverrides(loaded, actor, character, project);
         var main = overrides is not null && overrides.TryGetValue("token_main", out var held) ? held : look.Slots.GetValueOrDefault("token_main");
         var now = DateTime.UtcNow;
         var (name, started) = ChooseClip(actor, character, project, now, loaded.AttackClip(look.Age, main, "sword_attack"));
@@ -79,7 +93,7 @@ public sealed partial class NativeViewport
         var elapsed = (now - started).TotalMilliseconds;
         // Attack clips are long; compressed to the gameplay action so the swing lands with the hit.
         if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
-        var quads = loaded.Compose(lookId, overrides, clip, ChibiRig.FrameAt(clip, elapsed));
+        var quads = loaded.ComposeCached(lookId, overrides, clip, ChibiRig.FrameAt(clip, elapsed), wornKey);
         var left = DrawnLeft(actor);
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);

@@ -21,6 +21,8 @@ public sealed record VariantLook(string? MotionSet, IReadOnlyDictionary<string, 
 /// An object instance becomes ordinary placements grouped by the instance (like a composite prefab): the game and drawing know nothing of it.
 /// A character instance is shared by every character that names it (copies share one look, Р19); its weapon and clothes stay slots (Р17).
 /// </summary>
+internal sealed record VariationIndex(Dictionary<string, VariationInstance> Instances, Dictionary<string, VariationTemplate> Templates);
+
 public static class Variations
 {
     /// <summary>Raised when the rules of generation change: an old seed may then give another result.</summary>
@@ -110,10 +112,16 @@ public static class Variations
     }
 
     /// <summary>The look of a character that names a character instance; null when it names none (or a missing one).</summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ProjectDocument, VariationIndex> indexes = new();
+    /// <summary>Instances and templates by ID, once per project object: a village of variants is looked up, not scanned. Projects are immutable records.</summary>
+    private static VariationIndex Index(ProjectDocument project) =>
+        indexes.GetValue(project, p => new(p.VariationInstances.GroupBy(i => i.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal),
+            p.VariationTemplates.GroupBy(t => t.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal)));
     public static VariantLook? LookOf(ProjectDocument project, CharacterDefinition character)
     {
-        if (character.VariationInstanceId is not { } id || project.VariationInstances.FirstOrDefault(i => i.Id == id) is not { } instance
-            || project.VariationTemplates.FirstOrDefault(t => t.Id == instance.TemplateId) is not { Kind: "character" } template) return null;
+        if (character.VariationInstanceId is not { } id) return null;
+        var index = Index(project); var (instances, templates) = (index.Instances, index.Templates);
+        if (!instances.TryGetValue(id, out var instance) || !templates.TryGetValue(instance.TemplateId, out var template) || template.Kind != "character") return null;
         var variant = Generate(template, instance.Seed);
         var modules = new Dictionary<string, string>(StringComparer.Ordinal);
         string? look = null, weapon = null;

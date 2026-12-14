@@ -204,6 +204,75 @@ public static class GameBenchmark
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
     }
 
+    /// <summary>
+    /// The variation system at the size of a village: 2000 objects that are all different variants of a house template and 250 NPCs, each with its own
+    /// character variant. Measures what the variants cost: placing them (one command), publishing (characters baked), the rules tick, and the chibi
+    /// frame assembly of 250 different looks with and without the frame cache. Drawing itself is measured in the live editor (p1-001 S190).
+    /// </summary>
+    public static BenchmarkReport RunVariations(TheEnd.Runtime.Library.ChibiRig? rig, bool quick, BenchmarkReport? report = null)
+    {
+        report ??= NewReport();
+        const string scene = "вариации: 250 разных NPC и 2000 разных объектов";
+        var (npcs, objects) = quick ? (25, 200) : (250, 2000);
+        var root = Path.Combine(Path.GetTempPath(), "theend-benchmark-variations-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var repository = new ProjectRepository(root);
+            var id = repository.Create(new() { Name = "Деревня", Width = 512, Depth = 512 }).Project.Id;
+            var art = new[] { repository.ImportMarker(id, "npc").Id, repository.ImportMarker(id, "enemy").Id };
+            EditResponse Command(params EditOperation[] operations) => repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = id,
+                ExpectedRevision = repository.Open(id).Project.Revision, Type = "editor.batch", Operations = [.. operations] });
+            static EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
+            // Pictures join a project when first placed.
+            Command([.. art.Select((a, i) => Op("object.place") with { Placement = new() { Id = "seed-" + i, AssetId = a, SpaceId = "world-main", X = 1, Z = 1, Width = 1, Height = 1, Rotation = 0 } })]);
+            Command([.. art.Select((_, i) => Op("object.remove") with { PlacementId = "seed-" + i })]);
+            VariationPart Part(string partId, int asset, double x, string[] tags, string[] requires) => new() { Id = partId, Name = partId, Weight = 1, AssetId = art[asset], X = x, Z = 0, Width = 2, Height = 2, Tags = [.. tags], Requires = [.. requires] };
+            var house = new VariationTemplate { Id = "house", Name = "Дом", Kind = "object", Revision = 1,
+                Slots = [new() { Id = "wall", Name = "Стена", Optional = false, Parts = [Part("stone", 0, 0, ["stone"], []), Part("wood", 1, 0, ["wood"], [])] },
+                    new() { Id = "door", Name = "Дверь", Optional = false, Parts = [Part("iron", 0, .5, [], ["stone"]), Part("plank", 1, .5, [], ["wood"])] }],
+                Palettes = [.. Enumerable.Range(0, 8).Select(i => new VariationPalette { Id = "p" + i, Name = "p" + i, Weight = 1, Tint = $"#{200 + i * 7:x2}{220 - i * 5:x2}{180 + i * 9:x2}" })] };
+            var looks = rig?.Looks.Keys.Order(StringComparer.Ordinal).ToList() ?? ["knight", "viking"];
+            var torsos = rig?.Modules.Values.Where(m => m.Slot == "token_torso").Select(m => m.Id).Order(StringComparer.Ordinal).Take(12).ToList() ?? ["torso_a", "torso_b"];
+            var person = new VariationTemplate { Id = "villager", Name = "Житель", Kind = "character", Revision = 1, Palettes = [],
+                Slots = [new() { Id = "look", Name = "Образ", Optional = false, Parts = [.. looks.Select(l => new VariationPart { Id = l, Name = l, Weight = 1, Look = "look:" + l })] },
+                    new() { Id = "token_torso", Name = "Одежда", Optional = false, Parts = [.. torsos.Select(t => new VariationPart { Id = t, Name = t, Weight = 1, Module = t })] }] };
+            Command(Op("variation.upsert") with { VariationTemplate = house }, Op("variation.upsert") with { VariationTemplate = person });
+            var side = (int)Math.Ceiling(Math.Sqrt(objects / 2.0));
+            // Each instance gives two objects (wall and door): half as many houses as objects, all near the middle of the map.
+            var place = Enumerable.Range(0, objects / 2).Select(i => Op("variation.place") with { VariationInstance = new() { Id = $"house-{i}", TemplateId = "house", Seed = Variations.SeedFor(1, i), GeneratorVersion = 1, X = 200 + i % side * 2.5, Z = 200 + i / side * 2.5 } }).ToArray();
+            report.Timings.Add(Timed(scene, "расстановка кистью (одна команда)", objects, 1, _ => { if (!Command(place).Result.Accepted) throw new InvalidDataException("Расстановка отклонена."); }));
+            var people = Enumerable.Range(0, npcs).Select(i => Op("variation.place") with { VariationInstance = new() { Id = $"look-{i}", TemplateId = "villager", Seed = Variations.SeedFor(2, i), GeneratorVersion = 1 } }).ToList();
+            var attack = new AttackProfile { Damage = 1, Range = 1.2, ArcDegrees = 90, WindupMs = 200, ActiveMs = 100, RecoveryMs = 400 };
+            var characters = Enumerable.Range(0, npcs).Select(i => Op("character.upsert") with { Character = new() { Id = $"npc_{i}", Name = "Житель " + i, Role = "neutral", MaxHp = 10, Armor = 0, MoveSpeed = 2, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = attack, VariationInstanceId = $"look-{i}" } });
+            var hero = Op("character.upsert") with { Character = new() { Id = "hero", Name = "Герой", Role = "player", MaxHp = 100, Armor = 0, MoveSpeed = 6, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = attack } };
+            var stand = Enumerable.Range(0, npcs).Select(i => Op("object.place") with { Placement = new() { Id = $"npc-at-{i}", AssetId = art[0], SpaceId = "world-main", X = 230 + i % 16 * 1.5, Z = 230 + i / 16 * 1.5, Width = 1, Height = 1, Rotation = 0, Kind = "npc", Overrides = new() { Links = new() { DefinitionId = $"npc_{i}" } } } });
+            var spawn = Op("object.place") with { Placement = new() { Id = "spawn", AssetId = art[0], SpaceId = "world-main", X = 240, Z = 240, Width = 1, Height = 1, Rotation = 0, Kind = "spawn" } };
+            if (!Command([.. people, .. characters, hero, .. stand, spawn, Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 } }]).Result.Accepted) throw new InvalidDataException("Жители не поставлены.");
+            var project = repository.Open(id).Project;
+            var houses = project.Placements.Where(p => p.VariationInstanceId is not null).ToList();
+            report.Sizes.Add(new(scene, "разных домов среди всех", objects, houses.GroupBy(p => p.VariationInstanceId).Select(g => string.Join("+", g.Select(o => o.AssetId)) + g.First().Tint).Distinct().Count(), "видов"));
+            report.Timings.Add(Timed(scene, "вид всех жителей из шаблона", npcs, quick ? 3 : 20, _ => Variations.Bake(project)));
+            var sessions = new PackageSessions(repository);
+            ContentPackage package = null!;
+            report.Timings.Add(Timed(scene, "публикация", objects + npcs, 1, _ => package = sessions.Publish(id, project.Revision)));
+            report.Sizes.Add(new(scene, "разных образов жителей", npcs, package.Project.Characters.Where(c => c.VariationInstanceId is not null).Select(c => c.MotionSet + Variations.LookOf(package.Project, c)?.Modules.GetValueOrDefault("token_torso")).Distinct().Count(), "видов"));
+            var world = new GameWorld(package.Project, 7);
+            report.Timings.Add(Timed(scene, "тик правил", objects + npcs, quick ? 20 : 600, _ => world.Step()));
+            report.Timings.Add(Timed(scene, "снимок мира для кадра", objects + npcs, quick ? 10 : 240, _ => world.State()));
+            if (rig is null) return report;
+            var worn = package.Project.Characters.Where(c => c.VariationInstanceId is not null).Select(c => (Look: TheEnd.Runtime.Library.ChibiRig.LookOf(c.MotionSet)!, Wear: TheEnd.Runtime.Library.RigWear.Overrides(rig, package.Project, c, false))).ToList();
+            var clip = rig.Clip("adult", "walk") ?? rig.Clip("adult", "idle")!;
+            var frameSamples = quick ? 10 : 240;
+            // The same walk at the same moments for both: the difference is only the cache.
+            report.Timings.Add(Timed(scene, "кадр чиби: сборка 250 разных без кэша", npcs, frameSamples, f => { foreach (var (look, wear) in worn) if (rig.Looks.ContainsKey(look)) _ = rig.Compose(look, wear, clip, (f + look.Length) % clip.Frames.Count); }));
+            var keys = worn.Select(w => TheEnd.Runtime.Library.ChibiRig.WornKey(w.Wear)).ToList();
+            report.Timings.Add(Timed(scene, "кадр чиби: сборка 250 разных с кэшем", npcs, frameSamples, f => { for (var i = 0; i < worn.Count; i++) if (rig.Looks.ContainsKey(worn[i].Look)) _ = rig.ComposeCached(worn[i].Look, worn[i].Wear, clip, (f + worn[i].Look.Length) % clip.Frames.Count, keys[i]); }));
+            report.Sizes.Add(new(scene, "кадров в кэше", npcs, Math.Max(rig.CachedFrames, .001), "шт."));
+            return report;
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
     /// <summary>Times an existing project with the same steps. Point it only at a copy: edits are written.</summary>
     public static BenchmarkReport RunProjectCopy(string root, string projectId, BenchmarkReport? report = null)
     {

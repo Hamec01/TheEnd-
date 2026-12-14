@@ -181,6 +181,31 @@ public sealed class ChibiRig
         return rows.OrderBy(r => r.Depth).ThenBy(r => r.Segment).ThenBy(r => r.Order).Select(r => r.Quad).ToList();
     }
 
+    private readonly Dictionary<(string Look, string Worn, RigClip Clip, int Frame), List<RigQuad>> frames = [];
+    private readonly Lock framesGate = new();
+    /// <summary>Assembled frames kept for reuse; cleared when it grows past this, so memory stays bounded however many variants walk around.</summary>
+    public const int FrameCacheLimit = 20000;
+    public int CachedFrames { get { lock (framesGate) return frames.Count; } }
+    /// <summary>Overrides as one key: the same clothes give the same key whatever the dictionary order.</summary>
+    public static string WornKey(IReadOnlyDictionary<string, string?>? overrides) =>
+        overrides is null || overrides.Count == 0 ? "" : string.Join(";", overrides.OrderBy(o => o.Key, StringComparer.Ordinal).Select(o => o.Key + "=" + o.Value));
+    /// <summary>
+    /// The same quads as <see cref="Compose"/>, assembled once per look, clothes, clip and frame. Characters that share a variant (copies, Р19)
+    /// share the frames too, so 250 walking NPCs cost a lookup each instead of an assembly. The result must not be changed by the caller.
+    /// </summary>
+    public IReadOnlyList<RigQuad> ComposeCached(string lookId, IReadOnlyDictionary<string, string?>? overrides, RigClip clip, int frame, string? wornKey = null)
+    {
+        var key = (lookId, wornKey ?? WornKey(overrides), clip, frame);
+        lock (framesGate) if (frames.TryGetValue(key, out var ready)) return ready;
+        var made = Compose(lookId, overrides, clip, frame);
+        lock (framesGate)
+        {
+            if (frames.Count >= FrameCacheLimit) frames.Clear();
+            frames[key] = made;
+        }
+        return made;
+    }
+
     /// <summary>
     /// A sprite batch cannot draw reflected geometry, so reflection becomes a texture flip around the quad's far edge. Drawing left mirrors the whole
     /// character around its feet. Shear cannot be drawn and is dropped: at most 5.5 degrees in one child clip of the pack.

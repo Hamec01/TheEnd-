@@ -14,6 +14,7 @@ static class RigChecks
         check(rig.Looks.ContainsKey("knight") && rig.Looks.ContainsKey("ranger") && rig.Modules.Count > 300, "rig: pack loads with looks and modules");
         check(rig.FilesFor(["knight"], []).Contains(rig.Looks["knight"].Sheet) && rig.FilesFor(["knight"], ["axes_fantasy_0"]).Any(f => f.EndsWith("axes_fantasy.png", StringComparison.Ordinal)), "rig: a package takes the look's files and the items' atlases");
         Wearing(rig, check);
+        Cached(rig, check);
         check(ChibiRig.LookOf("look:knight") == "knight" && ChibiRig.LookOf("chibi-adult") is null && ChibiRig.LookOf(null) is null, "rig: motion set names a look");
 
         // Parity: same modules in the same order at the same place as Composer's own evaluation.
@@ -123,6 +124,20 @@ static class RigChecks
         var hero = RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true)!;
         check(hero.ContainsKey("token_main") && hero["token_main"] is null, "rig: a hero without a weapon has empty hands");
         check(RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true, equippedWeaponId: "item_axe")![axe.Slot] == axe.Id, "rig: the equipped weapon changes on the hero");
+    }
+
+    /// <summary>The frame cache gives exactly what assembly gives, and a village of variants measures without errors.</summary>
+    static void Cached(ChibiRig rig, Action<bool, string> check)
+    {
+        var clip = rig.Clip("adult", "idle")!;
+        var torso = rig.Modules.Values.First(m => m.Slot == "token_torso").Id;
+        Dictionary<string, string?> wear = new() { ["token_torso"] = torso, ["token_main"] = null };
+        var same = Enumerable.Range(0, clip.Frames.Count).All(f => rig.ComposeCached("knight", wear, clip, f).SequenceEqual(rig.Compose("knight", wear, clip, f)) && rig.ComposeCached("knight", null, clip, f).SequenceEqual(rig.Compose("knight", null, clip, f)));
+        check(same, "rig: a cached frame is the assembled frame");
+        var again = rig.ComposeCached("knight", new Dictionary<string, string?> { ["token_main"] = null, ["token_torso"] = torso }, clip, 0);
+        check(ReferenceEquals(again, rig.ComposeCached("knight", wear, clip, 0)) && !ReferenceEquals(again, rig.ComposeCached("ranger", wear, clip, 0)), "rig: the same clothes in any order share a frame, another look does not");
+        var report = TheEnd.Runtime.GameBenchmark.RunVariations(rig, quick: true);
+        check(report.Timings.Count == 7 && report.Sizes.Any(s => s.Measure == "разных домов среди всех" && s.Value >= 4) && report.Sizes.Any(s => s.Measure == "разных образов жителей" && s.Value >= 4), "rig: the variation benchmark runs: " + string.Join(", ", report.Sizes.Select(s => $"{s.Measure} {s.Value}")));
     }
 
     static void Package(string fixture, Action<bool, string> check)

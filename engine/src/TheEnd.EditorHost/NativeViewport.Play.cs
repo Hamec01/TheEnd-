@@ -104,18 +104,36 @@ public sealed partial class NativeViewport
         if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(new((float)ox, (float)oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
         if (aimingSlot is { } slot && SkillFor(attachment.Project, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
         DrawQuestMarkers(world, px);
-        // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses.
+        // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses. Only what the camera can see:
+        // a village of thousands of objects costs what is on screen, not what is in the world.
+        var halfWidth = width * .5 / camera.M11 + PlayMargin; var halfHeight = height * .5 / camera.M11 + PlayMargin;
+        bool Visible(double x, double z, double size) => Math.Abs(x - hero.X) <= halfWidth + size && Math.Abs(z - hero.Z) <= halfHeight + size;
         var actorPlacements = world.Actors.Select(a => a.PlacementId).OfType<string>().ToHashSet(StringComparer.Ordinal);
-        var drawables = new List<(double Z, Action Draw)>();
+        playDrawables.Clear();
         if (drawList is not null)
-            foreach (var sprite in drawList.Sprites.Where(s => s.Layer >= 0 && !actorPlacements.Contains(s.Id) && s.Kind != "spawn"))
-                drawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height), () => DrawSprites([sprite])));
-        foreach (var actor in world.Actors) drawables.Add((actor.Z, () => DrawActor(actor, attachment.Project, px, actor.Id == hero.Id)));
-        foreach (var (_, draw) in drawables.OrderBy(d => d.Z)) draw();
+            for (var i = 0; i < drawList.Sprites.Count; i++)
+            {
+                var sprite = drawList.Sprites[i];
+                if (sprite.Layer < 0 || sprite.Kind == "spawn" || actorPlacements.Contains(sprite.Id) || !Visible(sprite.X, sprite.Z, Math.Max(sprite.Width, sprite.Height))) continue;
+                playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height), i, false));
+            }
+        for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((world.Actors[i].Z, i, true));
+        playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
+        if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
+        foreach (var (_, index, isActor) in playDrawables)
+            if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
+            else { oneSprite[0] = drawList!.Sprites[index]; DrawSprites(oneSprite); }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         batch.End();
         DrawMinimapOverlay(width, height, attachment.Project, world, hero);
     }
+
+    /// <summary>Metres beyond the screen edge still drawn: tall trees and houses whose foot is off screen still show their top.</summary>
+    private const double PlayMargin = 6;
+    private readonly List<(double Z, int Index, bool Actor)> playDrawables = [];
+    private readonly DrawSprite[] oneSprite = new DrawSprite[1];
+    private ProjectDocument? playCharactersOf;
+    private Dictionary<string, CharacterDefinition> playCharacters = [];
 
     private void DrawQuestMarkers(GameWorldState world, float px)
     {
@@ -196,13 +214,13 @@ public sealed partial class NativeViewport
     private void DrawActor(ActorState actor, ProjectDocument project, float px, bool isHero)
     {
         var position = new XPoint((float)actor.X, (float)actor.Z);
-        var placementSprite = actor.PlacementId is { } pid ? drawList?.Sprites.FirstOrDefault(s => s.Id == pid)
-            : drawList?.Sprites.FirstOrDefault(s => drawList.Placements.Any(p => p.Id == s.Id && p.Components.Links?.DefinitionId == actor.CharacterId));
-        var textureId = drawList?.ActorTextures.FirstOrDefault(t => t.CharacterId == actor.CharacterId)?.TextureId ?? placementSprite?.TextureId;
+        var placementSprite = actor.PlacementId is { } pid ? spriteById.GetValueOrDefault(pid)
+            : actor.CharacterId is { } definition ? definitionSprite.GetValueOrDefault(definition) : null;
+        var textureId = (actor.CharacterId is { } characterId ? actorTextureOf.GetValueOrDefault(characterId) : null) ?? placementSprite?.TextureId;
         var dead = actor.Action == "dead";
         var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
         var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
-        var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
+        var character = actor.CharacterId is { } known && ReferenceEquals(playCharactersOf, project) ? playCharacters.GetValueOrDefault(known) : project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
         if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && DrawRig(lookId, actor, character, project, position)) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
