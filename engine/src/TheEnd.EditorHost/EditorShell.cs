@@ -52,6 +52,8 @@ public sealed class EditorShell : Window
         Loaded += (_, _) => Behind();
         ContentRendered += (_, _) => Behind();
     }
+    /// <summary>Asset Composer docked in the editor (optional module).</summary>
+    public ComposerPanel Composer { get; }
     public EditorShell(EditorSession session, SpriteStills stills, string webRoot, string? report)
     {
         this.session = session; this.webRoot = webRoot;
@@ -82,6 +84,10 @@ public sealed class EditorShell : Window
         session.KeysChanged += () => { foreach (var (item, command) in menuGestures) item.InputGestureText = session.Keys.Keys(command); };
         Register("play", "Игра", playPanel);
         Register("content", "Контент (веб, временно)", new Border { Background = Ui.Background, Child = Ui.Label("Загрузка…", true) });
+        Composer = new ComposerPanel(session, WebEnvironment, OpenComposer);
+        Register("composer", "Asset Composer", Composer);
+        Composer.Exported += id => { session.LibraryUpdated(id); status.Text = "Экспорт Composer в Библиотеке."; };
+        session.OpenInComposerRequested += id => { Show("composer"); Composer.OpenAsset(id); };
 
         var root = new DockPanel();
         var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
@@ -185,7 +191,8 @@ public sealed class EditorShell : Window
             serializer.Deserialize(path);
             BringFloatingBack();
             // Panels added in newer builds appear docked on the right.
-            foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id))) Show(id, activate: false);
+            // Composer is the exception: it is heavy and waits for the Windows menu or the Library.
+            foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id) && id != "composer")) Show(id, activate: false);
             return dock.Layout.Descendents().OfType<LayoutDocument>().Any(d => d.ContentId == "map");
         }
         catch (Exception) { anchorables.Clear(); return false; } // a broken or old layout file must never stop the editor: fall back to the default
@@ -200,6 +207,8 @@ public sealed class EditorShell : Window
         ReleasePanels();
         DefaultLayout(); status.Text = "Раскладка сброшена.";
     }
+    /// <summary>Hides a panel, as its × does; the Windows menu brings it back.</summary>
+    public void HidePanel(string id) { if (anchorables.TryGetValue(id, out var anchorable) && !anchorable.IsHidden) anchorable.Hide(); }
     /// <summary>Shows a panel: restores it if hidden, docks it on the right if it was never placed.</summary>
     public void Show(string id, bool activate = true)
     {
@@ -207,10 +216,26 @@ public sealed class EditorShell : Window
         if (anchorable.Parent is null)
         {
             // Forms are long: a new panel goes beside the tall side panels, not into a low strip at the bottom.
-            var panes = dock.Layout.Descendents().OfType<LayoutAnchorablePane>().ToList();
-            var target = panes.FirstOrDefault(p => p.Children.Any(c => c.ContentId is "inspector" or "brush")) ?? panes.FirstOrDefault(p => p.Children.Any(c => c.ContentId == "project"));
-            if (target is null) { target = new LayoutAnchorablePane { DockWidth = new GridLength(360) }; dock.Layout.RootPanel.Children.Add(target); }
-            target.Children.Add(anchorable);
+            // Composer needs room: its own wide pane right of the map. The map stays on screen (hiding the MonoGame view stalls it).
+            // A saved layout may hold the map inside a document group: the row is the first horizontal panel above it.
+            if (id == "composer" && dock.Layout.Descendents().OfType<LayoutDocumentPane>().FirstOrDefault(p => p.Children.Any(c => c.ContentId == "map")) is { } documents)
+            {
+                ILayoutElement child = documents; var parent = documents.Parent;
+                while (parent is not null && parent is not LayoutPanel { Orientation: Orientation.Horizontal }) { child = (ILayoutElement)parent; parent = parent.Parent; }
+                if (parent is LayoutPanel row && child is ILayoutPanelElement element)
+                {
+                    var wide = new LayoutAnchorablePane { DockWidth = new GridLength(900) };
+                    wide.Children.Add(anchorable);
+                    row.Children.Insert(row.Children.IndexOf(element) + 1, wide);
+                }
+            }
+            if (anchorable.Parent is null)
+            {
+                var panes = dock.Layout.Descendents().OfType<LayoutAnchorablePane>().ToList();
+                var target = panes.FirstOrDefault(p => p.Children.Any(c => c.ContentId is "inspector" or "brush")) ?? panes.FirstOrDefault(p => p.Children.Any(c => c.ContentId == "project"));
+                if (target is null) { target = new LayoutAnchorablePane { DockWidth = new GridLength(360) }; dock.Layout.RootPanel.Children.Add(target); }
+                target.Children.Add(anchorable);
+            }
         }
         if (anchorable.IsHidden) anchorable.Show();
         if (activate) anchorable.IsActive = true; else anchorable.IsSelected = true;
@@ -240,7 +265,7 @@ public sealed class EditorShell : Window
         var windows = Top("Окна");
         foreach (var (id, panel) in panels) windows.Items.Add(Item(panel.Title, () => Show(id)));
         windows.Items.Add(new Separator());
-        windows.Items.Add(Item("Asset Composer (окно)", OpenComposer));
+        windows.Items.Add(Item("Asset Composer через node (запасной путь, окно)", OpenComposer));
         foreach (var name in LayoutPresets.Keys) windows.Items.Add(Item("Раскладка «" + name + "»", () => ApplyLayout(name)));
         windows.Items.Add(Item("Сбросить раскладку", ResetLayout));
         menu.Items.Add(windows);
@@ -486,7 +511,7 @@ public sealed class EditorShell : Window
             if (preset.Bottom.Length > 0) { var bottom = Group(preset.Bottom); bottom.DockHeight = new GridLength(230); rootPanel.Children.Add(bottom); }
             var root = new LayoutRoot { RootPanel = rootPanel };
             // The other panels stay known as hidden, so a restart does not bring them back; the Windows menu does.
-            foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id))) root.Hidden.Add(Anchorable(id));
+            foreach (var id in panels.Keys.Where(id => !anchorables.ContainsKey(id) && id != "composer")) root.Hidden.Add(Anchorable(id)); // Composer finds its own place when called
             dock.Layout = root;
             status.Text = $"Раскладка «{name}». Остальные панели — в меню «Окна».";
             return;
@@ -619,8 +644,9 @@ public sealed class EditorShell : Window
 
     // ---------- Temporary web panel and Composer ----------
     private CoreWebView2Environment? webEnvironment;
+    /// <summary>One browser profile for the web panels. It holds the author's Composer projects (address 127.0.0.1:5175); checks give their own through THEEND_WEBVIEW_ROOT.</summary>
     private async Task<CoreWebView2Environment> WebEnvironment() => webEnvironment ??= await CoreWebView2Environment.CreateAsync(userDataFolder:
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-webview"));
+        Environment.GetEnvironmentVariable("THEEND_WEBVIEW_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "editor-webview"));
     private async Task StartContentWeb()
     {
         if (!File.Exists(Path.Combine(webRoot, "index.html")))

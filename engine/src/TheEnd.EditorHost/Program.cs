@@ -71,6 +71,7 @@ public static class Program
         server.MapGet("/api/host/startup", () => window.StartupStatus);
         server.MapGet("/api/host/play-session", () => new { sessionId = session.PlaySessionId });
         server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
+        server.MapPost("/api/host/panel-hide", (string id) => { window.Dispatcher.Invoke(() => window.HidePanel(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapGet("/api/host/selection", () => window.Dispatcher.Invoke(() => window.SelectionState));
         server.MapPost("/api/host/key", (int key, bool ctrl, bool shift) => { window.Dispatcher.Invoke(() => window.PressKey(key, ctrl, shift)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/scene-add", (string id) => { window.Dispatcher.Invoke(() => window.Scene?.AddRowForChecks(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
@@ -79,6 +80,18 @@ public static class Program
         server.MapPost("/api/host/brush", async (string entryId) => await window.Dispatcher.InvokeAsync(() => window.BrushFromLibrary(entryId)).Task.Unwrap() ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
         server.MapPost("/api/host/redraw", (int frames) => { window.Viewport.RequestFrames(frames); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/play", (string sessionId) => window.Dispatcher.Invoke(() => window.AttachPlay(sessionId)) ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());
+        // Composer panel, for checks: its state, and the bridge requests from ComposerPanel.Requests only.
+        server.MapGet("/api/host/composer", () => window.Dispatcher.Invoke(() => new { build = ComposerPanel.BuildPresent, buildFolder = ComposerPanel.BuildFolder, ready = window.Composer.Ready, stage = window.Composer.Stage }));
+        server.MapPost("/api/host/composer/request", async (string type, string? folder, string? kind, string? id, int? seconds) =>
+        {
+            if (!ComposerPanel.Requests.Contains(type)) return Microsoft.AspNetCore.Http.Results.BadRequest();
+            var fields = new Dictionary<string, object?>();
+            if (folder is not null) fields["folderPath"] = folder;
+            if (kind is not null && id is not null) fields["ref"] = new { kind, id };
+            window.Dispatcher.Invoke(() => window.Show("composer", activate: false)); // the browser starts only on screen
+            var answer = await window.Dispatcher.InvokeAsync(() => window.Composer.Request(type, fields, TimeSpan.FromSeconds(seconds ?? 60))).Task.Unwrap();
+            return Microsoft.AspNetCore.Http.Results.Text(answer, "application/json");
+        });
         server.MapPost("/api/host/close", () => { window.Dispatcher.Invoke(() => window.Close()); return Microsoft.AspNetCore.Http.Results.Ok(); });
         try
         {

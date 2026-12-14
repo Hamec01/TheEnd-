@@ -85,6 +85,12 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     /// <summary>Ask the Library to show an entry: from a placed object to its source.</summary>
     public event Action<string>? RevealInLibrary;
     public void Reveal(string entryId) => RevealInLibrary?.Invoke(entryId);
+    /// <summary>A pack in the library changed on disk (a Composer export): the Library shows it.</summary>
+    public event Action<string>? LibraryChanged;
+    public void LibraryUpdated(string entryId) => LibraryChanged?.Invoke(entryId);
+    /// <summary>Ask the Composer panel to open the asset behind a library entry.</summary>
+    public event Action<string>? OpenInComposerRequested;
+    public void OpenInComposer(string entryId) => OpenInComposerRequested?.Invoke(entryId);
     public event Action? SnapChanged;
     public void SetSnap(SnapSettings snap) { Snap = snap; WriteSettings(); SnapChanged?.Invoke(); }
 

@@ -49,6 +49,7 @@ public sealed class LibraryPanel : DockPanel
         packs.SelectionChanged += (_, _) => Fill();
         session.BrushChanged += brush => { if (brush is null) { mix.Clear(); Fill(); } };
         session.RevealInLibrary += Reveal;
+        session.LibraryChanged += id => { thumbnails.Remove(id); packs.Items.Clear(); if (IsLoaded) Reveal(id); };
         previewTimer.Tick += (_, _) => _ = PlayPreview();
         Loaded += (_, _) => { BuildCategories(); Fill(); previewTimer.Start(); };
         Unloaded += (_, _) => previewTimer.Stop();
@@ -156,6 +157,7 @@ public sealed class LibraryPanel : DockPanel
         words.Children.Add(Ui.Label($"{entry.Pack} · {entry.Group} · {entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" + (entry.Frames is > 1 ? $" · кадров {entry.Frames}, {entry.Fps ?? 0:0} в секунду" : ""), true, 11));
         var problems = LibraryBrowser.Diagnose(entry);
         if (problems.Count > 0) words.Children.Add(Ui.Label("⚠ " + string.Join("; ", problems), true, 11));
+        words.Children.Add(Ui.Button("Открыть в Composer", () => session.OpenInComposer(entry.Id), "Asset Composer в панели редактора: этот ассет, если он есть в открытом проекте Composer"));
         if (entry.Category == "character") words.Children.Add(Ui.Button("Левый / правый профиль", () => { previewFlipped = !previewFlipped; if (previewImage is { } image) image.RenderTransform = new ScaleTransform(previewFlipped ? -1 : 1, 1); }, "Правый профиль — зеркало левого"));
         _ = PlayPreview();
     }
