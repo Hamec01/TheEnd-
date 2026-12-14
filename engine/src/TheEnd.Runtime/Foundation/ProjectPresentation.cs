@@ -53,7 +53,7 @@ public static class ProjectPresentation
             sprites.Add(new() { Id = placement.Id, TextureId = assetId, X = placement.X, Z = placement.Z, Width = placement.Width, Height = placement.Height,
                 PivotX = import?.PivotX ?? .5, PivotY = import?.PivotY ?? 1, Frame = 0, Layer = placement.Layer ?? 0, Rotation = placement.Rotation, Fit = "stretch",
                 SourceX = import?.FirstFrameX, SourceY = import?.FirstFrameY, SourceWidth = import?.FirstFrameWidth, SourceHeight = import?.FirstFrameHeight,
-                Locked = placement.Locked, Kind = kind, DefaultClip = "", Autoplay = false, FlipX = placement.FlipX == true ? true : null });
+                Locked = placement.Locked, Kind = kind, DefaultClip = "", Autoplay = false, FlipX = placement.FlipX == true ? true : null, Tint = placement.Tint });
         }
         // Character appearance for Play: one still frame per character, cut from its Composer atlas.
         var actorTextures = new List<DrawActorTexture>();

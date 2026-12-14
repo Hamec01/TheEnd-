@@ -80,6 +80,7 @@ ContentAuthoringChecks.Run(Check);
 SelectionChecks.Run(Check);
 SceneStructureChecks.Run(Check, Reject);
 CompositeChecks.Run(Check);
+VariationChecks.Run(Check);
 SmartBrushChecks.Run(Check);
 KeyMapChecks.Run(Check);
 var benchmark = GameBenchmark.Run(quick: true);

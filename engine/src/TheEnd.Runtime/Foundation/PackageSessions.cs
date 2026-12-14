@@ -88,7 +88,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (library?.Rig is not { } rig) return result;
         var looks = project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().Distinct(StringComparer.Ordinal).ToList();
         if (looks.Count == 0) return result;
-        foreach (var path in rig.FilesFor(looks, project.Items.Select(i => i.VisualModuleId).OfType<string>()))
+        var worn = project.Items.Select(i => i.VisualModuleId).OfType<string>().Concat(project.VariationTemplates.Where(t => t.Kind == "character").SelectMany(t => t.Slots).SelectMany(s => s.Parts).Select(x => x.Module).OfType<string>());
+        foreach (var path in rig.FilesFor(looks, worn))
         {
             var source = library.RigFilePath(path);
             if (!File.Exists(source)) continue;
@@ -137,6 +138,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.NpcArchetypes.Count == 0) node.Remove("npcArchetypes");
         if (project.Settlements.Count == 0) node.Remove("settlements");
         if (project.SpawnSources.Count == 0) node.Remove("spawnSources");
+        if (project.VariationTemplates.Count == 0) node.Remove("variationTemplates");
+        if (project.VariationInstances.Count == 0) node.Remove("variationInstances");
         if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)
             foreach (var ch in chars.OfType<System.Text.Json.Nodes.JsonObject>())
                 foreach (var chField in new[] { "dialogueIds", "schedule" })
@@ -171,6 +174,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             foreach (var placement in p.Placements)
                 if (placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth)
                     throw new InvalidDataException($"placements[{placement.Id}]: объект за границами карты. Draft сохранён; переместите объект перед публикацией.");
+            // The game reads a character's look from its fields: what its shared instance gives is written in once, here.
+            p = Variations.Bake(p);
             var visuals = CollectVisuals(p);
             var rigFiles = CollectRigFiles(p);
             var hash = PackageHash(p, visuals.Select(v => v.Visual).ToList(), rigFiles.Select(f => f.File).ToList());

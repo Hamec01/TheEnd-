@@ -873,6 +873,18 @@
             "$ref": "#/$defs/SpawnSourceDefinition"
           },
           "maxItems": 5000
+        },
+        "variationTemplates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VariationTemplate"
+          }
+        },
+        "variationInstances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VariationInstance"
+          }
         }
       }
     },
@@ -961,7 +973,11 @@
             "settlement.upsert",
             "settlement.remove",
             "spawnSource.upsert",
-            "spawnSource.remove"
+            "spawnSource.remove",
+            "variation.upsert",
+            "variation.remove",
+            "variation.place",
+            "variation.detach"
           ]
         },
         "name": {
@@ -1079,6 +1095,12 @@
         },
         "spawnSource": {
           "$ref": "#/$defs/SpawnSourceDefinition"
+        },
+        "variationTemplate": {
+          "$ref": "#/$defs/VariationTemplate"
+        },
+        "variationInstance": {
+          "$ref": "#/$defs/VariationInstance"
         }
       }
     },
@@ -1598,6 +1620,10 @@
         },
         "flipX": {
           "type": "boolean"
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
         }
       }
     },
@@ -1774,6 +1800,14 @@
         "compositeNodeId": {
           "type": "string",
           "maxLength": 100
+        },
+        "variationInstanceId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
         }
       }
     },
@@ -2134,6 +2168,10 @@
             "maxLength": 100
           },
           "maxItems": 20
+        },
+        "variationInstanceId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -4470,6 +4508,10 @@
         "maxScale": {
           "type": "number",
           "minimum": 0
+        },
+        "variationTemplateId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -6843,6 +6885,251 @@
             "$ref": "#/$defs/ActiveDialogueChoiceView"
           },
           "maxItems": 20
+        }
+      }
+    },
+    "VariationPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "weight"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "assetId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "prefabId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "libraryId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "look": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "module": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "requires": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        }
+      }
+    },
+    "VariationSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "optional",
+        "parts"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "parts": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/VariationPart"
+          }
+        }
+      }
+    },
+    "VariationPalette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "weight",
+        "tint"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "VariationTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "revision",
+        "slots",
+        "palettes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "object",
+            "character"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slots": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/VariationSlot"
+          }
+        },
+        "palettes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/VariationPalette"
+          }
+        }
+      }
+    },
+    "VariationInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "templateId",
+        "seed",
+        "generatorVersion"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "generatorVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "scale": {
+          "type": "number"
         }
       }
     }

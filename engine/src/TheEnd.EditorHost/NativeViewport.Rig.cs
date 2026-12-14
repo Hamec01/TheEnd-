@@ -74,6 +74,10 @@ public sealed partial class NativeViewport
             Wear(Visual(world.EquippedWeaponId)); Wear(Visual(world.EquippedArmorId));
         }
         else Wear(Visual(character.WeaponItemId));
+        // Clothes from the character's shared variation instance; the weapon above still wins over its hands slot.
+        if (Variations.LookOf(project, character) is { } variant)
+            foreach (var module in variant.Modules.Values)
+                if (loaded.Modules.TryGetValue(module, out var known) && !(overrides?.ContainsKey(known.Slot) ?? false)) (overrides ??= [])[known.Slot] = module;
         return overrides;
     }
 

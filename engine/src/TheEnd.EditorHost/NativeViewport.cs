@@ -391,7 +391,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (flip) pivotX = 1 - pivotX;
             if (sprite.Kind == "object") position = LocalToWorld(new(((float)pivotX - .5f) * width, ((float)pivotY - .5f) * height), position, rotation);
             if (sprite.Fit == "contain") { sx = sy = Math.Min(sx, sy); position += new XPoint((width - w * sx) * .5f, (height - h * sy) * .5f); }
-            batch!.Draw(texture, position, new XRectangle(sourceX, sourceY, w, h), XColor.White, MathHelper.ToRadians((float)rotation),
+            var tint = sprite.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
+            batch!.Draw(texture, position, new XRectangle(sourceX, sourceY, w, h), tint, MathHelper.ToRadians((float)rotation),
                 new XPoint((float)(pivotX * w), (float)(pivotY * h)), new XPoint(sx, sy), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
     }
