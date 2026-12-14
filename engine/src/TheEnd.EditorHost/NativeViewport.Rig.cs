@@ -62,23 +62,10 @@ public sealed partial class NativeViewport
         catch (Exception e) when (e is IOException or InvalidOperationException or NotSupportedException) { }
     }
 
-    /// <summary>What the character wears now: the hero's equipment from the game, an NPC's weapon from its definition, everything else from the look.</summary>
     private Dictionary<string, string?>? RigOverrides(ChibiRig loaded, ActorState actor, CharacterDefinition character, ProjectDocument project)
     {
-        string? Visual(string? itemId) => itemId is null ? null : project.Items.FirstOrDefault(i => i.Id == itemId)?.VisualModuleId;
-        Dictionary<string, string?>? overrides = null;
-        void Wear(string? module) { if (module is not null && loaded.Modules.TryGetValue(module, out var known)) (overrides ??= [])[known.Slot] = module; }
-        if (actor.Id == TheEnd.Runtime.Gameplay.GameWorld.PlayerId && playWorld is { } world)
-        {
-            if (world.EquippedWeaponId is null) (overrides ??= [])["token_main"] = null;
-            Wear(Visual(world.EquippedWeaponId)); Wear(Visual(world.EquippedArmorId));
-        }
-        else Wear(Visual(character.WeaponItemId));
-        // Clothes from the character's shared variation instance; the weapon above still wins over its hands slot.
-        if (Variations.LookOf(project, character) is { } variant)
-            foreach (var module in variant.Modules.Values)
-                if (loaded.Modules.TryGetValue(module, out var known) && !(overrides?.ContainsKey(known.Slot) ?? false)) (overrides ??= [])[known.Slot] = module;
-        return overrides;
+        var player = actor.Id == TheEnd.Runtime.Gameplay.GameWorld.PlayerId && playWorld is not null;
+        return RigWear.Overrides(loaded, project, character, player, player ? playWorld!.EquippedWeaponId : null, player ? playWorld!.EquippedArmorId : null);
     }
 
     private bool DrawRig(string lookId, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)

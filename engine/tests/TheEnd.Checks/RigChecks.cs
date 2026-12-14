@@ -1,3 +1,5 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Gameplay;
 using System.Text.Json;
 using TheEnd.Runtime.Library;
 
@@ -11,6 +13,7 @@ static class RigChecks
         var rig = ChibiRig.Load(Read, "");
         check(rig.Looks.ContainsKey("knight") && rig.Looks.ContainsKey("ranger") && rig.Modules.Count > 300, "rig: pack loads with looks and modules");
         check(rig.FilesFor(["knight"], []).Contains(rig.Looks["knight"].Sheet) && rig.FilesFor(["knight"], ["axes_fantasy_0"]).Any(f => f.EndsWith("axes_fantasy.png", StringComparison.Ordinal)), "rig: a package takes the look's files and the items' atlases");
+        Wearing(rig, check);
         check(ChibiRig.LookOf("look:knight") == "knight" && ChibiRig.LookOf("chibi-adult") is null && ChibiRig.LookOf(null) is null, "rig: motion set names a look");
 
         // Parity: same modules in the same order at the same place as Composer's own evaluation.
@@ -101,6 +104,27 @@ static class RigChecks
     }
 
     /// <summary>The published game carries the pack: everything needed is inside, redrawn art means a new package, copies add nothing.</summary>
+    /// <summary>Р17/Р19: what a chibi wears is decided in the core from equipment, definition and its shared variation instance.</summary>
+    static void Wearing(ChibiRig rig, Action<bool, string> check)
+    {
+        var torso = rig.Modules.Values.Where(m => m.Slot == "token_torso").Select(m => m.Id).OrderBy(x => x, StringComparer.Ordinal).Take(2).ToList();
+        var axe = rig.Modules["axes_fantasy_0"];
+        var project = new ProjectDocument { SchemaVersion = 1, Id = "p", Name = "p", Revision = 1, Spaces = [new() { Id = "world-main", Width = 10, Depth = 10, ChunkSize = 64, ReferenceAssetId = null }], Chunks = [], Assets = [],
+            Items = [new() { Id = "item_axe", Name = "Топор", Kind = "weapon", Price = 1, VisualModuleId = axe.Id }],
+            VariationTemplates = [new() { Id = "guard", Name = "Стражник", Kind = "character", Revision = 1, Palettes = [], Slots = [new() { Id = "token_torso", Name = "Одежда", Optional = false, Parts = [.. torso.Select(t => new VariationPart { Id = t, Name = t, Weight = 1, Module = t })] }] }],
+            VariationInstances = [new() { Id = "guard-a", TemplateId = "guard", Seed = 1, GeneratorVersion = 1 }] };
+        var npc = ContentAuthoring.NewCharacter(project) with { Id = "npc_a", VariationInstanceId = "guard-a", WeaponItemId = "item_axe" };
+        var worn = RigWear.Overrides(rig, project, npc, player: false)!;
+        check(torso.Count == 2 && worn[axe.Slot] == axe.Id && torso.Contains(worn["token_torso"]!), "rig: an NPC holds its weapon and wears its instance's clothes");
+        var copy = RigWear.Overrides(rig, project, npc with { Id = "npc_b", WeaponItemId = null }, player: false)!;
+        check(copy["token_torso"] == worn["token_torso"] && !copy.ContainsKey(axe.Slot), "rig: a copy wears the same clothes; another weapon changes only the hands");
+        var others = Enumerable.Range(0, 40).Select(s => RigWear.Overrides(rig, project with { VariationInstances = [new() { Id = "guard-a", TemplateId = "guard", Seed = s, GeneratorVersion = 1 }] }, npc, false)!["token_torso"]).Distinct().Count();
+        check(others == 2, "rig: other seeds give other clothes");
+        var hero = RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true)!;
+        check(hero.ContainsKey("token_main") && hero["token_main"] is null, "rig: a hero without a weapon has empty hands");
+        check(RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true, equippedWeaponId: "item_axe")![axe.Slot] == axe.Id, "rig: the equipped weapon changes on the hero");
+    }
+
     static void Package(string fixture, Action<bool, string> check)
     {
         var work = Path.Combine(Path.GetTempPath(), "theend-rig-" + Guid.NewGuid().ToString("N"));
