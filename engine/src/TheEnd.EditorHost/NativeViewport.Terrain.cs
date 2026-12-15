@@ -92,8 +92,8 @@ public sealed partial class NativeViewport
             }
             foreach (var gone in terrainChunks.Keys.Where(k => !terrainCovered.Contains(CoarseOf(k))).ToList()) { terrainChunks[gone].Texture.Dispose(); terrainChunks.Remove(gone); }
         }
+        foreach (var square in seen) Bake(square); // what the author looks at comes first
         foreach (var (x, z) in terrainCovered) Bake((CoarseDetail, x, z));
-        foreach (var square in seen) Bake(square);
         // Fine squares left behind by panning are dropped once there are too many.
         if (terrainChunks.Count - terrainCovered.Count > FineSquaresKept)
         {
@@ -127,6 +127,10 @@ public sealed partial class NativeViewport
         }
     }
 
+    /// <summary>True when the picture of this square shows the strokes as they are now.</summary>
+    private bool Current((int Detail, int X, int Z) square) =>
+        terrainChunks.TryGetValue(square, out var have) && terrainKeys.TryGetValue(square, out var want) && have.Key == want.Key;
+
     private static (int X, int Z) CoarseOf((int Detail, int X, int Z) square)
     {
         var per = square.Detail / CoarseDetail;
@@ -158,8 +162,10 @@ public sealed partial class NativeViewport
         else
             foreach (var square in seen)
             {
-                if (terrainChunks.TryGetValue(square, out var fine)) { Draw(fine.Texture, null, square.X * meters, square.Z * meters, meters / TerrainRaster.ChunkPixels); continue; }
-                var (px, pz) = CoarseOf(square); if (!terrainChunks.TryGetValue((CoarseDetail, px, pz), out var coarse)) continue;
+                var hasFine = terrainChunks.TryGetValue(square, out var fine); var parent = CoarseOf(square);
+                // A fine picture from before the last edit must not bring erased ground back: the coarse one, if it is up to date, goes first.
+                if (hasFine && (Current(square) || !Current((CoarseDetail, parent.X, parent.Z)))) { Draw(fine.Texture, null, square.X * meters, square.Z * meters, meters / TerrainRaster.ChunkPixels); continue; }
+                var (px, pz) = parent; if (!terrainChunks.TryGetValue((CoarseDetail, px, pz), out var coarse)) continue;
                 var per = detail / CoarseDetail; var part = TerrainRaster.ChunkPixels / per;
                 Draw(coarse.Texture, new((square.X - px * per) * part, (square.Z - pz * per) * part, part, part), square.X * meters, square.Z * meters, meters / part);
             }

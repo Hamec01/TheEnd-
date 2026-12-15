@@ -223,11 +223,9 @@ public static class TerrainRaster
     /// </summary>
     public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf)
     {
-        var count = pixels * pixels;
-        var r = new float[count]; var g = new float[count]; var b = new float[count]; var a = new float[count]; // premultiplied while composing
-        var distance = new float[count];
         var metre = size / pixels;
         var soft = Math.Clamp(metre * .7, .05, Soft); // about a pixel, so the edge is smooth but not foggy close up
+        var layers = new List<Layer>();
         foreach (var stroke in Touching(strokes, x0, z0, size))
         {
             var material = TerrainMaterials.Find(stroke.Material);
@@ -235,69 +233,103 @@ public static class TerrainRaster
             var texture = material.Kind == "paint" ? textureOf(material.Id) : null;
             if (material.Kind == "paint" && texture is null) continue;
             var jitter = Jitter(stroke.Radius); var reach = stroke.Radius + jitter + Soft;
-            // Distance to the stroke's path, only over the pixels its capsules can touch.
-            var minX = Math.Max(0, (int)Math.Floor((stroke.Points.Min(q => q.X) - reach - x0) / metre)); var maxX = Math.Min(pixels - 1, (int)Math.Ceiling((stroke.Points.Max(q => q.X) + reach - x0) / metre));
-            var minY = Math.Max(0, (int)Math.Floor((stroke.Points.Min(q => q.Z) - reach - z0) / metre)); var maxY = Math.Min(pixels - 1, (int)Math.Ceiling((stroke.Points.Max(q => q.Z) + reach - z0) / metre));
-            if (minX > maxX || minY > maxY) continue;
-            for (var y = minY; y <= maxY; y++) Array.Fill(distance, float.MaxValue, y * pixels + minX, maxX - minX + 1);
-            for (var p = 0; p < stroke.Points.Count; p++)
+            var near = Segments(stroke).Where(s => s.Distance(x0 + size / 2, z0 + size / 2) <= reach + size * .7072).ToArray();
+            if (near.Length > 0) layers.Add(new(material, texture, stroke.Radius, jitter, reach, stroke.Radius - jitter * .95 - soft, near, new double[near.Length]));
+        }
+        var output = new byte[pixels * pixels * 4];
+        // Small blocks: whole strokes are skipped where they do not reach or where a later one hides them, and only the parts of
+        // a stroke near the block are measured. A map painted over many times costs about as much as one painted once.
+        const int block = 8; var half = block * metre * .7072;
+        var nearest = new double[layers.Count]; var close = new List<Segment>();
+        var r = new double[block * block]; var g = new double[block * block]; var b = new double[block * block]; var a = new double[block * block]; // premultiplied while composing
+        for (var by = 0; by < pixels; by += block)
+            for (var bx = 0; bx < pixels; bx += block)
             {
-                var from = stroke.Points[p]; var to = p + 1 < stroke.Points.Count ? stroke.Points[p + 1] : from;
-                int sx = Math.Max(0, (int)Math.Floor((Math.Min(from.X, to.X) - reach - x0) / metre)), ex = Math.Min(pixels - 1, (int)Math.Ceiling((Math.Max(from.X, to.X) + reach - x0) / metre));
-                int sy = Math.Max(0, (int)Math.Floor((Math.Min(from.Z, to.Z) - reach - z0) / metre)), ey = Math.Min(pixels - 1, (int)Math.Ceiling((Math.Max(from.Z, to.Z) + reach - z0) / metre));
-                if (sx > ex || sy > ey) continue;
-                double dx = to.X - from.X, dz = to.Z - from.Z, length = dx * dx + dz * dz;
-                for (var y = sy; y <= ey; y++)
+                double mx = x0 + (bx + block / 2.0) * metre, mz = z0 + (by + block / 2.0) * metre;
+                var first = layers.Count;
+                while (first > 0)
                 {
-                    var wz = z0 + (y + .5) * metre;
-                    for (var x = sx; x <= ex; x++)
+                    var layer = layers[--first]; var least = double.MaxValue;
+                    for (var i = 0; i < layer.Path.Length; i++) { var d = layer.Path[i].Distance(mx, mz); layer.FromBlock[i] = d; if (d < least) least = d; }
+                    nearest[first] = least;
+                    if (least + half <= layer.Inner) break; // hides everything painted before it
+                }
+                Array.Clear(r); Array.Clear(g); Array.Clear(b); Array.Clear(a);
+                for (var l = first; l < layers.Count; l++)
+                {
+                    var layer = layers[l]; if (nearest[l] - half >= layer.Reach) continue;
+                    var material = layer.Material; var erase = material.Kind == "erase";
+                    // Deep inside nothing depends on the distance to the edge.
+                    var deep = nearest[l] + half <= layer.Inner - (erase ? 0 : material.Water ? 3 : .35);
+                    if (deep && erase) { Array.Clear(r); Array.Clear(g); Array.Clear(b); Array.Clear(a); continue; }
+                    close.Clear();
+                    if (!deep) for (var i = 0; i < layer.Path.Length; i++) if (layer.FromBlock[i] <= nearest[l] + half * 2) close.Add(layer.Path[i]);
+                    for (var y = 0; y < block && by + y < pixels; y++)
                     {
-                        var wx = x0 + (x + .5) * metre;
-                        var t = length > 0 ? Math.Clamp(((wx - from.X) * dx + (wz - from.Z) * dz) / length, 0, 1) : 0;
-                        double nx = from.X + dx * t - wx, nz = from.Z + dz * t - wz;
-                        var d = (float)Math.Sqrt(nx * nx + nz * nz);
-                        var i = y * pixels + x; if (d < distance[i]) distance[i] = d;
+                        var wz = z0 + (by + y + .5) * metre;
+                        for (var x = 0; x < block && bx + x < pixels; x++)
+                        {
+                            var wx = x0 + (bx + x + .5) * metre; var i = y * block + x; double cover = 1, inside = 1000; // metres from the edge, inwards
+                            if (!deep)
+                            {
+                                var d = double.MaxValue; foreach (var segment in close) d = Math.Min(d, segment.Distance(wx, wz));
+                                if (d >= layer.Reach) continue;
+                                // The edge wanders: two sizes of world noise, the same for every chunk, so pieces join.
+                                inside = layer.Radius + layer.Jitter * (WorldNoise(wx / 1.6, wz / 1.6) * 1.4 - .7 + (WorldNoise(wx / .45 + 50, wz / .45) - .5) * .5) - d;
+                                cover = Smooth((inside + soft) / (2 * soft)); if (cover <= 0) continue;
+                            }
+                            var rest = 1 - cover;
+                            if (erase) { r[i] *= rest; g[i] *= rest; b[i] *= rest; a[i] *= rest; continue; }
+                            var texture = layer.Texture!;
+                            var (cr, cg, cb) = Sample(texture, wx / material.TileMeters * texture.Size - .5, wz / material.TileMeters * texture.Size - .5, true);
+                            double fr = cr, fg = cg, fb = cb;
+                            if (material.Water)
+                            {
+                                // Foam along the bank, then the water darkens as it deepens.
+                                var foam = inside >= .45 ? 0 : Math.Clamp(1 - inside / .45, 0, 1) * (.55 + .45 * WorldNoise(wx / .6 + 9, wz / .6)) * .55;
+                                var depth = Math.Clamp(inside / 3, 0, 1) * .18;
+                                fr = (fr * (1 - depth)) * (1 - foam) + 240 * foam; fg = (fg * (1 - depth)) * (1 - foam) + 248 * foam; fb = (fb * (1 - depth * .5)) * (1 - foam) + 250 * foam;
+                            }
+                            else
+                            {
+                                var shade = 1 - Math.Clamp(1 - inside / .35, 0, 1) * .16; // a soft shadow under the rim of the ground
+                                fr *= shade; fg *= shade; fb *= shade;
+                            }
+                            r[i] = fr * cover + r[i] * rest; g[i] = fg * cover + g[i] * rest; b[i] = fb * cover + b[i] * rest; a[i] = cover + a[i] * rest;
+                        }
                     }
                 }
-            }
-            for (var y = minY; y <= maxY; y++)
-            {
-                var wz = z0 + (y + .5) * metre;
-                for (var x = minX; x <= maxX; x++)
-                {
-                    var i = y * pixels + x; var d = distance[i]; if (d >= reach) continue;
-                    var wx = x0 + (x + .5) * metre;
-                    // The edge wanders: two sizes of world noise, the same for every chunk, so pieces join.
-                    var edge = stroke.Radius + jitter * (WorldNoise(wx / 1.6, wz / 1.6) * 1.4 - .7 + (WorldNoise(wx / .45 + 50, wz / .45) - .5) * .5);
-                    var cover = Smooth((edge + soft - d) / (2 * soft)); if (cover <= 0) continue;
-                    if (material.Kind == "erase") { var keep = 1 - (float)cover; r[i] *= keep; g[i] *= keep; b[i] *= keep; a[i] *= keep; continue; }
-                    var (cr, cg, cb) = Sample(texture!, wx / material.TileMeters * texture!.Size - .5, wz / material.TileMeters * texture.Size - .5, true);
-                    double fr = cr, fg = cg, fb = cb;
-                    var inside = edge - d; // metres from the edge, inwards
-                    if (material.Water)
+                for (var y = 0; y < block && by + y < pixels; y++)
+                    for (var x = 0; x < block && bx + x < pixels; x++)
                     {
-                        // Foam along the bank, then the water darkens as it deepens.
-                        var foam = Math.Clamp(1 - inside / .45, 0, 1) * (.55 + .45 * WorldNoise(wx / .6 + 9, wz / .6)) * .55;
-                        var depth = Math.Clamp(inside / 3, 0, 1) * .18;
-                        fr = (fr * (1 - depth)) * (1 - foam) + 240 * foam; fg = (fg * (1 - depth)) * (1 - foam) + 248 * foam; fb = (fb * (1 - depth * .5)) * (1 - foam) + 250 * foam;
+                        var i = y * block + x; if (a[i] <= 0) continue;
+                        var o = ((by + y) * pixels + bx + x) * 4;
+                        output[o] = Byte(r[i] / a[i]); output[o + 1] = Byte(g[i] / a[i]); output[o + 2] = Byte(b[i] / a[i]); output[o + 3] = Byte(a[i] * 255);
                     }
-                    else
-                    {
-                        var shade = 1 - Math.Clamp(1 - inside / .35, 0, 1) * .16; // a soft shadow under the rim of the ground
-                        fr *= shade; fg *= shade; fb *= shade;
-                    }
-                    var c = (float)cover; var rest = 1 - c;
-                    r[i] = (float)(fr * c) + r[i] * rest; g[i] = (float)(fg * c) + g[i] * rest; b[i] = (float)(fb * c) + b[i] * rest; a[i] = c + a[i] * rest;
-                }
             }
-        }
-        var output = new byte[count * 4];
-        for (var i = 0; i < count; i++)
-        {
-            if (a[i] <= 0) continue;
-            output[i * 4] = Byte(r[i] / a[i]); output[i * 4 + 1] = Byte(g[i] / a[i]); output[i * 4 + 2] = Byte(b[i] / a[i]); output[i * 4 + 3] = Byte(a[i] * 255);
-        }
         return output;
+    }
+
+    /// <summary>A stroke ready to paint. Inner: closer to the path than this it covers fully, whatever the noise of the edge.</summary>
+    private sealed record Layer(TerrainMaterial Material, TerrainTile? Texture, double Radius, double Jitter, double Reach, double Inner, Segment[] Path, double[] FromBlock);
+
+    private readonly record struct Segment(double X, double Z, double Dx, double Dz, double Length)
+    {
+        public double Distance(double x, double z)
+        {
+            double px = x - X, pz = z - Z;
+            var t = Length > 0 ? Math.Clamp((px * Dx + pz * Dz) / Length, 0, 1) : 0;
+            px -= Dx * t; pz -= Dz * t; return Math.Sqrt(px * px + pz * pz);
+        }
+    }
+
+    private static IEnumerable<Segment> Segments(TerrainStroke stroke)
+    {
+        for (var p = 0; p < Math.Max(1, stroke.Points.Count - 1); p++)
+        {
+            var from = stroke.Points[p]; var to = p + 1 < stroke.Points.Count ? stroke.Points[p + 1] : from;
+            double dx = to.X - from.X, dz = to.Z - from.Z; yield return new(from.X, from.Z, dx, dz, dx * dx + dz * dz);
+        }
     }
 
     /// <summary>A key that changes when anything drawn in the chunk changes: the strokes reaching it and the look version.</summary>

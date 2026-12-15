@@ -57,6 +57,12 @@ static class TerrainChecks
         check(masked.All(b => b == 0), "terrain: a rule brush draws nothing into the ground picture");
         var erased = TerrainRaster.Render([Stroke("sand", "sand", 6, (16, 16)), Stroke("cut", "erase", 3, (16, 16))], 0, 0, 32, 128, Of);
         check(Pixel(erased, 64, 64, 3) == 0 && Pixel(erased, 64, 64 - 4 * 5, 3) == 255, "terrain: the eraser cuts the ground under it and leaves the rest");
+        // A map painted over many times and then erased: nothing comes back, at any detail, and hidden strokes cost nothing.
+        var busy = Enumerable.Range(0, 200).Select(i => Stroke("busy" + i, i % 2 == 0 ? "grass" : "dirt", 12, Enumerable.Range(0, 40).Select(k => (k * .8, 4.0 + i % 24)).ToArray())).ToList();
+        busy.Add(Stroke("clean", "erase", 30, (4, 4), (12, 12)));
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        check(TerrainRaster.Details.All(d => TerrainRaster.Render(busy, 0, 0, Math.Min(16, TerrainRaster.ChunkMeters(d)), 512, Of).All(v => v == 0)), "terrain: erased ground stays erased from afar and close up");
+        check(clock.ElapsedMilliseconds < 2000, $"terrain: 200 hidden strokes do not slow the picture ({clock.ElapsedMilliseconds} ms for {TerrainRaster.Details.Count} squares)");
         check(TerrainRaster.Key(TerrainRaster.Touching(strokes, 0, 0, 32), 1) != TerrainRaster.Key(TerrainRaster.Touching([.. strokes, Stroke("more", "snow", 2, (5, 5))], 0, 0, 32), 1)
             && TerrainRaster.Touching(strokes, 64, 64, 32).Count == 0, "terrain: a chunk is baked again only when a stroke reaching it changes");
 
