@@ -296,6 +296,7 @@ public sealed class ProjectRepository(string root)
                             "variation.place" => Variations.Place(next, op.VariationInstance!),
                             "variation.instance.set" => Variations.SetInstance(next, op.VariationInstance!),
                             "variation.detach" => Variations.Detach(next, op.DefinitionId!),
+                            "scale.set" => TheEnd.Runtime.Library.ChibiScale.Set(next, op.WorldScale!),
                             "project.rename" when op.Name is not null && op.Width is null && op.Depth is null && op.AssetId is null => next with { Name = op.Name.Trim() },
                             "world.resize" when op.Name is null && op.AssetId is null && op.Width is not null && op.Depth is not null => next with { Spaces = [next.Spaces[0] with { Width = op.Width.Value, Depth = op.Depth.Value }] },
                             "world.reference" when op.Name is null && op.Width is null && op.Depth is null => Attach(next, op.AssetId),
@@ -340,6 +341,7 @@ public sealed class ProjectRepository(string root)
         ["spawnSource.upsert"] = ["spawnSource"], ["spawnSource.remove"] = ["definitionId"],
         ["composite.upsert"] = ["composite"], ["composite.remove"] = ["definitionId"], ["composite.place"] = ["compositeInstance"], ["composite.instance.set"] = ["compositeInstance"], ["composite.detach"] = ["definitionId"],
         ["variation.upsert"] = ["variationTemplate"], ["variation.remove"] = ["definitionId"], ["variation.place"] = ["variationInstance"], ["variation.instance.set"] = ["variationInstance"], ["variation.detach"] = ["definitionId"],
+        ["scale.set"] = ["worldScale"],
     };
     /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
     private static void CheckOperationFields(EditOperation op)
@@ -348,7 +350,7 @@ public sealed class ProjectRepository(string root)
         var present = new (string Name, bool Set)[] { ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
-            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null) };
+            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
         // gameplay.set with null clears the settings; world.reference with null detaches the underlay.

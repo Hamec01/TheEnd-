@@ -18,6 +18,12 @@ try
         var rig = rest is [var packs] ? new TheEnd.Runtime.Library.ComposerPackLibrary(packs).Rig : null;
         Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.RunVariations(rig, quick: false), new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     }
+    else if (args is ["library-sizes", var sizesRoot])
+    {
+        // Every library entry with its lawful height in metres and in chibi heights: for checking the scale by eye.
+        foreach (var e in new TheEnd.Runtime.Library.ComposerPackLibrary(sizesRoot).Index().Entries.OrderBy(e => e.Category).ThenBy(e => e.Group).ThenBy(e => e.Name))
+            Console.WriteLine($"{e.Category}\t{e.Group}\t{e.Id}\t{e.Name}\t{e.Height ?? 0:0.00}\t{(e.Height ?? 0) / TheEnd.Runtime.Library.WorldLaw.ChibiHeight:0.00}");
+    }
     else if (args is ["benchmark-project-copy", var copyRoot, var projectId])
         Console.WriteLine(JsonSerializer.Serialize(GameBenchmark.RunProjectCopy(copyRoot, projectId), new JsonSerializerOptions { WriteIndented = true }));
     else if (args is ["import-map", var input, var output])

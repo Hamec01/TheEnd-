@@ -87,6 +87,18 @@ static class LibraryChecks
         check(Math.Abs(H("nature_v1_elm") - 5.6) < .01 && Math.Abs(H("village_v1_thatch_cottage") - 14) < .01 && Math.Abs(H("village_v1_rain_barrel") - 1.7) < .01,
             $"world law heights from Composer: elm {H("nature_v1_elm")} m, cottage {H("village_v1_thatch_cottage")} m, barrel {H("village_v1_rain_barrel")} m");
         var cottage = index.Entries.Single(e => e.Id == "village_v1_thatch_cottage");
+        // Chibi table over the real packs: every tree stands taller than every house the artist drew as one storey (up to 6.5 chibi), and the brush gives these sizes.
+        var trees = index.Entries.Where(e => e.Group == "trees").Select(e => ChibiScale.Sized(e, null).Height ?? 0).ToList();
+        var oneStorey = index.Entries.Where(e => e.Group == "buildings").Select(e => ChibiScale.Sized(e, null).Height ?? 0).Where(h => h <= 6.5 * WorldLaw.ChibiHeight).ToList();
+        check(trees.Count > 0 && oneStorey.Count > 0 && trees.Min() > oneStorey.Max(),
+            $"chibi scale on real packs: {trees.Count} trees from {trees.Min():0.0} m, {oneStorey.Count} one-storey buildings up to {oneStorey.Max():0.0} m");
+        var elm = index.Entries.Single(e => e.Id == "nature_v1_elm");
+        var planted = new TheEnd.Contracts.Foundation.WorldPlacement { Id = "elm", AssetId = "a", PrefabId = "prefab-lib-" + elm.Id, SpaceId = "world-main", X = 10, Z = 10, Width = elm.WorldWidth, Height = elm.Height ?? 0, Rotation = 0, Kind = "object" };
+        var forest = new TheEnd.Contracts.Foundation.ProjectDocument { SchemaVersion = 1, Id = "project-forest", Name = "Лес", Revision = 1,
+            Spaces = [new() { Id = "world-main", Width = 100, Depth = 100, ChunkSize = 64, ReferenceAssetId = null }], Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+            Prefabs = [new() { Id = planted.PrefabId, Name = "Вяз", Kind = "object", Components = new() { Physics = new() { Shape = "circle", Solid = true, Width = .4, Depth = .4, Radius = .2 } } }], Placements = [planted] };
+        var grown = WorldLawCommand.Plan(forest, library).Operations.Select(o => o.Placement).OfType<TheEnd.Contracts.Foundation.WorldPlacement>().SingleOrDefault(p => p.Id == "elm");
+        check(grown is not null && Math.Abs(grown.Height - ChibiScale.Metres(7)) < .01, $"«Привести мир к закону» grows an old elm to the chibi table: {grown?.Height:0.00} m");
         check(ComposerPackLibrary.FootprintFor(cottage, cottage.WorldWidth) is { Shape: "box", Solid: true } && ComposerPackLibrary.FootprintFor(index.Entries.Single(e => e.Id == "nature_v1_daisies"), 2) is null,
             "houses block with a foundation box; flowers stay walkable");
         var userRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects");

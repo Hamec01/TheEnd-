@@ -885,6 +885,9 @@
           "items": {
             "$ref": "#/$defs/VariationInstance"
           }
+        },
+        "worldScale": {
+          "$ref": "#/$defs/WorldScale"
         }
       }
     },
@@ -978,7 +981,8 @@
             "variation.remove",
             "variation.place",
             "variation.instance.set",
-            "variation.detach"
+            "variation.detach",
+            "scale.set"
           ]
         },
         "name": {
@@ -1102,6 +1106,9 @@
         },
         "variationInstance": {
           "$ref": "#/$defs/VariationInstance"
+        },
+        "worldScale": {
+          "$ref": "#/$defs/WorldScale"
         }
       }
     },
@@ -7131,6 +7138,85 @@
         },
         "scale": {
           "type": "number"
+        }
+      }
+    },
+    "ScaleClass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "chibi"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "chibi": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30
+        }
+      }
+    },
+    "ScaleAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "libraryId"
+      ],
+      "properties": {
+        "libraryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "chibi": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 30
+        },
+        "door": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.95
+        }
+      }
+    },
+    "WorldScale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classes",
+        "assignments"
+      ],
+      "properties": {
+        "classes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/ScaleClass"
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/ScaleAssignment"
+          }
         }
       }
     }

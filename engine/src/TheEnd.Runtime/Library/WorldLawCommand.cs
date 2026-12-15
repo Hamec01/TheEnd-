@@ -28,7 +28,7 @@ public static class WorldLawCommand
 
     public static WorldLawPlan Plan(ProjectDocument project, ComposerPackLibrary library)
     {
-        var entries = library.Index().Entries.ToDictionary(e => e.Id, StringComparer.Ordinal);
+        var entries = library.Index().Entries.ToDictionary(e => e.Id, e => ChibiScale.Sized(e, project), StringComparer.Ordinal);
         LibraryEntry? EntryFor(WorldPlacement placement, PrefabComponents components)
         {
             var assetId = components.Graphics?.AssetId ?? placement.AssetId;
