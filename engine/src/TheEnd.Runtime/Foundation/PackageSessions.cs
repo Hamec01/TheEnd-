@@ -221,7 +221,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
                 PackageHash = package.Hash, RulesVersion = GameVersions.Rules, WorldTick = 0,
                 RngState = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)), Paused = false, ReceiptIds = [] };
             sessions.Add(state.Id, state);
-            worlds[state.Id] = new GameWorld(package.Project, Seed(state), GroundMapOf(package));
+            worlds[state.Id] = new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package));
             return new() { Session = WithWorld(state), Package = package };
         }
     }
@@ -314,14 +314,15 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             var package = LoadPackage(expectedPackageId);
             if (state.Id != saveId || state.PackageId != package.Id || state.PackageHash != package.Hash || state.RulesVersion != package.RulesVersion)
                 throw new InvalidDataException("Сохранение относится к другому пакету или версии правил.");
-            var world = state.World is null ? new GameWorld(package.Project, Seed(state), GroundMapOf(package)) : GameWorld.Restore(package.Project, state.World, state.WorldTick, Seed(state), GroundMapOf(package));
+            var world = state.World is null ? new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package)) : GameWorld.Restore(package.Project, state.World, state.WorldTick, Seed(state), GroundMapOf(package), CoverMapOf(package));
             sessions[state.Id] = ContractJson.Copy(state) with { World = null };
             worlds[state.Id] = world;
             return new() { Session = WithWorld(sessions[state.Id]), Package = package };
         }
     }
-    private TheEnd.Runtime.Library.GroundMap? GroundMapOf(ContentPackage package) => package.Project.Spaces[0].GroundMapAssetId is { } id
-        ? TheEnd.Runtime.Library.GroundMap.Load(AssetPath(package.Id, package.Project.Assets.Single(a => a.Id == id))) : null;
+    private TheEnd.Runtime.Library.GroundMap? GroundMapOf(ContentPackage package) => MapOf(package, package.Project.Spaces[0].GroundMapAssetId);
+    private TheEnd.Runtime.Library.GroundMap? CoverMapOf(ContentPackage package) => MapOf(package, package.Project.Spaces[0].CoverMapAssetId);
+    private TheEnd.Runtime.Library.GroundMap? MapOf(ContentPackage package, string? id) => id is null ? null : TheEnd.Runtime.Library.GroundMap.Load(AssetPath(package.Id, package.Project.Assets.Single(a => a.Id == id)));
     private static ulong Seed(GameSave state) => Convert.ToUInt64(state.RngState, 16);
     /// <summary>Continues a save on another package of the same project in a new session. The save file stays untouched;
     /// a save that refers to removed content is refused with the reason (ADR-006).</summary>
@@ -335,7 +336,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             if (source.Project.Id != target.Project.Id) throw new InvalidDataException("Сохранение относится к другому проекту.");
             if (state.RulesVersion != target.RulesVersion || state.SchemaVersion != target.SchemaVersion)
                 throw new InvalidDataException($"Нет переноса сохранения с версии правил {state.RulesVersion} на {target.RulesVersion}.");
-            var world = state.World is null ? new GameWorld(target.Project, Seed(state), GroundMapOf(target)) : GameWorld.Restore(target.Project, state.World, state.WorldTick, Seed(state), GroundMapOf(target));
+            var world = state.World is null ? new GameWorld(target.Project, Seed(state), GroundMapOf(target), CoverMapOf(target)) : GameWorld.Restore(target.Project, state.World, state.WorldTick, Seed(state), GroundMapOf(target), CoverMapOf(target));
             var id = "session-" + Guid.NewGuid().ToString("N");
             sessions[id] = ContractJson.Copy(state) with { Id = id, PackageId = target.Id, PackageHash = target.Hash, World = null };
             worlds[id] = world;

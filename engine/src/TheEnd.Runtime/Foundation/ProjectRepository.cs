@@ -294,7 +294,7 @@ public sealed class ProjectRepository(string root)
                         {
                             "terrain.paint" => PaintTerrain(next, op),
                             "world.ground" => next with { Spaces = [next.Spaces[0] with { Ground = op.Ground }] },
-                            "world.groundMap" => AttachGroundMap(next, op.AssetId),
+                            "world.groundMap" => AttachMap(next, op.AssetId, false), "world.coverMap" => AttachMap(next, op.AssetId, true),
                             "terrain.remove" => RemoveTerrain(next, op),
                             "prefab.upsert" => UpsertPrefab(next, op),
                             "prefab.remove" => RemovePrefab(next, op),
@@ -365,7 +365,7 @@ public sealed class ProjectRepository(string root)
         ["object.place"] = ["placement"], ["object.transform"] = ["placement"], ["object.remove"] = ["placementId"],
         ["terrain.paint"] = ["terrainStroke"], ["terrain.remove"] = ["terrainStrokeId"],
         ["prefab.upsert"] = ["prefab"], ["prefab.remove"] = ["prefabId"],
-        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"], ["world.groundMap"] = ["assetId"],
+        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"], ["world.groundMap"] = ["assetId"], ["world.coverMap"] = ["assetId"],
         ["item.upsert"] = ["item"], ["character.upsert"] = ["character"], ["arena.upsert"] = ["arena"], ["quest.upsert"] = ["quest"],
         ["item.remove"] = ["definitionId"], ["character.remove"] = ["definitionId"], ["arena.remove"] = ["definitionId"], ["quest.remove"] = ["definitionId"],
         ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
@@ -391,7 +391,7 @@ public sealed class ProjectRepository(string root)
             ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
-        // gameplay.set with null clears the settings; world.reference and world.groundMap with null detach the picture; world.ground with null leaves the map bare.
+        // gameplay.set with null clears the settings; world.reference, world.groundMap and world.coverMap with null detach the picture; world.ground with null leaves the map bare.
         foreach (var name in allowed)
             if (name is not ("gameplay" or "assetId" or "ground") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
     }
@@ -519,15 +519,16 @@ public sealed class ProjectRepository(string root)
         var asset = Staged(p, id);
         return p with { Assets = p.Assets.Any(a => a.Id == asset.Id) ? p.Assets : [.. p.Assets, asset], Spaces = [p.Spaces[0] with { ReferenceAssetId = id }] };
     }
-    private ProjectDocument AttachGroundMap(ProjectDocument p, string? id)
+    /// <summary>Puts the drawn map of the ground, or of the forests and mountains, under the world.</summary>
+    private ProjectDocument AttachMap(ProjectDocument p, string? id, bool covers)
     {
         // The file of a map that is taken away stays on disk: Undo brings the map back.
-        var old = p.Spaces[0].GroundMapAssetId; var assets = p.Assets.Where(a => a.Id != old || a.Id == id).ToList();
-        if (id is null) return p with { Assets = assets, Spaces = [p.Spaces[0] with { GroundMapAssetId = null }] };
+        var space = p.Spaces[0]; var old = covers ? space.CoverMapAssetId : space.GroundMapAssetId; space = covers ? space with { CoverMapAssetId = id } : space with { GroundMapAssetId = id }; var assets = p.Assets.Where(a => a.Id != old || a.Id == id).ToList();
+        if (id is null) return p with { Assets = assets, Spaces = [space] };
         var asset = Staged(p, id);
-        if (asset.MediaType != TheEnd.Runtime.Library.GroundMap.MediaType) throw new InvalidDataException("Это не карта земли.");
+        if (asset.MediaType != TheEnd.Runtime.Library.GroundMap.MediaType || !asset.Id.StartsWith(covers ? "cover-" : "ground-", StringComparison.Ordinal)) throw new InvalidDataException(covers ? "Это не карта лесов и гор." : "Это не карта земли.");
         if (!assets.Any(a => a.Id == id)) assets.Add(asset);
-        return p with { Assets = assets, Spaces = [p.Spaces[0] with { GroundMapAssetId = id }] };
+        return p with { Assets = assets, Spaces = [space] };
     }
     private AssetRef Staged(ProjectDocument p, string id)
     {
@@ -543,6 +544,14 @@ public sealed class ProjectRepository(string root)
     {
         lock (gate) { _ = Load(projectId); return Stage(projectId, map.ToFile(), "ground", TheEnd.Runtime.Library.GroundMap.Extension, TheEnd.Runtime.Library.GroundMap.MediaType); }
     }
+    /// <summary>Stages a drawn map of forests and mountains; world.coverMap puts it over the ground.</summary>
+    public AssetRef ImportCoverMap(string projectId, TheEnd.Runtime.Library.GroundMap map)
+    {
+        if (map.Materials.Any(m => !m.IsCover)) throw new InvalidDataException("Это не карта лесов и гор.");
+        lock (gate) { _ = Load(projectId); return Stage(projectId, map.ToFile(), "cover", TheEnd.Runtime.Library.GroundMap.Extension, TheEnd.Runtime.Library.GroundMap.MediaType); }
+    }
+    public TheEnd.Runtime.Library.GroundMap? CoverMapOf(ProjectDocument project) => project.Spaces[0].CoverMapAssetId is { } id
+        ? TheEnd.Runtime.Library.GroundMap.Load(Path.Combine(DirectoryFor(project.Id), project.Assets.Single(a => a.Id == id).Uri)) : null;
     /// <summary>The drawn map of the land under this project, or null.</summary>
     public TheEnd.Runtime.Library.GroundMap? GroundMapOf(ProjectDocument project) => project.Spaces[0].GroundMapAssetId is { } id
         ? TheEnd.Runtime.Library.GroundMap.Load(Path.Combine(DirectoryFor(project.Id), project.Assets.Single(a => a.Id == id).Uri)) : null;
@@ -722,6 +731,7 @@ public sealed class ProjectRepository(string root)
         if (p.Chunks[0].SpaceId != p.Spaces[0].Id) throw new InvalidDataException("chunk.spaceId: отсутствует пространство.");
         if (p.Spaces[0].ReferenceAssetId is { } id && !p.Assets.Any(a => a.Id == id)) throw new InvalidDataException("spaces[0].referenceAssetId: отсутствует ассет.");
         if (p.Spaces[0].GroundMapAssetId is { } land && !p.Assets.Any(a => a.Id == land && a.MediaType == TheEnd.Runtime.Library.GroundMap.MediaType)) throw new InvalidDataException("spaces[0].groundMapAssetId: отсутствует карта земли.");
+        if (p.Spaces[0].CoverMapAssetId is { } cover && !p.Assets.Any(a => a.Id == cover && a.MediaType == TheEnd.Runtime.Library.GroundMap.MediaType)) throw new InvalidDataException("spaces[0].coverMapAssetId: отсутствует карта лесов и гор.");
         foreach (var a in p.Assets)
             if (a.Uri != "assets/" + a.Sha256 + AssetExtension(a.MediaType)) throw new InvalidDataException("Недопустимый путь ассета.");
         if (p.Assets.Select(a => a.Id).Distinct().Count() != p.Assets.Count || p.Placements.Select(o => o.Id).Distinct().Count() != p.Placements.Count || p.TerrainStrokes.Select(o => o.Id).Distinct().Count() != p.TerrainStrokes.Count || p.Prefabs.Select(o => o.Id).Distinct().Count() != p.Prefabs.Count) throw new InvalidDataException("Повтор ID.");

@@ -26,12 +26,12 @@ public sealed class GroundMap
         packed = file ?? Pack(); MarkPlain();
     }
 
-    /// <summary>Reads a picture (RGBA, row by row) where each colour stands for the ground with the nearest map colour (<see cref="TerrainMaterial.Base"/>).</summary>
-    public static GroundMap FromColors(int width, int height, byte[] rgba)
+    /// <summary>Reads a picture (RGBA, row by row) where each colour stands for the ground (or the forest and mountains, when <paramref name="covers"/>) with the nearest map colour (<see cref="TerrainMaterial.Base"/>).</summary>
+    public static GroundMap FromColors(int width, int height, byte[] rgba, bool covers = false)
     {
         CheckSize(width, height);
         if (rgba.Length != width * height * 4) throw new InvalidDataException("Карта земли: размер картинки не совпадает.");
-        var all = TerrainMaterials.All.Where(m => m.Kind == "paint").ToList(); var used = new Dictionary<TerrainMaterial, byte>(); var known = new Dictionary<int, byte>();
+        var all = TerrainMaterials.All.Where(m => covers ? m.IsCover : m.Kind == "paint").ToList(); var used = new Dictionary<TerrainMaterial, byte>(); var known = new Dictionary<int, byte>();
         var numbers = new byte[width * height];
         for (var i = 0; i < numbers.Length; i++)
         {
@@ -77,7 +77,7 @@ public sealed class GroundMap
             for (int i = 0, count = reader.ReadByte(); i < count; i++)
             {
                 var id = reader.ReadString();
-                materials.Add(TerrainMaterials.Find(id) is { Kind: "paint" } found ? found : throw new InvalidDataException("Карта земли: неизвестная земля " + id));
+                materials.Add(TerrainMaterials.Find(id) is { } found && (found.Kind == "paint" || found.IsCover) ? found : throw new InvalidDataException("Карта земли: неизвестная земля " + id));
             }
             var numbers = new byte[width * height];
             using var deflate = new DeflateStream(stream, CompressionMode.Decompress); deflate.ReadExactly(numbers);
@@ -155,6 +155,13 @@ public sealed class GroundLayer(GroundMap map, double width, double depth)
 
     /// <summary>The ground under a point of the world.</summary>
     public TerrainMaterial At(double x, double z) => map.Materials[Look(x, z).Ground];
+    /// <summary>Adds every material that may lie in a rectangle of the world.</summary>
+    internal void Collect(double x0, double z0, double x1, double z1, HashSet<string> found)
+    {
+        Span<bool> seen = stackalloc bool[map.Materials.Count]; seen.Clear();
+        for (int y = (int)(z0 / cellZ) - 2, bottom = (int)(z1 / cellZ) + 2; y <= bottom; y++) for (int x = (int)(x0 / cellX) - 2, right = (int)(x1 / cellX) + 2; x <= right; x++) seen[GroundMap.NumberOf(map.At(x, y))] = true;
+        for (var i = 0; i < seen.Length; i++) if (seen[i]) found.Add(map.Materials[i].Id);
+    }
 
     internal Spot Look(double x, double z)
     {

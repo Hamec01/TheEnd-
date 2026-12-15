@@ -216,7 +216,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
         CompositionTarget.Rendering -= Render;
-        ClearTerrain(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        ClearTerrain(); ClearCovers(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
 
@@ -316,7 +316,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 DrawTerrain(true, Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
                 if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
                 DrawSprites(ground);
-                DrawSprites(drawList.Sprites.Where(s => s.Layer >= 0));
+                DrawSpritesAndCovers(Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
                 DrawSnapGrid(rect.Right, rect.Bottom);
                 DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));

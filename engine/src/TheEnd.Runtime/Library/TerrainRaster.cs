@@ -245,6 +245,25 @@ public static class TerrainRaster
         double wide = radius * .5, narrow = radius * .14;
         return reach * (1.4 * (WorldNoise(x / wide + 17, z / wide) - .5) + .6 * (WorldNoise(x / narrow, z / narrow + 31) - .5));
     }
+    /// <summary>Whether a stroke may touch a rectangle.</summary>
+    internal static bool Reaches(TerrainStroke stroke, double x0, double z0, double x1, double z1)
+    {
+        if (stroke.Points.Count == 0) return false;
+        var box = Bounds.GetValue(stroke, Measure); var reach = stroke.Radius + CoastReach(stroke.Radius);
+        return box.MaxX + reach >= x0 && box.MinX - reach <= x1 && box.MaxZ + reach >= z0 && box.MinZ - reach <= z1;
+    }
+    /// <summary>Whether a stroke covers a point: the rule the game uses, with the wandering edge of a big brush.</summary>
+    internal static bool Under(TerrainStroke stroke, double x, double z)
+    {
+        if (!Reaches(stroke, x, z, x, z)) return false;
+        var reach = stroke.Radius + Coast(stroke.Radius, x, z); reach *= reach; var points = stroke.Points;
+        for (var p = 0; p < Math.Max(1, points.Count - 1); p++)
+        {
+            var from = points[p]; var to = p + 1 < points.Count ? points[p + 1] : from; double dx = to.X - from.X, dz = to.Z - from.Z, length = dx * dx + dz * dz, px = x - from.X, pz = z - from.Z;
+            var t = length > 0 ? Math.Clamp((px * dx + pz * dz) / length, 0, 1) : 0; px -= dx * t; pz -= dz * t; if (px * px + pz * pz <= reach) return true;
+        }
+        return false;
+    }
     /// <summary>The most <see cref="Coast"/> can move the edge of this brush.</summary>
     public static double CoastReach(double radius) => Math.Max(0, (radius - 30) * .25);
     private static double Jitter(double radius) => Math.Min(.55, radius * .3);
@@ -262,7 +281,7 @@ public static class TerrainRaster
         foreach (var stroke in Touching(strokes, x0, z0, size, pixels))
         {
             var material = TerrainMaterials.Find(stroke.Material);
-            if (material is null || material.Kind == "mask") continue;
+            if (material is null || material.Kind == "mask" || material.IsCover) continue;
             var texture = material.Kind == "paint" ? textureOf(material.Id) : null;
             if (material.Kind == "paint" && texture is null) continue;
             var jitter = Jitter(stroke.Radius); var coast = CoastReach(stroke.Radius); var reach = stroke.Radius + coast + jitter + soft;

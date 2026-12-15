@@ -62,6 +62,7 @@ public sealed class EditorShell : Window
         Background = Ui.Background; Foreground = Ui.Text; WindowState = WindowState.Maximized;
         Viewport = new NativeViewport(webRoot, report, stills);
         Viewport.SetTerrainLibrary(session.Library.Root); // ground tiles of the terrain pack, decoded off the window thread
+        Viewport.SetCoverLibrary(session.Library);
         InspectorPanel.LawLookup = LawEntry;
 
         var scene = new ScenePanel(session); Scene = scene;
@@ -625,7 +626,7 @@ public sealed class EditorShell : Window
     private void RefreshMap()
     {
         if (session.Project is not { } p) return;
-        try { var view = SceneStructure.View(p); Viewport.SetDrawList(SceneStructure.Apply(TheEnd.Runtime.Library.WorldLawCommand.LayGround(session.Repository.BuildPresentation(p.Id, 0), p, session.Library), view), session.Repository.DirectoryFor(p.Id), view.Hidden); Title = $"THE END · {p.Name} · r{p.Revision}"; }
+        try { var view = SceneStructure.View(p); Viewport.SetClearings(TheEnd.Runtime.Library.CoverField.Clearings(p)); Viewport.SetDrawList(SceneStructure.Apply(TheEnd.Runtime.Library.WorldLawCommand.LayGround(session.Repository.BuildPresentation(p.Id, 0), p, session.Library), view), session.Repository.DirectoryFor(p.Id), view.Hidden); Title = $"THE END · {p.Name} · r{p.Revision}"; }
         catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Карта не построена: " + e.Message; }
         if (contentWeb?.CoreWebView2 is { } web) web.PostWebMessageAsJson(ContractJson.Write(new { type = "project.changed", projectId = p.Id, revision = p.Revision }));
     }

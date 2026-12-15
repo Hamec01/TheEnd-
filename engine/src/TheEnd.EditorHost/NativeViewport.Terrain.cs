@@ -83,24 +83,12 @@ public sealed partial class NativeViewport
             Keep(ready.Square, ready.Key, texture, ready.Pictures.Sum(p => p.Length));
         }
         if (drawList is null || terrainTextures is not { } textures) return;
-        if (drawList.GroundMapUri is { } uri)
-        {
-            var file = Path.Combine(projectDirectory!, uri);
-            if (groundMap?.File != file)
-            {
-                groundMap = (file, null);
-                _ = Task.Run(() =>
-                {
-                    GroundMap? loaded = null;
-                    try { loaded = GroundMap.Load(file); } catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { }
-                    Dispatcher.BeginInvoke(() => { if (loaded is not null && groundMap?.File == file) { groundMap = (file, loaded); terrainLook++; terrainDirty = true; renderDirty = true; } });
-                });
-            }
-        }
-        else groundMap = null;
-        if (terrainDirty) { terrainDirty = false; terrainKeys.Clear(); terrainWhole = TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth); }
+        LoadMap(drawList.GroundMapUri, () => groundMap, map => groundMap = map); LoadMap(drawList.CoverMapUri, () => coverMap, map => coverMap = map);
+        if (terrainDirty) { terrainDirty = false; terrainKeys.Clear(); terrainWhole = TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth); coversStale = true; }
         var ground = drawList.Ground is { } groundId ? TerrainMaterials.Find(groundId) : null; var land = groundMap?.Map?.Over(drawList.Width, drawList.Depth);
         var under = land is null ? drawList.Ground : $"{drawList.Ground}|{drawList.GroundMapUri}|{drawList.Width}|{drawList.Depth}";
+        if (coversStale) { coversStale = false; RefreshCovers(land, ground); }
+        var field = covers is { Empty: false } ? covers : null;
         foreach (var square in seen) Bake(square);
         var whole = Squares(terrainWhole, 0, 0, drawList.Width, drawList.Depth);
         foreach (var square in whole) Bake(square);
@@ -125,12 +113,20 @@ public sealed partial class NativeViewport
             if (!terrainKeys.TryGetValue(square, out var want))
             {
                 var touching = TerrainRaster.Touching(drawList!.TerrainStrokes, left, top, meters);
-                terrainKeys[square] = want = (TerrainRaster.Key(touching, terrainLook, under), touching);
+                var key = TerrainRaster.Key(touching, terrainLook, under);
+                // A tree reaches over the edge of its square: what is painted or built beside it matters too.
+                if (field is not null && square.Detail <= CoverRaster.Finest)
+                {
+                    var more = CoverRaster.Reach(square.Detail);
+                    key += TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - more, top - more, meters + more * 2), field.ClearingsKey(left - more, top - more, left + meters + more, top + meters + more), drawList.CoverMapUri);
+                }
+                terrainKeys[square] = want = (key, touching);
             }
             if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
-            if (ground is null && land is null && !want.Strokes.Any(s => TerrainMaterials.Find(s.Material)?.Kind == "paint")) { Keep(square, want.Key, null, 0); return; }
+            if (ground is null && land is null && field is null && !want.Strokes.Any(s => TerrainMaterials.Find(s.Material)?.Kind == "paint")) { Keep(square, want.Key, null, 0); return; }
             // The rest waits: every finished picture asks for a new frame, and the frame queues the next ones.
             if (terrainBaking.Count >= BakesAtOnce || !terrainBaking.Add((square, want.Key))) return;
+            var pictureOf = coverPictures;
             var smaller = square.Detail == terrainWhole; // the whole map is also drawn shrunk: smaller copies, so it does not sparkle
             _ = Task.Run(() =>
             {
@@ -139,6 +135,8 @@ public sealed partial class NativeViewport
                 {
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
                     var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land);
+                    if (field is not null && square.Detail <= CoverRaster.Finest)
+                        CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));
                     alpha = !TextureBlocks.Opaque(picture); var packed = new List<byte[]> { TextureBlocks.Pack(picture, TerrainRaster.ChunkPixels, alpha) };
                     if (smaller) for (var size = TerrainRaster.ChunkPixels; size > 1; size /= 2) { picture = TerrainRaster.Half(picture, size); packed.Add(TextureBlocks.Pack(picture, size / 2, alpha)); }
                     pictures = packed;
@@ -146,6 +144,21 @@ public sealed partial class NativeViewport
                 finally { thread.Priority = usual; terrainReady.Enqueue((square, want.Key, alpha, pictures)); }
             });
         }
+    }
+
+    private bool coversStale;
+    /// <summary>Keeps one drawn map (of the land, of the forests) in step with the draw list, reading it off the window thread.</summary>
+    private void LoadMap(string? uri, Func<(string File, GroundMap? Map)?> now, Action<(string File, GroundMap? Map)?> set)
+    {
+        if (uri is null) { set(null); return; }
+        var file = Path.Combine(projectDirectory!, uri); if (now()?.File == file) return;
+        set((file, null));
+        _ = Task.Run(() =>
+        {
+            GroundMap? loaded = null;
+            try { loaded = GroundMap.Load(file); } catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { }
+            Dispatcher.BeginInvoke(() => { if (loaded is not null && now()?.File == file) { set((file, loaded)); terrainLook++; terrainDirty = true; renderDirty = true; } });
+        });
     }
 
     /// <summary>The squares of one detail that a rectangle of the map touches.</summary>

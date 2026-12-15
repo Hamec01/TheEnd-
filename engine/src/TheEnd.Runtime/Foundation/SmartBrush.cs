@@ -139,7 +139,7 @@ public static class SmartBrush
     {
         for (var i = project.TerrainStrokes.Count - 1; i >= 0; i--)
         {
-            var stroke = project.TerrainStrokes[i];
+            var stroke = project.TerrainStrokes[i]; if (TheEnd.Runtime.Library.TerrainMaterials.Find(stroke.Material)?.IsCover == true) continue;
             for (var p = 0; p < stroke.Points.Count; p++)
             {
                 var (ax, az) = (stroke.Points[p].X, stroke.Points[p].Z);

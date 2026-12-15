@@ -4,12 +4,17 @@ namespace TheEnd.Runtime.Library;
 
 /// <summary>
 /// A ground the terrain brush paints. <see cref="Kind"/>: "paint" is drawn with its texture, "mask" (walkable, blocked,
-/// danger) only changes the rules and shows as a tint in the editor, "erase" cuts strokes below.
+/// danger) only changes the rules and shows as a tint in the editor, "erase" cuts strokes below,
+/// "forest" and "mountain" grow things over the ground (<see cref="TerrainCovers"/>), "cover_erase" clears those.
 /// <see cref="Tile"/> is the terrain pack tile the texture comes from; <see cref="Recipe"/> changes it so a ground the pack
 /// does not have (snow, mud, swamp, road) keeps the pack's painted style. The colours are the fallback without the pack.
 /// </summary>
 public sealed record TerrainMaterial(string Id, string Name, string Kind, string Passability, double? Speed, string? Tile, string? Recipe,
-    (byte R, byte G, byte B) Dark, (byte R, byte G, byte B) Base, (byte R, byte G, byte B) Light, double TileMeters = 4, bool Water = false, int? Danger = null);
+    (byte R, byte G, byte B) Dark, (byte R, byte G, byte B) Base, (byte R, byte G, byte B) Light, double TileMeters = 4, bool Water = false, int? Danger = null)
+{
+    /// <summary>A forest or mountain brush (or the one that clears them): it lies over the ground and does not change it.</summary>
+    public bool IsCover => Kind is "forest" or "mountain" or "cover_erase";
+}
 
 /// <summary>Every ground of the terrain brush, its rules (passability, speed) and where its look comes from. One source for the panel, the map and Play.</summary>
 public static class TerrainMaterials
@@ -37,6 +42,22 @@ public static class TerrainMaterials
         new("blocked", "Преграда", "mask", "blocked", null, null, null, (0, 0, 0), (140, 40, 40), (0, 0, 0)),
         new("danger", "Опасность", "mask", "danger", .9, null, null, (0, 0, 0), (210, 80, 30), (0, 0, 0), Danger: 5),
         new("erase", "Ластик", "erase", "automatic", null, null, null, (0, 0, 0), (47, 66, 59), (0, 0, 0)),
+        new("forest_leaf", "Лиственный лес", "forest", "automatic", null, null, null, (0, 0, 0), (46, 104, 40), (0, 0, 0)),
+        new("forest_pine", "Хвойный лес", "forest", "automatic", null, null, null, (0, 0, 0), (24, 72, 56), (0, 0, 0)),
+        new("forest_mixed", "Смешанный лес", "forest", "automatic", null, null, null, (0, 0, 0), (112, 112, 36), (0, 0, 0)),
+        new("forest_snow", "Заснеженный лес", "forest", "automatic", null, null, null, (0, 0, 0), (150, 184, 196), (0, 0, 0)),
+        new("forest_tundra", "Редкий мёртвый лес", "forest", "automatic", null, null, null, (0, 0, 0), (140, 132, 124), (0, 0, 0)),
+        new("forest_swamp", "Болотный лес", "forest", "automatic", null, null, null, (0, 0, 0), (52, 58, 30), (0, 0, 0)),
+        new("forest_oasis", "Лес оазиса", "forest", "automatic", null, null, null, (0, 0, 0), (70, 140, 96), (0, 0, 0)),
+        new("forest_bloom", "Цветущий сад", "forest", "automatic", null, null, null, (0, 0, 0), (224, 132, 168), (0, 0, 0)),
+        new("forest_dry", "Сухое редколесье", "forest", "automatic", null, null, null, (0, 0, 0), (176, 136, 60), (0, 0, 0)),
+        new("mount_snow", "Снежные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (196, 212, 232), (0, 0, 0)),
+        new("mount_rock", "Каменные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (112, 110, 108), (0, 0, 0)),
+        new("mount_green", "Зелёные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (112, 148, 88), (0, 0, 0)),
+        new("mount_sand", "Песчаные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (206, 140, 72), (0, 0, 0)),
+        new("mount_mesa", "Столовые горы", "mountain", "automatic", null, null, null, (0, 0, 0), (214, 104, 44), (0, 0, 0)),
+        new("mount_volcano", "Вулканические горы", "mountain", "automatic", null, null, null, (0, 0, 0), (96, 36, 30), (0, 0, 0)),
+        new("cover_erase", "Убрать лес и горы", "cover_erase", "automatic", null, null, null, (0, 0, 0), (255, 255, 255), (0, 0, 0)),
     ];
     private static readonly Dictionary<string, TerrainMaterial> byId = All.ToDictionary(m => m.Id, StringComparer.Ordinal);
 

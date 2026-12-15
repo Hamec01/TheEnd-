@@ -50,6 +50,28 @@ public sealed partial class GameWorld
     private readonly List<DynamicQuestTemplate> dynamicTemplates;
     private readonly Dictionary<string, (WorldPlacement Placement, PrefabComponents Components)> placements = new(StringComparer.Ordinal);
     private readonly ChunkGrid<Obstacle> obstacles;
+    private readonly CoverField covers;
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<(int X, int Z), Obstacle[]> coverObstacles = [];
+    /// <summary>What may stop somebody at a point: objects, and the trees and mountains of the painted forests, worked out where somebody walks.</summary>
+    private IEnumerable<Obstacle> ObstaclesNear(double x, double z, double radius)
+    {
+        foreach (var obstacle in obstacles.Near(x, z, radius)) yield return obstacle;
+        if (covers.Empty) yield break;
+        const double side = 16;
+        for (var cz = (int)Math.Floor((z - radius) / side); cz * side <= z + radius; cz++)
+            for (var cx = (int)Math.Floor((x - radius) / side); cx * side <= x + radius; cx++)
+            {
+                if (!coverObstacles.TryGetValue((cx, cz), out var near))
+                {
+                    if (coverObstacles.Count > 8192) coverObstacles.Clear();
+                    coverObstacles[(cx, cz)] = near = [.. covers.Items(cx * side - TerrainCovers.Wide, cz * side - 2, (cx + 1) * side + TerrainCovers.Wide, (cz + 1) * side + TerrainCovers.Wide)
+                        .Select(CoverObstacle).OfType<Obstacle>().Where(o => Math.Abs(o.X - (cx + .5) * side) <= side / 2 + Math.Max(o.Radius, o.HalfWidth) && Math.Abs(o.Z - (cz + .5) * side) <= side / 2 + (o.Shape == "circle" ? o.Radius : o.HalfDepth))];
+                }
+                foreach (var obstacle in near) yield return obstacle;
+            }
+    }
+    private static Obstacle? CoverObstacle(CoverItem item) => item.Footprint is not { } physics ? null
+        : new("cover", physics.Shape, item.X, item.Z - (physics.Shape == "circle" ? physics.Radius : physics.Depth / 2), physics.Radius, physics.Width / 2, physics.Depth / 2, 1, 0);
     private readonly ulong seed;
     private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
     /// <summary>What the whole map stands on where nothing is painted: the sea of a continent, the sand of a desert.</summary>
@@ -77,7 +99,7 @@ public sealed partial class GameWorld
     private double Width => project.Spaces[0].Width;
     private double Depth => project.Spaces[0].Depth;
 
-    public GameWorld(ProjectDocument project, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null)
+    public GameWorld(ProjectDocument project, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null)
     {
         groundLayer = groundMap?.Over(project.Spaces[0].Width, project.Spaces[0].Depth);
         this.project = project; this.seed = seed;
@@ -107,11 +129,13 @@ public sealed partial class GameWorld
         ground = project.Spaces[0].Ground is { } groundId ? TheEnd.Runtime.Library.TerrainMaterials.Find(groundId) : null;
         foreach (var stroke in project.TerrainStrokes)
         {
+            if (TheEnd.Runtime.Library.TerrainMaterials.Find(stroke.Material)?.IsCover == true) continue; // forests lie over the ground, they do not change it
             var reach = stroke.Radius + TheEnd.Runtime.Library.TerrainRaster.CoastReach(stroke.Radius);
             strokes.Add((stroke, stroke.Points.Min(p => p.X) - reach, stroke.Points.Min(p => p.Z) - reach, stroke.Points.Max(p => p.X) + reach, stroke.Points.Max(p => p.Z) + reach));
         }
         var spawn = project.Placements.FirstOrDefault(p => p.Kind == "spawn");
         (spawnX, spawnZ) = spawn is null ? (Width / 2, Depth / 2) : (spawn.X, spawn.Z);
+        covers = new(project.TerrainStrokes, groundLayer, ground, coverMap?.Over(Width, Depth), CoverField.Clearings(project), Width, Depth);
         AddActor(new Actor { Id = PlayerId, CharacterId = hero.Id, Team = "player", X = spawnX, Z = spawnZ, HomeX = spawnX, HomeZ = spawnZ, Hp = hero.MaxHp, MaxHp = hero.MaxHp });
         foreach (var (placement, components) in placements.Values)
         {
@@ -438,7 +462,7 @@ public sealed partial class GameWorld
             for (var i = 0; i < parts && !done; i++)
             {
                 effect.X += effect.DirX * travel / parts; effect.Z += effect.DirZ * travel / parts; effect.Traveled += travel / parts;
-                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || obstacles.Near(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0))) { done = true; break; }
+                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0))) { done = true; break; }
                 foreach (var target in actors.ToList())
                 {
                     if (target == owner || !target.Alive || !Hostile(owner, target) || effect.HitIds.Contains(target.Id) || Distance(effect.X, effect.Z, target.X, target.Z) > skill.Radius + ActorRadius) continue;
@@ -666,7 +690,7 @@ public sealed partial class GameWorld
         if (x < 0 || z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
         if (IsBlockedTerrain(x, z) && !ZoneOverridesWalkable(x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
-        foreach (var obstacle in obstacles.Near(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
+        foreach (var obstacle in ObstaclesNear(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
         return true;
     }
     private static bool Inside(Obstacle o, double x, double z, double inflate)
@@ -724,7 +748,7 @@ public sealed partial class GameWorld
         for (var i = 1; i < steps; i++)
         {
             double x = ax + (bx - ax) * i / steps, z = az + (bz - az) * i / steps;
-            foreach (var obstacle in obstacles.Near(x, z, 0)) if (Inside(obstacle, x, z, 0)) return false;
+            foreach (var obstacle in ObstaclesNear(x, z, 0)) if (Inside(obstacle, x, z, 0)) return false;
         }
         return true;
     }
@@ -783,9 +807,9 @@ public sealed partial class GameWorld
             CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
         }).ToList()
     };
-    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null)
+    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null)
     {
-        var world = new GameWorld(project, seed, groundMap);
+        var world = new GameWorld(project, seed, groundMap, coverMap);
         if (state.PlayerId != PlayerId || state.Actors.FirstOrDefault()?.Id != PlayerId) throw new InvalidDataException("Сохранение: нет героя.");
         if (state.Actors.Select(a => a.Id).Distinct().Count() != state.Actors.Count) throw new InvalidDataException("Сохранение: повтор ID персонажей.");
         foreach (var a in state.Actors)

@@ -248,7 +248,23 @@
             "snow",
             "mud",
             "shallow",
-            "deepwater"
+            "deepwater",
+            "forest_leaf",
+            "forest_pine",
+            "forest_mixed",
+            "forest_snow",
+            "forest_tundra",
+            "forest_swamp",
+            "forest_oasis",
+            "forest_bloom",
+            "forest_dry",
+            "mount_snow",
+            "mount_rock",
+            "mount_green",
+            "mount_sand",
+            "mount_mesa",
+            "mount_volcano",
+            "cover_erase"
           ]
         },
         "radius": {
@@ -674,6 +690,11 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200
+        },
+        "coverMapAssetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         }
       }
     },
@@ -1019,7 +1040,8 @@
             "variation.detach",
             "scale.set",
             "world.ground",
-            "world.groundMap"
+            "world.groundMap",
+            "world.coverMap"
           ]
         },
         "name": {
@@ -1788,6 +1810,11 @@
           ]
         },
         "groundMapUri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "coverMapUri": {
           "type": "string",
           "minLength": 1,
           "maxLength": 200

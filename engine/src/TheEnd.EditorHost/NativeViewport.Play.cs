@@ -117,11 +117,14 @@ public sealed partial class NativeViewport
                 if (sprite.Layer < 0 || sprite.Kind == "spawn" || actorPlacements.Contains(sprite.Id) || !Visible(sprite.X, sprite.Z, Math.Max(sprite.Width, sprite.Height))) continue;
                 playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height), i, false));
             }
+        var trees = VisibleCovers(camera, width, height); var seen = Seen(camera, width, height);
+        for (var i = 0; i < trees.Count; i++) playDrawables.Add((trees[i].Z, ~i, false));
         for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((world.Actors[i].Z, i, true));
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         foreach (var (_, index, isActor) in playDrawables)
             if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
+            else if (index < 0) DrawCover(trees[~index], seen, Hides(trees[~index], hero.X, hero.Z) ? .45f : 1);
             else { oneSprite[0] = drawList!.Sprites[index]; DrawSprites(oneSprite); }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         batch.End();
