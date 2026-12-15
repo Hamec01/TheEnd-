@@ -20,8 +20,10 @@ public interface ISpriteStills
 public sealed class ComposerPackLibrary(string root)
 {
     private readonly object gate = new();
-    private (DateTime Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources)? cached;
+    private ((DateTime Packs, DateTime Exports, DateTime Bundled) Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources)? cached;
     public string Root { get; } = Path.GetFullPath(root);
+    internal const string NatureBrushPack = "nature-brush-v2";
+    private static readonly string BundledNatureBrush = Path.Combine(AppContext.BaseDirectory, "asset-packs", NatureBrushPack);
     /// <summary>Exports from the Composer panel: in the packs folder unless THEEND_COMPOSER_EXPORTS puts them elsewhere (checks keep the author's packs untouched).</summary>
     public string ExportsFolder { get; } = Path.GetFullPath(Environment.GetEnvironmentVariable("THEEND_COMPOSER_EXPORTS") ?? Path.Combine(root, ComposerExports.PackFolder));
 
@@ -55,30 +57,31 @@ public sealed class ComposerPackLibrary(string root)
         lock (gate) return Load().Sources.TryGetValue(id, out var source) ? source : throw new KeyNotFoundException("Ассет библиотеки не найден: " + id);
     }
 
-    private (DateTime Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources) Load()
+    private ((DateTime Packs, DateTime Exports, DateTime Bundled) Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources) Load()
     {
-        var stamp = Directory.Exists(Root) ? Directory.GetFiles(Root, "manifest.json", SearchOption.AllDirectories)
+        var packsStamp = Directory.Exists(Root) ? Directory.GetFiles(Root, "manifest.json", SearchOption.AllDirectories)
             .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max() : DateTime.MinValue;
         var exportsManifest = Path.Combine(ExportsFolder, "manifest.json");
-        if (File.Exists(exportsManifest) && File.GetLastWriteTimeUtc(exportsManifest) > stamp) stamp = File.GetLastWriteTimeUtc(exportsManifest);
+        var bundledManifest = Path.Combine(BundledNatureBrush, "manifest.json");
+        var stamp = (packsStamp, File.GetLastWriteTimeUtc(exportsManifest), File.GetLastWriteTimeUtc(bundledManifest));
         if (cached is { } value && value.Stamp == stamp) return value;
         var sources = new List<LibrarySource>(); var diagnostics = new List<Diagnostic>();
         if (!Directory.Exists(Root))
             diagnostics.Add(new() { Code = "library.root_missing", Path = Root, Message = "Папка паков Asset Composer не найдена. Укажите THEEND_COMPOSER_PACKS." });
-        else
-            foreach (var (pack, reader) in Readers)
+        foreach (var (pack, reader) in Readers)
+        {
+            var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
+            if (pack == NatureBrushPack && File.Exists(bundledManifest)) dir = BundledNatureBrush;
+            var manifest = Path.Combine(dir, "manifest.json");
+            if (!File.Exists(manifest)) continue;
+            try
             {
-                var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
-                var manifest = Path.Combine(dir, "manifest.json");
-                if (!File.Exists(manifest)) continue;
-                try
-                {
-                    using var document = JsonDocument.Parse(File.ReadAllText(manifest));
-                    sources.AddRange(reader(dir, document.RootElement).Where(item => File.Exists(item.File)));
-                }
-                catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
-                { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack, Message = "Манифест пака не прочитан: " + error.Message }); }
+                using var document = JsonDocument.Parse(File.ReadAllText(manifest));
+                sources.AddRange(reader(dir, document.RootElement).Where(item => File.Exists(item.File)));
             }
+            catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
+            { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack, Message = "Манифест пака не прочитан: " + error.Message }); }
+        }
         void Motions(string motions, string pack, string set, string? prefix)
         {
             if (!Directory.Exists(motions)) return;
@@ -148,10 +151,8 @@ public sealed class ComposerPackLibrary(string root)
                 a.GetProperty("group").GetString() switch { "roads" => "surface", "buildings" or "shops" or "civic" => "building", _ => "environment" },
                 a.GetProperty("group").GetString()!, a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
                 a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
-        ("nature-expansion-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
-            Rect(dir, "nature-expansion-v1", a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, "environment",
-                a.GetProperty("group").GetString()!, a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
-                a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
+        ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
+        (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
         ("terrain-pack-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
         {
             var atlas = root.GetProperty("atlases").GetProperty(a.GetProperty("atlas").GetString()!);
@@ -203,6 +204,12 @@ public sealed class ComposerPackLibrary(string root)
                 b.Value.GetProperty("file").GetString()!, 0, 0, w, h, pivot[0].GetDouble() / w, pivot[1].GetDouble() / h, w / 16.0, w / 48.0);
         })),
     ];
+
+    private static IEnumerable<LibrarySource> ReadNature(string dir, JsonElement root, string pack) =>
+        root.GetProperty("assets").EnumerateArray().Select(a =>
+            Rect(dir, pack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, "environment",
+                a.GetProperty("group").GetString()!, a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
+                a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")));
 
     /// <summary>Clips Play uses for the "chibi-adult" motion set (runtime state → clip).</summary>
     public static readonly string[] ChibiMotions = ["idle", "walk", "run", "sword_attack", "slash_combo", "hit", "death", "rally_shout"];

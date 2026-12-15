@@ -3329,6 +3329,16 @@
             "$ref": "#/$defs/SpawnLedgerEntry"
           },
           "maxItems": 5000
+        },
+        "gatheredPlants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 20000
         }
       }
     },

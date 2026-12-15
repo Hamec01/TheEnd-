@@ -1,0 +1,1807 @@
+{
+  "schemaVersion": 1,
+  "id": "nature-brush-v2",
+  "name": "THE END · Природа для кистей",
+  "assets": [
+    {
+      "id": "nature_v2_oak_ancient",
+      "name": "Старый раскидистый дуб",
+      "group": "trees",
+      "file": "oak_ancient.png",
+      "imageWidth": 445,
+      "imageHeight": 328,
+      "sourceRect": [
+        4,
+        4,
+        437,
+        320
+      ],
+      "pivot": [
+        218.5,
+        320
+      ],
+      "composerHeight": 650,
+      "worldWidth": 8.877,
+      "coverHeight": 6.5,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "31364d7c62170aa6d0bff125dffb170bb2aa2debd4c85a2bb0fae921d4b1ee5b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_oak_young",
+      "name": "Молодой развилистый дуб",
+      "group": "trees",
+      "file": "oak_young.png",
+      "imageWidth": 298,
+      "imageHeight": 318,
+      "sourceRect": [
+        4,
+        4,
+        290,
+        310
+      ],
+      "pivot": [
+        145.0,
+        310
+      ],
+      "composerHeight": 410,
+      "worldWidth": 3.835,
+      "coverHeight": 4.1,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "deef900fca4687e94678866bcd903a6d450075a6f8f90ecc2646f17ce074317e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_chestnut_shaggy",
+      "name": "Каштан с ярусной кроной",
+      "group": "trees",
+      "file": "chestnut_shaggy.png",
+      "imageWidth": 417,
+      "imageHeight": 382,
+      "sourceRect": [
+        4,
+        4,
+        409,
+        374
+      ],
+      "pivot": [
+        204.5,
+        374
+      ],
+      "composerHeight": 590,
+      "worldWidth": 6.452,
+      "coverHeight": 5.9,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "f103aac7831dbf2c7dde3e4f4730b8ced7fec589eb895524a6a5c7ffc26d964f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_birch_forked",
+      "name": "Двухствольная берёза",
+      "group": "trees",
+      "file": "birch_forked.png",
+      "imageWidth": 306,
+      "imageHeight": 407,
+      "sourceRect": [
+        4,
+        4,
+        298,
+        399
+      ],
+      "pivot": [
+        149.0,
+        399
+      ],
+      "composerHeight": 620,
+      "worldWidth": 4.631,
+      "coverHeight": 6.2,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "bd09f37a920a1b00cf0fbe7ea122fde27abebae2aa10050ae974bc4ca3d13eaf",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_beech_twins",
+      "name": "Двухствольный бук",
+      "group": "trees",
+      "file": "beech_twins.png",
+      "imageWidth": 443,
+      "imageHeight": 403,
+      "sourceRect": [
+        4,
+        4,
+        435,
+        395
+      ],
+      "pivot": [
+        217.5,
+        395
+      ],
+      "composerHeight": 630,
+      "worldWidth": 6.938,
+      "coverHeight": 6.3,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "49e448cf2f6fcfccef9854d9e902569c84527dac4973a20069b28e1389d2010d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_maple_scarlet",
+      "name": "Алый клён",
+      "group": "trees",
+      "file": "maple_scarlet.png",
+      "imageWidth": 444,
+      "imageHeight": 340,
+      "sourceRect": [
+        4,
+        4,
+        436,
+        332
+      ],
+      "pivot": [
+        218.0,
+        332
+      ],
+      "composerHeight": 540,
+      "worldWidth": 7.092,
+      "coverHeight": 5.4,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "d2d652d36b7f503748dfc41779b812fc8a23c12378ee754fd9fa096bdd821e5b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_aspen_gold",
+      "name": "Золотая осина",
+      "group": "trees",
+      "file": "aspen_gold.png",
+      "imageWidth": 367,
+      "imageHeight": 412,
+      "sourceRect": [
+        4,
+        4,
+        359,
+        404
+      ],
+      "pivot": [
+        179.5,
+        404
+      ],
+      "composerHeight": 560,
+      "worldWidth": 4.976,
+      "coverHeight": 5.6,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "02d8ce399a0af36c2ef91f25ab8d03179c26971866e6ea0c14d802dfa9fca972",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_linden_round",
+      "name": "Круглокронная липа",
+      "group": "trees",
+      "file": "linden_round.png",
+      "imageWidth": 440,
+      "imageHeight": 397,
+      "sourceRect": [
+        4,
+        4,
+        432,
+        389
+      ],
+      "pivot": [
+        216.0,
+        389
+      ],
+      "composerHeight": 570,
+      "worldWidth": 6.33,
+      "coverHeight": 5.7,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "cdd2c45d33762359e946ad0d00540359d3618a56546128346e0f9a4e30fc3d44",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_pine_scots",
+      "name": "Высокая сосна",
+      "group": "trees",
+      "file": "pine_scots.png",
+      "imageWidth": 400,
+      "imageHeight": 410,
+      "sourceRect": [
+        4,
+        4,
+        392,
+        402
+      ],
+      "pivot": [
+        196.0,
+        402
+      ],
+      "composerHeight": 720,
+      "worldWidth": 7.021,
+      "coverHeight": 7.2,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "cb353493bdaf10bcb87f8721fe52c9043305ae7fb7bc53ea501973a8fb0cde57",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_pine_leaning",
+      "name": "Сосна на ветру",
+      "group": "trees",
+      "file": "pine_leaning.png",
+      "imageWidth": 371,
+      "imageHeight": 376,
+      "sourceRect": [
+        4,
+        4,
+        363,
+        368
+      ],
+      "pivot": [
+        181.5,
+        368
+      ],
+      "composerHeight": 560,
+      "worldWidth": 5.524,
+      "coverHeight": 5.6,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "0af0cb838fabd3f0333e01a8d09a02ef6f0d3aaf483794d419132b012c504a8c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_spruce_blue",
+      "name": "Голубая ель",
+      "group": "trees",
+      "file": "spruce_blue.png",
+      "imageWidth": 344,
+      "imageHeight": 410,
+      "sourceRect": [
+        4,
+        4,
+        336,
+        402
+      ],
+      "pivot": [
+        168.0,
+        402
+      ],
+      "composerHeight": 640,
+      "worldWidth": 5.349,
+      "coverHeight": 6.4,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "24e62121a1e50081912f66cc89fc2ee8991c575e40a375078d43c70ded0e6f44",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_fir_silver",
+      "name": "Серебристая пихта",
+      "group": "trees",
+      "file": "fir_silver.png",
+      "imageWidth": 264,
+      "imageHeight": 410,
+      "sourceRect": [
+        4,
+        4,
+        256,
+        402
+      ],
+      "pivot": [
+        128.0,
+        402
+      ],
+      "composerHeight": 710,
+      "worldWidth": 4.521,
+      "coverHeight": 7.1,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "91347b9a7a381381b83fa4a7e55333154f36e21a4a9dc64cd58fca4c1b6e2fcc",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_tamarack",
+      "name": "Редкокронная лиственница",
+      "group": "trees",
+      "file": "tamarack.png",
+      "imageWidth": 375,
+      "imageHeight": 417,
+      "sourceRect": [
+        4,
+        4,
+        367,
+        409
+      ],
+      "pivot": [
+        183.5,
+        409
+      ],
+      "composerHeight": 570,
+      "worldWidth": 5.115,
+      "coverHeight": 5.7,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "48ad15f0dd9c7e39b18445d6df56aa7ba37efd3d433a874462afd5f333f1f962",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_larch_gold",
+      "name": "Золотая лиственница",
+      "group": "trees",
+      "file": "larch_gold.png",
+      "imageWidth": 381,
+      "imageHeight": 416,
+      "sourceRect": [
+        4,
+        4,
+        373,
+        408
+      ],
+      "pivot": [
+        186.5,
+        408
+      ],
+      "composerHeight": 620,
+      "worldWidth": 5.668,
+      "coverHeight": 6.2,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "0d3be9a3b62edd8c2ca4fa5b3bfb9432222ec7ff8acaf3f19c54cbdb6c1b4afc",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_cedar_atlas",
+      "name": "Кедр с широкой кроной",
+      "group": "trees",
+      "file": "cedar_atlas.png",
+      "imageWidth": 449,
+      "imageHeight": 397,
+      "sourceRect": [
+        4,
+        4,
+        441,
+        389
+      ],
+      "pivot": [
+        220.5,
+        389
+      ],
+      "composerHeight": 620,
+      "worldWidth": 7.029,
+      "coverHeight": 6.2,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "334b1845af98ff208d2616e4b3ccc5d45012d50283034e8313d9f65d2fc91895",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_cypress_spire",
+      "name": "Высокий кипарис",
+      "group": "trees",
+      "file": "cypress_spire.png",
+      "imageWidth": 151,
+      "imageHeight": 424,
+      "sourceRect": [
+        4,
+        4,
+        143,
+        416
+      ],
+      "pivot": [
+        71.5,
+        416
+      ],
+      "composerHeight": 690,
+      "worldWidth": 2.372,
+      "coverHeight": 6.9,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "49617da5b5eb08436ac7f83474a0e629b9f07c3ccd6e13c09259a6264f852025",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_spruce_snow_heavy",
+      "name": "Ель под снегом",
+      "group": "trees",
+      "file": "spruce_snow_heavy.png",
+      "imageWidth": 329,
+      "imageHeight": 324,
+      "sourceRect": [
+        4,
+        4,
+        321,
+        316
+      ],
+      "pivot": [
+        160.5,
+        316
+      ],
+      "composerHeight": 520,
+      "worldWidth": 5.282,
+      "coverHeight": 5.2,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "5a323505d4d47402d3131b0ef4a1c8d9489639dbb9b44d23a47d858e0ef87d0c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_fir_snow",
+      "name": "Высокая заснеженная пихта",
+      "group": "trees",
+      "file": "fir_snow.png",
+      "imageWidth": 211,
+      "imageHeight": 402,
+      "sourceRect": [
+        4,
+        4,
+        203,
+        394
+      ],
+      "pivot": [
+        101.5,
+        394
+      ],
+      "composerHeight": 680,
+      "worldWidth": 3.504,
+      "coverHeight": 6.8,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "2efac52ae5b69e246a565bcadcd1bf98eb05e8b8251a609f257945aded6cf7eb",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_birch_tundra",
+      "name": "Инеистая карликовая берёза",
+      "group": "trees",
+      "file": "birch_tundra.png",
+      "imageWidth": 416,
+      "imageHeight": 313,
+      "sourceRect": [
+        4,
+        4,
+        408,
+        305
+      ],
+      "pivot": [
+        204.0,
+        305
+      ],
+      "composerHeight": 290,
+      "worldWidth": 3.879,
+      "coverHeight": 2.9,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "6e73e01f38191ecac42b3ce27a1da6dda60c16e0ea35ccbbaed374074f8034e9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_pine_snow",
+      "name": "Кривая сосна под снегом",
+      "group": "trees",
+      "file": "pine_snow.png",
+      "imageWidth": 419,
+      "imageHeight": 387,
+      "sourceRect": [
+        4,
+        4,
+        411,
+        379
+      ],
+      "pivot": [
+        205.5,
+        379
+      ],
+      "composerHeight": 470,
+      "worldWidth": 5.097,
+      "coverHeight": 4.7,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "306770b5acc07e6983172668f71a8c943d2fcd8a09d1ee6f601c1786d43439aa",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_alder_swamp",
+      "name": "Болотная ольха",
+      "group": "trees",
+      "file": "alder_swamp.png",
+      "imageWidth": 389,
+      "imageHeight": 402,
+      "sourceRect": [
+        4,
+        4,
+        381,
+        394
+      ],
+      "pivot": [
+        190.5,
+        394
+      ],
+      "composerHeight": 530,
+      "worldWidth": 5.125,
+      "coverHeight": 5.3,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "a78fcc5aac1875ec7bcd17d36a030d958f76441b4030e5ff80fea398c9e10701",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_willow_leaning",
+      "name": "Наклонённая плакучая ива",
+      "group": "trees",
+      "file": "willow_leaning.png",
+      "imageWidth": 420,
+      "imageHeight": 416,
+      "sourceRect": [
+        4,
+        4,
+        412,
+        408
+      ],
+      "pivot": [
+        206.0,
+        408
+      ],
+      "composerHeight": 570,
+      "worldWidth": 5.756,
+      "coverHeight": 5.7,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "c271ebabc5b961cbc5dd9823523db636d0ad75b4c112364cfcc813c1b65e3dbd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_snag_swamp",
+      "name": "Сухостой с открытыми корнями",
+      "group": "trees",
+      "file": "snag_swamp.png",
+      "imageWidth": 374,
+      "imageHeight": 404,
+      "sourceRect": [
+        4,
+        4,
+        366,
+        396
+      ],
+      "pivot": [
+        183.0,
+        396
+      ],
+      "composerHeight": 440,
+      "worldWidth": 4.067,
+      "coverHeight": 4.4,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "c5be7c9d2407d55135925ca8205b610d304e75835c193f9752a174ac8ae54db0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_poplar_twins",
+      "name": "Двухствольный тополь",
+      "group": "trees",
+      "file": "poplar_twins.png",
+      "imageWidth": 219,
+      "imageHeight": 413,
+      "sourceRect": [
+        4,
+        4,
+        211,
+        405
+      ],
+      "pivot": [
+        105.5,
+        405
+      ],
+      "composerHeight": 720,
+      "worldWidth": 3.751,
+      "coverHeight": 7.2,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "6f9c23b97eeca5846be142c29d227e1dd3ee383ce413c9f0368a25542f690851",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_cherry_pink",
+      "name": "Розовая цветущая вишня",
+      "group": "trees",
+      "file": "cherry_pink.png",
+      "imageWidth": 428,
+      "imageHeight": 395,
+      "sourceRect": [
+        4,
+        4,
+        420,
+        387
+      ],
+      "pivot": [
+        210.0,
+        387
+      ],
+      "composerHeight": 510,
+      "worldWidth": 5.535,
+      "coverHeight": 5.1,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "a468d6218916635d0008edcfe2d814e49b936be21836eb05036834dfd2912bd5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_hawthorn_white",
+      "name": "Белый цветущий боярышник",
+      "group": "trees",
+      "file": "hawthorn_white.png",
+      "imageWidth": 436,
+      "imageHeight": 405,
+      "sourceRect": [
+        4,
+        4,
+        428,
+        397
+      ],
+      "pivot": [
+        214.0,
+        397
+      ],
+      "composerHeight": 460,
+      "worldWidth": 4.959,
+      "coverHeight": 4.6,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "7098790f20ae2aa82794cb7e754bfa8796845ec5e0879547f8142e5283977c1d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_apple_bloom",
+      "name": "Яблоня в цвету",
+      "group": "trees",
+      "file": "apple_bloom.png",
+      "imageWidth": 451,
+      "imageHeight": 409,
+      "sourceRect": [
+        4,
+        4,
+        443,
+        401
+      ],
+      "pivot": [
+        221.5,
+        401
+      ],
+      "composerHeight": 450,
+      "worldWidth": 4.971,
+      "coverHeight": 4.5,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "05ff0523ff848b06ebe7ec7f1d2d4ec256ed260911e5810fd9d0b76d9cfe962d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_rowan_amber",
+      "name": "Янтарная рябина с ягодами",
+      "group": "trees",
+      "file": "rowan_amber.png",
+      "imageWidth": 452,
+      "imageHeight": 409,
+      "sourceRect": [
+        4,
+        4,
+        444,
+        401
+      ],
+      "pivot": [
+        222.0,
+        401
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.536,
+      "coverHeight": 5.0,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "56a7fa6f323b45e930b3199d4bf040bdbab046e3051175eef18659eaf468a46e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_olive_gnarled",
+      "name": "Узловатая олива",
+      "group": "trees",
+      "file": "olive_gnarled.png",
+      "imageWidth": 428,
+      "imageHeight": 412,
+      "sourceRect": [
+        4,
+        4,
+        420,
+        404
+      ],
+      "pivot": [
+        210.0,
+        404
+      ],
+      "composerHeight": 490,
+      "worldWidth": 5.094,
+      "coverHeight": 4.9,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "e66867189182fae920944385901c6cdd3009bc222526d5fda5a1ff98158ba2af",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_acacia_umbrella",
+      "name": "Зонтичная акация",
+      "group": "trees",
+      "file": "acacia_umbrella.png",
+      "imageWidth": 447,
+      "imageHeight": 383,
+      "sourceRect": [
+        4,
+        4,
+        439,
+        375
+      ],
+      "pivot": [
+        219.5,
+        375
+      ],
+      "composerHeight": 550,
+      "worldWidth": 6.439,
+      "coverHeight": 5.5,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "7d3fe685c186aa79a7ec8dfa32288170746aecb310f0290407d0031ac0f54b27",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_juniper_crooked",
+      "name": "Кривой можжевельник",
+      "group": "trees",
+      "file": "juniper_crooked.png",
+      "imageWidth": 454,
+      "imageHeight": 301,
+      "sourceRect": [
+        4,
+        4,
+        446,
+        293
+      ],
+      "pivot": [
+        223.0,
+        293
+      ],
+      "composerHeight": 340,
+      "worldWidth": 5.175,
+      "coverHeight": 3.4,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "be787521dd00b416af364be13316266b6f86dc090d9a0232378e6a881e78743e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_tree_dead_dry",
+      "name": "Искривлённое сухое дерево",
+      "group": "trees",
+      "file": "tree_dead_dry.png",
+      "imageWidth": 399,
+      "imageHeight": 397,
+      "sourceRect": [
+        4,
+        4,
+        391,
+        389
+      ],
+      "pivot": [
+        195.5,
+        389
+      ],
+      "composerHeight": 400,
+      "worldWidth": 4.021,
+      "coverHeight": 4.0,
+      "propKind": "tree",
+      "collisionRadius": 0.28,
+      "sha256": "94667b1781ea22d498e42b9bf4e875c8199e5807e84bfb514108911a122d617a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_hawthorn_bush",
+      "name": "Куст боярышника",
+      "group": "bushes",
+      "file": "hawthorn_bush.png",
+      "imageWidth": 396,
+      "imageHeight": 326,
+      "sourceRect": [
+        4,
+        4,
+        388,
+        318
+      ],
+      "pivot": [
+        194.0,
+        318
+      ],
+      "composerHeight": 155,
+      "worldWidth": 1.891,
+      "coverHeight": 1.55,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d707d11134d5d46c84eabb09620de746d67ef915b1cb2b9ad491bb810297150e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_wild_rose",
+      "name": "Куст дикой розы",
+      "group": "bushes",
+      "file": "wild_rose.png",
+      "imageWidth": 388,
+      "imageHeight": 312,
+      "sourceRect": [
+        4,
+        4,
+        380,
+        304
+      ],
+      "pivot": [
+        190.0,
+        304
+      ],
+      "composerHeight": 140,
+      "worldWidth": 1.75,
+      "coverHeight": 1.4,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ddc893d4a8847e8c319a1806f83b530a46d89994d9e3cabcbe6be6383600a6bf",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_bilberry_bush",
+      "name": "Куст черники",
+      "group": "bushes",
+      "file": "bilberry_bush.png",
+      "imageWidth": 385,
+      "imageHeight": 293,
+      "sourceRect": [
+        4,
+        4,
+        377,
+        285
+      ],
+      "pivot": [
+        188.5,
+        285
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.323,
+      "coverHeight": 1.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5963d446f0a8e5a97ae7c5bc450d1a93eafa9477e3aa5eb41e37b800824a1d84",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_fern_spreading",
+      "name": "Раскидистый папоротник",
+      "group": "bushes",
+      "file": "fern_spreading.png",
+      "imageWidth": 405,
+      "imageHeight": 265,
+      "sourceRect": [
+        4,
+        4,
+        397,
+        257
+      ],
+      "pivot": [
+        198.5,
+        257
+      ],
+      "composerHeight": 105,
+      "worldWidth": 1.622,
+      "coverHeight": 1.05,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "66fbfc240100b85c6892d5c6bb111dafef55a9af39a374030bc246b13d4b1b50",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_heather_purple",
+      "name": "Пурпурный вереск",
+      "group": "bushes",
+      "file": "heather_purple.png",
+      "imageWidth": 391,
+      "imageHeight": 307,
+      "sourceRect": [
+        4,
+        4,
+        383,
+        299
+      ],
+      "pivot": [
+        191.5,
+        299
+      ],
+      "composerHeight": 95,
+      "worldWidth": 1.217,
+      "coverHeight": 0.95,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "17c350b9d4e75a5b56998e933d1f71b2e422e6a7363c39b68b2bed64382c9a7c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_juniper_snow",
+      "name": "Заснеженный куст можжевельника",
+      "group": "bushes",
+      "file": "juniper_snow.png",
+      "imageWidth": 415,
+      "imageHeight": 247,
+      "sourceRect": [
+        4,
+        4,
+        407,
+        239
+      ],
+      "pivot": [
+        203.5,
+        239
+      ],
+      "composerHeight": 115,
+      "worldWidth": 1.958,
+      "coverHeight": 1.15,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "cf331eabdc6c2d6a370f1f0edc5d6c928bf5436461ac268446c21da2577cd9f4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_sagebrush",
+      "name": "Серебристая полынь",
+      "group": "bushes",
+      "file": "sagebrush.png",
+      "imageWidth": 400,
+      "imageHeight": 301,
+      "sourceRect": [
+        4,
+        4,
+        392,
+        293
+      ],
+      "pivot": [
+        196.0,
+        293
+      ],
+      "composerHeight": 115,
+      "worldWidth": 1.539,
+      "coverHeight": 1.15,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d3a08d9dbe4f394142b72f0044e9d8176192b6a42fcd9c2463da6e2c13c4cf20",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_sedge_marsh",
+      "name": "Пучок болотной осоки",
+      "group": "bushes",
+      "file": "sedge_marsh.png",
+      "imageWidth": 385,
+      "imageHeight": 403,
+      "sourceRect": [
+        4,
+        4,
+        377,
+        395
+      ],
+      "pivot": [
+        188.5,
+        395
+      ],
+      "composerHeight": 130,
+      "worldWidth": 1.241,
+      "coverHeight": 1.3,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6f63f566be1eb8dbb697ef8a14267a683f2dfacdcfe2b9dea066d34a7d2b067c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_snow_twin_spires",
+      "name": "Двойные снежные пики",
+      "group": "mountains",
+      "file": "snow_twin_spires.png",
+      "imageWidth": 468,
+      "imageHeight": 289,
+      "sourceRect": [
+        4,
+        4,
+        460,
+        281
+      ],
+      "pivot": [
+        230.0,
+        281
+      ],
+      "composerHeight": 890,
+      "worldWidth": 14.569,
+      "coverHeight": 44,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "bb75e1d4678653b44bfcf0471bb7ac85b3208cc3b27f3ba22417d04ac513e3af",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_glacier_folded",
+      "name": "Массив со складчатым ледником",
+      "group": "mountains",
+      "file": "glacier_folded.png",
+      "imageWidth": 497,
+      "imageHeight": 268,
+      "sourceRect": [
+        4,
+        4,
+        489,
+        260
+      ],
+      "pivot": [
+        244.5,
+        260
+      ],
+      "composerHeight": 840,
+      "worldWidth": 15.798,
+      "coverHeight": 41,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "1198eede26b778e730d835cff1332b04f26133ae2d81eef96b3471f66d2032e4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_snow_knife_ridge",
+      "name": "Острый снежный гребень",
+      "group": "mountains",
+      "file": "snow_knife_ridge.png",
+      "imageWidth": 484,
+      "imageHeight": 267,
+      "sourceRect": [
+        4,
+        4,
+        476,
+        259
+      ],
+      "pivot": [
+        238.0,
+        259
+      ],
+      "composerHeight": 780,
+      "worldWidth": 14.335,
+      "coverHeight": 37,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "b6879dc3044844e05533f68039cfbf8ed7c4a3468366f307b0490223231d86d9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_granite_horn",
+      "name": "Гранитный рог",
+      "group": "mountains",
+      "file": "granite_horn.png",
+      "imageWidth": 491,
+      "imageHeight": 271,
+      "sourceRect": [
+        4,
+        4,
+        483,
+        263
+      ],
+      "pivot": [
+        241.5,
+        263
+      ],
+      "composerHeight": 920,
+      "worldWidth": 16.896,
+      "coverHeight": 44,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "03e86068a68912131a26ffe918cc954745fc891f526bd1f0fdedd96ee15ebfa7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_limestone_split",
+      "name": "Рассечённый известняк",
+      "group": "mountains",
+      "file": "limestone_split.png",
+      "imageWidth": 492,
+      "imageHeight": 244,
+      "sourceRect": [
+        4,
+        4,
+        484,
+        236
+      ],
+      "pivot": [
+        242.0,
+        236
+      ],
+      "composerHeight": 820,
+      "worldWidth": 16.817,
+      "coverHeight": 39,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "92a3dd90cb791c67450e241b85d965f9b8058ea4c1cb83860f6b40ae36933105",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_basalt_columns",
+      "name": "Столбчатый базальтовый массив",
+      "group": "mountains",
+      "file": "basalt_columns.png",
+      "imageWidth": 494,
+      "imageHeight": 266,
+      "sourceRect": [
+        4,
+        4,
+        486,
+        258
+      ],
+      "pivot": [
+        243.0,
+        258
+      ],
+      "composerHeight": 790,
+      "worldWidth": 14.881,
+      "coverHeight": 36,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "565a6f1f807310bbc23224d9d8a694688cecf576814b4575e9d085788ecd77a3",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_alpine_shoulders",
+      "name": "Зелёные альпийские склоны",
+      "group": "mountains",
+      "file": "alpine_shoulders.png",
+      "imageWidth": 492,
+      "imageHeight": 269,
+      "sourceRect": [
+        4,
+        4,
+        484,
+        261
+      ],
+      "pivot": [
+        242.0,
+        261
+      ],
+      "composerHeight": 830,
+      "worldWidth": 15.392,
+      "coverHeight": 42,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "2996bb88fa69b57471f70f0c01602378c8f1919b7d1374e7256078ba0563a6f2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_forested_foothills",
+      "name": "Хребет с лесными подножиями",
+      "group": "mountains",
+      "file": "forested_foothills.png",
+      "imageWidth": 493,
+      "imageHeight": 273,
+      "sourceRect": [
+        4,
+        4,
+        485,
+        265
+      ],
+      "pivot": [
+        242.5,
+        265
+      ],
+      "composerHeight": 820,
+      "worldWidth": 15.008,
+      "coverHeight": 40,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "c8d976d2aff035a1cdd20fd615eabe851433afaf01a5886f1690183e7a15b19c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_moss_highlands",
+      "name": "Низкое мшистое нагорье",
+      "group": "mountains",
+      "file": "moss_highlands.png",
+      "imageWidth": 504,
+      "imageHeight": 163,
+      "sourceRect": [
+        4,
+        4,
+        496,
+        155
+      ],
+      "pivot": [
+        248.0,
+        155
+      ],
+      "composerHeight": 640,
+      "worldWidth": 20.48,
+      "coverHeight": 27,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "693a870a752e8b18fe4d112e53b22f9209610b2fc710d35668925056480039aa",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_sandstone_needles",
+      "name": "Каменные иглы песчаника",
+      "group": "mountains",
+      "file": "sandstone_needles.png",
+      "imageWidth": 412,
+      "imageHeight": 356,
+      "sourceRect": [
+        4,
+        4,
+        404,
+        348
+      ],
+      "pivot": [
+        202.0,
+        348
+      ],
+      "composerHeight": 880,
+      "worldWidth": 10.216,
+      "coverHeight": 43,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "109c890a1f7eff9a3cc7bea36d5f33f2a4e176a00b4f64bb5b88e73588ea9152",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_red_cuestas",
+      "name": "Красный наклонный хребет",
+      "group": "mountains",
+      "file": "red_cuestas.png",
+      "imageWidth": 434,
+      "imageHeight": 234,
+      "sourceRect": [
+        4,
+        4,
+        426,
+        226
+      ],
+      "pivot": [
+        213.0,
+        226
+      ],
+      "composerHeight": 750,
+      "worldWidth": 14.137,
+      "coverHeight": 34,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "44c21a6ba5001d30136e0f65be52ebf19d5cd5db63cc43a26785a978a663dc8f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_ochre_badlands",
+      "name": "Охристый гребень",
+      "group": "mountains",
+      "file": "ochre_badlands.png",
+      "imageWidth": 430,
+      "imageHeight": 244,
+      "sourceRect": [
+        4,
+        4,
+        422,
+        236
+      ],
+      "pivot": [
+        211.0,
+        236
+      ],
+      "composerHeight": 770,
+      "worldWidth": 13.769,
+      "coverHeight": 36,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "4428b6b913be8e847a695568cd58d6826fe5305b4f3ce7b73779dc0c9c5da422",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_mesa_long",
+      "name": "Протяжённое ступенчатое плато",
+      "group": "mountains",
+      "file": "mesa_long.png",
+      "imageWidth": 445,
+      "imageHeight": 224,
+      "sourceRect": [
+        4,
+        4,
+        437,
+        216
+      ],
+      "pivot": [
+        218.5,
+        216
+      ],
+      "composerHeight": 740,
+      "worldWidth": 14.971,
+      "coverHeight": 30,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "3ccff1865252cd1f01c29362b347626ada8758d812d145772e4efe86a4dc9dc0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_mesa_butte",
+      "name": "Двухъярусная столовая гора",
+      "group": "mountains",
+      "file": "mesa_butte.png",
+      "imageWidth": 424,
+      "imageHeight": 301,
+      "sourceRect": [
+        4,
+        4,
+        416,
+        293
+      ],
+      "pivot": [
+        208.0,
+        293
+      ],
+      "composerHeight": 860,
+      "worldWidth": 12.21,
+      "coverHeight": 40,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "534704a8dd38c1d230a37205d2f58345afe99ee00d0d36ae86418cc456098fe4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_mesa_ring",
+      "name": "Кольцо красных столовых гор",
+      "group": "mountains",
+      "file": "mesa_ring.png",
+      "imageWidth": 441,
+      "imageHeight": 248,
+      "sourceRect": [
+        4,
+        4,
+        433,
+        240
+      ],
+      "pivot": [
+        216.5,
+        240
+      ],
+      "composerHeight": 780,
+      "worldWidth": 14.072,
+      "coverHeight": 35,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "a61b183549d5560c89bb59230e93e9d1f5a725da6b87cb50b44d79c39638cc7c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_volcano_caldera",
+      "name": "Вулкан с обвалившейся кальдерой",
+      "group": "mountains",
+      "file": "volcano_caldera.png",
+      "imageWidth": 430,
+      "imageHeight": 228,
+      "sourceRect": [
+        4,
+        4,
+        422,
+        220
+      ],
+      "pivot": [
+        211.0,
+        220
+      ],
+      "composerHeight": 780,
+      "worldWidth": 14.962,
+      "coverHeight": 35,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "ab0876cb62dcd6bae30a78f338a9d1a4aa86162323f968ea6ffd5a3e09ff35e8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_volcano_cone",
+      "name": "Острый вулканический конус",
+      "group": "mountains",
+      "file": "volcano_cone.png",
+      "imageWidth": 446,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        438,
+        248
+      ],
+      "pivot": [
+        219.0,
+        248
+      ],
+      "composerHeight": 920,
+      "worldWidth": 16.248,
+      "coverHeight": 44,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "9be8d51cd343babd3931e6035045dcac743a42afa4b0efff47f7d9eab3e3f1db",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_snow_dome",
+      "name": "Снежный купол с острыми отрогами",
+      "group": "mountains",
+      "file": "snow_dome.png",
+      "imageWidth": 508,
+      "imageHeight": 306,
+      "sourceRect": [
+        4,
+        4,
+        500,
+        298
+      ],
+      "pivot": [
+        250.0,
+        298
+      ],
+      "composerHeight": 890,
+      "worldWidth": 14.933,
+      "coverHeight": 43,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "0ac50e189f3824c62b41979ee50d5d0250c0806fd6721f8bc914df13692ed861",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_green_karst",
+      "name": "Зелёные карстовые уступы",
+      "group": "mountains",
+      "file": "green_karst.png",
+      "imageWidth": 508,
+      "imageHeight": 349,
+      "sourceRect": [
+        4,
+        4,
+        500,
+        341
+      ],
+      "pivot": [
+        250.0,
+        341
+      ],
+      "composerHeight": 810,
+      "worldWidth": 11.877,
+      "coverHeight": 41,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "4c1726af6df736929684fdb44e811ce695a6fcf377f19a2fb23d2f4f7804a15f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_volcano_twins",
+      "name": "Парные вулканические кратеры",
+      "group": "mountains",
+      "file": "volcano_twins.png",
+      "imageWidth": 508,
+      "imageHeight": 282,
+      "sourceRect": [
+        4,
+        4,
+        500,
+        274
+      ],
+      "pivot": [
+        250.0,
+        274
+      ],
+      "composerHeight": 840,
+      "worldWidth": 15.328,
+      "coverHeight": 39,
+      "propKind": "mountain",
+      "collisionRadius": 2.2,
+      "sha256": "754002374eafe39cfff26b657420f85ff5ca96dcc99ef30d880191751bd9a404",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_moss_branch",
+      "name": "Замшелая ветка с трутовиками",
+      "group": "props",
+      "file": "moss_branch.png",
+      "imageWidth": 324,
+      "imageHeight": 249,
+      "sourceRect": [
+        4,
+        4,
+        316,
+        241
+      ],
+      "pivot": [
+        158.0,
+        241
+      ],
+      "composerHeight": 73,
+      "worldWidth": 0.957,
+      "coverHeight": 0.73,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f38d8e41ed8b190b8bfe8b689ffd08c8b7b802712270eae53761db23a68ed74a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_hollow_birch_log",
+      "name": "Полое берёзовое бревно",
+      "group": "props",
+      "file": "hollow_birch_log.png",
+      "imageWidth": 313,
+      "imageHeight": 220,
+      "sourceRect": [
+        4,
+        4,
+        305,
+        212
+      ],
+      "pivot": [
+        152.5,
+        212
+      ],
+      "composerHeight": 75,
+      "worldWidth": 1.079,
+      "coverHeight": 0.75,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3c915768b0e66536bf2a73787cc315453513676f058adab91c1928f275f243cb",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_fern_stump",
+      "name": "Расколотый пень с папоротником",
+      "group": "props",
+      "file": "fern_stump.png",
+      "imageWidth": 330,
+      "imageHeight": 320,
+      "sourceRect": [
+        4,
+        4,
+        322,
+        312
+      ],
+      "pivot": [
+        161.0,
+        312
+      ],
+      "composerHeight": 106,
+      "worldWidth": 1.094,
+      "coverHeight": 1.06,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6267afaa4b5d531da60c456cd1a7e40b22774a32a88b0d559432816868fbe5ee",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_moss_boulders",
+      "name": "Серые моховые валуны",
+      "group": "props",
+      "file": "moss_boulders.png",
+      "imageWidth": 333,
+      "imageHeight": 247,
+      "sourceRect": [
+        4,
+        4,
+        325,
+        239
+      ],
+      "pivot": [
+        162.5,
+        239
+      ],
+      "composerHeight": 105,
+      "worldWidth": 1.428,
+      "coverHeight": 1.05,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f19e841a7b9fa00978b663882e9f0d3ca4a27ad0fbfc51d8c4c570683ce5698c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_primrose_flowers",
+      "name": "Россыпь жёлтых примул",
+      "group": "props",
+      "file": "primrose_flowers.png",
+      "imageWidth": 327,
+      "imageHeight": 248,
+      "sourceRect": [
+        4,
+        4,
+        319,
+        240
+      ],
+      "pivot": [
+        159.5,
+        240
+      ],
+      "composerHeight": 48,
+      "worldWidth": 0.638,
+      "coverHeight": 0.48,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "71b6182185cdb6756d3b3c9a12ef12ce2146340bed3f0ae9b781a4907c64cddb",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_lavender_flowers",
+      "name": "Куртина дикой лаванды",
+      "group": "props",
+      "file": "lavender_flowers.png",
+      "imageWidth": 319,
+      "imageHeight": 278,
+      "sourceRect": [
+        4,
+        4,
+        311,
+        270
+      ],
+      "pivot": [
+        155.5,
+        270
+      ],
+      "composerHeight": 69,
+      "worldWidth": 0.795,
+      "coverHeight": 0.69,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "eb59b4307950ccabbf77f1169f0874bbca43f0dae74eaab1fc388b47bbe06ef6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_chanterelle_mushrooms",
+      "name": "Группа лисичек",
+      "group": "props",
+      "file": "chanterelle_mushrooms.png",
+      "imageWidth": 286,
+      "imageHeight": 227,
+      "sourceRect": [
+        4,
+        4,
+        278,
+        219
+      ],
+      "pivot": [
+        139.0,
+        219
+      ],
+      "composerHeight": 38,
+      "worldWidth": 0.482,
+      "coverHeight": 0.38,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c979949dd44aa695346bff35c997c87a13b9fc2e3a988b1a84585c71f9c74679",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_pine_needles",
+      "name": "Шишки и опавшая хвоя",
+      "group": "props",
+      "file": "pine_needles.png",
+      "imageWidth": 317,
+      "imageHeight": 161,
+      "sourceRect": [
+        4,
+        4,
+        309,
+        153
+      ],
+      "pivot": [
+        154.5,
+        153
+      ],
+      "composerHeight": 26,
+      "worldWidth": 0.525,
+      "coverHeight": 0.26,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3318b1368e201c9d1bd6a9a31421417a0de95eb7ad6ee418a2add1421633953e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_cattail_reeds",
+      "name": "Куртина рогоза",
+      "group": "props",
+      "file": "cattail_reeds.png",
+      "imageWidth": 317,
+      "imageHeight": 347,
+      "sourceRect": [
+        4,
+        4,
+        309,
+        339
+      ],
+      "pivot": [
+        154.5,
+        339
+      ],
+      "composerHeight": 130,
+      "worldWidth": 1.185,
+      "coverHeight": 1.3,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8d1d8cbaf98ec9ae34fb53bc8e08edc6aab7d2abddcc792501bd3960a873b53a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_bulrush_reeds",
+      "name": "Куртина камыша",
+      "group": "props",
+      "file": "bulrush_reeds.png",
+      "imageWidth": 343,
+      "imageHeight": 321,
+      "sourceRect": [
+        4,
+        4,
+        335,
+        313
+      ],
+      "pivot": [
+        167.5,
+        313
+      ],
+      "composerHeight": 114,
+      "worldWidth": 1.22,
+      "coverHeight": 1.14,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "896993e251057615df2c304147380816ff39a7e62e2a50f7ccbd3fba8d8c6dc0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_steppe_grass",
+      "name": "Пучок сухой степной травы",
+      "group": "props",
+      "file": "steppe_grass.png",
+      "imageWidth": 319,
+      "imageHeight": 277,
+      "sourceRect": [
+        4,
+        4,
+        311,
+        269
+      ],
+      "pivot": [
+        155.5,
+        269
+      ],
+      "composerHeight": 77,
+      "worldWidth": 0.89,
+      "coverHeight": 0.77,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "217f9a7acac848bea409310e881e83817d3dba037afa627f57ef9ed3a7eca265",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "nature_v2_lupine_flowers",
+      "name": "Куртина синего люпина",
+      "group": "props",
+      "file": "lupine_flowers.png",
+      "imageWidth": 321,
+      "imageHeight": 338,
+      "sourceRect": [
+        4,
+        4,
+        313,
+        330
+      ],
+      "pivot": [
+        156.5,
+        330
+      ],
+      "composerHeight": 69,
+      "worldWidth": 0.654,
+      "coverHeight": 0.69,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e4c200f09306a97768af9d91d3d92d6b036a7a6be3b33482582a3fa79e59a413",
+      "touchesCanvasEdge": false
+    }
+  ]
+}

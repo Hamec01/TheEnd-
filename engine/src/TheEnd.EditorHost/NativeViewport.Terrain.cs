@@ -120,6 +120,7 @@ public sealed partial class NativeViewport
                     var more = CoverRaster.Reach(square.Detail);
                     key += TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - more, top - more, meters + more * 2), field.ClearingsKey(left - more, top - more, left + meters + more, top + meters + more), drawList.CoverMapUri);
                 }
+                else if (field is not null) key += drawList!.CoverMapUri; // only the paths are in the ground here
                 terrainKeys[square] = want = (key, touching);
             }
             if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
@@ -135,6 +136,7 @@ public sealed partial class NativeViewport
                 {
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
                     var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land);
+                    if (field is not null) CoverTrails.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, textures.GetValueOrDefault(("dirt", square.Detail)));
                     if (field is not null && square.Detail <= CoverRaster.Finest)
                         CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));
                     alpha = !TextureBlocks.Opaque(picture); var packed = new List<byte[]> { TextureBlocks.Pack(picture, TerrainRaster.ChunkPixels, alpha) };

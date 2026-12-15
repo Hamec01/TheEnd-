@@ -1,3 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup><ProjectReference Include="../TheEnd.Contracts/TheEnd.Contracts.csproj" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../assets/nature-brush-v2/manifest.json" LogicalName="NatureBrushPack.json" />
+    <Content Include="../../assets/nature-brush-v2/*.png;../../assets/nature-brush-v2/manifest.json"
+             Link="asset-packs/nature-brush-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

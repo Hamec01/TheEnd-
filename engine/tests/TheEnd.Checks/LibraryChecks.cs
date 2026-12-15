@@ -46,7 +46,7 @@ static class LibraryChecks
             return stream.ToArray();
         }
         var library = new ComposerPackLibrary(root);
-        check(library.Index().Entries.Count == 0, "exports: an empty library before the first export");
+        check(library.Index().Entries.All(e => e.Pack != ComposerExports.PackFolder), "exports: no exported entries before the first export");
         var source = new ComposerExports.Source("composer-project-1", "item", "bush-1", "1:static-world-v2", "Куст", "object");
         var id = ComposerExports.Save(library.ExportsFolder, source, Package(4));
         var entry = library.Index().Entries.SingleOrDefault(e => e.Id == id);
@@ -69,7 +69,8 @@ static class LibraryChecks
     public static void Run(Action<bool, string> check)
     {
         var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
-        check(missing.Entries.Count == 0 && missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "missing Composer pack folder reported, not thrown");
+        check(missing.Entries.Count == 72 && missing.Entries.All(e => e.Pack == "nature-brush-v2") &&
+            missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "the shipped brush pack is indexed without external Composer packs");
         Exports(check);
         var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());
         if (!Directory.Exists(library.Root)) { Console.WriteLine("SKIP real Composer packs not found: " + library.Root); return; }

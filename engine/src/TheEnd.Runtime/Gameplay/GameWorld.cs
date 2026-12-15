@@ -72,6 +72,30 @@ public sealed partial class GameWorld
     }
     private static Obstacle? CoverObstacle(CoverItem item) => item.Footprint is not { } physics ? null
         : new("cover", physics.Shape, item.X, item.Z - (physics.Shape == "circle" ? physics.Radius : physics.Depth / 2), physics.Radius, physics.Width / 2, physics.Depth / 2, 1, 0);
+    // What the player took from the painted forests. The oldest grow back when there are very many.
+    private readonly List<string> gathered = []; private readonly HashSet<string> gatheredIds = new(StringComparer.Ordinal);
+    private const int GatheredKept = 20000;
+    /// <summary>The nearest berry bush, flower or mushroom the player can reach; null when there is none.</summary>
+    public CoverItem? GatherableNear(double reach = InteractDistance) => covers.Empty ? null : covers.Gatherable(Player.X, Player.Z, reach, gatheredIds.Contains);
+    /// <summary>
+    /// Takes a plant: it is remembered in the save and cannot be taken twice. Returns what it was. Which item the player gets for it
+    /// is content the author has not made yet, so nothing is put into the bag here.
+    /// </summary>
+    public CoverPlant? Gather(string id)
+    {
+        if (covers.Empty || !Player.Alive || gatheredIds.Contains(id)) return null;
+        foreach (var item in covers.Items(Player.X - InteractDistance, Player.Z - InteractDistance, Player.X + InteractDistance, Player.Z + InteractDistance))
+        {
+            if (item.Plant.Yield is null || item.Id != id || Distance(item.X, item.Z, Player.X, Player.Z) > InteractDistance) continue;
+            Remember(id); return item.Plant;
+        }
+        return null;
+    }
+    private void Remember(string id)
+    {
+        if (!gatheredIds.Add(id)) return; gathered.Add(id);
+        if (gathered.Count > GatheredKept) { gatheredIds.Remove(gathered[0]); gathered.RemoveAt(0); }
+    }
     private readonly ulong seed;
     private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
     /// <summary>What the whole map stands on where nothing is painted: the sea of a continent, the sand of a desert.</summary>
@@ -681,6 +705,13 @@ public sealed partial class GameWorld
         // Slide along the obstacle instead of sticking to it.
         if (Math.Abs(dx) > .05 && CanStand(actor, actor.X + Math.Sign(dx) * step, actor.Z)) { actor.X += Math.Sign(dx) * step; actor.Moving = true; return true; }
         if (Math.Abs(dz) > .05 && CanStand(actor, actor.X, actor.Z + Math.Sign(dz) * step)) { actor.Z += Math.Sign(dz) * step; actor.Moving = true; return true; }
+        // Straight into a trunk: go round it on the nearer side.
+        if (ObstaclesNear(nx, nz, ActorRadius).Any(o => o is { PlacementId: "cover", Shape: "circle" } && Inside(o, nx, nz, ActorRadius)))
+            foreach (var degrees in (ReadOnlySpan<double>)[30, -30, 55, -55, 75, -75, 88, -88])
+            {
+                var (sin, cos) = Math.SinCos(degrees * Math.PI / 180); double ax = actor.X + (dx * cos - dz * sin) * step, az = actor.Z + (dx * sin + dz * cos) * step;
+                if (CanStand(actor, ax, az)) { actor.X = ax; actor.Z = az; actor.Moving = true; return true; }
+            }
         return false;
     }
     public bool CanStand(double x, double z) => CanStand(Player, x, z);
@@ -690,6 +721,8 @@ public sealed partial class GameWorld
         if (x < 0 || z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
         if (IsBlockedTerrain(x, z) && !ZoneOverridesWalkable(x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
+        // Somebody saved inside a range before it closed may still walk out.
+        if (covers.Mountain(x, z) && !OpenedByHand(x, z) && !ZoneOverridesWalkable(x, z) && !covers.Mountain(actor.X, actor.Z)) return false;
         foreach (var obstacle in ObstaclesNear(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
         return true;
     }
@@ -698,6 +731,17 @@ public sealed partial class GameWorld
         if (o.Shape == "circle") return Distance(x, z, o.X, o.Z) < o.Radius + inflate;
         double lx = (x - o.X) * o.Cos + (z - o.Z) * o.Sin, lz = -(x - o.X) * o.Sin + (z - o.Z) * o.Cos;
         return Math.Abs(lx) < o.HalfWidth + inflate && Math.Abs(lz) < o.HalfDepth + inflate;
+    }
+    /// <summary>The author's "walkable" mask opens a way even through a mountain; ordinary grass painted there does not.</summary>
+    private bool OpenedByHand(double x, double z)
+    {
+        for (var i = strokes.Count - 1; i >= 0; i--)
+        {
+            var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
+            if ((stroke.Passability ?? stroke.Material) is not ("walkable" or "blocked") || x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
+            return (stroke.Passability ?? stroke.Material) == "walkable";
+        }
+        return false;
     }
     public bool IsWater(double x, double z) => IsBlockedTerrain(x, z);
     public bool IsBlockedTerrain(double x, double z)
@@ -796,6 +840,7 @@ public sealed partial class GameWorld
         Settlements = [.. settlements.Values],
         SpawnLedgers = [.. spawnLedgers.Values],
         PermanentDeadNpcIds = [.. permanentDeadNpcIds],
+        GatheredPlants = [.. gathered],
         Actors = actors.Select(a => new ActorState
         {
             Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
@@ -843,6 +888,7 @@ public sealed partial class GameWorld
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);
+        world.gathered.Clear(); world.gatheredIds.Clear(); foreach (var id in state.GatheredPlants) world.Remember(id);
         world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
         world.flags.Clear(); world.flags.UnionWith(state.Flags);
         world.currentZones.Clear(); world.currentZones.UnionWith(state.ZoneIds.Where(id => world.zones.ContainsKey(id)));

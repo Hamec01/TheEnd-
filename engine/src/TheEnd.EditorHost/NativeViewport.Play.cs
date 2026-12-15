@@ -31,7 +31,7 @@ public sealed partial class NativeViewport
         return left;
     }
     private PlayAttachment? play;
-    private GameWorldState? playWorld;
+    private GameWorldState? playWorld; private HashSet<string> playGathered = [];
     private double playViewMeters = 18;
     private XPoint mouse;
     private int? aimingSlot;
@@ -118,7 +118,9 @@ public sealed partial class NativeViewport
                 playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height), i, false));
             }
         var trees = VisibleCovers(camera, width, height); var seen = Seen(camera, width, height);
-        for (var i = 0; i < trees.Count; i++) playDrawables.Add((trees[i].Z, ~i, false));
+        // A gathered flower or mushroom is gone; a bush stays, only its berries are.
+        if (world.GatheredPlants.Count != playGathered.Count) playGathered = [.. world.GatheredPlants];
+        for (var i = 0; i < trees.Count; i++) if (playGathered.Count == 0 || trees[i].Plant.Yield is not ("flowers" or "mushrooms") || !playGathered.Contains(trees[i].Id)) playDrawables.Add((trees[i].Z, ~i, false));
         for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((world.Actors[i].Z, i, true));
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }

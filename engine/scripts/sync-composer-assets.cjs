@@ -44,20 +44,24 @@ for (const file of fs.readdirSync(baseRoot).filter(name => name.endsWith('.png')
     imageWidth: width, imageHeight: height, sourceRect: [0, 0, width, height], pivot: [width / 2, height / 2], worldWidth: 1, materialTileSpan: 1,
     propKind: 'rock', collisionRadius: 0 });
 }
-// Optional nature expansion: retain it on future full catalog synchronizations.
-const natureRoot = path.join(from, 'nature-expansion-v1');
-if (fs.existsSync(path.join(natureRoot, 'manifest.json'))) {
-  const nature = JSON.parse(fs.readFileSync(path.join(natureRoot, 'manifest.json'), 'utf8'));
-  if (nature.schemaVersion !== 1 || nature.assets.length !== 60) throw new Error('Incomplete nature expansion');
+// Keep the shipped brush pack in the catalog even if Composer has no local mirror.
+for (const [pack, count] of [['nature-expansion-v1', 60], ['nature-brush-v2', 72]]) {
+  const composerRoot = path.join(from, pack);
+  const natureRoot = pack === 'nature-brush-v2' && !fs.existsSync(path.join(composerRoot, 'manifest.json'))
+    ? path.join(to, pack) : composerRoot;
+  const natureManifest = path.join(natureRoot, 'manifest.json');
+  if (!fs.existsSync(natureManifest)) continue;
+  const nature = JSON.parse(fs.readFileSync(natureManifest, 'utf8'));
+  if (nature.schemaVersion !== 1 || nature.assets.length !== count) throw new Error('Incomplete nature pack: ' + pack);
   for (const a of nature.assets) {
     const bytes = fs.readFileSync(path.join(natureRoot, a.file));
     if (crypto.createHash('sha256').update(bytes).digest('hex') !== a.sha256) throw new Error('Nature checksum mismatch: ' + a.id);
-    copy(path.join(natureRoot, a.file), 'nature-expansion-v1/' + a.file);
-    records.push({ id: a.id, name: a.name, role: 'prop', file: 'nature-expansion-v1/' + a.file,
+    copy(path.join(natureRoot, a.file), pack + '/' + a.file);
+    records.push({ id: a.id, name: a.name, role: 'prop', file: pack + '/' + a.file,
       imageWidth: a.imageWidth, imageHeight: a.imageHeight, sourceRect: a.sourceRect, pivot: a.pivot,
       worldWidth: a.worldWidth, propKind: a.propKind, collisionRadius: a.collisionRadius, materialTileSpan: 1 });
   }
-  copy(path.join(natureRoot, 'manifest.json'), 'nature-expansion-v1/manifest.json');
+  copy(natureManifest, pack + '/manifest.json');
 }
 const villageRoot = path.join(from, 'fantasy-village-v1');
 if (fs.existsSync(path.join(villageRoot, 'manifest.json'))) {

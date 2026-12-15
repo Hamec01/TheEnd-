@@ -9,6 +9,14 @@ public static class CoverChecks
     public static void Run(Action<bool, string> check)
     {
         check(TerrainMaterials.All.Where(m => m.IsCover && m.Id != TerrainCovers.None).All(m => TerrainCovers.Rows.ContainsKey(m.Id)) && TerrainCovers.Rows.Keys.All(k => TerrainMaterials.Find(k)?.IsCover == true), "covers: every forest and mountain brush knows what grows there");
+        var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());
+        var pack = library.Index().Entries.Where(e => e.Pack == "nature-brush-v2").ToArray();
+        var variants = TerrainCovers.Rows.Values.SelectMany(rows => rows).SelectMany(row => row.Plants)
+            .Where(p => p.LibraryId.StartsWith("nature_v2_", StringComparison.Ordinal)).ToLookup(p => p.LibraryId);
+        check(pack.Length == 72 && pack.Count(e => e.Group == "trees") == 32 && pack.Count(e => e.Group == "bushes") == 8 &&
+            pack.Count(e => e.Group == "mountains") == 20 && pack.Count(e => e.Group == "props") == 12 &&
+            variants.Count == pack.Length && pack.All(e => variants.Contains(e.Id) && variants[e.Id].All(p => p.Group == e.Group && Math.Abs(p.Aspect * e.Aspect - 1) < .001)),
+            "covers: all 72 bundled sprites participate in biome brushes using their actual image proportions");
         const double side = 1024;
         TerrainStroke Stroke(string id, string material, double radius, params (double X, double Z)[] points) => new() { Id = id, SpaceId = "world-main", Material = material, Radius = radius, Points = [.. points.Select(p => new WorldPoint { X = p.X, Z = p.Z })] };
         var strokes = new List<TerrainStroke> { Stroke("f", "forest_pine", 150, (300, 300)), Stroke("m", "mount_rock", 120, (760, 700)), Stroke("r", "water", 15, (200, 300), (400, 300)), Stroke("w", "road", 4, (300, 160), (300, 440)), Stroke("c", "cover_erase", 20, (360, 360)) };
@@ -16,6 +24,10 @@ public static class CoverChecks
         CoverField Field(IReadOnlyList<TerrainStroke> s, params CoverClearing[] free) => new(s, null, TerrainMaterials.Find("grass"), null, free, side, side);
         var field = Field(strokes, house); var all = field.Items(0, 0, side, side); var trees = all.Where(i => !i.Plant.Mountain).ToList(); var mountains = all.Where(i => i.Plant.Mountain).ToList();
         check(trees.Count > 2000 && mountains.Count > 20 && all.SequenceEqual(Field(strokes, house).Items(0, 0, side, side)), $"covers: an area fills with things, the same every time ({trees.Count} trees, {mountains.Count} mountains)");
+        check(trees.Where(i => i.Plant.Group == "trees").Select(i => i.Plant.LibraryId).Distinct().Count() >= 10 &&
+            mountains.Select(i => i.Plant.LibraryId).Distinct().Count() >= 5 &&
+            trees.Where(i => i.Plant.Group == "props").ToArray() is { Length: > 0 } decor && decor.All(i => i.Footprint is null),
+            "covers: painted pine forest and rock massif mix their new variants and sparse decoration stays passable");
         var parts = new List<CoverItem>(); for (var z = 0; z < side; z += 100) for (var x = 0; x < side; x += 100) parts.AddRange(Field(strokes, house).Items(x, z, x + 100, z + 100));
         check(parts.Count == all.Count && parts.ToHashSet().SetEquals(all), "covers: seen part by part it is the same forest, nothing twice, nothing lost");
         check(trees.All(t => Math.Abs(t.Z - 300) >= 15 || t.X is < 200 or > 400) && trees.All(t => Math.Abs(t.X - 300) >= 4 || t.Z is < 160 or > 440), "covers: nothing grows in the river or on the road");
@@ -42,6 +54,38 @@ public static class CoverChecks
             check(solid.Count > 1000 && solid.All(i => !world.CanStand(i.X, i.Z - .05)), $"covers: the hero does not walk through a trunk or a mountain ({solid.Count})");
             int open = 0, asked = 0; for (var z = 170.0; z < 430; z += 2.3) for (var x = 170.0; x < 430; x += 2.3) { if (Math.Abs(z - 300) < 18) continue; asked++; if (world.CanStand(x, z)) open++; }
             check(open > asked * .6 && world.CanStand(300, 200) && world.CanStand(900, 100), $"covers: a forest can be walked between the trunks ({open * 100 / asked}% open)");
+
+            // Roots, meadows, paths, mountains, gathering.
+            var oak = trees.First(t => t.Plant.Group == "trees"); var card = new byte[100 * 100 * 4]; Array.Fill(card, (byte)255); CoverRoots.Bury(card, 100, 100, new(.5, .8, .1));
+            byte Alpha(int x, int y) => card[(y * 100 + x) * 4 + 3];
+            check(Alpha(50, 60) == 255 && Alpha(50, 95) == 0 && Alpha(27, 90) == 0 && oak.Bottom > oak.Z + oak.Height * .05 && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Group == "trees").All(p => p.Base.Ground is > .7 and < .93),
+                "covers: a tree stands in the ground by its trunk, the bare roots are cut off");
+            var kinds = new CoverField([Stroke("leaf", "forest_leaf", 400, (512, 512))], null, null, null, [], side, side).Items(0, 0, side, side);
+            check(new[] { "berries", "flowers", "mushrooms" }.All(y => kinds.Count(k => k.Plant.Yield == y) > 200) && kinds.Count(k => k.Plant.LibraryId.Contains("stump")) > 100 && kinds.Select(k => k.Plant.LibraryId).Distinct().Count() > 35 && kinds.Select(k => k.Id).Distinct().Count() == kinds.Count,
+                $"covers: a forest has berries, flowers, mushrooms and stumps ({kinds.Select(k => k.Plant.LibraryId).Distinct().Count()} kinds), each with its own number");
+            var trodden = 0; var onPath = 0; for (var z = 170.0; z < 430; z++) for (var x = 170.0; x < 430; x++) if (CoverTrails.Distance(x, z) < .6) { trodden++; if (world.CanStand(x, z) || world.IsWater(x, z)) onPath++; }
+            check(trodden > 300 && onPath == trodden, $"covers: paths wind through the forest and nothing stands on them ({trodden} m2)");
+            // From every open place south of the range walk as far as possible: the middle and the far side of a wide range stay closed.
+            var belt = new GameWorld(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = [Stroke("belt", "mount_rock", 60, (0, 500), (side, 500))] });
+            bool Reaches(GameWorld w)
+            {
+                var open = new HashSet<(int, int)>(); var next = new Queue<(int X, int Z)>(); for (var x = 1; x < 1024; x += 2) if (w.CanStand(x, 700) && open.Add((x, 700))) next.Enqueue((x, 700));
+                while (next.TryDequeue(out var at))
+                {
+                    if (at.Z < 420) return true;
+                    foreach (var (x, z) in new[] { (at.X + 2, at.Z), (at.X - 2, at.Z), (at.X, at.Z + 2), (at.X, at.Z - 2) }) if (x > 0 && x < 1024 && z < 720 && !open.Contains((x, z)) && w.CanStand(x, z)) { open.Add((x, z)); next.Enqueue((x, z)); }
+                }
+                return false;
+            }
+            check(!Reaches(belt), "covers: a range of mountains cannot be crossed anywhere");
+            check(Reaches(new GameWorld(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = [Stroke("belt", "mount_rock", 60, (0, 500), (side, 500)), Stroke("pass", "road", 6, (500, 380), (500, 640))] })), "covers: a road opens a pass through the mountains");
+            check(Reaches(new GameWorld(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = [Stroke("belt", "mount_rock", 60, (0, 500), (side, 500)), Stroke("gap", "cover_erase", 60, (500, 380), (500, 640))] })), "covers: cleared mountains let through");
+            var meadow = made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = [Stroke("bloom", "forest_bloom", 300, (512, 512))] };
+            var game = new GameWorld(meadow); CoverItem? ripe = null;
+            for (var i = 0; i < 400 && (ripe = game.GatherableNear()) is null; i++) { game.Input(new() { Type = "moveTo", X = 560, Z = 540 }); for (var t = 0; t < 10; t++) game.Step(); }
+            var took = ripe is { } found && game.Gather(found.Id)?.Yield == found.Plant.Yield && game.Gather(found.Id) is null && game.Gather("forest_bloom-0-1-1") is null && game.GatherableNear()?.Id != found.Id;
+            var again = GameWorld.Restore(meadow, game.State(), game.Tick);
+            check(took && again.State().GatheredPlants.SequenceEqual([ripe!.Value.Id]) && again.Gather(ripe.Value.Id) is null, "covers: a flower within reach can be taken once, and the save remembers it");
 
             EditResponse Send(string type, params EditOperation[] operations)
             {

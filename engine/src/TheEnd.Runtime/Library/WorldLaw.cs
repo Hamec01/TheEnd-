@@ -91,5 +91,5 @@ public static class WorldLaw
     /// <summary>Flowers, ferns and ground cover are walkable even inside a group that usually blocks.</summary>
     public static bool Walkable(string id) =>
         !id.Contains("planter", StringComparison.OrdinalIgnoreCase) && WalkableParts.Any(part => id.Contains(part, StringComparison.OrdinalIgnoreCase));
-    private static readonly string[] WalkableParts = ["flower", "daisies", "poppies", "cornflowers", "fern", "heather", "reeds", "pebbles", "mushroom", "fly_agaric", "branches", "grass"];
+    private static readonly string[] WalkableParts = ["flower", "daisies", "poppies", "cornflowers", "fern", "heather", "reeds", "pebbles", "mushroom", "fly_agaric", "branches", "grass", "pine_needles", "sedge_marsh"];
 }
