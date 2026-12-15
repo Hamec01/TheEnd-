@@ -404,7 +404,10 @@ public sealed class InspectorPanel : ContentControl
         var roof = new CheckBox { Content = "Крыша — в этих границах нет дождя", IsChecked = physics?.Roof == true };
         var shape = new ComboBox { ItemsSource = new[] { "circle", "box" }, SelectedItem = physics?.Shape ?? "circle" };
         var pw = Ui.Number("Ширина / ∅, м", physics?.Shape == "box" ? physics.Width : (physics?.Radius ?? .5) * 2); var pd = Ui.Number("Глубина, м", physics?.Depth ?? 1);
-        ph.Children.Add(solid); ph.Children.Add(roof); ph.Children.Add(Ui.Row(Ui.Label("Форма "), shape)); ph.Children.Add(pw.Element); ph.Children.Add(pd.Element);
+        var matter = MatterLaw.Of(NightLights.LibraryId(project, p, resolved));
+        var loose = new CheckBox { Content = "Можно сдвинуть: толчком или ударом", IsChecked = physics?.Movable ?? matter.Loose };
+        var mass = Ui.Number("Вес, кг", physics?.Mass ?? (matter.Loose ? matter.Mass : 100));
+        ph.Children.Add(solid); ph.Children.Add(loose); ph.Children.Add(mass.Element); ph.Children.Add(Ui.Label("Герой сдвигает бочку, но не валун: решают вес и трение.", true, 11)); ph.Children.Add(roof); ph.Children.Add(Ui.Row(Ui.Label("Форма "), shape)); ph.Children.Add(pw.Element); ph.Children.Add(pd.Element);
         var ox = Ui.Number("Сдвиг X, м", physics?.OffsetX ?? 0); var oz = Ui.Number("Сдвиг Z, м", physics?.OffsetZ ?? 0);
         ph.Children.Add(ox.Element); ph.Children.Add(oz.Element);
         var physicsForInstance = new CheckBox { Content = prefab is null ? "" : "Только для этого экземпляра (иначе — для всех копий prefab)", IsChecked = p.Overrides?.Physics is not null, Visibility = prefab is null ? Visibility.Collapsed : Visibility.Visible };
@@ -422,6 +425,21 @@ public sealed class InspectorPanel : ContentControl
                 var lawful = ComposerPackLibrary.FootprintFor(lawEntry, p.Width);
                 ApplyPhysics(project, p, prefab, lawful, physicsForInstance.IsChecked == true, "Коллизия по закону мира.");
             }));
+
+        var lightBox = new GroupBox { Header = "Свет ночью" }; var lt = new StackPanel(); lightBox.Content = lt; stack.Children.Add(lightBox);
+        var own = p.Overrides?.Light; var lawful = NightLights.Of(NightLights.LibraryId(project, p, resolved)).Count;
+        lt.Children.Add(Ui.Label(own is { On: false } ? "Погашен." : own is not null ? $"Свой свет: {(own.Kind == "fire" ? "огонь" : "лампа")}, {own.Radius ?? 6:0.#} м." : lawful > 0 ? $"Светит сам: мест на картинке — {lawful}." : "Не светит.", true, 11));
+        var reach = Ui.Number("Радиус света, м", own?.Radius ?? (own?.Kind == "fire" ? 7.5 : 6)); lt.Children.Add(reach.Element);
+        void Shine(LightComponent? light, string done)
+        {
+            var next = (p.Overrides ?? new PlacementOverrides()) with { Light = light };
+            session.UpdatePlacement(p with { Overrides = next == new PlacementOverrides() ? null : next }, done);
+        }
+        var shines = new WrapPanel(); lt.Children.Add(shines);
+        shines.Children.Add(Ui.Button("Лампа", () => Shine(new() { On = true, Kind = "lamp", Radius = Math.Clamp(Ui.Read(reach.Box, 6), .5, 60) }, "Объект светит ночью.")));
+        shines.Children.Add(Ui.Button("Огонь", () => Shine(new() { On = true, Kind = "fire", Radius = Math.Clamp(Ui.Read(reach.Box, 7.5), .5, 60) }, "Объект горит ночью.")));
+        shines.Children.Add(Ui.Button("Погасить", () => Shine(new() { On = false }, "Объект не светит.")));
+        if (own is not null) shines.Children.Add(Ui.Button("Как на картинке", () => Shine(null, "Свет по закону мира.")));
 
         var interact = new GroupBox { Header = "Взаимодействие и связи" }; var it = new StackPanel(); interact.Content = it; stack.Children.Add(interact);
         var definitions = new List<(string Id, string Name)> { ("", "— нет —") };
@@ -446,9 +464,10 @@ public sealed class InspectorPanel : ContentControl
                 var next = p with { Name = name.Text.Trim().Length > 0 ? name.Text.Trim() : null, Kind = (string?)kind.SelectedItem ?? "object", X = Ui.Read(x.Box, p.X), Z = Ui.Read(z.Box, p.Z),
                     Width = width, Height = height, Rotation = Math.Clamp(Ui.Read(rot.Box, p.Rotation), -360, 360), Layer = (long)Math.Round(Ui.Read(layer.Box, p.Layer ?? 0)),
                     FlipX = flip.IsChecked == true ? true : null, Visible = visible.IsChecked == true, Locked = locked.IsChecked == true,
-                    Overrides = overrides.Links is null && overrides.Interaction is null && overrides.Physics is null && overrides.Graphics is null && overrides.Audio is null && overrides.Vfx is null && overrides.Behavior is null ? null : overrides };
+                    Overrides = overrides.Links is null && overrides.Interaction is null && overrides.Physics is null && overrides.Graphics is null && overrides.Audio is null && overrides.Vfx is null && overrides.Behavior is null && overrides.Light is null ? null : overrides };
                 var newPhysics = solid.IsChecked == true || roof.IsChecked == true || physics is not null
-                    ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Roof = roof.IsChecked == true ? true : null, Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
+                    ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Roof = roof.IsChecked == true ? true : null,
+                        Movable = (loose.IsChecked == true) == matter.Loose ? null : loose.IsChecked == true, Mass = Ui.Read(mass.Box, 100) is var kg && kg == (matter.Loose ? matter.Mass : 100) ? null : Math.Max(.1, kg), Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
                         OffsetX = Ui.Read(ox.Box, 0) is var dx && dx != 0 ? dx : null, OffsetZ = Ui.Read(oz.Box, 0) is var dz && dz != 0 ? dz : null }
                     : null;
                 if (ContractJson.Write(next) == ContractJson.Write(p) && ContractJson.Write(newPhysics) == ContractJson.Write(physics)) { session.Say("Изменений нет."); return; }

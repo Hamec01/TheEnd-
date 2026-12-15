@@ -113,13 +113,5 @@ public sealed partial class NativeViewport
             DrawRain("rain-body-runoff", (int)((turn - n) * .6 * 18), actor.X + (Chance(who, n, k + 8) - .5) * height * .34, actor.Z - height * (.86 - Chance(who, n, k + 9) * .4), 1, 1, 3);
         }
     }
-    /// <summary>The hour and the clouds colour the finished picture; the minimap and the window are drawn after it and stay bright.</summary>
-    private void DrawDayLight(GameWorldState world, int width, int height)
-    {
-        var hour = world.WorldClockTicks is { } clock ? clock / (double)GameWorld.TicksPerHour : world.WorldHour ?? 12; var (r, g, b) = DayLight.At(hour, world.Rain ?? 0);
-        if (r > .995 && g > .995 && b > .995) return;
-        batch!.Begin(SpriteSortMode.Deferred, Multiply, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone);
-        batch.Draw(whitePixel!, new XRectangle(0, 0, width, height), new XColor((float)r, (float)g, (float)b)); batch.End();
-    }
     private void ClearRain() { foreach (var sheet in rainSheets?.Values ?? Enumerable.Empty<RainSheet>()) sheet.Texture.Dispose(); rainSheets = null; soils.Clear(); }
 }

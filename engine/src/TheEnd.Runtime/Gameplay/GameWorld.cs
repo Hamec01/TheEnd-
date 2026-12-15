@@ -24,7 +24,7 @@ public sealed partial class GameWorld
     private sealed class Actor
     {
         public required string Id; public required string CharacterId; public string? PlacementId; public required string Team;
-        public double X, Z, HomeX, HomeZ, FacingX = 1, FacingZ, Hp, MaxHp, ActionTime;
+        public double X, Z, HomeX, HomeZ, FacingX = 1, FacingZ, Hp, MaxHp, ActionTime, PushX, PushZ;
         public string Action = "idle"; public long ActionId; public double AttackFacingX = 1, AttackFacingZ;
         public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
         public string? ArenaRunId; public double Respawn; public bool Moving; public string? LastAttackerId;
@@ -56,6 +56,7 @@ public sealed partial class GameWorld
     private IEnumerable<Obstacle> ObstaclesNear(double x, double z, double radius)
     {
         foreach (var obstacle in obstacles.Near(x, z, radius)) yield return obstacle;
+        foreach (var body in BodiesNear(x, z, radius)) yield return body.Shape;
         if (covers.Empty) yield break;
         const double side = 16;
         for (var cz = (int)Math.Floor((z - radius) / side); cz * side <= z + radius; cz++)
@@ -147,7 +148,10 @@ public sealed partial class GameWorld
                 var radians = placement.Rotation * Math.PI / 180;
                 var (ox, oz) = WorldLaw.FootprintCenter(placement.Kind, placement.X, placement.Z, placement.Height, physics, placement.Rotation, placement.FlipX == true);
                 var reach = physics.Shape == "circle" ? physics.Radius : Math.Sqrt(physics.Width * physics.Width + physics.Depth * physics.Depth) / 2;
-                obstacles.Add(new(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians)), ox, oz, reach);
+                var shape = new Obstacle(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians));
+                var matter = MatterLaw.Of(NightLights.LibraryId(project, placement, components));
+                if (physics.Movable ?? matter.Loose) AddBody(shape, physics.Mass ?? (matter.Loose ? matter.Mass : 100), matter.Loose ? matter.Grip : MatterLaw.Grip);
+                else obstacles.Add(shape, ox, oz, reach);
             }
         }
         ground = project.Spaces[0].Ground is { } groundId ? TheEnd.Runtime.Library.TerrainMaterials.Find(groundId) : null;
@@ -277,6 +281,7 @@ public sealed partial class GameWorld
             AdvanceAction(actor, dt);
             if (actor.Id == PlayerId) PlayerOrders(actor, dt); else Brain(actor, dt);
         }
+        UpdateBodies(dt);
         UpdateWeather();
         UpdateEffects(dt);
         UpdateArena(dt);
@@ -300,7 +305,7 @@ public sealed partial class GameWorld
             case "interact":
                 var id = player.OrderTargetId!;
                 var (tx, tz, reach) = Find(id) is { } npc ? (npc.X, npc.Z, InteractDistance)
-                    : placements.TryGetValue(id, out var p) ? (p.Placement.X, p.Placement.Z, Math.Max(InteractDistance, p.Components.Interaction?.Radius ?? 0) + (arenaOf(p) is not null ? 1.5 : 0))
+                    : placements.TryGetValue(id, out var p) ? (p.Placement.X + MovedBy(id).X, p.Placement.Z + MovedBy(id).Z, Math.Max(InteractDistance, p.Components.Interaction?.Radius ?? 0) + (arenaOf(p) is not null ? 1.5 : 0))
                     : zones.TryGetValue(id, out var zn) ? (zn.X, zn.Z, Math.Max(InteractDistance, zn.Radius ?? 2.5))
                     : (player.X, player.Z, 0);
                 if (Distance(player.X, player.Z, tx, tz) <= reach) { player.Order = "none"; Interact(id); }
@@ -382,6 +387,7 @@ public sealed partial class GameWorld
     private void ResolveHits(Actor attacker, AttackProfile attack)
     {
         var cosHalf = Math.Cos(Math.Min(360, attack.ArcDegrees) * Math.PI / 360);
+        var push = attack.Push ?? MatterLaw.BlowOf(attack.Damage);
         // Copy: a lethal hit on the hero resets the arena and edits the actor list.
         foreach (var target in actors.ToList())
         {
@@ -396,6 +402,13 @@ public sealed partial class GameWorld
             if (!ClearLine(attacker.X, attacker.Z, target.X, target.Z)) continue;
             attacker.HitIds.Add(target.Id);
             Damage(attacker, target, attack.Damage, null);
+            var (px, pz) = distance > .01 ? Direction(attacker.X, attacker.Z, target.X, target.Z) : (attacker.AttackFacingX, attacker.AttackFacingZ); Shove(target, px, pz, push);
+        }
+        foreach (var body in BodiesNear(attacker.X, attacker.Z, attack.Range).ToList())
+        {
+            if (attacker.HitIds.Contains(body.Id) || Distance(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z) > attack.Range + body.Round) continue;
+            var (bx, bz) = Direction(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z); if (bx * attacker.AttackFacingX + bz * attacker.AttackFacingZ < cosHalf) continue;
+            attacker.HitIds.Add(body.Id); Shove(body, bx, bz, push);
         }
     }
     private void Damage(Actor attacker, Actor target, double amount, string? skillName)
@@ -443,8 +456,9 @@ public sealed partial class GameWorld
                     if (target == caster || !target.Alive || !Hostile(caster, target) || Distance(caster, target) > skill.Range + ActorRadius) continue;
                     var (tx, tz) = Direction(caster.X, caster.Z, target.X, target.Z);
                     if (Distance(caster, target) > .01 && tx * dx + tz * dz < cosHalf || !ClearLine(caster.X, caster.Z, target.X, target.Z)) continue;
-                    Damage(caster, target, skill.Damage, skill.Name);
+                    Damage(caster, target, skill.Damage, skill.Name); Shove(target, tx, tz, PushOf(skill));
                 }
+                Blast(caster.X + dx * skill.Range * .5, caster.Z + dz * skill.Range * .5, skill.Range * .5, PushOf(skill));
                 Impact(caster, skill, caster.X + dx * skill.Range * .5, caster.Z + dz * skill.Range * .5);
                 break;
             case "dash":
@@ -457,12 +471,13 @@ public sealed partial class GameWorld
                     caster.X = nx; caster.Z = nz;
                     foreach (var target in actors.ToList())
                         if (target != caster && target.Alive && Hostile(caster, target) && Distance(caster, target) <= skill.Radius + ActorRadius && hit.Add(target.Id))
-                            Damage(caster, target, skill.Damage, skill.Name);
+                        { Damage(caster, target, skill.Damage, skill.Name); Shove(target, dx, dz, PushOf(skill)); }
                 }
                 Impact(caster, skill, caster.X, caster.Z);
                 break;
         }
     }
+    private static double PushOf(SkillDefinition skill) => skill.Push ?? MatterLaw.SpellOf(skill.Damage);
     private void Impact(Actor caster, SkillDefinition skill, double x, double z) =>
         effects.Add(new() { Id = "fx-" + (++serial), OwnerId = caster.Id, SkillId = skill.Id, Kind = "impact", X = x, Z = z, DirX = caster.AttackFacingX, DirZ = caster.AttackFacingZ });
     private void UpdateEffects(double dt)
@@ -478,7 +493,8 @@ public sealed partial class GameWorld
                 if (effect.Time < skill.DelayMs / 1000) continue;
                 foreach (var target in actors.ToList())
                     if (target != owner && target.Alive && Hostile(owner, target) && Distance(effect.X, effect.Z, target.X, target.Z) <= skill.Radius + ActorRadius)
-                        Damage(owner, target, skill.Damage, skill.Name);
+                    { Damage(owner, target, skill.Damage, skill.Name); var (ax, az) = Direction(effect.X, effect.Z, target.X, target.Z); Shove(target, ax, az, PushOf(skill)); }
+                Blast(effect.X, effect.Z, skill.Radius, PushOf(skill));
                 effects.Remove(effect); Impact(owner, skill, effect.X, effect.Z); continue;
             }
             // Projectile: sub-steps no longer than its radius, so fast shots cannot tunnel through a target.
@@ -488,11 +504,15 @@ public sealed partial class GameWorld
             for (var i = 0; i < parts && !done; i++)
             {
                 effect.X += effect.DirX * travel / parts; effect.Z += effect.DirZ * travel / parts; effect.Traveled += travel / parts;
-                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0))) { done = true; break; }
+                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0)))
+                {
+                    foreach (var body in BodiesNear(effect.X, effect.Z, 0).ToList()) if (Inside(body.Shape, effect.X, effect.Z, 0)) Shove(body, effect.DirX, effect.DirZ, PushOf(skill));
+                    done = true; break;
+                }
                 foreach (var target in actors.ToList())
                 {
                     if (target == owner || !target.Alive || !Hostile(owner, target) || effect.HitIds.Contains(target.Id) || Distance(effect.X, effect.Z, target.X, target.Z) > skill.Radius + ActorRadius) continue;
-                    effect.HitIds.Add(target.Id); Damage(owner, target, skill.Damage, skill.Name);
+                    effect.HitIds.Add(target.Id); Damage(owner, target, skill.Damage, skill.Name); Shove(target, effect.DirX, effect.DirZ, PushOf(skill));
                     if (skill.Pierce != true) { done = true; break; }
                 }
             }
@@ -530,7 +550,7 @@ public sealed partial class GameWorld
     }
     private void Revive(Actor actor)
     {
-        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.Respawn = 0; actor.LastAttackerId = null;
+        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Respawn = 0; actor.LastAttackerId = null;
     }
     private void PlayerDefeated()
     {
@@ -538,7 +558,7 @@ public sealed partial class GameWorld
         QuestsOnHeroDefeat();
         if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }
         else Event("death", "Вы пали. Возвращение к точке появления; вещи сохранены.");
-        player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.Order = "none"; player.ArenaRunId = null;
+        player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.PushX = player.PushZ = 0; player.Order = "none"; player.ArenaRunId = null;
         foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
     }
 
@@ -704,6 +724,7 @@ public sealed partial class GameWorld
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
+        if (actor.Id == PlayerId && PushAhead(actor, dx, dz, step)) return true;
         // Slide along the obstacle instead of sticking to it.
         if (Math.Abs(dx) > .05 && CanStand(actor, actor.X + Math.Sign(dx) * step, actor.Z)) { actor.X += Math.Sign(dx) * step; actor.Moving = true; return true; }
         if (Math.Abs(dz) > .05 && CanStand(actor, actor.X, actor.Z + Math.Sign(dz) * step)) { actor.Z += Math.Sign(dz) * step; actor.Moving = true; return true; }
@@ -842,7 +863,7 @@ public sealed partial class GameWorld
         Settlements = [.. settlements.Values],
         SpawnLedgers = [.. spawnLedgers.Values],
         PermanentDeadNpcIds = [.. permanentDeadNpcIds],
-        GatheredPlants = [.. gathered],
+        GatheredPlants = [.. gathered], MovedThings = MovedThings(),
         Rain = Rain > 0 ? Rain : null, Wetness = Wetness > 0 ? Wetness : null, WeatherOrder = weatherOrder, WeatherOrderUntil = weatherOrderUntil > 0 ? weatherOrderUntil : null,
         Actors = actors.Select(a => new ActorState
         {
@@ -850,7 +871,7 @@ public sealed partial class GameWorld
             FacingX = Math.Clamp(a.FacingX, -1, 1), FacingZ = Math.Clamp(a.FacingZ, -1, 1), Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = Math.Min(a.ActionTime, 100000),
             ActionId = a.ActionId, AttackFacingX = Math.Clamp(a.AttackFacingX, -1, 1), AttackFacingZ = Math.Clamp(a.AttackFacingZ, -1, 1), HitIds = [.. a.HitIds],
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId,
-            ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving,
+            ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
             CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
         }).ToList()
@@ -875,7 +896,7 @@ public sealed partial class GameWorld
                 Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
                 FacingX = a.FacingX, FacingZ = a.FacingZ, Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = a.ActionTime, ActionId = a.ActionId,
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
-                OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving,
+                OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
                 CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0
             });
@@ -891,7 +912,7 @@ public sealed partial class GameWorld
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);
-        world.RestoreWeather(state);
+        world.RestoreWeather(state); world.RestoreBodies(state);
         world.gathered.Clear(); world.gatheredIds.Clear(); foreach (var id in state.GatheredPlants) world.Remember(id);
         world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
         world.flags.Clear(); world.flags.UnionWith(state.Flags);

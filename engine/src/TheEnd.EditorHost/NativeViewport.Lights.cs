@@ -1,0 +1,86 @@
+using Microsoft.Xna.Framework.Graphics;
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
+using XColor = Microsoft.Xna.Framework.Color;
+using XPoint = Microsoft.Xna.Framework.Vector2;
+using XRectangle = Microsoft.Xna.Framework.Rectangle;
+using Matrix = Microsoft.Xna.Framework.Matrix;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>
+/// The light of the world on one small picture: the colour of the hour, with lamps, fires and windows added to it. The finished frame is
+/// multiplied by it, so a lit place keeps its own colours. Half the size of the window; costs the lights on the screen.
+/// </summary>
+public sealed partial class NativeViewport
+{
+    private const int GlowSize = 128;
+    private RenderTarget2D? lightMap; private Texture2D? glow; private LightMap? lights; private ProjectDocument? lightsOf; private bool lightReady;
+    private readonly List<(WorldLight Light, double X, double Z, float Strength)> litNow = [];
+
+    private static double HourOf(GameWorldState world) => world.WorldClockTicks is { } clock ? clock / (double)GameWorld.TicksPerHour % 24 : world.WorldHour ?? 12;
+
+    /// <summary>Done before anything is drawn on the screen: a second picture cannot be painted in the middle of the first.</summary>
+    private void PrepareLight(GameWorldState world, ProjectDocument project, Matrix camera, int width, int height, double left, double top, double right, double bottom)
+    {
+        var hour = HourOf(world); var (r, g, b) = DayLight.At(hour, world.Rain ?? 0); litNow.Clear(); lightReady = false;
+        if (r > .995 && g > .995 && b > .995) return;
+        if (NightLights.Dusk(hour, world.Rain ?? 0) > 0)
+        {
+            if (!ReferenceEquals(lightsOf, project)) { lights = new(project); lightsOf = project; }
+            var time = (DateTime.UtcNow - playStarted).TotalSeconds;
+            foreach (var light in lights!.In(left, top, right, bottom))
+            {
+                var strength = NightLights.Strength(light.Kind, light.Seed, hour, world.Rain ?? 0); if (strength <= .01) continue;
+                var phase = light.Seed % 628 / 100.0;
+                if (light.Kind == LightKind.Fire) strength *= .86 + .09 * Math.Sin(time * 9 + phase) + .05 * Math.Sin(time * 23 + phase * 3);
+                else if (light.Kind == LightKind.Lamp) strength *= .97 + .03 * Math.Sin(time * 5 + phase);
+                var (dx, dz) = MovedBy(light.PlacementId); litNow.Add((light, light.X + dx, light.Z + dz, (float)strength));
+            }
+        }
+        int w = Math.Max(1, width / 2), h = Math.Max(1, height / 2);
+        if (lightMap is null || lightMap.Width != w || lightMap.Height != h) { lightMap?.Dispose(); lightMap = new(device, w, h); }
+        if (glow is null)
+        {
+            glow = new(device, GlowSize, GlowSize); var pixels = new XColor[GlowSize * GlowSize];
+            for (var y = 0; y < GlowSize; y++) for (var x = 0; x < GlowSize; x++)
+            {
+                var d = Math.Sqrt(Math.Pow((x + .5) / GlowSize * 2 - 1, 2) + Math.Pow((y + .5) / GlowSize * 2 - 1, 2)); var v = (int)(Math.Pow(Math.Clamp(1 - d, 0, 1), 1.6) * 255); pixels[y * GlowSize + x] = new(v, v, v, 255);
+            }
+            glow.SetData(pixels);
+        }
+        device!.SetRenderTarget(lightMap); device.Clear(new XColor((float)r, (float)g, (float)b));
+        batch!.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera * Matrix.CreateScale(w / (float)width, h / (float)height, 1));
+        foreach (var (light, x, z, strength) in litNow)
+        {
+            // A window is bright in itself and throws little around; a lamp and a fire light the place they stand in.
+            Glow(light, x, z, light.Radius, strength * (light.Kind == LightKind.Window ? .75f : 1.05f));
+            if (light.Kind == LightKind.Window) Glow(light, x, z, light.Radius * .45, strength * .7f);
+        }
+        batch.End(); device.SetRenderTarget(null); device.Clear(new XColor(21, 35, 37)); lightReady = true;
+    }
+    private void Glow(WorldLight light, double x, double z, double radius, float strength)
+    {
+        var (r, g, b) = light.Color; var color = new XColor((float)Math.Min(1, r * strength), (float)Math.Min(1, g * strength), (float)Math.Min(1, b * strength));
+        batch!.Draw(glow!, new XPoint((float)x, (float)z), null, color, 0, new XPoint(GlowSize / 2f), new XPoint((float)((radius + light.Wide) * 2 / GlowSize), (float)(radius * 2 / GlowSize)), SpriteEffects.None, 0);
+    }
+    /// <summary>The hour, the clouds and the lights colour the finished picture; the minimap and the window are drawn after it and stay bright.</summary>
+    private void DrawLight(Matrix camera, int width, int height)
+    {
+        if (!lightReady) return;
+        batch!.Begin(SpriteSortMode.Deferred, Multiply, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
+        batch.Draw(lightMap!, new XRectangle(0, 0, width, height), XColor.White); batch.End();
+        if (litNow.Count == 0) return;
+        // A soft halo in the air right at the flame, so it looks brighter than what it lights.
+        batch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
+        foreach (var (light, x, z, strength) in litNow) Glow(light, x, z, light.Kind == LightKind.Window ? .55 : light.Kind == LightKind.Fire ? 1.8 : 1.3, strength * (light.Kind == LightKind.Window ? .22f : .42f));
+        batch.End();
+    }
+    private void ClearLight() { lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
+
+    // Loose things are drawn where the game has them now.
+    private readonly Dictionary<string, (double X, double Z)> movedThings = new(StringComparer.Ordinal);
+    private void ReadMoved(GameWorldState world) { movedThings.Clear(); foreach (var thing in world.MovedThings) movedThings[thing.Id] = (thing.Dx, thing.Dz); }
+    private (double X, double Z) MovedBy(string id) => movedThings.GetValueOrDefault(id);
+}

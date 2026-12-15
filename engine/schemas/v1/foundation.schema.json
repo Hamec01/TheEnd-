@@ -377,6 +377,14 @@
         },
         "roof": {
           "type": "boolean"
+        },
+        "mass": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10000000
+        },
+        "movable": {
+          "type": "boolean"
         }
       }
     },
@@ -533,6 +541,9 @@
         },
         "links": {
           "$ref": "#/$defs/LinkComponent"
+        },
+        "light": {
+          "$ref": "#/$defs/LightComponent"
         }
       }
     },
@@ -561,6 +572,9 @@
         },
         "links": {
           "$ref": "#/$defs/LinkComponent"
+        },
+        "light": {
+          "$ref": "#/$defs/LightComponent"
         }
       }
     },
@@ -1972,6 +1986,11 @@
           "type": "number",
           "minimum": 0,
           "maximum": 10000
+        },
+        "push": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
         }
       }
     },
@@ -2292,6 +2311,11 @@
         "variationInstanceId": {
           "type": "string",
           "maxLength": 100
+        },
+        "mass": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000000
         }
       }
     },
@@ -2843,6 +2867,16 @@
           "type": "number",
           "minimum": -10000000,
           "maximum": 10000000
+        },
+        "pushX": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "pushZ": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
         }
       }
     },
@@ -3364,6 +3398,13 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
+        },
+        "movedThings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MovedThing"
+          },
+          "maxItems": 20000
         }
       }
     },
@@ -3768,6 +3809,11 @@
         "impactVfxEntryId": {
           "type": "string",
           "maxLength": 100
+        },
+        "push": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
         }
       }
     },
@@ -7367,6 +7413,82 @@
           "items": {
             "$ref": "#/$defs/ScaleAssignment"
           }
+        }
+      }
+    },
+    "LightComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "on"
+      ],
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "lamp",
+            "fire",
+            "window"
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 60
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "offsetX": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "offsetZ": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        }
+      }
+    },
+    "MovedThing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "dx",
+        "dz"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "dx": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "dz": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "vx": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "vz": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
         }
       }
     }

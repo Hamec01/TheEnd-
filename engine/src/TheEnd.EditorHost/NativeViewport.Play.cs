@@ -88,6 +88,8 @@ public sealed partial class NativeViewport
         var camera = PlayCamera(width, height, hero);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
+        double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
+        ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
         var space = attachment.Project.Spaces[0];
         batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero, new XPoint((float)space.Width, (float)space.Depth), SpriteEffects.None, 0);
@@ -97,7 +99,6 @@ public sealed partial class NativeViewport
             DrawTerrain(false, camera, width, height);
             DrawSprites(ground);
         }
-        double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         if (world.Rain > 0 || world.Wetness > 0)
         {
             PrepareRain(attachment.Project);
@@ -121,8 +122,10 @@ public sealed partial class NativeViewport
             for (var i = 0; i < drawList.Sprites.Count; i++)
             {
                 var sprite = drawList.Sprites[i];
-                if (sprite.Layer < 0 || sprite.Kind == "spawn" || actorPlacements.Contains(sprite.Id) || !Visible(sprite.X, sprite.Z, Math.Max(sprite.Width, sprite.Height))) continue;
-                playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height), i, false));
+                if (sprite.Layer < 0 || sprite.Kind == "spawn") continue;
+                var (mx, mz) = MovedBy(sprite.Id);
+                if (actorPlacements.Contains(sprite.Id) || !Visible(sprite.X + mx, sprite.Z + mz, Math.Max(sprite.Width, sprite.Height))) continue;
+                playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z + mz, sprite.Height), i, false));
             }
         var trees = VisibleCovers(camera, width, height); var seen = Seen(camera, width, height);
         // A gathered flower or mushroom is gone; a bush stays, only its berries are.
@@ -134,11 +137,15 @@ public sealed partial class NativeViewport
         foreach (var (_, index, isActor) in playDrawables)
             if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
             else if (index < 0) DrawCover(trees[~index], seen, Hides(trees[~index], hero.X, hero.Z) ? .45f : 1);
-            else { oneSprite[0] = drawList!.Sprites[index]; DrawSprites(oneSprite); }
+            else
+            {
+                var sprite = drawList!.Sprites[index]; var (mx, mz) = MovedBy(sprite.Id);
+                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; DrawSprites(oneSprite);
+            }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
         batch.End();
-        DrawDayLight(world, width, height);
+        DrawLight(camera, width, height);
         DrawMinimapOverlay(width, height, attachment.Project, world, hero);
     }
 

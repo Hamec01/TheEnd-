@@ -84,7 +84,8 @@ public static class ProjectPresentation
             Audio = overrides?.Audio ?? inherited?.Audio,
             Vfx = overrides?.Vfx ?? inherited?.Vfx,
             Behavior = overrides?.Behavior ?? inherited?.Behavior,
-            Links = overrides?.Links ?? inherited?.Links
+            Links = overrides?.Links ?? inherited?.Links,
+            Light = overrides?.Light ?? inherited?.Light
         };
     }
 }

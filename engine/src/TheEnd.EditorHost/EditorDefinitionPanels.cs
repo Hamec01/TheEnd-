@@ -150,8 +150,10 @@ public abstract class DefinitionPanel<T> : ContentControl where T : class
         var group = new GroupBox { Header = header }; var s = new StackPanel(); group.Content = s; parent.Children.Add(group);
         var damage = Number(s, "Урон", value.Damage); var range = Number(s, "Дальность, м", value.Range); var arc = Number(s, "Сектор, °", value.ArcDegrees);
         var windup = Number(s, "Замах, мс", value.WindupMs); var active = Number(s, "Удар, мс", value.ActiveMs); var recovery = Number(s, "Восстановление, мс", value.RecoveryMs);
+        var push = Number(s, "Отбрасывание, кг·м/с (человека в 80 кг сила 200 сдвигает на полметра)", value.Push ?? TheEnd.Runtime.Library.MatterLaw.BlowOf(value.Damage));
         return () => new() { Damage = Clamped(damage, value.Damage, 0, 100000), Range = Clamped(range, value.Range, .1, 100), ArcDegrees = Clamped(arc, value.ArcDegrees, 1, 360),
-            WindupMs = Clamped(windup, value.WindupMs, 0, 10000), ActiveMs = Clamped(active, value.ActiveMs, 1, 5000), RecoveryMs = Clamped(recovery, value.RecoveryMs, 0, 10000) };
+            WindupMs = Clamped(windup, value.WindupMs, 0, 10000), ActiveMs = Clamped(active, value.ActiveMs, 1, 5000), RecoveryMs = Clamped(recovery, value.RecoveryMs, 0, 10000),
+            Push = Clamped(push, value.Push ?? TheEnd.Runtime.Library.MatterLaw.BlowOf(value.Damage), 0, 100000) is var j && j == TheEnd.Runtime.Library.MatterLaw.BlowOf(value.Damage) ? null : j };
     }
     /// <summary>Several references: chips with a remove button and a combo to add one.</summary>
     protected Func<List<string>> ManyField(StackPanel parent, string label, IReadOnlyList<(string Id, string Name)> options, IEnumerable<string> values, int limit = int.MaxValue)
@@ -278,6 +280,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
 
         var stats = new GroupBox { Header = "Характеристики" }; var s = new StackPanel(); stats.Content = s; f.Children.Add(stats);
         var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Агрессия, м", c.AggroRadius);
+        var mass = Number(s, "Вес, кг", c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass);
         s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя.", true, 11));
         var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за победу", c.RewardXp);
         var attack = AttackFields(f, "Обычная атака", c.Attack);
@@ -538,7 +541,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         {
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
             MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
-            MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000),
+            MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000), Mass = Clamped(mass, c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass, .1, 1000000) is var kg && kg == TheEnd.Runtime.Library.MatterLaw.ManMass ? null : kg,
             RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Attack = attack(), WeaponItemId = weapon.Value,
             SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue),
             SocialRole = socialRole.Value, AutonomyMode = autonomy.Value, MortalityPolicy = mortality.Value,
