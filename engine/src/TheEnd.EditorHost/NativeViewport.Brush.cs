@@ -139,7 +139,11 @@ public sealed partial class NativeViewport
         if (brush is null) return;
         foreach (var stamp in pendingStamps) DrawGhost(stamp, .75f);
         if (!brushCursorInside) return;
-        if (!scattering) DrawGhost(new(brush[0], brushCursor.X, brushCursor.Y, 1, false, 0), .5f);
+        if (!scattering)
+        {
+            DrawGhost(new(brush[0], brushCursor.X, brushCursor.Y, 1, false, 0), .5f);
+            if (brush[0].Kind == "object" && brush[0].Layer >= 0) DrawChibiGhost(new((float)(brushCursor.X + brush[0].Width / 2 + .7), (float)(brushCursor.Y + brush[0].Height / 2)));
+        }
         if (brushSettings.ScatterRadius > 0) DrawCircleOutline(brushCursor, (float)brushSettings.ScatterRadius, Math.Max(px * 1.5f, .02f), new XColor(120, 200, 255, 180));
         DrawCircleOutline(brushCursor, Math.Max(px * 4, .08f), Math.Max(px * 1.5f, .02f), new XColor(255, 255, 255, 200));
     }
@@ -171,6 +175,18 @@ public sealed partial class NativeViewport
             ghostTextures[assetId] = Texture2D.FromStream(device, bytes); renderDirty = true;
         }
         catch (Exception error) when (error is IOException or InvalidDataException or InvalidOperationException or ArgumentException or NotSupportedException) { }
+    }
+    /// <summary>
+    /// A chibi-sized figure standing at the given feet point: the measure of the world next to the brush and the selected object.
+    /// Height <see cref="TheEnd.Runtime.Library.WorldLaw.ChibiHeight"/>: a door must be a little taller, a tree taller than a one-storey house.
+    /// </summary>
+    private void DrawChibiGhost(XPoint feet)
+    {
+        if (circle is null || whitePixel is null) return;
+        var tall = (float)TheEnd.Runtime.Library.WorldLaw.ChibiHeight; var color = new XColor(255, 214, 120) * .55f;
+        var head = tall * .46f; var body = new XPoint(tall * .36f, tall - head * .85f);
+        batch!.Draw(whitePixel, new XPoint(feet.X - body.X / 2, feet.Y - body.Y), null, color, 0, XPoint.Zero, body, SpriteEffects.None, 0);
+        batch.Draw(circle, new XPoint(feet.X, feet.Y - tall + head / 2), null, color, 0, new XPoint(CircleSize / 2f), new XPoint(head / CircleSize), SpriteEffects.None, 0);
     }
     private void DrawCircleOutline(XPoint center, float radius, float thickness, XColor color)
     {

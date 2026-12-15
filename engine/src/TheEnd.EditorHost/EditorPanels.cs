@@ -79,6 +79,12 @@ public sealed class LibraryPanel : DockPanel
             packs.SelectedIndex = 0;
         }
     }
+    /// <summary>Size this project gives the asset: metres and chibi heights.</summary>
+    private string SizeText(LibraryEntry entry)
+    {
+        var sized = ChibiScale.Sized(entry, session.Project); var height = sized.Height ?? sized.WorldWidth * sized.Aspect;
+        return $"{sized.WorldWidth:0.0} × {height:0.0} м · {height / WorldLaw.ChibiHeight:0.0#} чиби";
+    }
     private void Fill()
     {
         grid.Children.Clear();
@@ -91,7 +97,7 @@ public sealed class LibraryPanel : DockPanel
             var problems = LibraryBrowser.Diagnose(entry);
             var tile = new Button { Width = 96, Margin = new Thickness(3, 3, 0, 3), Padding = new Thickness(4), Cursor = Cursors.Hand, Content = stack, HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 Background = mix.Contains(entry.Id) ? Ui.Selected : Ui.Panel, BorderBrush = problems.Count > 0 ? Brushes.IndianRed : mix.Contains(entry.Id) ? Ui.Accent : Ui.Border, BorderThickness = new Thickness(1),
-                ToolTip = $"{entry.Name}\n{entry.Pack} · {entry.Group}\n{entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м{(problems.Count > 0 ? "\n" + string.Join("\n", problems) : "")}" };
+                ToolTip = $"{entry.Name}\n{entry.Pack} · {entry.Group}\n{SizeText(entry)}{(problems.Count > 0 ? "\n" + string.Join("\n", problems) : "")}" };
             System.Windows.Automation.AutomationProperties.SetName(tile, "Ассет: " + entry.Name);
             tile.Click += async (_, _) => await Choose(entry, (Keyboard.Modifiers & ModifierKeys.Control) != 0);
             var star = new Button { Content = session.Favorites.Contains(entry.Id) ? "★" : "☆", Width = 20, Margin = new Thickness(0, 3, 3, 3), Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top, Foreground = Ui.Accent, Background = Ui.Panel, BorderThickness = new Thickness(0), ToolTip = "В избранное" };
@@ -154,12 +160,82 @@ public sealed class LibraryPanel : DockPanel
         var words = new StackPanel(); strip.Children.Add(words);
         preview.Children.Add(strip);
         words.Children.Add(Ui.Label(entry.Name, false));
-        words.Children.Add(Ui.Label($"{entry.Pack} · {entry.Group} · {entry.WorldWidth:0.0} × {entry.Height ?? 0:0.0} м" + (entry.Frames is > 1 ? $" · кадров {entry.Frames}, {entry.Fps ?? 0:0} в секунду" : ""), true, 11));
+        words.Children.Add(Ui.Label($"{entry.Pack} · {entry.Group} · {SizeText(entry)}" + (entry.Frames is > 1 ? $" · кадров {entry.Frames}, {entry.Fps ?? 0:0} в секунду" : ""), true, 11));
+        if (session.Project is { } project && entry.Category is not ("surface" or "vfx" or "character"))
+        {
+            // Which height class this asset has here: the brush and «Привести мир к закону» size it by this.
+            var classes = ChibiScale.Assignable(project);
+            var choice = new ComboBox { Width = 190, HorizontalAlignment = HorizontalAlignment.Left };
+            System.Windows.Automation.AutomationProperties.SetName(choice, "Рост: класс ассета");
+            choice.Items.Add(ChibiScale.DoorOf(entry, project) is { } door ? $"По двери · {ChibiScale.Door(project) / door:0.0} чиби" : "По закону пака"); foreach (var cls in classes) choice.Items.Add($"{cls.Name} · {cls.Chibi:0.0#} чиби");
+            var current = ChibiScale.ClassOf(entry, project);
+            choice.SelectedIndex = current is null ? 0 : classes.ToList().FindIndex(c => c.Id == current) + 1;
+            choice.SelectionChanged += (_, _) =>
+            {
+                var picked = choice.SelectedIndex <= 0 ? "" : classes[choice.SelectedIndex - 1].Id;
+                if (picked == (current ?? "")) return;
+                var classId = picked == (ChibiScale.DefaultClass(entry) ?? "") ? null : picked; // the default needs no record
+                session.Apply([EditorSession.Op("scale.set") with { WorldScale = ChibiScale.Assign(project, entry.Id, classId, null, ChibiScale.DoorOf(entry, project)) }],
+                    $"«{entry.Name}»: {(picked == "" ? "рост по закону пака" : classes[choice.SelectedIndex - 1].Name.ToLowerInvariant())}. Новые объекты кисти — в этом росте.");
+                if (session.Project is { } now) { Fill(); ShowPreview(entry); }
+            };
+            words.Children.Add(Ui.Row(Ui.Label("Рост:", true, 11), choice));
+            // Folded: the door picture is large, the tiles below must stay in view.
+            if (entry.Category == "building" || ChibiScale.DoorOf(entry, project) is not null)
+                preview.Children.Add(new Expander { Header = "Рост по двери", Foreground = Ui.Text, Content = DoorMark(entry, project), Margin = new Thickness(0, 4, 0, 0) });
+        }
         var problems = LibraryBrowser.Diagnose(entry);
         if (problems.Count > 0) words.Children.Add(Ui.Label("⚠ " + string.Join("; ", problems), true, 11));
         words.Children.Add(Ui.Button("Открыть в Composer", () => session.OpenInComposer(entry.Id), "Asset Composer в панели редактора: этот ассет, если он есть в открытом проекте Composer"));
         if (entry.Category == "character") words.Children.Add(Ui.Button("Левый / правый профиль", () => { previewFlipped = !previewFlipped; if (previewImage is { } image) image.RenderTransform = new ScaleTransform(previewFlipped ? -1 : 1, 1); }, "Правый профиль — зеркало левого"));
         _ = PlayPreview();
+    }
+    /// <summary>
+    /// The door mark: the author moves a line to the top of the door on the picture; the house then grows or shrinks
+    /// until that door is the table's door height (a little taller than a chibi). One command, one Undo.
+    /// </summary>
+    private FrameworkElement DoorMark(LibraryEntry entry, ProjectDocument project)
+    {
+        const double box = 180;
+        var marked = ChibiScale.DoorOf(entry, project);
+        var picture = new Image { Width = box, Height = box, Stretch = Stretch.Uniform };
+        if (previewImage is not null) picture.SetBinding(Image.SourceProperty, new System.Windows.Data.Binding("Source") { Source = previewImage });
+        // Where the picture lies inside the square: Uniform keeps its proportion and centres it.
+        var drawnHeight = entry.Aspect >= 1 ? box : box * entry.Aspect; var top = (box - drawnHeight) / 2;
+        var line = new System.Windows.Shapes.Rectangle { Height = 2, Width = box, Fill = Brushes.OrangeRed, VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false };
+        var figure = new Grid { Width = box, Height = box, HorizontalAlignment = HorizontalAlignment.Left, Background = Ui.Field }; figure.Children.Add(picture); figure.Children.Add(line);
+        var share = marked ?? .2;
+        var note = Ui.Label("", true, 11);
+        void Show()
+        {
+            line.Margin = new Thickness(0, top + drawnHeight * (1 - share) - 1, 0, 0);
+            var chibi = ChibiScale.Door(project) / share;
+            note.Text = $"Верх двери — {share * 100:0} % высоты картинки. Дом станет {chibi:0.0} чиби ({ChibiScale.Metres(chibi):0.0} м), дверь — {ChibiScale.Door(project):0.0} чиби." + (marked is null ? " Пока не отмечено." : "");
+        }
+        var slider = new Slider { Minimum = 3, Maximum = 80, Value = share * 100, Width = box, HorizontalAlignment = HorizontalAlignment.Left };
+        System.Windows.Automation.AutomationProperties.SetName(slider, "Верх двери, % высоты картинки");
+        slider.ValueChanged += (_, _) => { share = Math.Round(slider.Value) / 100; Show(); };
+        Show();
+        var panel = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
+        panel.Children.Add(Ui.Label("Рост по двери: подведите красную линию к верху двери (от низа картинки).", true, 11));
+        panel.Children.Add(figure); panel.Children.Add(slider); panel.Children.Add(note);
+        panel.Children.Add(Ui.Row(
+            Ui.Button("Сохранить дверь", () =>
+            {
+                if (session.Project is not { } now) return;
+                var own = now.WorldScale?.Assignments.FirstOrDefault(a => a.LibraryId == entry.Id);
+                if (session.Apply([EditorSession.Op("scale.set") with { WorldScale = ChibiScale.Assign(now, entry.Id, own?.ClassId, own?.Chibi, share) }],
+                    $"«{entry.Name}»: рост по двери. Новые объекты кисти — в этом росте; уже стоящие — «Привести мир к закону»."))
+                { Fill(); ShowPreview(entry); }
+            }, "Рост дома из двери; одно «Отменить»"),
+            Ui.Button("Снять отметку", () =>
+            {
+                if (session.Project is not { } now || ChibiScale.DoorOf(entry, now) is null) return;
+                var own = now.WorldScale?.Assignments.FirstOrDefault(a => a.LibraryId == entry.Id);
+                if (session.Apply([EditorSession.Op("scale.set") with { WorldScale = ChibiScale.Assign(now, entry.Id, own?.ClassId, own?.Chibi, null) }], $"«{entry.Name}»: отметка двери снята."))
+                { Fill(); ShowPreview(entry); }
+            })));
+        return panel;
     }
     private async Task PlayPreview()
     {
@@ -653,6 +729,26 @@ public sealed class ProjectPanel : ContentControl
             l.Children.Add(Ui.Row(
                 Ui.Button("Проверить", () => { var plan = WorldLawCommand.Plan(p, session.Library); result.Text = Summary(plan); }),
                 Ui.Button("Привести мир к закону", () => { var plan = WorldLawCommand.Plan(p, session.Library); if (plan.Operations.Count == 0) result.Text = "Всё уже по закону."; else session.Apply(plan.Operations, "Мир приведён к закону: " + Summary(plan)); })));
+            // Heights in chibi: what the brush and «Привести мир к закону» give each kind of asset.
+            var scale = new GroupBox { Header = "Рост по чиби" }; var sc = new StackPanel(); scale.Content = sc; stack.Children.Add(scale);
+            sc.Children.Add(Ui.Label($"Чиби — {WorldLaw.ChibiHeight:0.00} м: чуть ниже двери. Дерево выше одноэтажного дома. Дом с отмеченной дверью (Библиотека → дом → «Рост по двери») растёт так, чтобы дверь была ростом «Дверь». Деревья и кусты — по таблице; прочие дома — как нарисованы в Composer, пока им не выбран класс. Новые объекты кисти берут рост отсюда; уже стоящие — «Привести мир к закону».", true, 11));
+            var boxes = new List<(ScaleClass Class, TextBox Box)>();
+            foreach (var cls in ChibiScale.Classes(p))
+            {
+                var row = Ui.Number(cls.Name + $" ({ChibiScale.Metres(cls.Chibi):0.0} м), чиби", cls.Chibi);
+                System.Windows.Automation.AutomationProperties.SetName(row.Box, "Рост в чиби: " + cls.Name);
+                boxes.Add((cls, row.Box)); sc.Children.Add(row.Element);
+            }
+            var problems = ChibiScale.Problems(p);
+            if (problems.Count > 0) sc.Children.Add(Ui.Label("⚠ " + string.Join(" ", problems), true, 11));
+            sc.Children.Add(Ui.Button("Сохранить рост", () =>
+            {
+                var next = p;
+                foreach (var (cls, box) in boxes)
+                    if (Math.Abs(Ui.Read(box, cls.Chibi) - cls.Chibi) > 1e-9) next = next with { WorldScale = ChibiScale.WithClass(next, cls.Id, Math.Clamp(Ui.Read(box, cls.Chibi), .05, 30)) };
+                if (ReferenceEquals(next, p)) { session.Say("Рост не изменился."); return; }
+                session.Apply([EditorSession.Op("scale.set") with { WorldScale = next.WorldScale }], "Таблица роста сохранена. «Привести мир к закону» подгонит уже стоящие объекты.");
+            }, "Записывает таблицу в проект; одно «Отменить»"));
         }
         var create = new GroupBox { Header = "Новый проект" }; var c = new StackPanel(); create.Content = c; stack.Children.Add(create);
         var newName = new TextBox { Text = "Новый мир" }; var nw = Ui.Number("Ширина, м", 256); var nd = Ui.Number("Глубина, м", 256);

@@ -645,8 +645,9 @@ public sealed class EditorShell : Window
     {
         var entries = session.Library.Index().Entries;
         var assetId = components.Graphics?.AssetId ?? placement.AssetId;
-        if (project.ComposerImports.FirstOrDefault(i => i.AtlasAssetId == assetId) is { } import) return entries.FirstOrDefault(e => e.Id == import.SourceAssetId);
-        return placement.PrefabId is { } prefab && prefab.StartsWith("prefab-lib-", StringComparison.Ordinal) ? entries.FirstOrDefault(e => e.Id == prefab["prefab-lib-".Length..]) : null;
+        var found = project.ComposerImports.FirstOrDefault(i => i.AtlasAssetId == assetId) is { } import ? entries.FirstOrDefault(e => e.Id == import.SourceAssetId)
+            : placement.PrefabId is { } prefab && prefab.StartsWith("prefab-lib-", StringComparison.Ordinal) ? entries.FirstOrDefault(e => e.Id == prefab["prefab-lib-".Length..]) : null;
+        return found is null ? null : ChibiScale.Sized(found, project); // the lawful size is the one this project's chibi table gives
     }
 
     // ---------- Temporary web panel and Composer ----------

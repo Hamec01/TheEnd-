@@ -447,6 +447,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         var corners = SelectionCorners(pivot, position, width, height, rotation);
         var color = sprite.Locked is true ? new XColor(150, 150, 150) : sprite.Kind switch { "npc" => new XColor(103, 232, 148), "spawn" => new XColor(251, 191, 36), _ => new XColor(96, 165, 250) };
         for (var i = 0; i < 4; i++) DrawLine(corners[i], corners[(i + 1) % 4], Math.Max(worldUnitsPerPixel * 2, .02f), color);
+        // The measure: a chibi beside the object, feet on its ground line.
+        if (sprite.Kind is not ("npc" or "spawn") && !GroupEdits.IsGround(sprite)) DrawChibiGhost(new(corners.Max(c => c.X) + .7f, corners.Max(c => c.Y)));
         if (sprite.Locked is true) return;
         var (scale, rotate) = SelectionHandles(pivot, position, width, height, rotation, handle * 3);
         if (gizmo == "scale") batch!.Draw(circle!, scale, null, color, 0, new XPoint(CircleSize / 2f), new XPoint(handle * 2 / CircleSize), SpriteEffects.None, 0);

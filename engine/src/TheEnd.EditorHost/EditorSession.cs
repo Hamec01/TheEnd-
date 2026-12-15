@@ -223,6 +223,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public async Task<BrushItem?> LibraryBrushItem(LibraryEntry entry)
     {
         if (Project is not { } p) return null;
+        entry = ChibiScale.Sized(entry, p); // new objects come at the height the project's chibi table gives
         var source = Library.Find(entry.Id);
         var png = await Stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, 1024);
         var asset = Repository.ImportLibraryStill(p.Id, png);
