@@ -94,7 +94,7 @@ public sealed partial class NativeViewport
         if (drawList is not null)
         {
             DrawSprites(belowTerrain);
-            foreach (var stroke in drawList.TerrainStrokes) DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
+            DrawTerrain(editor: false);
             DrawSprites(ground);
         }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));

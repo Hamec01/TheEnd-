@@ -183,7 +183,7 @@ public sealed partial class NativeViewport
     private void DrawChibiGhost(XPoint feet)
     {
         if (circle is null || whitePixel is null) return;
-        var tall = (float)TheEnd.Runtime.Library.WorldLaw.ChibiHeight; var color = new XColor(255, 214, 120) * .55f;
+        var tall = (float)TheEnd.Runtime.Library.WorldLaw.ChibiHeight; var color = new XColor(250, 170, 40) * .8f; // amber: seen on grass, sand and snow alike
         var head = tall * .46f; var body = new XPoint(tall * .36f, tall - head * .85f);
         batch!.Draw(whitePixel, new XPoint(feet.X - body.X / 2, feet.Y - body.Y), null, color, 0, XPoint.Zero, body, SpriteEffects.None, 0);
         batch.Draw(circle, new XPoint(feet.X, feet.Y - tall + head / 2), null, color, 0, new XPoint(CircleSize / 2f), new XPoint(head / CircleSize), SpriteEffects.None, 0);

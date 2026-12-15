@@ -661,37 +661,32 @@ public sealed class TerrainPanel : ContentControl
         stack.Children.Add(Ui.Title("Ландшафт и проходимость"));
         var material = "grass"; double radius = 2; var active = false;
         var state = Ui.Label("Кисть земли выключена.", true);
-        void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {Names[material]}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
+        string NameOf(string id) => TerrainMaterials.Find(id)?.Name ?? id;
+        void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {NameOf(material)}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
         var toggle = new ToggleButton { Content = "Кисть земли", Margin = new Thickness(2), Padding = new Thickness(8, 4, 8, 4), Foreground = Ui.Text, Background = Ui.Field };
         // Checked/Unchecked, not Click: switching it from the keyboard or by UI Automation must turn the brush on too.
         toggle.Checked += (_, _) => { active = true; Push(); }; toggle.Unchecked += (_, _) => { active = false; Push(); };
         stack.Children.Add(toggle);
-        var materials = new WrapPanel();
-        foreach (var (key, label) in Names)
+        // Grounds drawn with the terrain pack's tiles; below them the rule brushes, which change only how the ground is walked.
+        foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {
-            var button = new RadioButton { Content = label, GroupName = "terrain", IsChecked = key == material, Margin = new Thickness(4) };
-            button.Checked += (_, _) => { material = key; Push(); };
-            materials.Children.Add(button);
+            var group = new GroupBox { Header = title }; var materials = new WrapPanel(); group.Content = materials; stack.Children.Add(group);
+            foreach (var m in TerrainMaterials.All.Where(m => kinds.Contains(m.Kind)))
+            {
+                var swatch = new System.Windows.Shapes.Rectangle { Width = 10, Height = 10, Margin = new Thickness(0, 0, 4, 0), Fill = new SolidColorBrush(Color.FromRgb(m.Base.R, m.Base.G, m.Base.B)) };
+                var label = new StackPanel { Orientation = Orientation.Horizontal }; label.Children.Add(swatch); label.Children.Add(new TextBlock { Text = m.Name, Foreground = Ui.Text });
+                var rules = m.Kind == "erase" ? "стирает мазки под собой" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
+                var button = new RadioButton { Content = label, GroupName = "terrain", IsChecked = m.Id == material, Margin = new Thickness(4), ToolTip = $"{m.Name}: {rules}" };
+                System.Windows.Automation.AutomationProperties.SetName(button, m.Name);
+                var key = m.Id; button.Checked += (_, _) => { material = key; Push(); };
+                materials.Children.Add(button);
+            }
         }
-        stack.Children.Add(materials);
         stack.Children.Add(Ui.SliderRow("Радиус, м", .2, 30, radius, "{0:0.0}", v => { radius = Math.Round(v, 1); Push(); }).Element);
         stack.Children.Add(state);
-        stack.Children.Add(Ui.Label("Кисть проходимости и ландшафта: «Проход» открывает путь поверх воды/преград; «Преграда» и «Вода» блокируют; «Дорога» ускоряет (x1.25); «Болото» замедляет (x0.55); «Опасность» предупреждает и замедляет (x0.9); «Ластик» стирает мазки. Один мазок — одно «Отменить».", true, 11));
+        stack.Children.Add(Ui.Label("Земля рисуется тайлами пака terrain-pack-v1 с живым краем; поздний мазок ложится поверх. «Вода» и «Глубокая вода» не пускают; «Мелководье», «Болото», «Грязь», «Снег», «Песок» замедляют; «Дорога» ускоряет (×1.25). «Проход» открывает путь поверх воды и преград, «Преграда» закрывает, «Опасность» предупреждает — их видно только в редакторе. «Ластик» стирает мазки. Один мазок — одно «Отменить».", true, 11));
         Content = Ui.Scroll(stack);
     }
-    private static readonly Dictionary<string, string> Names = new()
-    {
-        ["walkable"] = "Проход",
-        ["blocked"] = "Преграда",
-        ["water"] = "Вода",
-        ["swamp"] = "Болото",
-        ["road"] = "Дорога",
-        ["danger"] = "Опасность",
-        ["grass"] = "Трава",
-        ["dirt"] = "Земля",
-        ["sand"] = "Песок",
-        ["erase"] = "Ластик"
-    };
 }
 
 /// <summary>Project file: open/create, size, underlay, world law, publish.</summary>

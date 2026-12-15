@@ -195,7 +195,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (textureSignatures.TryGetValue(spec.Id, out var previous) && previous != signature) InvalidateTexture(spec.Id);
             textureSignatures[spec.Id] = signature;
         }
-        drawList = list; renderDirty = true;
+        drawList = list; renderDirty = true; terrainDirty = true;
         spriteById = list.Sprites.ToDictionary(s => s.Id, StringComparer.Ordinal);
         textureSpecs = list.Textures.ToDictionary(t => t.Id, StringComparer.Ordinal);
         // An actor without its own placement (the hero) looks like the first object that names its definition: found once, not per frame.
@@ -218,7 +218,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
         CompositionTarget.Rendering -= Render;
-        ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        ClearTerrain(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
 
@@ -314,7 +314,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero,
                     new XPoint((float)drawList.Width, (float)drawList.Depth), SpriteEffects.None, 0);
                 DrawSprites(belowTerrain);
-                foreach (var stroke in drawList.TerrainStrokes) DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
+                DrawTerrain(editor: true);
                 if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
                 DrawSprites(ground);
                 DrawSprites(drawList.Sprites.Where(s => s.Layer >= 0));
@@ -543,13 +543,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             batch!.Draw(whitePixel!, (points[i] + points[i - 1]) * .5f, null, color, MathF.Atan2(delta.Y, delta.X), new XPoint(.5f), new XPoint(length, diameter), SpriteEffects.None, 0);
         }
     }
-    private static XColor TerrainColor(string material) => material switch
-    {
-        "grass" => new(86, 126, 72), "dirt" => new(124, 88, 58), "sand" => new(205, 180, 113),
-        "water" => new(53, 117, 157), "road" => new(114, 106, 91), "swamp" => new(58, 92, 54),
-        "blocked" => new(140, 40, 40), "walkable" => new(120, 190, 100), "danger" => new(210, 80, 30),
-        "erase" => new(47, 66, 59), _ => XColor.Magenta
-    };
+    private static XColor TerrainColor(string material) => TheEnd.Runtime.Library.TerrainMaterials.Find(material) is { } m ? new(m.Base.R, m.Base.G, m.Base.B) : XColor.Magenta;
     private PresentationParameters Parameters(int width, int height) => new()
     {
         DeviceWindowHandle = child, BackBufferWidth = width, BackBufferHeight = height, BackBufferFormat = SurfaceFormat.Color,
