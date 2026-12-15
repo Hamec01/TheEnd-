@@ -25,7 +25,12 @@ function Find-Control($type) {
 }
 $kind = switch ($Do) { 'set' { [Windows.Automation.ControlType]::Edit } 'get' { [Windows.Automation.ControlType]::Edit } 'focus' { [Windows.Automation.ControlType]::Edit } 'select' { $null } 'add' { $null } default { [Windows.Automation.ControlType]::Button } }
 function Find-Target {
-    if ($Do -notin 'select', 'add') { return Find-Control $kind }
+    if ($Do -notin 'select', 'add') {
+        $found = Find-Control $kind
+        # A choice such as a terrain material is a radio button, not a push button.
+        if (-not $found -and $Do -in 'exists', 'enabled', 'toggle') { $found = Find-Control ([Windows.Automation.ControlType]::RadioButton) }
+        return $found
+    }
     $found = Find-Control ([Windows.Automation.ControlType]::ComboBox)
     if ($found) { return $found }
     return Find-Control ([Windows.Automation.ControlType]::List)
