@@ -83,6 +83,7 @@ public static class WorldLaw
         "deep" => new() { Shape = "box", Solid = true, Width = width * .85, Depth = Math.Max(.3, Math.Min(height * .6, width * .7)), Radius = width * .43 },
         "trunk" => new() { Shape = "circle", Solid = true, Width = .5, Depth = .5, Radius = Math.Clamp(width * .07, .2, .8) },
         "round" => new() { Shape = "circle", Solid = true, Width = width * .6, Depth = width * .6, Radius = width * .3 },
+        "roof" => new() { Shape = "box", Solid = false, Roof = true, Width = width * .9, Depth = Math.Max(.5, width * .55), Radius = width * .45 },
         _ => null
     };
     /// <summary>Depth-sort key: the ground line of the drawn image.</summary>

@@ -284,6 +284,8 @@ public sealed class CoverField
         return true;
         bool Rock(double px, double pz) => massif.Near.CoverAt(px, pz) is { } id && TerrainCovers.Rows[id][0].Plants[0].Mountain;
     }
+    /// <summary>The ground drawn at a point; null where nothing is.</summary>
+    public TerrainMaterial? GroundAt(double x, double z) => new Region(this, x, z, x, z).GroundAt(x, z);
     /// <summary>The nearest thing to gather around a point that was not taken yet.</summary>
     public CoverItem? Gatherable(double x, double z, double radius, Func<string, bool> taken)
     {

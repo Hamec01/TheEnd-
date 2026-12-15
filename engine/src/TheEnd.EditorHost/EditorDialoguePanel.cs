@@ -46,6 +46,7 @@ public sealed class DialogueGraphEditor : ContentControl
         ("questActive", "Квест активен"),
         ("questNotCompleted", "Квест не выполнен"),
         ("worldHourBetween", "Час суток между"),
+        ("weatherIs", "Погода (rain — дождь, clear — ясно)"),
         ("npcKnowsFact", "NPC знает факт"),
         ("heroKnowsFact", "Герой знает факт"),
         ("npcBelievesFact", "NPC верит слуху")
@@ -70,7 +71,8 @@ public sealed class DialogueGraphEditor : ContentControl
         ("take_item", "Забрать предмет"),
         ("change_relationship", "Изменить отношение"),
         ("grant_knowledge", "Передать слух/факт"),
-        ("set_flag", "Установить флаг")
+        ("set_flag", "Установить флаг"),
+        ("set_weather", "Погода: rain, clear, auto; число — минут")
     ];
 
     public DialogueGraphEditor(EditorSession session)

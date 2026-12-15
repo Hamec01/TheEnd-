@@ -241,6 +241,7 @@ public sealed partial class GameWorld
             case "startDialogue": StartDialogue(input.TargetId, input.DialogueId); break;
             case "chooseDialogue": ChooseDialogue(input.DialogueId, input.ChoiceId); break;
             case "closeDialogue": activeDialogue = null; break;
+            case "setWeather" when input.TargetId is { } weather: OrderWeather(weather, 0); break;
             case "setWorldHour" when input.WorldHour is { } wh: SetWorldHour(wh); break;
             case "assignVacancy" when input.SettlementId is { } sid && input.VacancyId is { } vid && input.TargetId is { } tid: AssignVacancy(sid, vid, tid, input.Forced == true); break;
             case "reportSettlementDeficit" when input.SettlementId is { } sid && input.DeficitKind is { } dk: ReportSettlementDeficit(sid, dk, 30); break;
@@ -276,6 +277,7 @@ public sealed partial class GameWorld
             AdvanceAction(actor, dt);
             if (actor.Id == PlayerId) PlayerOrders(actor, dt); else Brain(actor, dt);
         }
+        UpdateWeather();
         UpdateEffects(dt);
         UpdateArena(dt);
         UpdateZones(dt);
@@ -841,6 +843,7 @@ public sealed partial class GameWorld
         SpawnLedgers = [.. spawnLedgers.Values],
         PermanentDeadNpcIds = [.. permanentDeadNpcIds],
         GatheredPlants = [.. gathered],
+        Rain = Rain > 0 ? Rain : null, Wetness = Wetness > 0 ? Wetness : null, WeatherOrder = weatherOrder, WeatherOrderUntil = weatherOrderUntil > 0 ? weatherOrderUntil : null,
         Actors = actors.Select(a => new ActorState
         {
             Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
@@ -888,6 +891,7 @@ public sealed partial class GameWorld
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);
+        world.RestoreWeather(state);
         world.gathered.Clear(); world.gatheredIds.Clear(); foreach (var id in state.GatheredPlants) world.Remember(id);
         world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
         world.flags.Clear(); world.flags.UnionWith(state.Flags);

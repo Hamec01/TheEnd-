@@ -1221,6 +1221,9 @@ public sealed partial class GameWorld
                         RecheckQuests();
                     }
                     break;
+                case "set_weather":
+                    OrderWeather(effect.TargetId, effect.Amount ?? 0);
+                    break;
                 case "giveItem":
                 case "grant_item":
                     if (!string.IsNullOrEmpty(effect.TargetId) && rewardReceipts.Add(receiptKey))

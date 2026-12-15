@@ -374,6 +374,9 @@
           "type": "number",
           "minimum": -100000,
           "maximum": 100000
+        },
+        "roof": {
+          "type": "boolean"
         }
       }
     },
@@ -3339,6 +3342,28 @@
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
           "maxItems": 20000
+        },
+        "rain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "wetness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weatherOrder": {
+          "type": "string",
+          "enum": [
+            "rain",
+            "clear"
+          ]
+        },
+        "weatherOrderUntil": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       }
     },
@@ -3378,7 +3403,8 @@
             "reportSettlementDeficit",
             "socialInteract",
             "presentEvidence",
-            "startDialogue"
+            "startDialogue",
+            "setWeather"
           ]
         },
         "x": {
@@ -4080,6 +4106,9 @@
         "surfaceMaterial": {
           "type": "string",
           "maxLength": 40
+        },
+        "indoor": {
+          "type": "boolean"
         }
       }
     },
@@ -4237,7 +4266,8 @@
             "npcNotBelieves",
             "settlementNeedBelow",
             "spawnSourceActive",
-            "spawnSourceCleared"
+            "spawnSourceCleared",
+            "weatherIs"
           ]
         },
         "targetId": {
@@ -4786,7 +4816,8 @@
             "record_npc_memory",
             "change_npc_goal",
             "enable_spawn_source",
-            "disable_spawn_source"
+            "disable_spawn_source",
+            "set_weather"
           ]
         },
         "targetId": {

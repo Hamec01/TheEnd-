@@ -216,7 +216,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
         CompositionTarget.Rendering -= Render;
-        ClearTerrain(); ClearCovers(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        ClearTerrain(); ClearCovers(); ClearRain(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
 

@@ -137,6 +137,9 @@ public static class GameplayRules
                 Warn(path, $"«{ownerName}»: эффект '{eff.Type}' пока не работает: в игре он ничего не сделает.", "quest.effect.unsupported");
             switch (eff.Type)
             {
+                case "set_weather" when eff.TargetId is not ("rain" or "clear" or "auto"):
+                    Error(path, $"«{ownerName}»: погода бывает rain (дождь), clear (ясно) или auto (сама по себе), а не «{eff.TargetId}».");
+                    break;
                 case "grant_item" or "remove_item":
                     if (!items.ContainsKey(eff.TargetId)) Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестный предмет «{eff.TargetId}».");
                     break;

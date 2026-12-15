@@ -84,6 +84,7 @@ VariationChecks.Run(Check);
 ScaleChecks.Run(Check);
 TerrainChecks.Run(Check);
 CoverChecks.Run(Check);
+WeatherChecks.Run(Check);
 SmartBrushChecks.Run(Check);
 KeyMapChecks.Run(Check);
 var benchmark = GameBenchmark.Run(quick: true);

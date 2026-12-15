@@ -97,6 +97,13 @@ public sealed partial class NativeViewport
             DrawTerrain(false, camera, width, height);
             DrawSprites(ground);
         }
+        double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
+        if (world.Rain > 0 || world.Wetness > 0)
+        {
+            PrepareRain(attachment.Project);
+            DrawPuddles(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
+            DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, false);
+        }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
         // Telegraphs under the actors: the player must see enemy attacks coming.
         foreach (var actor in world.Actors.Where(a => a.Action == "windup")) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
@@ -129,7 +136,9 @@ public sealed partial class NativeViewport
             else if (index < 0) DrawCover(trees[~index], seen, Hides(trees[~index], hero.X, hero.Z) ? .45f : 1);
             else { oneSprite[0] = drawList!.Sprites[index]; DrawSprites(oneSprite); }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
+        if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
         batch.End();
+        DrawDayLight(world, width, height);
         DrawMinimapOverlay(width, height, attachment.Project, world, hero);
     }
 
@@ -244,6 +253,7 @@ public sealed partial class NativeViewport
             DrawLine(position, position + new XPoint((float)actor.FacingX, (float)actor.FacingZ) * .7f, Math.Max(px * 3, .08f), XColor.White);
             height = 1.2f;
         }
+        DrawWetActor(actor, height);
         if (isHero) DrawRing(position, .55f, Math.Max(px * 2, .03f), new XColor(120, 200, 255, 200));
         if (dead || actor.Team == "neutral" && actor.Hp >= actor.MaxHp) return;
         var barWidth = 1.2f; var barTop = position + new XPoint(-barWidth / 2, -height - .35f); var barHeight = Math.Max(px * 5, .1f);

@@ -1772,6 +1772,8 @@ public sealed partial class GameWorld
                 return heroKnowledge.Any(k => k.FactId == (c.TargetId ?? ""));
             case "notHeroKnowledge":
                 return heroKnowledge.All(k => k.FactId != (c.TargetId ?? ""));
+            case "weatherIs":
+                return (c.ExpectedValue ?? c.TargetId) is "clear" ? Rain < .2 : Rain >= .2;
             case "clockAfterTick":
                 return Tick >= (long)(c.Value ?? 0);
             case "clockBeforeTick":

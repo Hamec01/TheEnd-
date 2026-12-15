@@ -401,9 +401,10 @@ public sealed class InspectorPanel : ContentControl
         var physicsBox = new GroupBox { Header = "Коллизия (у основания картинки)" }; var ph = new StackPanel(); physicsBox.Content = ph; stack.Children.Add(physicsBox);
         var physics = resolved.Physics;
         var solid = new CheckBox { Content = "Твёрдый — герой не проходит", IsChecked = physics?.Solid == true };
+        var roof = new CheckBox { Content = "Крыша — в этих границах нет дождя", IsChecked = physics?.Roof == true };
         var shape = new ComboBox { ItemsSource = new[] { "circle", "box" }, SelectedItem = physics?.Shape ?? "circle" };
         var pw = Ui.Number("Ширина / ∅, м", physics?.Shape == "box" ? physics.Width : (physics?.Radius ?? .5) * 2); var pd = Ui.Number("Глубина, м", physics?.Depth ?? 1);
-        ph.Children.Add(solid); ph.Children.Add(Ui.Row(Ui.Label("Форма "), shape)); ph.Children.Add(pw.Element); ph.Children.Add(pd.Element);
+        ph.Children.Add(solid); ph.Children.Add(roof); ph.Children.Add(Ui.Row(Ui.Label("Форма "), shape)); ph.Children.Add(pw.Element); ph.Children.Add(pd.Element);
         var ox = Ui.Number("Сдвиг X, м", physics?.OffsetX ?? 0); var oz = Ui.Number("Сдвиг Z, м", physics?.OffsetZ ?? 0);
         ph.Children.Add(ox.Element); ph.Children.Add(oz.Element);
         var physicsForInstance = new CheckBox { Content = prefab is null ? "" : "Только для этого экземпляра (иначе — для всех копий prefab)", IsChecked = p.Overrides?.Physics is not null, Visibility = prefab is null ? Visibility.Collapsed : Visibility.Visible };
@@ -411,7 +412,7 @@ public sealed class InspectorPanel : ContentControl
         // One click presets; fine-tune on the map with C (collider mode).
         ph.Children.Add(Ui.Label("Пресеты:", true, 11));
         var presets = new WrapPanel();
-        foreach (var (key, label) in new[] { ("foundation", "Фундамент"), ("deep", "Весь дом"), ("trunk", "Ствол"), ("round", "Круглый"), ("none", "Проходимый") })
+        foreach (var (key, label) in new[] { ("foundation", "Фундамент"), ("deep", "Весь дом"), ("trunk", "Ствол"), ("round", "Круглый"), ("roof", "Навес"), ("none", "Проходимый") })
             presets.Children.Add(Ui.Button(label, () => ApplyPhysics(project, p, prefab, WorldLaw.Preset(key, p.Width, p.Height), physicsForInstance.IsChecked == true,
                 key == "none" ? "Объект проходим." : $"Коллизия: {label}.")));
         ph.Children.Add(presets);
@@ -446,8 +447,8 @@ public sealed class InspectorPanel : ContentControl
                     Width = width, Height = height, Rotation = Math.Clamp(Ui.Read(rot.Box, p.Rotation), -360, 360), Layer = (long)Math.Round(Ui.Read(layer.Box, p.Layer ?? 0)),
                     FlipX = flip.IsChecked == true ? true : null, Visible = visible.IsChecked == true, Locked = locked.IsChecked == true,
                     Overrides = overrides.Links is null && overrides.Interaction is null && overrides.Physics is null && overrides.Graphics is null && overrides.Audio is null && overrides.Vfx is null && overrides.Behavior is null ? null : overrides };
-                var newPhysics = solid.IsChecked == true || physics is not null
-                    ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
+                var newPhysics = solid.IsChecked == true || roof.IsChecked == true || physics is not null
+                    ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Roof = roof.IsChecked == true ? true : null, Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
                         OffsetX = Ui.Read(ox.Box, 0) is var dx && dx != 0 ? dx : null, OffsetZ = Ui.Read(oz.Box, 0) is var dz && dz != 0 ? dz : null }
                     : null;
                 if (ContractJson.Write(next) == ContractJson.Write(p) && ContractJson.Write(newPhysics) == ContractJson.Write(physics)) { session.Say("Изменений нет."); return; }
@@ -820,7 +821,7 @@ public sealed class PlayPanel : ContentControl
     private readonly EditorSession session;
     private readonly NativeViewport viewport;
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
-    private readonly StackPanel hud = new();
+    private readonly StackPanel hud = new(); private bool skyOpen = Environment.GetEnvironmentVariable("THEEND_DEBUG_CLOCK") == "1";
     private readonly Button start, stop;
     private ProjectDocument? playing;
     private readonly Button save;
@@ -907,7 +908,7 @@ public sealed class PlayPanel : ContentControl
         hud.Children.Clear();
         var hero = world.Actors[0];
         hud.Children.Add(new ProgressBar { Minimum = 0, Maximum = hero.MaxHp, Value = hero.Hp, Height = 14, Foreground = Ui.Good, Background = Ui.Field, Margin = new Thickness(0, 6, 0, 2) });
-        hud.Children.Add(Ui.Label($"Здоровье {Math.Ceiling(hero.Hp)}/{hero.MaxHp} · Золото {world.Gold} · Опыт {world.Xp} · 🕒 {world.WorldHour ?? 8:00}:00 (День {world.WorldDay ?? 1}){(world.Arena is { } a ? $" · Арена: волна {a.Wave + 1}" : "")}{(world.CombatMode ? " · ⚔" : "")}"));
+        hud.Children.Add(Ui.Label($"Здоровье {Math.Ceiling(hero.Hp)}/{hero.MaxHp} · Золото {world.Gold} · Опыт {world.Xp} · 🕒 {world.WorldHour ?? 8:00}:00, {DayLight.Name(world.WorldHour ?? 8)}{(world.Rain > .2 ? ", дождь" : "")} (День {world.WorldDay ?? 1}){(world.Arena is { } a ? $" · Арена: волна {a.Wave + 1}" : "")}{(world.CombatMode ? " · ⚔" : "")}"));
         var clockRow = new WrapPanel { Margin = new Thickness(0, 2, 0, 2) };
         clockRow.Children.Add(Ui.Label("Время суток: ", true, 11));
         foreach (var (hr, label) in new[] { (8L, "Утро 08:00"), (14L, "День 14:00"), (20L, "Вечер 20:00"), (23L, "Ночь 23:00") })
@@ -918,8 +919,11 @@ public sealed class PlayPanel : ContentControl
                 if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "setWorldHour", WorldHour = hVal });
             }));
         }
-        // Time of day is the world's own business; the buttons are a tool for the author checking a schedule (THEEND_DEBUG_CLOCK=1).
-        if (Environment.GetEnvironmentVariable("THEEND_DEBUG_CLOCK") == "1") hud.Children.Add(clockRow);
+        foreach (var (kind, label) in new[] { ("rain", "Дождь"), ("clear", "Ясно"), ("auto", "Погода сама") })
+            clockRow.Children.Add(Ui.Button(label, () => { if (session.PlaySessionId is { } sid) session.Sessions.Input(sid, new PlayerInput { Type = "setWeather", TargetId = kind }); }));
+        // Time and weather are the world's own business; the buttons are a tool for the author, folded away.
+        var skyTools = new Expander { Header = "Проверить время и погоду", IsExpanded = skyOpen, Content = clockRow, Foreground = Ui.Text };
+        skyTools.Expanded += (_, _) => skyOpen = true; skyTools.Collapsed += (_, _) => skyOpen = false; hud.Children.Add(skyTools);
 
         if (world.ActiveDialogue is { } activeDlg)
         {

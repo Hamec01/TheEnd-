@@ -96,10 +96,11 @@ public sealed class ZonesPanel : ContentControl
         ], z.Passability ?? "free", null);
         var speedMult = Ui.Number("Множитель скорости (0 — по типу)", z.SpeedMultiplier ?? 0);
         var safe = new CheckBox { Content = "Безопасная: враги здесь не нападают", IsChecked = z.Safe == true };
+        var indoor = new CheckBox { Content = "Помещение или пещера: дождя нет", IsChecked = z.Indoor == true };
         var danger = Ui.Number("Опасность 0–10", z.DangerLevel ?? 0); var recommended = Ui.Number("Рекоменд. уровень", z.RecommendedLevel ?? 0);
         var discovery = new CheckBox { Content = "Открывается при первом входе", IsChecked = z.RequiresDiscovery == true };
         r.Children.Add(Ui.Label("Проходимость")); r.Children.Add(passability); r.Children.Add(speedMult.Element);
-        r.Children.Add(safe); r.Children.Add(danger.Element); r.Children.Add(recommended.Element); r.Children.Add(discovery);
+        r.Children.Add(safe); r.Children.Add(indoor); r.Children.Add(danger.Element); r.Children.Add(recommended.Element); r.Children.Add(discovery);
 
         var entry = new GroupBox { Header = "Условия входа" }; var e = new StackPanel(); entry.Content = e; form.Children.Add(entry);
         var level = Ui.Number("Нужен уровень", z.RequiredLevel ?? 0);
@@ -145,7 +146,7 @@ public sealed class ZonesPanel : ContentControl
                 Width = z.Shape == "rect" ? Math.Max(.2, Ui.Read(width.Box, 10)) : z.Width, Depth = z.Shape == "rect" ? Math.Max(.2, Ui.Read(depth.Box, 10)) : z.Depth,
                 Passability = passability.Value is "free" ? null : passability.Value,
                 SpeedMultiplier = Ui.Read(speedMult.Box, 0) is var sm && sm >= 0.05 ? Math.Clamp(sm, 0.05, 5.0) : null,
-                Safe = safe.IsChecked == true ? true : null,
+                Safe = safe.IsChecked == true ? true : null, Indoor = indoor.IsChecked == true ? true : null,
                 DangerLevel = Math.Clamp((long)Math.Round(Ui.Read(danger.Box, 0)), 0, 10) is var dl && dl > 0 ? dl : null, RecommendedLevel = Whole(recommended.Box),
                 RequiresDiscovery = discovery.IsChecked == true ? true : null, RequiredLevel = Whole(level.Box),
                 RequiredQuestId = requiredQuest.Value, RequiredQuestStatus = requiredQuest.Value is null ? null : requiredStatus.Value,
