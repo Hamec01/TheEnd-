@@ -82,6 +82,7 @@ SceneStructureChecks.Run(Check, Reject);
 CompositeChecks.Run(Check);
 VariationChecks.Run(Check);
 ScaleChecks.Run(Check);
+TerrainChecks.Run(Check);
 SmartBrushChecks.Run(Check);
 KeyMapChecks.Run(Check);
 var benchmark = GameBenchmark.Run(quick: true);

@@ -238,7 +238,16 @@
             "swamp",
             "blocked",
             "walkable",
-            "danger"
+            "danger",
+            "meadow",
+            "steppe",
+            "gravel",
+            "rock",
+            "desert",
+            "snow",
+            "mud",
+            "shallow",
+            "deepwater"
           ]
         },
         "radius": {

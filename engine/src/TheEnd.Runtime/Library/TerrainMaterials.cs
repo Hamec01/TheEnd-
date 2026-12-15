@@ -1,0 +1,79 @@
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Library;
+
+/// <summary>
+/// A ground the terrain brush paints. <see cref="Kind"/>: "paint" is drawn with its texture, "mask" (walkable, blocked,
+/// danger) only changes the rules and shows as a tint in the editor, "erase" cuts strokes below.
+/// <see cref="Tile"/> is the terrain pack tile the texture comes from; <see cref="Recipe"/> changes it so a ground the pack
+/// does not have (snow, mud, swamp, road) keeps the pack's painted style. The colours are the fallback without the pack.
+/// </summary>
+public sealed record TerrainMaterial(string Id, string Name, string Kind, string Passability, double? Speed, string? Tile, string? Recipe,
+    (byte R, byte G, byte B) Dark, (byte R, byte G, byte B) Base, (byte R, byte G, byte B) Light, double TileMeters = 4, bool Water = false, int? Danger = null);
+
+/// <summary>Every ground of the terrain brush, its rules (passability, speed) and where its look comes from. One source for the panel, the map and Play.</summary>
+public static class TerrainMaterials
+{
+    public const string TerrainPack = "terrain-pack-v1";
+
+    public static readonly IReadOnlyList<TerrainMaterial> All =
+    [
+        new("grass", "Трава", "paint", "walkable", null, "terrain_v1_meadow_short", null, (52, 84, 38), (98, 132, 58), (150, 170, 74)),
+        new("meadow", "Луг", "paint", "walkable", null, "terrain_v1_meadow_lush", null, (48, 92, 40), (90, 140, 62), (190, 180, 90)),
+        new("steppe", "Степь", "paint", "walkable", null, "terrain_v1_steppe", null, (120, 100, 52), (170, 150, 84), (210, 190, 120)),
+        new("dirt", "Земля", "paint", "walkable", null, "terrain_v1_earth", null, (84, 58, 38), (124, 88, 58), (160, 124, 86)),
+        new("road", "Дорога", "paint", "road", 1.25, "terrain_v1_earth", "road", (110, 92, 70), (150, 130, 100), (186, 170, 140), 3),
+        new("gravel", "Гравий", "paint", "walkable", null, "terrain_v1_gravel", null, (92, 82, 72), (132, 120, 104), (176, 166, 150), 3),
+        new("rock", "Камень", "paint", "walkable", null, "terrain_v1_rock_surface", null, (84, 84, 88), (122, 120, 118), (166, 162, 156), 5),
+        new("sand", "Песок", "paint", "sand", .85, "terrain_v1_beach_sand", null, (176, 150, 96), (214, 190, 130), (238, 222, 170)),
+        new("desert", "Пустыня", "paint", "sand", .85, "terrain_v1_desert_sand", null, (180, 130, 70), (214, 168, 100), (236, 204, 140), 5),
+        new("snow", "Снег", "paint", "walkable", .8, "terrain_v1_desert_sand", "snow", (176, 192, 214), (222, 230, 240), (252, 252, 255), 5),
+        new("mud", "Грязь", "paint", "swamp", .7, "terrain_v1_earth", "mud", (50, 36, 24), (80, 60, 40), (110, 88, 62)),
+        new("swamp", "Болото", "paint", "swamp", .55, "terrain_v1_meadow_short", "swamp", (34, 52, 36), (58, 82, 52), (96, 112, 70), 8),
+        new("shallow", "Мелководье", "paint", "swamp", .6, "terrain_v1_water_shallow", null, (60, 140, 160), (96, 176, 186), (170, 220, 220), 5, Water: true),
+        new("water", "Вода", "paint", "water", .45, "terrain_v1_water_river", null, (30, 90, 140), (53, 117, 170), (140, 200, 230), 5, Water: true),
+        new("deepwater", "Глубокая вода", "paint", "water", .45, "terrain_v1_water_sea", null, (14, 52, 110), (28, 80, 150), (110, 170, 220), 6, Water: true),
+        new("walkable", "Проход", "mask", "walkable", null, null, null, (0, 0, 0), (120, 190, 100), (0, 0, 0)),
+        new("blocked", "Преграда", "mask", "blocked", null, null, null, (0, 0, 0), (140, 40, 40), (0, 0, 0)),
+        new("danger", "Опасность", "mask", "danger", .9, null, null, (0, 0, 0), (210, 80, 30), (0, 0, 0), Danger: 5),
+        new("erase", "Ластик", "erase", "automatic", null, null, null, (0, 0, 0), (47, 66, 59), (0, 0, 0)),
+    ];
+    private static readonly Dictionary<string, TerrainMaterial> byId = All.ToDictionary(m => m.Id, StringComparer.Ordinal);
+
+    /// <summary>The material, or null for an id this engine does not know (an old world keeps drawing what it can).</summary>
+    public static TerrainMaterial? Find(string id) => byId.GetValueOrDefault(id);
+
+    /// <summary>
+    /// Where the terrain pack's ground tiles lie: tile id → picture file and rectangle, read from its manifest.
+    /// Empty when the pack is missing: the materials then use their painted fallback.
+    /// </summary>
+    public static Dictionary<string, (string File, int X, int Y, int Width, int Height)> PackTiles(string libraryRoot)
+    {
+        var found = new Dictionary<string, (string, int, int, int, int)>(StringComparer.Ordinal);
+        var manifest = Path.Combine(libraryRoot, TerrainPack, "manifest.json");
+        if (!File.Exists(manifest)) return found;
+        try
+        {
+            using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifest));
+            var atlases = document.RootElement.GetProperty("atlases");
+            foreach (var asset in document.RootElement.GetProperty("assets").EnumerateArray())
+            {
+                if (asset.GetProperty("group").GetString() != "ground") continue;
+                var file = atlases.GetProperty(asset.GetProperty("atlas").GetString()!).GetProperty("file").GetString()!;
+                if (Path.GetFileName(file) != file) continue; // a picture outside the pack folder is never read
+                var rect = asset.GetProperty("sourceRect");
+                found[asset.GetProperty("id").GetString()!] = (Path.Combine(libraryRoot, TerrainPack, file), rect[0].GetInt32(), rect[1].GetInt32(), rect[2].GetInt32(), rect[3].GetInt32());
+            }
+        }
+        catch (Exception error) when (error is System.Text.Json.JsonException or KeyNotFoundException or InvalidOperationException or IOException) { found.Clear(); }
+        return found;
+    }
+
+    /// <summary>A stroke of this material: rules written into it, so Play reads them without knowing the brush.</summary>
+    public static TerrainStroke Stroke(string id, string spaceId, string material, double radius, IEnumerable<WorldPoint> points)
+    {
+        var m = Find(material) ?? throw new InvalidDataException("Неизвестный материал земли: " + material);
+        return new TerrainStroke { Id = id, SpaceId = spaceId, Material = m.Id, Radius = radius, Points = points.ToList(),
+            Passability = m.Passability, SpeedMultiplier = m.Speed, DangerLevel = m.Danger };
+    }
+}
