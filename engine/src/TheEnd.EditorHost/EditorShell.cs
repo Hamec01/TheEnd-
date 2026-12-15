@@ -69,7 +69,7 @@ public sealed class EditorShell : Window
         playPanel = new PlayPanel(session, Viewport);
         Register("library", "Библиотека", new LibraryPanel(session));
         Register("brush", "Кисть", new BrushPanel(session));
-        Register("terrain", "Ландшафт", new TerrainPanel(Viewport));
+        Register("terrain", "Ландшафт", new TerrainPanel(Viewport, session));
         Register("scene", "Сцена", scene);
         Register("inspector", "Инспектор", new InspectorPanel(session));
         Register("project", "Проект", new ProjectPanel(session));

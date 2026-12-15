@@ -68,7 +68,7 @@ public static class ProjectPresentation
             }
             actorTextures.Add(new() { CharacterId = character.Id, TextureId = assetId });
         }
-        return new() { ProtocolVersion = 1, ProjectId = project.Id, Revision = project.Revision, Width = space.Width, Depth = space.Depth,
+        return new() { ProtocolVersion = 1, ProjectId = project.Id, Revision = project.Revision, Width = space.Width, Depth = space.Depth, Ground = space.Ground,
             PreviewOnly = true, Textures = textures, Sprites = sprites.OrderBy(s => s.Layer).ThenBy(s => s.Z).ThenBy(s => s.Id, StringComparer.Ordinal).ToList(),
             TerrainStrokes = project.TerrainStrokes, Placements = resolvedPlacements, ActorTextures = actorTextures };
     }

@@ -52,6 +52,8 @@ public sealed partial class GameWorld
     private readonly ChunkGrid<Obstacle> obstacles;
     private readonly ulong seed;
     private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
+    /// <summary>What the whole map stands on where nothing is painted: the sea of a continent, the sand of a desert.</summary>
+    private readonly TheEnd.Runtime.Library.TerrainMaterial? ground;
     private readonly List<Actor> actors = [];
     private readonly Dictionary<string, Actor> actorsById = new(StringComparer.Ordinal);
     private void AddActor(Actor actor) { actors.Add(actor); actorsById[actor.Id] = actor; }
@@ -98,8 +100,12 @@ public sealed partial class GameWorld
                 obstacles.Add(new(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians)), ox, oz, reach);
             }
         }
+        ground = project.Spaces[0].Ground is { } groundId ? TheEnd.Runtime.Library.TerrainMaterials.Find(groundId) : null;
         foreach (var stroke in project.TerrainStrokes)
-            strokes.Add((stroke, stroke.Points.Min(p => p.X) - stroke.Radius, stroke.Points.Min(p => p.Z) - stroke.Radius, stroke.Points.Max(p => p.X) + stroke.Radius, stroke.Points.Max(p => p.Z) + stroke.Radius));
+        {
+            var reach = stroke.Radius + TheEnd.Runtime.Library.TerrainRaster.CoastReach(stroke.Radius);
+            strokes.Add((stroke, stroke.Points.Min(p => p.X) - reach, stroke.Points.Min(p => p.Z) - reach, stroke.Points.Max(p => p.X) + reach, stroke.Points.Max(p => p.Z) + reach));
+        }
         var spawn = project.Placements.FirstOrDefault(p => p.Kind == "spawn");
         (spawnX, spawnZ) = spawn is null ? (Width / 2, Depth / 2) : (spawn.X, spawn.Z);
         AddActor(new Actor { Id = PlayerId, CharacterId = hero.Id, Team = "player", X = spawnX, Z = spawnZ, HomeX = spawnX, HomeZ = spawnZ, Hp = hero.MaxHp, MaxHp = hero.MaxHp });
@@ -669,17 +675,17 @@ public sealed partial class GameWorld
     public bool IsBlockedTerrain(double x, double z)
     {
         // The latest stroke covering the point wins, so grass or walkable painted over a river restores passage.
-        // 'erase' acts as a transparent cut revealing strokes beneath it.
+        // 'erase' brings back the ground of the whole map.
         for (var i = strokes.Count - 1; i >= 0; i--)
         {
             var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
             if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
-            if (stroke.Material == "erase") return false;
+            if (stroke.Material == "erase") break;
             var pass = stroke.Passability ?? stroke.Material;
             if (pass is "walkable" or "road" or "sand" or "swamp" or "danger" or "grass" or "dirt") return false;
             if (pass is "blocked" or "water") return true;
         }
-        return false;
+        return ground?.Passability is "blocked" or "water";
     }
     public int TerrainDangerAt(double x, double z)
     {
@@ -696,7 +702,8 @@ public sealed partial class GameWorld
     }
     private static bool Covers(TerrainStroke stroke, double x, double z)
     {
-        var points = stroke.Points; var r2 = stroke.Radius * stroke.Radius;
+        // The wandering shore of a big brush is the one drawn: the hero stops where the picture shows water.
+        var points = stroke.Points; var radius = stroke.Radius + TheEnd.Runtime.Library.TerrainRaster.Coast(stroke.Radius, x, z); var r2 = radius * radius;
         if (points.Count == 1) return Math.Pow(points[0].X - x, 2) + Math.Pow(points[0].Z - z, 2) <= r2;
         for (var i = 1; i < points.Count; i++)
         {

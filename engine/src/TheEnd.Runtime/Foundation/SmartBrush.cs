@@ -134,7 +134,7 @@ public static class SmartBrush
         return new(stamps, refused, banned, limited);
     }
 
-    /// <summary>The material painted at a point: the last stroke over it, as drawn.</summary>
+    /// <summary>The material painted at a point: the last stroke over it, as drawn, or the ground of the whole map.</summary>
     public static string? SurfaceAt(ProjectDocument project, double x, double z)
     {
         for (var i = project.TerrainStrokes.Count - 1; i >= 0; i--)
@@ -147,10 +147,11 @@ public static class SmartBrush
                 var (dx, dz) = (bx - ax, bz - az); var len = dx * dx + dz * dz;
                 var t = len > 0 ? Math.Clamp(((x - ax) * dx + (z - az) * dz) / len, 0, 1) : 0;
                 var (nx, nz) = (ax + dx * t - x, az + dz * t - z);
-                if (nx * nx + nz * nz <= stroke.Radius * stroke.Radius) return stroke.Material == "erase" ? null : stroke.Material;
+                var reach = stroke.Radius + TheEnd.Runtime.Library.TerrainRaster.Coast(stroke.Radius, x, z);
+                if (nx * nx + nz * nz <= reach * reach) return stroke.Material == "erase" ? project.Spaces[0].Ground : stroke.Material;
             }
         }
-        return null;
+        return project.Spaces[0].Ground;
     }
 
     /// <summary>Where the preset's rules forbid an object: its excluded zones, and any ground other than the allowed materials.</summary>

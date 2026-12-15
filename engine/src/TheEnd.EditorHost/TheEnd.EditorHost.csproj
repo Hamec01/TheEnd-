@@ -13,4 +13,9 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
     <PackageReference Include="MonoGame.Framework.WindowsDX" Version="3.8.5.1" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Memory for weak machines: give freed memory back instead of keeping it, and clean up often in small steps. -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+    <RuntimeHostConfigurationOption Include="System.GC.Gen0Size" Value="33554432" />
+  </ItemGroup>
 </Project>

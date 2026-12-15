@@ -655,7 +655,7 @@ public sealed class ScenePanel : DockPanel
 /// <summary>Terrain brush: material and radius; strokes are painted on the map with the left button.</summary>
 public sealed class TerrainPanel : ContentControl
 {
-    public TerrainPanel(NativeViewport viewport)
+    public TerrainPanel(NativeViewport viewport, EditorSession session)
     {
         var stack = new StackPanel();
         stack.Children.Add(Ui.Title("Ландшафт и проходимость"));
@@ -667,6 +667,21 @@ public sealed class TerrainPanel : ContentControl
         // Checked/Unchecked, not Click: switching it from the keyboard or by UI Automation must turn the brush on too.
         toggle.Checked += (_, _) => { active = true; Push(); }; toggle.Unchecked += (_, _) => { active = false; Push(); };
         stack.Children.Add(toggle);
+        // The ground under the whole map: for a continent the sea. Land is painted over it, the eraser brings it back.
+        var grounds = TerrainMaterials.All.Where(m => m.Kind == "paint").ToList();
+        var bottom = new ComboBox { Margin = new Thickness(2), ToolTip = "Лежит под всей картой. Рисуйте поверх; ластик возвращает её. Одна заливка — одно «Отменить»." };
+        System.Windows.Automation.AutomationProperties.SetName(bottom, "Основа карты");
+        bottom.Items.Add("нет"); foreach (var m in grounds) bottom.Items.Add(m.Name);
+        var showing = false;
+        void ShowGround() { showing = true; bottom.SelectedIndex = 1 + grounds.FindIndex(m => m.Id == session.Project?.Spaces[0].Ground); showing = false; }
+        bottom.SelectionChanged += (_, _) =>
+        {
+            if (showing || session.Project is null || bottom.SelectedIndex < 0) return;
+            var chosen = bottom.SelectedIndex == 0 ? null : grounds[bottom.SelectedIndex - 1];
+            session.Apply([EditorSession.Op("world.ground") with { Ground = chosen?.Id }], chosen is null ? "Основа карты убрана." : $"Основа карты: {chosen.Name}.");
+        };
+        session.ProjectChanged += ShowGround; ShowGround();
+        stack.Children.Add(Ui.Label("Основа карты (море материка)")); stack.Children.Add(bottom);
         // Grounds drawn with the terrain pack's tiles; below them the rule brushes, which change only how the ground is walked.
         foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {
@@ -682,7 +697,10 @@ public sealed class TerrainPanel : ContentControl
                 materials.Children.Add(button);
             }
         }
-        stack.Children.Add(Ui.SliderRow("Радиус, м", .2, 30, radius, "{0:0.0}", v => { radius = Math.Round(v, 1); Push(); }).Element);
+        // Each step of the slider multiplies: fine for a path, and still reaching the size of a continent's coast.
+        var size = Ui.Label($"{radius:0.0} м");
+        stack.Children.Add(Ui.SliderRow("Радиус", Math.Log(.2), Math.Log(500), Math.Log(radius), "", v => { var r = Math.Exp(v); radius = r < 10 ? Math.Round(r, 1) : Math.Round(r); size.Text = $"{radius:0.#} м"; Push(); }).Element);
+        stack.Children.Add(size);
         stack.Children.Add(state);
         stack.Children.Add(Ui.Label("Земля рисуется тайлами пака terrain-pack-v1 с живым краем; поздний мазок ложится поверх. «Вода» и «Глубокая вода» не пускают; «Мелководье», «Болото», «Грязь», «Снег», «Песок» замедляют; «Дорога» ускоряет (×1.25). «Проход» открывает путь поверх воды и преград, «Преграда» закрывает, «Опасность» предупреждает — их видно только в редакторе. «Ластик» стирает мазки. Один мазок — одно «Отменить».", true, 11));
         Content = Ui.Scroll(stack);

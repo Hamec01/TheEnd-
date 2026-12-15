@@ -648,6 +648,26 @@
             "null"
           ],
           "maxLength": 200
+        },
+        "ground": {
+          "type": "string",
+          "enum": [
+            "grass",
+            "meadow",
+            "steppe",
+            "dirt",
+            "road",
+            "gravel",
+            "rock",
+            "sand",
+            "desert",
+            "snow",
+            "mud",
+            "swamp",
+            "shallow",
+            "water",
+            "deepwater"
+          ]
         }
       }
     },
@@ -991,7 +1011,8 @@
             "variation.place",
             "variation.instance.set",
             "variation.detach",
-            "scale.set"
+            "scale.set",
+            "world.ground"
           ]
         },
         "name": {
@@ -1118,6 +1139,26 @@
         },
         "worldScale": {
           "$ref": "#/$defs/WorldScale"
+        },
+        "ground": {
+          "type": "string",
+          "enum": [
+            "grass",
+            "meadow",
+            "steppe",
+            "dirt",
+            "road",
+            "gravel",
+            "rock",
+            "sand",
+            "desert",
+            "snow",
+            "mud",
+            "swamp",
+            "shallow",
+            "water",
+            "deepwater"
+          ]
         }
       }
     },
@@ -1718,6 +1759,26 @@
             "$ref": "#/$defs/DrawActorTexture"
           },
           "maxItems": 10000
+        },
+        "ground": {
+          "type": "string",
+          "enum": [
+            "grass",
+            "meadow",
+            "steppe",
+            "dirt",
+            "road",
+            "gravel",
+            "rock",
+            "sand",
+            "desert",
+            "snow",
+            "mud",
+            "swamp",
+            "shallow",
+            "water",
+            "deepwater"
+          ]
         }
       }
     },

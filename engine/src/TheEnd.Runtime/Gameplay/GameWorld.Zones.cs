@@ -127,7 +127,7 @@ public sealed partial class GameWorld
         {
             var (stroke, minX, minZ, maxX, maxZ) = strokes[i];
             if (x < minX || x > maxX || z < minZ || z > maxZ || !Covers(stroke, x, z)) continue;
-            if (stroke.Material == "erase") return 1.0;
+            if (stroke.Material == "erase") break;
             if (stroke.SpeedMultiplier is > 0 and var sMult) return sMult;
             var mode = stroke.Passability ?? stroke.Material;
             return mode switch
@@ -141,7 +141,7 @@ public sealed partial class GameWorld
                 _ => 1.0
             };
         }
-        return 1.0;
+        return ground?.Speed ?? 1.0;
     }
 
     private bool InSafeZone(Actor actor) =>

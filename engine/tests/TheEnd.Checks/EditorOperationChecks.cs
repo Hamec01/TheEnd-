@@ -100,7 +100,10 @@ static class EditorOperationChecks
         File.Move(lostPath + ".away", lostPath);
         var snapshotBytes = File.ReadAllBytes(lostPath);
         File.WriteAllText(lostPath, "испорчено");
-        check(new ProjectRepository(root).Open(fresh.Id).Project.Name == "Два", "operations: a corrupted snapshot is treated like a lost one");
+        var corrupt = new ProjectRepository(root); var whole = corrupt.Open(fresh.Id).Project;
+        var refused = corrupt.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-b3", ProjectId = fresh.Id, ExpectedRevision = whole.Revision, Type = "editor.undo", Operations = [] });
+        check(whole.Name == "Два", "operations: a corrupted snapshot does not block the project");
+        check(!refused.Result.Accepted && !refused.Snapshot.CanUndo && refused.Snapshot.Project.Name == "Два" && File.Exists(lostPath), "operations: Undo onto a corrupted snapshot is refused, the project and the file stay");
         File.WriteAllBytes(lostPath, snapshotBytes);
 
         // An interrupted write leaves a temp file and maybe an unreferenced snapshot: neither matters.

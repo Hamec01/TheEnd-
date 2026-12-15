@@ -17,14 +17,20 @@ public sealed class ProjectRepository(string root)
 {
     private const int MaxUndoSnapshots = 50;
     private const int MaxCommandReceipts = 256;
-    private sealed record HistoryName(string Hash);
-    private readonly ConditionalWeakTable<ProjectDocument, HistoryName> historyNames = new();
+    private const int StepsInMemory = 4;
+    /// <summary>
+    /// One step of Undo or Redo. On disk it is a whole project; in memory only its name, and the project is read when the author
+    /// steps onto it. The few nearest steps stay in memory, so ordinary Undo does not wait for the disk.
+    /// </summary>
+    private sealed class HistoryStep(ProjectDocument? project, string? hash) { public ProjectDocument? Project = project; public string? Hash = hash; }
+    private sealed record WorkingStore(ProjectDocument Project, List<HistoryStep> Undo, List<HistoryStep> Redo, List<EditorReceipt> Receipts);
     private readonly HashSet<string> legacyProjects = [];
+    private readonly Dictionary<string, HashSet<string>> keptHistory = []; // the snapshots each project file names now
     private readonly Dictionary<string, int> lostHistory = [];
     /// <summary>History snapshots that could not be read on the last load. The project opened without them.</summary>
     public int LostHistorySnapshots(string id) { lock (gate) { _ = Load(id); return lostHistory.GetValueOrDefault(id); } }
     private readonly object gate = new();
-    private readonly Dictionary<string, (long Ticks, long Length, ProjectStore Store)> stores = [];
+    private readonly Dictionary<string, (long Ticks, long Length, WorkingStore Store)> stores = [];
     public string Root { get; } = Path.GetFullPath(root);
     private static string NewId(string prefix) => prefix + "-" + Guid.NewGuid().ToString("N");
     public static void CheckId(string id)
@@ -33,86 +39,110 @@ public sealed class ProjectRepository(string root)
     }
     public string DirectoryFor(string id) { CheckId(id); return Path.Combine(Root, id); }
     private string StorePath(string id) => Path.Combine(DirectoryFor(id), "project.json");
-    private ProjectStore Load(string id)
+    private WorkingStore Load(string id)
     {
         var file = new FileInfo(StorePath(id));
         if (stores.TryGetValue(id, out var cached) && file.Exists && file.LastWriteTimeUtc.Ticks == cached.Ticks && file.Length == cached.Length) return cached.Store;
         var json = File.ReadAllText(file.FullName);
         using var envelope = JsonDocument.Parse(json);
         var legacy = !envelope.RootElement.TryGetProperty("formatVersion", out _);
-        ProjectStore store = null!;
-        if (legacy) { legacyProjects.Add(id); store = ContractJson.Read<ProjectStore>(json); }
+        WorkingStore store = null!;
+        if (legacy)
+        {
+            legacyProjects.Add(id); var old = ContractJson.Read<ProjectStore>(json);
+            if (old.Undo.Concat(old.Redo).Any(p => p.Id != id)) throw new InvalidDataException("Некорректная история.");
+            store = new(old.Project, old.Undo.Select(p => new HistoryStep(p, null)).ToList(), old.Redo.Select(p => new HistoryStep(p, null)).ToList(), old.Receipts);
+        }
         else legacyProjects.Remove(id);
         if (!legacy)
         {
             var disk = ContractJson.Read<ProjectStoreFile>(json);
             if (disk.FormatVersion != 2) throw new InvalidDataException("Неизвестный формат истории проекта.");
-            ProjectDocument? History(string hash)
+            // The project itself is intact, so a lost snapshot only shortens Undo: steps are kept back to the first gap.
+            // Their contents are checked when they are used: reading fifty projects made a continent slow to open.
+            List<HistoryStep> Usable(List<string> hashes)
             {
-                try
-                {
-                    if (!Regex.IsMatch(hash, "^[a-f0-9]{64}$")) return null;
-                    var bytes = File.ReadAllBytes(Path.Combine(DirectoryFor(id), "history", hash + ".json"));
-                    if (Convert.ToHexStringLower(SHA256.HashData(bytes)) != hash) return null;
-                    var project = JsonSerializer.Deserialize<ProjectDocument>(bytes, ContractJson.Options);
-                    if (project is not null) historyNames.Add(project, new(hash));
-                    return project;
-                }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
-            }
-            // The project itself is intact, so a damaged snapshot only shortens Undo: steps are kept back to the first gap.
-            List<ProjectDocument> Usable(List<string> hashes)
-            {
-                var usable = new List<ProjectDocument>();
-                for (var i = hashes.Count - 1; i >= 0 && History(hashes[i]) is { } project; i--) usable.Insert(0, project);
+                var usable = new List<HistoryStep>();
+                for (var i = hashes.Count - 1; i >= 0 && Regex.IsMatch(hashes[i], "^[a-f0-9]{64}$") && File.Exists(Path.Combine(DirectoryFor(id), "history", hashes[i] + ".json")); i--) usable.Insert(0, new(null, hashes[i]));
                 return usable;
             }
             var undo = Usable(disk.UndoSnapshots); var redo = Usable(disk.RedoSnapshots);
             lostHistory[id] = disk.UndoSnapshots.Count + disk.RedoSnapshots.Count - undo.Count - redo.Count;
             store = new(disk.Project, undo, redo, disk.Receipts);
+            // Only what opened: a damaged history stays on disk as it is.
+            keptHistory[id] = undo.Concat(redo).Select(step => step.Hash!).ToHashSet(StringComparer.Ordinal);
         }
         if (store.Project.Id != id) throw new InvalidDataException("ID проекта не совпадает.");
         TrimOldest(store.Undo, MaxUndoSnapshots); TrimOldest(store.Redo, MaxUndoSnapshots); TrimOldest(store.Receipts, MaxCommandReceipts);
         Validate(store.Project);
-        // Historical snapshots are validated when they become current during
-        // Undo/Redo. Revalidating every full snapshot on every map click made
-        // placement time grow linearly with the length of the session.
-        foreach (var p in store.Undo.Concat(store.Redo))
-            if (p.Id != id) throw new InvalidDataException("Некорректная история.");
+        // Historical snapshots are validated when they become current during Undo/Redo, not on every load.
         // Opening never rewrites a current-format project: trimmed history reaches disk with the next edit.
         // Only the old format is converted here, and Persist keeps an exact backup of it first.
         if (legacy) Persist(store);
         else stores[id] = (file.LastWriteTimeUtc.Ticks, file.Length, store);
         return store;
     }
+    /// <summary>The project of a step; null when its file is gone, damaged or belongs to another project.</summary>
+    private ProjectDocument? ReadStep(ProjectDocument current, HistoryStep step)
+    {
+        if (step.Project is not null) return step.Project;
+        try
+        {
+            var bytes = File.ReadAllBytes(Path.Combine(DirectoryFor(current.Id), "history", step.Hash + ".json"));
+            if (Convert.ToHexStringLower(SHA256.HashData(bytes)) != step.Hash) return null;
+            var project = JsonSerializer.Deserialize<ProjectDocument>(bytes, ContractJson.Options);
+            if (project is null || project.Id != current.Id) return null;
+            // It was read with its own copy of the land: strokes that are still on the map become the same ones again.
+            var strokes = current.TerrainStrokes.ToDictionary(stroke => stroke.Id, StringComparer.Ordinal);
+            for (var i = 0; i < project.TerrainStrokes.Count; i++)
+            {
+                var stroke = project.TerrainStrokes[i];
+                if (strokes.TryGetValue(stroke.Id, out var known) && known with { Points = stroke.Points } == stroke && known.Points.SequenceEqual(stroke.Points)) project.TerrainStrokes[i] = known;
+            }
+            return project;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
+    }
     private static bool TrimOldest<T>(List<T> items, int limit)
     {
         if (items.Count <= limit) return false;
         items.RemoveRange(0, items.Count - limit); return true;
     }
-    private void Persist(ProjectStore store)
+    private void Persist(WorkingStore store)
     {
         TrimOldest(store.Undo, MaxUndoSnapshots); TrimOldest(store.Redo, MaxUndoSnapshots); TrimOldest(store.Receipts, MaxCommandReceipts);
         var directory = DirectoryFor(store.Project.Id);
         var historyDirectory = Path.Combine(directory, "history"); Directory.CreateDirectory(historyDirectory);
-        string History(ProjectDocument project)
+        string History(HistoryStep step)
         {
-            if (historyNames.TryGetValue(project, out var saved)) return saved.Hash;
-            var bytes = Encoding.UTF8.GetBytes(ContractJson.Write(project));
+            if (step.Hash is not null) return step.Hash;
+            var bytes = Encoding.UTF8.GetBytes(ContractJson.Write(step.Project!));
             var hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
             var path = Path.Combine(historyDirectory, hash + ".json");
             if (!File.Exists(path)) AtomicJsonFile.WriteBytes(path, bytes);
-            historyNames.Add(project, new(hash)); return hash;
+            return step.Hash = hash;
         }
         var disk = new ProjectStoreFile(2, store.Project, store.Undo.Select(History).ToList(), store.Redo.Select(History).ToList(), store.Receipts);
         var storePath = StorePath(store.Project.Id);
         if (legacyProjects.Contains(store.Project.Id) && File.Exists(storePath) && !File.Exists(storePath + ".legacy-backup")) File.Copy(storePath, storePath + ".legacy-backup");
         AtomicJsonFile.Write(storePath, ContractJson.Write(disk));
         legacyProjects.Remove(store.Project.Id);
+        foreach (var far in store.Undo.SkipLast(StepsInMemory).Concat(store.Redo.SkipLast(StepsInMemory))) far.Project = null; // safely on disk by now
+        // A step that left Undo can never be reached again: its file goes, after the project that no longer names it is safely written.
+        var kept = disk.UndoSnapshots.Concat(disk.RedoSnapshots).ToHashSet(StringComparer.Ordinal);
+        if (keptHistory.TryGetValue(store.Project.Id, out var before))
+            foreach (var gone in before.Where(hash => !kept.Contains(hash)))
+                try { File.Delete(Path.Combine(historyDirectory, gone + ".json")); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        keptHistory[store.Project.Id] = kept;
         var file = new FileInfo(storePath);
         stores[store.Project.Id] = (file.LastWriteTimeUtc.Ticks, file.Length, store);
     }
-    private static ProjectSnapshot Snapshot(ProjectStore s) => new() { Project = ContractJson.CloneTrusted(s.Project), CanUndo = s.Undo.Count > 0, CanRedo = s.Redo.Count > 0 };
+    /// <summary>
+    /// A defensive copy that shares the painted strokes: a stroke is never changed after it is made, and a continent has
+    /// thousands, so fifty steps of Undo keep one copy of the land instead of fifty.
+    /// </summary>
+    private static ProjectDocument Clone(ProjectDocument p) => ContractJson.CloneTrusted(p with { TerrainStrokes = [] }) with { TerrainStrokes = [.. p.TerrainStrokes] };
+    private static ProjectSnapshot Snapshot(WorkingStore s) => new() { Project = Clone(s.Project), CanUndo = s.Undo.Count > 0, CanRedo = s.Redo.Count > 0 };
     public ProjectSnapshot Create(NewProjectRequest request)
     {
         lock (gate)
@@ -123,7 +153,7 @@ public sealed class ProjectRepository(string root)
                 Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [] };
             Validate(p);
             Directory.CreateDirectory(DirectoryFor(p.Id));
-            var s = new ProjectStore(p, [], [], []); Persist(s); return Snapshot(s);
+            var s = new WorkingStore(p, [], [], []); Persist(s); return Snapshot(s);
         }
     }
     public List<ProjectListEntry> List()
@@ -200,7 +230,7 @@ public sealed class ProjectRepository(string root)
             Directory.CreateDirectory(to);
             if (Directory.Exists(from)) foreach (var asset in Directory.GetFiles(from)) File.Copy(asset, Path.Combine(to, Path.GetFileName(asset)));
             Validate(restored);
-            var store = new ProjectStore(restored, [], [], []);
+            var store = new WorkingStore(restored, [], [], []);
             Persist(store);
             return Snapshot(store);
         }
@@ -238,8 +268,8 @@ public sealed class ProjectRepository(string root)
             if (previous is not null)
                 return Reply(ContractJson.Write(previous.Command) == ContractJson.Write(command) ? previous.Result : Result(false, "command.id_reused", "Этот ID уже использован другой командой."));
             if (s.Project.Revision != command.ExpectedRevision) return Remember(Result(false, "revision.conflict", "Проект изменён. Откройте актуальную ревизию."));
-            var undo = new List<ProjectDocument>(s.Undo); var redo = new List<ProjectDocument>(s.Redo);
-            var next = ContractJson.CloneTrusted(s.Project);
+            var undo = new List<HistoryStep>(s.Undo); var redo = new List<HistoryStep>(s.Redo);
+            var next = Clone(s.Project);
             try
             {
                 if (command.Type == "editor.batch")
@@ -263,6 +293,7 @@ public sealed class ProjectRepository(string root)
                         next = op.Type switch
                         {
                             "terrain.paint" => PaintTerrain(next, op),
+                            "world.ground" => next with { Spaces = [next.Spaces[0] with { Ground = op.Ground }] },
                             "terrain.remove" => RemoveTerrain(next, op),
                             "prefab.upsert" => UpsertPrefab(next, op),
                             "prefab.remove" => RemovePrefab(next, op),
@@ -303,7 +334,7 @@ public sealed class ProjectRepository(string root)
                             _ => throw new InvalidDataException("Неподдерживаемая операция или поля.")
                         };
                     }
-                    undo.Add(s.Project); redo.Clear();
+                    undo.Add(new(s.Project, null)); redo.Clear();
                 }
                 else
                 {
@@ -311,7 +342,13 @@ public sealed class ProjectRepository(string root)
                     var from = command.Type == "editor.undo" ? undo : redo;
                     var to = command.Type == "editor.undo" ? redo : undo;
                     if (from.Count == 0) throw new InvalidDataException("История пуста.");
-                    to.Add(s.Project); next = from[^1]; from.RemoveAt(from.Count - 1);
+                    if (ReadStep(s.Project, from[^1]) is not { } step)
+                    {
+                        // Nothing behind a damaged step can be reached. Its files stay as they are.
+                        (command.Type == "editor.undo" ? s.Undo : s.Redo).Clear(); keptHistory.Remove(s.Project.Id);
+                        throw new InvalidDataException("Шаг истории повреждён: дальше отменить или повторить нельзя. Сам проект цел.");
+                    }
+                    to.Add(new(s.Project, null)); next = step; from.RemoveAt(from.Count - 1);
                 }
                 next = next with { Revision = checked(s.Project.Revision + 1) }; ValidateTrusted(next);
                 s = s with { Project = next, Undo = undo, Redo = redo };
@@ -327,7 +364,7 @@ public sealed class ProjectRepository(string root)
         ["object.place"] = ["placement"], ["object.transform"] = ["placement"], ["object.remove"] = ["placementId"],
         ["terrain.paint"] = ["terrainStroke"], ["terrain.remove"] = ["terrainStrokeId"],
         ["prefab.upsert"] = ["prefab"], ["prefab.remove"] = ["prefabId"],
-        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"],
+        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"],
         ["item.upsert"] = ["item"], ["character.upsert"] = ["character"], ["arena.upsert"] = ["arena"], ["quest.upsert"] = ["quest"],
         ["item.remove"] = ["definitionId"], ["character.remove"] = ["definitionId"], ["arena.remove"] = ["definitionId"], ["quest.remove"] = ["definitionId"],
         ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
@@ -350,12 +387,12 @@ public sealed class ProjectRepository(string root)
         var present = new (string Name, bool Set)[] { ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
-            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null) };
+            ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
-        // gameplay.set with null clears the settings; world.reference with null detaches the underlay.
+        // gameplay.set with null clears the settings; world.reference with null detaches the underlay; world.ground with null leaves the map bare.
         foreach (var name in allowed)
-            if (name is not ("gameplay" or "assetId") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
+            if (name is not ("gameplay" or "assetId" or "ground") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
     }
     private static IEnumerable<string> DefinitionIds(ProjectDocument p) =>
         p.Items.Select(x => x.Id).Concat(p.Characters.Select(x => x.Id)).Concat(p.Arenas.Select(x => x.Id)).Concat(p.Quests.Select(x => x.Id)).Concat(p.Skills.Select(x => x.Id)).Concat(p.Zones.Select(x => x.Id)).Concat(p.QuestInteractions.Select(x => x.Id)).Concat(p.DynamicQuestTemplates.Select(x => x.Id)).Concat(p.Dialogues.Select(x => x.Id)).Concat(p.NpcArchetypes.Select(x => x.Id)).Concat(p.Settlements.Select(x => x.Id)).Concat(p.SpawnSources.Select(x => x.Id));
@@ -578,7 +615,7 @@ public sealed class ProjectRepository(string root)
                 if (!File.Exists(path)) AtomicJsonFile.WriteBytes(path, pair.Item2);
                 AtomicJsonFile.Write(Path.Combine(DirectoryFor(projectId), "assets", pair.Item1.Id + ".json"), ContractJson.Write(pair.Item1));
             }
-            var undo = new List<ProjectDocument>(store.Undo) { store.Project };
+            var undo = new List<HistoryStep>(store.Undo) { new(store.Project, null) };
             store = store with { Project = next, Undo = undo, Redo = [] };
             Persist(store);
             return Snapshot(store);

@@ -17,12 +17,19 @@ public static class TerrainRaster
     public const int TileSize = 256;
     /// <summary>Every baked square is this many pixels wide, whatever its detail.</summary>
     public const int ChunkPixels = 512;
-    /// <summary>Detail of the ground, pixels per metre: the first covers the whole map, the finer ones only what is seen close up.</summary>
-    public static readonly IReadOnlyList<int> Details = [16, 32, 64, 128];
+    /// <summary>Detail of the ground, pixels per metre, each twice the one before: from a continent on one screen (a square is 16 km) to a blade of grass.</summary>
+    public static readonly IReadOnlyList<double> Details = [.03125, .0625, .125, .25, .5, 1, 2, 4, 8, 16, 32, 64, 128];
+    /// <summary>The finest detail at which the whole map is at most <paramref name="squares"/> pictures: this one is always kept, however big the world is.</summary>
+    public static double WholeMapDetail(double width, double depth, int squares = 64)
+    {
+        var best = Details[0];
+        foreach (var detail in Details) { var m = ChunkMeters(detail); if (Math.Ceiling(width / m) * Math.Ceiling(depth / m) <= squares) best = detail; }
+        return best;
+    }
     /// <summary>Side of a square at this detail, metres.</summary>
-    public static double ChunkMeters(int detail) => (double)ChunkPixels / detail;
+    public static double ChunkMeters(double detail) => ChunkPixels / detail;
     /// <summary>The detail that is not stretched when a metre takes this many screen pixels (the finest when none is enough).</summary>
-    public static int DetailFor(double screenPixelsPerMeter)
+    public static double DetailFor(double screenPixelsPerMeter)
     {
         foreach (var detail in Details) if (detail >= screenPixelsPerMeter * .95) return detail;
         return Details[^1];
@@ -34,12 +41,21 @@ public static class TerrainRaster
     /// The texture of a material: its pack tile made seamless and changed by its recipe, or a painted fallback from its colours
     /// when the pack is missing. Mask and eraser materials have none.
     /// </summary>
-    public static TerrainTile? Texture(TerrainMaterial material, Func<string, TerrainTile?> packTile, int detail = 16)
+    public static TerrainTile? Texture(TerrainMaterial material, Func<string, TerrainTile?> packTile, double detail = 16) =>
+        FullTexture(material, packTile) is { } made ? AtDetail(material, made, detail) : null;
+
+    /// <summary>The texture at its full size shrunk to what one detail shows. Details that need it whole share the same picture.</summary>
+    public static TerrainTile AtDetail(TerrainMaterial material, TerrainTile full, double detail) =>
+        // Shrunk once, averaging, to the size it is drawn at: sampling a big tile pixel by pixel would sparkle.
+        Shrink(full, Math.Max(1, (int)Math.Round(material.TileMeters * detail)));
+
+    /// <summary>The material's texture as large as the pack has it.</summary>
+    public static TerrainTile? FullTexture(TerrainMaterial material, Func<string, TerrainTile?> packTile)
     {
         if (material.Kind != "paint") return null;
         var source = material.Tile is { } id ? packTile(id) : null;
         var tile = source is null ? Painted(material) : Seamless(source);
-        var made = material.Recipe switch
+        return material.Recipe switch
         {
             "snow" => Snow(tile),
             "mud" => Tone(tile, .55, .5, .45, 1.25),
@@ -47,8 +63,6 @@ public static class TerrainRaster
             "swamp" => Swamp(tile, packTile("terrain_v1_water_shallow") is { } water ? Resample(Seamless(water), tile.Size) : null),
             _ => tile
         };
-        // Shrunk once, averaging, to the size it is drawn at: sampling a big tile pixel by pixel would sparkle.
-        return Shrink(made, (int)Math.Round(material.TileMeters * detail));
     }
 
     /// <summary>Area-averaged smaller copy of a square picture (a box filter); a picture already that small is returned as it is.</summary>
@@ -200,43 +214,63 @@ public static class TerrainRaster
     // ---------- Chunks ----------
 
     /// <summary>Strokes that reach into the square [x0, x0+size) × [z0, z0+size), in drawing order.</summary>
-    public static List<TerrainStroke> Touching(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size)
+    public static List<TerrainStroke> Touching(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels = ChunkPixels)
     {
         var found = new List<TerrainStroke>();
         foreach (var stroke in strokes)
         {
-            if (stroke.Points.Count == 0) continue;
-            var reach = stroke.Radius + Jitter(stroke.Radius) + Soft;
-            if (stroke.Points.Max(p => p.X) + reach < x0 || stroke.Points.Min(p => p.X) - reach > x0 + size ||
-                stroke.Points.Max(p => p.Z) + reach < z0 || stroke.Points.Min(p => p.Z) - reach > z0 + size) continue;
+            // From this far the stroke is a fraction of a pixel: a path does not make the whole continent bake again.
+            if (stroke.Points.Count == 0 || stroke.Radius < size / pixels * .3) continue;
+            var box = Bounds.GetValue(stroke, Measure); var reach = stroke.Radius + CoastReach(stroke.Radius) + Jitter(stroke.Radius) + SoftAt(size / pixels);
+            if (box.MaxX + reach < x0 || box.MinX - reach > x0 + size || box.MaxZ + reach < z0 || box.MinZ - reach > z0 + size) continue;
             found.Add(stroke);
         }
         return found;
     }
 
-    private const double Soft = .16;
+    // A stroke never changes, so its box is measured once: a continent has thousands of strokes, asked about for every square.
+    private sealed record Box(double MinX, double MinZ, double MaxX, double MaxZ);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<TerrainStroke, Box> Bounds = [];
+    private static Box Measure(TerrainStroke stroke) => new(stroke.Points.Min(p => p.X), stroke.Points.Min(p => p.Z), stroke.Points.Max(p => p.X), stroke.Points.Max(p => p.Z));
+    /// <summary>Half the width of a stroke's soft edge: about a pixel, so the edge is neither jagged from afar nor foggy close up.</summary>
+    private static double SoftAt(double metre) => Math.Max(.05, metre * .7);
+
+    /// <summary>
+    /// How far the edge of a big brush wanders at a point, metres: bays and capes, so land painted with large strokes does not
+    /// show circles. Brushes up to 30 m keep their plain edge. The game asks the same, so water is where it is drawn.
+    /// </summary>
+    public static double Coast(double radius, double x, double z)
+    {
+        var reach = CoastReach(radius); if (reach <= 0) return 0;
+        double wide = radius * .5, narrow = radius * .14;
+        return reach * (1.4 * (WorldNoise(x / wide + 17, z / wide) - .5) + .6 * (WorldNoise(x / narrow, z / narrow + 31) - .5));
+    }
+    /// <summary>The most <see cref="Coast"/> can move the edge of this brush.</summary>
+    public static double CoastReach(double radius) => Math.Max(0, (radius - 30) * .25);
     private static double Jitter(double radius) => Math.Min(.55, radius * .3);
 
     /// <summary>
     /// The picture of one chunk: <paramref name="pixels"/> square, straight alpha, transparent where nothing is painted.
-    /// Masks are not drawn (they are rules, the editor shows them on top); the eraser cuts what lies under it.
+    /// Masks are not drawn (they are rules, the editor shows them on top); the eraser cuts down to <paramref name="ground"/>, the ground of the whole map.
     /// </summary>
-    public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf)
+    public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf, TerrainMaterial? ground = null, byte[]? buffer = null)
     {
         var metre = size / pixels;
-        var soft = Math.Clamp(metre * .7, .05, Soft); // about a pixel, so the edge is smooth but not foggy close up
+        var soft = SoftAt(metre);
+        var bottom = ground is null ? null : textureOf(ground.Id);
         var layers = new List<Layer>();
-        foreach (var stroke in Touching(strokes, x0, z0, size))
+        foreach (var stroke in Touching(strokes, x0, z0, size, pixels))
         {
             var material = TerrainMaterials.Find(stroke.Material);
             if (material is null || material.Kind == "mask") continue;
             var texture = material.Kind == "paint" ? textureOf(material.Id) : null;
             if (material.Kind == "paint" && texture is null) continue;
-            var jitter = Jitter(stroke.Radius); var reach = stroke.Radius + jitter + Soft;
+            var jitter = Jitter(stroke.Radius); var coast = CoastReach(stroke.Radius); var reach = stroke.Radius + coast + jitter + soft;
             var near = Segments(stroke).Where(s => s.Distance(x0 + size / 2, z0 + size / 2) <= reach + size * .7072).ToArray();
-            if (near.Length > 0) layers.Add(new(material, texture, stroke.Radius, jitter, reach, stroke.Radius - jitter * .95 - soft, near, new double[near.Length]));
+            if (near.Length > 0) layers.Add(new(material, texture, stroke.Radius, jitter, reach, stroke.Radius - coast - jitter * .95 - soft, near, new double[near.Length], Bounds.GetValue(stroke, Measure)));
         }
-        var output = new byte[pixels * pixels * 4];
+        var output = buffer is not null && buffer.Length == pixels * pixels * 4 ? buffer : new byte[pixels * pixels * 4];
+        if (output == buffer) Array.Clear(output); // the caller reuses one picture for many squares
         // Small blocks: whole strokes are skipped where they do not reach or where a later one hides them, and only the parts of
         // a stroke near the block are measured. A map painted over many times costs about as much as one painted once.
         const int block = 8; var half = block * metre * .7072;
@@ -249,7 +283,8 @@ public static class TerrainRaster
                 var first = layers.Count;
                 while (first > 0)
                 {
-                    var layer = layers[--first]; var least = double.MaxValue;
+                    var layer = layers[--first]; var least = double.MaxValue; var box = layer.Box;
+                    if (mx + half + layer.Reach < box.MinX || mx - half - layer.Reach > box.MaxX || mz + half + layer.Reach < box.MinZ || mz - half - layer.Reach > box.MaxZ) { nearest[first] = least; continue; }
                     for (var i = 0; i < layer.Path.Length; i++) { var d = layer.Path[i].Distance(mx, mz); layer.FromBlock[i] = d; if (d < least) least = d; }
                     nearest[first] = least;
                     if (least + half <= layer.Inner) break; // hides everything painted before it
@@ -275,7 +310,7 @@ public static class TerrainRaster
                                 var d = double.MaxValue; foreach (var segment in close) d = Math.Min(d, segment.Distance(wx, wz));
                                 if (d >= layer.Reach) continue;
                                 // The edge wanders: two sizes of world noise, the same for every chunk, so pieces join.
-                                inside = layer.Radius + layer.Jitter * (WorldNoise(wx / 1.6, wz / 1.6) * 1.4 - .7 + (WorldNoise(wx / .45 + 50, wz / .45) - .5) * .5) - d;
+                                inside = layer.Radius + Coast(layer.Radius, wx, wz) + layer.Jitter * (WorldNoise(wx / 1.6, wz / 1.6) * 1.4 - .7 + (WorldNoise(wx / .45 + 50, wz / .45) - .5) * .5) - d;
                                 cover = Smooth((inside + soft) / (2 * soft)); if (cover <= 0) continue;
                             }
                             var rest = 1 - cover;
@@ -302,7 +337,14 @@ public static class TerrainRaster
                 for (var y = 0; y < block && by + y < pixels; y++)
                     for (var x = 0; x < block && bx + x < pixels; x++)
                     {
-                        var i = y * block + x; if (a[i] <= 0) continue;
+                        var i = y * block + x;
+                        if (bottom is not null && a[i] < 1)
+                        {
+                            var (gr, gg, gb) = Sample(bottom, (x0 + (bx + x + .5) * metre) / ground!.TileMeters * bottom.Size - .5, (z0 + (by + y + .5) * metre) / ground.TileMeters * bottom.Size - .5, true);
+                            var rest = 1 - a[i]; double far = ground.Water ? .82 : 1; // open water, as deep as a wide river
+                            r[i] += gr * far * rest; g[i] += gg * far * rest; b[i] += gb * (ground.Water ? .91 : 1) * rest; a[i] = 1;
+                        }
+                        if (a[i] <= 0) continue;
                         var o = ((by + y) * pixels + bx + x) * 4;
                         output[o] = Byte(r[i] / a[i]); output[o + 1] = Byte(g[i] / a[i]); output[o + 2] = Byte(b[i] / a[i]); output[o + 3] = Byte(a[i] * 255);
                     }
@@ -311,7 +353,7 @@ public static class TerrainRaster
     }
 
     /// <summary>A stroke ready to paint. Inner: closer to the path than this it covers fully, whatever the noise of the edge.</summary>
-    private sealed record Layer(TerrainMaterial Material, TerrainTile? Texture, double Radius, double Jitter, double Reach, double Inner, Segment[] Path, double[] FromBlock);
+    private sealed record Layer(TerrainMaterial Material, TerrainTile? Texture, double Radius, double Jitter, double Reach, double Inner, Segment[] Path, double[] FromBlock, Box Box);
 
     private readonly record struct Segment(double X, double Z, double Dx, double Dz, double Length)
     {
@@ -333,9 +375,9 @@ public static class TerrainRaster
     }
 
     /// <summary>A key that changes when anything drawn in the chunk changes: the strokes reaching it and the look version.</summary>
-    public static string Key(IReadOnlyList<TerrainStroke> touching, int lookVersion)
+    public static string Key(IReadOnlyList<TerrainStroke> touching, int lookVersion, string? ground = null)
     {
-        var hash = new HashCode(); hash.Add(lookVersion);
+        var hash = new HashCode(); hash.Add(lookVersion); hash.Add(ground, StringComparer.Ordinal);
         foreach (var stroke in touching) { hash.Add(stroke.Id, StringComparer.Ordinal); hash.Add(stroke.Material, StringComparer.Ordinal); hash.Add(stroke.Radius); hash.Add(stroke.Points.Count); }
         return $"{touching.Count}:{hash.ToHashCode():x8}";
     }

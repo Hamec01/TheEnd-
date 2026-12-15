@@ -73,7 +73,33 @@ public static class TerrainMaterials
     public static TerrainStroke Stroke(string id, string spaceId, string material, double radius, IEnumerable<WorldPoint> points)
     {
         var m = Find(material) ?? throw new InvalidDataException("Неизвестный материал земли: " + material);
-        return new TerrainStroke { Id = id, SpaceId = spaceId, Material = m.Id, Radius = radius, Points = points.ToList(),
+        return new TerrainStroke { Id = id, SpaceId = spaceId, Material = m.Id, Radius = radius, Points = Thin(points, Math.Clamp(radius * .02, .01, 2)),
             Passability = m.Passability, SpeedMultiplier = m.Speed, DangerLevel = m.Danger };
+    }
+
+    /// <summary>
+    /// The path of the brush without the points that do not bend it: the mouse leaves one every few pixels, and each costs time
+    /// in drawing, in the game and in every save. The path moves by at most <paramref name="tolerance"/>, and points are whole centimetres.
+    /// </summary>
+    public static List<WorldPoint> Thin(IEnumerable<WorldPoint> path, double tolerance)
+    {
+        var points = path.Select(p => new WorldPoint { X = Math.Round(p.X, 2), Z = Math.Round(p.Z, 2) }).ToList();
+        if (points.Count < 3) return points;
+        var keep = new bool[points.Count]; keep[0] = keep[^1] = true;
+        var parts = new Stack<(int From, int To)>(); parts.Push((0, points.Count - 1));
+        while (parts.TryPop(out var part))
+        {
+            var (from, to) = part; double worst = tolerance * tolerance; var at = -1;
+            double ax = points[from].X, az = points[from].Z, dx = points[to].X - ax, dz = points[to].Z - az, length2 = dx * dx + dz * dz;
+            for (var i = from + 1; i < to; i++)
+            {
+                double px = points[i].X - ax, pz = points[i].Z - az; var t = length2 > 0 ? Math.Clamp((px * dx + pz * dz) / length2, 0, 1) : 0;
+                var off = (px - dx * t) * (px - dx * t) + (pz - dz * t) * (pz - dz * t);
+                if (off > worst) { worst = off; at = i; }
+            }
+            if (at < 0) continue;
+            keep[at] = true; parts.Push((from, at)); parts.Push((at, to));
+        }
+        return points.Where((_, i) => keep[i]).ToList();
     }
 }

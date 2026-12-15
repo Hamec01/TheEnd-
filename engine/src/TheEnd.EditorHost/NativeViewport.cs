@@ -139,9 +139,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied);
         batch.Draw(whitePixel!, new XPoint(left - 1, top - 1), null, new XColor(0, 0, 0, 200), 0, XPoint.Zero, new XPoint(w + 2, h + 2), SpriteEffects.None, 0);
         batch.Draw(whitePixel!, new XPoint(left, top), null, new XColor(47, 66, 59, 235), 0, XPoint.Zero, new XPoint(w, h), SpriteEffects.None, 0);
-        foreach (var stroke in drawList.TerrainStrokes)
-            foreach (var point in stroke.Points)
-                batch.Draw(whitePixel!, new XPoint(left + (float)point.X * scale - 1, top + (float)point.Z * scale - 1), null, TerrainColor(stroke.Material), 0, XPoint.Zero, new XPoint(Math.Max(2, (float)stroke.Radius * scale)), SpriteEffects.None, 0);
+        DrawTerrainSmall(left, top, scale);
         foreach (var sprite in drawList.Sprites)
         {
             if (sprite.Id == "reference" || hiddenInEditor.Contains(sprite.Id)) continue;

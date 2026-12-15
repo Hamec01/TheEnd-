@@ -32,7 +32,7 @@ static class TerrainChecks
         for (var i = 0; i < 64 * 64; i++) { var v = (byte)((i % 64 + i / 64) % 2 * 200 + 20); checker[i * 4] = checker[i * 4 + 1] = checker[i * 4 + 2] = v; checker[i * 4 + 3] = 255; }
         var fine = TerrainRaster.Render([TerrainMaterials.Stroke("sharp", "world-main", "grass", 20, [new WorldPoint { X = 2, Z = 2 }])], 0, 0, 4, 64, _ => new(64, checker));
         check(Math.Abs(fine[0] - fine[4]) > 150, $"terrain: the ground keeps the tile's sharpness (neighbour pixels {fine[0]} and {fine[4]})");
-        check(TerrainRaster.DetailFor(5) == 16 && TerrainRaster.DetailFor(40) == 64 && TerrainRaster.DetailFor(60) == 64 && TerrainRaster.DetailFor(500) == 128
+        check(TerrainRaster.DetailFor(5) == 8 && TerrainRaster.DetailFor(40) == 64 && TerrainRaster.DetailFor(60) == 64 && TerrainRaster.DetailFor(500) == 128
             && TerrainRaster.Details.All(d => TerrainRaster.ChunkMeters(d) * d == TerrainRaster.ChunkPixels), "terrain: close up the ground is baked at least as fine as the screen shows it");
         var halfEdge = TerrainRaster.Half([200, 100, 50, 255, 0, 0, 0, 0, 200, 100, 50, 255, 0, 0, 0, 0], 2);
         check(halfEdge[0] == 200 && halfEdge[3] == 127, "terrain: the far view does not darken the edge of the ground");
@@ -65,6 +65,89 @@ static class TerrainChecks
         check(clock.ElapsedMilliseconds < 2000, $"terrain: 200 hidden strokes do not slow the picture ({clock.ElapsedMilliseconds} ms for {TerrainRaster.Details.Count} squares)");
         check(TerrainRaster.Key(TerrainRaster.Touching(strokes, 0, 0, 32), 1) != TerrainRaster.Key(TerrainRaster.Touching([.. strokes, Stroke("more", "snow", 2, (5, 5))], 0, 0, 32), 1)
             && TerrainRaster.Touching(strokes, 64, 64, 32).Count == 0, "terrain: a chunk is baked again only when a stroke reaching it changes");
+
+        // A whole continent under the land: the sea. Land hides it, the eraser brings it back, and the game agrees with the picture.
+        var sea = TerrainMaterials.Find("deepwater")!;
+        var isle = new List<TerrainStroke> { Stroke("isle", "grass", 5, (16, 16)), Stroke("bay", "erase", 2, (16, 16)) };
+        var overSea = TerrainRaster.Render(isle, 0, 0, 32, 128, Of, sea);
+        check(Enumerable.Range(0, 128 * 128).All(i => overSea[i * 4 + 3] == 255) && Pixel(overSea, 2, 2, 2) > Pixel(overSea, 2, 2, 0) + 40 && Pixel(overSea, 64, 64, 2) > Pixel(overSea, 64, 64, 0) + 40
+            && Pixel(overSea, 64, 64 + 14, 1) > Pixel(overSea, 64, 64 + 14, 2), "terrain: the sea lies under the whole map, land covers it, the eraser brings it back");
+        var blank = TerrainRaster.Render([], 64, 64, 32, 64, Of, sea, new byte[64 * 64 * 4]);
+        check(blank.SequenceEqual(TerrainRaster.Render([], 64, 64, 32, 64, Of, sea)) && blank[3] == 255, "terrain: open sea needs no stroke at all; a reused buffer gives the same picture");
+
+        // Big brushes: a shore with bays, the same in the picture and in the rules.
+        var continent = new ProjectDocument
+        {
+            SchemaVersion = 1, Id = "p-continent", Name = "Continent", Revision = 1,
+            Spaces = [new() { Id = "world-main", Width = 8192, Depth = 8192, ChunkSize = 64, ReferenceAssetId = null, Ground = "deepwater" }],
+            Chunks = [new() { Id = "chunk-0-0", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
+            Characters = [new() { Id = "hero", Name = "Герой", Role = "player", MaxHp = 40, Armor = 0, MoveSpeed = 4, AggroRadius = 0, RewardGold = 0, RewardXp = 0,
+                Attack = new() { Damage = 1, Range = 1, ArcDegrees = 90, WindupMs = 50, ActiveMs = 50, RecoveryMs = 50 } }],
+            TerrainStrokes = [Stroke("land", "grass", 400, (2000, 2000), (3000, 2200)), Stroke("lake", "erase", 20, (2500, 2100))],
+            Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
+            Placements = [new() { Id = "spawn", AssetId = "a", SpaceId = "world-main", X = 2000, Z = 2000, Width = 1, Height = 1, Rotation = 0, Kind = "spawn" }]
+        };
+        var land = new GameWorld(continent);
+        check(land.IsBlockedTerrain(100, 100) && !land.IsBlockedTerrain(2000, 2000) && land.IsBlockedTerrain(2500, 2100) && TheEnd.Runtime.Foundation.SmartBrush.SurfaceAt(continent, 100, 100) == "deepwater",
+            "terrain: the hero walks on the land and not on the sea, nor on a lake cut by the eraser");
+        var agree = 0; var shore = 0; var wander = new List<double>();
+        for (var step = 0; step < 360; step++)
+        {
+            var angle = step * Math.PI / 360 + Math.PI / 2; var edge = 400 + TerrainRaster.Coast(400, 2000 + Math.Cos(angle) * 400, 2000 + Math.Sin(angle) * 400); wander.Add(edge);
+            foreach (var off in new[] { -12.0, 12.0 })
+            {
+                // Two points, one each side of the shore: ask the picture and the rules.
+                double px = 2000 + Math.Cos(angle) * (400 + off * 8), pz = 2000 + Math.Sin(angle) * (400 + off * 8); shore++;
+                var one = TerrainRaster.Render(TerrainRaster.Touching(continent.TerrainStrokes, px, pz, 1), px - .5, pz - .5, 1, 8, Of);
+                if (one[(4 * 8 + 4) * 4 + 3] < 128 == land.IsBlockedTerrain(px, pz)) agree++;
+            }
+        }
+        check(wander.Max() - wander.Min() > 40 && agree >= shore - 8, $"terrain: the shore of a big brush has bays ({wander.Max() - wander.Min():0} m) and the hero stops where the water is drawn ({agree} of {shore})");
+
+        // Cost: the map of a continent keeps a bounded number of squares, and packed squares are small and look the same.
+        check(TerrainRaster.WholeMapDetail(256, 256) == 16 && Math.Pow(Math.Ceiling(100_000 / TerrainRaster.ChunkMeters(TerrainRaster.WholeMapDetail(100_000, 100_000))), 2) <= 64,
+            "terrain: the rough whole map is at most 64 pictures for a village and for 100 × 100 km");
+        double Error(byte[] one, byte[] two) { double sum = 0; var n = 0; for (var i = 0; i < one.Length; i += 4) { if (one[i + 3] == 0) continue; for (var c = 0; c < 3; c++) { double d = one[i + c] - two[i + c]; sum += d * d; n++; } } return Math.Sqrt(sum / Math.Max(1, n)); }
+        var solid = TextureBlocks.Pack(overSea, 128, false); var ragged = TextureBlocks.Pack(left, 128, true); var back = TextureBlocks.Unpack(ragged, 128, true);
+        check(solid.Length * 8 == overSea.Length && ragged.Length * 4 == left.Length && TextureBlocks.Opaque(overSea) && !TextureBlocks.Opaque(left),
+            "terrain: a packed square takes an eighth of the memory, a quarter with transparent edges");
+        check(Error(overSea, TextureBlocks.Unpack(solid, 128, false)) < 8 && Enumerable.Range(0, 128 * 128).All(i => Math.Abs(left[i * 4 + 3] - back[i * 4 + 3]) <= 20),
+            $"terrain: packing is not seen (average difference {Error(overSea, TextureBlocks.Unpack(solid, 128, false)):0.0} of 255)");
+
+        // The path keeps its shape with fewer points.
+        var curve = Enumerable.Range(0, 400).Select(i => new WorldPoint { X = i * .25, Z = 20 + Math.Sin(i * .03) * 12 }).ToList();
+        var thin = TerrainMaterials.Thin(curve, .06);
+        double Off(WorldPoint p) => Enumerable.Range(1, thin.Count - 1).Min(i =>
+        {
+            double ax = thin[i - 1].X, az = thin[i - 1].Z, dx = thin[i].X - ax, dz = thin[i].Z - az; var t = Math.Clamp(((p.X - ax) * dx + (p.Z - az) * dz) / (dx * dx + dz * dz), 0, 1);
+            return Math.Sqrt(Math.Pow(ax + dx * t - p.X, 2) + Math.Pow(az + dz * t - p.Z, 2));
+        });
+        check(thin.Count < 60 && curve.Max(Off) < .08 && thin[0] == curve[0], $"terrain: a brush path keeps its shape with {thin.Count} points of 400 ({curve.Max(Off) * 100:0} cm off at most)");
+
+        // Fifty steps of Undo keep one copy of the land, in memory, after reopening and on disk.
+        var landRoot = Path.Combine(Path.GetTempPath(), "theend-terrain-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
+            var repo = new TheEnd.Runtime.Foundation.ProjectRepository(landRoot); var open = repo.Create(new() { Name = "Land", Width = 4096, Depth = 4096 }).Project; var id = open.Id; var revision = open.Revision;
+            EditResponse Send(string type, params EditOperation[] operations)
+            {
+                var reply = repo.Apply(new() { ProtocolVersion = 1, CommandId = "c-" + Guid.NewGuid().ToString("N"), ProjectId = id, ExpectedRevision = revision, Type = type, Operations = [.. operations] });
+                if (reply.Result.Accepted) revision = reply.Snapshot.Project.Revision; return reply;
+            }
+            Send("editor.batch", Op("world.ground") with { Ground = "deepwater" });
+            for (var i = 0; i < 70; i++) Send("editor.batch", Op("terrain.paint") with { TerrainStroke = Stroke("s" + i, "grass", 5, (i * 10, 50), (i * 10, 90)) });
+            var files = Directory.GetFiles(Path.Combine(repo.DirectoryFor(id), "history")).Length;
+            repo = new(landRoot); var reopened = repo.Open(id).Project;
+            check(files == 50 && reopened.Spaces[0].Ground == "deepwater" && reopened.TerrainStrokes.Count == 70, $"terrain: the disk keeps only the steps Undo can reach ({files}), and the sea is saved with the map");
+            var undone = 0; while (undone < 60 && Send("editor.undo").Result.Accepted) undone++;
+            var back20 = repo.Open(id).Project.TerrainStrokes.Count; var redone = 0; while (redone < 60 && Send("editor.redo").Result.Accepted) redone++;
+            check(undone == 50 && back20 == 20 && redone == 50 && repo.Open(id).Project.TerrainStrokes.Count == 70 && ReferenceEquals(repo.Open(id).Project.TerrainStrokes[3], repo.Open(id).Project.TerrainStrokes[3]),
+                "terrain: all 50 steps go back and forth after reopening, and the land is shared, not copied");
+            check(!Send("editor.batch", Op("world.ground") with { Ground = "lava" }).Result.Accepted, "terrain: an unknown ground for the whole map is refused");
+        }
+        catch (InvalidDataException e) when (e.Message.Contains("ground")) { check(true, "terrain: an unknown ground for the whole map is refused"); }
+        finally { if (Directory.Exists(landRoot)) Directory.Delete(landRoot, true); }
 
         // Rules in Play: the brush writes passability and speed into the stroke, the game reads them.
         var strike = new AttackProfile { Damage = 1, Range = 1, ArcDegrees = 90, WindupMs = 50, ActiveMs = 50, RecoveryMs = 50 };
