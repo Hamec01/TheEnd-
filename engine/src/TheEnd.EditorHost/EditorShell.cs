@@ -40,13 +40,13 @@ public sealed class EditorShell : Window
     private static readonly string LayoutPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-layout-v1.xml");
 
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
-    /// <summary>Checks run while the author works: their window goes behind everything and takes no focus. It keeps drawing, and the real mouse never reaches it.</summary>
+    /// <summary>Checks run while the author works: their window stands past the right edge of every screen, without a taskbar button, and takes no focus. It keeps drawing, and the real mouse and wheel cannot reach it.</summary>
     private void StayBehindIfAsked()
     {
         if (Environment.GetEnvironmentVariable("THEEND_QUIET_WINDOW") != "1") return;
         // A maximized window cannot be shown without activating it, so this one is simply as large as the screen.
-        ShowActivated = false; WindowState = WindowState.Normal; WindowStartupLocation = WindowStartupLocation.Manual;
-        Left = SystemParameters.WorkArea.Left; Top = SystemParameters.WorkArea.Top; Width = SystemParameters.WorkArea.Width; Height = SystemParameters.WorkArea.Height;
+        ShowActivated = false; ShowInTaskbar = false; WindowState = WindowState.Normal; WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth + 100; Top = SystemParameters.WorkArea.Top; Width = SystemParameters.WorkArea.Width; Height = SystemParameters.WorkArea.Height;
         void Behind() => SetWindowPos(new System.Windows.Interop.WindowInteropHelper(this).Handle, new IntPtr(1), 0, 0, 0, 0, 0x0002 | 0x0001 | 0x0010); // HWND_BOTTOM, SWP_NOSIZE, SWP_NOMOVE, SWP_NOACTIVATE
         SourceInitialized += (_, _) => Behind();
         Loaded += (_, _) => Behind();

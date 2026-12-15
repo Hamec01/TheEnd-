@@ -1,5 +1,5 @@
 """Drives the real editor window through window messages and UI Automation of its own process only: never the user's mouse, keyboard or other windows."""
-import ctypes, ctypes.wintypes, subprocess, time
+import atexit, ctypes, ctypes.wintypes, json, subprocess, time
 from pathlib import Path
 
 user32 = ctypes.windll.user32
@@ -87,12 +87,28 @@ def key(hwnd, code):
     user32.PostMessageW(hwnd, 0x0100, code, 0)
 
 
+_helper = None
+
+
+def _ui_helper():
+    """One PowerShell for the whole run: starting a new one for every button took longer than the press itself."""
+    global _helper
+    if _helper is None or _helper.poll() is not None:
+        script = Path(__file__).with_name('ui-control-server.ps1')
+        _helper = subprocess.Popen(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
+        atexit.register(_helper.kill)
+    return _helper
+
+
 def control(process, name, action='invoke', value=None):
-    script = Path(__file__).with_name('ui-control.ps1')
-    arguments = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-EditorPid', str(process), '-Name', name, '-Do', action]
-    if value is not None: arguments += ['-Value', value]
-    done = subprocess.run(arguments, capture_output=True, text=True, encoding='utf-8', errors='replace')
-    return done.stdout.strip()
+    helper = _ui_helper()
+    request = {'EditorPid': process, 'Name': name, 'Do': action}
+    if value is not None: request['Value'] = value
+    helper.stdin.write(json.dumps(request).encode('ascii') + b'\n'); helper.stdin.flush()
+    answer = helper.stdout.readline()
+    if not answer: raise RuntimeError(f'ui-control-server stopped on {action} {name}')
+    return json.loads(answer.decode('utf-8').lstrip('\ufeff'))['answer']
 
 
 def main_size(process):

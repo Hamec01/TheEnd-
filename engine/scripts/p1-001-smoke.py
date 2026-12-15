@@ -12,6 +12,23 @@ import editor_window as window
 sys.stdout.reconfigure(encoding='utf-8')
 phase, WORK, EDITOR = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
 BASE = 'http://127.0.0.1:5388'
+STARTED = time.time()
+sys.stdout.reconfigure(line_buffering=True)  # the log shows each row as it happens
+SPENT = {}  # where the run's time goes, printed at its end: seconds and calls
+
+
+def timed(name, function):
+    def run(*args, **named):
+        begin = time.perf_counter()
+        try: return function(*args, **named)
+        finally:
+            total, calls = SPENT.get(name, (0, 0)); SPENT[name] = (total + time.perf_counter() - begin, calls + 1)
+    return run
+
+
+time.sleep = timed('waiting', time.sleep)
+window.control = timed('buttons', window.control)  # includes looking for them on hidden tabs
+window.capture = timed('pictures', window.capture)
 RESULTS = WORK / 'matrix.json'
 STATE = WORK / 'state.json'
 rows = json.loads(RESULTS.read_text(encoding='utf-8')) if RESULTS.exists() else []
@@ -26,6 +43,9 @@ def call(method, path, body=None):
     try:
         with urllib.request.urlopen(request, timeout=60) as r: return json.loads(r.read() or b'null')  # Diagnostic commands answer with nothing.
     except urllib.error.HTTPError as e: raise RuntimeError(f'{method} {path}: {e.code} {e.read().decode()[:200]}')
+
+
+call = timed('requests', call)
 
 
 def composer(request_type, seconds=180, **extra):
@@ -48,7 +68,7 @@ def wait_until(check, seconds=8, every=.2):
 def row(code, scenario, action, expected, actual, status):
     """status: ok, defect, limit (works, with a stated limit), manual (only a person can judge)."""
     rows.append({'id': code, 'scenario': scenario, 'action': action, 'expected': expected, 'actual': str(actual), 'status': status, 'phase': phase})
-    print(f'{status.upper():7} {code} {scenario}: {actual}')
+    print(f'{status.upper():7} {code} {scenario}: {actual} [{time.time() - STARTED:.0f} s]')
     RESULTS.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
@@ -70,6 +90,10 @@ def alt_held():
 
 
 def post(msg, wparam, x, y): user32.PostMessageW(ctypes.c_void_p(view), msg, wparam, ((y & 0xFFFF) << 16) | (x & 0xFFFF))  # A drag may leave the window: coordinates can be negative.
+def wheel(delta, x, y):
+    """Windows gives the wheel in screen coordinates, unlike the other mouse messages; the check window stands off the screen."""
+    spot = ctypes.wintypes.POINT(x, y); user32.ClientToScreen(ctypes.c_void_p(view), ctypes.byref(spot))
+    post(0x020A, (delta & 0xFFFF) << 16, spot.x, spot.y)
 def ctrl_click(x, y):
     """The mouse message itself says that Ctrl is held, as it does for a real click."""
     post(0x0200, 8, x, y); time.sleep(.2); post(0x0201, 9, x, y); time.sleep(.05); post(0x0202, 8, x, y); time.sleep(.7)
@@ -106,7 +130,12 @@ def combo(ctrl=True, key=None):
     synced()
 
 
-wait_until(lambda: call('GET', '/api/host/startup').get('ready'), 60, .5)
+def editor_ready():
+    try: return call('GET', '/api/host/startup').get('ready')
+    except urllib.error.URLError: return False  # the editor has not opened its port yet
+
+
+wait_until(editor_ready, 60, .5)
 if phase == 'first':
     user32.GetForegroundWindow.restype = ctypes.c_void_p
     owner = ctypes.c_ulong()
@@ -714,7 +743,7 @@ if phase == 'first':
         row('S150', 'P1-007: миникарта', 'переключатель', 'видно изменение в углу, проект не меняется', f'{toggled}, пикселей {changed(before, without)}', 'ok' if toggled == 'ok' and changed(before, without) > 1000 else 'defect')
         press('Миникарта', 'toggle'); time.sleep(.3)
         press('Вся карта'); time.sleep(.3)
-        post(0x020A, 120 << 16, 600, 300); time.sleep(.2); post(0x020A, 120 << 16, 600, 300); time.sleep(.2)
+        wheel(120, 600, 300); time.sleep(.2); wheel(120, 600, 300); time.sleep(.2)
         rev = doc()['revision']; picked = call('GET', '/api/host/selection')['ids']; moved_from = frame()
         window.click(view, width - 40, height - 40); time.sleep(.3); moved_to = frame()
         row('S151', 'P1-007: клик по миникарте', 'клик в её углу', 'камера переехала, выделение и проект те же', f"пикселей {changed(moved_from, moved_to)}, ревизий {doc()['revision'] - rev}, выделение то же {call('GET', '/api/host/selection')['ids'] == picked}", 'ok' if changed(moved_from, moved_to) > 1000 and doc()['revision'] == rev and call('GET', '/api/host/selection')['ids'] == picked else 'defect')
@@ -793,9 +822,9 @@ if phase == 'first':
     @scenario('S17', 'Навигация')
     def _():
         reference = frame()
-        post(0x020A, 120 << 16, 600, 300); time.sleep(.3); zoomed = frame()
+        wheel(120, 600, 300); time.sleep(.3); zoomed = frame()
         row('S17', 'Колесо: масштаб', 'колесо вверх', 'карта приближается', f'изменилось пикселей: {changed(reference, zoomed)}', 'ok' if changed(reference, zoomed) > 1000 else 'defect')
-        post(0x020A, (-120 & 0xFFFF) << 16, 600, 300); time.sleep(.3)
+        wheel(-120, 600, 300); time.sleep(.3)
         again = frame()
         window.click(view, 1100, 300); time.sleep(.3)  # As a person does after using a panel: the keyboard goes where the last click was.
         rev_before_pan = doc()['revision']
@@ -1156,6 +1185,24 @@ elif phase == 'reopen':
             'панель открыта, доступны кисти walkable, blocked, water, swamp, road, danger',
             f'панель {terrain_opened}, проход {walkable_opt}, преграда {blocked_opt}, болото {swamp_opt}, дорога {road_opt}, опасность {danger_opt}',
             'ok' if terrain_opened and walkable_opt and blocked_opt and swamp_opt and road_opt and danger_opt else 'defect')
+    @scenario('S209', 'Земля: каждый материал рисует')
+    def _():
+        # The way the author does it: choose the ground in the panel, then paint with the mouse. A look at the buttons alone missed a crash here.
+        names = ['Трава', 'Луг', 'Степь', 'Земля', 'Дорога', 'Гравий', 'Камень', 'Песок', 'Пустыня', 'Снег', 'Грязь', 'Болото', 'Мелководье', 'Вода', 'Глубокая вода', 'Проход', 'Преграда', 'Опасность', 'Ластик']
+        call('POST', '/api/host/panel?id=terrain')
+        wait_until(lambda: press('Кисть земли', 'exists') == 'true', 10, .5)
+        before = len(doc()['terrainStrokes']); press('Кисть земли', 'toggle'); time.sleep(.3)
+        failed = []
+        for name in names:
+            count = len(doc()['terrainStrokes']); chosen = press(name, 'choose'); time.sleep(.2)
+            drag((420, 260), (520, 300), 4)
+            if chosen != 'ok' or not wait_until(lambda: len(doc()['terrainStrokes']) == count + 1, 5, .2): failed.append(name)
+        painted = doc()['terrainStrokes'][before:]; kinds = len({s['material'] for s in painted})
+        shot('terrain-brush'); press('Кисть земли', 'toggle'); time.sleep(.3)
+        for _ in painted: combo(key=0x5A)
+        left = len(doc()['terrainStrokes']) - before
+        row('S209', 'Земля: каждый материал рисует', 'выбрать каждую землю в панели и провести мышью', 'по одному мазку своего материала, отмена убирает все',
+            f"материалов {kinds} из {len(names)}, сбой: {', '.join(failed) or 'нет'}, после отмены лишних {left}", 'ok' if kinds == len(names) and not failed and left == 0 else 'defect')
     # Saved so that the final phase compares against it.
     combo(key=0x53)
     state['document'] = doc()
@@ -1213,6 +1260,7 @@ if phase == 'damaged':
             row('S155', 'P1-007: работа после восстановления', 'команда в новый проект', 'принимается', 'да', 'ok')
 
 STATE.write_text(json.dumps({**state, 'pid': pid}, ensure_ascii=False), encoding='utf-8')
+print(f'Time of {phase}: {time.time() - STARTED:.0f} s: ' + ', '.join(f'{name} {total:.0f} s ({calls})' for name, (total, calls) in SPENT.items()))
 # Most rows only report. These were fixed and must stay fixed: the game never changes the author's project, and group selection works.
 broken = [r['id'] for r in rows if (r['id'] in ('S16', 'S18', 'S19', 'S30', 'S32', 'S35') or int(r['id'][1:]) >= 40) and r['status'] == 'defect']
 if phase == 'damaged' and broken: sys.exit(f'FAIL regressions: {broken}')
