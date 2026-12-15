@@ -251,13 +251,13 @@ public static class TerrainRaster
 
     /// <summary>
     /// The picture of one chunk: <paramref name="pixels"/> square, straight alpha, transparent where nothing is painted.
-    /// Masks are not drawn (they are rules, the editor shows them on top); the eraser cuts down to <paramref name="ground"/>, the ground of the whole map.
+    /// Masks are not drawn (they are rules, the editor shows them on top); the eraser cuts down to the land map <paramref name="map"/>, or to <paramref name="ground"/>, the one ground of the whole map.
     /// </summary>
-    public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf, TerrainMaterial? ground = null, byte[]? buffer = null)
+    public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf, TerrainMaterial? ground = null, byte[]? buffer = null, GroundLayer? map = null)
     {
         var metre = size / pixels;
         var soft = SoftAt(metre);
-        var bottom = ground is null ? null : textureOf(ground.Id);
+        var bottom = ground is null ? null : textureOf(ground.Id); var drawn = map?.Paint(textureOf, soft);
         var layers = new List<Layer>();
         foreach (var stroke in Touching(strokes, x0, z0, size, pixels))
         {
@@ -338,6 +338,10 @@ public static class TerrainRaster
                     for (var x = 0; x < block && bx + x < pixels; x++)
                     {
                         var i = y * block + x;
+                        if (drawn is not null && a[i] < 1 && drawn.Color(x0 + (bx + x + .5) * metre, z0 + (by + y + .5) * metre) is { } land)
+                        {
+                            var rest = 1 - a[i]; r[i] += land.R * rest; g[i] += land.G * rest; b[i] += land.B * rest; a[i] = 1;
+                        }
                         if (bottom is not null && a[i] < 1)
                         {
                             var (gr, gg, gb) = Sample(bottom, (x0 + (bx + x + .5) * metre) / ground!.TileMeters * bottom.Size - .5, (z0 + (by + y + .5) * metre) / ground.TileMeters * bottom.Size - .5, true);
@@ -384,7 +388,7 @@ public static class TerrainRaster
 
     // ---------- Helpers ----------
 
-    private static (byte, byte, byte) Sample(TerrainTile tile, double u, double v, bool wrap)
+    internal static (byte, byte, byte) Sample(TerrainTile tile, double u, double v, bool wrap)
     {
         var n = tile.Size;
         int x0 = (int)Math.Floor(u), y0 = (int)Math.Floor(v); double fx = u - x0, fy = v - y0;
@@ -393,7 +397,7 @@ public static class TerrainRaster
         byte Channel(int k) => Byte((tile.Rgba[a + k] * (1 - fx) + tile.Rgba[b + k] * fx) * (1 - fy) + (tile.Rgba[c + k] * (1 - fx) + tile.Rgba[d + k] * fx) * fy);
         return (Channel(0), Channel(1), Channel(2));
     }
-    private static double Smooth(double t) { t = Math.Clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+    internal static double Smooth(double t) { t = Math.Clamp(t, 0, 1); return t * t * (3 - 2 * t); }
     private static byte Byte(double v) => (byte)Math.Clamp(Math.Round(v), 0, 255);
     private static (byte, byte, byte) Lerp((byte R, byte G, byte B) a, (byte R, byte G, byte B) b, double t) =>
         (Byte(a.R + (b.R - a.R) * t), Byte(a.G + (b.G - a.G) * t), Byte(a.B + (b.B - a.B) * t));
@@ -416,7 +420,7 @@ public static class TerrainRaster
         return (h00 * (1 - fx) + h10 * fx) * (1 - fy) + (h01 * (1 - fx) + h11 * fx) * fy;
     }
     /// <summary>Smooth value noise 0..1 over the whole world.</summary>
-    private static double WorldNoise(double x, double y)
+    internal static double WorldNoise(double x, double y)
     {
         int ix = (int)Math.Floor(x), iy = (int)Math.Floor(y); double fx = Smooth(x - ix), fy = Smooth(y - iy);
         return (Hash(ix, iy, 7) * (1 - fx) + Hash(ix + 1, iy, 7) * fx) * (1 - fy) + (Hash(ix, iy + 1, 7) * (1 - fx) + Hash(ix + 1, iy + 1, 7) * fx) * fy;

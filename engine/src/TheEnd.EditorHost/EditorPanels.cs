@@ -655,6 +655,7 @@ public sealed class ScenePanel : DockPanel
 /// <summary>Terrain brush: material and radius; strokes are painted on the map with the left button.</summary>
 public sealed class TerrainPanel : ContentControl
 {
+    private static void SwapRedBlue(byte[] pixels) { for (var i = 0; i < pixels.Length; i += 4) (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]); }
     public TerrainPanel(NativeViewport viewport, EditorSession session)
     {
         var stack = new StackPanel();
@@ -682,6 +683,40 @@ public sealed class TerrainPanel : ContentControl
         };
         session.ProjectChanged += ShowGround; ShowGround();
         stack.Children.Add(Ui.Label("Основа карты (море материка)")); stack.Children.Add(bottom);
+        // A whole continent at once: a picture whose colours are grounds. It can be saved, corrected in any drawing program and loaded again.
+        var land = Ui.Label("", true, 11);
+        void ShowLand() => land.Text = session.Project is { } p && p.Spaces[0].GroundMapAssetId is not null ? $"Карта земли лежит под миром {p.Spaces[0].Width / 1000:0.#} × {p.Spaces[0].Depth / 1000:0.#} км. Кисть рисует поверх, ластик возвращает её." : "Карты земли нет.";
+        session.ProjectChanged += ShowLand; ShowLand();
+        stack.Children.Add(Ui.Label("Карта земли (картинка всего материка)")); stack.Children.Add(land);
+        stack.Children.Add(Ui.Row(
+            Ui.Button("Загрузить PNG…", () =>
+            {
+                if (session.Project is not { } p) return;
+                var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Карта земли PNG|*.png" }; if (dialog.ShowDialog() != true) return;
+                try
+                {
+                    using var stream = File.OpenRead(dialog.FileName);
+                    var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], PixelFormats.Bgra32, null, 0);
+                    if (frame.PixelWidth > GroundMap.MaxSide || frame.PixelHeight > GroundMap.MaxSide) { session.Say($"Карта земли: не больше {GroundMap.MaxSide} точек в стороне."); return; }
+                    var pixels = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(pixels, frame.PixelWidth * 4, 0); SwapRedBlue(pixels);
+                    var asset = session.Repository.ImportGroundMap(p.Id, GroundMap.FromColors(frame.PixelWidth, frame.PixelHeight, pixels));
+                    session.Apply([EditorSession.Op("world.groundMap") with { AssetId = asset.Id }], "Карта земли загружена.");
+                }
+                catch (Exception e) when (e is IOException or InvalidDataException or NotSupportedException) { session.Say(e.Message); }
+            }),
+            Ui.Button("Сохранить PNG…", () =>
+            {
+                try
+                {
+                    if (session.Project is not { } p || session.Repository.GroundMapOf(p) is not { } map) { session.Say("У этого мира нет карты земли."); return; }
+                    var dialog = new Microsoft.Win32.SaveFileDialog { Filter = "Карта земли PNG|*.png", FileName = "Карта земли.png" }; if (dialog.ShowDialog() != true) return;
+                    var pixels = map.ToColors(); SwapRedBlue(pixels);
+                    var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(map.Width, map.Height, 96, 96, PixelFormats.Bgra32, null, pixels, map.Width * 4)));
+                    using var file = File.Create(dialog.FileName); encoder.Save(file); session.Say("Карта земли сохранена. Цвета — те же, что у кистей земли.");
+                }
+                catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { session.Say(e.Message); }
+            }),
+            Ui.Button("Убрать", () => { if (session.Project?.Spaces[0].GroundMapAssetId is not null) session.Apply([EditorSession.Op("world.groundMap")], "Карта земли убрана."); })));
         // Grounds drawn with the terrain pack's tiles; below them the rule brushes, which change only how the ground is walked.
         foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {

@@ -31,6 +31,7 @@ public sealed partial class NativeViewport
     private Dictionary<(string Material, double Detail), TerrainTile>? terrainTextures;
     private int terrainLook;
     private bool terrainDirty = true;
+    private (string File, GroundMap? Map)? groundMap; // the drawn map of the land; the map is null while it loads
     private double terrainWhole = 1; // the detail at which the whole map is kept
 
     /// <summary>
@@ -82,8 +83,24 @@ public sealed partial class NativeViewport
             Keep(ready.Square, ready.Key, texture, ready.Pictures.Sum(p => p.Length));
         }
         if (drawList is null || terrainTextures is not { } textures) return;
+        if (drawList.GroundMapUri is { } uri)
+        {
+            var file = Path.Combine(projectDirectory!, uri);
+            if (groundMap?.File != file)
+            {
+                groundMap = (file, null);
+                _ = Task.Run(() =>
+                {
+                    GroundMap? loaded = null;
+                    try { loaded = GroundMap.Load(file); } catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { }
+                    Dispatcher.BeginInvoke(() => { if (loaded is not null && groundMap?.File == file) { groundMap = (file, loaded); terrainLook++; terrainDirty = true; renderDirty = true; } });
+                });
+            }
+        }
+        else groundMap = null;
         if (terrainDirty) { terrainDirty = false; terrainKeys.Clear(); terrainWhole = TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth); }
-        var ground = drawList.Ground is { } groundId ? TerrainMaterials.Find(groundId) : null;
+        var ground = drawList.Ground is { } groundId ? TerrainMaterials.Find(groundId) : null; var land = groundMap?.Map?.Over(drawList.Width, drawList.Depth);
+        var under = land is null ? drawList.Ground : $"{drawList.Ground}|{drawList.GroundMapUri}|{drawList.Width}|{drawList.Depth}";
         foreach (var square in seen) Bake(square);
         var whole = Squares(terrainWhole, 0, 0, drawList.Width, drawList.Depth);
         foreach (var square in whole) Bake(square);
@@ -108,10 +125,10 @@ public sealed partial class NativeViewport
             if (!terrainKeys.TryGetValue(square, out var want))
             {
                 var touching = TerrainRaster.Touching(drawList!.TerrainStrokes, left, top, meters);
-                terrainKeys[square] = want = (TerrainRaster.Key(touching, terrainLook, drawList.Ground), touching);
+                terrainKeys[square] = want = (TerrainRaster.Key(touching, terrainLook, under), touching);
             }
             if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
-            if (ground is null && !want.Strokes.Any(s => TerrainMaterials.Find(s.Material)?.Kind == "paint")) { Keep(square, want.Key, null, 0); return; }
+            if (ground is null && land is null && !want.Strokes.Any(s => TerrainMaterials.Find(s.Material)?.Kind == "paint")) { Keep(square, want.Key, null, 0); return; }
             // The rest waits: every finished picture asks for a new frame, and the frame queues the next ones.
             if (terrainBaking.Count >= BakesAtOnce || !terrainBaking.Add((square, want.Key))) return;
             var smaller = square.Detail == terrainWhole; // the whole map is also drawn shrunk: smaller copies, so it does not sparkle
@@ -121,7 +138,7 @@ public sealed partial class NativeViewport
                 try
                 {
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
-                    var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4]);
+                    var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land);
                     alpha = !TextureBlocks.Opaque(picture); var packed = new List<byte[]> { TextureBlocks.Pack(picture, TerrainRaster.ChunkPixels, alpha) };
                     if (smaller) for (var size = TerrainRaster.ChunkPixels; size > 1; size /= 2) { picture = TerrainRaster.Half(picture, size); packed.Add(TextureBlocks.Pack(picture, size / 2, alpha)); }
                     pictures = packed;

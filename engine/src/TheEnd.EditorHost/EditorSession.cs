@@ -323,7 +323,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         if (items.Count == 0) { Say($"В наборе «{preset.Name}» нечего ставить."); return; }
         ActivePreset = preset.Id;
         BrushSettings = BrushSettings with { Spacing = preset.Spacing, ScatterRadius = preset.Scatter, Density = preset.Density, MinDistance = preset.MinDistance, PreventOverlap = preset.PreventOverlap, RotationJitter = preset.RotationJitter, ScaleJitter = preset.ScaleJitter, RandomMirror = preset.RandomMirror, Seed = preset.Seed, FixedSeed = preset.FixedSeed,
-            Forbidden = SmartBrush.Forbidden(Project!, preset.ExcludedZones, preset.AllowedSurfaces) };
+            Forbidden = SmartBrush.Forbidden(Project!, preset.ExcludedZones, preset.AllowedSurfaces, Repository.GroundMapOf(Project!)) };
         WriteSettings(); SetBrush(items);
         Say($"Кисть-набор «{preset.Name}»: деталей {items.Count}{(missing > 0 ? $", не найдено {missing}" : "")}. Alt+ведение — рисовать.");
     }

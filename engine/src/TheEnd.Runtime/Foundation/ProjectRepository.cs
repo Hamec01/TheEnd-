@@ -294,6 +294,7 @@ public sealed class ProjectRepository(string root)
                         {
                             "terrain.paint" => PaintTerrain(next, op),
                             "world.ground" => next with { Spaces = [next.Spaces[0] with { Ground = op.Ground }] },
+                            "world.groundMap" => AttachGroundMap(next, op.AssetId),
                             "terrain.remove" => RemoveTerrain(next, op),
                             "prefab.upsert" => UpsertPrefab(next, op),
                             "prefab.remove" => RemovePrefab(next, op),
@@ -364,7 +365,7 @@ public sealed class ProjectRepository(string root)
         ["object.place"] = ["placement"], ["object.transform"] = ["placement"], ["object.remove"] = ["placementId"],
         ["terrain.paint"] = ["terrainStroke"], ["terrain.remove"] = ["terrainStrokeId"],
         ["prefab.upsert"] = ["prefab"], ["prefab.remove"] = ["prefabId"],
-        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"],
+        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"], ["world.groundMap"] = ["assetId"],
         ["item.upsert"] = ["item"], ["character.upsert"] = ["character"], ["arena.upsert"] = ["arena"], ["quest.upsert"] = ["quest"],
         ["item.remove"] = ["definitionId"], ["character.remove"] = ["definitionId"], ["arena.remove"] = ["definitionId"], ["quest.remove"] = ["definitionId"],
         ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
@@ -390,7 +391,7 @@ public sealed class ProjectRepository(string root)
             ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
-        // gameplay.set with null clears the settings; world.reference with null detaches the underlay; world.ground with null leaves the map bare.
+        // gameplay.set with null clears the settings; world.reference and world.groundMap with null detach the picture; world.ground with null leaves the map bare.
         foreach (var name in allowed)
             if (name is not ("gameplay" or "assetId" or "ground") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
     }
@@ -515,13 +516,36 @@ public sealed class ProjectRepository(string root)
     private ProjectDocument Attach(ProjectDocument p, string? id)
     {
         if (id is null) return p with { Spaces = [p.Spaces[0] with { ReferenceAssetId = null }] };
+        var asset = Staged(p, id);
+        return p with { Assets = p.Assets.Any(a => a.Id == asset.Id) ? p.Assets : [.. p.Assets, asset], Spaces = [p.Spaces[0] with { ReferenceAssetId = id }] };
+    }
+    private ProjectDocument AttachGroundMap(ProjectDocument p, string? id)
+    {
+        // The file of a map that is taken away stays on disk: Undo brings the map back.
+        var old = p.Spaces[0].GroundMapAssetId; var assets = p.Assets.Where(a => a.Id != old || a.Id == id).ToList();
+        if (id is null) return p with { Assets = assets, Spaces = [p.Spaces[0] with { GroundMapAssetId = null }] };
+        var asset = Staged(p, id);
+        if (asset.MediaType != TheEnd.Runtime.Library.GroundMap.MediaType) throw new InvalidDataException("Это не карта земли.");
+        if (!assets.Any(a => a.Id == id)) assets.Add(asset);
+        return p with { Assets = assets, Spaces = [p.Spaces[0] with { GroundMapAssetId = id }] };
+    }
+    private AssetRef Staged(ProjectDocument p, string id)
+    {
         CheckId(id);
         var path = Path.Combine(DirectoryFor(p.Id), "assets", id + ".json");
         if (!File.Exists(path)) throw new InvalidDataException("Ассет не импортирован.");
         var asset = ContractJson.Read<AssetRef>(File.ReadAllText(path));
         if (asset.Id != id) throw new InvalidDataException("ID ассета не совпадает.");
-        return p with { Assets = p.Assets.Any(a => a.Id == asset.Id) ? p.Assets : [.. p.Assets, asset], Spaces = [p.Spaces[0] with { ReferenceAssetId = id }] };
+        return asset;
     }
+    /// <summary>Stages a drawn map of the land; world.groundMap puts it under the world.</summary>
+    public AssetRef ImportGroundMap(string projectId, TheEnd.Runtime.Library.GroundMap map)
+    {
+        lock (gate) { _ = Load(projectId); return Stage(projectId, map.ToFile(), "ground", TheEnd.Runtime.Library.GroundMap.Extension, TheEnd.Runtime.Library.GroundMap.MediaType); }
+    }
+    /// <summary>The drawn map of the land under this project, or null.</summary>
+    public TheEnd.Runtime.Library.GroundMap? GroundMapOf(ProjectDocument project) => project.Spaces[0].GroundMapAssetId is { } id
+        ? TheEnd.Runtime.Library.GroundMap.Load(Path.Combine(DirectoryFor(project.Id), project.Assets.Single(a => a.Id == id).Uri)) : null;
     public AssetRef ImportReference(string projectId, byte[] bytes) => ImportImage(projectId, bytes, "reference");
     /// <summary>Stages a library still. Content-addressed: re-adding the same art reuses the asset.</summary>
     public AssetRef ImportLibraryStill(string projectId, byte[] bytes) => ImportImage(projectId, bytes, "library");
@@ -539,15 +563,19 @@ public sealed class ProjectRepository(string root)
             var png = bytes.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
             var jpg = bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
             if (!png && !jpg) throw new InvalidDataException("Нужна PNG/JPEG.");
-            var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes));
-            var asset = new AssetRef { Id = prefix + "-" + hash[..16], Uri = "assets/" + hash + (png ? ".png" : ".jpg"), Sha256 = hash, MediaType = png ? "image/png" : "image/jpeg" };
-            var path = Path.Combine(DirectoryFor(projectId), asset.Uri);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            AtomicJsonFile.WriteBytes(path, bytes);
-            // Staging has no authoring revision. Attach happens only through editor.batch.
-            AtomicJsonFile.Write(Path.Combine(DirectoryFor(projectId), "assets", asset.Id + ".json"), ContractJson.Write(asset));
-            return asset;
+            return Stage(projectId, bytes, prefix, png ? ".png" : ".jpg", png ? "image/png" : "image/jpeg");
         }
+    }
+    private AssetRef Stage(string projectId, byte[] bytes, string prefix, string extension, string mediaType)
+    {
+        var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes));
+        var asset = new AssetRef { Id = prefix + "-" + hash[..16], Uri = "assets/" + hash + extension, Sha256 = hash, MediaType = mediaType };
+        var path = Path.Combine(DirectoryFor(projectId), asset.Uri);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        AtomicJsonFile.WriteBytes(path, bytes);
+        // Staging has no authoring revision. Attach happens only through editor.batch.
+        AtomicJsonFile.Write(Path.Combine(DirectoryFor(projectId), "assets", asset.Id + ".json"), ContractJson.Write(asset));
+        return asset;
     }
     public ProjectSnapshot ImportComposerPackage(string projectId, long expectedRevision, string sourceProjectId, string sourceKind, string sourceAssetId, string sourceRevision, byte[] bytes)
     {
@@ -693,6 +721,7 @@ public sealed class ProjectRepository(string root)
         if (string.IsNullOrWhiteSpace(p.Name)) throw new InvalidDataException("Введите название проекта.");
         if (p.Chunks[0].SpaceId != p.Spaces[0].Id) throw new InvalidDataException("chunk.spaceId: отсутствует пространство.");
         if (p.Spaces[0].ReferenceAssetId is { } id && !p.Assets.Any(a => a.Id == id)) throw new InvalidDataException("spaces[0].referenceAssetId: отсутствует ассет.");
+        if (p.Spaces[0].GroundMapAssetId is { } land && !p.Assets.Any(a => a.Id == land && a.MediaType == TheEnd.Runtime.Library.GroundMap.MediaType)) throw new InvalidDataException("spaces[0].groundMapAssetId: отсутствует карта земли.");
         foreach (var a in p.Assets)
             if (a.Uri != "assets/" + a.Sha256 + AssetExtension(a.MediaType)) throw new InvalidDataException("Недопустимый путь ассета.");
         if (p.Assets.Select(a => a.Id).Distinct().Count() != p.Assets.Count || p.Placements.Select(o => o.Id).Distinct().Count() != p.Placements.Count || p.TerrainStrokes.Select(o => o.Id).Distinct().Count() != p.TerrainStrokes.Count || p.Prefabs.Select(o => o.Id).Distinct().Count() != p.Prefabs.Count) throw new InvalidDataException("Повтор ID.");
@@ -740,5 +769,5 @@ public sealed class ProjectRepository(string root)
         if (import is null || !import.Clips.Any(clip => clip.Name == graphics.DefaultClip))
             throw new InvalidDataException($"{owner}: клип '{graphics.DefaultClip}' отсутствует в выбранном ассете Asset Composer.");
     }
-    private static string AssetExtension(string mediaType) => mediaType switch { "image/png" => ".png", "image/jpeg" => ".jpg", "application/json" => ".json", "application/zip" => ".zip", _ => throw new InvalidDataException("Неподдерживаемый тип ассета.") };
+    private static string AssetExtension(string mediaType) => mediaType switch { "image/png" => ".png", "image/jpeg" => ".jpg", "application/json" => ".json", "application/zip" => ".zip", TheEnd.Runtime.Library.GroundMap.MediaType => TheEnd.Runtime.Library.GroundMap.Extension, _ => throw new InvalidDataException("Неподдерживаемый тип ассета.") };
 }

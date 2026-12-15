@@ -54,6 +54,9 @@ public sealed partial class GameWorld
     private readonly List<(TerrainStroke Stroke, double MinX, double MinZ, double MaxX, double MaxZ)> strokes = [];
     /// <summary>What the whole map stands on where nothing is painted: the sea of a continent, the sand of a desert.</summary>
     private readonly TheEnd.Runtime.Library.TerrainMaterial? ground;
+    /// <summary>The drawn map of the land, when the world has one: it answers instead of the single ground.</summary>
+    private readonly TheEnd.Runtime.Library.GroundLayer? groundLayer;
+    private TheEnd.Runtime.Library.TerrainMaterial? GroundAt(double x, double z) => groundLayer?.At(x, z) ?? ground;
     private readonly List<Actor> actors = [];
     private readonly Dictionary<string, Actor> actorsById = new(StringComparer.Ordinal);
     private void AddActor(Actor actor) { actors.Add(actor); actorsById[actor.Id] = actor; }
@@ -74,8 +77,9 @@ public sealed partial class GameWorld
     private double Width => project.Spaces[0].Width;
     private double Depth => project.Spaces[0].Depth;
 
-    public GameWorld(ProjectDocument project, ulong seed = 0)
+    public GameWorld(ProjectDocument project, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null)
     {
+        groundLayer = groundMap?.Over(project.Spaces[0].Width, project.Spaces[0].Depth);
         this.project = project; this.seed = seed;
         obstacles = new(project.Spaces[0].ChunkSize);
         foreach (var item in project.Items) items[item.Id] = item;
@@ -685,7 +689,7 @@ public sealed partial class GameWorld
             if (pass is "walkable" or "road" or "sand" or "swamp" or "danger" or "grass" or "dirt") return false;
             if (pass is "blocked" or "water") return true;
         }
-        return ground?.Passability is "blocked" or "water";
+        return GroundAt(x, z)?.Passability is "blocked" or "water";
     }
     public int TerrainDangerAt(double x, double z)
     {
@@ -779,9 +783,9 @@ public sealed partial class GameWorld
             CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
         }).ToList()
     };
-    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0)
+    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null)
     {
-        var world = new GameWorld(project, seed);
+        var world = new GameWorld(project, seed, groundMap);
         if (state.PlayerId != PlayerId || state.Actors.FirstOrDefault()?.Id != PlayerId) throw new InvalidDataException("Сохранение: нет героя.");
         if (state.Actors.Select(a => a.Id).Distinct().Count() != state.Actors.Count) throw new InvalidDataException("Сохранение: повтор ID персонажей.");
         foreach (var a in state.Actors)

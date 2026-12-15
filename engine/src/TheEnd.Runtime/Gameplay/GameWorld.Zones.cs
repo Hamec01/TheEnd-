@@ -141,7 +141,7 @@ public sealed partial class GameWorld
                 _ => 1.0
             };
         }
-        return ground?.Speed ?? 1.0;
+        return GroundAt(x, z)?.Speed ?? 1.0;
     }
 
     private bool InSafeZone(Actor actor) =>

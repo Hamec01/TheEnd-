@@ -33,7 +33,8 @@
             "image/png",
             "image/jpeg",
             "application/json",
-            "application/zip"
+            "application/zip",
+            "application/x-theend-ground"
           ]
         }
       }
@@ -668,6 +669,11 @@
             "water",
             "deepwater"
           ]
+        },
+        "groundMapAssetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         }
       }
     },
@@ -1012,7 +1018,8 @@
             "variation.instance.set",
             "variation.detach",
             "scale.set",
-            "world.ground"
+            "world.ground",
+            "world.groundMap"
           ]
         },
         "name": {
@@ -1779,6 +1786,11 @@
             "water",
             "deepwater"
           ]
+        },
+        "groundMapUri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         }
       }
     },

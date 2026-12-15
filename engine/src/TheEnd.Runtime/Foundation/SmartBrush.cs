@@ -134,8 +134,8 @@ public static class SmartBrush
         return new(stamps, refused, banned, limited);
     }
 
-    /// <summary>The material painted at a point: the last stroke over it, as drawn, or the ground of the whole map.</summary>
-    public static string? SurfaceAt(ProjectDocument project, double x, double z)
+    /// <summary>The material painted at a point: the last stroke over it, as drawn, or the land map, or the one ground of the whole map.</summary>
+    public static string? SurfaceAt(ProjectDocument project, double x, double z, TheEnd.Runtime.Library.GroundLayer? land = null)
     {
         for (var i = project.TerrainStrokes.Count - 1; i >= 0; i--)
         {
@@ -148,18 +148,19 @@ public static class SmartBrush
                 var t = len > 0 ? Math.Clamp(((x - ax) * dx + (z - az) * dz) / len, 0, 1) : 0;
                 var (nx, nz) = (ax + dx * t - x, az + dz * t - z);
                 var reach = stroke.Radius + TheEnd.Runtime.Library.TerrainRaster.Coast(stroke.Radius, x, z);
-                if (nx * nx + nz * nz <= reach * reach) return stroke.Material == "erase" ? project.Spaces[0].Ground : stroke.Material;
+                if (nx * nx + nz * nz <= reach * reach) return stroke.Material == "erase" ? land?.At(x, z).Id ?? project.Spaces[0].Ground : stroke.Material;
             }
         }
-        return project.Spaces[0].Ground;
+        return land?.At(x, z).Id ?? project.Spaces[0].Ground;
     }
 
     /// <summary>Where the preset's rules forbid an object: its excluded zones, and any ground other than the allowed materials.</summary>
-    public static Func<double, double, bool>? Forbidden(ProjectDocument project, IReadOnlyCollection<string>? excludedZones, IReadOnlyCollection<string>? allowedSurfaces)
+    public static Func<double, double, bool>? Forbidden(ProjectDocument project, IReadOnlyCollection<string>? excludedZones, IReadOnlyCollection<string>? allowedSurfaces, TheEnd.Runtime.Library.GroundMap? groundMap = null)
     {
         var zones = project.Zones.Where(z => excludedZones?.Contains(z.Id) == true).ToList();
         var surfaces = allowedSurfaces is { Count: > 0 } ? allowedSurfaces : null;
         if (zones.Count == 0 && surfaces is null) return null;
-        return (x, z) => zones.Any(zone => TheEnd.Runtime.Gameplay.GameWorld.Contains(zone, x, z)) || surfaces is not null && (SurfaceAt(project, x, z) is not { } here || !surfaces.Contains(here));
+        var land = groundMap?.Over(project.Spaces[0].Width, project.Spaces[0].Depth);
+        return (x, z) => zones.Any(zone => TheEnd.Runtime.Gameplay.GameWorld.Contains(zone, x, z)) || surfaces is not null && (SurfaceAt(project, x, z, land) is not { } here || !surfaces.Contains(here));
     }
 }

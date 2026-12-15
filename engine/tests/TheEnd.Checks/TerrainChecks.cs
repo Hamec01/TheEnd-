@@ -149,6 +149,62 @@ static class TerrainChecks
         catch (InvalidDataException e) when (e.Message.Contains("ground")) { check(true, "terrain: an unknown ground for the whole map is refused"); }
         finally { if (Directory.Exists(landRoot)) Directory.Delete(landRoot, true); }
 
+        // A drawn map of the land: an island in the sea with a lake and a desert, a point of the map is 8 m wide.
+        const int side = 64; const double landSide = 512; var colors = new byte[side * side * 4];
+        for (var y = 0; y < side; y++)
+            for (var x = 0; x < side; x++)
+            {
+                double ToCenter(double cx, double cy) => Math.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+                var c = TerrainMaterials.Find(ToCenter(32, 32) > 24 ? "deepwater" : ToCenter(26, 30) < 6 ? "water" : x > 36 ? "desert" : "grass")!.Base;
+                var i = (y * side + x) * 4; (colors[i], colors[i + 1], colors[i + 2], colors[i + 3]) = (c.R, c.G, c.B, 255);
+            }
+        var map = GroundMap.FromColors(side, side, colors); var copy = GroundMap.FromFile(map.ToFile()); var layer = copy.Over(landSide, landSide);
+        check(copy.ToColors().SequenceEqual(colors) && copy.ToFile().SequenceEqual(map.ToFile()) && map.ToFile().Length < 1000, $"land map: a picture goes to a file and back unchanged ({map.ToFile().Length} bytes)");
+        check(layer.At(5, 5).Id == "deepwater" && layer.At(208, 240).Id == "water" && layer.At(208, 400).Id == "grass" && layer.At(400, 256).Id == "desert", "land map: every place has the ground of its colour");
+        var broken = map.ToFile()[..^20]; var refusedMap = false; try { GroundMap.FromFile(broken); } catch (InvalidDataException) { refusedMap = true; }
+        check(refusedMap, "land map: a broken file is refused");
+        // The whole width in squares of two details: no seams, nothing empty; strokes lie over the map, the eraser brings it back.
+        var painted = new List<TerrainStroke> { Stroke("patch", "snow", 12, (208, 400)), Stroke("hole", "erase", 4, (208, 400)) };
+        var one512 = TerrainRaster.Render(painted, 0, 0, landSide, 512, Of, null, null, layer); var quarter = TerrainRaster.Render(painted, 128, 256, 256, 256, Of, null, null, layer);
+        check(Enumerable.Range(0, 512 * 512).All(i => one512[i * 4 + 3] == 255) && Enumerable.Range(0, 256).All(y => Enumerable.Range(0, 256).All(x => Math.Abs(one512[((y + 256) * 512 + x + 128) * 4 + 1] - quarter[(y * 256 + x) * 4 + 1]) <= 1)),
+            "land map: the ground covers the world without gaps and joins between squares");
+        int At512(int x, int y, int channel) => one512[(y * 512 + x) * 4 + channel];
+        check(At512(208, 408, 2) > 200 && At512(208, 400, 2) < 150 && At512(208, 400, 1) > At512(208, 400, 2), "land map: a stroke lies over the map, the eraser brings the map back");
+        var mapped = continent with { Spaces = [continent.Spaces[0] with { Ground = null, Width = landSide, Depth = landSide }], TerrainStrokes = painted, Placements = [continent.Placements[0] with { X = 208, Z = 330 }] };
+        var walked = new GameWorld(mapped, 0, copy); int same = 0, asked = 0, shorePoints = 0;
+        for (var z = 4.5; z < landSide; z += 3) for (var x = 4.5; x < landSide; x += 3)
+        {
+            if (Math.Abs(x - 208) < 14 && Math.Abs(z - 400) < 14) continue;
+            var i = ((int)z * 512 + (int)x) * 4; asked++; var wet = one512[i + 2] > one512[i] + 25; if (layer.At(x, z).Water != layer.At(x + 6, z).Water) shorePoints++;
+            if (wet == walked.IsBlockedTerrain(x, z)) same++;
+        }
+        check(shorePoints > 150 && same >= asked * .995, $"land map: the hero stops where the water is drawn ({same} of {asked} points, {shorePoints} at a shore)");
+        check(walked.ZoneSpeed(400, 256) == .85 && walked.ZoneSpeed(208, 330) == 1 && !new GameWorld(mapped).IsBlockedTerrain(5, 5), "land map: the desert slows as a desert stroke does; without the map the world is bare");
+        // The edge is round, not a staircase: along the round coast the distance to the centre stays near the drawn radius.
+        var radii = Enumerable.Range(0, 180).Select(a => { var r = 150.0; while (layer.At(256 + Math.Cos(a * Math.PI / 90) * r, 256 + Math.Sin(a * Math.PI / 90) * r).Id != "deepwater") r += .5; return r; }).ToList();
+        check(radii.Min() > 24 * 8 - 12 && radii.Max() < 24 * 8 + 14, $"land map: the coast keeps its place to about one point of the map ({radii.Min():0}…{radii.Max():0} m of 192)");
+        var mapRoot = Path.Combine(Path.GetTempPath(), "theend-land-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var repo = new TheEnd.Runtime.Foundation.ProjectRepository(mapRoot); var made = repo.Create(new() { Name = "Land", Width = landSide, Depth = landSide }).Project; var revision = made.Revision;
+            EditResponse Send(string type, params EditOperation[] operations)
+            {
+                var reply = repo.Apply(new() { ProtocolVersion = 1, CommandId = "c-" + Guid.NewGuid().ToString("N"), ProjectId = made.Id, ExpectedRevision = revision, Type = type, Operations = [.. operations] });
+                if (reply.Result.Accepted) revision = reply.Snapshot.Project.Revision; return reply;
+            }
+            EditOperation Land(string? asset) => new() { Type = "world.groundMap", Name = null, Width = null, Depth = null, AssetId = asset };
+            var before = TheEnd.Runtime.Foundation.PackageSessions.PackageHash(made); var asset = repo.ImportGroundMap(made.Id, map);
+            var put = Send("editor.batch", Land(asset.Id)).Snapshot.Project; var sessions = new TheEnd.Runtime.Foundation.PackageSessions(repo);
+            check(repo.GroundMapOf(put) is { } own && ReferenceEquals(own, repo.GroundMapOf(put)) && own.Width == side && repo.BuildPresentation(made.Id, 0).GroundMapUri == asset.Uri, "land map: kept with the project, one copy in memory");
+            var removed = Send("editor.batch", Land(null)).Snapshot.Project; var hashAfter = TheEnd.Runtime.Foundation.PackageSessions.PackageHash(removed with { Revision = made.Revision });
+            var undoneMap = Send("editor.undo").Snapshot.Project;
+            check(removed.Assets.Count == 0 && hashAfter == before && repo.GroundMapOf(undoneMap) is not null, "land map: taken away it leaves nothing in the world, Undo brings it back");
+            var package = sessions.Publish(made.Id, revision); var play = sessions.Play(package.Id);
+            check(package.Project.Spaces[0].GroundMapAssetId == asset.Id && play.Package.Id == package.Id, "land map: goes into the package and opens in Play");
+            check(!Send("editor.batch", Land("ground-missing")).Result.Accepted, "land map: an unknown file is refused");
+        }
+        finally { if (Directory.Exists(mapRoot)) Directory.Delete(mapRoot, true); }
+
         // Rules in Play: the brush writes passability and speed into the stroke, the game reads them.
         var strike = new AttackProfile { Damage = 1, Range = 1, ArcDegrees = 90, WindupMs = 50, ActiveMs = 50, RecoveryMs = 50 };
         var project = new ProjectDocument
