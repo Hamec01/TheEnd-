@@ -10,20 +10,23 @@ using XPoint = Microsoft.Xna.Framework.Vector2;
 namespace TheEnd.EditorHost;
 
 /// <summary>
-/// The painted ground of the map: strokes baked by <see cref="TerrainRaster"/> into pictures of 32 m squares, on worker threads.
-/// The window only uploads and draws them; a square is baked again only when a stroke reaching it changes. Until the new
-/// picture is ready the old one stays, so painting never flickers.
+/// The painted ground of the map: strokes baked by <see cref="TerrainRaster"/> into square pictures on worker threads.
+/// The whole map is kept at the first detail; close up, the squares on screen are baked at the detail the screen shows.
+/// A square is baked again only when a stroke reaching it changes, and the old picture stays until the new one is ready.
 /// </summary>
 public sealed partial class NativeViewport
 {
-    private readonly Dictionary<(int X, int Z), (string Key, Texture2D Texture)> terrainChunks = [];
-    private readonly HashSet<(int X, int Z, string Key)> terrainBaking = [];
-    private readonly Dictionary<(int X, int Z), string> terrainWanted = []; // the newest key of each square: an older bake that finishes late is dropped
-    private readonly ConcurrentQueue<(int X, int Z, string Key, byte[] Pixels)> terrainReady = new();
-    private Dictionary<string, TerrainTile>? terrainTextures;
+    private const int FineSquaresKept = 160; // 1 MB each on the video card
+    private const int BakesAtOnce = 6;
+    private readonly Dictionary<(int Detail, int X, int Z), (string Key, Texture2D Texture)> terrainChunks = [];
+    private readonly Dictionary<(int Detail, int X, int Z), (string Key, List<TerrainStroke> Strokes)> terrainKeys = []; // what each square should show now
+    private readonly HashSet<(int X, int Z)> terrainCovered = []; // squares of the first detail that any stroke reaches
+    private readonly HashSet<((int Detail, int X, int Z) Square, string Key)> terrainBaking = [];
+    private readonly ConcurrentQueue<((int Detail, int X, int Z) Square, string Key, List<byte[]>? Pictures)> terrainReady = new();
+    private Dictionary<(string Material, int Detail), TerrainTile>? terrainTextures;
     private int terrainLook;
     private bool terrainDirty = true;
-    private static int TerrainPixels => (int)(TerrainRaster.ChunkMeters * TerrainRaster.PixelsPerMeter);
+    private static int CoarseDetail => TerrainRaster.Details[0];
 
     /// <summary>
     /// Loads the terrain pack's ground tiles from the library folder and makes every material's texture, off the window thread.
@@ -55,61 +58,111 @@ public sealed partial class NativeViewport
             }
             catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or IndexOutOfRangeException) { }
         }
-        var textures = new Dictionary<string, TerrainTile>(StringComparer.Ordinal);
+        var textures = new Dictionary<(string, int), TerrainTile>();
         foreach (var material in TerrainMaterials.All)
-            if (TerrainRaster.Texture(material, id => tiles.GetValueOrDefault(id)) is { } texture) textures[material.Id] = texture;
+            foreach (var detail in TerrainRaster.Details)
+                if (TerrainRaster.Texture(material, id => tiles.GetValueOrDefault(id), detail) is { } texture) textures[(material.Id, detail)] = texture;
         Dispatcher.BeginInvoke(() => { terrainTextures = textures; terrainLook++; terrainDirty = true; renderDirty = true; });
     });
 
-    /// <summary>Squares whose strokes changed are queued for baking; squares nothing reaches any more are dropped.</summary>
-    private void UpdateTerrain()
+    /// <summary>Takes finished pictures, then queues what is missing: the whole map coarsely first, then the squares on screen.</summary>
+    private void UpdateTerrain(IReadOnlyList<(int Detail, int X, int Z)> seen)
     {
         while (terrainReady.TryDequeue(out var ready))
         {
-            terrainBaking.Remove((ready.X, ready.Z, ready.Key));
-            if (device is null || device.IsDisposed || terrainWanted.GetValueOrDefault((ready.X, ready.Z)) != ready.Key) continue;
-            var texture = new Texture2D(device, TerrainPixels, TerrainPixels, false, SurfaceFormat.Color);
-            texture.SetData(ready.Pixels);
-            if (terrainChunks.Remove((ready.X, ready.Z), out var old)) old.Texture.Dispose();
-            terrainChunks[(ready.X, ready.Z)] = (ready.Key, texture); renderDirty = true;
+            terrainBaking.Remove((ready.Square, ready.Key));
+            if (ready.Pictures is null || device is null || device.IsDisposed || !terrainKeys.TryGetValue(ready.Square, out var now) || now.Key != ready.Key) continue;
+            var texture = new Texture2D(device, TerrainRaster.ChunkPixels, TerrainRaster.ChunkPixels, ready.Pictures.Count > 1, SurfaceFormat.Color);
+            for (var level = 0; level < ready.Pictures.Count; level++) texture.SetData(level, null, ready.Pictures[level], 0, ready.Pictures[level].Length);
+            if (terrainChunks.Remove(ready.Square, out var old)) old.Texture.Dispose();
+            terrainChunks[ready.Square] = (ready.Key, texture);
         }
-        if (!terrainDirty || drawList is null || terrainTextures is not { } textures) return;
-        terrainDirty = false;
-        var strokes = drawList.TerrainStrokes; var meters = TerrainRaster.ChunkMeters;
-        var wanted = new HashSet<(int, int)>();
-        foreach (var stroke in strokes)
+        if (drawList is null || terrainTextures is not { } textures) return;
+        if (terrainDirty)
         {
-            if (stroke.Points.Count == 0 || TerrainMaterials.Find(stroke.Material)?.Kind is not ("paint" or "erase")) continue;
-            var reach = stroke.Radius + 1;
-            int x0 = (int)Math.Floor((stroke.Points.Min(p => p.X) - reach) / meters), x1 = (int)Math.Floor((stroke.Points.Max(p => p.X) + reach) / meters);
-            int z0 = (int)Math.Floor((stroke.Points.Min(p => p.Z) - reach) / meters), z1 = (int)Math.Floor((stroke.Points.Max(p => p.Z) + reach) / meters);
-            for (var cx = x0; cx <= x1; cx++) for (var cz = z0; cz <= z1; cz++) wanted.Add((cx, cz));
+            terrainDirty = false; terrainKeys.Clear(); terrainCovered.Clear();
+            var meters = TerrainRaster.ChunkMeters(CoarseDetail);
+            foreach (var stroke in drawList.TerrainStrokes)
+            {
+                if (stroke.Points.Count == 0 || TerrainMaterials.Find(stroke.Material)?.Kind is not ("paint" or "erase")) continue;
+                var reach = stroke.Radius + 1;
+                int x0 = (int)Math.Floor((stroke.Points.Min(p => p.X) - reach) / meters), x1 = (int)Math.Floor((stroke.Points.Max(p => p.X) + reach) / meters);
+                int z0 = (int)Math.Floor((stroke.Points.Min(p => p.Z) - reach) / meters), z1 = (int)Math.Floor((stroke.Points.Max(p => p.Z) + reach) / meters);
+                for (var cx = x0; cx <= x1; cx++) for (var cz = z0; cz <= z1; cz++) terrainCovered.Add((cx, cz));
+            }
+            foreach (var gone in terrainChunks.Keys.Where(k => !terrainCovered.Contains(CoarseOf(k))).ToList()) { terrainChunks[gone].Texture.Dispose(); terrainChunks.Remove(gone); }
         }
-        foreach (var gone in terrainChunks.Keys.Where(k => !wanted.Contains(k)).ToList()) { terrainChunks[gone].Texture.Dispose(); terrainChunks.Remove(gone); }
-        foreach (var gone in terrainWanted.Keys.Where(k => !wanted.Contains(k)).ToList()) terrainWanted.Remove(gone);
-        var look = terrainLook;
-        foreach (var (cx, cz) in wanted)
+        foreach (var (x, z) in terrainCovered) Bake((CoarseDetail, x, z));
+        foreach (var square in seen) Bake(square);
+        // Fine squares left behind by panning are dropped once there are too many.
+        if (terrainChunks.Count - terrainCovered.Count > FineSquaresKept)
         {
-            var touching = TerrainRaster.Touching(strokes, cx * meters, cz * meters, meters);
-            var key = TerrainRaster.Key(touching, look); terrainWanted[(cx, cz)] = key;
-            if (terrainChunks.TryGetValue((cx, cz), out var have) && have.Key == key) continue;
-            if (!terrainBaking.Add((cx, cz, key))) continue;
-            var (x, z) = (cx, cz);
-            _ = Task.Run(() => terrainReady.Enqueue((x, z, key, TerrainRaster.Render(touching, x * meters, z * meters, meters, TerrainPixels, id => textures.GetValueOrDefault(id)))));
+            var keep = seen.ToHashSet();
+            foreach (var gone in terrainChunks.Keys.Where(k => k.Detail != CoarseDetail && !keep.Contains(k)).ToList()) { terrainChunks[gone].Texture.Dispose(); terrainChunks.Remove(gone); }
+        }
+
+        void Bake((int Detail, int X, int Z) square)
+        {
+            var meters = TerrainRaster.ChunkMeters(square.Detail); double left = square.X * meters, top = square.Z * meters;
+            if (!terrainKeys.TryGetValue(square, out var want))
+            {
+                var touching = TerrainRaster.Touching(drawList!.TerrainStrokes, left, top, meters);
+                terrainKeys[square] = want = (TerrainRaster.Key(touching, terrainLook), touching);
+            }
+            if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
+            // The rest waits: every finished picture asks for a new frame, and the frame queues the next ones.
+            if (terrainBaking.Count >= BakesAtOnce || !terrainBaking.Add((square, want.Key))) return;
+            _ = Task.Run(() =>
+            {
+                List<byte[]>? pictures = null;
+                try
+                {
+                    pictures = [TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)))];
+                    // Smaller copies for the view from afar, so the ground does not sparkle.
+                    if (square.Detail == CoarseDetail)
+                        for (var size = TerrainRaster.ChunkPixels; size > 1; size /= 2) pictures.Add(TerrainRaster.Half(pictures[^1], size));
+                }
+                finally { terrainReady.Enqueue((square, want.Key, pictures)); }
+            });
         }
     }
 
+    private static (int X, int Z) CoarseOf((int Detail, int X, int Z) square)
+    {
+        var per = square.Detail / CoarseDetail;
+        return ((int)Math.Floor((double)square.X / per), (int)Math.Floor((double)square.Z / per));
+    }
+
     /// <summary>
-    /// The ground under everything that stands. A stroke whose square is not baked yet shows as its colour for that moment.
+    /// The ground under everything that stands. Where the fine square is not ready yet, the same place of the coarse one shows.
     /// Rule brushes (pass, block, danger) show only in the editor, as a tint over the ground.
     /// </summary>
-    private void DrawTerrain(bool editor)
+    private void DrawTerrain(bool editor, Microsoft.Xna.Framework.Matrix camera, int width, int height)
     {
         if (drawList is null) return;
-        UpdateTerrain();
-        var meters = (float)TerrainRaster.ChunkMeters;
-        foreach (var ((cx, cz), (_, texture)) in terrainChunks)
-            batch!.Draw(texture, new XPoint(cx * meters, cz * meters), null, XColor.White, 0, XPoint.Zero, new XPoint(meters / TerrainPixels), SpriteEffects.None, 0);
+        var detail = TerrainRaster.DetailFor(camera.M11); var meters = TerrainRaster.ChunkMeters(detail);
+        var seen = new List<(int Detail, int X, int Z)>();
+        if (detail != CoarseDetail)
+        {
+            int x0 = (int)Math.Floor(-camera.M41 / camera.M11 / meters), x1 = (int)Math.Floor((width - camera.M41) / camera.M11 / meters);
+            int z0 = (int)Math.Floor(-camera.M42 / camera.M22 / meters), z1 = (int)Math.Floor((height - camera.M42) / camera.M22 / meters);
+            for (var z = z0; z <= z1; z++) for (var x = x0; x <= x1; x++) seen.Add((detail, x, z));
+            if (!terrainDirty) seen.RemoveAll(s => !terrainCovered.Contains(CoarseOf(s)));
+        }
+        UpdateTerrain(seen);
+        if (detail == CoarseDetail)
+            foreach (var (square, (_, texture)) in terrainChunks)
+            {
+                if (square.Detail == CoarseDetail) Draw(texture, null, square.X * meters, square.Z * meters, meters / TerrainRaster.ChunkPixels);
+            }
+        else
+            foreach (var square in seen)
+            {
+                if (terrainChunks.TryGetValue(square, out var fine)) { Draw(fine.Texture, null, square.X * meters, square.Z * meters, meters / TerrainRaster.ChunkPixels); continue; }
+                var (px, pz) = CoarseOf(square); if (!terrainChunks.TryGetValue((CoarseDetail, px, pz), out var coarse)) continue;
+                var per = detail / CoarseDetail; var part = TerrainRaster.ChunkPixels / per;
+                Draw(coarse.Texture, new((square.X - px * per) * part, (square.Z - pz * per) * part, part, part), square.X * meters, square.Z * meters, meters / part);
+            }
         foreach (var stroke in drawList.TerrainStrokes)
         {
             var kind = TerrainMaterials.Find(stroke.Material)?.Kind;
@@ -117,11 +170,14 @@ public sealed partial class NativeViewport
             if (waiting || (editor && kind == "mask"))
                 DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material) * (kind == "mask" ? .45f : 1f));
         }
+
+        void Draw(Texture2D texture, Microsoft.Xna.Framework.Rectangle? part, double x, double z, double scale) =>
+            batch!.Draw(texture, new XPoint((float)x, (float)z), part, XColor.White, 0, XPoint.Zero, new XPoint((float)scale), SpriteEffects.None, 0);
     }
 
     private void ClearTerrain()
     {
         foreach (var (_, texture) in terrainChunks.Values) texture.Dispose();
-        terrainChunks.Clear(); terrainBaking.Clear(); terrainWanted.Clear(); while (terrainReady.TryDequeue(out _)) { }
+        terrainChunks.Clear(); terrainKeys.Clear(); terrainCovered.Clear(); terrainDirty = true;
     }
 }

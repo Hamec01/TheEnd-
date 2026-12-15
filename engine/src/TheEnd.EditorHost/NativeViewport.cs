@@ -98,7 +98,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     public void SetTool(string tool, string material, double radius, double snap, double angleSnap)
     {
         if (tool is not ("select" or "terrain" or "place")) throw new InvalidDataException("Неизвестный инструмент карты.");
-        if (material is not ("grass" or "dirt" or "sand" or "water" or "road" or "erase" or "swamp" or "blocked" or "walkable" or "danger") || !double.IsFinite(radius) || radius is < .1 or > 1000) throw new InvalidDataException("Некорректные параметры кисти.");
+        if (TheEnd.Runtime.Library.TerrainMaterials.Find(material) is null || !double.IsFinite(radius) || radius is < .1 or > 1000) throw new InvalidDataException("Некорректные параметры кисти.");
         if (!double.IsFinite(snap) || snap is < 0 or > 1000) throw new InvalidDataException("Некорректный шаг привязки.");
         if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
         activeTool = tool; terrainMaterial = material; terrainRadius = radius; terrainDrag = null; objectTransform = null; renderDirty = true;
@@ -281,6 +281,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         var resized = device is null || device.PresentationParameters.BackBufferWidth != rect.Right || device.PresentationParameters.BackBufferHeight != rect.Bottom;
         // Play redraws every frame: the world moves without input.
         if (pendingFrame && drawList is not null) FrameContent(); // first layout pass gives the real size
+        if (!terrainReady.IsEmpty) renderDirty = true; // a baked piece of ground waits to be shown
         if (forcedFrames > 0) { forcedFrames--; renderDirty = true; }
             if (!renderDirty && !resized && play is null) return;
         renderDirty = false;
@@ -314,7 +315,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero,
                     new XPoint((float)drawList.Width, (float)drawList.Depth), SpriteEffects.None, 0);
                 DrawSprites(belowTerrain);
-                DrawTerrain(editor: true);
+                DrawTerrain(true, Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
                 if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
                 DrawSprites(ground);
                 DrawSprites(drawList.Sprites.Where(s => s.Layer >= 0));

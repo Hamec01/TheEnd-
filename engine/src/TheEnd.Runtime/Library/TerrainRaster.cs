@@ -13,9 +13,20 @@ public sealed record TerrainTile(int Size, byte[] Rgba);
 /// </summary>
 public static class TerrainRaster
 {
+    /// <summary>Size of a fallback texture painted without the pack; pack tiles keep their own size, so no detail is lost.</summary>
     public const int TileSize = 256;
-    public const double ChunkMeters = 32;
-    public const int PixelsPerMeter = 16;
+    /// <summary>Every baked square is this many pixels wide, whatever its detail.</summary>
+    public const int ChunkPixels = 512;
+    /// <summary>Detail of the ground, pixels per metre: the first covers the whole map, the finer ones only what is seen close up.</summary>
+    public static readonly IReadOnlyList<int> Details = [16, 32, 64, 128];
+    /// <summary>Side of a square at this detail, metres.</summary>
+    public static double ChunkMeters(int detail) => (double)ChunkPixels / detail;
+    /// <summary>The detail that is not stretched when a metre takes this many screen pixels (the finest when none is enough).</summary>
+    public static int DetailFor(double screenPixelsPerMeter)
+    {
+        foreach (var detail in Details) if (detail >= screenPixelsPerMeter * .95) return detail;
+        return Details[^1];
+    }
 
     // ---------- Material textures ----------
 
@@ -23,37 +34,61 @@ public static class TerrainRaster
     /// The texture of a material: its pack tile made seamless and changed by its recipe, or a painted fallback from its colours
     /// when the pack is missing. Mask and eraser materials have none.
     /// </summary>
-    public static TerrainTile? Texture(TerrainMaterial material, Func<string, TerrainTile?> packTile)
+    public static TerrainTile? Texture(TerrainMaterial material, Func<string, TerrainTile?> packTile, int detail = 16)
     {
         if (material.Kind != "paint") return null;
         var source = material.Tile is { } id ? packTile(id) : null;
-        var tile = source is null ? Painted(material) : Seamless(Resample(source, TileSize));
+        var tile = source is null ? Painted(material) : Seamless(source);
         var made = material.Recipe switch
         {
             "snow" => Snow(tile),
             "mud" => Tone(tile, .55, .5, .45, 1.25),
-            "road" => Road(tile, packTile("terrain_v1_gravel") is { } gravel ? Seamless(Resample(gravel, TileSize)) : null),
-            "swamp" => Swamp(tile, packTile("terrain_v1_water_shallow") is { } water ? Seamless(Resample(water, TileSize)) : null),
+            "road" => Road(tile, packTile("terrain_v1_gravel") is { } gravel ? Resample(Seamless(gravel), tile.Size) : null),
+            "swamp" => Swamp(tile, packTile("terrain_v1_water_shallow") is { } water ? Resample(Seamless(water), tile.Size) : null),
             _ => tile
         };
         // Shrunk once, averaging, to the size it is drawn at: sampling a big tile pixel by pixel would sparkle.
-        return Shrink(made, (int)Math.Round(material.TileMeters * PixelsPerMeter));
+        return Shrink(made, (int)Math.Round(material.TileMeters * detail));
     }
 
     /// <summary>Area-averaged smaller copy of a square picture (a box filter); a picture already that small is returned as it is.</summary>
     public static TerrainTile Shrink(TerrainTile tile, int size)
     {
         if (size <= 0 || size >= tile.Size) return tile;
+        // Each new pixel takes exactly the area it covers, border pixels by their share: even at 1.2 : 1 nothing doubles or jumps.
         var output = new byte[size * size * 4]; var step = (double)tile.Size / size;
         for (var y = 0; y < size; y++)
             for (var x = 0; x < size; x++)
             {
-                int x0 = (int)(x * step), x1 = Math.Max(x0 + 1, (int)((x + 1) * step)), y0 = (int)(y * step), y1 = Math.Max(y0 + 1, (int)((y + 1) * step));
-                double r = 0, g = 0, b = 0; var n = 0;
-                for (var sy = y0; sy < y1; sy++) for (var sx = x0; sx < x1; sx++) { var i = (sy * tile.Size + sx) * 4; r += tile.Rgba[i]; g += tile.Rgba[i + 1]; b += tile.Rgba[i + 2]; n++; }
-                var o = (y * size + x) * 4; output[o] = Byte(r / n); output[o + 1] = Byte(g / n); output[o + 2] = Byte(b / n); output[o + 3] = 255;
+                double left = x * step, right = Math.Min(tile.Size, left + step), top = y * step, bottom = Math.Min(tile.Size, top + step), r = 0, g = 0, b = 0, area = 0;
+                for (var sy = (int)top; sy < bottom; sy++)
+                    for (var sx = (int)left; sx < right; sx++)
+                    {
+                        var part = (Math.Min(sx + 1, right) - Math.Max(sx, left)) * (Math.Min(sy + 1, bottom) - Math.Max(sy, top));
+                        var i = (sy * tile.Size + sx) * 4; r += tile.Rgba[i] * part; g += tile.Rgba[i + 1] * part; b += tile.Rgba[i + 2] * part; area += part;
+                    }
+                var o = (y * size + x) * 4; output[o] = Byte(r / area); output[o + 1] = Byte(g / area); output[o + 2] = Byte(b / area); output[o + 3] = 255;
             }
         return new(size, output);
+    }
+
+    /// <summary>The same picture at half the size (for drawing the map from far away); colour is weighed by opacity, so edges do not darken.</summary>
+    public static byte[] Half(byte[] rgba, int size)
+    {
+        var half = size / 2; var output = new byte[half * half * 4];
+        for (var y = 0; y < half; y++)
+            for (var x = 0; x < half; x++)
+            {
+                int r = 0, g = 0, b = 0, a = 0;
+                for (var k = 0; k < 4; k++)
+                {
+                    var i = ((y * 2 + k / 2) * size + x * 2 + k % 2) * 4; var w = rgba[i + 3];
+                    r += rgba[i] * w; g += rgba[i + 1] * w; b += rgba[i + 2] * w; a += w;
+                }
+                if (a == 0) continue;
+                var o = (y * half + x) * 4; output[o] = (byte)(r / a); output[o + 1] = (byte)(g / a); output[o + 2] = (byte)(b / a); output[o + 3] = (byte)(a / 4);
+            }
+        return output;
     }
 
     /// <summary>Square picture of any size scaled to <paramref name="size"/>, bilinear.</summary>
@@ -72,24 +107,30 @@ public static class TerrainRaster
     }
 
     /// <summary>
-    /// A tile whose edges meet: blended with itself moved by half, the seam of one copy hidden under the middle of the other.
-    /// Repeating it shows no grid.
+    /// A tile whose edges meet: a strip at the far edge is cut off and faded into the near edge, first across, then down.
+    /// Only that strip (an eighth) is mixed, the rest keeps its sharpness. The result is smaller by the strip.
     /// </summary>
     public static TerrainTile Seamless(TerrainTile tile)
     {
-        int n = tile.Size, half = n / 2;
-        var output = new byte[n * n * 4];
+        int n = tile.Size, strip = n / 8, m = n - strip;
+        var across = new double[n * m * 3];
         for (var y = 0; y < n; y++)
-            for (var x = 0; x < n; x++)
+            for (var x = 0; x < m; x++)
             {
-                // Weight of the shifted copy: 1 at the edges of the original, 0 in its middle.
-                double ex = Math.Abs(x - (n - 1) / 2.0) / ((n - 1) / 2.0), ey = Math.Abs(y - (n - 1) / 2.0) / ((n - 1) / 2.0);
-                var w = Math.Clamp((Math.Max(ex, ey) - .55) / .45, 0, 1); w = w * w * (3 - 2 * w);
-                int a = (y * n + x) * 4, b = (((y + half) % n) * n + (x + half) % n) * 4;
-                for (var c = 0; c < 3; c++) output[a + c] = (byte)Math.Round(tile.Rgba[a + c] * (1 - w) + tile.Rgba[b + c] * w);
-                output[a + 3] = 255;
+                var w = x < strip ? Smooth((x + .5) / strip) : 1;
+                for (var c = 0; c < 3; c++) across[(y * m + x) * 3 + c] = tile.Rgba[(y * n + x) * 4 + c] * w + (w < 1 ? tile.Rgba[(y * n + m + x) * 4 + c] * (1 - w) : 0);
             }
-        return new(n, output);
+        var output = new byte[m * m * 4];
+        for (var y = 0; y < m; y++)
+        {
+            var w = y < strip ? Smooth((y + .5) / strip) : 1;
+            for (var x = 0; x < m; x++)
+            {
+                for (var c = 0; c < 3; c++) output[(y * m + x) * 4 + c] = Byte(across[(y * m + x) * 3 + c] * w + (w < 1 ? across[((m + y) * m + x) * 3 + c] * (1 - w) : 0));
+                output[(y * m + x) * 4 + 3] = 255;
+            }
+        }
+        return new(m, output);
     }
 
     private static TerrainTile Painted(TerrainMaterial m)
@@ -133,7 +174,7 @@ public static class TerrainRaster
         var output = (byte[])earth.Rgba.Clone(); var n = earth.Size;
         for (var i = 0; i < output.Length; i += 4)
         {
-            var p = i / 4; var mix = gravel is null ? 0 : .35 + .3 * Periodic(p % n / 24.0, p / n / 24.0, n / 24 == 0 ? 1 : n / 24, 5);
+            var p = i / 4; var mix = gravel is null ? 0 : .35 + .3 * Periodic(p % n * 10.0 / n, p / n * 10.0 / n, 10, 5);
             for (var c = 0; c < 3; c++) output[i + c] = Byte((output[i + c] * 1.18 + 14) * (1 - mix) + (gravel?.Rgba[i + c] ?? 0) * mix);
         }
         return earth with { Rgba = output };
@@ -146,7 +187,7 @@ public static class TerrainRaster
         {
             var p = i / 4; var x = p % n; var y = p / n;
             // Pools of uneven shape: a large and a small wave of noise, so no grid of puddles shows.
-            var wave = .7 * Periodic(x / 85.33, y / 85.33, 3, 31) + .3 * Periodic(x / 32.0, y / 32.0, 8, 37);
+            var wave = .7 * Periodic(x * 3.0 / n, y * 3.0 / n, 3, 31) + .3 * Periodic(x * 8.0 / n, y * 8.0 / n, 8, 37);
             var pool = Math.Clamp((wave - .55) / .1, 0, 1);
             byte Murky(int c, double k) => Byte(output[i + c] * k);
             var (r, g, b) = (Murky(0, .62), Murky(1, .72), Murky(2, .55));
@@ -186,6 +227,7 @@ public static class TerrainRaster
         var r = new float[count]; var g = new float[count]; var b = new float[count]; var a = new float[count]; // premultiplied while composing
         var distance = new float[count];
         var metre = size / pixels;
+        var soft = Math.Clamp(metre * .7, .05, Soft); // about a pixel, so the edge is smooth but not foggy close up
         foreach (var stroke in Touching(strokes, x0, z0, size))
         {
             var material = TerrainMaterials.Find(stroke.Material);
@@ -227,9 +269,9 @@ public static class TerrainRaster
                     var wx = x0 + (x + .5) * metre;
                     // The edge wanders: two sizes of world noise, the same for every chunk, so pieces join.
                     var edge = stroke.Radius + jitter * (WorldNoise(wx / 1.6, wz / 1.6) * 1.4 - .7 + (WorldNoise(wx / .45 + 50, wz / .45) - .5) * .5);
-                    var cover = Smooth((edge + Soft - d) / (2 * Soft)); if (cover <= 0) continue;
+                    var cover = Smooth((edge + soft - d) / (2 * soft)); if (cover <= 0) continue;
                     if (material.Kind == "erase") { var keep = 1 - (float)cover; r[i] *= keep; g[i] *= keep; b[i] *= keep; a[i] *= keep; continue; }
-                    var (cr, cg, cb) = Sample(texture!, wx / material.TileMeters * texture!.Size, wz / material.TileMeters * texture.Size, true);
+                    var (cr, cg, cb) = Sample(texture!, wx / material.TileMeters * texture!.Size - .5, wz / material.TileMeters * texture.Size - .5, true);
                     double fr = cr, fg = cg, fb = cb;
                     var inside = edge - d; // metres from the edge, inwards
                     if (material.Water)

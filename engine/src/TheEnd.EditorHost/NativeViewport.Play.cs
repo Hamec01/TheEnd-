@@ -94,7 +94,7 @@ public sealed partial class NativeViewport
         if (drawList is not null)
         {
             DrawSprites(belowTerrain);
-            DrawTerrain(editor: false);
+            DrawTerrain(false, camera, width, height);
             DrawSprites(ground);
         }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));

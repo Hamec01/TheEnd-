@@ -22,10 +22,20 @@ static class TerrainChecks
         for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) { var o = (y * size + x) * 4; raw[o] = (byte)(x * 4); raw[o + 1] = (byte)(y * 4); raw[o + 2] = 90; raw[o + 3] = 255; }
         var seam = TerrainRaster.Seamless(new(size, raw));
         int Jump(TerrainTile t, int x0, int x1, int y) => Math.Abs(t.Rgba[(y * t.Size + x0) * 4] - t.Rgba[(y * t.Size + x1) * 4]);
-        var wrapBefore = Jump(new(size, raw), size - 1, 0, 10); var wrapAfter = Jump(seam, size - 1, 0, 10);
+        var wrapBefore = Jump(new(size, raw), size - 1, 0, 10); var wrapAfter = Jump(seam, seam.Size - 1, 0, 10);
         check(wrapBefore > 200 && wrapAfter <= 12, $"terrain: a tile's seam is hidden (jump at the wrap {wrapBefore} → {wrapAfter})");
         var shrunk = TerrainRaster.Shrink(new(size, raw), 16);
         check(shrunk.Size == 16 && Math.Abs(shrunk.Rgba[0] - 6) <= 1, "terrain: a big tile is averaged down to the size it is drawn at");
+
+        // Sharpness: a one-pixel checker drawn at its own detail comes out as it is, not averaged with its neighbours.
+        var checker = new byte[64 * 64 * 4];
+        for (var i = 0; i < 64 * 64; i++) { var v = (byte)((i % 64 + i / 64) % 2 * 200 + 20); checker[i * 4] = checker[i * 4 + 1] = checker[i * 4 + 2] = v; checker[i * 4 + 3] = 255; }
+        var fine = TerrainRaster.Render([TerrainMaterials.Stroke("sharp", "world-main", "grass", 20, [new WorldPoint { X = 2, Z = 2 }])], 0, 0, 4, 64, _ => new(64, checker));
+        check(Math.Abs(fine[0] - fine[4]) > 150, $"terrain: the ground keeps the tile's sharpness (neighbour pixels {fine[0]} and {fine[4]})");
+        check(TerrainRaster.DetailFor(5) == 16 && TerrainRaster.DetailFor(40) == 64 && TerrainRaster.DetailFor(60) == 64 && TerrainRaster.DetailFor(500) == 128
+            && TerrainRaster.Details.All(d => TerrainRaster.ChunkMeters(d) * d == TerrainRaster.ChunkPixels), "terrain: close up the ground is baked at least as fine as the screen shows it");
+        var halfEdge = TerrainRaster.Half([200, 100, 50, 255, 0, 0, 0, 0, 200, 100, 50, 255, 0, 0, 0, 0], 2);
+        check(halfEdge[0] == 200 && halfEdge[3] == 127, "terrain: the far view does not darken the edge of the ground");
 
         // Chunks: the same strokes give the same pixels, and a stroke crossing a chunk border continues on the next one.
         TerrainStroke Stroke(string id, string material, double radius, params (double X, double Z)[] points) =>
