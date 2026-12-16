@@ -31,7 +31,12 @@ public sealed partial class GameWorld
         public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
         public bool Alive => Action != "dead";
     }
-    private sealed record Obstacle(string PlacementId, string Shape, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin);
+    private sealed record Obstacle(string PlacementId, string Shape, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin)
+    {
+        /// <summary>A mountain stops by its drawing: then X, Z and the halves are those of the picture.</summary>
+        public MountainShape? Outline { get; init; }
+        public bool Mirrored { get; init; }
+    }
     private sealed class Effect
     {
         public required string Id; public required string OwnerId; public required string SkillId; public required string Kind;
@@ -151,6 +156,8 @@ public sealed partial class GameWorld
                 var shape = new Obstacle(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians));
                 var matter = MatterLaw.Of(NightLights.LibraryId(project, placement, components));
                 if (physics.Movable ?? matter.Loose) AddBody(shape, physics.Mass ?? (matter.Loose ? matter.Mass : 100), matter.Loose ? matter.Grip : MatterLaw.Grip);
+                else if (placement.Rotation == 0 && placement.Overrides?.Physics is null && MountainShape.Of(NightLights.LibraryId(project, placement, components)) is { } outline)
+                    obstacles.Add(new(placement.Id, "box", placement.X, placement.Z, 0, placement.Width / 2, placement.Height / 2, 1, 0) { Outline = outline, Mirrored = placement.FlipX == true }, placement.X, placement.Z, Math.Max(placement.Width, placement.Height) / 2);
                 else obstacles.Add(shape, ox, oz, reach);
             }
         }
@@ -504,7 +511,7 @@ public sealed partial class GameWorld
             for (var i = 0; i < parts && !done; i++)
             {
                 effect.X += effect.DirX * travel / parts; effect.Z += effect.DirZ * travel / parts; effect.Traveled += travel / parts;
-                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0)))
+                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || covers.Mountain(effect.X, effect.Z) || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0)))
                 {
                     foreach (var body in BodiesNear(effect.X, effect.Z, 0).ToList()) if (Inside(body.Shape, effect.X, effect.Z, 0)) Shove(body, effect.DirX, effect.DirZ, PushOf(skill));
                     done = true; break;
@@ -735,6 +742,13 @@ public sealed partial class GameWorld
                 var (sin, cos) = Math.SinCos(degrees * Math.PI / 180); double ax = actor.X + (dx * cos - dz * sin) * step, az = actor.Z + (dx * sin + dz * cos) * step;
                 if (CanStand(actor, ax, az)) { actor.X = ax; actor.Z = az; actor.Moving = true; return true; }
             }
+        // Along the slope of a mountain, while that still brings nearer.
+        if (InRock(nx, nz))
+            foreach (var degrees in (ReadOnlySpan<double>)[20, -20, 40, -40, 60, -60, 75, -75])
+            {
+                var (sin, cos) = Math.SinCos(degrees * Math.PI / 180); double ax = actor.X + (dx * cos - dz * sin) * step, az = actor.Z + (dx * sin + dz * cos) * step;
+                if (Distance(ax, az, tx, tz) < distance - step * .1 && CanStand(actor, ax, az)) { actor.X = ax; actor.Z = az; actor.Moving = true; return true; }
+            }
         return false;
     }
     public bool CanStand(double x, double z) => CanStand(Player, x, z);
@@ -745,12 +759,20 @@ public sealed partial class GameWorld
         if (IsBlockedTerrain(x, z) && !ZoneOverridesWalkable(x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
         // Somebody saved inside a range before it closed may still walk out.
-        if (covers.Mountain(x, z) && !OpenedByHand(x, z) && !ZoneOverridesWalkable(x, z) && !covers.Mountain(actor.X, actor.Z)) return false;
-        foreach (var obstacle in ObstaclesNear(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius)) return false;
+        if (InRock(x, z) && !OpenedByHand(x, z) && !ZoneOverridesWalkable(x, z) && !InRock(actor.X, actor.Z)) return false;
+        foreach (var obstacle in ObstaclesNear(x, z, ActorRadius)) if (Inside(obstacle, x, z, ActorRadius) && !(obstacle.Outline is not null && Inside(obstacle, actor.X, actor.Z, ActorRadius))) return false;
         return true;
     }
+    /// <summary>A person is as wide as their shoulders: the side of a slope stops them before it hides them.</summary>
+    private bool InRock(double x, double z) => !covers.Empty && (covers.Mountain(x, z) || covers.Mountain(x - ActorRadius, z) || covers.Mountain(x + ActorRadius, z));
     private static bool Inside(Obstacle o, double x, double z, double inflate)
     {
+        if (o.Outline is { } outline)
+        {
+            // A placed mountain is drawn over who stands above its ground line, so it is closed down to that line.
+            var u = (x - o.X) / (o.HalfWidth * 2) + .5; var v = (z - o.Z) / (o.HalfDepth * 2) + .5;
+            return v <= 1 && outline.At(o.Mirrored ? 1 - u : u, out var from, out _) && v >= from;
+        }
         if (o.Shape == "circle") return Distance(x, z, o.X, o.Z) < o.Radius + inflate;
         double lx = (x - o.X) * o.Cos + (z - o.Z) * o.Sin, lz = -(x - o.X) * o.Sin + (z - o.Z) * o.Cos;
         return Math.Abs(lx) < o.HalfWidth + inflate && Math.Abs(lz) < o.HalfDepth + inflate;
@@ -815,6 +837,7 @@ public sealed partial class GameWorld
         for (var i = 1; i < steps; i++)
         {
             double x = ax + (bx - ax) * i / steps, z = az + (bz - az) * i / steps;
+            if (covers.Mountain(x, z)) return false;
             foreach (var obstacle in ObstaclesNear(x, z, 0)) if (Inside(obstacle, x, z, 0)) return false;
         }
         return true;

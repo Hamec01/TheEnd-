@@ -10,11 +10,13 @@ public static class TextureBlocks
     public static bool Opaque(ReadOnlySpan<byte> rgba) { for (var i = 3; i < rgba.Length; i += 4) if (rgba[i] != 255) return false; return true; }
 
     /// <summary>Square picture, straight alpha → its blocks, row by row. Sizes under 4 still take one block.</summary>
-    public static byte[] Pack(ReadOnlySpan<byte> rgba, int size, bool alpha)
+    public static byte[] Pack(ReadOnlySpan<byte> rgba, int size, bool alpha) => Pack(rgba, size, size, alpha);
+    /// <summary>The same for the upper part of the picture only.</summary>
+    public static byte[] Pack(ReadOnlySpan<byte> rgba, int size, int height, bool alpha)
     {
-        var blocks = Math.Max(1, (size + 3) / 4); var step = alpha ? 16 : 8; var output = new byte[blocks * blocks * step];
+        int blocks = Math.Max(1, (size + 3) / 4), down = Math.Max(1, (height + 3) / 4); var step = alpha ? 16 : 8; var output = new byte[blocks * down * step];
         Span<byte> pixels = stackalloc byte[64];
-        for (var by = 0; by < blocks; by++)
+        for (var by = 0; by < down; by++)
             for (var bx = 0; bx < blocks; bx++)
             {
                 for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++)

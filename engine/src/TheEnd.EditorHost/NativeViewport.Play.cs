@@ -131,16 +131,18 @@ public sealed partial class NativeViewport
         // A gathered flower or mushroom is gone; a bush stays, only its berries are.
         if (world.GatheredPlants.Count != playGathered.Count) playGathered = [.. world.GatheredPlants];
         for (var i = 0; i < trees.Count; i++) if (playGathered.Count == 0 || trees[i].Plant.Yield is not ("flowers" or "mushrooms") || !playGathered.Contains(trees[i].Id)) playDrawables.Add((trees[i].Z, ~i, false));
-        for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((world.Actors[i].Z, i, true));
+        for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((DepthAmong(trees, world.Actors[i].X, world.Actors[i].Z), i, true));
+        var heroDepth = DepthAmong(trees, hero.X, hero.Z);
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         foreach (var (_, index, isActor) in playDrawables)
             if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
-            else if (index < 0) DrawCover(trees[~index], seen, Hides(trees[~index], hero.X, hero.Z) ? .45f : 1);
+            else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1);
             else
             {
                 var sprite = drawList!.Sprites[index]; var (mx, mz) = MovedBy(sprite.Id);
                 oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; DrawSprites(oneSprite);
+                DrawFlame(sprite.Id);
             }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);

@@ -7,7 +7,13 @@ public enum LightKind { Window, Lamp, Fire }
 /// <summary>A place on a library picture that shines: shares of the picture from its left top corner; <see cref="Wide"/> is half the width of a long shop window.</summary>
 public readonly record struct LightSpot(double X, double Y, double Wide, LightKind Kind);
 /// <summary>A light standing in the world. <see cref="Seed"/> tells one from another: windows go out at different hours, fires flicker apart.</summary>
-public sealed record WorldLight(string PlacementId, double X, double Z, double Wide, double Radius, LightKind Kind, uint Seed, (double R, double G, double B) Color);
+/// <summary>Where a flame burns on a picture (shares of it), its height in shares of the picture's width, and whether it burns without the author asking.</summary>
+public readonly record struct FlameSpot(double X, double Y, double Height, bool Lit);
+public sealed record WorldLight(string PlacementId, double X, double Z, double Wide, double Radius, LightKind Kind, uint Seed, (double R, double G, double B) Color)
+{
+    /// <summary>Metres of a drawn flame; 0 when the light has none.</summary>
+    public double Flame { get; init; }
+}
 
 /// <summary>What shines at night and when: lamps and fires from dusk to dawn, windows until their people go to bed. Data only, the window draws it.</summary>
 public static class NightLights
@@ -41,7 +47,17 @@ public static class NightLights
         if (project.ComposerImports.FirstOrDefault(i => i.AtlasAssetId == asset) is { } import) return import.SourceAssetId;
         return placement.PrefabId is { } prefab && prefab.StartsWith("prefab-lib-", StringComparison.Ordinal) ? prefab["prefab-lib-".Length..] : null;
     }
-    public static IReadOnlyList<LightSpot> Of(string? libraryId) => libraryId is not null && Table.TryGetValue(libraryId, out var spots) ? spots : [];
+    /// <summary>The flame of a torch, a brazier or a campfire; null for what does not burn. From docs/MATTER_FIRE_HANDOFF.ru.md.</summary>
+    public static FlameSpot? FlameOf(string? libraryId) => libraryId switch
+    {
+        "matter_v1_torch_post" => new(31 / 63.0, 16 / 248.0, 1.5, true),
+        "matter_v1_torch_wall" => new(146 / 176.0, 16 / 248.0, 1.1, true),
+        "matter_v1_brazier" => new(126 / 248.0, 68 / 244.0, .95, true),
+        "matter_v1_campfire_unlit" => new(129 / 248.0, 104 / 185.0, 1.15, false),
+        "matter_v1_campfire_coals" => new(124 / 248.0, 84 / 167.0, 0, false),
+        _ => null
+    };
+    public static IReadOnlyList<LightSpot> Of(string? libraryId) => FlameOf(libraryId) is { Lit: true } burning ? [new(burning.X, burning.Y, 0, LightKind.Fire)] : libraryId is not null && Table.TryGetValue(libraryId, out var spots) ? spots : [];
 
     private static LightSpot[] Windows(params double[] xyWide)
     {
@@ -104,14 +120,15 @@ public sealed class LightMap
     public static IEnumerable<WorldLight> Lights(ProjectDocument project, WorldPlacement p, PrefabComponents components)
     {
         var own = components.Light; if (own is { On: false }) yield break;
-        var spots = own is null ? NightLights.Of(NightLights.LibraryId(project, p, components)) : [new(.5 + (own.OffsetX ?? 0) / p.Width, .5 + (own.OffsetZ ?? 0) / p.Height, 0, own.Kind == "fire" ? LightKind.Fire : own.Kind == "window" ? LightKind.Window : LightKind.Lamp)];
+        var id = NightLights.LibraryId(project, p, components); var flame = NightLights.FlameOf(id);
+        var spots = own is null ? NightLights.Of(id) : [new((flame?.X ?? .5) + (own.OffsetX ?? 0) / p.Width, (flame?.Y ?? .5) + (own.OffsetZ ?? 0) / p.Height, 0, own.Kind == "fire" ? LightKind.Fire : own.Kind == "window" ? LightKind.Window : LightKind.Lamp)];
         var (sin, cos) = Math.SinCos(p.Rotation * Math.PI / 180); uint seed = 2166136261; foreach (var c in p.Id) seed = (seed ^ c) * 16777619;
         for (var i = 0; i < spots.Count; i++)
         {
             var spot = spots[i]; double x = (spot.X - .5) * p.Width * (p.FlipX == true ? -1 : 1), z = (spot.Y - .5) * p.Height;
             var mixed = (seed ^ (uint)(i + 1)) * 2654435761; mixed ^= mixed >> 15;
             yield return new(p.Id, p.X + x * cos - z * sin, p.Z + x * sin + z * cos, spot.Wide * p.Width, Math.Min(Furthest, own?.Radius ?? NightLights.RadiusOf(spot.Kind)), spot.Kind, mixed,
-                own?.Color is { Length: 7 } hex ? (Convert.ToInt32(hex[1..3], 16) / 255.0, Convert.ToInt32(hex[3..5], 16) / 255.0, Convert.ToInt32(hex[5..7], 16) / 255.0) : NightLights.ColorOf(spot.Kind));
+                own?.Color is { Length: 7 } hex ? (Convert.ToInt32(hex[1..3], 16) / 255.0, Convert.ToInt32(hex[3..5], 16) / 255.0, Convert.ToInt32(hex[5..7], 16) / 255.0) : NightLights.ColorOf(spot.Kind)) { Flame = spot.Kind == LightKind.Fire ? (flame?.Height ?? 0) * p.Width : 0 };
         }
     }
     /// <summary>Lights that may touch a rectangle.</summary>

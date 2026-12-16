@@ -50,10 +50,21 @@ public static class CoverChecks
         {
             var repo = new ProjectRepository(root); var made = repo.Create(new() { Name = "Cover", Width = side, Depth = side }).Project; var revision = made.Revision;
             var world = new GameWorld(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = strokes });
-            var free = Field(strokes, [.. CoverField.Clearings(made)]); var things = free.Items(0, 0, side, side); var solid = things.Where(i => i.Footprint is not null).ToList();
-            check(solid.Count > 1000 && solid.All(i => !world.CanStand(i.X, i.Z - .05)), $"covers: the hero does not walk through a trunk or a mountain ({solid.Count})");
+            var free = Field(strokes, [.. CoverField.Clearings(made)]); var things = free.Items(0, 0, side, side); var solid = things.Where(i => i.Footprint is not null || i.Plant.Mountain).ToList();
+            check(solid.Count > 1000 && solid.All(i => i.Plant.Mountain ? !world.CanStand(i.X, i.Top + i.Height * .6) : !world.CanStand(i.X, i.Z - .05)), $"covers: the hero does not walk through a trunk or a mountain ({solid.Count})");
             int open = 0, asked = 0; for (var z = 170.0; z < 430; z += 2.3) for (var x = 170.0; x < 430; x += 2.3) { if (Math.Abs(z - 300) < 18) continue; asked++; if (world.CanStand(x, z)) open++; }
             check(open > asked * .6 && world.CanStand(300, 200) && world.CanStand(900, 100), $"covers: a forest can be walked between the trunks ({open * 100 / asked}% open)");
+
+            // A mountain stops exactly where it is drawn: no unseen wall beside it, no walking inside it.
+            var range = things.Where(i => i.Plant.Mountain).ToList(); int unseen = 0, inside = 0, rock = 0, bare = 0;
+            for (var z = 540.0; z < 860; z += 1.7) for (var x = 600.0; x < 920; x += 1.7)
+            {
+                var pictured = range.Any(i => i.Covers(x, z)); var stands = world.CanStand(x, z);
+                if (pictured) { rock++; if (stands) inside++; } else { bare++; if (!stands && !world.IsWater(x, z) && !range.Any(i => i.Covers(x - GameWorld.ActorRadius, z) || i.Covers(x + GameWorld.ActorRadius, z))) unseen++; }
+            }
+            check(rock > 5000 && bare > 5000 && unseen == 0 && inside == 0, $"covers: a mountain stops where it is drawn ({rock} points), nowhere else ({bare} points), {unseen} unseen walls, {inside} ways inside");
+            check(TerrainCovers.Rows.Where(r => r.Key.StartsWith("mount_")).All(r => r.Value[0].Plants.All(p => p.LibraryId.StartsWith("nature_v1_"))) && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Mountain).All(p => library.Find(p.LibraryId).Width / (p.Height * p.Aspect) > 18),
+                "covers: no mountain is drawn larger than its picture allows");
 
             // Roots, meadows, paths, mountains, gathering.
             var oak = trees.First(t => t.Plant.Group == "trees"); var card = new byte[100 * 100 * 4]; Array.Fill(card, (byte)255); CoverRoots.Bury(card, 100, 100, new(.5, .8, .1));

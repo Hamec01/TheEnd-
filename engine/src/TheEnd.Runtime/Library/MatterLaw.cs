@@ -21,7 +21,8 @@ public static class MatterLaw
     [
         ("rain_barrel", new(90, true)), ("market_cart", new(220, true, .12)), ("carved_bench", new(70, true)), ("flower_planter", new(140, true)),
         ("birch_log", new(110, true)), ("hollow_log", new(90, true)), ("moss_log", new(180, true)), ("fallen_log", new(260, true)),
-        ("moss_boulders", new(1400, true)), ("granite", new(1600, true)), ("slate", new(700, true)), ("sandstone", new(900, true))
+        ("moss_boulders", new(1400, true)), ("granite", new(1600, true)), ("slate", new(700, true)), ("sandstone", new(900, true)),
+        ("matter_v1_crate", new(35, true)), ("matter_v1_barrel", new(60, true)), ("matter_v1_pot", new(12, true)), ("matter_v1_sack", new(45, true)), ("matter_v1_basket", new(5, true)), ("matter_v1_plank_pile", new(130, true)), ("matter_v1_brazier", new(85, true))
     ];
     /// <summary>What a library thing weighs. Unknown things are rooted until the author says otherwise.</summary>
     public static Matter Of(string? libraryId)

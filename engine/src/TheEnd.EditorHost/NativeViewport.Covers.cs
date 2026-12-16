@@ -24,7 +24,7 @@ public sealed partial class NativeViewport
     private readonly ConcurrentDictionary<string, CoverPicture> coverPictures = new(StringComparer.Ordinal); // small copies for the baked ground
     private readonly Dictionary<string, (Texture2D Texture, XRectangle Source)> coverSprites = new(StringComparer.Ordinal);
     private Texture2D? coverAtlas; private int coverCells; private (Texture2D Atlas, int X, int Y, int Used)? coverQuarters; // small things share a cell, four in one
-    private sealed record CoverUpload(string Id, int Size, int Width, int Height, List<byte[]> Levels);
+    private sealed record CoverUpload(string Id, int Size, int Tall, int Width, int Height, List<byte[]> Levels);
     private List<CoverItem> coverShown = []; private (CoverField? Field, int X0, int Z0, int X1, int Z1) coverShownFor;
 
     /// <summary>Where the pictures of trees and mountains come from. They are read when a world first needs them.</summary>
@@ -46,17 +46,24 @@ public sealed partial class NativeViewport
                 try
                 {
                     var source = library.Find(plant.LibraryId);
-                    var size = plant.Mountain ? Math.Max(source.Width, source.Height) > CoverCell - 8 ? CoverCell * 2 : CoverCell : plant.Group == "trees" ? CoverCell : CoverCell / 2;
-                    var png = await stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, size - 8); // a free rim keeps neighbours in the shared texture apart
-                    using var bytes = new MemoryStream(png);
-                    var frame = new FormatConvertedBitmap(BitmapDecoder.Create(bytes, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
-                    var pixels = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(pixels, frame.PixelWidth * 4, 0);
-                    for (var i = 0; i < pixels.Length; i += 4) (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]);
-                    CoverRoots.Bury(pixels, frame.PixelWidth, frame.PixelHeight, plant.Base);
-                    var picture = CoverPicture.Make(pixels, frame.PixelWidth, frame.PixelHeight, size);
-                    coverPictures[plant.LibraryId] = picture.UpTo(plant.Mountain ? size / 2 : 128);
-                    ready.Add(new(plant.LibraryId, size, picture.Width, picture.Height,
-                        [.. picture.Levels.Select((level, i) => TextureBlocks.Pack(level, size >> i, true))]));
+                    var longest = Math.Max(source.Width, source.Height);
+                    var size = plant.Mountain ? longest > CoverCell * 2 - 8 ? CoverCell * 4 : longest > CoverCell - 8 ? CoverCell * 2 : CoverCell : plant.Group == "trees" ? CoverCell : CoverCell / 2;
+                    async Task<CoverPicture> Picture(int canvas)
+                    {
+                        var png = await stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, canvas - 8); // a free rim keeps neighbours in the shared texture apart
+                        using var bytes = new MemoryStream(png);
+                        var frame = new FormatConvertedBitmap(BitmapDecoder.Create(bytes, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                        var pixels = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(pixels, frame.PixelWidth * 4, 0);
+                        for (var i = 0; i < pixels.Length; i += 4) (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]);
+                        CoverRoots.Bury(pixels, frame.PixelWidth, frame.PixelHeight, plant.Base);
+                        return CoverPicture.Make(pixels, frame.PixelWidth, frame.PixelHeight, canvas);
+                    }
+                    var picture = await Picture(size);
+                    // The far view gets its own copy that just fills a canvas: a halved one would be a blur there.
+                    coverPictures[plant.LibraryId] = !plant.Mountain ? picture.UpTo(128) : size > CoverCell ? await Picture(CoverCell) : picture;
+                    var tall = size > CoverCell && picture.Height <= size / 2 ? size / 2 : size; // a wide mountain needs half a square
+                    ready.Add(new(plant.LibraryId, size, tall, picture.Width, picture.Height,
+                        [.. picture.Levels.Select((level, i) => TextureBlocks.Pack(level, size >> i, Math.Max(1, tall >> i), true))]));
                 }
                 // A library without this picture: the forest stands without that tree.
                 catch (Exception error) when (error is IOException or InvalidDataException or NotSupportedException or KeyNotFoundException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { }
@@ -69,12 +76,12 @@ public sealed partial class NativeViewport
     {
         // A few a frame: all at once they would stop the picture for a quarter of a second.
         var now = Math.Min(6, coverUpload.Count); if (now < coverUpload.Count) renderDirty = true;
-        foreach (var (id, size, width, height, packed) in coverUpload.Take(now))
+        foreach (var (id, size, tall, width, height, packed) in coverUpload.Take(now))
         {
             if (coverSprites.ContainsKey(id)) continue;
             if (size > CoverCell)
             {
-                var own = new Texture2D(device, size, size, true, SurfaceFormat.Dxt5);
+                var own = new Texture2D(device, size, tall, true, SurfaceFormat.Dxt5);
                 for (var level = 0; level < packed.Count; level++) own.SetData(level, null, packed[level], 0, packed[level].Length);
                 coverSprites[id] = (own, new(0, 0, width, height)); continue;
             }
@@ -116,7 +123,15 @@ public sealed partial class NativeViewport
             new XPoint((float)(item.Width / look.Source.Width), (float)(item.Height / look.Source.Height)), item.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
     }
     /// <summary>A tree or mountain that would hide the hero turns glassy, so the player never loses them.</summary>
-    private static bool Hides(in CoverItem item, double x, double z) => item.Plant.Group != "props" && z < item.Z && z > item.Top && Math.Abs(x - item.Left - item.Width / 2) < item.Width / 2 * (item.Plant.Mountain ? .35 + .65 * (1 - (item.Z - z) / item.Height) : 1);
+    private static bool Hides(in CoverItem item, double x, double z) => item.Plant.Mountain ? z < item.Z && (item.Covers(x, z - .2) || item.Covers(x, z - 1) || item.Covers(x, z - 1.9))
+        : item.Plant.Group != "props" && z < item.Z && z > item.Top && Math.Abs(x - item.Left - item.Width / 2) < item.Width / 2;
+    /// <summary>Depth of somebody among mountains: who stands below the drawing, in a bay of its foot, is in front of it.</summary>
+    private static double DepthAmong(List<CoverItem> items, double x, double z)
+    {
+        var depth = z;
+        foreach (var item in items) if (item.Plant.Mountain && item.Z > depth && item.Z - z < item.Height && item.Foot(x) is { } foot && foot <= z) depth = item.Z + .001;
+        return depth;
+    }
 
     /// <summary>Editor: the objects of the map with the forests between them by depth.</summary>
     private void DrawSpritesAndCovers(Microsoft.Xna.Framework.Matrix camera, int width, int height)

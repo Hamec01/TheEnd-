@@ -2,9 +2,11 @@
   <ItemGroup><ProjectReference Include="../TheEnd.Contracts/TheEnd.Contracts.csproj" /></ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../assets/nature-brush-v2/manifest.json" LogicalName="NatureBrushPack.json" />
+    <EmbeddedResource Include="../../assets/mountain-shapes.json" LogicalName="MountainShapes.json" />
     <Content Include="../../assets/nature-brush-v2/*.png;../../assets/nature-brush-v2/manifest.json"
              Link="asset-packs/nature-brush-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/matter-fire-v1/*.png;../../assets/matter-fire-v1/manifest.json" Link="asset-packs/matter-fire-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/rain-sprites-v1/*.png" Link="asset-packs/rain-sprites-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

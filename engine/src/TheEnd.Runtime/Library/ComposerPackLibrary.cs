@@ -23,7 +23,10 @@ public sealed class ComposerPackLibrary(string root)
     private ((DateTime Packs, DateTime Exports, DateTime Bundled) Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources)? cached;
     public string Root { get; } = Path.GetFullPath(root);
     internal const string NatureBrushPack = "nature-brush-v2";
-    private static readonly string BundledNatureBrush = Path.Combine(AppContext.BaseDirectory, "asset-packs", NatureBrushPack);
+    internal const string MatterPack = "matter-fire-v1";
+    private static readonly string BundledNatureBrush = Path.Combine(AppContext.BaseDirectory, "asset-packs", NatureBrushPack), BundledMatter = Path.Combine(AppContext.BaseDirectory, "asset-packs", MatterPack);
+    /// <summary>The matter pack is drawn in real metres; beside chibi people and village barrels its things are this much larger.</summary>
+    private const double MatterScale = 1.7;
     /// <summary>Exports from the Composer panel: in the packs folder unless THEEND_COMPOSER_EXPORTS puts them elsewhere (checks keep the author's packs untouched).</summary>
     public string ExportsFolder { get; } = Path.GetFullPath(Environment.GetEnvironmentVariable("THEEND_COMPOSER_EXPORTS") ?? Path.Combine(root, ComposerExports.PackFolder));
 
@@ -63,7 +66,8 @@ public sealed class ComposerPackLibrary(string root)
             .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max() : DateTime.MinValue;
         var exportsManifest = Path.Combine(ExportsFolder, "manifest.json");
         var bundledManifest = Path.Combine(BundledNatureBrush, "manifest.json");
-        var stamp = (packsStamp, File.GetLastWriteTimeUtc(exportsManifest), File.GetLastWriteTimeUtc(bundledManifest));
+        var matterManifest = Path.Combine(BundledMatter, "manifest.json"); DateTime brushTime = File.GetLastWriteTimeUtc(bundledManifest), matterTime = File.GetLastWriteTimeUtc(matterManifest);
+        var stamp = (packsStamp, File.GetLastWriteTimeUtc(exportsManifest), brushTime > matterTime ? brushTime : matterTime);
         if (cached is { } value && value.Stamp == stamp) return value;
         var sources = new List<LibrarySource>(); var diagnostics = new List<Diagnostic>();
         if (!Directory.Exists(Root))
@@ -72,6 +76,7 @@ public sealed class ComposerPackLibrary(string root)
         {
             var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
             if (pack == NatureBrushPack && File.Exists(bundledManifest)) dir = BundledNatureBrush;
+            if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
             var manifest = Path.Combine(dir, "manifest.json");
             if (!File.Exists(manifest)) continue;
             try
@@ -153,6 +158,19 @@ public sealed class ComposerPackLibrary(string root)
                 a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
         ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
         (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
+        (MatterPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            var id = "matter_v1_" + a.GetProperty("id").GetString(); var name = a.GetProperty("name").GetString()!; var group = a.GetProperty("group").GetString()!; var file = a.GetProperty("file").GetString()!;
+            if (group == "flames")
+            {
+                int w = a.GetProperty("frameWidth").GetInt32(), h = a.GetProperty("frameHeight").GetInt32(), frames = a.GetProperty("frames").GetInt32(); var tall = WorldLaw.Metres(a.GetProperty("composerHeight").GetDouble()) * MatterScale;
+                var strip = Make(dir, MatterPack, id, name, "vfx", "vfx", file, 0, 0, w * frames, h, .5, 1, tall * w / h, 0);
+                return strip with { Entry = strip.Entry with { Aspect = (double)h / w, Frames = frames, Fps = a.GetProperty("fps").GetDouble(), Loop = a.GetProperty("loop").GetBoolean() } };
+            }
+            var scale = id.Contains("campfire", StringComparison.Ordinal) || id.Contains("plank_pile", StringComparison.Ordinal) ? MatterScale * 1.5 : MatterScale; // one sits around a fire, not over it
+            return Rect(dir, MatterPack, id, name, "environment", group is "ores" or "ingots" or "icons" ? "items" : group, file, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
+                a.GetProperty("worldWidth").GetDouble() * scale, Number(a, "collisionRadius"), a.GetProperty("composerHeight").GetDouble() * scale);
+        })),
         ("terrain-pack-v1", (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
         {
             var atlas = root.GetProperty("atlases").GetProperty(a.GetProperty("atlas").GetString()!);

@@ -24,7 +24,7 @@ public sealed partial class NativeViewport
     /// <summary>Done before anything is drawn on the screen: a second picture cannot be painted in the middle of the first.</summary>
     private void PrepareLight(GameWorldState world, ProjectDocument project, Matrix camera, int width, int height, double left, double top, double right, double bottom)
     {
-        var hour = HourOf(world); var (r, g, b) = DayLight.At(hour, world.Rain ?? 0); litNow.Clear(); lightReady = false;
+        var hour = HourOf(world); var (r, g, b) = DayLight.At(hour, world.Rain ?? 0); litNow.Clear(); flames.Clear(); lightReady = false;
         if (r > .995 && g > .995 && b > .995) return;
         if (NightLights.Dusk(hour, world.Rain ?? 0) > 0)
         {
@@ -36,6 +36,7 @@ public sealed partial class NativeViewport
                 var phase = light.Seed % 628 / 100.0;
                 if (light.Kind == LightKind.Fire) strength *= .86 + .09 * Math.Sin(time * 9 + phase) + .05 * Math.Sin(time * 23 + phase * 3);
                 else if (light.Kind == LightKind.Lamp) strength *= .97 + .03 * Math.Sin(time * 5 + phase);
+                if (light.Flame > 0) flames[light.PlacementId] = light;
                 var (dx, dz) = MovedBy(light.PlacementId); litNow.Add((light, light.X + dx, light.Z + dz, (float)strength));
             }
         }
@@ -77,7 +78,26 @@ public sealed partial class NativeViewport
         foreach (var (light, x, z, strength) in litNow) Glow(light, x, z, light.Kind == LightKind.Window ? .55 : light.Kind == LightKind.Fire ? 1.8 : 1.3, strength * (light.Kind == LightKind.Window ? .22f : .42f));
         batch.End();
     }
-    private void ClearLight() { lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
+    private readonly Dictionary<string, WorldLight> flames = new(StringComparer.Ordinal); private Texture2D? flameSmall, flameBig; private bool flamesAsked;
+    /// <summary>The flame of a torch or a fire, drawn right over its thing: eight frames, sixteen a second, each fire at its own moment.</summary>
+    private void DrawFlame(string placement)
+    {
+        if (!flames.TryGetValue(placement, out var light)) return;
+        if (!flamesAsked)
+        {
+            flamesAsked = true;
+            Texture2D? Sheet(string name)
+            {
+                try { using var file = System.IO.File.OpenRead(System.IO.Path.Combine(AppContext.BaseDirectory, "asset-packs", "matter-fire-v1", name)); return Texture2D.FromStream(device, file); }
+                catch (Exception error) when (error is System.IO.IOException or InvalidOperationException or UnauthorizedAccessException) { return null; } // without the picture only the light is there
+            }
+            flameSmall = Sheet("flame_small.png"); flameBig = Sheet("flame_big.png");
+        }
+        if ((light.Flame > .8 ? flameBig : flameSmall) is not { } sheet) return;
+        int side = sheet.Height, frame = (int)(((DateTime.UtcNow - playStarted).TotalSeconds * 16 + light.Seed % 8) % 8); var (dx, dz) = MovedBy(placement);
+        batch!.Draw(sheet, new XPoint((float)(light.X + dx), (float)(light.Z + dz)), new XRectangle(frame * side, 0, side, side), XColor.White, 0, new XPoint(side / 2f, side - 4), new XPoint((float)(light.Flame / side)), SpriteEffects.None, 0);
+    }
+    private void ClearLight() { flameSmall?.Dispose(); flameBig?.Dispose(); flameSmall = flameBig = null; flamesAsked = false; lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
 
     // Loose things are drawn where the game has them now.
     private readonly Dictionary<string, (double X, double Z)> movedThings = new(StringComparer.Ordinal);

@@ -10,6 +10,8 @@ public sealed record CoverPlant(string LibraryId, double Height, double Aspect, 
     public bool Mountain => Group == "mountains";
     /// <summary>What can be gathered here: "berries", "flowers" or "mushrooms"; null when there is nothing to take.</summary>
     public string? Yield { get; } = YieldOf(LibraryId);
+    /// <summary>The outline of a mountain, for the rules.</summary>
+    internal MountainShape? Shape { get; } = MountainShape.Of(LibraryId);
     /// <summary>Where the picture goes into the ground.</summary>
     public CoverBase Base { get; } = CoverRoots.Of(LibraryId, Group);
     internal static string? YieldOf(string id)
@@ -64,8 +66,13 @@ public static class TerrainCovers
     private static CoverRow Fungi(params CoverPlant[] plants) => new(3, .4, plants) { Patch = 12 };
     private static CoverRow Wood(double density, params CoverPlant[] plants) => new(10, density, plants);
     private static CoverPlant Pack(string id) => BrushPlants[id];
-    private static CoverRow[] Mountains(CoverPlant[] plants) =>
-        [new(32, .92, plants), new(16, .35, [.. plants.Select(plant => plant with { Height = plant.Height * 13 / 40 })])];
+    /// <summary>Metres of a big mountain. A picture is drawn big only when it has enough points for it: the smaller ones stand as foothills.</summary>
+    internal const double Big = 34;
+    private static CoverRow[] Mountains(CoverPlant[] plants)
+    {
+        var sharp = plants.Where(plant => !plant.LibraryId.StartsWith(BrushPackPrefix, StringComparison.Ordinal)).ToArray();
+        return [new(27, .97, sharp), new(15, .4, [.. plants.Select(plant => plant with { Height = sharp.Contains(plant) ? 12 : Math.Min(10.5, 22 / plant.Aspect) })])];
+    }
 
     public static readonly IReadOnlyDictionary<string, CoverRow[]> Rows = new Dictionary<string, CoverRow[]>(StringComparer.Ordinal)
     {
@@ -94,12 +101,12 @@ public static class TerrainCovers
         ["forest_dry"] = [new(8, .5, Mix([Juniper, Dead], "juniper_crooked", "tree_dead_dry", "acacia_umbrella", "olive_gnarled", "pine_leaning")),
             new(8, .5, Mix([Scrub], "sagebrush", "heather_purple")), Decor("lavender_flowers", "steppe_grass"),
             Meadow(.35, Poppies, Pack("lavender_flowers"), Pack("steppe_grass")), Berries(.35, JuniperBush, Rosehip), Wood(.35, Branches, Stump, Pebbles)],
-        ["mount_snow"] = Mountains(Mix([Range("snow", 2.253, 40), Range("glacier", 1.537, 40)], "snow_twin_spires", "glacier_folded", "snow_knife_ridge", "snow_dome")),
-        ["mount_rock"] = Mountains(Mix([Range("granite", 1.659, 40), Range("basalt", 1.556, 40), Range("limestone", 1.499, 40)], "granite_horn", "limestone_split", "basalt_columns")),
-        ["mount_green"] = Mountains(Mix([Range("green", 1.502, 40), Range("forest", 1.556, 40)], "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
-        ["mount_sand"] = Mountains(Mix([Range("sandstone", 1.577, 40), Range("mesa", 1.616, 40)], "sandstone_needles", "red_cuestas", "ochre_badlands", "mesa_long")),
-        ["mount_mesa"] = Mountains(Mix([Range("mesa", 1.616, 40)], "mesa_long", "mesa_butte", "mesa_ring")),
-        ["mount_volcano"] = Mountains(Mix([Range("volcanic", 1.729, 40), Range("basalt", 1.556, 40)], "volcano_caldera", "volcano_cone", "volcano_twins", "basalt_columns"))
+        ["mount_snow"] = Mountains(Mix([Range("snow", 2.253, Big), Range("glacier", 1.537, Big)], "snow_twin_spires", "glacier_folded", "snow_knife_ridge", "snow_dome")),
+        ["mount_rock"] = Mountains(Mix([Range("granite", 1.659, Big), Range("basalt", 1.556, Big), Range("limestone", 1.499, Big)], "granite_horn", "limestone_split", "basalt_columns")),
+        ["mount_green"] = Mountains(Mix([Range("green", 1.502, Big), Range("forest", 1.556, Big)], "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
+        ["mount_sand"] = Mountains(Mix([Range("sandstone", 1.577, Big), Range("mesa", 1.616, Big)], "sandstone_needles", "red_cuestas", "ochre_badlands", "mesa_long")),
+        ["mount_mesa"] = Mountains(Mix([Range("mesa", 1.616, Big), Range("mesa", 1.616, Big * .85), Range("sandstone", 1.577, Big * .8)], "mesa_long", "mesa_butte", "mesa_ring")),
+        ["mount_volcano"] = Mountains(Mix([Range("volcanic", 1.729, Big), Range("basalt", 1.556, Big)], "volcano_caldera", "volcano_cone", "volcano_twins", "basalt_columns"))
     };
     /// <summary>The most a picture can reach above its ground line and to its side, metres.</summary>
     public static readonly double Tall = Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Max(p => p.Height) * Tallest, Wide = Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Max(p => p.Height * p.Aspect) * Tallest / 2;
@@ -117,8 +124,13 @@ public readonly record struct CoverItem(CoverPlant Plant, double X, double Z, do
     public double Top => Z - Height * Plant.Base.Ground;
     public double Bottom => Top + Height;
     public double Width => Height * Plant.Aspect;
-    /// <summary>What stops the hero, by the same law as a placed object; null when one walks through: in a forest only trunks stand in the way.</summary>
-    public PhysicsComponent? Footprint => Plant.Group is "props" or "bushes" || WorldLaw.Walkable(Plant.LibraryId) ? null : WorldLaw.Footprint("environment", Plant.Group, Width);
+    /// <summary>The picture of this mountain is drawn at the point.</summary>
+    public bool Covers(double x, double z) => Plant.Shape is { } shape && shape.Covers(Across(x), (z - Top) / Height);
+    /// <summary>Where the drawing ends below at this X: who stands lower is in front of the mountain. Null beside it.</summary>
+    public double? Foot(double x) => Plant.Shape is { } shape && shape.At(Across(x), out _, out var to) ? Top + to * Height : null;
+    private double Across(double x) { var u = (x - Left) / Width; return Flip ? 1 - u : u; }
+    /// <summary>What stops the hero, by the same law as a placed object; null when one walks through: in a forest only trunks stand in the way. A mountain stops by its outline, see <see cref="CoverField.Mountain"/>.</summary>
+    public PhysicsComponent? Footprint => Plant.Mountain || Plant.Group is "props" or "bushes" || WorldLaw.Walkable(Plant.LibraryId) ? null : WorldLaw.Footprint("environment", Plant.Group, Width);
 }
 /// <summary>A place kept free: a house, a person, the hero's start.</summary>
 public readonly record struct CoverClearing(double X, double Z, double Radius);
@@ -260,29 +272,25 @@ public sealed class CoverField
         }
     }
 
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<(int X, int Z), (Region Near, CoverItem[] Peaks, bool Lonely)?> massifs = [];
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<(int X, int Z), (Region Near, CoverItem[] Peaks)?> massifs = [];
     /// <summary>
-    /// Mountains cannot be crossed. At the edge of a range exactly what the picture covers is closed; deep inside everything is.
+    /// Mountains cannot be crossed: closed is exactly what their pictures cover, so nothing unseen stops and nobody walks inside the rock.
     /// A road opens a pass. Forests do not close anything, only their trunks do.
     /// </summary>
     public bool Mountain(double x, double z)
     {
         if (Empty || x < 0 || z < 0 || x >= width || z >= depth) return false;
-        const double side = 16, deep = 24; var key = ((int)(x / side), (int)(z / side));
+        const double side = 16; var key = ((int)(x / side), (int)(z / side));
         if (!massifs.TryGetValue(key, out var here))
         {
             if (massifs.Count > 8192) massifs.Clear();
-            double x0 = key.Item1 * side, z0 = key.Item2 * side; var region = new Region(this, x0 - deep, z0 - deep, x0 + side + deep, z0 + side + deep);
-            massifs[key] = here = !region.Present().Any(id => TerrainCovers.Rows[id][0].Plants[0].Mountain) ? null
-                : (region, [.. Items(x0 - TerrainCovers.Wide, z0, x0 + side + TerrainCovers.Wide, z0 + side + TerrainCovers.Tall).Where(i => i.Plant.Mountain)],
-                    !clearings.Near(x0 + side / 2, z0 + side / 2, deep * 2).Any());
+            double x0 = key.Item1 * side, z0 = key.Item2 * side;
+            CoverItem[] peaks = [.. Items(x0 - TerrainCovers.Wide, z0, x0 + side + TerrainCovers.Wide, z0 + side + TerrainCovers.Tall).Where(i => i.Plant.Mountain && i.Left < x0 + side && i.Left + i.Width > x0 && i.Top < z0 + side)];
+            massifs[key] = here = peaks.Length == 0 ? null : (new Region(this, x0, z0, x0 + side, z0 + side), peaks);
         }
-        if (here is not { } massif || !Rock(x, z) || massif.Near.GroundAt(x, z) is { } ground && (ground.Water || ground.Id == "road")) return false;
-        foreach (var peak in massif.Peaks) if (Math.Abs(x - peak.X) < peak.Width * .42 && z <= peak.Z && z > peak.Z - peak.Height * .8) return true;
-        if (!massif.Lonely) return false;
-        for (var a = 0; a < 8; a++) if (!Rock(x + Math.Cos(a * Math.PI / 4) * (deep - .1), z + Math.Sin(a * Math.PI / 4) * (deep - .1))) return false;
-        return true;
-        bool Rock(double px, double pz) => massif.Near.CoverAt(px, pz) is { } id && TerrainCovers.Rows[id][0].Plants[0].Mountain;
+        if (here is not { } massif) return false;
+        foreach (var peak in massif.Peaks) if (peak.Covers(x, z)) return massif.Near.GroundAt(x, z)?.Id != "road";
+        return false;
     }
     /// <summary>The ground drawn at a point; null where nothing is.</summary>
     public TerrainMaterial? GroundAt(double x, double z) => new Region(this, x, z, x, z).GroundAt(x, z);
@@ -353,7 +361,7 @@ public static class CoverRaster
     public static double Scale(CoverRow row, double detail)
     {
         double tall = row.Plants.Max(p => p.Height) * detail, wanted = row.Plants[0].Mountain ? 40 : 9; var scale = 1.0;
-        if (row.Plants[0].Mountain) tall = 40 * detail; // small peaks stay small beside the big ones
+        if (row.Plants[0].Mountain) tall = TerrainCovers.Big * detail; // small peaks stay small beside the big ones
         while (tall * scale < wanted) scale *= 2;
         return scale;
     }
