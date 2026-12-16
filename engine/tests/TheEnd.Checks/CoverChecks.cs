@@ -52,6 +52,12 @@ public static class CoverChecks
             var world = new GameWorld(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = strokes });
             var free = Field(strokes, [.. CoverField.Clearings(made)]); var things = free.Items(0, 0, side, side); var solid = things.Where(i => i.Footprint is not null || i.Plant.Mountain).ToList();
             check(solid.Count > 1000 && solid.All(i => i.Plant.Mountain ? !world.CanStand(i.X, i.Top + i.Height * .6) : !world.CanStand(i.X, i.Z - .05)), $"covers: the hero does not walk through a trunk or a mountain ({solid.Count})");
+            // "Play from here": exactly there when it is free, beside it when it is not.
+            GameWorld Fresh() => new(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = strokes });
+            GameWorld atFree = Fresh(), inRiver = Fresh(), inSea = new(made with { Spaces = [made.Spaces[0] with { Ground = "deepwater" }], TerrainStrokes = [] });
+            check(atFree.StartAt(900, 100) && atFree.State().Actors[0] is { X: 900, Z: 100 } && inRiver.StartAt(300, 300) && inRiver.State().Actors[0] is var wetStart && !inRiver.IsWater(wetStart.X, wetStart.Z) && Math.Abs(wetStart.Z - 300) < 25 && inRiver.CanStand(wetStart.X, wetStart.Z),
+                "play from here: the hero starts at the chosen place, or on the bank when it is in water");
+            check(!inSea.StartAt(300, 300) && inSea.State().Actors[0] is { X: side / 2, Z: side / 2 }, "play from here: in the open sea there is nowhere to stand");
             int open = 0, asked = 0; for (var z = 170.0; z < 430; z += 2.3) for (var x = 170.0; x < 430; x += 2.3) { if (Math.Abs(z - 300) < 18) continue; asked++; if (world.CanStand(x, z)) open++; }
             check(open > asked * .6 && world.CanStand(300, 200) && world.CanStand(900, 100), $"covers: a forest can be walked between the trunks ({open * 100 / asked}% open)");
 

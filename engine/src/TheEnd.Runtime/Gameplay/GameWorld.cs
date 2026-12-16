@@ -116,7 +116,7 @@ public sealed partial class GameWorld
     private readonly Dictionary<string, QuestState> quests = new(StringComparer.Ordinal);
     private readonly List<GameEvent> log = [];
     private ArenaRun? arena;
-    private readonly double spawnX, spawnZ;
+    private double spawnX, spawnZ;
     public long Tick { get; private set; }
     public long Gold { get; private set; }
     public long Xp { get; private set; }
@@ -752,6 +752,21 @@ public sealed partial class GameWorld
         return false;
     }
     public bool CanStand(double x, double z) => CanStand(Player, x, z);
+    /// <summary>
+    /// Starts the hero of a new game at a place instead of the spawn point, or at the nearest one where they can stand (water, a wall or a
+    /// mountain may be there). After a defeat they come back here too. False: nowhere to stand within <paramref name="reach"/> metres, nothing changed.
+    /// </summary>
+    public bool StartAt(double x, double z, double reach = 60)
+    {
+        for (var radius = 0.0; radius <= reach; radius += radius < 8 ? .5 : 2)
+            for (int i = 0, count = Math.Max(1, (int)(radius * 4)); i < count; i++)
+            {
+                double ax = x + Math.Cos(i * Math.Tau / count) * radius, az = z + Math.Sin(i * Math.Tau / count) * radius;
+                if (!CanStand(ax, az)) continue;
+                var player = Player; (player.X, player.Z, player.HomeX, player.HomeZ) = (ax, az, ax, az); (spawnX, spawnZ) = (ax, az); return true;
+            }
+        return false;
+    }
     public bool CanStand(string actorId, double x, double z) => Find(actorId) is { } a ? CanStand(a, x, z) : CanStand(x, z);
     private bool CanStand(Actor actor, double x, double z)
     {

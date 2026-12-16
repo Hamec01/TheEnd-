@@ -862,14 +862,15 @@ public sealed class PlayPanel : ContentControl
         Content = Ui.Scroll(stack);
         timer.Tick += (_, _) => Refresh();
     }
-    public async Task Start()
+    /// <param name="from">A place of the map to start at; without it the hero appears at the spawn point.</param>
+    public async Task Start((double X, double Z)? from = null)
     {
         if (session.Project is not { } p || session.PlaySessionId is not null) return;
         start.IsEnabled = false; session.Say("Публикация мира… (первый раз большой мир копирует ассеты один раз)");
         try
         {
             var package = await Task.Run(() => session.Sessions.Publish(p.Id, p.Revision));
-            Attach(session.Sessions.Play(package.Id));
+            Attach(session.Sessions.Play(package.Id, from));
             session.Say("Игра запущена. Esc — выйти, Tab — панель игры.");
         }
         catch (Exception e) when (e is InvalidDataException or IOException or KeyNotFoundException) { session.Say(e.Message); start.IsEnabled = true; }

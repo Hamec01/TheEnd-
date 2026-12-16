@@ -674,6 +674,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             (frame.Pivot.Y * frame.Source.Height - crop.Y) / crop.Height);
         return new(source, pivot);
     }
+    private XPoint? menuPressed;
+    /// <summary>A right click on the map with nothing to cancel: the place in the world and the point of the window, in its pixels.</summary>
+    public event Action<XPoint, XPoint>? MenuRequested;
     private void ZoomAt(XPoint screenPoint, double factor, int width, int height)
     {
         if (drawList is null) return;
@@ -737,8 +740,19 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             var camera = Camera(colliderRect.Right, colliderRect.Bottom);
             if (ColliderInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)))) { handled = true; return IntPtr.Zero; }
         }
+        if (msg == 0x0205 && menuPressed is { } pressed) // WM_RBUTTONUP: a plain right click, nothing was being placed or drawn.
+        {
+            menuPressed = null; handled = true;
+            if (Math.Abs(pressed.X - point.X) + Math.Abs(pressed.Y - point.Y) < 8 && drawList is { } map && GetClientRect(hwnd, out var menuRect))
+            {
+                var world = XPoint.Transform(point, Matrix.Invert(Camera(menuRect.Right, menuRect.Bottom)));
+                if (world.X >= 0 && world.Y >= 0 && world.X <= map.Width && world.Y <= map.Depth) MenuRequested?.Invoke(world, point);
+            }
+            return IntPtr.Zero;
+        }
         if (msg == 0x0204) // WM_RBUTTONDOWN: cancel placement without editing the world.
         {
+            menuPressed = activeTool == "select" && terrainDrag is null && objectTransform is null && marqueeStart is null ? point : null;
             activeTool = "select"; selection.Clear(); terrainDrag = null; objectTransform = null; marqueeStart = marqueeEnd = null; marqueeClick = null; collapseTo = null;
             ReleaseCapture(); renderDirty = true; PlacementCancelled?.Invoke(); handled = true;
         }

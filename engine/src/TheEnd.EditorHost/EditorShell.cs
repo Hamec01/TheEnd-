@@ -554,6 +554,15 @@ public sealed class EditorShell : Window
     private void WireViewport()
     {
         Viewport.Picked += p => status.Text = $"X={p.X:0.00}  Z={p.Y:0.00}";
+        Viewport.MenuRequested += (world, point) => Dispatcher.BeginInvoke(() =>
+        {
+            if (session.Project is null || Viewport.Playing) return;
+            var here = new MenuItem { Header = "▶ Играть отсюда", ToolTip = "Герой начнёт в этом месте. Точка появления в проекте не изменится." };
+            here.Click += (_, _) => _ = playPanel.Start((world.X, world.Y));
+            var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(Viewport);
+            var menu = new ContextMenu { PlacementTarget = Viewport, Placement = System.Windows.Controls.Primitives.PlacementMode.Relative, HorizontalOffset = point.X / dpi.DpiScaleX, VerticalOffset = point.Y / dpi.DpiScaleY };
+            menu.Items.Add(here); menu.IsOpen = true;
+        });
         Viewport.PlayMessage += text => Dispatcher.BeginInvoke(() => ShowPlayEvent("message", text)); // The status bar is hidden in the game.
         // Never from inside the map's frame callback: opening a window there stops the frames.
         Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));

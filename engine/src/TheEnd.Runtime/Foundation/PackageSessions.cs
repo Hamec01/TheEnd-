@@ -212,7 +212,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             return package;
         }
     }
-    public PlaySnapshot Play(string packageId)
+    /// <summary>A new game. <paramref name="from"/>: the hero starts there and not at the spawn point, for this game only.</summary>
+    public PlaySnapshot Play(string packageId, (double X, double Z)? from = null)
     {
         lock (gate)
         {
@@ -220,8 +221,10 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             var state = new GameSave { SchemaVersion = 1, Id = "session-" + Guid.NewGuid().ToString("N"), PackageId = package.Id,
                 PackageHash = package.Hash, RulesVersion = GameVersions.Rules, WorldTick = 0,
                 RngState = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)), Paused = false, ReceiptIds = [] };
+            var world = new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package));
+            if (from is { } place && !world.StartAt(place.X, place.Z)) throw new InvalidDataException("Здесь герою негде встать: вокруг вода или горы. Выберите другое место.");
             sessions.Add(state.Id, state);
-            worlds[state.Id] = new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package));
+            worlds[state.Id] = world;
             return new() { Session = WithWorld(state), Package = package };
         }
     }
