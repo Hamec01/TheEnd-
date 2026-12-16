@@ -116,10 +116,12 @@ public sealed partial class NativeViewport
     private static (double Left, double Top, double Right, double Bottom) Seen(Microsoft.Xna.Framework.Matrix camera, int width, int height) =>
         (-camera.M41 / camera.M11, -camera.M42 / camera.M22, (width - camera.M41) / camera.M11, (height - camera.M42) / camera.M22);
 
-    private void DrawCover(in CoverItem item, in (double Left, double Top, double Right, double Bottom) seen, float alpha = 1)
+    private void DrawCover(in CoverItem item, in (double Left, double Top, double Right, double Bottom) seen, float alpha = 1, double lean = 0)
     {
         if (!coverSprites.TryGetValue(item.Plant.LibraryId, out var look) || item.Left + item.Width < seen.Left || item.Left > seen.Right || item.Bottom < seen.Top || item.Top > seen.Bottom) return;
-        batch!.Draw(look.Texture, new XPoint((float)item.Left, (float)item.Top), look.Source, new XColor(255, 255, 255, (int)(alpha * 255)), 0, XPoint.Zero,
+        // A tree in the wind turns around the foot of its trunk.
+        var foot = lean == 0 ? XPoint.Zero : new XPoint((float)((item.X - item.Left) / item.Width * look.Source.Width), (float)(item.Plant.Base.Ground * look.Source.Height));
+        batch!.Draw(look.Texture, lean == 0 ? new XPoint((float)item.Left, (float)item.Top) : new((float)item.X, (float)item.Z), look.Source, new XColor(255, 255, 255, (int)(alpha * 255)), (float)lean, foot,
             new XPoint((float)(item.Width / look.Source.Width), (float)(item.Height / look.Source.Height)), item.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
     }
     /// <summary>A tree or mountain that would hide the hero turns glassy, so the player never loses them.</summary>

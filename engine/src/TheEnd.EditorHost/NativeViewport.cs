@@ -216,7 +216,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
         CompositionTarget.Rendering -= Render;
-        ClearTerrain(); ClearCovers(); ClearRain(); ClearLight(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        ClearTerrain(); ClearCovers(); ClearWater(); ClearRain(); ClearLight(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
 
@@ -400,6 +400,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (sprite.Kind == "object") position = LocalToWorld(new(((float)pivotX - .5f) * width, ((float)pivotY - .5f) * height), position, rotation);
             if (sprite.Fit == "contain") { sx = sy = Math.Min(sx, sy); position += new XPoint((width - w * sx) * .5f, (height - h * sy) * .5f); }
             var tint = sprite.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
+            if (bending is { } bend) { DrawBent(texture, position - new XPoint((float)(pivotX * w * sx), (float)(pivotY * h * sy)), new(sourceX, sourceY, w, h), new(sx, sy), tint, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, bend); continue; }
             batch!.Draw(texture, position, new XRectangle(sourceX, sourceY, w, h), tint, MathHelper.ToRadians((float)rotation),
                 new XPoint((float)(pivotX * w), (float)(pivotY * h)), new XPoint(sx, sy), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }

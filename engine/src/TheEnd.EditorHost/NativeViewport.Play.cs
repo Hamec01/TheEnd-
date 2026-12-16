@@ -97,6 +97,8 @@ public sealed partial class NativeViewport
         {
             DrawSprites(belowTerrain);
             DrawTerrain(false, camera, width, height);
+            batch.End(); DrawWater(camera, width, height);
+            batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
             DrawSprites(ground);
         }
         if (world.Rain > 0 || world.Wetness > 0)
@@ -135,13 +137,14 @@ public sealed partial class NativeViewport
         var heroDepth = DepthAmong(trees, hero.X, hero.Z);
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
+        double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0;
         foreach (var (_, index, isActor) in playDrawables)
             if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
-            else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1);
+            else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1, WindLaw.Bends(trees[~index].Plant.LibraryId) ? WindLaw.Lean(trees[~index].X, trees[~index].Z, now, storm) : 0);
             else
             {
                 var sprite = drawList!.Sprites[index]; var (mx, mz) = MovedBy(sprite.Id);
-                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; DrawSprites(oneSprite);
+                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; bending = InWind(sprite, attachment.Project, now, storm); DrawSprites(oneSprite); bending = null;
                 DrawFlame(sprite.Id);
             }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
