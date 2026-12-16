@@ -87,6 +87,7 @@ public static class ChibiScale
         if (Of(DoorId) <= 1) problems.Add($"«{classes[DoorId].Name}» не выше чиби: чиби должен проходить в дверь.");
         if (Of(House) < Of(DoorId) * 1.6) problems.Add($"«{classes[House].Name}» ниже {Of(DoorId) * 1.6:0.0} чиби: дверь ({Of(DoorId):0.0} чиби) в него не влезет.");
         if (Of(Tree) <= Of(House)) problems.Add($"«{classes[Tree].Name}» ({Of(Tree):0.0#}) должно быть выше, чем «{classes[House].Name}» ({Of(House):0.0#}).");
+        if (Of(Tree) < WorldLaw.TreePlayers) problems.Add($"«{classes[Tree].Name}» ниже {WorldLaw.TreePlayers:0} чиби: дерево должно быть хотя бы вдвое выше игрока.");
         if (Of(House2) <= Of(House)) problems.Add($"«{classes[House2].Name}» должен быть выше, чем «{classes[House].Name}».");
         if (Of(Hall) < Of(House2)) problems.Add($"«{classes[Hall].Name}» ниже, чем «{classes[House2].Name}».");
         if (Of(Bush) >= Of(House)) problems.Add($"«{classes[Bush].Name}» не ниже дома.");

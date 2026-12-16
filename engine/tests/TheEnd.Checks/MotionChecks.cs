@@ -20,6 +20,12 @@ public static class MotionChecks
         check(most is > .01 and <= WindLaw.Most && jump < .003 && wet > dry * 1.5, $"wind: a tree leans a little and smoothly, more in the rain (at most {most * 180 / Math.PI:f1} degrees)");
         check(WindLaw.Bends("composer_tree_oak") && !WindLaw.Bends("nature_v2_tree_dead_dry") && !WindLaw.Bends("nature_v1_daisies") && !WindLaw.Bends(null), "wind: living trees bend, dry ones and stones do not");
 
+        // The author's law: a tree is at least two players tall, above the ground.
+        TerrainStroke Wood(string id) => new() { Id = id, SpaceId = "world-main", Material = id, Radius = 200, Points = [new WorldPoint { X = 256, Z = 256 }] };
+        var forests = TerrainCovers.Rows.Keys.Where(k => k.StartsWith("forest_", StringComparison.Ordinal)).SelectMany(k => new CoverField([Wood(k)], null, TerrainMaterials.Find("grass"), null, [], 512, 512).Items(0, 0, 512, 512)).Where(i => i.Plant.Group == "trees").ToList();
+        double Players(CoverItem i) => (i.Z - i.Top) / WorldLaw.ChibiHeight;
+        check(forests.Count > 2000 && forests.All(i => Players(i) >= WorldLaw.TreePlayers - 1e-9) && forests.Max(Players) < 4.5, $"trees: every tree of every forest is at least two players tall ({forests.Min(Players):f2} to {forests.Max(Players):f2})");
+
         // A drawn map: sea on the left, a river from the right that bends, a lake of its own in the corner.
         const int w = 400, h = 200; const double cell = 8; byte[] rgba = new byte[w * h * 4];
         TerrainMaterial grass = TerrainMaterials.Find("grass")!, sea = TerrainMaterials.Find("deepwater")!, fresh = TerrainMaterials.Find("water")!;

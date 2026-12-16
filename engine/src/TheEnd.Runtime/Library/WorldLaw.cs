@@ -13,6 +13,8 @@ public static class WorldLaw
     public const double ComposerUnitsPerMetre = 100;
     public const double ChibiHeight = 2.22;
     public const double ChibiCollisionRadius = .4;
+    /// <summary>The author's law: a tree stands at least this many players tall, counted from the ground and not from the ends of its roots.</summary>
+    public const double TreePlayers = 2;
     /// <summary>Surfaces lie under everything but the reference image: they are walked on, so they never cover a character or take part in depth sorting.</summary>
     public const long GroundLayer = -1;
     /// <summary>The traced reference image: under the painted terrain, which is under the ground tiles.</summary>

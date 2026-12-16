@@ -8,6 +8,11 @@ namespace TheEnd.Runtime.Library;
 public sealed record CoverPlant(string LibraryId, double Height, double Aspect, string Group = "trees")
 {
     public bool Mountain => Group == "mountains";
+    /// <summary>
+    /// The usual height of the whole picture in a forest. A tree's <see cref="Height"/> is what is seen above the ground (its roots are buried),
+    /// and even the smallest of its kind keeps the law <see cref="WorldLaw.TreePlayers"/>.
+    /// </summary>
+    public double Stand => Group == "trees" ? Math.Max(Height, WorldLaw.TreePlayers * WorldLaw.ChibiHeight / TerrainCovers.Smallest) / Base.Ground : Height;
     /// <summary>What can be gathered here: "berries", "flowers" or "mushrooms"; null when there is nothing to take.</summary>
     public string? Yield { get; } = YieldOf(LibraryId);
     /// <summary>The outline of a mountain, for the rules.</summary>
@@ -320,7 +325,7 @@ public sealed class CoverField
             if (pick < .8) pick = Roll((int)Math.Floor(x / row.Patch / 1.5 + pick * .5), (int)Math.Floor(z / row.Patch / 1.5), seed + 6); else pick = (pick - .8) * 5;
         }
         var plant = row.Plants[Math.Min(row.Plants.Length - 1, (int)(pick * row.Plants.Length))];
-        return new(plant, x, z, plant.Height * (TerrainCovers.Smallest + (TerrainCovers.Tallest - TerrainCovers.Smallest) * Roll(i, j, seed + 4)), Roll(i, j, seed + 5) < .5);
+        return new(plant, x, z, plant.Stand * (TerrainCovers.Smallest + (TerrainCovers.Tallest - TerrainCovers.Smallest) * Roll(i, j, seed + 4)), Roll(i, j, seed + 5) < .5);
     }
 }
 
