@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "id": "mountain-kit-v1",
+  "name": "THE END · Составные горы · Гранит",
+  "pixelsPerMetre": 48,
+  "palettes": {
+    "rock": {
+      "light": [
+        "#f4c695",
+        "#e3b68c",
+        "#c1a78e",
+        "#b49171"
+      ],
+      "middle": [
+        "#a3907c",
+        "#897a6f",
+        "#6e6760",
+        "#646162"
+      ],
+      "shadow": [
+        "#58575e",
+        "#4d4d54",
+        "#41444a",
+        "#3d3d41"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "mount_kit_v1_rock_peak_1",
+      "name": "Гранит · Вершина 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "peak",
+      "file": "rock_peak_1.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768.0,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400.0,
+      "worldWidth": 32.0,
+      "worldHeight": 24.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "6ecf8ab2ca777284a4aeaa58937409b396588867a03de4432a192d89b7482bbd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_2",
+      "name": "Гранит · Вершина 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "peak",
+      "file": "rock_peak_2.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768.0,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400.0,
+      "worldWidth": 32.0,
+      "worldHeight": 24.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "ee1da2e030047c05f9e227ebfb74b2e8b58793ef2137aac2c06c08c869bf1d59",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_3",
+      "name": "Гранит · Вершина 3",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "peak",
+      "file": "rock_peak_3.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768.0,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400.0,
+      "worldWidth": 32.0,
+      "worldHeight": 24.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "34d32613fc8c45dbdf259c2168b121eda76c19ef4cf20ae7b688023995a498cf",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_4",
+      "name": "Гранит · Вершина 4",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "peak",
+      "file": "rock_peak_4.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768.0,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400.0,
+      "worldWidth": 32.0,
+      "worldHeight": 24.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "08ea9e8f749f3eda52c674e0cf98ae4e46bcea07c5d89fc402d37f5e9a001ff0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_1",
+      "name": "Гранит · Хребет 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "ridge",
+      "file": "rock_ridge_1.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768.0,
+        691.2
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 32.0,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "4fa57d9e46d9dc51462fe8ebdfd727b2518a36fc3a4ed8c4998e204fff001cc4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_2",
+      "name": "Гранит · Хребет 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "ridge",
+      "file": "rock_ridge_2.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768.0,
+        691.2
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 32.0,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "100251b81cb6e307b10c5dfa697846a7396e630ac37af5fda0be4b796166a0c7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_3",
+      "name": "Гранит · Хребет 3",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "ridge",
+      "file": "rock_ridge_3.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768.0,
+        691.2
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 32.0,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "8fd6004dce04ed7ffce55fa7b2439f9618adeccc1816b9f8ecbfab8ddb719eef",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_4",
+      "name": "Гранит · Хребет 4",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "ridge",
+      "file": "rock_ridge_4.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768.0,
+        691.2
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 32.0,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "6d940a843b87078e67c090b35029db6ce58824b13c35f8cc4ccc07c49c71fd94",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_1",
+      "name": "Гранит · Плечо 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "shoulder",
+      "file": "rock_shoulder_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        683.52
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "fde80c8e9f99e4e2940c3e35c6eb6212f20a793b6bb7c9d00ade0cefdc697358",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_2",
+      "name": "Гранит · Плечо 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "shoulder",
+      "file": "rock_shoulder_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        683.52
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "c46a248889b06418be1193eef13c0bc5ff9c5be885bc23167946d31cc70523ee",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_3",
+      "name": "Гранит · Плечо 3",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "shoulder",
+      "file": "rock_shoulder_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        683.52
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "5668dc2b9aaf7e97f1900689996abcdea1d8cd7c95e61320f7825138c4c55b8e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_4",
+      "name": "Гранит · Плечо 4",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "shoulder",
+      "file": "rock_shoulder_4.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        683.52
+      ],
+      "composerHeight": 1600.0,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "c84b41aa56468fd015d2b1f7f3eab09fceb6e21feb9359be766dd4cd5b271bbb",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_1",
+      "name": "Гранит · Отрог 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "spur",
+      "file": "rock_spur_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512.0,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "2bb103e2fa8a68c13b2062f7f2e735cd932547fac49511e0c29294c674fa2147",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_2",
+      "name": "Гранит · Отрог 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "spur",
+      "file": "rock_spur_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512.0,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "bd6f75d7f12293345483231eaaba315f74364a4b6de27180476fab9619b9d46f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_3",
+      "name": "Гранит · Отрог 3",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "spur",
+      "file": "rock_spur_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512.0,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "a3539c191e3b27a783d352044cd6cb1ef3dbc36d626e337cfffe0ec0445bead4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_4",
+      "name": "Гранит · Отрог 4",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "spur",
+      "file": "rock_spur_4.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512.0,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "e0b4ac3ea430b77638ad80f02c3e6b7df67b189f0babebfc36a8051b2d1c77ac",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_end_1",
+      "name": "Гранит · Конец массива 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "end",
+      "file": "rock_end_1.png",
+      "imageWidth": 768,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "pivot": [
+        384.0,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 16.0,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.4,
+        "right": 0.4,
+        "bottom": 0.4
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "856e0f6e4d4d7d5d7ed40db2120a43d48d7020c5ae0b5d958d2c95d24aaf5089",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_end_2",
+      "name": "Гранит · Конец массива 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "end",
+      "file": "rock_end_2.png",
+      "imageWidth": 768,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "pivot": [
+        384.0,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 16.0,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.4,
+        "right": 0.4,
+        "bottom": 0.4
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "597c9cc555f5ffdd9a20e2b9961bfb4a962d6028c549274d9be6fbda2a168fbd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_back_1",
+      "name": "Гранит · Дальний край 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "back",
+      "file": "rock_back_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        215.04
+      ],
+      "composerHeight": 533.3333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 5.333333333333333,
+      "pixelsPerMetre": 48,
+      "foot": 0.84,
+      "overlap": {
+        "left": 0.45,
+        "right": 0.45,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "9069b7a4efb8f357cd0c707b0bcd43ef33ecd5f37e149b0aa1497b4c89f1a7a8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_back_2",
+      "name": "Гранит · Дальний край 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "back",
+      "file": "rock_back_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        215.04
+      ],
+      "composerHeight": 533.3333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 5.333333333333333,
+      "pixelsPerMetre": 48,
+      "foot": 0.84,
+      "overlap": {
+        "left": 0.45,
+        "right": 0.45,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "63a7750d3a6fedc16729f5b83fa5105d8e7d7558ff69a386c0fa7f5a2424647f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_1",
+      "name": "Гранит · Скалка 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "crag",
+      "file": "rock_crag_1.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256.0,
+        341.76
+      ],
+      "composerHeight": 800.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "cfffb13a9321683252f68202375a4ab90aa630924174f9e5e8d06ea31e44d479",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_2",
+      "name": "Гранит · Скалка 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "crag",
+      "file": "rock_crag_2.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256.0,
+        341.76
+      ],
+      "composerHeight": 800.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "5d452115a4418a4bc823036f99f630642a8ce2ac473e3fd07bcf8a0944cab4bd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_3",
+      "name": "Гранит · Скалка 3",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "crag",
+      "file": "rock_crag_3.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256.0,
+        341.76
+      ],
+      "composerHeight": 800.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "0a7247ed90ba19445f85e7b28baab823bbeb4b8c94edb950f25ba725f30a76a0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_4",
+      "name": "Гранит · Скалка 4",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "crag",
+      "file": "rock_crag_4.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256.0,
+        341.76
+      ],
+      "composerHeight": 800.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "9509d58a534e0e19a933c4900c1129dea9ee710fc7e4234782d77ad8298c704c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_1",
+      "name": "Гранит · Осыпь 1",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_1.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "3a9631857f225517030c146bd452c24352e8805068ec9822bb3a15db2fb4aba2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_2",
+      "name": "Гранит · Осыпь 2",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_2.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "c289f3a67cfdb28194096e580fbf6e4c393fdb7cf6f0bf4371797877b15a0c9e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_3",
+      "name": "Гранит · Осыпь 3",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_3.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "e580d0fb831e7042b578a313405e0de1dadecf6233f24414984966a7df50f880",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_4",
+      "name": "Гранит · Осыпь 4",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_4.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "6a3df2687352d255172cc4ab73cce18adbc8e18152cfc76d22bab78bd8f3c96c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_5",
+      "name": "Гранит · Осыпь 5",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_5.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "ae7a1310b035ff183a0de74703dae9007b45db4fa45c3c6c2bfb7629cf643a85",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_6",
+      "name": "Гранит · Осыпь 6",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_6.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "23ac21a07efbb11c9d6cb8ab48b5ae07e71b819f18536bbb3fc5a83e35341a5b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_7",
+      "name": "Гранит · Осыпь 7",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_7.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "d3e29c0a5ca15a3daa03c6d30d9f6d35d1bc7028470949d4a47c6c847a08eb50",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_8",
+      "name": "Гранит · Осыпь 8",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "scree",
+      "file": "rock_scree_8.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256.0,
+        149.76
+      ],
+      "composerHeight": 400.0,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4.0,
+      "pixelsPerMetre": 48,
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "46991862c85f10e61207d90764b9c1c613481144961fb7e9f31ba100678ef1eb",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mount_kit_v1_rock_ground_base",
+      "name": "Гранит · Каменная земля base",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "ground",
+      "file": "rock_ground_base.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512.0,
+        1024.0
+      ],
+      "composerHeight": 2133.333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 21.333333333333332,
+      "pixelsPerMetre": 48,
+      "foot": 1.0,
+      "overlap": {
+        "left": 0.0,
+        "right": 0.0,
+        "bottom": 0.0
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "148d9ad76f02fd492387faf0d1b956fc707a334200aea4d6607fe24ee160cc80",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "mount_kit_v1_rock_ground_high",
+      "name": "Гранит · Каменная земля high",
+      "group": "mountains",
+      "biome": "rock",
+      "role": "ground",
+      "file": "rock_ground_high.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512.0,
+        1024.0
+      ],
+      "composerHeight": 2133.333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 21.333333333333332,
+      "pixelsPerMetre": 48,
+      "foot": 1.0,
+      "overlap": {
+        "left": 0.0,
+        "right": 0.0,
+        "bottom": 0.0
+      },
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "sha256": "2a0daf2f4013ce8cf37c21d2b3a370b3c023854405d40fa9fa5fb77122bad72d",
+      "touchesCanvasEdge": true
+    }
+  ]
+}

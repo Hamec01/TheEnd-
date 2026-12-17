@@ -68,6 +68,16 @@ public sealed partial class NativeViewport
         foreach (var material in TerrainMaterials.All)
             if (TerrainRaster.FullTexture(material, id => tiles.GetValueOrDefault(id)) is { } full)
                 foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, full, detail);
+        foreach (var material in MountainKit.Grounds)
+            try
+            {
+                using var stream = File.OpenRead(Path.Combine(ComposerPackLibrary.BundledMountains, material.Tile + ".png"));
+                var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var rgba = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(rgba, frame.PixelWidth * 4, 0);
+                for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
+                foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, new(frame.PixelWidth, rgba), detail); // drawn without a seam already
+            }
+            catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { }
         Dispatcher.BeginInvoke(() => { terrainTextures = textures; terrainLook++; terrainDirty = true; renderDirty = true; });
     });
 
@@ -136,6 +146,7 @@ public sealed partial class NativeViewport
                 {
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
                     var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land);
+                    if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => textures.GetValueOrDefault((id, square.Detail)));
                     if (field is not null) CoverTrails.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, textures.GetValueOrDefault(("dirt", square.Detail)));
                     if (field is not null && square.Detail <= CoverRaster.Finest)
                         CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));

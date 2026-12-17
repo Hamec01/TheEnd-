@@ -69,13 +69,37 @@ public static class CoverChecks
                 if (pictured) { rock++; if (stands) inside++; } else { bare++; if (!stands && !world.IsWater(x, z) && !range.Any(i => i.Covers(x - GameWorld.ActorRadius, z) || i.Covers(x + GameWorld.ActorRadius, z))) unseen++; }
             }
             check(rock > 5000 && bare > 5000 && unseen == 0 && inside == 0, $"covers: a mountain stops where it is drawn ({rock} points), nowhere else ({bare} points), {unseen} unseen walls, {inside} ways inside");
-            check(TerrainCovers.Rows.Where(r => r.Key.StartsWith("mount_")).All(r => r.Value[0].Plants.All(p => p.LibraryId.StartsWith("nature_v1_"))) && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Mountain).All(p => library.Find(p.LibraryId).Width / (p.Height * p.Aspect) > 18),
-                "covers: no mountain is drawn larger than its picture allows");
+            var largeBrushes = TerrainCovers.Rows.Where(r => r.Key.StartsWith("mount_"))
+                .ToDictionary(r => r.Key, r => r.Value[0].Plants.Select(p => p.LibraryId).ToHashSet());
+            var hd = pack.Where(e => e.Group == "mountains").Select(e => e.Id).ToHashSet();
+            check(hd.Count == 20 && hd.All(id => library.Find(id).Width >= 1500 && MountainShape.Of(id) is not null) &&
+                hd.All(id => largeBrushes.Values.Any(ids => ids.Contains(id))) &&
+                largeBrushes["mount_snow"].Count >= 6 && largeBrushes["mount_volcano"].Count >= 6 && largeBrushes["mount_mesa"].Count >= 5 &&
+                new[] { "mount_snow", "mount_volcano", "mount_mesa" }.All(kind =>
+                    Field([Stroke(kind, kind, 210, (512, 512))]).Items(256, 256, 768, 768)
+                        .Where(i => i.Height > 20 && hd.Contains(i.Plant.LibraryId)).Select(i => i.Plant.LibraryId).Distinct().Count() >= 3) &&
+                TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Mountain).All(p => library.Find(p.LibraryId).Width / (p.Height * p.Aspect) > 18),
+                "covers: all 20 HD mountains have outlines and enter the large layer with enough pixels for their height");
+
+            // The kit: deep places carry summits, edges small rocks; parts keep their size and the same one is never near itself; nothing on a road.
+            TerrainStroke Rock(string id, double radius, params (double X, double Z)[] points) => Stroke(id, "mount_rock", radius, points);
+            var pass = Field([Rock("k", 130, (512, 512)), Stroke("pass", "road", 4, (300, 520), (720, 500))]); var kit = pass.Items(0, 0, side, side).Where(i => i.Plant.Kit).ToList();
+            string Role(CoverItem i) => i.Plant.LibraryId.Split('_')[^2]; double Inside(CoverItem i) => 130 - Math.Sqrt(Math.Pow(i.X - 512, 2) + Math.Pow(i.Z - 512, 2));
+            var near = kit.Where(i => Role(i) is "peak" or "ridge" or "shoulder" or "crag").SelectMany(a => kit.Where(b => b.Plant == a.Plant && b.Id != a.Id).Select(b => Math.Sqrt(Math.Pow(a.X - b.X, 2) + Math.Pow(a.Z - b.Z, 2)))).DefaultIfEmpty(99).Min();
+            check(kit.Count > 200 && kit.Select(Role).Distinct().Count() == 8 && kit.Where(i => Role(i) == "peak").All(i => Inside(i) > 12) && kit.Where(i => Role(i) is "crag" or "scree").Any(i => Inside(i) < 8) &&
+                kit.All(i => Math.Abs(i.Height - i.Plant.Height) < 1e-9 && Math.Abs(library.Find(i.Plant.LibraryId).Width / i.Width - 48) < .01) && near > 8,
+                $"mountain kit: summits inside, small rocks at the edge, every part as large as drawn ({string.Join(", ", kit.GroupBy(Role).Select(g => g.Key + " " + g.Count()))}; summits {kit.Where(i => Role(i) == "peak").Select(Inside).DefaultIfEmpty(0).Min():f0} m inside; the same one no nearer than {near:f0} m)");
+            check(Enumerable.Range(0, 200).All(n => { var x = 310 + n * 2.0; var z = 520 - (x - 300) / 420 * 20; return !pass.Mountain(x, z) && !kit.Any(i => i.Covers(x, z)); }), "mountain kit: a road makes a pass, no rock stands on it or hides it");
+            int holes = 0, looked = 0; var solidKit = Field([Rock("k", 130, (512, 512))]); for (var z = 430.0; z < 590; z += 3.1) for (var x = 430.0; x < 590; x += 3.1) { looked++; if (!solidKit.Mountain(x, z)) holes++; }
+            check(holes < looked * .25, $"mountain kit: inside there is rock, not open floor ({holes * 100 / looked}% of stone between the parts)");
+            var floor = new byte[64 * 64 * 4]; for (var i = 0; i < floor.Length; i += 4) { floor[i + 1] = 200; floor[i + 3] = 255; }
+            var grassy = (byte[])floor.Clone(); MountainKit.DrawGround(floor, 480, 480, 64, 64, pass, _ => null); MountainKit.DrawGround(grassy, 100, 100, 64, 64, pass, _ => null);
+            check(Enumerable.Range(0, 64 * 64).Count(i => floor[i * 4] > 100) is > 3000 and < 4000 && Enumerable.Range(0, 64 * 64).All(i => grassy[i * 4] == 0), "mountain kit: stone lies under the rocks, not on the road and not beyond the mountains");
 
             // Roots, meadows, paths, mountains, gathering.
             var oak = trees.First(t => t.Plant.Group == "trees"); var card = new byte[100 * 100 * 4]; Array.Fill(card, (byte)255); CoverRoots.Bury(card, 100, 100, new(.5, .8, .1));
             byte Alpha(int x, int y) => card[(y * 100 + x) * 4 + 3];
-            check(Alpha(50, 60) == 255 && Alpha(50, 95) == 0 && Alpha(27, 90) == 0 && oak.Bottom > oak.Z + oak.Height * .05 && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Group == "trees").All(p => p.Base.Ground is > .7 and < .93),
+            check(Alpha(50, 60) == 255 && Alpha(50, 95) == 0 && Alpha(27, 90) == 0 && oak.Bottom > oak.Z + oak.Height * .05 && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Group == "trees").All(p => p.Base.Ground is > .7 and < .98),
                 "covers: a tree stands in the ground by its trunk, the bare roots are cut off");
             var kinds = new CoverField([Stroke("leaf", "forest_leaf", 400, (512, 512))], null, null, null, [], side, side).Items(0, 0, side, side);
             check(new[] { "berries", "flowers", "mushrooms" }.All(y => kinds.Count(k => k.Plant.Yield == y) > 200) && kinds.Count(k => k.Plant.LibraryId.Contains("stump")) > 100 && kinds.Select(k => k.Plant.LibraryId).Distinct().Count() > 35 && kinds.Select(k => k.Id).Distinct().Count() == kinds.Count,

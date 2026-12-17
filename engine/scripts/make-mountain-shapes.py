@@ -3,9 +3,9 @@ Writes assets/mountain-shapes.json, which is built into TheEnd.Runtime. Run agai
 import base64, json, os, sys
 from PIL import Image, ImageFilter
 here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'); COLUMNS = 128; out = {}
-for pack in ('nature-expansion-v1', 'nature-brush-v2'):
+for pack in ('nature-expansion-v1', 'nature-brush-v2', 'mountain-kit-v1'):
     for a in json.load(open(os.path.join(here, pack, 'manifest.json'), encoding='utf-8'))['assets']:
-        if a['group'] != 'mountains': continue
+        if a['group'] != 'mountains' or a.get('role') in ('scree', 'ground'): continue
         x, y, w, h = a['sourceRect']
         alpha = Image.open(os.path.join(here, pack, a['file'])).convert('RGBA').crop((x, y, x + w, y + h)).getchannel('A')
         mask = alpha.point(lambda v: 255 if v > 150 else 0).resize((COLUMNS, 254), Image.BOX).point(lambda v: 255 if v > 110 else 0)

@@ -8,24 +8,24 @@
       "name": "Старый раскидистый дуб",
       "group": "trees",
       "file": "oak_ancient.png",
-      "imageWidth": 445,
-      "imageHeight": 328,
+      "imageWidth": 1032,
+      "imageHeight": 760,
       "sourceRect": [
         4,
         4,
-        437,
-        320
+        1024,
+        752
       ],
       "pivot": [
-        218.5,
-        320
+        539.648,
+        730.944
       ],
       "composerHeight": 650,
       "worldWidth": 8.877,
       "coverHeight": 6.5,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "31364d7c62170aa6d0bff125dffb170bb2aa2debd4c85a2bb0fae921d4b1ee5b",
+      "sha256": "5f09023350931948d230c06ec0e0a6c819f03d8535a5a7709c075f655d81436c",
       "touchesCanvasEdge": false
     },
     {
@@ -358,24 +358,24 @@
       "name": "Кедр с широкой кроной",
       "group": "trees",
       "file": "cedar_atlas.png",
-      "imageWidth": 449,
-      "imageHeight": 397,
+      "imageWidth": 1032,
+      "imageHeight": 899,
       "sourceRect": [
         4,
         4,
-        441,
-        389
+        1024,
+        891
       ],
       "pivot": [
-        220.5,
-        389
+        504.832,
+        850.014
       ],
       "composerHeight": 620,
       "worldWidth": 7.029,
       "coverHeight": 6.2,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "334b1845af98ff208d2616e4b3ccc5d45012d50283034e8313d9f65d2fc91895",
+      "sha256": "450bb58e7734b8a5d0cba3dab6786e924c7d97d503fe6cd6418cf3500c3b321c",
       "touchesCanvasEdge": false
     },
     {
@@ -408,24 +408,24 @@
       "name": "Ель под снегом",
       "group": "trees",
       "file": "spruce_snow_heavy.png",
-      "imageWidth": 329,
-      "imageHeight": 324,
+      "imageWidth": 1032,
+      "imageHeight": 993,
       "sourceRect": [
         4,
         4,
-        321,
-        316
+        1024,
+        985
       ],
       "pivot": [
-        160.5,
-        316
+        518.144,
+        937.72
       ],
       "composerHeight": 520,
       "worldWidth": 5.282,
       "coverHeight": 5.2,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "5a323505d4d47402d3131b0ef4a1c8d9489639dbb9b44d23a47d858e0ef87d0c",
+      "sha256": "6074920d3e916a055516960663f8a55baeb7b9f6275f66fc596790c5b91cf284",
       "touchesCanvasEdge": false
     },
     {
@@ -608,24 +608,24 @@
       "name": "Розовая цветущая вишня",
       "group": "trees",
       "file": "cherry_pink.png",
-      "imageWidth": 428,
-      "imageHeight": 395,
+      "imageWidth": 1032,
+      "imageHeight": 928,
       "sourceRect": [
         4,
         4,
-        420,
-        387
+        1024,
+        920
       ],
       "pivot": [
-        210.0,
-        387
+        460.8,
+        885.04
       ],
       "composerHeight": 510,
       "worldWidth": 5.535,
       "coverHeight": 5.1,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "a468d6218916635d0008edcfe2d814e49b936be21836eb05036834dfd2912bd5",
+      "sha256": "9c858f999de09e736d0dc0998010645b5e933402c0c9644f6cadb8ef3b9c51d3",
       "touchesCanvasEdge": false
     },
     {
@@ -1008,24 +1008,24 @@
       "name": "Двойные снежные пики",
       "group": "mountains",
       "file": "snow_twin_spires.png",
-      "imageWidth": 468,
-      "imageHeight": 289,
+      "imageWidth": 1608,
+      "imageHeight": 985,
       "sourceRect": [
         4,
         4,
-        460,
-        281
+        1600,
+        977
       ],
       "pivot": [
-        230.0,
-        281
+        800.0,
+        977
       ],
       "composerHeight": 890,
       "worldWidth": 14.569,
       "coverHeight": 44,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "bb75e1d4678653b44bfcf0471bb7ac85b3208cc3b27f3ba22417d04ac513e3af",
+      "sha256": "bdb81a21c9bf69064577cdd71c100178f9cd22a768f84184d502ab5efd93043e",
       "touchesCanvasEdge": false
     },
     {
@@ -1033,24 +1033,24 @@
       "name": "Массив со складчатым ледником",
       "group": "mountains",
       "file": "glacier_folded.png",
-      "imageWidth": 497,
-      "imageHeight": 268,
+      "imageWidth": 1608,
+      "imageHeight": 859,
       "sourceRect": [
         4,
         4,
-        489,
-        260
+        1600,
+        851
       ],
       "pivot": [
-        244.5,
-        260
+        800.0,
+        851
       ],
       "composerHeight": 840,
       "worldWidth": 15.798,
       "coverHeight": 41,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "1198eede26b778e730d835cff1332b04f26133ae2d81eef96b3471f66d2032e4",
+      "sha256": "bc0f669d911d4fb804acae9d4192dc959eba2328ba37bcabad1af9cbeca02ee1",
       "touchesCanvasEdge": false
     },
     {
@@ -1058,24 +1058,24 @@
       "name": "Острый снежный гребень",
       "group": "mountains",
       "file": "snow_knife_ridge.png",
-      "imageWidth": 484,
-      "imageHeight": 267,
+      "imageWidth": 1608,
+      "imageHeight": 879,
       "sourceRect": [
         4,
         4,
-        476,
-        259
+        1600,
+        871
       ],
       "pivot": [
-        238.0,
-        259
+        800.0,
+        871
       ],
       "composerHeight": 780,
       "worldWidth": 14.335,
       "coverHeight": 37,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "b6879dc3044844e05533f68039cfbf8ed7c4a3468366f307b0490223231d86d9",
+      "sha256": "8a699de6bc82e4a780d3cadf715524de9fa1a370711ef6d7b1682109b75435d8",
       "touchesCanvasEdge": false
     },
     {
@@ -1083,24 +1083,24 @@
       "name": "Гранитный рог",
       "group": "mountains",
       "file": "granite_horn.png",
-      "imageWidth": 491,
-      "imageHeight": 271,
+      "imageWidth": 1608,
+      "imageHeight": 879,
       "sourceRect": [
         4,
         4,
-        483,
-        263
+        1600,
+        871
       ],
       "pivot": [
-        241.5,
-        263
+        800.0,
+        871
       ],
       "composerHeight": 920,
       "worldWidth": 16.896,
       "coverHeight": 44,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "03e86068a68912131a26ffe918cc954745fc891f526bd1f0fdedd96ee15ebfa7",
+      "sha256": "cd6b7c4e39c74526be1b949d50f1d82a4086ea60bda283a3ac2416551d5a2490",
       "touchesCanvasEdge": false
     },
     {
@@ -1108,24 +1108,24 @@
       "name": "Рассечённый известняк",
       "group": "mountains",
       "file": "limestone_split.png",
-      "imageWidth": 492,
-      "imageHeight": 244,
+      "imageWidth": 1608,
+      "imageHeight": 788,
       "sourceRect": [
         4,
         4,
-        484,
-        236
+        1600,
+        780
       ],
       "pivot": [
-        242.0,
-        236
+        800.0,
+        780
       ],
       "composerHeight": 820,
       "worldWidth": 16.817,
       "coverHeight": 39,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "92a3dd90cb791c67450e241b85d965f9b8058ea4c1cb83860f6b40ae36933105",
+      "sha256": "b3f3bcc854f897f4bb324b70f974f5526f6bb07e46d4257d588073420f6d69ca",
       "touchesCanvasEdge": false
     },
     {
@@ -1133,24 +1133,24 @@
       "name": "Столбчатый базальтовый массив",
       "group": "mountains",
       "file": "basalt_columns.png",
-      "imageWidth": 494,
-      "imageHeight": 266,
+      "imageWidth": 1608,
+      "imageHeight": 857,
       "sourceRect": [
         4,
         4,
-        486,
-        258
+        1600,
+        849
       ],
       "pivot": [
-        243.0,
-        258
+        800.0,
+        849
       ],
       "composerHeight": 790,
       "worldWidth": 14.881,
       "coverHeight": 36,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "565a6f1f807310bbc23224d9d8a694688cecf576814b4575e9d085788ecd77a3",
+      "sha256": "3180b9feedc9dee637d6c432a3fa8a72d40fe445a813defb10411668ca2a2117",
       "touchesCanvasEdge": false
     },
     {
@@ -1158,24 +1158,24 @@
       "name": "Зелёные альпийские склоны",
       "group": "mountains",
       "file": "alpine_shoulders.png",
-      "imageWidth": 492,
-      "imageHeight": 269,
+      "imageWidth": 1608,
+      "imageHeight": 871,
       "sourceRect": [
         4,
         4,
-        484,
-        261
+        1600,
+        863
       ],
       "pivot": [
-        242.0,
-        261
+        800.0,
+        863
       ],
       "composerHeight": 830,
       "worldWidth": 15.392,
       "coverHeight": 42,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "2996bb88fa69b57471f70f0c01602378c8f1919b7d1374e7256078ba0563a6f2",
+      "sha256": "b72a70974df37b21b3b05019de77a875838e55a522e857271361e6fa5dd6d637",
       "touchesCanvasEdge": false
     },
     {
@@ -1183,24 +1183,24 @@
       "name": "Хребет с лесными подножиями",
       "group": "mountains",
       "file": "forested_foothills.png",
-      "imageWidth": 493,
-      "imageHeight": 273,
+      "imageWidth": 1608,
+      "imageHeight": 882,
       "sourceRect": [
         4,
         4,
-        485,
-        265
+        1600,
+        874
       ],
       "pivot": [
-        242.5,
-        265
+        800.0,
+        874
       ],
       "composerHeight": 820,
       "worldWidth": 15.008,
       "coverHeight": 40,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "c8d976d2aff035a1cdd20fd615eabe851433afaf01a5886f1690183e7a15b19c",
+      "sha256": "12330e972a3663c05f693b95c9b8c68619941b18f793fd774780f8c4c4d76b01",
       "touchesCanvasEdge": false
     },
     {
@@ -1208,24 +1208,24 @@
       "name": "Низкое мшистое нагорье",
       "group": "mountains",
       "file": "moss_highlands.png",
-      "imageWidth": 504,
-      "imageHeight": 163,
+      "imageWidth": 1608,
+      "imageHeight": 508,
       "sourceRect": [
         4,
         4,
-        496,
-        155
+        1600,
+        500
       ],
       "pivot": [
-        248.0,
-        155
+        800.0,
+        500
       ],
       "composerHeight": 640,
       "worldWidth": 20.48,
       "coverHeight": 27,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "693a870a752e8b18fe4d112e53b22f9209610b2fc710d35668925056480039aa",
+      "sha256": "12127e6d42a53a265b29bfaa6e77bcc6459193d2808cc89017f90fca55b37ef7",
       "touchesCanvasEdge": false
     },
     {
@@ -1233,24 +1233,24 @@
       "name": "Каменные иглы песчаника",
       "group": "mountains",
       "file": "sandstone_needles.png",
-      "imageWidth": 412,
-      "imageHeight": 356,
+      "imageWidth": 1608,
+      "imageHeight": 1386,
       "sourceRect": [
         4,
         4,
-        404,
-        348
+        1600,
+        1378
       ],
       "pivot": [
-        202.0,
-        348
+        800.0,
+        1378
       ],
       "composerHeight": 880,
       "worldWidth": 10.216,
       "coverHeight": 43,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "109c890a1f7eff9a3cc7bea36d5f33f2a4e176a00b4f64bb5b88e73588ea9152",
+      "sha256": "0638554d48a67c5e3566b297e06180b025783415cbe39af6ac6201956c0634e2",
       "touchesCanvasEdge": false
     },
     {
@@ -1258,24 +1258,24 @@
       "name": "Красный наклонный хребет",
       "group": "mountains",
       "file": "red_cuestas.png",
-      "imageWidth": 434,
-      "imageHeight": 234,
+      "imageWidth": 1608,
+      "imageHeight": 857,
       "sourceRect": [
         4,
         4,
-        426,
-        226
+        1600,
+        849
       ],
       "pivot": [
-        213.0,
-        226
+        800.0,
+        849
       ],
       "composerHeight": 750,
       "worldWidth": 14.137,
       "coverHeight": 34,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "44c21a6ba5001d30136e0f65be52ebf19d5cd5db63cc43a26785a978a663dc8f",
+      "sha256": "1b62334629a9de8588a53ae88b0065bc4abc562b16dbe1242a949350a985c367",
       "touchesCanvasEdge": false
     },
     {
@@ -1283,24 +1283,24 @@
       "name": "Охристый гребень",
       "group": "mountains",
       "file": "ochre_badlands.png",
-      "imageWidth": 430,
-      "imageHeight": 244,
+      "imageWidth": 1608,
+      "imageHeight": 903,
       "sourceRect": [
         4,
         4,
-        422,
-        236
+        1600,
+        895
       ],
       "pivot": [
-        211.0,
-        236
+        800.0,
+        895
       ],
       "composerHeight": 770,
       "worldWidth": 13.769,
       "coverHeight": 36,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "4428b6b913be8e847a695568cd58d6826fe5305b4f3ce7b73779dc0c9c5da422",
+      "sha256": "6023fd757d9014f745249bda8641e4772abbedd9683e6553f6dafaf8d56531b5",
       "touchesCanvasEdge": false
     },
     {
@@ -1308,24 +1308,24 @@
       "name": "Протяжённое ступенчатое плато",
       "group": "mountains",
       "file": "mesa_long.png",
-      "imageWidth": 445,
-      "imageHeight": 224,
+      "imageWidth": 1608,
+      "imageHeight": 799,
       "sourceRect": [
         4,
         4,
-        437,
-        216
+        1600,
+        791
       ],
       "pivot": [
-        218.5,
-        216
+        800.0,
+        791
       ],
       "composerHeight": 740,
       "worldWidth": 14.971,
       "coverHeight": 30,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "3ccff1865252cd1f01c29362b347626ada8758d812d145772e4efe86a4dc9dc0",
+      "sha256": "fcfb7eebbf0d26068b7f231ef09fc26b9a44b2b92d5f27e624ddf6dcfacfdde7",
       "touchesCanvasEdge": false
     },
     {
@@ -1333,24 +1333,24 @@
       "name": "Двухъярусная столовая гора",
       "group": "mountains",
       "file": "mesa_butte.png",
-      "imageWidth": 424,
-      "imageHeight": 301,
+      "imageWidth": 1608,
+      "imageHeight": 1135,
       "sourceRect": [
         4,
         4,
-        416,
-        293
+        1600,
+        1127
       ],
       "pivot": [
-        208.0,
-        293
+        800.0,
+        1127
       ],
       "composerHeight": 860,
       "worldWidth": 12.21,
       "coverHeight": 40,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "534704a8dd38c1d230a37205d2f58345afe99ee00d0d36ae86418cc456098fe4",
+      "sha256": "fcee2a9240f7fb5ca27f5efdb9fdc32471ec92d3881ab55aa8891234d0fc36b9",
       "touchesCanvasEdge": false
     },
     {
@@ -1358,24 +1358,24 @@
       "name": "Кольцо красных столовых гор",
       "group": "mountains",
       "file": "mesa_ring.png",
-      "imageWidth": 441,
-      "imageHeight": 248,
+      "imageWidth": 1608,
+      "imageHeight": 895,
       "sourceRect": [
         4,
         4,
-        433,
-        240
+        1600,
+        887
       ],
       "pivot": [
-        216.5,
-        240
+        800.0,
+        887
       ],
       "composerHeight": 780,
       "worldWidth": 14.072,
       "coverHeight": 35,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "a61b183549d5560c89bb59230e93e9d1f5a725da6b87cb50b44d79c39638cc7c",
+      "sha256": "21ceda7c7b9423590deef8fb3e02c217ffecc32adebc5e5da2cdc6c022ca5c4f",
       "touchesCanvasEdge": false
     },
     {
@@ -1383,24 +1383,24 @@
       "name": "Вулкан с обвалившейся кальдерой",
       "group": "mountains",
       "file": "volcano_caldera.png",
-      "imageWidth": 430,
-      "imageHeight": 228,
+      "imageWidth": 1608,
+      "imageHeight": 842,
       "sourceRect": [
         4,
         4,
-        422,
-        220
+        1600,
+        834
       ],
       "pivot": [
-        211.0,
-        220
+        800.0,
+        834
       ],
       "composerHeight": 780,
       "worldWidth": 14.962,
       "coverHeight": 35,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "ab0876cb62dcd6bae30a78f338a9d1a4aa86162323f968ea6ffd5a3e09ff35e8",
+      "sha256": "5f52c6c63eed3cb07c80ffa8fe413e0eef788d6166bed98c9f4d430178a62eb9",
       "touchesCanvasEdge": false
     },
     {
@@ -1408,24 +1408,24 @@
       "name": "Острый вулканический конус",
       "group": "mountains",
       "file": "volcano_cone.png",
-      "imageWidth": 446,
-      "imageHeight": 256,
+      "imageWidth": 1608,
+      "imageHeight": 914,
       "sourceRect": [
         4,
         4,
-        438,
-        248
+        1600,
+        906
       ],
       "pivot": [
-        219.0,
-        248
+        800.0,
+        906
       ],
       "composerHeight": 920,
       "worldWidth": 16.248,
       "coverHeight": 44,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "9be8d51cd343babd3931e6035045dcac743a42afa4b0efff47f7d9eab3e3f1db",
+      "sha256": "48deec43fd852d66a3dacaf9866c4c9f882f7e1f05451b3be675ecf8c959f969",
       "touchesCanvasEdge": false
     },
     {
@@ -1433,24 +1433,24 @@
       "name": "Снежный купол с острыми отрогами",
       "group": "mountains",
       "file": "snow_dome.png",
-      "imageWidth": 508,
-      "imageHeight": 306,
+      "imageWidth": 1608,
+      "imageHeight": 962,
       "sourceRect": [
         4,
         4,
-        500,
-        298
+        1600,
+        954
       ],
       "pivot": [
-        250.0,
-        298
+        800.0,
+        954
       ],
       "composerHeight": 890,
       "worldWidth": 14.933,
       "coverHeight": 43,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "0ac50e189f3824c62b41979ee50d5d0250c0806fd6721f8bc914df13692ed861",
+      "sha256": "e8559490776cc0fc6375d5f91617afb8dd9ffc62d25c41df72a37d2664825222",
       "touchesCanvasEdge": false
     },
     {
@@ -1458,24 +1458,24 @@
       "name": "Зелёные карстовые уступы",
       "group": "mountains",
       "file": "green_karst.png",
-      "imageWidth": 508,
-      "imageHeight": 349,
+      "imageWidth": 1608,
+      "imageHeight": 1099,
       "sourceRect": [
         4,
         4,
-        500,
-        341
+        1600,
+        1091
       ],
       "pivot": [
-        250.0,
-        341
+        800.0,
+        1091
       ],
       "composerHeight": 810,
       "worldWidth": 11.877,
       "coverHeight": 41,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "4c1726af6df736929684fdb44e811ce695a6fcf377f19a2fb23d2f4f7804a15f",
+      "sha256": "709d9d92d1a6298521e5b4b990e415aea259c32f0a897c6520e1a3d8e16af0b3",
       "touchesCanvasEdge": false
     },
     {
@@ -1483,24 +1483,24 @@
       "name": "Парные вулканические кратеры",
       "group": "mountains",
       "file": "volcano_twins.png",
-      "imageWidth": 508,
-      "imageHeight": 282,
+      "imageWidth": 1608,
+      "imageHeight": 885,
       "sourceRect": [
         4,
         4,
-        500,
-        274
+        1600,
+        877
       ],
       "pivot": [
-        250.0,
-        274
+        800.0,
+        877
       ],
       "composerHeight": 840,
       "worldWidth": 15.328,
       "coverHeight": 39,
       "propKind": "mountain",
       "collisionRadius": 2.2,
-      "sha256": "754002374eafe39cfff26b657420f85ff5ca96dcc99ef30d880191751bd9a404",
+      "sha256": "296987e68535d6c396e8ae44d9f30d44ae7aa541d3e19305f37e50662f27e992",
       "touchesCanvasEdge": false
     },
     {

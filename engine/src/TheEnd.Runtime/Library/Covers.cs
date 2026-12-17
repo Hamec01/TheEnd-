@@ -8,6 +8,9 @@ namespace TheEnd.Runtime.Library;
 public sealed record CoverPlant(string LibraryId, double Height, double Aspect, string Group = "trees")
 {
     public bool Mountain => Group == "mountains";
+    internal bool HasLargeMountainArt { get; init; }
+    /// <summary>A part of a <see cref="MountainKit"/>: always as large as it is drawn.</summary>
+    public bool Kit { get; init; }
     /// <summary>
     /// The usual height of the whole picture in a forest. A tree's <see cref="Height"/> is what is seen above the ground (its roots are buried),
     /// and even the smallest of its kind keeps the law <see cref="WorldLaw.TreePlayers"/>.
@@ -31,6 +34,8 @@ public sealed record CoverRow(double Spacing, double Density, params CoverPlant[
 {
     /// <summary>The size of a patch (m) for what grows in patches, mostly one kind in each: a meadow of poppies, a raspberry thicket. 0: everywhere alike.</summary>
     public double Patch { get; init; }
+    /// <summary>For a layer of a <see cref="MountainKit"/>: its spacing in life, so that a layer spread for the far view knows how much larger it is. 0: an ordinary layer.</summary>
+    internal double Life { get; init; }
 }
 
 /// <summary>What each forest and mountain brush consists of. The brush itself is a <see cref="TerrainMaterial"/> of kind "forest" or "mountain".</summary>
@@ -39,7 +44,8 @@ public static class TerrainCovers
     public const string None = "cover_erase";
     private static CoverPlant Tree(string id, double aspect, double height = 5.6) => new((id.StartsWith("tree_", StringComparison.Ordinal) ? "composer_" : "nature_v1_") + id, height, aspect);
     private static CoverPlant Bush(string id, double aspect) => new("nature_v1_" + id, 1.45, aspect, "bushes");
-    private static CoverPlant Range(string id, double aspect, double height) => new("nature_v1_" + id + "_range", height, aspect, "mountains");
+    private static CoverPlant Range(string id, double aspect, double height) =>
+        new("nature_v1_" + id + "_range", height, aspect, "mountains") { HasLargeMountainArt = true };
     private static readonly CoverPlant Oak = Tree("tree_oak", .865), Pine = Tree("tree_pine", .648), Birch = Tree("tree_birch", .563), Elm = Tree("elm", 1.102), Maple = Tree("maple", 1.089), Autumn = Tree("maple_autumn", 1.109),
         Aspen = Tree("aspen", .591), Willow = Tree("willow", 1.097), Poplar = Tree("poplar", .348, 7), Alder = Tree("alder", .951), Rowan = Tree("rowan", .982), Chestnut = Tree("chestnut", .95), Apple = Tree("apple", 1.091), Cherry = Tree("cherry", 1.1),
         Spruce = Tree("spruce", .725, 6.5), Fir = Tree("fir", .661, 6.5), Larch = Tree("larch", .817), Cedar = Tree("cedar", 1.103), Juniper = Tree("juniper_tree", 1.1), Dead = Tree("dead_tree", .939), SnowSpruce = Tree("snow_spruce", .66, 6.2);
@@ -53,8 +59,10 @@ public static class TerrainCovers
         return document.RootElement.GetProperty("assets").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()![BrushPackPrefix.Length..], a =>
         {
             var rect = a.GetProperty("sourceRect");
+            var width = rect[2].GetInt32();
+            var group = a.GetProperty("group").GetString()!;
             return new CoverPlant(a.GetProperty("id").GetString()!, a.GetProperty("coverHeight").GetDouble(),
-                (double)rect[2].GetInt32() / rect[3].GetInt32(), a.GetProperty("group").GetString()!);
+                (double)width / rect[3].GetInt32(), group) { HasLargeMountainArt = group == "mountains" && width >= 1500 };
         }, StringComparer.Ordinal);
     }
 
@@ -75,8 +83,12 @@ public static class TerrainCovers
     internal const double Big = 34;
     private static CoverRow[] Mountains(CoverPlant[] plants)
     {
-        var sharp = plants.Where(plant => !plant.LibraryId.StartsWith(BrushPackPrefix, StringComparison.Ordinal)).ToArray();
-        return [new(27, .97, sharp), new(15, .4, [.. plants.Select(plant => plant with { Height = sharp.Contains(plant) ? 12 : Math.Min(10.5, 22 / plant.Aspect) })])];
+        var large = plants.Where(plant => plant.HasLargeMountainArt).Select(plant => plant with { Height = Math.Min(plant.Height, Big) }).ToArray();
+        var foothills = plants.Select(plant => plant with
+        {
+            Height = plant.LibraryId.StartsWith(BrushPackPrefix, StringComparison.Ordinal) ? Math.Min(10.5, 22 / plant.Aspect) : 12
+        }).ToArray();
+        return [new(27, .97, large), new(15, .4, foothills)];
     }
 
     public static readonly IReadOnlyDictionary<string, CoverRow[]> Rows = new Dictionary<string, CoverRow[]>(StringComparer.Ordinal)
@@ -107,8 +119,8 @@ public static class TerrainCovers
             new(8, .5, Mix([Scrub], "sagebrush", "heather_purple")), Decor("lavender_flowers", "steppe_grass"),
             Meadow(.35, Poppies, Pack("lavender_flowers"), Pack("steppe_grass")), Berries(.35, JuniperBush, Rosehip), Wood(.35, Branches, Stump, Pebbles)],
         ["mount_snow"] = Mountains(Mix([Range("snow", 2.253, Big), Range("glacier", 1.537, Big)], "snow_twin_spires", "glacier_folded", "snow_knife_ridge", "snow_dome")),
-        ["mount_rock"] = Mountains(Mix([Range("granite", 1.659, Big), Range("basalt", 1.556, Big), Range("limestone", 1.499, Big)], "granite_horn", "limestone_split", "basalt_columns")),
-        ["mount_green"] = Mountains(Mix([Range("green", 1.502, Big), Range("forest", 1.556, Big)], "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
+        ["mount_rock"] = MountainKit.Rows("mount_rock") ?? Mountains(Mix([Range("granite", 1.659, Big), Range("basalt", 1.556, Big), Range("limestone", 1.499, Big)], "granite_horn", "limestone_split", "basalt_columns")),
+        ["mount_green"] = Mountains(Mix([Range("green", 1.502, Big), Range("forest", 1.556, Big)], "granite_horn", "limestone_split", "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
         ["mount_sand"] = Mountains(Mix([Range("sandstone", 1.577, Big), Range("mesa", 1.616, Big)], "sandstone_needles", "red_cuestas", "ochre_badlands", "mesa_long")),
         ["mount_mesa"] = Mountains(Mix([Range("mesa", 1.616, Big), Range("mesa", 1.616, Big * .85), Range("sandstone", 1.577, Big * .8)], "mesa_long", "mesa_butte", "mesa_ring")),
         ["mount_volcano"] = Mountains(Mix([Range("volcanic", 1.729, Big), Range("basalt", 1.556, Big)], "volcano_caldera", "volcano_cone", "volcano_twins", "basalt_columns"))
@@ -205,7 +217,7 @@ public sealed class CoverField
             for (var cz = (int)Math.Floor(z0 / ChunkMeters); cz * ChunkMeters < z1; cz++)
                 for (var cx = (int)Math.Floor(x0 / ChunkMeters); cx * ChunkMeters < x1; cx++)
                 {
-                    var items = chunks.TryGetValue((cx, cz), out var ready) ? ready.Items : [.. new Region(this, cx * ChunkMeters, cz * ChunkMeters, (cx + 1) * ChunkMeters, (cz + 1) * ChunkMeters).Grow(row => row)];
+                    var items = chunks.TryGetValue((cx, cz), out var ready) ? ready.Items : [.. new Region(this, cx * ChunkMeters, cz * ChunkMeters, (cx + 1) * ChunkMeters, (cz + 1) * ChunkMeters, MountainKit.Deepest).Grow(row => row)];
                     chunks[(cx, cz)] = (items, clock);
                     foreach (var item in items) if (item.X >= x0 && item.X < x1 && item.Z >= z0 && item.Z < z1) found.Add(item);
                 }
@@ -214,17 +226,37 @@ public sealed class CoverField
         found.Sort((a, b) => a.Z.CompareTo(b.Z)); return found;
     }
     /// <summary>The same without keeping anything: for pictures of large squares.</summary>
-    internal Region Over(double x0, double z0, double x1, double z1) => new(this, Math.Max(0, x0), Math.Max(0, z0), Math.Min(width, x1), Math.Min(depth, z1));
+    internal Region Over(double x0, double z0, double x1, double z1, double around = 0) => new(this, Math.Max(0, x0), Math.Max(0, z0), Math.Min(width, x1), Math.Min(depth, z1), around);
 
     /// <summary>The strokes near one rectangle, so that a point is not asked against the whole world.</summary>
     internal sealed class Region
     {
         private readonly CoverField field; private readonly double x0, z0, x1, z1; private readonly TerrainStroke[] ground, covers;
-        public Region(CoverField field, double x0, double z0, double x1, double z1)
+        /// <param name="around">How far outside the rectangle <see cref="CoverAt"/> will be asked, metres.</param>
+        public Region(CoverField field, double x0, double z0, double x1, double z1, double around = 0)
         {
             (this.field, this.x0, this.z0, this.x1, this.z1) = (field, x0, z0, x1, z1);
             TerrainStroke[] Near(IReadOnlyList<TerrainStroke> all, double more) => [.. all.Where(s => TerrainRaster.Reaches(s, x0 - more, z0 - more, x1 + more, z1 + more))];
-            covers = Near(field.covers, 0); ground = Near(field.ground, (x1 - x0) / 4 + TerrainCovers.Wide);
+            covers = Near(field.covers, around); ground = Near(field.ground, Math.Max(around * 1.5, (x1 - x0) / 4 + TerrainCovers.Wide));
+            var more = Math.Max(around * 1.5, 1); Wet = ground.Any(Bars); if (Wet || field.land is null) return;
+            var under = new HashSet<string>(StringComparer.Ordinal); field.land.Collect(x0 - more, z0 - more, x1 + more, z1 + more, under); Wet = under.Any(id => id == "road" || TerrainMaterials.Find(id)?.Water == true);
+            static bool Bars(TerrainStroke s) => s.Material == "road" || TerrainMaterials.Find(s.Material)?.Water == true;
+        }
+        /// <summary>There may be water or a road here or near.</summary>
+        internal bool Wet { get; }
+        /// <summary>Whether a part of a mountain may stand there: not over a road, not in water, not over a house.</summary>
+        internal bool Open(in CoverItem item, double scale)
+        {
+            if (Wet)
+            {
+                double step = 2.5 * scale; int wide = (int)Math.Ceiling(item.Width * .92 / step), tall = (int)Math.Ceiling(item.Height / step);
+                for (var v = 0; v <= tall; v++)
+                    for (var u = 0; u <= wide; u++)
+                        if (GroundAt(item.X + item.Width * .92 * ((double)u / wide - .5), item.Bottom - item.Height * v / tall) is { } here && (here.Id == "road" || here.Water && v * step < item.Height * .4)) return false;
+            }
+            foreach (var free in field.clearings.Near(item.X, item.Z, 0))
+                if (Math.Abs(free.X - item.X) < item.Width / 2 + free.Radius && free.Z < item.Bottom + free.Radius && free.Z > item.Top - free.Radius) return false;
+            return true;
         }
         /// <summary>The cover painted at a point, whatever the ground is; null: bare.</summary>
         public string? CoverAt(double x, double z)
@@ -252,6 +284,11 @@ public sealed class CoverField
                 for (var r = 0; r < rows.Length; r++)
                 {
                     if (drawn(rows[r]) is not { } row) continue; var s = row.Spacing;
+                    if (row.Life > 0)
+                    {
+                        foreach (var part in MountainKit.Grow(this, cover, row, r, x0, z0, x1, z1)) yield return part with { Cover = cover, Row = r, I = (int)Math.Floor(part.X / .5), J = (int)Math.Floor(part.Z / .5) };
+                        continue;
+                    }
                     for (var j = (int)Math.Floor(z0 / s) - 1; j * s < z1 + s; j++)
                         for (var i = (int)Math.Floor(x0 / s) - 1; i * s < x1 + s; i++)
                             if (Plant(row, i, j, r) is { } item && item.X >= x0 && item.X < x1 && item.Z >= z0 && item.Z < z1 && CoverAt(item.X, item.Z) == cover && Free(item)) yield return item with { Cover = cover, Row = r, I = i, J = j };
@@ -378,11 +415,11 @@ public static class CoverRaster
     {
         if (field.Empty) return;
         double detail = pixels / size, reach = Reach(detail);
-        var items = field.Over(x0 - reach, z0 - reach / 10, x0 + size + reach, z0 + size + reach).Grow(row =>
+        var items = field.Over(x0 - reach, z0 - reach / 10, x0 + size + reach, z0 + size + reach, MountainKit.Deepest * Scale(TerrainCovers.Rows["mount_rock"][0], detail)).Grow(row =>
         {
             if (row.Plants[0].Group == "props") return detail < 8 ? null : row;
             if (row.Plants[0].Group == "bushes" && detail < 4) return null;
-            var scale = Scale(row, detail); return scale == 1 ? row : new(row.Spacing * scale, row.Density, [.. row.Plants.Select(p => p with { Height = p.Height * scale })]);
+            var scale = Scale(row, detail); return scale == 1 ? row : row.Life > 0 ? row with { Spacing = row.Spacing * scale } : new(row.Spacing * scale, row.Density, [.. row.Plants.Select(p => p with { Height = p.Height * scale })]);
         }).ToList();
         items.Sort((a, b) => a.Z.CompareTo(b.Z));
         foreach (var item in items) if (pictureOf(item.Plant.LibraryId) is { } picture) Put(rgba, pixels, picture, (item.Left - x0) * detail, (item.Top - z0) * detail, item.Width * detail, item.Height * detail, item.Flip);

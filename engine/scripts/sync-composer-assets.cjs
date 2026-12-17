@@ -63,6 +63,24 @@ for (const [pack, count] of [['nature-expansion-v1', 60], ['nature-brush-v2', 72
   }
   copy(natureManifest, pack + '/manifest.json');
 }
+const mountainPack = 'mountain-kit-v1';
+const composerMountainRoot = path.join(from, mountainPack);
+const mountainRoot = fs.existsSync(path.join(composerMountainRoot, 'manifest.json')) ? composerMountainRoot : path.join(to, mountainPack);
+const mountainManifest = path.join(mountainRoot, 'manifest.json');
+if (fs.existsSync(mountainManifest)) {
+  const mountains = JSON.parse(fs.readFileSync(mountainManifest, 'utf8'));
+  if (mountains.schemaVersion !== 1 || mountains.pixelsPerMetre !== 48) throw new Error('Unsupported mountain kit');
+  for (const asset of mountains.assets) {
+    const file = path.join(mountainRoot, asset.file);
+    if (crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== asset.sha256) throw new Error('Mountain checksum mismatch: ' + asset.id);
+    const relative = mountainPack + '/' + asset.file;
+    copy(file, relative);
+    records.push({ id: asset.id, name: asset.name, role: asset.role === 'ground' ? 'surface' : 'prop', file: relative,
+      imageWidth: asset.imageWidth, imageHeight: asset.imageHeight, sourceRect: asset.sourceRect, pivot: asset.pivot,
+      worldWidth: asset.worldWidth, propKind: asset.propKind, collisionRadius: asset.collisionRadius, materialTileSpan: 1 });
+  }
+  copy(mountainManifest, mountainPack + '/manifest.json');
+}
 const villageRoot = path.join(from, 'fantasy-village-v1');
 if (fs.existsSync(path.join(villageRoot, 'manifest.json'))) {
   const village = JSON.parse(fs.readFileSync(path.join(villageRoot, 'manifest.json'), 'utf8'));

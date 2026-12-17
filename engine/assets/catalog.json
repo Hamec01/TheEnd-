@@ -3017,17 +3017,17 @@
       "name": "Старый раскидистый дуб",
       "role": "prop",
       "file": "nature-brush-v2/oak_ancient.png",
-      "imageWidth": 445,
-      "imageHeight": 328,
+      "imageWidth": 1032,
+      "imageHeight": 760,
       "sourceRect": [
         4,
         4,
-        437,
-        320
+        1024,
+        752
       ],
       "pivot": [
-        218.5,
-        320
+        539.648,
+        730.944
       ],
       "worldWidth": 8.877,
       "propKind": "tree",
@@ -3325,17 +3325,17 @@
       "name": "Кедр с широкой кроной",
       "role": "prop",
       "file": "nature-brush-v2/cedar_atlas.png",
-      "imageWidth": 449,
-      "imageHeight": 397,
+      "imageWidth": 1032,
+      "imageHeight": 899,
       "sourceRect": [
         4,
         4,
-        441,
-        389
+        1024,
+        891
       ],
       "pivot": [
-        220.5,
-        389
+        504.832,
+        850.014
       ],
       "worldWidth": 7.029,
       "propKind": "tree",
@@ -3369,17 +3369,17 @@
       "name": "Ель под снегом",
       "role": "prop",
       "file": "nature-brush-v2/spruce_snow_heavy.png",
-      "imageWidth": 329,
-      "imageHeight": 324,
+      "imageWidth": 1032,
+      "imageHeight": 993,
       "sourceRect": [
         4,
         4,
-        321,
-        316
+        1024,
+        985
       ],
       "pivot": [
-        160.5,
-        316
+        518.144,
+        937.72
       ],
       "worldWidth": 5.282,
       "propKind": "tree",
@@ -3545,17 +3545,17 @@
       "name": "Розовая цветущая вишня",
       "role": "prop",
       "file": "nature-brush-v2/cherry_pink.png",
-      "imageWidth": 428,
-      "imageHeight": 395,
+      "imageWidth": 1032,
+      "imageHeight": 928,
       "sourceRect": [
         4,
         4,
-        420,
-        387
+        1024,
+        920
       ],
       "pivot": [
-        210,
-        387
+        460.8,
+        885.04
       ],
       "worldWidth": 5.535,
       "propKind": "tree",
@@ -3897,17 +3897,17 @@
       "name": "Двойные снежные пики",
       "role": "prop",
       "file": "nature-brush-v2/snow_twin_spires.png",
-      "imageWidth": 468,
-      "imageHeight": 289,
+      "imageWidth": 1608,
+      "imageHeight": 985,
       "sourceRect": [
         4,
         4,
-        460,
-        281
+        1600,
+        977
       ],
       "pivot": [
-        230,
-        281
+        800,
+        977
       ],
       "worldWidth": 14.569,
       "propKind": "mountain",
@@ -3919,17 +3919,17 @@
       "name": "Массив со складчатым ледником",
       "role": "prop",
       "file": "nature-brush-v2/glacier_folded.png",
-      "imageWidth": 497,
-      "imageHeight": 268,
+      "imageWidth": 1608,
+      "imageHeight": 859,
       "sourceRect": [
         4,
         4,
-        489,
-        260
+        1600,
+        851
       ],
       "pivot": [
-        244.5,
-        260
+        800,
+        851
       ],
       "worldWidth": 15.798,
       "propKind": "mountain",
@@ -3941,17 +3941,17 @@
       "name": "Острый снежный гребень",
       "role": "prop",
       "file": "nature-brush-v2/snow_knife_ridge.png",
-      "imageWidth": 484,
-      "imageHeight": 267,
+      "imageWidth": 1608,
+      "imageHeight": 879,
       "sourceRect": [
         4,
         4,
-        476,
-        259
+        1600,
+        871
       ],
       "pivot": [
-        238,
-        259
+        800,
+        871
       ],
       "worldWidth": 14.335,
       "propKind": "mountain",
@@ -3963,17 +3963,17 @@
       "name": "Гранитный рог",
       "role": "prop",
       "file": "nature-brush-v2/granite_horn.png",
-      "imageWidth": 491,
-      "imageHeight": 271,
+      "imageWidth": 1608,
+      "imageHeight": 879,
       "sourceRect": [
         4,
         4,
-        483,
-        263
+        1600,
+        871
       ],
       "pivot": [
-        241.5,
-        263
+        800,
+        871
       ],
       "worldWidth": 16.896,
       "propKind": "mountain",
@@ -3985,17 +3985,17 @@
       "name": "Рассечённый известняк",
       "role": "prop",
       "file": "nature-brush-v2/limestone_split.png",
-      "imageWidth": 492,
-      "imageHeight": 244,
+      "imageWidth": 1608,
+      "imageHeight": 788,
       "sourceRect": [
         4,
         4,
-        484,
-        236
+        1600,
+        780
       ],
       "pivot": [
-        242,
-        236
+        800,
+        780
       ],
       "worldWidth": 16.817,
       "propKind": "mountain",
@@ -4007,17 +4007,17 @@
       "name": "Столбчатый базальтовый массив",
       "role": "prop",
       "file": "nature-brush-v2/basalt_columns.png",
-      "imageWidth": 494,
-      "imageHeight": 266,
+      "imageWidth": 1608,
+      "imageHeight": 857,
       "sourceRect": [
         4,
         4,
-        486,
-        258
+        1600,
+        849
       ],
       "pivot": [
-        243,
-        258
+        800,
+        849
       ],
       "worldWidth": 14.881,
       "propKind": "mountain",
@@ -4029,17 +4029,17 @@
       "name": "Зелёные альпийские склоны",
       "role": "prop",
       "file": "nature-brush-v2/alpine_shoulders.png",
-      "imageWidth": 492,
-      "imageHeight": 269,
+      "imageWidth": 1608,
+      "imageHeight": 871,
       "sourceRect": [
         4,
         4,
-        484,
-        261
+        1600,
+        863
       ],
       "pivot": [
-        242,
-        261
+        800,
+        863
       ],
       "worldWidth": 15.392,
       "propKind": "mountain",
@@ -4051,17 +4051,17 @@
       "name": "Хребет с лесными подножиями",
       "role": "prop",
       "file": "nature-brush-v2/forested_foothills.png",
-      "imageWidth": 493,
-      "imageHeight": 273,
+      "imageWidth": 1608,
+      "imageHeight": 882,
       "sourceRect": [
         4,
         4,
-        485,
-        265
+        1600,
+        874
       ],
       "pivot": [
-        242.5,
-        265
+        800,
+        874
       ],
       "worldWidth": 15.008,
       "propKind": "mountain",
@@ -4073,17 +4073,17 @@
       "name": "Низкое мшистое нагорье",
       "role": "prop",
       "file": "nature-brush-v2/moss_highlands.png",
-      "imageWidth": 504,
-      "imageHeight": 163,
+      "imageWidth": 1608,
+      "imageHeight": 508,
       "sourceRect": [
         4,
         4,
-        496,
-        155
+        1600,
+        500
       ],
       "pivot": [
-        248,
-        155
+        800,
+        500
       ],
       "worldWidth": 20.48,
       "propKind": "mountain",
@@ -4095,17 +4095,17 @@
       "name": "Каменные иглы песчаника",
       "role": "prop",
       "file": "nature-brush-v2/sandstone_needles.png",
-      "imageWidth": 412,
-      "imageHeight": 356,
+      "imageWidth": 1608,
+      "imageHeight": 1386,
       "sourceRect": [
         4,
         4,
-        404,
-        348
+        1600,
+        1378
       ],
       "pivot": [
-        202,
-        348
+        800,
+        1378
       ],
       "worldWidth": 10.216,
       "propKind": "mountain",
@@ -4117,17 +4117,17 @@
       "name": "Красный наклонный хребет",
       "role": "prop",
       "file": "nature-brush-v2/red_cuestas.png",
-      "imageWidth": 434,
-      "imageHeight": 234,
+      "imageWidth": 1608,
+      "imageHeight": 857,
       "sourceRect": [
         4,
         4,
-        426,
-        226
+        1600,
+        849
       ],
       "pivot": [
-        213,
-        226
+        800,
+        849
       ],
       "worldWidth": 14.137,
       "propKind": "mountain",
@@ -4139,17 +4139,17 @@
       "name": "Охристый гребень",
       "role": "prop",
       "file": "nature-brush-v2/ochre_badlands.png",
-      "imageWidth": 430,
-      "imageHeight": 244,
+      "imageWidth": 1608,
+      "imageHeight": 903,
       "sourceRect": [
         4,
         4,
-        422,
-        236
+        1600,
+        895
       ],
       "pivot": [
-        211,
-        236
+        800,
+        895
       ],
       "worldWidth": 13.769,
       "propKind": "mountain",
@@ -4161,17 +4161,17 @@
       "name": "Протяжённое ступенчатое плато",
       "role": "prop",
       "file": "nature-brush-v2/mesa_long.png",
-      "imageWidth": 445,
-      "imageHeight": 224,
+      "imageWidth": 1608,
+      "imageHeight": 799,
       "sourceRect": [
         4,
         4,
-        437,
-        216
+        1600,
+        791
       ],
       "pivot": [
-        218.5,
-        216
+        800,
+        791
       ],
       "worldWidth": 14.971,
       "propKind": "mountain",
@@ -4183,17 +4183,17 @@
       "name": "Двухъярусная столовая гора",
       "role": "prop",
       "file": "nature-brush-v2/mesa_butte.png",
-      "imageWidth": 424,
-      "imageHeight": 301,
+      "imageWidth": 1608,
+      "imageHeight": 1135,
       "sourceRect": [
         4,
         4,
-        416,
-        293
+        1600,
+        1127
       ],
       "pivot": [
-        208,
-        293
+        800,
+        1127
       ],
       "worldWidth": 12.21,
       "propKind": "mountain",
@@ -4205,17 +4205,17 @@
       "name": "Кольцо красных столовых гор",
       "role": "prop",
       "file": "nature-brush-v2/mesa_ring.png",
-      "imageWidth": 441,
-      "imageHeight": 248,
+      "imageWidth": 1608,
+      "imageHeight": 895,
       "sourceRect": [
         4,
         4,
-        433,
-        240
+        1600,
+        887
       ],
       "pivot": [
-        216.5,
-        240
+        800,
+        887
       ],
       "worldWidth": 14.072,
       "propKind": "mountain",
@@ -4227,17 +4227,17 @@
       "name": "Вулкан с обвалившейся кальдерой",
       "role": "prop",
       "file": "nature-brush-v2/volcano_caldera.png",
-      "imageWidth": 430,
-      "imageHeight": 228,
+      "imageWidth": 1608,
+      "imageHeight": 842,
       "sourceRect": [
         4,
         4,
-        422,
-        220
+        1600,
+        834
       ],
       "pivot": [
-        211,
-        220
+        800,
+        834
       ],
       "worldWidth": 14.962,
       "propKind": "mountain",
@@ -4249,17 +4249,17 @@
       "name": "Острый вулканический конус",
       "role": "prop",
       "file": "nature-brush-v2/volcano_cone.png",
-      "imageWidth": 446,
-      "imageHeight": 256,
+      "imageWidth": 1608,
+      "imageHeight": 914,
       "sourceRect": [
         4,
         4,
-        438,
-        248
+        1600,
+        906
       ],
       "pivot": [
-        219,
-        248
+        800,
+        906
       ],
       "worldWidth": 16.248,
       "propKind": "mountain",
@@ -4271,17 +4271,17 @@
       "name": "Снежный купол с острыми отрогами",
       "role": "prop",
       "file": "nature-brush-v2/snow_dome.png",
-      "imageWidth": 508,
-      "imageHeight": 306,
+      "imageWidth": 1608,
+      "imageHeight": 962,
       "sourceRect": [
         4,
         4,
-        500,
-        298
+        1600,
+        954
       ],
       "pivot": [
-        250,
-        298
+        800,
+        954
       ],
       "worldWidth": 14.933,
       "propKind": "mountain",
@@ -4293,17 +4293,17 @@
       "name": "Зелёные карстовые уступы",
       "role": "prop",
       "file": "nature-brush-v2/green_karst.png",
-      "imageWidth": 508,
-      "imageHeight": 349,
+      "imageWidth": 1608,
+      "imageHeight": 1099,
       "sourceRect": [
         4,
         4,
-        500,
-        341
+        1600,
+        1091
       ],
       "pivot": [
-        250,
-        341
+        800,
+        1091
       ],
       "worldWidth": 11.877,
       "propKind": "mountain",
@@ -4315,17 +4315,17 @@
       "name": "Парные вулканические кратеры",
       "role": "prop",
       "file": "nature-brush-v2/volcano_twins.png",
-      "imageWidth": 508,
-      "imageHeight": 282,
+      "imageWidth": 1608,
+      "imageHeight": 885,
       "sourceRect": [
         4,
         4,
-        500,
-        274
+        1600,
+        877
       ],
       "pivot": [
-        250,
-        274
+        800,
+        877
       ],
       "worldWidth": 15.328,
       "propKind": "mountain",
@@ -4593,6 +4593,754 @@
       ],
       "worldWidth": 0.654,
       "propKind": "rock",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_1",
+      "name": "Гранит · Вершина 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_peak_1.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_2",
+      "name": "Гранит · Вершина 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_peak_2.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_3",
+      "name": "Гранит · Вершина 3",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_peak_3.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_peak_4",
+      "name": "Гранит · Вершина 4",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_peak_4.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_1",
+      "name": "Гранит · Хребет 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_ridge_1.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_2",
+      "name": "Гранит · Хребет 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_ridge_2.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_3",
+      "name": "Гранит · Хребет 3",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_ridge_3.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_ridge_4",
+      "name": "Гранит · Хребет 4",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_ridge_4.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "worldWidth": 32,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_1",
+      "name": "Гранит · Плечо 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_shoulder_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_2",
+      "name": "Гранит · Плечо 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_shoulder_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_3",
+      "name": "Гранит · Плечо 3",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_shoulder_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_shoulder_4",
+      "name": "Гранит · Плечо 4",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_shoulder_4.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_1",
+      "name": "Гранит · Отрог 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_spur_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_2",
+      "name": "Гранит · Отрог 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_spur_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_3",
+      "name": "Гранит · Отрог 3",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_spur_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_spur_4",
+      "name": "Гранит · Отрог 4",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_spur_4.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_end_1",
+      "name": "Гранит · Конец массива 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_end_1.png",
+      "imageWidth": 768,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "pivot": [
+        384,
+        455.68
+      ],
+      "worldWidth": 16,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_end_2",
+      "name": "Гранит · Конец массива 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_end_2.png",
+      "imageWidth": 768,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "pivot": [
+        384,
+        455.68
+      ],
+      "worldWidth": 16,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_back_1",
+      "name": "Гранит · Дальний край 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_back_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        215.04
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_back_2",
+      "name": "Гранит · Дальний край 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_back_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        215.04
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_1",
+      "name": "Гранит · Скалка 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_crag_1.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_2",
+      "name": "Гранит · Скалка 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_crag_2.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_3",
+      "name": "Гранит · Скалка 3",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_crag_3.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_crag_4",
+      "name": "Гранит · Скалка 4",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_crag_4.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_1",
+      "name": "Гранит · Осыпь 1",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_1.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_2",
+      "name": "Гранит · Осыпь 2",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_2.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_3",
+      "name": "Гранит · Осыпь 3",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_3.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_4",
+      "name": "Гранит · Осыпь 4",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_4.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_5",
+      "name": "Гранит · Осыпь 5",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_5.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_6",
+      "name": "Гранит · Осыпь 6",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_6.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_7",
+      "name": "Гранит · Осыпь 7",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_7.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_scree_8",
+      "name": "Гранит · Осыпь 8",
+      "role": "prop",
+      "file": "mountain-kit-v1/rock_scree_8.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "worldWidth": 10.666666666666666,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_ground_base",
+      "name": "Гранит · Каменная земля base",
+      "role": "surface",
+      "file": "mountain-kit-v1/rock_ground_base.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        1024
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
+      "collisionRadius": 0,
+      "materialTileSpan": 1
+    },
+    {
+      "id": "mount_kit_v1_rock_ground_high",
+      "name": "Гранит · Каменная земля high",
+      "role": "surface",
+      "file": "mountain-kit-v1/rock_ground_high.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        1024
+      ],
+      "worldWidth": 21.333333333333332,
+      "propKind": "mountain",
       "collisionRadius": 0,
       "materialTileSpan": 1
     },

@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace TheEnd.Runtime.Library;
 
 /// <summary>Where a plant goes into the ground, in shares of its picture: the middle of the trunk, the ground line, half the width of the trunk there.</summary>
@@ -10,6 +12,13 @@ public readonly record struct CoverBase(double X, double Ground, double Radius);
 public static class CoverRoots
 {
     private static readonly CoverBase Whole = new(.5, 1, 0);
+    /// <summary>What the artist measured for newly drawn trees (trunks.json beside the pictures); it wins over the table for the old drawings.</summary>
+    private static readonly Dictionary<string, CoverBase> Drawn = Read();
+    private static Dictionary<string, CoverBase> Read()
+    {
+        using var stream = typeof(CoverRoots).Assembly.GetManifestResourceStream("NatureBrushTrunks.json")!; using var document = JsonDocument.Parse(stream);
+        return document.RootElement.EnumerateObject().ToDictionary(p => p.Name, p => new CoverBase(p.Value.GetProperty("x").GetDouble(), p.Value.GetProperty("ground").GetDouble(), p.Value.GetProperty("radius").GetDouble()), StringComparer.Ordinal);
+    }
     private static readonly IReadOnlyDictionary<string, CoverBase> Trunks = new Dictionary<string, CoverBase>(StringComparer.Ordinal)
     {
         ["nature_v1_elm"] = new(0.52, 0.83, 0.17), ["nature_v1_maple"] = new(0.49, 0.8, 0.12), ["nature_v1_maple_autumn"] = new(0.5, 0.78, 0.17),
@@ -33,7 +42,7 @@ public static class CoverRoots
         ["nature_v1_stump"] = new(.5, .8, .3), ["nature_v1_old_stump"] = new(.5, .82, .3), ["nature_v2_fern_stump"] = new(.5, .83, .28)
     };
     /// <summary>A new picture without a line here gets an ordinary trunk in the middle.</summary>
-    public static CoverBase Of(string id, string group) => Trunks.TryGetValue(id, out var known) ? known : group switch
+    public static CoverBase Of(string id, string group) => id.Contains("_scree_", StringComparison.Ordinal) ? new(.5, .15, 0) /* lies flat: one walks over it, never behind it */ : Drawn.TryGetValue(id, out var own) ? own : Trunks.TryGetValue(id, out var known) ? known : group switch
     {
         "trees" => new(.5, .85, .12), "bushes" => new(.5, .94, .22), "props" when CoverPlant.YieldOf(id) is not null || id.Contains("reeds", StringComparison.Ordinal) => new(.5, .95, .25), _ => Whole
     };

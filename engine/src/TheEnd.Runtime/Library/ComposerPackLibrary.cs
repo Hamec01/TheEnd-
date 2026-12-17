@@ -25,6 +25,8 @@ public sealed class ComposerPackLibrary(string root)
     internal const string NatureBrushPack = "nature-brush-v2";
     internal const string MatterPack = "matter-fire-v1";
     private static readonly string BundledNatureBrush = Path.Combine(AppContext.BaseDirectory, "asset-packs", NatureBrushPack), BundledMatter = Path.Combine(AppContext.BaseDirectory, "asset-packs", MatterPack);
+    /// <summary>The kit the mountains are put together from; it always ships with the program.</summary>
+    public static readonly string BundledMountains = Path.Combine(AppContext.BaseDirectory, "asset-packs", MountainKit.Pack);
     /// <summary>The matter pack is drawn in real metres; beside chibi people and village barrels its things are this much larger.</summary>
     private const double MatterScale = 1.7;
     /// <summary>Exports from the Composer panel: in the packs folder unless THEEND_COMPOSER_EXPORTS puts them elsewhere (checks keep the author's packs untouched).</summary>
@@ -77,6 +79,7 @@ public sealed class ComposerPackLibrary(string root)
             var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
             if (pack == NatureBrushPack && File.Exists(bundledManifest)) dir = BundledNatureBrush;
             if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
+            if (pack == MountainKit.Pack && File.Exists(Path.Combine(BundledMountains, "manifest.json"))) dir = BundledMountains;
             var manifest = Path.Combine(dir, "manifest.json");
             if (!File.Exists(manifest)) continue;
             try
@@ -158,6 +161,7 @@ public sealed class ComposerPackLibrary(string root)
                 a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
         ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
         (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
+        (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal))),
         (MatterPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
         {
             var id = "matter_v1_" + a.GetProperty("id").GetString(); var name = a.GetProperty("name").GetString()!; var group = a.GetProperty("group").GetString()!; var file = a.GetProperty("file").GetString()!;

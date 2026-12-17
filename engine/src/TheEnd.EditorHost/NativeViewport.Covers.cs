@@ -47,7 +47,7 @@ public sealed partial class NativeViewport
                 {
                     var source = library.Find(plant.LibraryId);
                     var longest = Math.Max(source.Width, source.Height);
-                    var size = plant.Mountain ? longest > CoverCell * 2 - 8 ? CoverCell * 4 : longest > CoverCell - 8 ? CoverCell * 2 : CoverCell : plant.Group == "trees" ? CoverCell : CoverCell / 2;
+                    var size = plant.Kit ? longest > CoverCell * 2 ? CoverCell * 4 : longest > CoverCell ? CoverCell * 2 : CoverCell : plant.Mountain ? longest > CoverCell * 2 - 8 ? CoverCell * 4 : longest > CoverCell - 8 ? CoverCell * 2 : CoverCell : plant.Group == "trees" ? CoverCell : CoverCell / 2;
                     async Task<CoverPicture> Picture(int canvas)
                     {
                         var png = await stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, canvas - 8); // a free rim keeps neighbours in the shared texture apart
