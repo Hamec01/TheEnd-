@@ -93,10 +93,12 @@ public sealed partial class NativeViewport
             Keep(ready.Square, ready.Key, texture, ready.Pictures.Sum(p => p.Length));
         }
         if (drawList is null || terrainTextures is not { } textures) return;
-        LoadMap(drawList.GroundMapUri, () => groundMap, map => groundMap = map); LoadMap(drawList.CoverMapUri, () => coverMap, map => coverMap = map);
+        LoadMap(drawList.GroundMapUri, () => groundMap, map => groundMap = map); LoadMap(drawList.CoverMapUri, () => coverMap, map => coverMap = map); LoadHeight(drawList.HeightMapUri);
+        // The height brushes are strokes too: the relief is made again when they or the height map change.
+        if (!ReferenceEquals(reliefOf.Strokes, drawList.TerrainStrokes) || !ReferenceEquals(reliefOf.Map, heightMap?.Map)) { reliefOf = (drawList.TerrainStrokes, heightMap?.Map); relief = new(heightMap?.Map, drawList.TerrainStrokes, drawList.Width, drawList.Depth); }
         if (terrainDirty) { terrainDirty = false; terrainKeys.Clear(); terrainWhole = TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth); coversStale = true; }
         var ground = drawList.Ground is { } groundId ? TerrainMaterials.Find(groundId) : null; var land = groundMap?.Map?.Over(drawList.Width, drawList.Depth);
-        var under = land is null ? drawList.Ground : $"{drawList.Ground}|{drawList.GroundMapUri}|{drawList.Width}|{drawList.Depth}";
+        var under = (land is null ? drawList.Ground : $"{drawList.Ground}|{drawList.GroundMapUri}|{drawList.Width}|{drawList.Depth}") + (drawList.HeightMapUri is { } high ? "|" + high : "");
         if (coversStale) { coversStale = false; RefreshCovers(land, ground); }
         var field = covers is { Empty: false } ? covers : null;
         foreach (var square in seen) Bake(square);
@@ -137,7 +139,7 @@ public sealed partial class NativeViewport
             if (ground is null && land is null && field is null && !want.Strokes.Any(s => TerrainMaterials.Find(s.Material)?.Kind == "paint")) { Keep(square, want.Key, null, 0); return; }
             // The rest waits: every finished picture asks for a new frame, and the frame queues the next ones.
             if (terrainBaking.Count >= BakesAtOnce || !terrainBaking.Add((square, want.Key))) return;
-            var pictureOf = coverPictures;
+            var pictureOf = coverPictures; var lay = relief;
             var smaller = square.Detail == terrainWhole; // the whole map is also drawn shrunk: smaller copies, so it does not sparkle
             _ = Task.Run(() =>
             {
@@ -145,7 +147,7 @@ public sealed partial class NativeViewport
                 try
                 {
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
-                    var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land);
+                    var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land, lay);
                     if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => textures.GetValueOrDefault((id, square.Detail)));
                     if (field is not null) CoverTrails.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, textures.GetValueOrDefault(("dirt", square.Detail)));
                     if (field is not null && square.Detail <= CoverRaster.Finest)
@@ -160,6 +162,20 @@ public sealed partial class NativeViewport
     }
 
     private bool coversStale;
+    private (string File, HeightMap? Map)? heightMap; private Relief? relief; private (object? Strokes, HeightMap? Map) reliefOf;
+    /// <summary>Keeps the height map in step with the draw list, reading it off the window thread.</summary>
+    private void LoadHeight(string? uri)
+    {
+        if (uri is null) { heightMap = null; return; }
+        var file = Path.Combine(projectDirectory!, uri); if (heightMap?.File == file) return;
+        heightMap = (file, null);
+        _ = Task.Run(() =>
+        {
+            HeightMap? loaded = null;
+            try { loaded = HeightMap.Load(file); } catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { }
+            Dispatcher.BeginInvoke(() => { if (loaded is not null && heightMap?.File == file) { heightMap = (file, loaded); terrainLook++; terrainDirty = true; renderDirty = true; } });
+        });
+    }
     /// <summary>Keeps one drawn map (of the land, of the forests) in step with the draw list, reading it off the window thread.</summary>
     private void LoadMap(string? uri, Func<(string File, GroundMap? Map)?> now, Action<(string File, GroundMap? Map)?> set)
     {

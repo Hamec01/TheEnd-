@@ -129,9 +129,14 @@ public sealed partial class GameWorld
     private double Width => project.Spaces[0].Width;
     private double Depth => project.Spaces[0].Depth;
 
-    public GameWorld(ProjectDocument project, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null)
+    /// <summary>The height of the land: climbing is slower. Flat when the world has no height map and no height strokes.</summary>
+    private readonly TheEnd.Runtime.Library.Relief relief;
+    public TheEnd.Runtime.Library.Relief Relief => relief;
+
+    public GameWorld(ProjectDocument project, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null, TheEnd.Runtime.Library.HeightMap? heightMap = null)
     {
         groundLayer = groundMap?.Over(project.Spaces[0].Width, project.Spaces[0].Depth);
+        relief = new(heightMap, project.TerrainStrokes, project.Spaces[0].Width, project.Spaces[0].Depth);
         this.project = project; this.seed = seed;
         obstacles = new(project.Spaces[0].ChunkSize);
         foreach (var item in project.Items) items[item.Id] = item;
@@ -164,7 +169,7 @@ public sealed partial class GameWorld
         ground = project.Spaces[0].Ground is { } groundId ? TheEnd.Runtime.Library.TerrainMaterials.Find(groundId) : null;
         foreach (var stroke in project.TerrainStrokes)
         {
-            if (TheEnd.Runtime.Library.TerrainMaterials.Find(stroke.Material)?.IsCover == true) continue; // forests lie over the ground, they do not change it
+            if (TheEnd.Runtime.Library.TerrainMaterials.Find(stroke.Material) is { IsCover: true } or { IsHeight: true }) continue; // forests and heights lie over the ground, they do not change it
             var reach = stroke.Radius + TheEnd.Runtime.Library.TerrainRaster.CoastReach(stroke.Radius);
             strokes.Add((stroke, stroke.Points.Min(p => p.X) - reach, stroke.Points.Min(p => p.Z) - reach, stroke.Points.Max(p => p.X) + reach, stroke.Points.Max(p => p.Z) + reach));
         }
@@ -726,8 +731,8 @@ public sealed partial class GameWorld
     {
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
-        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * ZoneSpeed(actor.X, actor.Z));
         var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
@@ -914,9 +919,9 @@ public sealed partial class GameWorld
             CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
         }).ToList()
     };
-    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null)
+    public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null, TheEnd.Runtime.Library.HeightMap? heightMap = null)
     {
-        var world = new GameWorld(project, seed, groundMap, coverMap);
+        var world = new GameWorld(project, seed, groundMap, coverMap, heightMap);
         if (state.PlayerId != PlayerId || state.Actors.FirstOrDefault()?.Id != PlayerId) throw new InvalidDataException("Сохранение: нет героя.");
         if (state.Actors.Select(a => a.Id).Distinct().Count() != state.Actors.Count) throw new InvalidDataException("Сохранение: повтор ID персонажей.");
         foreach (var a in state.Actors)

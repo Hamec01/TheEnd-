@@ -84,6 +84,7 @@ VariationChecks.Run(Check);
 ScaleChecks.Run(Check);
 TerrainChecks.Run(Check);
 CoverChecks.Run(Check);
+ReliefChecks.Run(Check);
 WeatherChecks.Run(Check);
 MatterChecks.Run(Check);
 MotionChecks.Run(Check);

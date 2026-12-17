@@ -221,7 +221,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             var state = new GameSave { SchemaVersion = 1, Id = "session-" + Guid.NewGuid().ToString("N"), PackageId = package.Id,
                 PackageHash = package.Hash, RulesVersion = GameVersions.Rules, WorldTick = 0,
                 RngState = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8)), Paused = false, ReceiptIds = [] };
-            var world = new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package));
+            var world = new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package), HeightMapOf(package));
             if (from is { } place && !world.StartAt(place.X, place.Z)) throw new InvalidDataException("Здесь герою негде встать: вокруг вода или горы. Выберите другое место.");
             sessions.Add(state.Id, state);
             worlds[state.Id] = world;
@@ -317,7 +317,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             var package = LoadPackage(expectedPackageId);
             if (state.Id != saveId || state.PackageId != package.Id || state.PackageHash != package.Hash || state.RulesVersion != package.RulesVersion)
                 throw new InvalidDataException("Сохранение относится к другому пакету или версии правил.");
-            var world = state.World is null ? new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package)) : GameWorld.Restore(package.Project, state.World, state.WorldTick, Seed(state), GroundMapOf(package), CoverMapOf(package));
+            var world = state.World is null ? new GameWorld(package.Project, Seed(state), GroundMapOf(package), CoverMapOf(package), HeightMapOf(package)) : GameWorld.Restore(package.Project, state.World, state.WorldTick, Seed(state), GroundMapOf(package), CoverMapOf(package), HeightMapOf(package));
             sessions[state.Id] = ContractJson.Copy(state) with { World = null };
             worlds[state.Id] = world;
             return new() { Session = WithWorld(sessions[state.Id]), Package = package };
@@ -325,6 +325,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
     }
     private TheEnd.Runtime.Library.GroundMap? GroundMapOf(ContentPackage package) => MapOf(package, package.Project.Spaces[0].GroundMapAssetId);
     private TheEnd.Runtime.Library.GroundMap? CoverMapOf(ContentPackage package) => MapOf(package, package.Project.Spaces[0].CoverMapAssetId);
+    private TheEnd.Runtime.Library.HeightMap? HeightMapOf(ContentPackage package) => package.Project.Spaces[0].HeightMapAssetId is { } id ? TheEnd.Runtime.Library.HeightMap.Load(AssetPath(package.Id, package.Project.Assets.Single(a => a.Id == id))) : null;
     private TheEnd.Runtime.Library.GroundMap? MapOf(ContentPackage package, string? id) => id is null ? null : TheEnd.Runtime.Library.GroundMap.Load(AssetPath(package.Id, package.Project.Assets.Single(a => a.Id == id)));
     private static ulong Seed(GameSave state) => Convert.ToUInt64(state.RngState, 16);
     /// <summary>Continues a save on another package of the same project in a new session. The save file stays untouched;

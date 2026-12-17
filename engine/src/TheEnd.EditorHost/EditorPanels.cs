@@ -745,15 +745,53 @@ public sealed class TerrainPanel : ContentControl
             System.Windows.Automation.AutomationProperties.SetName(load, what + ": загрузить PNG"); System.Windows.Automation.AutomationProperties.SetName(save, what + ": сохранить PNG"); System.Windows.Automation.AutomationProperties.SetName(remove, what + ": убрать");
             stack.Children.Add(Ui.Row(load, save, remove));
         }
+        // The height of the land: a grey picture of 16 bits, grey = (metres + 100) × 20. Without it the land is flat.
+        {
+            const string what = "Карта высоты";
+            var lies = Ui.Label("", true, 11);
+            void ShowHeight() => lies.Text = session.Project is { } p && p.Spaces[0].HeightMapAssetId is not null
+                ? $"{what}: есть. Кисти «Высота» правят её поверх, каждый мазок отменяется." : $"{what}: нет, земля ровная. Кисти «Высота» поднимают и опускают её и без карты.";
+            session.ProjectChanged += ShowHeight; ShowHeight();
+            stack.Children.Add(Ui.Label($"{what} (серая картинка 16 бит: метры + 100, умноженные на 20)")); stack.Children.Add(lies);
+            var load = Ui.Button("Загрузить PNG…", () =>
+            {
+                if (session.Project is not { } p) return;
+                var dialog = new Microsoft.Win32.OpenFileDialog { Filter = $"{what} PNG|*.png" }; if (dialog.ShowDialog() != true) return;
+                try
+                {
+                    using var stream = File.OpenRead(dialog.FileName);
+                    var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], PixelFormats.Gray16, null, 0);
+                    if (frame.PixelWidth > GroundMap.MaxSide || frame.PixelHeight > GroundMap.MaxSide) { session.Say($"{what}: не больше {GroundMap.MaxSide} точек в стороне."); return; }
+                    var grey = new ushort[frame.PixelWidth * frame.PixelHeight]; frame.CopyPixels(grey, frame.PixelWidth * 2, 0);
+                    var asset = session.Repository.ImportHeightMap(p.Id, HeightMap.FromGray(frame.PixelWidth, frame.PixelHeight, grey));
+                    session.Apply([EditorSession.Op("world.heightMap") with { AssetId = asset.Id }], $"{what} загружена.");
+                }
+                catch (Exception e) when (e is IOException or InvalidDataException or NotSupportedException) { session.Say(e.Message); }
+            });
+            var save = Ui.Button("Сохранить PNG…", () =>
+            {
+                try
+                {
+                    if (session.Project is not { } p || session.Repository.HeightMapOf(p) is not { } map) { session.Say($"{what}: у этого мира её нет."); return; }
+                    var dialog = new Microsoft.Win32.SaveFileDialog { Filter = $"{what} PNG|*.png", FileName = what + ".png" }; if (dialog.ShowDialog() != true) return;
+                    var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(map.Width, map.Height, 96, 96, PixelFormats.Gray16, null, map.ToGray(), map.Width * 2)));
+                    using var file = File.Create(dialog.FileName); encoder.Save(file); session.Say($"{what} сохранена. Мазки кистей «Высота» в неё не входят, они лежат поверх.");
+                }
+                catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { session.Say(e.Message); }
+            });
+            var remove = Ui.Button("Убрать", () => { if (session.Project is { } p && p.Spaces[0].HeightMapAssetId is not null) session.Apply([EditorSession.Op("world.heightMap")], $"{what} убрана, земля снова ровная."); });
+            System.Windows.Automation.AutomationProperties.SetName(load, what + ": загрузить PNG"); System.Windows.Automation.AutomationProperties.SetName(save, what + ": сохранить PNG"); System.Windows.Automation.AutomationProperties.SetName(remove, what + ": убрать");
+            stack.Children.Add(Ui.Row(load, save, remove));
+        }
         // Grounds drawn with the terrain pack's tiles; below them the rule brushes, which change only how the ground is walked.
-        foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Лес", new[] { "forest" }), ("Горы", new[] { "mountain", "cover_erase" }), ("Правила и ластик", new[] { "mask", "erase" }) })
+        foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Лес", new[] { "forest" }), ("Горы", new[] { "mountain", "cover_erase" }), ("Высота", new[] { "height" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {
             var group = new GroupBox { Header = title }; var materials = new WrapPanel(); group.Content = materials; stack.Children.Add(group);
             foreach (var m in TerrainMaterials.All.Where(m => kinds.Contains(m.Kind)))
             {
                 var swatch = new System.Windows.Shapes.Rectangle { Width = 10, Height = 10, Margin = new Thickness(0, 0, 4, 0), Fill = new SolidColorBrush(Color.FromRgb(m.Base.R, m.Base.G, m.Base.B)) };
                 var label = new StackPanel { Orientation = Orientation.Horizontal }; label.Children.Add(swatch); label.Children.Add(new TextBlock { Text = m.Name, Foreground = Ui.Text });
-                var rules = m.Kind == "forest" ? "растёт поверх земли, деревья не пускают" : m.Kind == "mountain" ? "стоят поверх земли, не пройти" : m.Kind == "cover_erase" ? "стирает лес и горы, землю не трогает" : m.Kind == "erase" ? "стирает мазки под собой" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
+                var rules = m.Kind == "height" ? m.Id switch { "height_raise" => $"поднимает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_lower" => $"опускает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_flat" => "ровняет до высоты, где начат мазок", _ => "сглаживает бугры и ямы" } : m.Kind == "forest" ? "растёт поверх земли, деревья не пускают" : m.Kind == "mountain" ? "стоят поверх земли, не пройти" : m.Kind == "cover_erase" ? "стирает лес и горы, землю не трогает" : m.Kind == "erase" ? "стирает мазки под собой" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
                 var button = new RadioButton { Content = label, GroupName = "terrain", IsChecked = m.Id == material, Margin = new Thickness(4), ToolTip = $"{m.Name}: {rules}" };
                 System.Windows.Automation.AutomationProperties.SetName(button, m.Name);
                 var key = m.Id; button.Checked += (_, _) => { material = key; Push(); };
@@ -765,7 +803,7 @@ public sealed class TerrainPanel : ContentControl
         stack.Children.Add(Ui.SliderRow("Радиус", Math.Log(.2), Math.Log(500), Math.Log(radius), "", v => { var r = Math.Exp(v); radius = r < 10 ? Math.Round(r, 1) : Math.Round(r); size.Text = $"{radius:0.#} м"; Push(); }).Element);
         stack.Children.Add(size);
         stack.Children.Add(state);
-        stack.Children.Add(Ui.Label("Земля рисуется тайлами пака terrain-pack-v1 с живым краем; поздний мазок ложится поверх. «Вода» и «Глубокая вода» не пускают; «Мелководье», «Болото», «Грязь», «Снег», «Песок» замедляют; «Дорога» ускоряет (×1.25). «Проход» открывает путь поверх воды и преград, «Преграда» закрывает, «Опасность» предупреждает — их видно только в редакторе. «Ластик» стирает мазки. Один мазок — одно «Отменить». Лес и горы — области: каждое дерево движок ставит сам, на одном месте всегда одно и то же; в воде, на дороге и у домов ничего не растёт.", true, 11));
+        stack.Children.Add(Ui.Label("Земля рисуется тайлами пака terrain-pack-v1 с живым краем; поздний мазок ложится поверх. «Вода» и «Глубокая вода» не пускают; «Мелководье», «Болото», «Грязь», «Снег», «Песок» замедляют; «Дорога» ускоряет (×1.25). «Проход» открывает путь поверх воды и преград, «Преграда» закрывает, «Опасность» предупреждает — их видно только в редакторе. «Ластик» стирает мазки. Один мазок — одно «Отменить». Кисти «Высота» двигают землю вверх и вниз: на склонах ложатся свет и тень, в гору герой идёт медленнее. Лес и горы — области: каждое дерево движок ставит сам, на одном месте всегда одно и то же; в воде, на дороге и у домов ничего не растёт.", true, 11));
         Content = Ui.Scroll(stack);
     }
 }

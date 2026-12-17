@@ -5,7 +5,7 @@ namespace TheEnd.Runtime.Library;
 /// <summary>
 /// A ground the terrain brush paints. <see cref="Kind"/>: "paint" is drawn with its texture, "mask" (walkable, blocked,
 /// danger) only changes the rules and shows as a tint in the editor, "erase" cuts strokes below,
-/// "forest" and "mountain" grow things over the ground (<see cref="TerrainCovers"/>), "cover_erase" clears those.
+/// "forest" and "mountain" grow things over the ground (<see cref="TerrainCovers"/>), "cover_erase" clears those, "height" moves the land up or down (<see cref="Relief"/>).
 /// <see cref="Tile"/> is the terrain pack tile the texture comes from; <see cref="Recipe"/> changes it so a ground the pack
 /// does not have (snow, mud, swamp, road) keeps the pack's painted style. The colours are the fallback without the pack.
 /// </summary>
@@ -14,6 +14,8 @@ public sealed record TerrainMaterial(string Id, string Name, string Kind, string
 {
     /// <summary>A forest or mountain brush (or the one that clears them): it lies over the ground and does not change it.</summary>
     public bool IsCover => Kind is "forest" or "mountain" or "cover_erase";
+    /// <summary>A height brush (raise, lower, flatten, smooth): it moves the land up or down and changes neither the ground nor the forests.</summary>
+    public bool IsHeight => Kind == "height";
 }
 
 /// <summary>Every ground of the terrain brush, its rules (passability, speed) and where its look comes from. One source for the panel, the map and Play.</summary>
@@ -58,6 +60,10 @@ public static class TerrainMaterials
         new("mount_mesa", "Столовые горы", "mountain", "automatic", null, null, null, (0, 0, 0), (214, 104, 44), (0, 0, 0)),
         new("mount_volcano", "Вулканические горы", "mountain", "automatic", null, null, null, (0, 0, 0), (96, 36, 30), (0, 0, 0)),
         new("cover_erase", "Убрать лес и горы", "cover_erase", "automatic", null, null, null, (0, 0, 0), (255, 255, 255), (0, 0, 0)),
+        new("height_raise", "Поднять", "height", "automatic", null, null, null, (0, 0, 0), (214, 176, 110), (0, 0, 0)),
+        new("height_lower", "Опустить", "height", "automatic", null, null, null, (0, 0, 0), (84, 110, 150), (0, 0, 0)),
+        new("height_flat", "Выровнять", "height", "automatic", null, null, null, (0, 0, 0), (150, 150, 120), (0, 0, 0)),
+        new("height_smooth", "Сгладить", "height", "automatic", null, null, null, (0, 0, 0), (130, 160, 120), (0, 0, 0)),
     ];
     private static readonly Dictionary<string, TerrainMaterial> byId = All.ToDictionary(m => m.Id, StringComparer.Ordinal);
 

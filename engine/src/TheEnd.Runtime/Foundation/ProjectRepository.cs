@@ -294,7 +294,7 @@ public sealed class ProjectRepository(string root)
                         {
                             "terrain.paint" => PaintTerrain(next, op),
                             "world.ground" => next with { Spaces = [next.Spaces[0] with { Ground = op.Ground }] },
-                            "world.groundMap" => AttachMap(next, op.AssetId, false), "world.coverMap" => AttachMap(next, op.AssetId, true),
+                            "world.groundMap" => AttachMap(next, op.AssetId, false), "world.coverMap" => AttachMap(next, op.AssetId, true), "world.heightMap" => AttachHeight(next, op.AssetId),
                             "terrain.remove" => RemoveTerrain(next, op),
                             "prefab.upsert" => UpsertPrefab(next, op),
                             "prefab.remove" => RemovePrefab(next, op),
@@ -365,7 +365,7 @@ public sealed class ProjectRepository(string root)
         ["object.place"] = ["placement"], ["object.transform"] = ["placement"], ["object.remove"] = ["placementId"],
         ["terrain.paint"] = ["terrainStroke"], ["terrain.remove"] = ["terrainStrokeId"],
         ["prefab.upsert"] = ["prefab"], ["prefab.remove"] = ["prefabId"],
-        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"], ["world.groundMap"] = ["assetId"], ["world.coverMap"] = ["assetId"],
+        ["project.rename"] = ["name"], ["world.resize"] = ["width", "depth"], ["world.reference"] = ["assetId"], ["world.ground"] = ["ground"], ["world.groundMap"] = ["assetId"], ["world.coverMap"] = ["assetId"], ["world.heightMap"] = ["assetId"],
         ["item.upsert"] = ["item"], ["character.upsert"] = ["character"], ["arena.upsert"] = ["arena"], ["quest.upsert"] = ["quest"],
         ["item.remove"] = ["definitionId"], ["character.remove"] = ["definitionId"], ["arena.remove"] = ["definitionId"], ["quest.remove"] = ["definitionId"],
         ["gameplay.set"] = ["gameplay"], ["skill.upsert"] = ["skill"], ["skill.remove"] = ["definitionId"], ["zone.upsert"] = ["zone"], ["zone.remove"] = ["definitionId"],
@@ -391,7 +391,7 @@ public sealed class ProjectRepository(string root)
             ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
         foreach (var (name, set) in present)
             if (set && !allowed.Contains(name)) throw new InvalidDataException($"Лишнее поле «{name}» в операции {op.Type}.");
-        // gameplay.set with null clears the settings; world.reference, world.groundMap and world.coverMap with null detach the picture; world.ground with null leaves the map bare.
+        // gameplay.set with null clears the settings; world.reference, world.groundMap, world.coverMap and world.heightMap with null detach the picture; world.ground with null leaves the map bare.
         foreach (var name in allowed)
             if (name is not ("gameplay" or "assetId" or "ground") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
     }
@@ -530,6 +530,16 @@ public sealed class ProjectRepository(string root)
         if (!assets.Any(a => a.Id == id)) assets.Add(asset);
         return p with { Assets = assets, Spaces = [space] };
     }
+    /// <summary>Puts the height map under the world; null makes the land flat again (the file stays for Undo).</summary>
+    private ProjectDocument AttachHeight(ProjectDocument p, string? id)
+    {
+        var space = p.Spaces[0]; var old = space.HeightMapAssetId; var assets = p.Assets.Where(a => a.Id != old || a.Id == id).ToList();
+        if (id is null) return p with { Assets = assets, Spaces = [space with { HeightMapAssetId = null }] };
+        var asset = Staged(p, id);
+        if (asset.MediaType != TheEnd.Runtime.Library.HeightMap.MediaType || !asset.Id.StartsWith("height-", StringComparison.Ordinal)) throw new InvalidDataException("Это не карта высоты.");
+        if (!assets.Any(a => a.Id == id)) assets.Add(asset);
+        return p with { Assets = assets, Spaces = [space with { HeightMapAssetId = id }] };
+    }
     private AssetRef Staged(ProjectDocument p, string id)
     {
         CheckId(id);
@@ -550,6 +560,14 @@ public sealed class ProjectRepository(string root)
         if (map.Materials.Any(m => !m.IsCover)) throw new InvalidDataException("Это не карта лесов и гор.");
         lock (gate) { _ = Load(projectId); return Stage(projectId, map.ToFile(), "cover", TheEnd.Runtime.Library.GroundMap.Extension, TheEnd.Runtime.Library.GroundMap.MediaType); }
     }
+    /// <summary>Stages a height map; world.heightMap puts it under the world.</summary>
+    public AssetRef ImportHeightMap(string projectId, TheEnd.Runtime.Library.HeightMap map)
+    {
+        lock (gate) { _ = Load(projectId); return Stage(projectId, map.ToFile(), "height", TheEnd.Runtime.Library.HeightMap.Extension, TheEnd.Runtime.Library.HeightMap.MediaType); }
+    }
+    /// <summary>The height map under this project, or null: flat land.</summary>
+    public TheEnd.Runtime.Library.HeightMap? HeightMapOf(ProjectDocument project) => project.Spaces[0].HeightMapAssetId is { } id
+        ? TheEnd.Runtime.Library.HeightMap.Load(Path.Combine(DirectoryFor(project.Id), project.Assets.Single(a => a.Id == id).Uri)) : null;
     public TheEnd.Runtime.Library.GroundMap? CoverMapOf(ProjectDocument project) => project.Spaces[0].CoverMapAssetId is { } id
         ? TheEnd.Runtime.Library.GroundMap.Load(Path.Combine(DirectoryFor(project.Id), project.Assets.Single(a => a.Id == id).Uri)) : null;
     /// <summary>The drawn map of the land under this project, or null.</summary>
@@ -732,6 +750,7 @@ public sealed class ProjectRepository(string root)
         if (p.Spaces[0].ReferenceAssetId is { } id && !p.Assets.Any(a => a.Id == id)) throw new InvalidDataException("spaces[0].referenceAssetId: отсутствует ассет.");
         if (p.Spaces[0].GroundMapAssetId is { } land && !p.Assets.Any(a => a.Id == land && a.MediaType == TheEnd.Runtime.Library.GroundMap.MediaType)) throw new InvalidDataException("spaces[0].groundMapAssetId: отсутствует карта земли.");
         if (p.Spaces[0].CoverMapAssetId is { } cover && !p.Assets.Any(a => a.Id == cover && a.MediaType == TheEnd.Runtime.Library.GroundMap.MediaType)) throw new InvalidDataException("spaces[0].coverMapAssetId: отсутствует карта лесов и гор.");
+        if (p.Spaces[0].HeightMapAssetId is { } height && !p.Assets.Any(a => a.Id == height && a.MediaType == TheEnd.Runtime.Library.HeightMap.MediaType)) throw new InvalidDataException("spaces[0].heightMapAssetId: отсутствует карта высоты.");
         foreach (var a in p.Assets)
             if (a.Uri != "assets/" + a.Sha256 + AssetExtension(a.MediaType)) throw new InvalidDataException("Недопустимый путь ассета.");
         if (p.Assets.Select(a => a.Id).Distinct().Count() != p.Assets.Count || p.Placements.Select(o => o.Id).Distinct().Count() != p.Placements.Count || p.TerrainStrokes.Select(o => o.Id).Distinct().Count() != p.TerrainStrokes.Count || p.Prefabs.Select(o => o.Id).Distinct().Count() != p.Prefabs.Count) throw new InvalidDataException("Повтор ID.");
@@ -779,5 +798,5 @@ public sealed class ProjectRepository(string root)
         if (import is null || !import.Clips.Any(clip => clip.Name == graphics.DefaultClip))
             throw new InvalidDataException($"{owner}: клип '{graphics.DefaultClip}' отсутствует в выбранном ассете Asset Composer.");
     }
-    private static string AssetExtension(string mediaType) => mediaType switch { "image/png" => ".png", "image/jpeg" => ".jpg", "application/json" => ".json", "application/zip" => ".zip", TheEnd.Runtime.Library.GroundMap.MediaType => TheEnd.Runtime.Library.GroundMap.Extension, _ => throw new InvalidDataException("Неподдерживаемый тип ассета.") };
+    private static string AssetExtension(string mediaType) => mediaType switch { "image/png" => ".png", "image/jpeg" => ".jpg", "application/json" => ".json", "application/zip" => ".zip", TheEnd.Runtime.Library.GroundMap.MediaType => TheEnd.Runtime.Library.GroundMap.Extension, TheEnd.Runtime.Library.HeightMap.MediaType => TheEnd.Runtime.Library.HeightMap.Extension, _ => throw new InvalidDataException("Неподдерживаемый тип ассета.") };
 }

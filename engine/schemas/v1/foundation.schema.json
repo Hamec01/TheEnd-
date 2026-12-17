@@ -34,7 +34,8 @@
             "image/jpeg",
             "application/json",
             "application/zip",
-            "application/x-theend-ground"
+            "application/x-theend-ground",
+            "application/x-theend-height"
           ]
         }
       }
@@ -264,7 +265,11 @@
             "mount_sand",
             "mount_mesa",
             "mount_volcano",
-            "cover_erase"
+            "cover_erase",
+            "height_raise",
+            "height_lower",
+            "height_flat",
+            "height_smooth"
           ]
         },
         "radius": {
@@ -712,6 +717,11 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200
+        },
+        "heightMapAssetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         }
       }
     },
@@ -1058,7 +1068,8 @@
             "scale.set",
             "world.ground",
             "world.groundMap",
-            "world.coverMap"
+            "world.coverMap",
+            "world.heightMap"
           ]
         },
         "name": {
@@ -1832,6 +1843,11 @@
           "maxLength": 200
         },
         "coverMapUri": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "heightMapUri": {
           "type": "string",
           "minLength": 1,
           "maxLength": 200

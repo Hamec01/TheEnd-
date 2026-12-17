@@ -272,7 +272,7 @@ public static class TerrainRaster
     /// The picture of one chunk: <paramref name="pixels"/> square, straight alpha, transparent where nothing is painted.
     /// Masks are not drawn (they are rules, the editor shows them on top); the eraser cuts down to the land map <paramref name="map"/>, or to <paramref name="ground"/>, the one ground of the whole map.
     /// </summary>
-    public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf, TerrainMaterial? ground = null, byte[]? buffer = null, GroundLayer? map = null)
+    public static byte[] Render(IReadOnlyList<TerrainStroke> strokes, double x0, double z0, double size, int pixels, Func<string, TerrainTile?> textureOf, TerrainMaterial? ground = null, byte[]? buffer = null, GroundLayer? map = null, Relief? relief = null)
     {
         var metre = size / pixels;
         var soft = SoftAt(metre);
@@ -281,13 +281,15 @@ public static class TerrainRaster
         foreach (var stroke in Touching(strokes, x0, z0, size, pixels))
         {
             var material = TerrainMaterials.Find(stroke.Material);
-            if (material is null || material.Kind == "mask" || material.IsCover) continue;
+            if (material is null || material.Kind == "mask" || material.IsCover || material.IsHeight) continue;
             var texture = material.Kind == "paint" ? textureOf(material.Id) : null;
             if (material.Kind == "paint" && texture is null) continue;
             var jitter = Jitter(stroke.Radius); var coast = CoastReach(stroke.Radius); var reach = stroke.Radius + coast + jitter + soft;
             var near = Segments(stroke).Where(s => s.Distance(x0 + size / 2, z0 + size / 2) <= reach + size * .7072).ToArray();
             if (near.Length > 0) layers.Add(new(material, texture, stroke.Radius, jitter, reach, stroke.Radius - coast - jitter * .95 - soft, near, new double[near.Length], Bounds.GetValue(stroke, Measure)));
         }
+        // Light and shade of the slopes, when the land has height: the same sun as the trees and mountains.
+        var light = relief is { Flat: false } ? relief.Light(x0, z0, size, pixels) : null;
         var output = buffer is not null && buffer.Length == pixels * pixels * 4 ? buffer : new byte[pixels * pixels * 4];
         if (output == buffer) Array.Clear(output); // the caller reuses one picture for many squares
         // Small blocks: whole strokes are skipped where they do not reach or where a later one hides them, and only the parts of
@@ -369,7 +371,8 @@ public static class TerrainRaster
                         }
                         if (a[i] <= 0) continue;
                         var o = ((by + y) * pixels + bx + x) * 4;
-                        output[o] = Byte(r[i] / a[i]); output[o + 1] = Byte(g[i] / a[i]); output[o + 2] = Byte(b[i] / a[i]); output[o + 3] = Byte(a[i] * 255);
+                        var lit = light is null ? 1 : light[(by + y) * pixels + bx + x];
+                        output[o] = Byte(r[i] / a[i] * lit); output[o + 1] = Byte(g[i] / a[i] * lit); output[o + 2] = Byte(b[i] / a[i] * lit); output[o + 3] = Byte(a[i] * 255);
                     }
             }
         return output;
