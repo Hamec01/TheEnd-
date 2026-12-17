@@ -99,7 +99,7 @@ public static class CoverChecks
             // Roots, meadows, paths, mountains, gathering.
             var oak = trees.First(t => t.Plant.Group == "trees"); var card = new byte[100 * 100 * 4]; Array.Fill(card, (byte)255); CoverRoots.Bury(card, 100, 100, new(.5, .8, .1));
             byte Alpha(int x, int y) => card[(y * 100 + x) * 4 + 3];
-            check(Alpha(50, 60) == 255 && Alpha(50, 95) == 0 && Alpha(27, 90) == 0 && oak.Bottom > oak.Z + oak.Height * .05 && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Group == "trees").All(p => p.Base.Ground is > .7 and < .98),
+            check(Alpha(50, 60) == 255 && Alpha(50, 95) == 0 && Alpha(27, 90) == 0 && trees.Where(t => t.Plant.Group == "trees").All(t => t.Bottom > t.Z && Math.Abs(t.Bottom - t.Z - t.Height * (1 - t.Plant.Base.Ground)) < 1e-6) && TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Group == "trees").All(p => p.Base.Ground is > .7 and < .98),
                 "covers: a tree stands in the ground by its trunk, the bare roots are cut off");
             var kinds = new CoverField([Stroke("leaf", "forest_leaf", 400, (512, 512))], null, null, null, [], side, side).Items(0, 0, side, side);
             check(new[] { "berries", "flowers", "mushrooms" }.All(y => kinds.Count(k => k.Plant.Yield == y) > 200) && kinds.Count(k => k.Plant.LibraryId.Contains("stump")) > 100 && kinds.Select(k => k.Plant.LibraryId).Distinct().Count() > 35 && kinds.Select(k => k.Id).Distinct().Count() == kinds.Count,

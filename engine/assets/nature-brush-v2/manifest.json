@@ -33,24 +33,24 @@
       "name": "Молодой развилистый дуб",
       "group": "trees",
       "file": "oak_young.png",
-      "imageWidth": 298,
-      "imageHeight": 318,
+      "imageWidth": 971,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        290,
-        310
+        963,
+        1024
       ],
       "pivot": [
-        145.0,
-        310
+        460.314,
+        988.16
       ],
       "composerHeight": 410,
       "worldWidth": 3.835,
       "coverHeight": 4.1,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "deef900fca4687e94678866bcd903a6d450075a6f8f90ecc2646f17ce074317e",
+      "sha256": "3632e5798c409c480004fb71f31581e7ba5fd7bdf7744442d63abffed2034055",
       "touchesCanvasEdge": false
     },
     {
@@ -58,24 +58,24 @@
       "name": "Каштан с ярусной кроной",
       "group": "trees",
       "file": "chestnut_shaggy.png",
-      "imageWidth": 417,
-      "imageHeight": 382,
+      "imageWidth": 1032,
+      "imageHeight": 947,
       "sourceRect": [
         4,
         4,
-        409,
-        374
+        1024,
+        939
       ],
       "pivot": [
-        204.5,
-        374
+        490.496,
+        892.05
       ],
       "composerHeight": 590,
       "worldWidth": 6.452,
       "coverHeight": 5.9,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "f103aac7831dbf2c7dde3e4f4730b8ced7fec589eb895524a6a5c7ffc26d964f",
+      "sha256": "ec0d29979f255e3eaaaebb81bc011508397b2bee81e4fc6d948d35dca2145841",
       "touchesCanvasEdge": false
     },
     {
@@ -83,24 +83,24 @@
       "name": "Двухствольная берёза",
       "group": "trees",
       "file": "birch_forked.png",
-      "imageWidth": 306,
-      "imageHeight": 407,
+      "imageWidth": 790,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        298,
-        399
+        782,
+        1024
       ],
       "pivot": [
-        149.0,
-        399
+        376.924,
+        1001.472
       ],
       "composerHeight": 620,
       "worldWidth": 4.631,
       "coverHeight": 6.2,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "bd09f37a920a1b00cf0fbe7ea122fde27abebae2aa10050ae974bc4ca3d13eaf",
+      "sha256": "3194d4fc417f071d5eb5842db407f1035f1fc16c1dd8cce88492961c48fd2db5",
       "touchesCanvasEdge": false
     },
     {
@@ -108,24 +108,24 @@
       "name": "Двухствольный бук",
       "group": "trees",
       "file": "beech_twins.png",
-      "imageWidth": 443,
-      "imageHeight": 403,
+      "imageWidth": 1032,
+      "imageHeight": 909,
       "sourceRect": [
         4,
         4,
-        435,
-        395
+        1024,
+        901
       ],
       "pivot": [
-        217.5,
-        395
+        515.072,
+        863.158
       ],
       "composerHeight": 630,
       "worldWidth": 6.938,
       "coverHeight": 6.3,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "49e448cf2f6fcfccef9854d9e902569c84527dac4973a20069b28e1389d2010d",
+      "sha256": "c3ed4fe79c0bf60ea494cc1a81bce75a6c4ecb5afb270568c9a9b3f1c6599cac",
       "touchesCanvasEdge": false
     },
     {
@@ -133,24 +133,24 @@
       "name": "Алый клён",
       "group": "trees",
       "file": "maple_scarlet.png",
-      "imageWidth": 444,
-      "imageHeight": 340,
+      "imageWidth": 1032,
+      "imageHeight": 756,
       "sourceRect": [
         4,
         4,
-        436,
-        332
+        1024,
+        748
       ],
       "pivot": [
-        218.0,
-        332
+        680.96,
+        703.12
       ],
       "composerHeight": 540,
       "worldWidth": 7.092,
       "coverHeight": 5.4,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "d2d652d36b7f503748dfc41779b812fc8a23c12378ee754fd9fa096bdd821e5b",
+      "sha256": "1db406c0a29b73c79e45469545bab33d2e9738e775afa24d6c00d1f1f27d5944",
       "touchesCanvasEdge": false
     },
     {
@@ -158,24 +158,24 @@
       "name": "Золотая осина",
       "group": "trees",
       "file": "aspen_gold.png",
-      "imageWidth": 367,
-      "imageHeight": 412,
+      "imageWidth": 880,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        359,
-        404
+        872,
+        1024
       ],
       "pivot": [
-        179.5,
-        404
+        423.792,
+        989.184
       ],
       "composerHeight": 560,
       "worldWidth": 4.976,
       "coverHeight": 5.6,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "02d8ce399a0af36c2ef91f25ab8d03179c26971866e6ea0c14d802dfa9fca972",
+      "sha256": "3237ee466553fc2143f639f0073f419ff7c1e78bb57af8c38435d2633017c8ec",
       "touchesCanvasEdge": false
     },
     {
@@ -183,24 +183,24 @@
       "name": "Круглокронная липа",
       "group": "trees",
       "file": "linden_round.png",
-      "imageWidth": 440,
-      "imageHeight": 397,
+      "imageWidth": 1032,
+      "imageHeight": 934,
       "sourceRect": [
         4,
         4,
-        432,
-        389
+        1024,
+        926
       ],
       "pivot": [
-        216.0,
-        389
+        496.64,
+        893.59
       ],
       "composerHeight": 570,
       "worldWidth": 6.33,
       "coverHeight": 5.7,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "cdd2c45d33762359e946ad0d00540359d3618a56546128346e0f9a4e30fc3d44",
+      "sha256": "cdceb2372e4f0721b622a50943f6102b287702de4db1b42bdadae920992a5b3e",
       "touchesCanvasEdge": false
     },
     {
@@ -208,24 +208,24 @@
       "name": "Высокая сосна",
       "group": "trees",
       "file": "pine_scots.png",
-      "imageWidth": 400,
-      "imageHeight": 410,
+      "imageWidth": 1005,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        392,
-        402
+        997,
+        1024
       ],
       "pivot": [
-        196.0,
-        402
+        492.518,
+        967.68
       ],
       "composerHeight": 720,
       "worldWidth": 7.021,
       "coverHeight": 7.2,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "cb353493bdaf10bcb87f8721fe52c9043305ae7fb7bc53ea501973a8fb0cde57",
+      "sha256": "28453f94942a601151c861fc085fc2d77f8cce6560749fe1eebec0a9a9e57b56",
       "touchesCanvasEdge": false
     },
     {
@@ -233,24 +233,24 @@
       "name": "Сосна на ветру",
       "group": "trees",
       "file": "pine_leaning.png",
-      "imageWidth": 371,
-      "imageHeight": 376,
+      "imageWidth": 985,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        363,
-        368
+        977,
+        1024
       ],
       "pivot": [
-        181.5,
-        368
+        166.09,
+        972.8
       ],
       "composerHeight": 560,
       "worldWidth": 5.524,
       "coverHeight": 5.6,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "0af0cb838fabd3f0333e01a8d09a02ef6f0d3aaf483794d419132b012c504a8c",
+      "sha256": "805ece83c033af1783d6ba0e3b3aad0e1c4f2fd5da8b1c74b3e4fe8b859beb1e",
       "touchesCanvasEdge": false
     },
     {
@@ -258,24 +258,24 @@
       "name": "Голубая ель",
       "group": "trees",
       "file": "spruce_blue.png",
-      "imageWidth": 344,
-      "imageHeight": 410,
+      "imageWidth": 854,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        336,
-        402
+        846,
+        1024
       ],
       "pivot": [
-        168.0,
-        402
+        425.538,
+        975.872
       ],
       "composerHeight": 640,
       "worldWidth": 5.349,
       "coverHeight": 6.4,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "24e62121a1e50081912f66cc89fc2ee8991c575e40a375078d43c70ded0e6f44",
+      "sha256": "e610f2b8cf6e89466ae1a0e79e582c932971f9474e63432e8f210ea92628c8ea",
       "touchesCanvasEdge": false
     },
     {
@@ -283,24 +283,24 @@
       "name": "Серебристая пихта",
       "group": "trees",
       "file": "fir_silver.png",
-      "imageWidth": 264,
-      "imageHeight": 410,
+      "imageWidth": 633,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        256,
-        402
+        625,
+        1024
       ],
       "pivot": [
-        128.0,
-        402
+        306.25,
+        978.944
       ],
       "composerHeight": 710,
       "worldWidth": 4.521,
       "coverHeight": 7.1,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "91347b9a7a381381b83fa4a7e55333154f36e21a4a9dc64cd58fca4c1b6e2fcc",
+      "sha256": "65b9641c713b5177b59b99e1e8dacab5535e65f936e7e4e017a0c70fa2e2d438",
       "touchesCanvasEdge": false
     },
     {
@@ -308,24 +308,24 @@
       "name": "Редкокронная лиственница",
       "group": "trees",
       "file": "tamarack.png",
-      "imageWidth": 375,
-      "imageHeight": 417,
+      "imageWidth": 888,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        367,
-        409
+        880,
+        1024
       ],
       "pivot": [
-        183.5,
-        409
+        440.88,
+        976.896
       ],
       "composerHeight": 570,
       "worldWidth": 5.115,
       "coverHeight": 5.7,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "48ad15f0dd9c7e39b18445d6df56aa7ba37efd3d433a874462afd5f333f1f962",
+      "sha256": "bd42824c292d26bdbc9feff7c6a3a4daca9622e29d55090801484574eb62215f",
       "touchesCanvasEdge": false
     },
     {
@@ -333,24 +333,24 @@
       "name": "Золотая лиственница",
       "group": "trees",
       "file": "larch_gold.png",
-      "imageWidth": 381,
-      "imageHeight": 416,
+      "imageWidth": 905,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        373,
-        408
+        897,
+        1024
       ],
       "pivot": [
-        186.5,
-        408
+        444.912,
+        975.872
       ],
       "composerHeight": 620,
       "worldWidth": 5.668,
       "coverHeight": 6.2,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "0d3be9a3b62edd8c2ca4fa5b3bfb9432222ec7ff8acaf3f19c54cbdb6c1b4afc",
+      "sha256": "aac02a77a93ee475390d4082b6f3cfb6d459bb3101a078562358995f08ac749b",
       "touchesCanvasEdge": false
     },
     {
@@ -383,24 +383,24 @@
       "name": "Высокий кипарис",
       "group": "trees",
       "file": "cypress_spire.png",
-      "imageWidth": 151,
-      "imageHeight": 424,
+      "imageWidth": 345,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        143,
-        416
+        337,
+        1024
       ],
       "pivot": [
-        71.5,
-        416
+        166.141,
+        989.184
       ],
       "composerHeight": 690,
       "worldWidth": 2.372,
       "coverHeight": 6.9,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "49617da5b5eb08436ac7f83474a0e629b9f07c3ccd6e13c09259a6264f852025",
+      "sha256": "f0bf161dd7adc29c5bbeb7c6f385b5e115cf2be679dcf74eea9ed16730c7ee42",
       "touchesCanvasEdge": false
     },
     {
@@ -433,24 +433,24 @@
       "name": "Высокая заснеженная пихта",
       "group": "trees",
       "file": "fir_snow.png",
-      "imageWidth": 211,
-      "imageHeight": 402,
+      "imageWidth": 513,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        203,
-        394
+        505,
+        1024
       ],
       "pivot": [
-        101.5,
-        394
+        254.52,
+        961.536
       ],
       "composerHeight": 680,
       "worldWidth": 3.504,
       "coverHeight": 6.8,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "2efac52ae5b69e246a565bcadcd1bf98eb05e8b8251a609f257945aded6cf7eb",
+      "sha256": "40b7b636d1316f8bfc655a6e64f0b061c7d293188cce490f54682682c540dd95",
       "touchesCanvasEdge": false
     },
     {
@@ -458,24 +458,24 @@
       "name": "Инеистая карликовая берёза",
       "group": "trees",
       "file": "birch_tundra.png",
-      "imageWidth": 416,
-      "imageHeight": 313,
+      "imageWidth": 1032,
+      "imageHeight": 743,
       "sourceRect": [
         4,
         4,
-        408,
-        305
+        1024,
+        735
       ],
       "pivot": [
-        204.0,
-        305
+        459.776,
+        714.42
       ],
       "composerHeight": 290,
       "worldWidth": 3.879,
       "coverHeight": 2.9,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "6e73e01f38191ecac42b3ce27a1da6dda60c16e0ea35ccbbaed374074f8034e9",
+      "sha256": "3032f01d06a5a8244f523431cefe7fc52cca1efc4e6aaefd09a761a95bc4a5b9",
       "touchesCanvasEdge": false
     },
     {
@@ -483,24 +483,24 @@
       "name": "Кривая сосна под снегом",
       "group": "trees",
       "file": "pine_snow.png",
-      "imageWidth": 419,
-      "imageHeight": 387,
+      "imageWidth": 1032,
+      "imageHeight": 944,
       "sourceRect": [
         4,
         4,
-        411,
-        379
+        1024,
+        936
       ],
       "pivot": [
-        205.5,
-        379
+        491.52,
+        887.328
       ],
       "composerHeight": 470,
       "worldWidth": 5.097,
       "coverHeight": 4.7,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "306770b5acc07e6983172668f71a8c943d2fcd8a09d1ee6f601c1786d43439aa",
+      "sha256": "29039f873a75efd6c576f6fc0a7194feb9d217760a1e29441e5fe243be3147af",
       "touchesCanvasEdge": false
     },
     {
@@ -508,24 +508,24 @@
       "name": "Болотная ольха",
       "group": "trees",
       "file": "alder_swamp.png",
-      "imageWidth": 389,
-      "imageHeight": 402,
+      "imageWidth": 1032,
+      "imageHeight": 1025,
       "sourceRect": [
         4,
         4,
-        381,
-        394
+        1024,
+        1017
       ],
       "pivot": [
-        190.5,
-        394
+        760.832,
+        965.133
       ],
       "composerHeight": 530,
       "worldWidth": 5.125,
       "coverHeight": 5.3,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "a78fcc5aac1875ec7bcd17d36a030d958f76441b4030e5ff80fea398c9e10701",
+      "sha256": "6ef793054d7637540be5a3cd0402180bd5bba03027a7b44ffe925c9b7cc61b69",
       "touchesCanvasEdge": false
     },
     {
@@ -533,24 +533,24 @@
       "name": "Наклонённая плакучая ива",
       "group": "trees",
       "file": "willow_leaning.png",
-      "imageWidth": 420,
-      "imageHeight": 416,
+      "imageWidth": 1032,
+      "imageHeight": 1008,
       "sourceRect": [
         4,
         4,
-        412,
-        408
+        1024,
+        1000
       ],
       "pivot": [
-        206.0,
-        408
+        344.064,
+        947.0
       ],
       "composerHeight": 570,
       "worldWidth": 5.756,
       "coverHeight": 5.7,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "c271ebabc5b961cbc5dd9823523db636d0ad75b4c112364cfcc813c1b65e3dbd",
+      "sha256": "1e732438c993ccbdd182719bf1cd2a69a729833adeb4498099a02b6689178969",
       "touchesCanvasEdge": false
     },
     {
@@ -558,24 +558,24 @@
       "name": "Сухостой с открытыми корнями",
       "group": "trees",
       "file": "snag_swamp.png",
-      "imageWidth": 374,
-      "imageHeight": 404,
+      "imageWidth": 945,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        366,
-        396
+        937,
+        1024
       ],
       "pivot": [
-        183.0,
-        396
+        394.477,
+        966.656
       ],
       "composerHeight": 440,
       "worldWidth": 4.067,
       "coverHeight": 4.4,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "c5be7c9d2407d55135925ca8205b610d304e75835c193f9752a174ac8ae54db0",
+      "sha256": "f926e89ad37020774dbe7f52d24f0f3ef1a196adcfa07458bb1701142574ad7c",
       "touchesCanvasEdge": false
     },
     {
@@ -583,24 +583,24 @@
       "name": "Двухствольный тополь",
       "group": "trees",
       "file": "poplar_twins.png",
-      "imageWidth": 219,
-      "imageHeight": 413,
+      "imageWidth": 519,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        211,
-        405
+        511,
+        1024
       ],
       "pivot": [
-        105.5,
-        405
+        258.055,
+        1000.448
       ],
       "composerHeight": 720,
       "worldWidth": 3.751,
       "coverHeight": 7.2,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "6f9c23b97eeca5846be142c29d227e1dd3ee383ce413c9f0368a25542f690851",
+      "sha256": "234432af3f00052166bf73f51ba264c49ef865d09b796dbae04b877cddcb02c6",
       "touchesCanvasEdge": false
     },
     {
@@ -633,24 +633,24 @@
       "name": "Белый цветущий боярышник",
       "group": "trees",
       "file": "hawthorn_white.png",
-      "imageWidth": 436,
-      "imageHeight": 405,
+      "imageWidth": 1032,
+      "imageHeight": 920,
       "sourceRect": [
         4,
         4,
-        428,
-        397
+        1024,
+        912
       ],
       "pivot": [
-        214.0,
-        397
+        506.88,
+        868.224
       ],
       "composerHeight": 460,
       "worldWidth": 4.959,
       "coverHeight": 4.6,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "7098790f20ae2aa82794cb7e754bfa8796845ec5e0879547f8142e5283977c1d",
+      "sha256": "95e5f34a711f2ea49294e45a922a421674cbe5a078650228540a0335ffd6e4ae",
       "touchesCanvasEdge": false
     },
     {
@@ -658,24 +658,24 @@
       "name": "Яблоня в цвету",
       "group": "trees",
       "file": "apple_bloom.png",
-      "imageWidth": 451,
-      "imageHeight": 409,
+      "imageWidth": 1032,
+      "imageHeight": 961,
       "sourceRect": [
         4,
         4,
-        443,
-        401
+        1024,
+        953
       ],
       "pivot": [
-        221.5,
-        401
+        445.44,
+        908.209
       ],
       "composerHeight": 450,
       "worldWidth": 4.971,
       "coverHeight": 4.5,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "05ff0523ff848b06ebe7ec7f1d2d4ec256ed260911e5810fd9d0b76d9cfe962d",
+      "sha256": "71edf7e330e9fecc06a42413c03c090c4735df46a9d42f0c48348007ca311809",
       "touchesCanvasEdge": false
     },
     {
@@ -683,24 +683,24 @@
       "name": "Янтарная рябина с ягодами",
       "group": "trees",
       "file": "rowan_amber.png",
-      "imageWidth": 452,
-      "imageHeight": 409,
+      "imageWidth": 1032,
+      "imageHeight": 972,
       "sourceRect": [
         4,
         4,
-        444,
-        401
+        1024,
+        964
       ],
       "pivot": [
-        222.0,
-        401
+        509.952,
+        935.08
       ],
       "composerHeight": 500,
       "worldWidth": 5.536,
       "coverHeight": 5.0,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "56a7fa6f323b45e930b3199d4bf040bdbab046e3051175eef18659eaf468a46e",
+      "sha256": "b5db6af27d9b87b5db45a8cf2aab7fdaccb8585d7a0cc099547313181cd54b12",
       "touchesCanvasEdge": false
     },
     {
@@ -708,24 +708,24 @@
       "name": "Узловатая олива",
       "group": "trees",
       "file": "olive_gnarled.png",
-      "imageWidth": 428,
-      "imageHeight": 412,
+      "imageWidth": 1032,
+      "imageHeight": 984,
       "sourceRect": [
         4,
         4,
-        420,
-        404
+        1024,
+        976
       ],
       "pivot": [
-        210.0,
-        404
+        492.544,
+        938.912
       ],
       "composerHeight": 490,
       "worldWidth": 5.094,
       "coverHeight": 4.9,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "e66867189182fae920944385901c6cdd3009bc222526d5fda5a1ff98158ba2af",
+      "sha256": "ed196210deb4c014abe5f8e4bab3e7735fea1dc323b8a100cb837154d2f832e7",
       "touchesCanvasEdge": false
     },
     {
@@ -733,24 +733,24 @@
       "name": "Зонтичная акация",
       "group": "trees",
       "file": "acacia_umbrella.png",
-      "imageWidth": 447,
-      "imageHeight": 383,
+      "imageWidth": 1032,
+      "imageHeight": 878,
       "sourceRect": [
         4,
         4,
-        439,
-        375
+        1024,
+        870
       ],
       "pivot": [
-        219.5,
-        375
+        435.2,
+        851.73
       ],
       "composerHeight": 550,
       "worldWidth": 6.439,
       "coverHeight": 5.5,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "7d3fe685c186aa79a7ec8dfa32288170746aecb310f0290407d0031ac0f54b27",
+      "sha256": "89db7694450c2e62766c53e379fe947e7647eb877380aa98fe400d161eef28dd",
       "touchesCanvasEdge": false
     },
     {
@@ -758,24 +758,24 @@
       "name": "Кривой можжевельник",
       "group": "trees",
       "file": "juniper_crooked.png",
-      "imageWidth": 454,
-      "imageHeight": 301,
+      "imageWidth": 1032,
+      "imageHeight": 653,
       "sourceRect": [
         4,
         4,
-        446,
-        293
+        1024,
+        645
       ],
       "pivot": [
-        223.0,
-        293
+        240.64,
+        611.46
       ],
       "composerHeight": 340,
       "worldWidth": 5.175,
       "coverHeight": 3.4,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "be787521dd00b416af364be13316266b6f86dc090d9a0232378e6a881e78743e",
+      "sha256": "888c4c0a7c8a7d84f5e63202f80b81954f5578aecc885f2a54bdb4b2c7d05cb3",
       "touchesCanvasEdge": false
     },
     {
@@ -783,24 +783,24 @@
       "name": "Искривлённое сухое дерево",
       "group": "trees",
       "file": "tree_dead_dry.png",
-      "imageWidth": 399,
-      "imageHeight": 397,
+      "imageWidth": 994,
+      "imageHeight": 1032,
       "sourceRect": [
         4,
         4,
-        391,
-        389
+        986,
+        1024
       ],
       "pivot": [
-        195.5,
-        389
+        389.47,
+        991.232
       ],
       "composerHeight": 400,
       "worldWidth": 4.021,
       "coverHeight": 4.0,
       "propKind": "tree",
       "collisionRadius": 0.28,
-      "sha256": "94667b1781ea22d498e42b9bf4e875c8199e5807e84bfb514108911a122d617a",
+      "sha256": "1049615d4ebc4e8fc23e4d3c008217bf97d86322bcfe9b3d2d2c4c7fe41ac7ab",
       "touchesCanvasEdge": false
     },
     {
