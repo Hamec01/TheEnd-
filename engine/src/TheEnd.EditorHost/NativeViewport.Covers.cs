@@ -107,9 +107,11 @@ public sealed partial class NativeViewport
     private List<CoverItem> VisibleCovers(Microsoft.Xna.Framework.Matrix camera, int width, int height)
     {
         if (coverUpload.Count > 0) UploadCovers();
-        if (covers is not { Empty: false } field || drawList is null || Math.Max(TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth), TerrainRaster.DetailFor(camera.M11)) <= CoverRaster.Finest) return [];
+        if (covers is not { Empty: false } field || drawList is null) return [];
+        // Just zoomed out, finer ground without trees in it stands in for a moment: the trees stay until the new picture has them.
+        var detail = Math.Max(TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth), TerrainRaster.DetailFor(camera.M11)); if (detail <= CoverRaster.Finest && !(terrainWaits && detail == CoverRaster.Finest)) return [];
         double left = -camera.M41 / camera.M11, top = -camera.M42 / camera.M22, step = 16; // the list is kept while the camera moves inside a step
-        var want = (field, (int)Math.Floor((left - TerrainCovers.Wide) / step), (int)Math.Floor((top - 4) / step), (int)Math.Ceiling((left + width / camera.M11 + TerrainCovers.Wide) / step), (int)Math.Ceiling((top + height / camera.M22 + TerrainCovers.Tall) / step));
+        var want = (field, (int)Math.Floor((left - field.Wide) / step), (int)Math.Floor((top - 4) / step), (int)Math.Ceiling((left + width / camera.M11 + field.Wide) / step), (int)Math.Ceiling((top + height / camera.M22 + field.Tall) / step));
         if (want != coverShownFor) { coverShownFor = want; coverShown = field.Items(want.Item2 * step, want.Item3 * step, want.Item4 * step, want.Item5 * step); }
         return coverShown;
     }

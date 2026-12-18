@@ -123,11 +123,22 @@ public sealed partial class NativeViewport
         }
         var walls = ledges is not null && ledgeArt is not null ? ledges : null; var wallArt = ledgeArt;
         var field = covers is { Empty: false } ? covers : null;
+        // The rough ground under the view first: until the fine squares come there is something to show, never a hole.
+        var rough = TerrainRaster.ChunkMeters(terrainWhole);
+        foreach (var square in seen.Select(s => { var m = TerrainRaster.ChunkMeters(s.Detail); return (terrainWhole, (int)Math.Floor((s.X + .5) * m / rough), (int)Math.Floor((s.Z + .5) * m / rough)); }).Distinct()) Bake(square);
         foreach (var square in seen) Bake(square);
         var whole = Squares(terrainWhole, 0, 0, drawList.Width, drawList.Depth);
         foreach (var square in whole) Bake(square);
+        // With nothing else to do, the editor paints one step further out around the view: the next turn of the wheel finds it ready.
+        var ahead = new List<(double Detail, int X, int Z)>();
+        if (play is null && terrainBaking.Count == 0 && seen.Count > 0 && seen[0].Detail / 2 > terrainWhole)
+        {
+            var meters = TerrainRaster.ChunkMeters(seen[0].Detail); double x0 = seen.Min(s => s.X) * meters, z0 = seen.Min(s => s.Z) * meters, x1 = (seen.Max(s => s.X) + 1) * meters, z1 = (seen.Max(s => s.Z) + 1) * meters, w = (x1 - x0) / 2, d = (z1 - z0) / 2;
+            ahead = Squares(seen[0].Detail / 2, Math.Max(0, x0 - w), Math.Max(0, z0 - d), Math.Min(drawList.Width, x1 + w), Math.Min(drawList.Depth, z1 + d));
+            foreach (var square in ahead) Bake(square);
+        }
         // Over the limit, the squares not looked at for the longest go first. What is on screen and the rough whole map always stay.
-        terrainFrame++; foreach (var square in seen) terrainSeen[square] = terrainFrame; foreach (var square in whole) terrainSeen[square] = terrainFrame;
+        terrainFrame++; foreach (var square in seen) terrainSeen[square] = terrainFrame; foreach (var square in whole.Concat(ahead)) terrainSeen[square] = terrainFrame;
         if (terrainBytes > TerrainMemory || terrainKeys.Count > 4096)
             foreach (var gone in terrainKeys.Keys.Union(terrainChunks.Keys).Where(k => terrainSeen.GetValueOrDefault(k) != terrainFrame).OrderBy(k => terrainSeen.GetValueOrDefault(k)).ToList())
             {
@@ -151,10 +162,12 @@ public sealed partial class NativeViewport
                 // A tree reaches over the edge of its square: what is painted or built beside it matters too.
                 if (field is not null && square.Detail <= CoverRaster.Finest)
                 {
-                    var more = CoverRaster.Reach(square.Detail);
+                    var more = CoverRaster.Reach(square.Detail, field);
                     key += TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - more, top - more, meters + more * 2), field.ClearingsKey(left - more, top - more, left + meters + more, top + meters + more), drawList.CoverMapUri);
                 }
                 else if (field is not null) key += drawList!.CoverMapUri; // only the paths are in the ground here
+                // The stone and the rocks of a brushed ridge lie far beside its thin stroke.
+                if (field is not null) { var beside = square.Detail <= CoverRaster.Finest ? CoverRaster.Reach(square.Detail, field) : 4; key += "|ridges" + field.RidgesKey(left - beside, top - beside, left + meters + beside, top + meters + beside); }
                 // A wall hangs below its edge: a height stroke above the square may put one into it.
                 if (walls is not null && square.Detail >= LedgeRaster.FromDetail)
                     key += "|ledges" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 4, top - LedgeRaster.Below - 4, meters + LedgeRaster.Below + 8), 0);
@@ -238,7 +251,7 @@ public sealed partial class NativeViewport
         var seen = Squares(detail, Math.Max(0, left), Math.Max(0, top), Math.Min(drawList.Width, right), Math.Min(drawList.Depth, bottom));
         UpdateTerrain(seen);
         var meters = TerrainRaster.ChunkMeters(detail);
-        var shown = new HashSet<(double, int, int)>();
+        var shown = new HashSet<(double, int, int)>(); terrainWaits = false;
         foreach (var square in seen)
         {
             var found = false;
@@ -258,6 +271,7 @@ public sealed partial class NativeViewport
                         XColor.White, 0, XPoint.Zero, new XPoint((float)scale), SpriteEffects.None, 0);
                     break;
                 }
+            if (!shown.Contains(square)) DrawFiner(square, meters);
         }
         terrainShown = shown;
         foreach (var stroke in drawList.TerrainStrokes)
@@ -267,6 +281,23 @@ public sealed partial class NativeViewport
             if (!stroke.Points.Any(p => p.X + stroke.Radius + 100 > left && p.X - stroke.Radius - 100 < right && p.Z + stroke.Radius + 100 > top && p.Z - stroke.Radius - 100 < bottom)) continue;
             DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material) * (kind == "mask" ? .45f : 1f));
         }
+    }
+
+    private bool terrainWaits; // squares of this zoom are still being painted, and finer ones stand in for them
+    /// <summary>After zooming out, the finer pictures just on screen stand in for a square until its own is ready: the view never goes blurred.</summary>
+    private void DrawFiner((double Detail, int X, int Z) square, double meters)
+    {
+        for (var per = 4; per >= 2; per /= 2) // the nearest zoom last, on top
+            for (var z = 0; z < per; z++) for (var x = 0; x < per; x++)
+            {
+                // Farther out there would be too many trees to draw one by one, so finer ground without them does not help.
+                if (square.Detail < CoverRaster.Finest && square.Detail * per > CoverRaster.Finest && covers is { Empty: false }) continue;
+                var child = (square.Detail * per, square.X * per + x, square.Z * per + z);
+                if (!terrainChunks.TryGetValue(child, out var have) || have.Texture is null || !terrainKeys.TryGetValue(child, out var want) || want.Key != have.Key) continue;
+                double side = meters / per, x0 = child.Item2 * side, z0 = child.Item3 * side, w = Math.Min(side, drawList!.Width - x0), d = Math.Min(side, drawList.Depth - z0); if (w <= 0 || d <= 0) continue;
+                terrainWaits = true; var scale = side / TerrainRaster.ChunkPixels;
+                batch!.Draw(have.Texture, new XPoint((float)x0, (float)z0), new(0, 0, Math.Max(1, (int)Math.Round(w / scale)), Math.Max(1, (int)Math.Round(d / scale))), XColor.White, 0, XPoint.Zero, new XPoint((float)scale), SpriteEffects.None, 0);
+            }
     }
 
     /// <summary>The ground in the corner map: the rough whole map, drawn small.</summary>

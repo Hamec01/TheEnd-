@@ -676,6 +676,9 @@ public sealed class ScenePanel : DockPanel
 public sealed class TerrainPanel : ContentControl
 {
     private static void SwapRedBlue(byte[] pixels) { for (var i = 0; i < pixels.Length; i += 4) (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]); }
+    private string mountainSize = "mount", mountainForm = "peaks"; private long mountainSeed = 1;
+    /// <summary>What the mountain brush makes of the next stroke; null for a kind whose parts are not drawn yet: it keeps its whole pictures.</summary>
+    public MountainBrush? MountainFor(string material) => MountainKit.Kinds.Contains(material) ? new() { Size = mountainSize, Form = mountainForm, Seed = mountainSeed } : null;
     public TerrainPanel(NativeViewport viewport, EditorSession session)
     {
         var stack = new StackPanel();
@@ -797,6 +800,32 @@ public sealed class TerrainPanel : ContentControl
                 var key = m.Id; button.Checked += (_, _) => { material = key; Push(); };
                 materials.Children.Add(button);
             }
+            if (title == "Горы") stack.Children.Add(Mountains());
+        }
+        UIElement Mountains()
+        {
+            var box = new GroupBox { Header = "Хребет (Каменные горы)" }; var inside = new StackPanel(); box.Content = inside;
+            void Choice(string name, (string Id, string Name, string Tip)[] options, Func<string> now, Action<string> set)
+            {
+                inside.Children.Add(Ui.Label(name)); var row = new WrapPanel(); inside.Children.Add(row);
+                foreach (var (id, title, tip) in options)
+                {
+                    var button = new RadioButton { Content = new TextBlock { Text = title, Foreground = Ui.Text }, GroupName = "mountain-" + name, IsChecked = id == now(), Margin = new Thickness(4), ToolTip = tip };
+                    System.Windows.Automation.AutomationProperties.SetName(button, title); button.Checked += (_, _) => set(id); row.Children.Add(button);
+                }
+            }
+            Choice("Высота", [("crag", "Скалы", "до 14 м"), ("mount", "Горы", "до 36 м"), ("giant", "Исполины", "до 70 м: вблизи видно подножие и стену, вершину — издалека")], () => mountainSize, v => mountainSize = v);
+            Choice("Характер", [("peaks", "Пики", "вершина за вершиной вдоль мазка"), ("ridge", "Гряда", "длинный гребень, вершины редко"), ("massif", "Массив", "широкая гора в две цепи"), ("lone", "Одинокая", "одна вершина посередине мазка")], () => mountainForm, v => mountainForm = v);
+            inside.Children.Add(Ui.Button("Другой вариант", () =>
+            {
+                // The last mountain again at the same place, with the chosen height and form: one step of Undo.
+                mountainSeed = mountainSeed % 1000000 + 1;
+                if (session.Project?.TerrainStrokes.LastOrDefault(s => s.Mountain is not null) is not { } last) { session.Say("Сначала проведите хребет кистью «Каменные горы»."); return; }
+                session.Apply([EditorSession.Op("terrain.remove") with { TerrainStrokeId = last.Id },
+                    EditorSession.Op("terrain.paint") with { TerrainStroke = last with { Id = "terrain-" + Guid.NewGuid().ToString("N"), Mountain = MountainFor(last.Material) } }], "Последний хребет собран по-другому.");
+            }));
+            inside.Children.Add(Ui.Label("Ведите линию: вдоль неё встанут горы нужной ширины даже от тонкой кисти. Широкая кисть заполняет горами всю область. Не пройти нигде; дорога поверх открывает перевал. Лес гору не стирает, стирает «Убрать лес и горы».", true, 11));
+            return box;
         }
         // Each step of the slider multiplies: fine for a path, and still reaching the size of a continent's coast.
         var size = Ui.Label($"{radius:0.0} м");

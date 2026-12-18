@@ -97,6 +97,8 @@ public sealed class Relief
     private readonly HeightMap? map; private readonly double cellX, cellZ;
     private readonly (TerrainStroke Stroke, string Kind, double MinX, double MinZ, double MaxX, double MaxZ)[] brushes;
     public bool Flat => map is null && brushes.Length == 0;
+    /// <summary>Whether nothing lifts or lowers the land near this box: one hill somewhere must not cost the whole continent its light.</summary>
+    public bool FlatIn(double x0, double z0, double x1, double z1) => map is null && !brushes.Any(b => b.MaxX >= x0 && b.MinX <= x1 && b.MaxZ >= z0 && b.MinZ <= z1);
     /// <summary>Whether a stroke of the cliff brush reaches into this box: ledges stand only where the author drew a cliff.</summary>
     public bool CliffIn(double x0, double z0, double x1, double z1)
     {

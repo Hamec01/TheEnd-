@@ -161,7 +161,8 @@ public sealed class CoverField
 {
     public const double ChunkMeters = 32;
     private const int Kept = 4096;
-    private readonly IReadOnlyList<TerrainStroke> ground, covers; private readonly GroundLayer? land, area; private readonly TerrainMaterial? bottom; private readonly double width, depth;
+    // Mountains and forests are two layers: trees painted over a mountain do not take it away, only the clearing brush does.
+    private readonly IReadOnlyList<TerrainStroke> ground, covers, rocks, woods; private readonly Dictionary<string, MountainRidge> ridges = new(StringComparer.Ordinal); private readonly bool rocky; private readonly GroundLayer? land, area; private readonly TerrainMaterial? bottom; private readonly double width, depth;
     private readonly CoverClearing[] allFree; private readonly ChunkGrid<CoverClearing> clearings = new(64);
     private readonly Dictionary<(int X, int Z), (CoverItem[] Items, long Used)> chunks = []; private long clock;
 
@@ -170,8 +171,21 @@ public sealed class CoverField
         (this.land, this.bottom, this.area, this.width, this.depth) = (land, bottom, area, width, depth);
         covers = [.. strokes.Where(s => TerrainMaterials.Find(s.Material)?.IsCover == true)];
         ground = [.. strokes.Where(s => TerrainMaterials.Find(s.Material)?.Kind is "paint" or "erase")];
-        allFree = [.. keepFree]; foreach (var free in allFree) clearings.Add(free, free.X, free.Z, free.Radius + TerrainCovers.Tall);
+        woods = [.. covers.Where(s => !MountainKit.Rocky(s.Material))]; rocks = [.. covers.Where(s => MountainKit.Rocky(s.Material) || s.Material == TerrainCovers.None).Select(MountainKit.Widened)];
+        rocky = rocks.Any(s => s.Material != TerrainCovers.None) || area?.Map.Materials.Any(m => MountainKit.Rocky(m.Id)) == true;
+        foreach (var stroke in rocks) if (MountainRidge.Along(stroke)) ridges[stroke.Id] = new(stroke);
+        Largest = rocks.Where(s => s.Mountain is not null).Select(s => MountainKit.SizeOf(s.Mountain)).DefaultIfEmpty(1).Max();
+        Tall = Math.Max(TerrainCovers.Tall, MountainKit.Tallest * Largest); Wide = Math.Max(TerrainCovers.Wide, MountainKit.Widest * Largest);
+        allFree = [.. keepFree]; foreach (var free in allFree) clearings.Add(free, free.X, free.Z, free.Radius + Tall);
         Empty = area is null && covers.Count == 0;
+    }
+    /// <summary>The most a picture of this world can reach above its ground line and to its side, metres; how many times larger than drawn its largest mountains are.</summary>
+    public double Tall { get; } public double Wide { get; } internal double Largest { get; }
+    /// <summary>A number that changes when the brushed mountains in or near a rectangle change: their width is not the radius of the stroke.</summary>
+    public int RidgesKey(double x0, double z0, double x1, double z1)
+    {
+        var hash = new HashCode(); foreach (var s in rocks) if (s.Mountain is { } brush && TerrainRaster.Reaches(s, x0, z0, x1, z1)) { hash.Add(s.Id); hash.Add(brush); }
+        return hash.ToHashCode();
     }
     /// <summary>No forest or mountain anywhere.</summary>
     public bool Empty { get; }
@@ -217,7 +231,7 @@ public sealed class CoverField
             for (var cz = (int)Math.Floor(z0 / ChunkMeters); cz * ChunkMeters < z1; cz++)
                 for (var cx = (int)Math.Floor(x0 / ChunkMeters); cx * ChunkMeters < x1; cx++)
                 {
-                    var items = chunks.TryGetValue((cx, cz), out var ready) ? ready.Items : [.. new Region(this, cx * ChunkMeters, cz * ChunkMeters, (cx + 1) * ChunkMeters, (cz + 1) * ChunkMeters, MountainKit.Deepest).Grow(row => row)];
+                    var items = chunks.TryGetValue((cx, cz), out var ready) ? ready.Items : Chunk(cx, cz);
                     chunks[(cx, cz)] = (items, clock);
                     foreach (var item in items) if (item.X >= x0 && item.X < x1 && item.Z >= z0 && item.Z < z1) found.Add(item);
                 }
@@ -225,19 +239,35 @@ public sealed class CoverField
         }
         found.Sort((a, b) => a.Z.CompareTo(b.Z)); return found;
     }
+    private readonly Dictionary<(int X, int Z), CoverItem[]> peaks = [];
+    private CoverItem[] Chunk(int cx, int cz)
+    {
+        double x = cx * ChunkMeters, z = cz * ChunkMeters; Region Here() => new(this, x, z, x + ChunkMeters, z + ChunkMeters, MountainKit.Deepest * Largest);
+        if (!rocky) return [.. Here().Grow(row => row)];
+        // No tree stands on the drawing of a mountain: it would hang on the rock.
+        var trees = Here().Grow(row => row, false).ToList(); if (trees.Count == 0) return Peaks(cx, cz);
+        var near = new List<CoverItem>(); int side = (int)Math.Ceiling(Wide / ChunkMeters), down = (int)Math.Ceiling(Tall / ChunkMeters);
+        for (var j = cz - 1; j <= cz + down; j++) for (var i = cx - side; i <= cx + side; i++) near.AddRange(Peaks(i, j).Where(p => p.Plant.Mountain && p.Left < x + ChunkMeters && p.Left + p.Width > x && p.Top < z + ChunkMeters && p.Bottom > z));
+        return [.. trees.Where(t => !near.Any(p => p.Covers(t.X, t.Z))), .. Peaks(cx, cz)];
+        CoverItem[] Peaks(int i, int j)
+        {
+            if (peaks.TryGetValue((i, j), out var found)) return found; if (peaks.Count > Kept * 2) peaks.Clear();
+            return peaks[(i, j)] = [.. new Region(this, i * ChunkMeters, j * ChunkMeters, (i + 1) * ChunkMeters, (j + 1) * ChunkMeters, MountainKit.Deepest * Largest).Grow(row => row, true)];
+        }
+    }
     /// <summary>The same without keeping anything: for pictures of large squares.</summary>
     internal Region Over(double x0, double z0, double x1, double z1, double around = 0) => new(this, Math.Max(0, x0), Math.Max(0, z0), Math.Min(width, x1), Math.Min(depth, z1), around);
 
     /// <summary>The strokes near one rectangle, so that a point is not asked against the whole world.</summary>
     internal sealed class Region
     {
-        private readonly CoverField field; private readonly double x0, z0, x1, z1; private readonly TerrainStroke[] ground, covers;
+        private readonly CoverField field; private readonly double x0, z0, x1, z1; private readonly TerrainStroke[] ground, rocks, woods;
         /// <param name="around">How far outside the rectangle <see cref="CoverAt"/> will be asked, metres.</param>
         public Region(CoverField field, double x0, double z0, double x1, double z1, double around = 0)
         {
             (this.field, this.x0, this.z0, this.x1, this.z1) = (field, x0, z0, x1, z1);
             TerrainStroke[] Near(IReadOnlyList<TerrainStroke> all, double more) => [.. all.Where(s => TerrainRaster.Reaches(s, x0 - more, z0 - more, x1 + more, z1 + more))];
-            covers = Near(field.covers, around); ground = Near(field.ground, Math.Max(around * 1.5, (x1 - x0) / 4 + TerrainCovers.Wide));
+            rocks = Near(field.rocks, around); woods = Near(field.woods, around); ground = Near(field.ground, Math.Max(around * 1.5, (x1 - x0) / 4 + Math.Max(field.Wide, field.Tall)));
             var more = Math.Max(around * 1.5, 1); Wet = ground.Any(Bars); if (Wet || field.land is null) return;
             var under = new HashSet<string>(StringComparer.Ordinal); field.land.Collect(x0 - more, z0 - more, x1 + more, z1 + more, under); Wet = under.Any(id => id == "road" || TerrainMaterials.Find(id)?.Water == true);
             static bool Bars(TerrainStroke s) => s.Material == "road" || TerrainMaterials.Find(s.Material)?.Water == true;
@@ -259,10 +289,20 @@ public sealed class CoverField
             return true;
         }
         /// <summary>The cover painted at a point, whatever the ground is; null: bare.</summary>
-        public string? CoverAt(double x, double z)
+        public string? CoverAt(double x, double z) => MountainAt(x, z, out _) ?? ForestAt(x, z);
+        /// <summary>The mountain painted at a point and the stroke it comes from (null: from the drawn map).</summary>
+        internal string? MountainAt(double x, double z, out TerrainStroke? stroke)
         {
-            for (var i = covers.Length - 1; i >= 0; i--) if (TerrainRaster.Under(covers[i], x, z)) return covers[i].Material is var id && id != TerrainCovers.None ? id : null;
-            return field.area?.At(x, z).Id is { } drawn && drawn != TerrainCovers.None ? drawn : null;
+            stroke = null; if (!field.rocky) return null;
+            for (var i = rocks.Length - 1; i >= 0; i--) if (TerrainRaster.Under(rocks[i], x, z)) { if (rocks[i].Material == TerrainCovers.None) return null; stroke = rocks[i]; return stroke.Material; }
+            return field.area?.At(x, z).Id is { } drawn && MountainKit.Rocky(drawn) ? drawn : null;
+        }
+        /// <summary>The mountain whose stone lies here: under a brushed ridge only at the feet of its own rocks, not as wide as the stroke.</summary>
+        internal string? StoneAt(double x, double z) => MountainAt(x, z, out var stroke) is { } cover && (stroke is null || !field.ridges.TryGetValue(stroke.Id, out var ridge) || ridge.Stone(x, z)) ? cover : null;
+        private string? ForestAt(double x, double z)
+        {
+            for (var i = woods.Length - 1; i >= 0; i--) if (TerrainRaster.Under(woods[i], x, z)) return woods[i].Material is var id && id != TerrainCovers.None ? id : null;
+            return field.area?.At(x, z).Id is { } drawn && drawn != TerrainCovers.None && !MountainKit.Rocky(drawn) ? drawn : null;
         }
         internal TerrainMaterial? GroundAt(double x, double z)
         {
@@ -272,21 +312,27 @@ public sealed class CoverField
         }
         internal List<string> Present()
         {
-            var found = new HashSet<string>(covers.Select(s => s.Material), StringComparer.Ordinal);
+            var found = new HashSet<string>(rocks.Concat(woods).Select(s => s.Material), StringComparer.Ordinal);
             field.area?.Collect(x0, z0, x1, z1, found);
             return [.. found.Where(TerrainCovers.Rows.ContainsKey).Order(StringComparer.Ordinal)];
         }
-        public IEnumerable<CoverItem> Grow(Func<CoverRow, CoverRow?> drawn)
+        /// <param name="mountains">Only the mountains, only the forests, or null for both.</param>
+        public IEnumerable<CoverItem> Grow(Func<CoverRow, CoverRow?> drawn, bool? mountains = null)
         {
             foreach (var cover in Present())
             {
+                if (mountains is { } only && only != MountainKit.Rocky(cover)) continue;
                 var rows = TerrainCovers.Rows[cover];
                 for (var r = 0; r < rows.Length; r++)
                 {
                     if (drawn(rows[r]) is not { } row) continue; var s = row.Spacing;
                     if (row.Life > 0)
                     {
-                        foreach (var part in MountainKit.Grow(this, cover, row, r, x0, z0, x1, z1)) yield return part with { Cover = cover, Row = r, I = (int)Math.Floor(part.X / .5), J = (int)Math.Floor(part.Z / .5) };
+                        // Plain areas stand in one grid; every size, form and variant of the brush in its own.
+                        var parts = field.area is null && !rocks.Any(s => s.Material == cover && s.Mountain is null) ? [] : MountainKit.Grow(this, cover, null, row, r, x0, z0, x1, z1);
+                        foreach (var group in rocks.Where(s => s.Material == cover && s.Mountain is not null && !field.ridges.ContainsKey(s.Id)).GroupBy(s => s.Mountain!)) parts = parts.Concat(MountainKit.Grow(this, cover, group.Key, row, r, x0, z0, x1, z1, group.Max(s => s.Radius)));
+                        if (r == 0) foreach (var stroke in rocks) if (stroke.Material == cover && field.ridges.TryGetValue(stroke.Id, out var ridge)) parts = parts.Concat(ridge.Parts(this, row.Spacing / row.Life, x0, z0, x1, z1));
+                        foreach (var part in parts) yield return part with { Cover = cover, Row = r, I = (int)Math.Floor(part.X / .5), J = (int)Math.Floor(part.Z / .5) };
                         continue;
                     }
                     for (var j = (int)Math.Floor(z0 / s) - 1; j * s < z1 + s; j++)
@@ -327,7 +373,7 @@ public sealed class CoverField
         {
             if (massifs.Count > 8192) massifs.Clear();
             double x0 = key.Item1 * side, z0 = key.Item2 * side;
-            CoverItem[] peaks = [.. Items(x0 - TerrainCovers.Wide, z0, x0 + side + TerrainCovers.Wide, z0 + side + TerrainCovers.Tall).Where(i => i.Plant.Mountain && i.Left < x0 + side && i.Left + i.Width > x0 && i.Top < z0 + side)];
+            CoverItem[] peaks = [.. Items(x0 - Wide, z0, x0 + side + Wide, z0 + side + Tall).Where(i => i.Plant.Mountain && i.Left < x0 + side && i.Left + i.Width > x0 && i.Top < z0 + side)];
             massifs[key] = here = peaks.Length == 0 ? null : (new Region(this, x0, z0, x0 + side, z0 + side), peaks);
         }
         if (here is not { } massif) return false;
@@ -410,12 +456,15 @@ public static class CoverRaster
     /// <summary>How far beyond its place a thing drawn at this detail can reach, metres.</summary>
     public static double Reach(double detail) => Math.Max(Math.Max(TerrainCovers.Wide, TerrainCovers.Tall) * (detail >= 1 ? 1 : 1 / detail), 8 * 1.2 * 18 / detail);
 
+    /// <summary>The same for one world: its brushed mountains may be larger than any picture, and wider than their stroke.</summary>
+    public static double Reach(double detail, CoverField field) => Math.Max(Reach(detail), Math.Max(field.Tall, field.Wide));
+
     /// <summary>Paints the covers over a baked square.</summary>
     public static void Draw(byte[] rgba, double x0, double z0, double size, int pixels, CoverField field, Func<string, CoverPicture?> pictureOf)
     {
         if (field.Empty) return;
-        double detail = pixels / size, reach = Reach(detail);
-        var items = field.Over(x0 - reach, z0 - reach / 10, x0 + size + reach, z0 + size + reach, MountainKit.Deepest * Scale(TerrainCovers.Rows["mount_rock"][0], detail)).Grow(row =>
+        double detail = pixels / size, reach = Reach(detail, field);
+        var items = field.Over(x0 - reach, z0 - reach / 10, x0 + size + reach, z0 + size + reach, MountainKit.Deepest * Math.Max(field.Largest, Scale(TerrainCovers.Rows["mount_rock"][0], detail))).Grow(row =>
         {
             if (row.Plants[0].Group == "props") return detail < 8 ? null : row;
             if (row.Plants[0].Group == "bushes" && detail < 4) return null;

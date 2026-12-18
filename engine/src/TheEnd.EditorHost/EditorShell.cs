@@ -25,6 +25,7 @@ public sealed record StartupReport(bool Ready, string Stage, int Completed, int 
 /// </summary>
 public sealed class EditorShell : Window
 {
+    private readonly TerrainPanel terrainPanel;
     public NativeViewport Viewport { get; }
     public StartupReport StartupStatus => new(true, "Готово", 0, 0, Viewport.PendingTextures, null);
     private readonly EditorSession session;
@@ -70,7 +71,7 @@ public sealed class EditorShell : Window
         playPanel = new PlayPanel(session, Viewport);
         Register("library", "Библиотека", new LibraryPanel(session));
         Register("brush", "Кисть", new BrushPanel(session));
-        Register("terrain", "Ландшафт", new TerrainPanel(Viewport, session));
+        terrainPanel = new TerrainPanel(Viewport, session); Register("terrain", "Ландшафт", terrainPanel);
         Register("scene", "Сцена", scene);
         Register("inspector", "Инспектор", new InspectorPanel(session));
         Register("project", "Проект", new ProjectPanel(session));
@@ -589,7 +590,7 @@ public sealed class EditorShell : Window
             if (session.Project is not { } p) return;
             // The material's rules (passability, speed, danger) are written into the stroke by the runtime: Play reads them without the brush.
             session.Apply([EditorSession.Op("terrain.paint") with { TerrainStroke = TerrainMaterials.Stroke("terrain-" + Guid.NewGuid().ToString("N"), p.Spaces[0].Id, material, radius,
-                points.Select(x => new WorldPoint { X = x.X, Z = x.Y })) }], "Мазок поверхности сохранён.");
+                points.Select(x => new WorldPoint { X = x.X, Z = x.Y }), terrainPanel.MountainFor(material)) }], "Мазок поверхности сохранён.");
         };
         Viewport.SelectionTransformed += (change, primary, width, height) =>
         {

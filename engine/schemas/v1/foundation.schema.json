@@ -205,6 +205,39 @@
         }
       }
     },
+    "MountainBrush": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "form",
+        "seed"
+      ],
+      "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "crag",
+            "mount",
+            "giant"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "enum": [
+            "peaks",
+            "ridge",
+            "massif",
+            "lone"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      }
+    },
     "TerrainStroke": {
       "type": "object",
       "additionalProperties": false,
@@ -303,6 +336,9 @@
           "type": "number",
           "minimum": 0.05,
           "maximum": 5
+        },
+        "mountain": {
+          "$ref": "#/$defs/MountainBrush"
         },
         "dangerLevel": {
           "type": "integer",

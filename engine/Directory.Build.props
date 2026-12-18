@@ -4,5 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The author's editor is the Debug build: without this the map is painted two to three times slower. -->
+    <Optimize>true</Optimize>
   </PropertyGroup>
 </Project>

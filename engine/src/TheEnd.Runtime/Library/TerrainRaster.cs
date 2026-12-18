@@ -289,7 +289,7 @@ public static class TerrainRaster
             if (near.Length > 0) layers.Add(new(material, texture, stroke.Radius, jitter, reach, stroke.Radius - coast - jitter * .95 - soft, near, new double[near.Length], Bounds.GetValue(stroke, Measure)));
         }
         // Light and shade of the slopes, when the land has height: the same sun as the trees and mountains.
-        var light = relief is { Flat: false } ? relief.Light(x0, z0, size, pixels) : null;
+        var light = relief is not null && !relief.FlatIn(x0 - 4 * metre - 4, z0 - 4 * metre - 4, x0 + size + 4 * metre + 4, z0 + size + 4 * metre + 4) ? relief.Light(x0, z0, size, pixels) : null;
         var output = buffer is not null && buffer.Length == pixels * pixels * 4 ? buffer : new byte[pixels * pixels * 4];
         if (output == buffer) Array.Clear(output); // the caller reuses one picture for many squares
         // Small blocks: whole strokes are skipped where they do not reach or where a later one hides them, and only the parts of

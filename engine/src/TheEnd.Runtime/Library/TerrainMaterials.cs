@@ -98,11 +98,11 @@ public static class TerrainMaterials
     }
 
     /// <summary>A stroke of this material: rules written into it, so Play reads them without knowing the brush.</summary>
-    public static TerrainStroke Stroke(string id, string spaceId, string material, double radius, IEnumerable<WorldPoint> points)
+    public static TerrainStroke Stroke(string id, string spaceId, string material, double radius, IEnumerable<WorldPoint> points, MountainBrush? mountain = null)
     {
         var m = Find(material) ?? throw new InvalidDataException("Неизвестный материал земли: " + material);
         return new TerrainStroke { Id = id, SpaceId = spaceId, Material = m.Id, Radius = radius, Points = Thin(points, Math.Clamp(radius * .02, .01, 2)),
-            Passability = m.Passability, SpeedMultiplier = m.Speed, DangerLevel = m.Danger };
+            Passability = m.Passability, SpeedMultiplier = m.Speed, DangerLevel = m.Danger, Mountain = m.Kind == "mountain" ? mountain : null };
     }
 
     /// <summary>

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using TheEnd.Contracts.Foundation;
 
 namespace TheEnd.Runtime.Library;
 
@@ -18,7 +19,16 @@ public static class MountainKit
     internal const double Deepest = 23;
     private static readonly (double X, double Z)[] Sides = [.. Enumerable.Range(0, 8).Select(i => (Math.Cos((i + .5) * Math.PI / 4), Math.Sin((i + .5) * Math.PI / 4)))];
 
+    /// <summary>The highest and the widest (to one side) a part reaches when it stands as drawn, with the variety of <see cref="MountainRidge"/>.</summary>
+    internal const double Tallest = 24 * MountainRidge.Most, Widest = 16 * MountainRidge.Most;
+    /// <summary>How many times larger than drawn the mountains of a brush are: crags of 12 m, mountains of 31 m, giants of 62 m.</summary>
+    public static double SizeOf(MountainBrush? brush) => brush?.Size switch { "crag" => .5, "mount" => 1.3, "giant" => 2.6, _ => 1 };
+    /// <summary>The stroke as wide as the mountain it makes: a thin line still carries a whole ridge.</summary>
+    internal static TerrainStroke Widened(TerrainStroke stroke) => stroke.Mountain is { } brush && Kits.ContainsKey(stroke.Material) ? stroke with { Radius = Math.Max(stroke.Radius, MountainRidge.Half(brush)) } : stroke;
+
     private static readonly Dictionary<string, Dictionary<string, CoverPlant[]>> Kits = Read();
+    /// <summary>The parts of one role of a kit.</summary>
+    internal static CoverPlant[] Parts(string cover, string role) => Kits[cover][role];
     private static Dictionary<string, Dictionary<string, CoverPlant[]>> Read()
     {
         using var stream = typeof(MountainKit).Assembly.GetManifestResourceStream("MountainKit.json")!; using var document = JsonDocument.Parse(stream);
@@ -39,26 +49,28 @@ public static class MountainKit
         new(Core, 1, [.. kit.Where(r => r.Key is not (Scree or "crag")).SelectMany(r => r.Value)]) { Life = Core }, new(Rocks, .7, kit["crag"]) { Life = Rocks }, new(Stones, .55, kit[Scree]) { Life = Stones }
     ];
 
-    private static double Roll(int x, int y, int k) { unchecked { var h = (uint)(x * 374761393 + y * 668265263 + k * 974634777); h = (h ^ (h >> 13)) * 1274126177; h = (h ^ (h >> 16)) * 2246822519; h ^= h >> 13; return h / (uint.MaxValue + 1.0); } }
+    internal static double Roll(int x, int y, int k) { unchecked { var h = (uint)(x * 374761393 + y * 668265263 + k * 974634777); h = (h ^ (h >> 13)) * 1274126177; h = (h ^ (h >> 16)) * 2246822519; h ^= h >> 13; return h / (uint.MaxValue + 1.0); } }
     internal static bool Rocky(string? cover) => cover is not null && cover.StartsWith("mount_", StringComparison.Ordinal);
 
     /// <summary>The parts of one layer whose foot lies in the rectangle. From afar the same mountain stands in fewer, larger parts.</summary>
-    internal static IEnumerable<CoverItem> Grow(CoverField.Region region, string cover, CoverRow row, int layer, double x0, double z0, double x1, double z1)
+    internal static IEnumerable<CoverItem> Grow(CoverField.Region region, string cover, MountainBrush? brush, CoverRow row, int layer, double x0, double z0, double x1, double z1, double radius = 0)
     {
-        var kit = Kits[cover]; double across = row.Spacing, down = across * .66, scale = across / row.Life;
+        // A brush has its own size; from afar it grows larger only as far as its area is wide enough for that.
+        double size = SizeOf(brush), far = row.Spacing / row.Life, scale = brush is null ? far : far <= Math.Max(1, size) ? size : Math.Min(far, Math.Max(size, radius / 26));
+        var kit = Kits[cover]; double across = row.Life * scale, down = across * .66; var lot = (int)(brush?.Seed ?? 0) * 7919; var summits = brush?.Form switch { "ridge" => .62, "massif" => .5, "peaks" => .3, _ => .42 };
         for (var j = (int)Math.Floor(z0 / down) - 1; j * down < z1 + down; j++)
             for (var i = (int)Math.Floor(x0 / across) - 1; i * across < x1 + across; i++)
             {
-                var seed = 900 + layer * 8; if (Roll(i, j, seed) >= row.Density) continue;
+                var seed = 900 + layer * 8 + lot; if (Roll(i, j, seed) >= row.Density) continue;
                 double x = (i + .5 + ((j & 1) == 0 ? -.25 : .25) + (Roll(i, j, seed + 1) - .5) * .4) * across, z = (j + .5 + (Roll(i, j, seed + 2) - .5) * .4) * down;
-                if (x < x0 || x >= x1 || z < z0 || z >= z1 || region.CoverAt(x, z) != cover) continue;
+                if (x < x0 || x >= x1 || z < z0 || z >= z1 || region.MountainAt(x, z, out var stroke) != cover || stroke?.Mountain != brush) continue;
                 var (deep, side) = Depth(region, x, z, scale); var flip = false; string[] roles;
                 if (layer == 2) { if (deep > 1) continue; roles = [Scree]; flip = Roll(i, j, seed + 3) < .5; }
                 else if (layer == 1) { if (deep is not (1 or 2 or 3)) continue; roles = ["crag"]; }
                 else
                 {
                     // Whole chains of summits and calmer ridges between them, not an even row of cones.
-                    var high = TerrainRaster.WorldNoise(x / (90 * scale) + 11.7, z / (70 * scale) + 3.1) > .42; var first = (i + 3 * j & 1) == 0;
+                    var high = TerrainRaster.WorldNoise(x / (90 * scale) + 11.7, z / (70 * scale) + 3.1 + lot) > summits; var first = (i + 3 * j & 1) == 0;
                     switch (deep)
                     {
                         case 5: roles = high == first ? ["peak", "shoulder", "spur", "crag"] : high || first ? ["ridge", "spur", "crag"] : ["shoulder", "spur", "crag"]; break;
@@ -84,7 +96,7 @@ public static class MountainKit
     {
         for (var ring = 0; ring < Rings.Length; ring++)
         {
-            double sx = 0, sz = 0; foreach (var (dx, dz) in Sides) if (!Rocky(region.CoverAt(x + dx * Rings[ring] * scale, z + dz * Rings[ring] * scale))) { sx += dx; sz += dz; }
+            double sx = 0, sz = 0; foreach (var (dx, dz) in Sides) if (region.MountainAt(x + dx * Rings[ring] * scale, z + dz * Rings[ring] * scale, out _) is null) { sx += dx; sz += dz; }
             if (sx != 0 || sz != 0) { var length = Math.Max(1e-9, Math.Sqrt(sx * sx + sz * sz)); return (ring, (sx / length, sz / length)); }
         }
         return (Rings.Length, default);
@@ -103,7 +115,7 @@ public static class MountainKit
         for (var by = 0; by < pixels; by += block)
             for (var bx = 0; bx < pixels; bx += block)
             {
-                string? At(double x, double y) => region.CoverAt(x0 + x * metre, z0 + y * metre);
+                string? At(double x, double y) => region.StoneAt(x0 + x * metre, z0 + y * metre);
                 var middle = At(bx + 4, by + 4); var same = middle == At(bx - 1, by - 1) && middle == At(bx + 9, by - 1) && middle == At(bx - 1, by + 9) && middle == At(bx + 9, by + 9);
                 if (same && (middle is null || !Kits.ContainsKey(middle))) continue;
                 for (var y = by; y < by + block; y++)
@@ -114,7 +126,7 @@ public static class MountainKit
                         {
                             // The stones thin out into the grass unevenly.
                             double ragged = Math.Max(metre, .35), shift = (TerrainRaster.WorldNoise(wx / .55, wz / .55) - .5) * 1.6, slide = (TerrainRaster.WorldNoise(wz / .55 + 7, wx / .55) - .5) * 1.6; part = 0; cover = null;
-                            for (var k = 0; k < 4; k++) if (region.CoverAt(wx + shift + ((k & 1) - .5) * ragged, wz + slide + ((k >> 1) - .5) * ragged) is { } id && Kits.ContainsKey(id)) { part += .25; cover = id; }
+                            for (var k = 0; k < 4; k++) if (region.StoneAt(wx + shift + ((k & 1) - .5) * ragged, wz + slide + ((k >> 1) - .5) * ragged) is { } id && Kits.ContainsKey(id)) { part += .25; cover = id; }
                         }
                         if (cover is null || part <= 0 || wet && region.GroundAt(wx, wz) is var ground && (ground?.Water == true || ground?.Id == "road")) continue;
                         (byte R, byte G, byte B) Take(TerrainTile? from) => from is null ? ((byte)122, (byte)110, (byte)101) : TerrainRaster.Sample(from, wx / tile * from.Size - .5, wz / tile * from.Size - .5, true);
