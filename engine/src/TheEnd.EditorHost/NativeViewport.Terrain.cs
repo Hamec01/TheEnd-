@@ -78,7 +78,22 @@ public sealed partial class NativeViewport
                 foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, new(frame.PixelWidth, rgba), detail); // drawn without a seam already
             }
             catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { }
-        Dispatcher.BeginInvoke(() => { terrainTextures = textures; terrainLook++; terrainDirty = true; renderDirty = true; });
+        // The ledge kit: its strips, decoded once.
+        var ledgeSprites = new List<(string, string, string?, LedgeSprite)>();
+        try
+        {
+            foreach (var (file, biome, part, height, pivot) in LedgeKit.Entries(LedgeKit.Bundled))
+            {
+                using var stream = File.OpenRead(file);
+                var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var rgba = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(rgba, frame.PixelWidth * 4, 0);
+                for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
+                ledgeSprites.Add((biome, part, height, new(frame.PixelWidth, frame.PixelHeight, rgba, pivot)));
+            }
+        }
+        catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException or System.Text.Json.JsonException or KeyNotFoundException) { }
+        var ledgeKit = new LedgeArt(ledgeSprites);
+        Dispatcher.BeginInvoke(() => { terrainTextures = textures; ledgeArt = ledgeKit.Empty ? null : ledgeKit; terrainLook++; terrainDirty = true; renderDirty = true; });
     });
 
     /// <summary>Takes finished pictures, then queues what is missing: first what the author looks at, then the rough whole map.</summary>
@@ -100,6 +115,13 @@ public sealed partial class NativeViewport
         var ground = drawList.Ground is { } groundId ? TerrainMaterials.Find(groundId) : null; var land = groundMap?.Map?.Over(drawList.Width, drawList.Depth);
         var under = (land is null ? drawList.Ground : $"{drawList.Ground}|{drawList.GroundMapUri}|{drawList.Width}|{drawList.Depth}") + (drawList.HeightMapUri is { } high ? "|" + high : "");
         if (coversStale) { coversStale = false; RefreshCovers(land, ground); }
+        // Ledges where the land climbs steeply: made again when the relief or the ground under them changes.
+        if (!ReferenceEquals(ledgesOf.Relief, relief) || !ReferenceEquals(ledgesOf.Covers, covers))
+        {
+            ledgesOf = (relief, covers); var coverNow = covers; var flat = land; var one = ground;
+            ledges = relief is { Flat: false } lay0 ? new(lay0, coverNow is not null ? coverNow.GroundAt : (x, z) => flat?.At(x, z) ?? one, drawList.Width, drawList.Depth) : null;
+        }
+        var walls = ledges is not null && ledgeArt is not null ? ledges : null; var wallArt = ledgeArt;
         var field = covers is { Empty: false } ? covers : null;
         foreach (var square in seen) Bake(square);
         var whole = Squares(terrainWhole, 0, 0, drawList.Width, drawList.Depth);
@@ -133,6 +155,9 @@ public sealed partial class NativeViewport
                     key += TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - more, top - more, meters + more * 2), field.ClearingsKey(left - more, top - more, left + meters + more, top + meters + more), drawList.CoverMapUri);
                 }
                 else if (field is not null) key += drawList!.CoverMapUri; // only the paths are in the ground here
+                // A wall hangs below its edge: a height stroke above the square may put one into it.
+                if (walls is not null && square.Detail >= LedgeRaster.FromDetail)
+                    key += "|ledges" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 4, top - LedgeRaster.Below - 4, meters + LedgeRaster.Below + 8), 0);
                 terrainKeys[square] = want = (key, touching);
             }
             if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
@@ -150,6 +175,7 @@ public sealed partial class NativeViewport
                     var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land, lay);
                     if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => textures.GetValueOrDefault((id, square.Detail)));
                     if (field is not null) CoverTrails.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, textures.GetValueOrDefault(("dirt", square.Detail)));
+                    if (walls is not null && wallArt is not null) LedgeRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, walls, wallArt);
                     if (field is not null && square.Detail <= CoverRaster.Finest)
                         CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));
                     alpha = !TextureBlocks.Opaque(picture); var packed = new List<byte[]> { TextureBlocks.Pack(picture, TerrainRaster.ChunkPixels, alpha) };
@@ -162,6 +188,7 @@ public sealed partial class NativeViewport
     }
 
     private bool coversStale;
+    private LedgeField? ledges; private LedgeArt? ledgeArt; private (Relief? Relief, CoverField? Covers) ledgesOf;
     private (string File, HeightMap? Map)? heightMap; private Relief? relief; private (object? Strokes, HeightMap? Map) reliefOf;
     /// <summary>Keeps the height map in step with the draw list, reading it off the window thread.</summary>
     private void LoadHeight(string? uri)

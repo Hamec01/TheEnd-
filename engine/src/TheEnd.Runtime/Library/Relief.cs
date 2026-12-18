@@ -88,6 +88,10 @@ public sealed class Relief
 {
     /// <summary>How far one stroke of the raise or lower brush moves the ground at its middle, as a share of its radius.</summary>
     public const double Push = .12;
+    /// <summary>How much one stroke of the cliff brush lifts the land inside it: one middle ledge. Two strokes make a high one.</summary>
+    public const double Cliff = 2.5;
+    /// <summary>Metres over which the cliff brush climbs: steep, so a ledge stands there.</summary>
+    public const double CliffEdge = 1;
     /// <summary>Sun from the upper left of the screen, as everything else in the world is lit.</summary>
     private const double LightX = -.7071, LightZ = -.7071;
     private readonly HeightMap? map; private readonly double cellX, cellZ;
@@ -116,6 +120,8 @@ public sealed class Relief
             {
                 "height_raise" => h + stroke.Radius * Push * reach,
                 "height_lower" => h - stroke.Radius * Push * reach,
+                // A step: the land inside the stroke stands one ledge higher, with a sharp edge where a ledge will stand.
+                "height_cliff" => h + Cliff * Edge(stroke, x, z),
                 // The level where the stroke began, before it: a terrace for a house, a road, a field.
                 "height_flat" => h + (At(stroke.Points[0].X, stroke.Points[0].Z, i) - h) * Math.Min(1, reach * 1.6),
                 // The mean of the ground around, without the brushes that smooth: soft, never a sudden pit.
@@ -137,13 +143,23 @@ public sealed class Relief
         for (var i = 0; i < upTo; i++)
         {
             var (stroke, kind, minX, minZ, maxX, maxZ) = brushes[i];
-            if (kind is not ("height_raise" or "height_lower") || x < minX || x > maxX || z < minZ || z > maxZ) continue;
-            h += (kind == "height_raise" ? 1 : -1) * stroke.Radius * Push * Reach(stroke, x, z);
+            if (kind is not ("height_raise" or "height_lower" or "height_cliff") || x < minX || x > maxX || z < minZ || z > maxZ) continue;
+            h += kind == "height_cliff" ? Cliff * Edge(stroke, x, z) : (kind == "height_raise" ? 1 : -1) * stroke.Radius * Push * Reach(stroke, x, z);
         }
         return h;
     }
     /// <summary>1 in the middle of the stroke, softly down to 0 at its edge.</summary>
     private static double Reach(TerrainStroke stroke, double x, double z)
+    {
+        var d = Distance(stroke, x, z) / stroke.Radius; return d >= 1 ? 0 : .5 + .5 * Math.Cos(d * Math.PI);
+    }
+    /// <summary>1 inside the stroke, 0 outside, the change taking <see cref="CliffEdge"/> metres: steep enough for a ledge.</summary>
+    private static double Edge(TerrainStroke stroke, double x, double z)
+    {
+        var t = Math.Clamp((stroke.Radius - Distance(stroke, x, z)) / CliffEdge, 0, 1); return t * t * (3 - 2 * t);
+    }
+    /// <summary>Metres from the path of the stroke.</summary>
+    private static double Distance(TerrainStroke stroke, double x, double z)
     {
         var best = double.MaxValue; var points = stroke.Points;
         for (var p = 0; p < Math.Max(1, points.Count - 1); p++)
@@ -151,7 +167,7 @@ public sealed class Relief
             var from = points[p]; var to = p + 1 < points.Count ? points[p + 1] : from; double dx = to.X - from.X, dz = to.Z - from.Z, length = dx * dx + dz * dz, px = x - from.X, pz = z - from.Z;
             var t = length > 0 ? Math.Clamp((px * dx + pz * dz) / length, 0, 1) : 0; px -= dx * t; pz -= dz * t; best = Math.Min(best, px * px + pz * pz);
         }
-        var d = Math.Sqrt(best) / stroke.Radius; return d >= 1 ? 0 : .5 + .5 * Math.Cos(d * Math.PI);
+        return Math.Sqrt(best);
     }
 
     /// <summary>The height map between its points: a smooth curve through sixteen neighbours, so slopes show no squares.</summary>

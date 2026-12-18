@@ -132,6 +132,9 @@ public sealed partial class GameWorld
     /// <summary>The height of the land: climbing is slower. Flat when the world has no height map and no height strokes.</summary>
     private readonly TheEnd.Runtime.Library.Relief relief;
     public TheEnd.Runtime.Library.Relief Relief => relief;
+    /// <summary>The walls where the land climbs steeply: nobody walks through them, a road makes a way up.</summary>
+    private TheEnd.Runtime.Library.LedgeField? ledges;
+    public TheEnd.Runtime.Library.LedgeField Ledges => ledges!;
 
     public GameWorld(ProjectDocument project, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null, TheEnd.Runtime.Library.HeightMap? heightMap = null)
     {
@@ -176,6 +179,7 @@ public sealed partial class GameWorld
         var spawn = project.Placements.FirstOrDefault(p => p.Kind == "spawn");
         (spawnX, spawnZ) = spawn is null ? (Width / 2, Depth / 2) : (spawn.X, spawn.Z);
         covers = new(project.TerrainStrokes, groundLayer, ground, coverMap?.Over(Width, Depth), CoverField.Clearings(project), Width, Depth);
+        ledges = new(relief, covers.GroundAt, Width, Depth);
         AddActor(new Actor { Id = PlayerId, CharacterId = hero.Id, Team = "player", X = spawnX, Z = spawnZ, HomeX = spawnX, HomeZ = spawnZ, Hp = hero.MaxHp, MaxHp = hero.MaxHp });
         foreach (var (placement, components) in placements.Values)
         {
@@ -772,11 +776,15 @@ public sealed partial class GameWorld
             }
         return false;
     }
+    /// <summary>How close to the edge line of a wall a body may come, metres.</summary>
+    private const double LedgeReach = .3;
     public bool CanStand(string actorId, double x, double z) => Find(actorId) is { } a ? CanStand(a, x, z) : CanStand(x, z);
     private bool CanStand(Actor actor, double x, double z)
     {
         if (x < 0 || z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
         if (IsBlockedTerrain(x, z) && !ZoneOverridesWalkable(x, z)) return false;
+        // A ledge: whoever stands at one already (a save from before it rose) may still step away.
+        if (ledges is { Empty: false } && ledges.Blocks(x, z, LedgeReach) && !ledges.Blocks(actor.X, actor.Z, LedgeReach) && !ZoneOverridesWalkable(x, z)) return false;
         if (actor.ArenaRunId is not null && arena is { } run && Distance(x, z, run.CenterX, run.CenterZ) > run.Radius - ActorRadius) return false;
         // Somebody saved inside a range before it closed may still walk out.
         if (InRock(x, z) && !OpenedByHand(x, z) && !ZoneOverridesWalkable(x, z) && !InRock(actor.X, actor.Z)) return false;

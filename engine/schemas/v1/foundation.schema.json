@@ -269,7 +269,8 @@
             "height_raise",
             "height_lower",
             "height_flat",
-            "height_smooth"
+            "height_smooth",
+            "height_cliff"
           ]
         },
         "radius": {
