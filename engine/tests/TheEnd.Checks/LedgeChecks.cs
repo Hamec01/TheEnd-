@@ -30,13 +30,9 @@ public static class LedgeChecks
         var twice = Field([Stroke("cliff", "height_cliff", 30, (500, 500)), Stroke("cliff2", "height_cliff", 30, (500, 500))]).In(400, 400, 600, 600).Where(l => l.Strength > .5).ToList();
         check(twice.Count > 100 && twice.All(l => l.Drop == 5), "ledges: two strokes of the cliff brush make one high wall, not two middle ones");
 
-        // A long even slope is no staircase: a band of rock every ten metres up, in pieces, the slope between free.
-        var ramp = new LedgeField(new Relief(HeightMap.FromMetres(64, 64, [.. Enumerable.Range(0, 64 * 64).Select(i => i % 64 * 16 * 1.4)]), [], side, side), (_, _) => TerrainMaterials.Find("grass"), side, side);
-        var bands = ramp.In(300, 300, 420, 420).Where(l => (l.Strength + l.StrengthB) / 2 >= LedgeField.Stops).ToList();
-        var rows = bands.Select(l => (l.AX + l.BX) / 2).OrderBy(x => x).Aggregate(new List<double>(), (list, x) => { if (list.Count == 0 || x - list[^1] > 4) list.Add(x); else list[^1] = x; return list; });
-        var cover = bands.Sum(l => Math.Abs(l.BZ - l.AZ)) / (rows.Count * 120.0);
-        var gentler = new LedgeField(new Relief(HeightMap.FromMetres(64, 64, [.. Enumerable.Range(0, 64 * 64).Select(i => i % 64 * 16 * .85)]), [], side, side), (_, _) => TerrainMaterials.Find("grass"), side, side).In(300, 300, 420, 420).Any();
-        check(!gentler && rows.Count is >= 4 and <= 9 && cover is > .1 and < .7 && bands.All(l => l.Drop == 2.5), $"ledges: a slope of one in 1.2 has none; a very steep one a middle band of rock every 25 m up, in pieces ({rows.Count} bands over 120 m, {cover:P0} of their length stands)");
+        // The land of the map alone, however steep, has no walls: only the author's cliff brush makes them.
+        var steepMap = new Relief(HeightMap.FromMetres(64, 64, [.. Enumerable.Range(0, 64 * 64).Select(i => i % 64 * 16 * 1.4 + (i / 64 % 8 < 4 ? 0 : 6))]), [], side, side);
+        check(!new LedgeField(steepMap, (_, _) => TerrainMaterials.Find("grass"), side, side).In(0, 0, side, side).Any(), "ledges: a steep map with sudden steps has no walls of its own, only the cliff brush makes them");
 
         // Which ledge: by the ground under it. A road through the edge leaves a way up.
         check(Field([Stroke("cliff", "height_cliff", 30, (500, 500))], "snow").In(400, 400, 600, 600).All(l => l.Biome == "snow")

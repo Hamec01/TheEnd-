@@ -58,9 +58,8 @@ public static class LedgeKit
 }
 
 /// <summary>
-/// The ledges of the land, found where it climbs steeply. A step (the cliff brush, a sudden break in the slope) gets a wall on every
-/// contour each <see cref="Step"/> metres up, a high one where it climbs five metres. A long even steep slope gets a band of rock
-/// only each <see cref="Band"/> metres up, in pieces and wandering, the slope between climbed slowly. Computed in squares of
+/// The ledges of the land: walls where the author raised a cliff with the cliff brush, never on their own. A step gets a wall on
+/// every contour each <see cref="Step"/> metres up, a high one where it climbs five metres. Computed in squares of
 /// <see cref="Region"/> metres when somebody looks there or walks there, always the same for the same land, so squares join.
 /// </summary>
 public sealed class LedgeField
@@ -70,10 +69,6 @@ public sealed class LedgeField
     public const double MidFrom = .45, MidFull = .65, HighFrom = 1.0, HighFull = 1.25;
     /// <summary>Less than this of a wall does not stop anybody: the slope is climbed there.</summary>
     public const double Stops = .35;
-    /// <summary>On a long even slope: a band of rock each this many metres up, from this slope, whole from this one.</summary>
-    public const double Band = 25, BandFrom = 1.0, BandFull = 1.3;
-    /// <summary>How far the bands of rock wander up and down, metres.</summary>
-    private const double Wiggle = 1.2;
     /// <summary>How far down the slope water still makes it a shore: a steep bank falling to the sea gets no ledges.</summary>
     private const int ShoreReach = 52;
     private readonly Relief relief; private readonly Func<double, double, TerrainMaterial?> groundAt; private readonly double width, depth;
@@ -114,6 +109,8 @@ public sealed class LedgeField
     {
         if (regions.Count > 8192) regions.Clear(); // a long journey: the squares far behind are found again if needed
         double x0 = region.X * Region, z0 = region.Z * Region;
+        // Ledges stand only where the author drew them with the cliff brush; the land of the map alone is shown by light.
+        if (!relief.CliffIn(x0 - 8, z0 - 8, x0 + Region + 8, z0 + Region + 8)) return [];
         // A quick look over the square first: most land climbs gently and has no ledges at all.
         const int Coarse = 8; var steep = false;
         var rough = new double[Coarse + 1, Coarse + 1];
@@ -131,9 +128,6 @@ public sealed class LedgeField
         for (var j = 0; j <= n; j++) for (var i = 0; i <= n; i++) h[i, j] = relief.At(x0 + i * Grid, z0 + j * Grid);
         var biomes = new Dictionary<(int, int), string?>();
         var found = new List<Ledge>();
-        // The same land a little shaken: on a long even slope the bands of rock wander instead of running as ruled lines.
-        var w = new double[n + 1, n + 1];
-        for (var j = 0; j <= n; j++) for (var i = 0; i <= n; i++) w[i, j] = h[i, j] + Wiggle * (TerrainRaster.WorldNoise((x0 + i * Grid) / 7, (z0 + j * Grid) / 7) * 2 - 1);
         for (var j = 0; j < n; j++)
             for (var i = 0; i < n; i++)
             {
@@ -159,19 +153,10 @@ public sealed class LedgeField
                         Add(h, i, j, (k + .5) * Step, drop, strength * stepness, cx, cz, gx, gz, slope);
                     }
                 }
-                else if (slope >= BandFrom)
-                {
-                    // A long very steep slope: a band of rock every twenty-five metres up, in pieces, the slope between them climbed slowly.
-                    double w00 = w[i, j], w10 = w[i + 1, j], w01 = w[i, j + 1], w11 = w[i + 1, j + 1];
-                    if (Pieces(cx, cz) <= 0 && Pieces(cx - Grid, cz - Grid) <= 0 && Pieces(cx + Grid, cz + Grid) <= 0) continue;
-                    var strength = Smooth(BandFrom, BandFull, slope); const double drop = 2.5; // a band is a middle wall: the slope itself is the climb
-                    for (var k = (long)Math.Ceiling(Math.Min(Math.Min(w00, w10), Math.Min(w01, w11)) / Band - .5); (k + .5) * Band <= Math.Max(Math.Max(w00, w10), Math.Max(w01, w11)); k++)
-                        Add(w, i, j, (k + .5) * Band, drop, strength, cx, cz, gx, gz, slope, true);
-                }
             }
         return [.. found];
 
-        void Add(double[,] g, int i, int j, double level, double drop, double strength, double cx, double cz, double gx, double gz, double slope, bool inPieces = false)
+        void Add(double[,] g, int i, int j, double level, double drop, double strength, double cx, double cz, double gx, double gz, double slope)
         {
             if (strength < .05) return;
             // The ground of this very cell: a road two metres wide still opens the wall.
@@ -194,14 +179,10 @@ public sealed class LedgeField
             Edge(g[i, j], g[i, j + 1], ax, az, ax, az + Grid, level, cross, ref count);
             for (var p = 0; p + 1 < count; p += 2)
             {
-                // In pieces: how much stands is read at each end, so a band grows and sinks smoothly, the same in the next cell.
-                double sa = inPieces ? strength * Pieces(cross[p].X, cross[p].Z) : strength, sb = inPieces ? strength * Pieces(cross[p + 1].X, cross[p + 1].Z) : strength;
-                if (Math.Max(sa, sb) >= .05) found.Add(new(cross[p].X, cross[p].Z, cross[p + 1].X, cross[p + 1].Z, drop, sa, sb, -gx / slope, -gz / slope, biome));
+                found.Add(new(cross[p].X, cross[p].Z, cross[p + 1].X, cross[p + 1].Z, drop, strength, strength, -gx / slope, -gz / slope, biome));
             }
         }
     }
-    /// <summary>Where a band of rock stands and where the slope is open: long pieces and gaps, the same everywhere for the same place.</summary>
-    private static double Pieces(double x, double z) => Smooth(.56, .68, TerrainRaster.WorldNoise(x / 23 + 31, z / 23 - 17));
     private static void Edge(double a, double b, double ax, double az, double bx, double bz, double level, Span<(double X, double Z)> cross, ref int count)
     {
         if ((a < level) == (b < level) || count >= cross.Length) return;
