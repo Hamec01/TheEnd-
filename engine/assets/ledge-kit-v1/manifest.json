@@ -1,0 +1,6560 @@
+{
+  "schemaVersion": 1,
+  "id": "ledge-kit-v1",
+  "name": "THE END · Составные уступы",
+  "pixelsPerMetre": 48,
+  "palettes": {
+    "earth": {
+      "light": [
+        "#d5ae59",
+        "#b98b53",
+        "#c4ad20",
+        "#8d9b21"
+      ],
+      "middle": [
+        "#9d6330",
+        "#744932",
+        "#83802a",
+        "#746b55"
+      ],
+      "shadow": [
+        "#3e4e15",
+        "#503016",
+        "#291a0d",
+        "#303735"
+      ]
+    },
+    "stone": {
+      "light": [
+        "#f2e4d0",
+        "#e2ceb4",
+        "#c8a374",
+        "#b59d84"
+      ],
+      "middle": [
+        "#967e68",
+        "#886f5b",
+        "#776150",
+        "#7c774d"
+      ],
+      "shadow": [
+        "#5c483b",
+        "#45352a",
+        "#2b2019",
+        "#150f0c"
+      ]
+    },
+    "snow": {
+      "light": [
+        "#eeeef4",
+        "#d7e3ef",
+        "#bbccdd",
+        "#c2c3ca"
+      ],
+      "middle": [
+        "#94aec4",
+        "#737f91",
+        "#717578",
+        "#65605d"
+      ],
+      "shadow": [
+        "#4c5868",
+        "#464049",
+        "#353d50",
+        "#272b32"
+      ]
+    },
+    "sandstone": {
+      "light": [
+        "#f7cb6e",
+        "#edb450",
+        "#e2a142",
+        "#f1be62"
+      ],
+      "middle": [
+        "#cf8a38",
+        "#bc7432",
+        "#a9632c",
+        "#b88244"
+      ],
+      "shadow": [
+        "#824924",
+        "#693c21",
+        "#4f2f1c",
+        "#362115"
+      ]
+    },
+    "bank": {
+      "light": [
+        "#a8a16c",
+        "#819059",
+        "#a08057",
+        "#78836b"
+      ],
+      "middle": [
+        "#5e6f3a",
+        "#6d5537",
+        "#66564b",
+        "#4d5b35"
+      ],
+      "shadow": [
+        "#464128",
+        "#392c21",
+        "#263921",
+        "#252720"
+      ]
+    },
+    "clay": {
+      "light": [
+        "#e6be60",
+        "#d69e54",
+        "#cfa862",
+        "#c28d4f"
+      ],
+      "middle": [
+        "#b4733b",
+        "#a46438",
+        "#945331",
+        "#a27e3d"
+      ],
+      "shadow": [
+        "#744426",
+        "#5e3622",
+        "#482a1c",
+        "#301d14"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "ledge_kit_v1_earth_face_low_1",
+      "name": "earth face low 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "9971606719c1358a720606f82f34cec391a475bf2dbee11f2026d2fef5a0c868",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_low_2",
+      "name": "earth face low 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "ddab06bd7b02a766724429437793e2daccd234722d504b5e21c74b04d3a46d5d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_low_3",
+      "name": "earth face low 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "c7c1dfc9bc81508759589eb4cbb9721be1fbe45b4f96d90862ea9fc07a393ae7",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_mid_1",
+      "name": "earth face mid 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "a513e0c0dc01e9eb7daca2d790e39baed5188c0499dd9ce2c942ab3e7c9b4169",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_mid_2",
+      "name": "earth face mid 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "aaab1435985bf01ab997d37729e0f0aa528f14e5c5e5002250fb4bce36e38326",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_mid_3",
+      "name": "earth face mid 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "d3f592fbbb006997b0f9ffefd0ed0021d91397e0c2e5349c5c96fcc5cc92559a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_high_1",
+      "name": "earth face high 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "d5cfaab3a00c06efb966f3c0592ca4031097a058f37a5dd0613789b38c084044",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_high_2",
+      "name": "earth face high 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "e8b40838a4adefbd54d0d4dd9df91aeec9438764f60604ab6b4fc937b9ce869b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_earth_face_high_3",
+      "name": "earth face high 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "33e5392efb59933a413b93cda37a6f918cad81d829d56cd419163859514579b5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_earth_lip_1",
+      "name": "earth lip 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "4ff0c5b8a9815426e60376c37d732bd5a4e33e22e11722e0d14887978f99beb0",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_earth_lip_2",
+      "name": "earth lip 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "cfe68e2cddc9954bb065c3d625221b4c318f401872c471c9ca15efd873d24766",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_earth_lip_3",
+      "name": "earth lip 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "d6b65b92cb3c596bc5509d07ffaada7d14279b7bc81eadcb9129ce4745bef4bc",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_earth_foot_1",
+      "name": "earth foot 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "02264ffcb4916035f09c25678e5e33f48a3d446a1f32d4e91d8536935045bc43",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_earth_foot_2",
+      "name": "earth foot 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "a1e9f0e6ebf6bcfed00a58cc0fb5eefe6f2282696b1636ec29014030358b35e4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_earth_foot_3",
+      "name": "earth foot 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "0612d4f3c49a6342276fa7ea10e45a361e5c50595d6a060495103676f944d951",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_left_low_1",
+      "name": "earth end left low 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_left_low_1.png",
+      "imageWidth": 197,
+      "imageHeight": 95,
+      "sourceRect": [
+        4,
+        4,
+        189,
+        87
+      ],
+      "pivot": [
+        188,
+        12
+      ],
+      "composerHeight": 197.917,
+      "worldWidth": 4.104167,
+      "worldHeight": 1.979167,
+      "pixelsPerMetre": 48,
+      "sha256": "2969f1ca14b1ee993aa52192e04f7bae16bf33f810d7d3955500e8277e89db8b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.7789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_left_low_2",
+      "name": "earth end left low 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_left_low_2.png",
+      "imageWidth": 199,
+      "imageHeight": 95,
+      "sourceRect": [
+        4,
+        4,
+        191,
+        87
+      ],
+      "pivot": [
+        190,
+        12
+      ],
+      "composerHeight": 197.917,
+      "worldWidth": 4.145833,
+      "worldHeight": 1.979167,
+      "pixelsPerMetre": 48,
+      "sha256": "6e07aee897521c02901311ea0d7be4f2bfb7e77619b4c11ea0956c321beab92a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.7789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_right_low_1",
+      "name": "earth end right low 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_right_low_1.png",
+      "imageWidth": 193,
+      "imageHeight": 95,
+      "sourceRect": [
+        4,
+        4,
+        185,
+        87
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 197.917,
+      "worldWidth": 4.020833,
+      "worldHeight": 1.979167,
+      "pixelsPerMetre": 48,
+      "sha256": "1a0e93e51d7f7a5c5ca8357dd68b4095a32b4cf9b26dc8867c435b62228500ad",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.7789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_right_low_2",
+      "name": "earth end right low 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_right_low_2.png",
+      "imageWidth": 194,
+      "imageHeight": 95,
+      "sourceRect": [
+        4,
+        4,
+        186,
+        87
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 197.917,
+      "worldWidth": 4.041667,
+      "worldHeight": 1.979167,
+      "pixelsPerMetre": 48,
+      "sha256": "659db9dda108ee267a228cce3e58b826a4bb071bbb021934f8e88c94517e21f4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.7789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_left_mid_1",
+      "name": "earth end left mid 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_left_mid_1.png",
+      "imageWidth": 250,
+      "imageHeight": 157,
+      "sourceRect": [
+        4,
+        4,
+        242,
+        149
+      ],
+      "pivot": [
+        241,
+        12
+      ],
+      "composerHeight": 327.083,
+      "worldWidth": 5.208333,
+      "worldHeight": 3.270833,
+      "pixelsPerMetre": 48,
+      "sha256": "1985497f02de7b9a96d057b54c8794701e3c23d4bb367f2a7593fc6c93a26f9d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.8662420382165605
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_left_mid_2",
+      "name": "earth end left mid 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_left_mid_2.png",
+      "imageWidth": 244,
+      "imageHeight": 157,
+      "sourceRect": [
+        4,
+        4,
+        236,
+        149
+      ],
+      "pivot": [
+        235,
+        12
+      ],
+      "composerHeight": 327.083,
+      "worldWidth": 5.083333,
+      "worldHeight": 3.270833,
+      "pixelsPerMetre": 48,
+      "sha256": "c239b0bb8fdc3141c8b1fb0725c50551aa0d8ec67af0b6de2bca8452172cede9",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.8662420382165605
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_right_mid_1",
+      "name": "earth end right mid 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_right_mid_1.png",
+      "imageWidth": 246,
+      "imageHeight": 157,
+      "sourceRect": [
+        4,
+        4,
+        238,
+        149
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 327.083,
+      "worldWidth": 5.125,
+      "worldHeight": 3.270833,
+      "pixelsPerMetre": 48,
+      "sha256": "0321610d924a350cf563bdc913dd3e8b8fa30337ce94abb13e992efb68ef1f6a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.8662420382165605
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_right_mid_2",
+      "name": "earth end right mid 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_right_mid_2.png",
+      "imageWidth": 244,
+      "imageHeight": 157,
+      "sourceRect": [
+        4,
+        4,
+        236,
+        149
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 327.083,
+      "worldWidth": 5.083333,
+      "worldHeight": 3.270833,
+      "pixelsPerMetre": 48,
+      "sha256": "e14a50269dbfbf2b3b5c4c603dff3916b965bbfbd315cf4f91cc5af89185de6e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.8662420382165605
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_left_high_1",
+      "name": "earth end left high 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_left_high_1.png",
+      "imageWidth": 378,
+      "imageHeight": 277,
+      "sourceRect": [
+        4,
+        4,
+        370,
+        269
+      ],
+      "pivot": [
+        369,
+        12
+      ],
+      "composerHeight": 577.083,
+      "worldWidth": 7.875,
+      "worldHeight": 5.770833,
+      "pixelsPerMetre": 48,
+      "sha256": "2198fc5bfb710f57a51e9a6eab95f3d2096b18ca6db38b6e17c45e41374d263c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.924187725631769
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_left_high_2",
+      "name": "earth end left high 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_left_high_2.png",
+      "imageWidth": 379,
+      "imageHeight": 277,
+      "sourceRect": [
+        4,
+        4,
+        371,
+        269
+      ],
+      "pivot": [
+        370,
+        12
+      ],
+      "composerHeight": 577.083,
+      "worldWidth": 7.895833,
+      "worldHeight": 5.770833,
+      "pixelsPerMetre": 48,
+      "sha256": "0a3a9ed337c1b0034042420b86dee141d4c83ef015550ca5e99806b8f5f26d15",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.924187725631769
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_right_high_1",
+      "name": "earth end right high 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_right_high_1.png",
+      "imageWidth": 352,
+      "imageHeight": 277,
+      "sourceRect": [
+        4,
+        4,
+        344,
+        269
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 577.083,
+      "worldWidth": 7.333333,
+      "worldHeight": 5.770833,
+      "pixelsPerMetre": 48,
+      "sha256": "251442f89b9a9c6776988b3c9325d81fe7f5b24d24878c991df76f0c1b8f67f5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.924187725631769
+    },
+    {
+      "id": "ledge_kit_v1_earth_end_right_high_2",
+      "name": "earth end right high 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_end_right_high_2.png",
+      "imageWidth": 369,
+      "imageHeight": 277,
+      "sourceRect": [
+        4,
+        4,
+        361,
+        269
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 577.083,
+      "worldWidth": 7.6875,
+      "worldHeight": 5.770833,
+      "pixelsPerMetre": 48,
+      "sha256": "96f022b142fa416b3377545442bc40840463fb12395afcd5253524ca733cf7b8",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.924187725631769
+    },
+    {
+      "id": "ledge_kit_v1_earth_outcrop_1",
+      "name": "earth outcrop 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_outcrop_1.png",
+      "imageWidth": 160,
+      "imageHeight": 61,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        53
+      ],
+      "pivot": [
+        76.0,
+        51.0
+      ],
+      "composerHeight": 127.083,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.270833,
+      "pixelsPerMetre": 48,
+      "sha256": "6f47c2d3801890f4ea926cbe9267dd78950dde791186f2c032d309b3def945e8",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9016393442622951
+    },
+    {
+      "id": "ledge_kit_v1_earth_outcrop_2",
+      "name": "earth outcrop 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_outcrop_2.png",
+      "imageWidth": 160,
+      "imageHeight": 77,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        69
+      ],
+      "pivot": [
+        76.0,
+        67.0
+      ],
+      "composerHeight": 160.417,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.604167,
+      "pixelsPerMetre": 48,
+      "sha256": "d837b1a7bc94c268e98ac46465c8cd3f5ff15305414b9e9b5c3132fc03418546",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.922077922077922
+    },
+    {
+      "id": "ledge_kit_v1_earth_outcrop_3",
+      "name": "earth outcrop 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_outcrop_3.png",
+      "imageWidth": 160,
+      "imageHeight": 77,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        69
+      ],
+      "pivot": [
+        76.0,
+        67.0
+      ],
+      "composerHeight": 160.417,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.604167,
+      "pixelsPerMetre": 48,
+      "sha256": "190b721a4cda9915c0056c9817d20923a1e4194106c6690afe14149787dc845a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.922077922077922
+    },
+    {
+      "id": "ledge_kit_v1_earth_outcrop_4",
+      "name": "earth outcrop 4",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_outcrop_4.png",
+      "imageWidth": 160,
+      "imageHeight": 77,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        69
+      ],
+      "pivot": [
+        76.0,
+        67.0
+      ],
+      "composerHeight": 160.417,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.604167,
+      "pixelsPerMetre": 48,
+      "sha256": "565fafdb16c86018498610ce630ca7ea297025b8f36206965e8d2ca7e934951a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.922077922077922
+    },
+    {
+      "id": "ledge_kit_v1_earth_hang_1",
+      "name": "earth hang 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_hang_1.png",
+      "imageWidth": 132,
+      "imageHeight": 75,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        67
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 156.25,
+      "worldWidth": 2.75,
+      "worldHeight": 1.5625,
+      "pixelsPerMetre": 48,
+      "sha256": "a600ccf75274ddf2237131b3df6eabc2c8c737b3c92ffd23b7e48f11f981749b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.05333333333333334
+    },
+    {
+      "id": "ledge_kit_v1_earth_hang_2",
+      "name": "earth hang 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_hang_2.png",
+      "imageWidth": 132,
+      "imageHeight": 64,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        56
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 133.333,
+      "worldWidth": 2.75,
+      "worldHeight": 1.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "c6e06b9d28a20a5a292678c4db6fbd2973eecf4bf949662fe1d0cda7e78ee1cf",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.0625
+    },
+    {
+      "id": "ledge_kit_v1_earth_hang_3",
+      "name": "earth hang 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_hang_3.png",
+      "imageWidth": 130,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        122,
+        104
+      ],
+      "pivot": [
+        61.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.708333,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "13edb23a44cc8e34a5ae7b07d6d3487ff1a82f4c64164176d097ef31e9056b89",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_earth_boulder_1",
+      "name": "earth boulder 1",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_boulder_1.png",
+      "imageWidth": 112,
+      "imageHeight": 89,
+      "sourceRect": [
+        4,
+        4,
+        104,
+        81
+      ],
+      "pivot": [
+        52.0,
+        79.0
+      ],
+      "composerHeight": 185.417,
+      "worldWidth": 2.333333,
+      "worldHeight": 1.854167,
+      "pixelsPerMetre": 48,
+      "sha256": "f37597c9eb4a0872bf9821203b9ef9e0b2a917ef5647c1af4ff959a34a505954",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9325842696629213
+    },
+    {
+      "id": "ledge_kit_v1_earth_boulder_2",
+      "name": "earth boulder 2",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_boulder_2.png",
+      "imageWidth": 119,
+      "imageHeight": 72,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        64
+      ],
+      "pivot": [
+        55.5,
+        62.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "1d5f841a9835fba5545c5f49932a60a1a21f523ceefb721850e08a17c64b8bd9",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9166666666666666
+    },
+    {
+      "id": "ledge_kit_v1_earth_boulder_3",
+      "name": "earth boulder 3",
+      "group": "ledges",
+      "biome": "earth",
+      "file": "earth_boulder_3.png",
+      "imageWidth": 119,
+      "imageHeight": 73,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        65
+      ],
+      "pivot": [
+        55.5,
+        63.0
+      ],
+      "composerHeight": 152.083,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.520833,
+      "pixelsPerMetre": 48,
+      "sha256": "c2a97f93d3219d97edb68ba3d750b22bf3d8ecb91d5e8d26cc32e07d34bcf949",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9178082191780822
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_low_1",
+      "name": "stone face low 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "8673328aa3272948f7e0601329bd7abab09796d4bc0c5f4f0990d99586b313fe",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_low_2",
+      "name": "stone face low 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "da2e8e5ca78b2ec2e2b74db0749e589df9fd4d3bb91caece1e52907729e859f4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_low_3",
+      "name": "stone face low 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "af0e71f9def8c60add16f703f4f93d89dbff400a28e4254a23e7e68f1f501de1",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_mid_1",
+      "name": "stone face mid 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "16573cb7becb5f63e6f6d4fcabdc23272d82eb5ea9277316690794b534dfbf51",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_mid_2",
+      "name": "stone face mid 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "5aff8a18d0b5659850950bf40ddafea616a75b31a2146293d8e8ff9c917bb72b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_mid_3",
+      "name": "stone face mid 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "61ec8e3819950e1dfc086149cffffd2b88390b059a4abfeb74ae8ce25db83de0",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_high_1",
+      "name": "stone face high 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "6b3db9adafdb453a9b4beb6fa7235ebea8b6c53a284c5a50126390793787c721",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_high_2",
+      "name": "stone face high 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "e9a7a83fcc3190b9f1878938052654d828e7f42024a042ba7028318d97deb607",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_stone_face_high_3",
+      "name": "stone face high 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "be6b74cfac4f6b3e29bf406012bb2f6ea442313197b4afe7222a360fbe20f189",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_stone_lip_1",
+      "name": "stone lip 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "992080d274007475a5ae718e22681bdcaa56fb69de09d4db6e50bdea73f2011f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_stone_lip_2",
+      "name": "stone lip 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "068e4ebbc53e1dd17210b4222c914b3cfb58a2e0ca437e2961db713c8fcca3d5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_stone_lip_3",
+      "name": "stone lip 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "f524ee16a9bedfbf4641e4cb8926e29cb9c7a8f810d6114c06e7fdfbe2fdda8d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_stone_foot_1",
+      "name": "stone foot 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "9fa0f1ecca08ee522edd4b0b2dc2535fecbfc1c9b0a860428d288b204dcf8690",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_stone_foot_2",
+      "name": "stone foot 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "27e9eb3e8bc458176cb2ff11482bcf1733f0d1a2b70937e1b07cb0703e1aa0a3",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_stone_foot_3",
+      "name": "stone foot 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "5d09ff50fcfffb7a14c6cc9722bdece6353b339c30f892bc8e40253353d41836",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_left_low_1",
+      "name": "stone end left low 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_left_low_1.png",
+      "imageWidth": 212,
+      "imageHeight": 84,
+      "sourceRect": [
+        4,
+        4,
+        204,
+        76
+      ],
+      "pivot": [
+        203,
+        12
+      ],
+      "composerHeight": 175.0,
+      "worldWidth": 4.416667,
+      "worldHeight": 1.75,
+      "pixelsPerMetre": 48,
+      "sha256": "b7bd19e399da1eb19f9b0bbd903d21295810496a388ca6ac95ac93bf90ae106a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.8809523809523809
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_left_low_2",
+      "name": "stone end left low 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_left_low_2.png",
+      "imageWidth": 200,
+      "imageHeight": 85,
+      "sourceRect": [
+        4,
+        4,
+        192,
+        77
+      ],
+      "pivot": [
+        191,
+        12
+      ],
+      "composerHeight": 177.083,
+      "worldWidth": 4.166667,
+      "worldHeight": 1.770833,
+      "pixelsPerMetre": 48,
+      "sha256": "ef6620f3aaedfd23489d14db14f2cdafc229b2e2d4e4d8c759087c1bcbc1c0f7",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.8705882352941177
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_right_low_1",
+      "name": "stone end right low 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_right_low_1.png",
+      "imageWidth": 199,
+      "imageHeight": 84,
+      "sourceRect": [
+        4,
+        4,
+        191,
+        76
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 175.0,
+      "worldWidth": 4.145833,
+      "worldHeight": 1.75,
+      "pixelsPerMetre": 48,
+      "sha256": "3720e5d4339c62365734ae448440ec510c261deac3e291e62fae7789d6c7653b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.8809523809523809
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_right_low_2",
+      "name": "stone end right low 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_right_low_2.png",
+      "imageWidth": 200,
+      "imageHeight": 85,
+      "sourceRect": [
+        4,
+        4,
+        192,
+        77
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 177.083,
+      "worldWidth": 4.166667,
+      "worldHeight": 1.770833,
+      "pixelsPerMetre": 48,
+      "sha256": "771cc32af866ff3dec7ece0eb593500a9d1549cba836478bec919d9d79f47ad1",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 16,
+      "foot": 0.8705882352941177
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_left_mid_1",
+      "name": "stone end left mid 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_left_mid_1.png",
+      "imageWidth": 250,
+      "imageHeight": 146,
+      "sourceRect": [
+        4,
+        4,
+        242,
+        138
+      ],
+      "pivot": [
+        241,
+        12
+      ],
+      "composerHeight": 304.167,
+      "worldWidth": 5.208333,
+      "worldHeight": 3.041667,
+      "pixelsPerMetre": 48,
+      "sha256": "82ef6a047bb2b3c46b7bb7ef52eae0c1b18148830bbdea33b370e49b59adcf47",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.9315068493150684
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_left_mid_2",
+      "name": "stone end left mid 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_left_mid_2.png",
+      "imageWidth": 242,
+      "imageHeight": 147,
+      "sourceRect": [
+        4,
+        4,
+        234,
+        139
+      ],
+      "pivot": [
+        233,
+        12
+      ],
+      "composerHeight": 306.25,
+      "worldWidth": 5.041667,
+      "worldHeight": 3.0625,
+      "pixelsPerMetre": 48,
+      "sha256": "4422a38b1e4e21b24c6600726fa0e25709a5023356d8fe189cc11c4d7d12401a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.9251700680272109
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_right_mid_1",
+      "name": "stone end right mid 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_right_mid_1.png",
+      "imageWidth": 252,
+      "imageHeight": 146,
+      "sourceRect": [
+        4,
+        4,
+        244,
+        138
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 304.167,
+      "worldWidth": 5.25,
+      "worldHeight": 3.041667,
+      "pixelsPerMetre": 48,
+      "sha256": "cf50bf81dc9af0278c80938ed025326d3b41188d9b7a967b9b601493ec938d5d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.9315068493150684
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_right_mid_2",
+      "name": "stone end right mid 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_right_mid_2.png",
+      "imageWidth": 244,
+      "imageHeight": 147,
+      "sourceRect": [
+        4,
+        4,
+        236,
+        139
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 306.25,
+      "worldWidth": 5.083333,
+      "worldHeight": 3.0625,
+      "pixelsPerMetre": 48,
+      "sha256": "eba33ccfed258a03773edcba629c2c333574eb3b77efa42b2e4136ce10eeceac",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 16,
+      "foot": 0.9251700680272109
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_left_high_1",
+      "name": "stone end left high 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_left_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 265,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        257
+      ],
+      "pivot": [
+        375,
+        12
+      ],
+      "composerHeight": 552.083,
+      "worldWidth": 8.0,
+      "worldHeight": 5.520833,
+      "pixelsPerMetre": 48,
+      "sha256": "be17f69ca1adc7dab6b5a8a27e3aafcc72fd62e1767c3482669555a34329b38e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.9660377358490566
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_left_high_2",
+      "name": "stone end left high 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_left_high_2.png",
+      "imageWidth": 384,
+      "imageHeight": 266,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        258
+      ],
+      "pivot": [
+        375,
+        12
+      ],
+      "composerHeight": 554.167,
+      "worldWidth": 8.0,
+      "worldHeight": 5.541667,
+      "pixelsPerMetre": 48,
+      "sha256": "8a7504cab01e607440db98a4678f8e8fe57602e856d39f5b11079ddb4f404f36",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.9624060150375939
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_right_high_1",
+      "name": "stone end right high 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_right_high_1.png",
+      "imageWidth": 370,
+      "imageHeight": 267,
+      "sourceRect": [
+        4,
+        4,
+        362,
+        259
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 556.25,
+      "worldWidth": 7.708333,
+      "worldHeight": 5.5625,
+      "pixelsPerMetre": 48,
+      "sha256": "c821ac7c6ba7d71ff537a97b55ebdf83c979e5c9c2dbe46cb2528e705768c01a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.9588014981273408
+    },
+    {
+      "id": "ledge_kit_v1_stone_end_right_high_2",
+      "name": "stone end right high 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_end_right_high_2.png",
+      "imageWidth": 384,
+      "imageHeight": 265,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        257
+      ],
+      "pivot": [
+        0,
+        12
+      ],
+      "composerHeight": 552.083,
+      "worldWidth": 8.0,
+      "worldHeight": 5.520833,
+      "pixelsPerMetre": 48,
+      "sha256": "43fc0c4ddf9c4c0b8d5f077bf60a8e23ed10c50ee1dc7e7bc9a28216c9da4a6a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 16,
+      "foot": 0.9660377358490566
+    },
+    {
+      "id": "ledge_kit_v1_stone_outcrop_1",
+      "name": "stone outcrop 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_outcrop_1.png",
+      "imageWidth": 160,
+      "imageHeight": 57,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        49
+      ],
+      "pivot": [
+        76.0,
+        47.0
+      ],
+      "composerHeight": 118.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.1875,
+      "pixelsPerMetre": 48,
+      "sha256": "19e638cda892c27fa8e0c060c12c5dd34477ea07e025fe70e308c02fa467d159",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8947368421052632
+    },
+    {
+      "id": "ledge_kit_v1_stone_outcrop_2",
+      "name": "stone outcrop 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_outcrop_2.png",
+      "imageWidth": 160,
+      "imageHeight": 68,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        60
+      ],
+      "pivot": [
+        76.0,
+        58.0
+      ],
+      "composerHeight": 141.667,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.416667,
+      "pixelsPerMetre": 48,
+      "sha256": "631fd63fb54289dd980095d0a9e5bb930fcb41d28e0efabd38d811ca1eb2612b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9117647058823529
+    },
+    {
+      "id": "ledge_kit_v1_stone_outcrop_3",
+      "name": "stone outcrop 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_outcrop_3.png",
+      "imageWidth": 160,
+      "imageHeight": 69,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        61
+      ],
+      "pivot": [
+        76.0,
+        58.99999999999999
+      ],
+      "composerHeight": 143.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.4375,
+      "pixelsPerMetre": 48,
+      "sha256": "997cab16a0cbe4dec54a599a42af138d24b5e163fec1a0b66577feba477e9caf",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9130434782608695
+    },
+    {
+      "id": "ledge_kit_v1_stone_outcrop_4",
+      "name": "stone outcrop 4",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_outcrop_4.png",
+      "imageWidth": 160,
+      "imageHeight": 69,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        61
+      ],
+      "pivot": [
+        76.0,
+        58.99999999999999
+      ],
+      "composerHeight": 143.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.4375,
+      "pixelsPerMetre": 48,
+      "sha256": "105aa144b1205160e077e8e5933578634cd8d0d3b190265371a6e5bbd2a0ccdf",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9130434782608695
+    },
+    {
+      "id": "ledge_kit_v1_stone_hang_1",
+      "name": "stone hang 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_hang_1.png",
+      "imageWidth": 132,
+      "imageHeight": 58,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        50
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 120.833,
+      "worldWidth": 2.75,
+      "worldHeight": 1.208333,
+      "pixelsPerMetre": 48,
+      "sha256": "ee995c0cd6ce0983f436a1707468f44f80f4afad83169220bd96d51092ba0ca2",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.06896551724137931
+    },
+    {
+      "id": "ledge_kit_v1_stone_hang_2",
+      "name": "stone hang 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_hang_2.png",
+      "imageWidth": 132,
+      "imageHeight": 34,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        26
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 70.833,
+      "worldWidth": 2.75,
+      "worldHeight": 0.708333,
+      "pixelsPerMetre": 48,
+      "sha256": "92a6cc193ebb88926bb843bc5fe89995f7e948cf584d5039e8b5d66172430810",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.11764705882352941
+    },
+    {
+      "id": "ledge_kit_v1_stone_hang_3",
+      "name": "stone hang 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_hang_3.png",
+      "imageWidth": 132,
+      "imageHeight": 87,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        79
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 181.25,
+      "worldWidth": 2.75,
+      "worldHeight": 1.8125,
+      "pixelsPerMetre": 48,
+      "sha256": "d360a4378aaf01171100154fc086b1951d3606312437d0703148e95d8d3bba27",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.04597701149425287
+    },
+    {
+      "id": "ledge_kit_v1_stone_boulder_1",
+      "name": "stone boulder 1",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_boulder_1.png",
+      "imageWidth": 119,
+      "imageHeight": 63,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        55
+      ],
+      "pivot": [
+        55.5,
+        53.0
+      ],
+      "composerHeight": 131.25,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.3125,
+      "pixelsPerMetre": 48,
+      "sha256": "f63098e4a32773765eb210ef4a345adbfa1bbea93d409aa9bef67c6a80b1ba8c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9047619047619048
+    },
+    {
+      "id": "ledge_kit_v1_stone_boulder_2",
+      "name": "stone boulder 2",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_boulder_2.png",
+      "imageWidth": 119,
+      "imageHeight": 61,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        53
+      ],
+      "pivot": [
+        55.5,
+        51.0
+      ],
+      "composerHeight": 127.083,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.270833,
+      "pixelsPerMetre": 48,
+      "sha256": "8bbaefdf6624594b0f3568f4a976890e9d995569cd3ba4c42ee4171e8b9e914b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9016393442622951
+    },
+    {
+      "id": "ledge_kit_v1_stone_boulder_3",
+      "name": "stone boulder 3",
+      "group": "ledges",
+      "biome": "stone",
+      "file": "stone_boulder_3.png",
+      "imageWidth": 119,
+      "imageHeight": 49,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        41
+      ],
+      "pivot": [
+        55.5,
+        39.0
+      ],
+      "composerHeight": 102.083,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.020833,
+      "pixelsPerMetre": 48,
+      "sha256": "07792875f00bc345e0ba0792590b3c4b58ab794c9890b0b88aa491dbbffe6344",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.8775510204081632
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_low_1",
+      "name": "snow face low 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "7ecea7c4bf6c4d235035e4b07ef7f3922c936a6547d38b01fdff7065196f60b6",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_low_2",
+      "name": "snow face low 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "99bc0a004b9e65141a04f6c64d347cd0626306444d1e317c74abcc1b27dfc237",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_low_3",
+      "name": "snow face low 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "4fe2719f125b8f463f1f6344cea3fd503866b0c801142f7c1b5134e12eda3e53",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_mid_1",
+      "name": "snow face mid 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "205ea993cb9428ea21408b866ca5ac91ed97caa5c7aa37f21b70a00f126aad8f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_mid_2",
+      "name": "snow face mid 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "d5bab44d8ee2ecc3578f5bf56218f0905f5050a080af16ccbef868a0019a8c26",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_mid_3",
+      "name": "snow face mid 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "21ffe9179c0789e14589aa30ae14fd06bdaad43935aed17ccac24080cab8fcfd",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_high_1",
+      "name": "snow face high 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "c20f32072e7e64bc9b1a9fa08ab76fedf841b3311df20e41a778dc152de21cf4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_high_2",
+      "name": "snow face high 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "57916169d90258fe3d87a4b2483ae529b5cb60dea94dd4de06a7fddfcbdadc63",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_snow_face_high_3",
+      "name": "snow face high 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "189ef57f6b58d788aa24cad0d0288779008937d411ae9c533cca954f26e2234d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_snow_lip_1",
+      "name": "snow lip 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "2173b0f7cf0c41cc17e7664a3086de10c9f863c775eb51c6ab4d9db206cb0315",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_snow_lip_2",
+      "name": "snow lip 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "876e83edb2f0ea963af295a9c9a24457921f10d6616bc3fb85e998458373f4ea",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_snow_lip_3",
+      "name": "snow lip 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "e2b301bd9d249cd267fd4625f7c7e447d5426d80e1a83f02888c2b60e308ff7a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_snow_foot_1",
+      "name": "snow foot 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "c26653fc45c73b4248a89fa769dd3a372731acd284d6a2e0ef99961ccc6d2561",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_snow_foot_2",
+      "name": "snow foot 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "6e361ddc4df9df735da0bba77362d97d62b7063970bdd8877b68e10ed763de30",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_snow_foot_3",
+      "name": "snow foot 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "2c554e8e42d0066a18e5b6fb043dece07579e5dc97b4bd97c2cc0877ba34b736",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_left_low_1",
+      "name": "snow end left low 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_left_low_1.png",
+      "imageWidth": 198,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        190,
+        120
+      ],
+      "pivot": [
+        189,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.125,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "2c8836313d32e8dfb334cd76a903e19533d379c58610f54c09d9ad174d7b96a9",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_left_low_2",
+      "name": "snow end left low 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_left_low_2.png",
+      "imageWidth": 198,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        190,
+        120
+      ],
+      "pivot": [
+        189,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.125,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "7d20390a5d0e941fb635d3229c7d1f3ed34226f6163f4bdf13384b8c992dd993",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_right_low_1",
+      "name": "snow end right low 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_right_low_1.png",
+      "imageWidth": 194,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        186,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.041667,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "98018acf0c3d0be3338465487b518d576464fdc687ec5b10d35e109c9738f2ff",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_right_low_2",
+      "name": "snow end right low 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_right_low_2.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.0,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "6c1f0923755196bcbc15fa0baf06519c9bca24a31fd9a46337d60e8a2d0c60bd",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_left_mid_1",
+      "name": "snow end left mid 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_left_mid_1.png",
+      "imageWidth": 239,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        231,
+        182
+      ],
+      "pivot": [
+        230,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 4.979167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "aa5c13f6193b4ee51eb3cbcaa0e15eec15bb52b6c652bacd4e8f097b9f6a804a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_left_mid_2",
+      "name": "snow end left mid 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_left_mid_2.png",
+      "imageWidth": 253,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        245,
+        182
+      ],
+      "pivot": [
+        244,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.270833,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "1f345bdd5d2ab48ef89eb55ac184427a135c9d21e6b876979237ea9793183054",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_right_mid_1",
+      "name": "snow end right mid 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_right_mid_1.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "a56c49030032557b21f2b73392159a1d9689a5908822b7d43320e314a3c16129",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_right_mid_2",
+      "name": "snow end right mid 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_right_mid_2.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "41f5affc6025b4507c03f207e16d351dbd7b46ecd6d0e278076da97d07be2802",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_left_high_1",
+      "name": "snow end left high 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_left_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        375,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "727f151db1368b5b064f244870022fe501a18321a41a9fb496edc71038f393e7",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_left_high_2",
+      "name": "snow end left high 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_left_high_2.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        375,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "c7ca0fe972844c3f621e1df696a1b381bc575f37408d2c4646bbdbdfbf0668f1",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_right_high_1",
+      "name": "snow end right high 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_right_high_1.png",
+      "imageWidth": 380,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        372,
+        280
+      ],
+      "pivot": [
+        0,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 7.916667,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "676b58b73975facc0812ded64992c21b2eac7fbdf73a0c08c1a70d65fad11c1d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_snow_end_right_high_2",
+      "name": "snow end right high 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_end_right_high_2.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        0,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "44834dc28fa61cde055b0a6c989c0781e41ed2b46fadc748f105ab0545696eed",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_snow_outcrop_1",
+      "name": "snow outcrop 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_outcrop_1.png",
+      "imageWidth": 160,
+      "imageHeight": 62,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        54
+      ],
+      "pivot": [
+        76.0,
+        52.0
+      ],
+      "composerHeight": 129.167,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.291667,
+      "pixelsPerMetre": 48,
+      "sha256": "4696db398d877af1b68626eee2229352d316a78b317a8fcbe1886b7b33f902dd",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9032258064516129
+    },
+    {
+      "id": "ledge_kit_v1_snow_outcrop_2",
+      "name": "snow outcrop 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_outcrop_2.png",
+      "imageWidth": 160,
+      "imageHeight": 62,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        54
+      ],
+      "pivot": [
+        76.0,
+        52.0
+      ],
+      "composerHeight": 129.167,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.291667,
+      "pixelsPerMetre": 48,
+      "sha256": "1d4efbdf6b64702924ee6412956dd98d246d4d05a05603d889cd6d66bfd30edf",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9032258064516129
+    },
+    {
+      "id": "ledge_kit_v1_snow_outcrop_3",
+      "name": "snow outcrop 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_outcrop_3.png",
+      "imageWidth": 160,
+      "imageHeight": 47,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        39
+      ],
+      "pivot": [
+        76.0,
+        37.0
+      ],
+      "composerHeight": 97.917,
+      "worldWidth": 3.333333,
+      "worldHeight": 0.979167,
+      "pixelsPerMetre": 48,
+      "sha256": "413ec46e7e9c68da08d98b55d88ac4bbe2483fdf92fad69fdbbd6d0df0b2077a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8723404255319149
+    },
+    {
+      "id": "ledge_kit_v1_snow_outcrop_4",
+      "name": "snow outcrop 4",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_outcrop_4.png",
+      "imageWidth": 160,
+      "imageHeight": 79,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        71
+      ],
+      "pivot": [
+        76.0,
+        69.0
+      ],
+      "composerHeight": 164.583,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.645833,
+      "pixelsPerMetre": 48,
+      "sha256": "53b1bd9d33b11ea522b3fd490f1a85310f5a4be7b0d2d3df9b7480960fce50c6",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9240506329113924
+    },
+    {
+      "id": "ledge_kit_v1_snow_hang_1",
+      "name": "snow hang 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_hang_1.png",
+      "imageWidth": 132,
+      "imageHeight": 64,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        56
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 133.333,
+      "worldWidth": 2.75,
+      "worldHeight": 1.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "2e722f8028600b66a6eff97b9422b865681afb57ed05de15decf35a8581392b4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.0625
+    },
+    {
+      "id": "ledge_kit_v1_snow_hang_2",
+      "name": "snow hang 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_hang_2.png",
+      "imageWidth": 126,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        118,
+        104
+      ],
+      "pivot": [
+        59.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.625,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "0f5a4d95536e8b79335933b77a1df2a252f6a9c226b19beac5b5d75676b7d5de",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_snow_hang_3",
+      "name": "snow hang 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_hang_3.png",
+      "imageWidth": 124,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        116,
+        104
+      ],
+      "pivot": [
+        58.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.583333,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "8235a931383f9ad57fcae4fccae5a084562c339c94f14526c840d60e5f361257",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_snow_boulder_1",
+      "name": "snow boulder 1",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_boulder_1.png",
+      "imageWidth": 119,
+      "imageHeight": 79,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        71
+      ],
+      "pivot": [
+        55.5,
+        69.0
+      ],
+      "composerHeight": 164.583,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.645833,
+      "pixelsPerMetre": 48,
+      "sha256": "4efc88ae2b9ca4447dec2df4c6d63c4a38fcd82286e6ff8f1c7c8cc27af47118",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9240506329113924
+    },
+    {
+      "id": "ledge_kit_v1_snow_boulder_2",
+      "name": "snow boulder 2",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_boulder_2.png",
+      "imageWidth": 119,
+      "imageHeight": 79,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        71
+      ],
+      "pivot": [
+        55.5,
+        69.0
+      ],
+      "composerHeight": 164.583,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.645833,
+      "pixelsPerMetre": 48,
+      "sha256": "452e06cdb5b6b48238a0aecb02e60978ebf31d98e2cde37fd5ffccab772fcaca",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9240506329113924
+    },
+    {
+      "id": "ledge_kit_v1_snow_boulder_3",
+      "name": "snow boulder 3",
+      "group": "ledges",
+      "biome": "snow",
+      "file": "snow_boulder_3.png",
+      "imageWidth": 119,
+      "imageHeight": 58,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        50
+      ],
+      "pivot": [
+        55.5,
+        48.0
+      ],
+      "composerHeight": 120.833,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.208333,
+      "pixelsPerMetre": 48,
+      "sha256": "9cfffc1240681af3ab01ef19ff514461d710dafdba7e015788a9cd7dde767f62",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.896551724137931
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_low_1",
+      "name": "sandstone face low 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "2cadbee27deb220f9509caa1753ffddd798ffbf572103042192d2f9ff19fc6eb",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_low_2",
+      "name": "sandstone face low 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "feb4d7fd69b4bcbb929b50ad2ab7e278aa80fa9f776cf2538baa17284cc99a75",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_low_3",
+      "name": "sandstone face low 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "5d2d010388933e6d0326c6b51884ae26385f4c43cbd162896446af4d3fbd0bbd",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_mid_1",
+      "name": "sandstone face mid 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "dd24c73c4de03c5c39615cc76d2bdb5a7fc39ae04630a8c12842c6ef86cc6ea9",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_mid_2",
+      "name": "sandstone face mid 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "d7062c51fe25356d55f3cf504bebba4dc483a015b0e61b6c4d5fcb48f864c039",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_mid_3",
+      "name": "sandstone face mid 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "03fb5be8fed77eb78cbe17b858d506c1f9a92e449bc39373280c1cfb9326440e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_high_1",
+      "name": "sandstone face high 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "7ff90f94fd0c192168093d9b7737e906550b3ba10e965c78e1a468885b69d361",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_high_2",
+      "name": "sandstone face high 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "945a0aa476957dafa8215788f5a55be529fa3fc1bb046fa3c886f42f179b6be4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_face_high_3",
+      "name": "sandstone face high 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "4c2f94acbca38aeb89dd5453abad9dd79e2fbd68f295cb13946a4388b2de17fe",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_lip_1",
+      "name": "sandstone lip 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "c5ec08846dfe1bb6190f5eb90f33f0f8cc045b787be0c52cdbe1b78decd9b22d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_lip_2",
+      "name": "sandstone lip 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "e12e6d69cd500a58b185473c4147d279f9d4f89f3858f1eaea8caab589ebadd4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_lip_3",
+      "name": "sandstone lip 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "29a9bc4da78749ff5bc855cf9417c61e3517c2bb064de8d615b076afb70d41b8",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_foot_1",
+      "name": "sandstone foot 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "bfeb01cb68d8882271d833fd08d1a612ecf0c6955c13fa7e4675d2151cd57149",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_foot_2",
+      "name": "sandstone foot 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "a08c03ff667fe66e2d310eb4983fe9726c81b276238a51140df206564f5d70a7",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_foot_3",
+      "name": "sandstone foot 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "408022c6b5b29a03f404b3e96b0de568b588b5bfb2b25bf1acab19421c880539",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_left_low_1",
+      "name": "sandstone end left low 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_left_low_1.png",
+      "imageWidth": 201,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        193,
+        120
+      ],
+      "pivot": [
+        192,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.1875,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "4d8904e22f82eee99aa7f449ce896c53ad37793606fb7f0466f6ef47ce63422e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_left_low_2",
+      "name": "sandstone end left low 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_left_low_2.png",
+      "imageWidth": 199,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        191,
+        120
+      ],
+      "pivot": [
+        190,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.145833,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "9f6ac81a0f939b803a1729b05891225df75f4ccc4a9b65918f1fff2739c5b90d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_right_low_1",
+      "name": "sandstone end right low 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_right_low_1.png",
+      "imageWidth": 193,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        185,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.020833,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "7d173684242236f11cf03a9975798847838abbc581f482a3fd130a3f8632485c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_right_low_2",
+      "name": "sandstone end right low 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_right_low_2.png",
+      "imageWidth": 193,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        185,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.020833,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "9008e2a92002cb8c3488daf3c6a6c24a35ae4a0b523b4dfdb05f18aeb8d10622",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_left_mid_1",
+      "name": "sandstone end left mid 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_left_mid_1.png",
+      "imageWidth": 250,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        242,
+        182
+      ],
+      "pivot": [
+        241,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.208333,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "f1e3b282de3892359a7c65a5a3e8a68f5859e76685aa9d914b4353cb9ee1fb70",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_left_mid_2",
+      "name": "sandstone end left mid 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_left_mid_2.png",
+      "imageWidth": 239,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        231,
+        182
+      ],
+      "pivot": [
+        230,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 4.979167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "813ddbd77b8c1b804ede8ee0a7f186956d8b8820a24b6211f62132ce30b41670",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_right_mid_1",
+      "name": "sandstone end right mid 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_right_mid_1.png",
+      "imageWidth": 243,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        235,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.0625,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "de2d1f24950a4727759fa117860e5f8fad52e54469c78ab8e86dcd5ffc398b5c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_right_mid_2",
+      "name": "sandstone end right mid 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_right_mid_2.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "d9900823bd832e117a621ae69dedfee577bdaaccf6921ca062927dc4449d5715",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_left_high_1",
+      "name": "sandstone end left high 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_left_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        375,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "abcee56d98e2ed2ffe074b5e08ed056bd02d9c7a894fb01c4589bb6d138a8058",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_left_high_2",
+      "name": "sandstone end left high 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_left_high_2.png",
+      "imageWidth": 383,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        375,
+        280
+      ],
+      "pivot": [
+        374,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 7.979167,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "fc6c7d9532da8dfdab80401365191c7e702a6a7d95c4341fe51f5e77fcb50e87",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_right_high_1",
+      "name": "sandstone end right high 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_right_high_1.png",
+      "imageWidth": 382,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        374,
+        280
+      ],
+      "pivot": [
+        0,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 7.958333,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "a60dc1d26ca0200c9b9c0636ad9048dfa38e26e66893fe1192ce41a3df71c3ea",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_end_right_high_2",
+      "name": "sandstone end right high 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_end_right_high_2.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        0,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "7f4a9888b700521cda247932071503406e2fc370b5308137801bb68701183c3c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_outcrop_1",
+      "name": "sandstone outcrop 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_outcrop_1.png",
+      "imageWidth": 160,
+      "imageHeight": 63,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        55
+      ],
+      "pivot": [
+        76.0,
+        53.0
+      ],
+      "composerHeight": 131.25,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.3125,
+      "pixelsPerMetre": 48,
+      "sha256": "5576086d8a77e96e7c0a635d2ea4af0f2e8c9a23115c0470cbfcde96cb48e35f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9047619047619048
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_outcrop_2",
+      "name": "sandstone outcrop 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_outcrop_2.png",
+      "imageWidth": 160,
+      "imageHeight": 65,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        57
+      ],
+      "pivot": [
+        76.0,
+        55.0
+      ],
+      "composerHeight": 135.417,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.354167,
+      "pixelsPerMetre": 48,
+      "sha256": "007055c15873d9b4c00e471666a54ce37479a3b21265e6f42e9861747aeb5f60",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9076923076923077
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_outcrop_3",
+      "name": "sandstone outcrop 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_outcrop_3.png",
+      "imageWidth": 160,
+      "imageHeight": 43,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        35
+      ],
+      "pivot": [
+        76.0,
+        33.0
+      ],
+      "composerHeight": 89.583,
+      "worldWidth": 3.333333,
+      "worldHeight": 0.895833,
+      "pixelsPerMetre": 48,
+      "sha256": "ebe29638d86e0c1bf10653a7b35ae190c8a9abeaaefe747aee70f73992d41f81",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8604651162790697
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_outcrop_4",
+      "name": "sandstone outcrop 4",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_outcrop_4.png",
+      "imageWidth": 160,
+      "imageHeight": 65,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        57
+      ],
+      "pivot": [
+        76.0,
+        55.0
+      ],
+      "composerHeight": 135.417,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.354167,
+      "pixelsPerMetre": 48,
+      "sha256": "2e017a2679e788a386bb50f94ae9d0a8356dff8688e747010e86dea1a174d3bf",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9076923076923077
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_hang_1",
+      "name": "sandstone hang 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_hang_1.png",
+      "imageWidth": 132,
+      "imageHeight": 94,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        86
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 195.833,
+      "worldWidth": 2.75,
+      "worldHeight": 1.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "a5905799b6db8cb7572572e0b6feb468ab0a8cb021b44c4b7e951b660ca1d7ee",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.0425531914893617
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_hang_2",
+      "name": "sandstone hang 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_hang_2.png",
+      "imageWidth": 120,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        112,
+        104
+      ],
+      "pivot": [
+        56.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.5,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "ea1171d9acdc758ba961706dcfdd9de220c60156330896283e3533ae0242251e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_hang_3",
+      "name": "sandstone hang 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_hang_3.png",
+      "imageWidth": 116,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        108,
+        104
+      ],
+      "pivot": [
+        54.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.416667,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "441fc7f454fe07d24fecccf7e99f4035d35d478acb2490fb7628e559b498933f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_boulder_1",
+      "name": "sandstone boulder 1",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_boulder_1.png",
+      "imageWidth": 118,
+      "imageHeight": 89,
+      "sourceRect": [
+        4,
+        4,
+        110,
+        81
+      ],
+      "pivot": [
+        55.0,
+        79.0
+      ],
+      "composerHeight": 185.417,
+      "worldWidth": 2.458333,
+      "worldHeight": 1.854167,
+      "pixelsPerMetre": 48,
+      "sha256": "7fbfd6f54872f99e0e3707b2c3441338a7530c4036a15218099f681861884982",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9325842696629213
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_boulder_2",
+      "name": "sandstone boulder 2",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_boulder_2.png",
+      "imageWidth": 119,
+      "imageHeight": 76,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        68
+      ],
+      "pivot": [
+        55.5,
+        66.0
+      ],
+      "composerHeight": 158.333,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.583333,
+      "pixelsPerMetre": 48,
+      "sha256": "e741b5618c044506290fb59b2b99c21328458e2ce8b13efb796aa7b7b93366e3",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9210526315789473
+    },
+    {
+      "id": "ledge_kit_v1_sandstone_boulder_3",
+      "name": "sandstone boulder 3",
+      "group": "ledges",
+      "biome": "sandstone",
+      "file": "sandstone_boulder_3.png",
+      "imageWidth": 119,
+      "imageHeight": 47,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        39
+      ],
+      "pivot": [
+        55.5,
+        37.0
+      ],
+      "composerHeight": 97.917,
+      "worldWidth": 2.479167,
+      "worldHeight": 0.979167,
+      "pixelsPerMetre": 48,
+      "sha256": "10ab1b16acf9963d4862d49546d5aae21b4fd12398f99efbcc77024d89b51e72",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.8723404255319149
+    },
+    {
+      "id": "ledge_kit_v1_bank_face_low_1",
+      "name": "bank face low 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "a99b4c7d8eff8bbd161382d7a7a434db71643dea8a5256c997817b91bf783d6f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_bank_face_low_2",
+      "name": "bank face low 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "5a7dfeea84e60e28b7f2e4881a6547da6a36ebfa11f79cb2e93e4736601dc26c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_bank_face_low_3",
+      "name": "bank face low 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "e6ad70f7ca105270b017233e6655ee9eac5fb783913b14c8c99a9669ed2b5e25",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_bank_face_mid_1",
+      "name": "bank face mid 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "4acf22fdccdbb91d98cb484cdab1cf43b08e685b8cb321beed183bfcc019d336",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_bank_face_mid_2",
+      "name": "bank face mid 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "00cdaea69dd2fc4e574e00f567ba16a41a76e817f4c13f96ab1f283125b6eacf",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_bank_face_mid_3",
+      "name": "bank face mid 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "a768e88969d4c0a6888680bc90deeecf5bedf7004ee9c96a01cef05046e5abe4",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_bank_lip_1",
+      "name": "bank lip 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "9e40e7ce83695139535bd2d5e8039763988b95984e1945a7b38470d3076de225",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_bank_lip_2",
+      "name": "bank lip 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "b125700225243db0912e05d8f18c96d2bc8a84b8b94bacc2c78c793a26cea9dd",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_bank_lip_3",
+      "name": "bank lip 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "e8638d861c2bc53a7282802e5b7e12e53c7b67189958db8c0c8fbbee7102006c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_bank_foot_1",
+      "name": "bank foot 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "f8a5b272a188b1493df4bcd310c041be6a9261de16be3b765650fe8b08791052",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_bank_foot_2",
+      "name": "bank foot 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "bfa752967407526ea89057e551ee679537025be5a5c63fe0193730ce77bdae57",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_bank_foot_3",
+      "name": "bank foot 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "f4a810930b6aad1ea052d1ec4d7546cb4580d8caee49414ecef8f7d50cb878d3",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_left_low_1",
+      "name": "bank end left low 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_left_low_1.png",
+      "imageWidth": 201,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        193,
+        120
+      ],
+      "pivot": [
+        192,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.1875,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "ae1c81f1d5beebf57e8826b11c8aa3cb92af52ee957903376b2274f6ecb84088",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_left_low_2",
+      "name": "bank end left low 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_left_low_2.png",
+      "imageWidth": 214,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        206,
+        120
+      ],
+      "pivot": [
+        205,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.458333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "67286a230646166075509f07a607e8cb3159a722d9143a35e607fc6d41e28f10",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_right_low_1",
+      "name": "bank end right low 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_right_low_1.png",
+      "imageWidth": 197,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        189,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.104167,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "19ea5bd25bef30e05f171313ef91421e33bd73823911f718c0f8a8940df27b42",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_right_low_2",
+      "name": "bank end right low 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_right_low_2.png",
+      "imageWidth": 200,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        192,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.166667,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "41923e87fe7777d9ef32962f3fb15a27e3aa17faac7483847b6c79542a9a4ddd",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_left_mid_1",
+      "name": "bank end left mid 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_left_mid_1.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        248,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "be7770cc6d3f8789c7e27f8efaf6754586c40b6653ffdeeb74ee2033777e934e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_left_mid_2",
+      "name": "bank end left mid 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_left_mid_2.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        248,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "9bda21984d4884d356a55fd4a72779c347e78f369979d3089c3ef1b4f2b16d27",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_right_mid_1",
+      "name": "bank end right mid 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_right_mid_1.png",
+      "imageWidth": 255,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        247,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.3125,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "b6c1c00d8157cddd8e90e563d9d04eeed6eb829016c9e326a8aecc3b04a3f0b1",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_bank_end_right_mid_2",
+      "name": "bank end right mid 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_end_right_mid_2.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "7ec36281825d1dafb71753268f2806848b3ddf8f5f019ed2c8b99c37fd3a8cae",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_bank_outcrop_1",
+      "name": "bank outcrop 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_outcrop_1.png",
+      "imageWidth": 160,
+      "imageHeight": 59,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        51
+      ],
+      "pivot": [
+        76.0,
+        49.0
+      ],
+      "composerHeight": 122.917,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.229167,
+      "pixelsPerMetre": 48,
+      "sha256": "f9489414490082ae4e895ec7fdec404b7c9c20bb335125e68b12f62ed36ae551",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8983050847457628
+    },
+    {
+      "id": "ledge_kit_v1_bank_outcrop_2",
+      "name": "bank outcrop 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_outcrop_2.png",
+      "imageWidth": 160,
+      "imageHeight": 68,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        60
+      ],
+      "pivot": [
+        76.0,
+        58.0
+      ],
+      "composerHeight": 141.667,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.416667,
+      "pixelsPerMetre": 48,
+      "sha256": "a4892ce3ac8bedf71dba3d2c435b6bf5fdf475d8b12ad5c3f86999125898f510",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9117647058823529
+    },
+    {
+      "id": "ledge_kit_v1_bank_outcrop_3",
+      "name": "bank outcrop 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_outcrop_3.png",
+      "imageWidth": 160,
+      "imageHeight": 60,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        52
+      ],
+      "pivot": [
+        76.0,
+        50.0
+      ],
+      "composerHeight": 125.0,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.25,
+      "pixelsPerMetre": 48,
+      "sha256": "c820d7e332190976c8a650245956fe641a8ba6417f3b5d47c6d6c5edbe896617",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.9
+    },
+    {
+      "id": "ledge_kit_v1_bank_outcrop_4",
+      "name": "bank outcrop 4",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_outcrop_4.png",
+      "imageWidth": 160,
+      "imageHeight": 55,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        47
+      ],
+      "pivot": [
+        76.0,
+        45.0
+      ],
+      "composerHeight": 114.583,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.145833,
+      "pixelsPerMetre": 48,
+      "sha256": "95631a78a3a26245b81cda7932e716a1c776603796344a23d4726898351152f7",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8909090909090909
+    },
+    {
+      "id": "ledge_kit_v1_bank_hang_1",
+      "name": "bank hang 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_hang_1.png",
+      "imageWidth": 132,
+      "imageHeight": 89,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        81
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 185.417,
+      "worldWidth": 2.75,
+      "worldHeight": 1.854167,
+      "pixelsPerMetre": 48,
+      "sha256": "fdd6d0cd043622d64f4f5d4016e07713c63ad061075a9b8dec3198ddf121b3ad",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.0449438202247191
+    },
+    {
+      "id": "ledge_kit_v1_bank_hang_2",
+      "name": "bank hang 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_hang_2.png",
+      "imageWidth": 132,
+      "imageHeight": 79,
+      "sourceRect": [
+        4,
+        4,
+        124,
+        71
+      ],
+      "pivot": [
+        62.0,
+        0.0
+      ],
+      "composerHeight": 164.583,
+      "worldWidth": 2.75,
+      "worldHeight": 1.645833,
+      "pixelsPerMetre": 48,
+      "sha256": "7df053954abeac2ef26c2238fdaaf196023e0887fb9d1953e87dcf5309daa5fb",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.05063291139240506
+    },
+    {
+      "id": "ledge_kit_v1_bank_hang_3",
+      "name": "bank hang 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_hang_3.png",
+      "imageWidth": 126,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        118,
+        104
+      ],
+      "pivot": [
+        59.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.625,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "3430dd993493e6f02e07672e043b3cc24449fe87bde6dab440d3d343ac4cd79f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_bank_boulder_1",
+      "name": "bank boulder 1",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_boulder_1.png",
+      "imageWidth": 119,
+      "imageHeight": 72,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        64
+      ],
+      "pivot": [
+        55.5,
+        62.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "bc3efced5db01a901463efce8b0a3e41ef981a001119735fb825cdf28b47cce5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9166666666666666
+    },
+    {
+      "id": "ledge_kit_v1_bank_boulder_2",
+      "name": "bank boulder 2",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_boulder_2.png",
+      "imageWidth": 119,
+      "imageHeight": 70,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        62
+      ],
+      "pivot": [
+        55.5,
+        60.0
+      ],
+      "composerHeight": 145.833,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.458333,
+      "pixelsPerMetre": 48,
+      "sha256": "ad30375b22307b02e6abf32db4687dddc265c13f2dbf3c4b7b8f92ec39254647",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9142857142857143
+    },
+    {
+      "id": "ledge_kit_v1_bank_boulder_3",
+      "name": "bank boulder 3",
+      "group": "ledges",
+      "biome": "bank",
+      "file": "bank_boulder_3.png",
+      "imageWidth": 119,
+      "imageHeight": 56,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        48
+      ],
+      "pivot": [
+        55.5,
+        46.0
+      ],
+      "composerHeight": 116.667,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.166667,
+      "pixelsPerMetre": 48,
+      "sha256": "10d2df4282ac3b6e73df24c086ed84bbed76da7615300767029388931289453d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.8928571428571429
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_low_1",
+      "name": "clay face low 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "182a94d475fe941e221513823b1cf7a6912a00c8b24c99c3e814f5efd3367b09",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_low_2",
+      "name": "clay face low 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "59071de9ef7d844ae6139d70e142da602f10613da476789eff0aae83a647a823",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_low_3",
+      "name": "clay face low 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512.0,
+        7.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "2273d848a2e32048dbc62af1260e2af21e78e573d437ce4985a1f63818167b3f",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_mid_1",
+      "name": "clay face mid 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "74c3c09d4eef3a26961ab0b93ea5d8e92b22fac3b6243609e8d77749604f0c33",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_mid_2",
+      "name": "clay face mid 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "541dd5b8768b628142d8c835f58cebda7b8a2947f69eb68f11ccb05ed5b8dc81",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_mid_3",
+      "name": "clay face mid 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "4bff9f47f875f593ee9e9725602f1017ea0a203d7d74e9f3e09c63d73902adad",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_high_1",
+      "name": "clay face high 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "6fbab9b0254921d7611cb7732d2d5af0d867df794207dd85ae82cf5ff6db1779",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_high_2",
+      "name": "clay face high 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "77c596c49b733056f1a881bccfecdeaddcb56d47b110f16f3a3426f0fad7999b",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_clay_face_high_3",
+      "name": "clay face high 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "4a51d15b13ea4be7c797adcb8cef6aed0af230474ab305ec468f61ee44056ba5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_clay_lip_1",
+      "name": "clay lip 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "1753c0b5c3d328dcbf1589d4a387dbe1a5721cdf588ca882d40c286db2e0bfb8",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_clay_lip_2",
+      "name": "clay lip 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "696f10509f1be7b7d8423af3783656b84b36e7b12214f8f94459e118011e77b2",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_clay_lip_3",
+      "name": "clay lip 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "82137b64f8f5bb0737aa72fffeaf0a20903765e5f7783eaf12dbdc0e38cac6cc",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_clay_foot_1",
+      "name": "clay foot 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "decb80734fb2b927446b10ab8c9ef42bed18efb19b571fe153b89c6edbfbc503",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_clay_foot_2",
+      "name": "clay foot 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "3644558dca7a44f64433e8fb300435c0915ba22ff3c8fdbc90ea00057c360ed8",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_clay_foot_3",
+      "name": "clay foot 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "da90ab5def09e602621b5330559ba8a8714b405441f51e2073bf5e8e4cd38d7a",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_left_low_1",
+      "name": "clay end left low 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_left_low_1.png",
+      "imageWidth": 200,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        192,
+        120
+      ],
+      "pivot": [
+        191,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.166667,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "ba512a51008e6c1f985c5c9f95d8662e9b6704476d696ee5d458a33b15c00951",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_left_low_2",
+      "name": "clay end left low 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_left_low_2.png",
+      "imageWidth": 215,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        207,
+        120
+      ],
+      "pivot": [
+        206,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.479167,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "b26573959476ec6ab41b05fcbb350bb82e65ee844b05fff6ded7b924b97ea0e9",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_right_low_1",
+      "name": "clay end right low 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_right_low_1.png",
+      "imageWidth": 196,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        188,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.083333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "07641a5b348826755064f01d17d744426d25e185406009280e8e14b98cc0b07c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_right_low_2",
+      "name": "clay end right low 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_right_low_2.png",
+      "imageWidth": 210,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        202,
+        120
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.375,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "552c2055c9f3580373f8bf26a328ba265ededd9e743269163670468e333331da",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 47,
+      "foot": 0.8203125
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_left_mid_1",
+      "name": "clay end left mid 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_left_mid_1.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        248,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "13ffb3989fbf04156c4673b2e4a1b23a5a613848c67898d14ffdfdb69acc9e29",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_left_mid_2",
+      "name": "clay end left mid 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_left_mid_2.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        248,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "66bb61ab277802c628cba41b6eaed78777e62bb0cbfa1da8e80e766effff7e37",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_right_mid_1",
+      "name": "clay end right mid 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_right_mid_1.png",
+      "imageWidth": 257,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        249,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.354167,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "b754ce61f3bce21c5b9eeeeb7c885447ca63c13c850d54b96eefd669b18fc876",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_right_mid_2",
+      "name": "clay end right mid 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_right_mid_2.png",
+      "imageWidth": 254,
+      "imageHeight": 190,
+      "sourceRect": [
+        4,
+        4,
+        246,
+        182
+      ],
+      "pivot": [
+        0,
+        43
+      ],
+      "composerHeight": 395.833,
+      "worldWidth": 5.291667,
+      "worldHeight": 3.958333,
+      "pixelsPerMetre": 48,
+      "sha256": "12e64d2959ed2eb58eb66890094dad5346da61358c6a61cc493e9ae84cd643b5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 47,
+      "foot": 0.8789473684210526
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_left_high_1",
+      "name": "clay end left high 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_left_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        375,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "f33a65fdaf8817fe40e81e374c0a3737175aca641902c5a4711809d615b5ce42",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_left_high_2",
+      "name": "clay end left high 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_left_high_2.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        375,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "2eba2de3b4e690177f0843ef178403780675da79e6c0b332ef43114cebe3df78",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_right_high_1",
+      "name": "clay end right high 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_right_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        280
+      ],
+      "pivot": [
+        0,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 8.0,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "6940cbdf904cc86a188aaeb8e33a18a70f2d90884088554a1e48ebed4079a448",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_clay_end_right_high_2",
+      "name": "clay end right high 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_end_right_high_2.png",
+      "imageWidth": 382,
+      "imageHeight": 288,
+      "sourceRect": [
+        4,
+        4,
+        374,
+        280
+      ],
+      "pivot": [
+        0,
+        29
+      ],
+      "composerHeight": 600.0,
+      "worldWidth": 7.958333,
+      "worldHeight": 6.0,
+      "pixelsPerMetre": 48,
+      "sha256": "183de93486d42b2e4cb81d0b3cc8d5b6355d2548f2523bad3f081f0a03b9ce50",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "end",
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 33,
+      "foot": 0.9479166666666666
+    },
+    {
+      "id": "ledge_kit_v1_clay_outcrop_1",
+      "name": "clay outcrop 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_outcrop_1.png",
+      "imageWidth": 160,
+      "imageHeight": 45,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        37
+      ],
+      "pivot": [
+        76.0,
+        35.0
+      ],
+      "composerHeight": 93.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 0.9375,
+      "pixelsPerMetre": 48,
+      "sha256": "a12f684b0ac50e942dda850fbf48dceb049837044de239a6ded0442878d3857e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8666666666666667
+    },
+    {
+      "id": "ledge_kit_v1_clay_outcrop_2",
+      "name": "clay outcrop 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_outcrop_2.png",
+      "imageWidth": 160,
+      "imageHeight": 49,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        41
+      ],
+      "pivot": [
+        76.0,
+        39.0
+      ],
+      "composerHeight": 102.083,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.020833,
+      "pixelsPerMetre": 48,
+      "sha256": "4685264952f70438b80b162b83a9f0adc91f10744f9b6871db2351673dab7687",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8775510204081632
+    },
+    {
+      "id": "ledge_kit_v1_clay_outcrop_3",
+      "name": "clay outcrop 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_outcrop_3.png",
+      "imageWidth": 160,
+      "imageHeight": 44,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        36
+      ],
+      "pivot": [
+        76.0,
+        34.0
+      ],
+      "composerHeight": 91.667,
+      "worldWidth": 3.333333,
+      "worldHeight": 0.916667,
+      "pixelsPerMetre": 48,
+      "sha256": "d91308be08e7de08df6f9bb7069eeace3eb78c87cb293a6263d4a88c38ec1896",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8636363636363636
+    },
+    {
+      "id": "ledge_kit_v1_clay_outcrop_4",
+      "name": "clay outcrop 4",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_outcrop_4.png",
+      "imageWidth": 160,
+      "imageHeight": 51,
+      "sourceRect": [
+        4,
+        4,
+        152,
+        43
+      ],
+      "pivot": [
+        76.0,
+        41.0
+      ],
+      "composerHeight": 106.25,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.0625,
+      "pixelsPerMetre": 48,
+      "sha256": "521b0532acc07072770acb57a84c0208281646ff6c8038c3874a8dde5761b7ea",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "outcrop",
+      "foot": 0.8823529411764706
+    },
+    {
+      "id": "ledge_kit_v1_clay_hang_1",
+      "name": "clay hang 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_hang_1.png",
+      "imageWidth": 122,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        114,
+        104
+      ],
+      "pivot": [
+        57.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.541667,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "1bfbe8abe621746b8f7a0ac8b8d236b1164f3837f9b263fac6da029ea0d6e860",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_clay_hang_2",
+      "name": "clay hang 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_hang_2.png",
+      "imageWidth": 110,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        102,
+        104
+      ],
+      "pivot": [
+        51.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.291667,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "d71216b0d0f2ea13d6b0a5607a1fa83d0e89d76414fed4894c957bf292125285",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_clay_hang_3",
+      "name": "clay hang 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_hang_3.png",
+      "imageWidth": 96,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        88,
+        104
+      ],
+      "pivot": [
+        44.0,
+        0.0
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 2.0,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "d0624b44aa8e15dc0084101bb8e299db3caf515e7c2a1f3dcccaf7bce246a1d2",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "hang",
+      "foot": 0.03571428571428571
+    },
+    {
+      "id": "ledge_kit_v1_clay_boulder_1",
+      "name": "clay boulder 1",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_boulder_1.png",
+      "imageWidth": 119,
+      "imageHeight": 83,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        75
+      ],
+      "pivot": [
+        55.5,
+        73.0
+      ],
+      "composerHeight": 172.917,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.729167,
+      "pixelsPerMetre": 48,
+      "sha256": "d079186476b7a61101b54bac6cf00bdc6ddb8755dabb60b21c18b0bdfcbb1749",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.927710843373494
+    },
+    {
+      "id": "ledge_kit_v1_clay_boulder_2",
+      "name": "clay boulder 2",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_boulder_2.png",
+      "imageWidth": 119,
+      "imageHeight": 72,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        64
+      ],
+      "pivot": [
+        55.5,
+        62.0
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "sha256": "bc5ed944071258c8b50eb1c038e74a843f6aa2a28f7ed6bc6518b59949780064",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.9166666666666666
+    },
+    {
+      "id": "ledge_kit_v1_clay_boulder_3",
+      "name": "clay boulder 3",
+      "group": "ledges",
+      "biome": "clay",
+      "file": "clay_boulder_3.png",
+      "imageWidth": 119,
+      "imageHeight": 50,
+      "sourceRect": [
+        4,
+        4,
+        111,
+        42
+      ],
+      "pivot": [
+        55.5,
+        40.0
+      ],
+      "composerHeight": 104.167,
+      "worldWidth": 2.479167,
+      "worldHeight": 1.041667,
+      "pixelsPerMetre": 48,
+      "sha256": "63cc5c5ea92f96251d9d64e8fe1872663fbd60767e040094c297aebee6f7557d",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "boulder",
+      "foot": 0.88
+    }
+  ]
+}

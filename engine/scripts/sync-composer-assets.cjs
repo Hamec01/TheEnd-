@@ -81,6 +81,24 @@ if (fs.existsSync(mountainManifest)) {
   }
   copy(mountainManifest, mountainPack + '/manifest.json');
 }
+const ledgePack = 'ledge-kit-v1';
+const composerLedgeRoot = path.join(from, ledgePack);
+const ledgeRoot = fs.existsSync(path.join(composerLedgeRoot, 'manifest.json')) ? composerLedgeRoot : path.join(to, ledgePack);
+const ledgeManifest = path.join(ledgeRoot, 'manifest.json');
+if (fs.existsSync(ledgeManifest)) {
+  const ledges = JSON.parse(fs.readFileSync(ledgeManifest, 'utf8'));
+  if (ledges.schemaVersion !== 1 || ledges.pixelsPerMetre !== 48) throw new Error('Unsupported ledge kit');
+  for (const asset of ledges.assets) {
+    const file = path.join(ledgeRoot, asset.file);
+    if (crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== asset.sha256) throw new Error('Ledge checksum mismatch: ' + asset.id);
+    const relative = ledgePack + '/' + asset.file;
+    copy(file, relative);
+    records.push({ id: asset.id, name: asset.name, role: 'prop', file: relative,
+      imageWidth: asset.imageWidth, imageHeight: asset.imageHeight, sourceRect: asset.sourceRect, pivot: asset.pivot,
+      worldWidth: asset.worldWidth, propKind: asset.propKind, collisionRadius: asset.collisionRadius, materialTileSpan: 1 });
+  }
+  copy(ledgeManifest, ledgePack + '/manifest.json');
+}
 const villageRoot = path.join(from, 'fantasy-village-v1');
 if (fs.existsSync(path.join(villageRoot, 'manifest.json'))) {
   const village = JSON.parse(fs.readFileSync(path.join(villageRoot, 'manifest.json'), 'utf8'));
