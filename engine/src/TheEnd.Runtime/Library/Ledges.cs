@@ -71,7 +71,7 @@ public sealed class LedgeField
     /// <summary>Less than this of a wall does not stop anybody: the slope is climbed there.</summary>
     public const double Stops = .35;
     /// <summary>On a long even slope: a band of rock each this many metres up, from this slope, whole from this one.</summary>
-    public const double Band = 15, BandFrom = .6, BandFull = .8;
+    public const double Band = 25, BandFrom = 1.0, BandFull = 1.3;
     /// <summary>How far the bands of rock wander up and down, metres.</summary>
     private const double Wiggle = 1.2;
     /// <summary>How far down the slope water still makes it a shore: a steep bank falling to the sea gets no ledges.</summary>
@@ -145,8 +145,8 @@ public sealed class LedgeField
                 var rise = relief.At(cx + ux * 3, cz + uz * 3) - relief.At(cx - ux * 3, cz - uz * 3);
                 var around = Math.Max(relief.At(cx + ux * 7, cz + uz * 7) - relief.At(cx + ux * 5, cz + uz * 5), relief.At(cx - ux * 5, cz - uz * 5) - relief.At(cx - ux * 7, cz - uz * 7)) / 2;
                 // How much of a step it is: the ends of a short break fade into the land instead of standing cut off.
-                var stepness = Smooth(.1, .4, slope - 2 * around);
-                if (stepness > 0 && rise >= .8)
+                var stepness = Smooth(.3, .6, slope - 3 * around);
+                if (stepness > 0 && rise >= 2)
                 {
                     // Every contour of a step has its wall: a middle one, or one high one where it climbs five metres. A taller break
                     // keeps only the walls of its middle five metres: walls stacked one on another look like barrels, not a cliff.
@@ -161,7 +161,7 @@ public sealed class LedgeField
                 }
                 else if (slope >= BandFrom)
                 {
-                    // A long steep slope: a band of rock every fifteen metres up, in pieces, the slope between them climbed slowly.
+                    // A long very steep slope: a band of rock every twenty-five metres up, in pieces, the slope between them climbed slowly.
                     double w00 = w[i, j], w10 = w[i + 1, j], w01 = w[i, j + 1], w11 = w[i + 1, j + 1];
                     if (Pieces(cx, cz) <= 0 && Pieces(cx - Grid, cz - Grid) <= 0 && Pieces(cx + Grid, cz + Grid) <= 0) continue;
                     var strength = Smooth(BandFrom, BandFull, slope); const double drop = 2.5; // a band is a middle wall: the slope itself is the climb
@@ -201,7 +201,7 @@ public sealed class LedgeField
         }
     }
     /// <summary>Where a band of rock stands and where the slope is open: long pieces and gaps, the same everywhere for the same place.</summary>
-    private static double Pieces(double x, double z) => Smooth(.42, .58, TerrainRaster.WorldNoise(x / 23 + 31, z / 23 - 17));
+    private static double Pieces(double x, double z) => Smooth(.56, .68, TerrainRaster.WorldNoise(x / 23 + 31, z / 23 - 17));
     private static void Edge(double a, double b, double ax, double az, double bx, double bz, double level, Span<(double X, double Z)> cross, ref int count)
     {
         if ((a < level) == (b < level) || count >= cross.Length) return;
