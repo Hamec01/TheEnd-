@@ -132,11 +132,11 @@ public sealed class WaterMotion
     /// <summary>The waters that move, by material.</summary>
     public static readonly IReadOnlyList<string> Kinds = [.. TerrainMaterials.All.Where(m => m.Water).Select(m => m.Id)];
     private readonly CoverField field; private readonly GroundLayer? land; private readonly RiverMap? rivers; private readonly TerrainMaterial? bottom; private readonly double width, depth;
-    private readonly (TerrainStroke Stroke, bool River)[] strokes;
+    private readonly (TerrainStroke Stroke, bool River)[] strokes; private readonly LedgeField? walls;
 
-    public WaterMotion(CoverField field, IReadOnlyList<TerrainStroke> strokes, GroundLayer? land, RiverMap? rivers, TerrainMaterial? bottom, double width, double depth)
+    public WaterMotion(CoverField field, IReadOnlyList<TerrainStroke> strokes, GroundLayer? land, RiverMap? rivers, TerrainMaterial? bottom, double width, double depth, LedgeField? walls = null)
     {
-        (this.field, this.land, this.rivers, this.bottom, this.width, this.depth) = (field, land, rivers, bottom, width, depth);
+        this.walls = walls is { Empty: false } ? walls : null; (this.field, this.land, this.rivers, this.bottom, this.width, this.depth) = (field, land, rivers, bottom, width, depth);
         this.strokes = [.. strokes.Where(s => TerrainMaterials.Find(s.Material)?.Water == true).Select(s => (s, IsRiver(s)))];
         Empty = this.strokes.Length == 0 && bottom?.Water != true && land?.Map.Materials.Any(m => m.Water) != true;
     }
@@ -169,7 +169,7 @@ public sealed class WaterMotion
         for (var i = 0; i < kind.Length; i++)
         {
             double x = x0 + i % side * step, z = z0 + i / side * step;
-            kind[i] = x >= 0 && z >= 0 && x <= width && z <= depth && region.GroundAt(x, z) is { Water: true } water && !(step >= FarStep && field.Mountain(x, z)) ? (sbyte)IndexOf(water.Id) : (sbyte)-1; any |= kind[i] >= 0;
+            kind[i] = x >= 0 && z >= 0 && x <= width && z <= depth && region.GroundAt(x, z) is { Water: true } water && !(step >= FarStep && field.Mountain(x, z)) && !(step <= FarStep && walls?.Hangs(x, z) == true) ? (sbyte)IndexOf(water.Id) : (sbyte)-1; any |= kind[i] >= 0;
         }
         if (!any) return null;
         var points = new WaterPoint[(Cells + 1) * (Cells + 1)]; any = false;

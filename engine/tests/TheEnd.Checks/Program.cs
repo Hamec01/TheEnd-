@@ -3,6 +3,7 @@ using TheEnd.Runtime;
 
 if (args is ["--determinism-hash"]) { Console.Write(WorldPartitionChecks.DeterminismHash()); return; }
 // Only the forests and mountains, in seconds: for work on the brushes. The whole run is still the one that counts.
+if (args is ["--land"]) { void Tell(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ReliefChecks.Run(Tell); LedgeChecks.Run(Tell); TerrainChecks.Run(Tell); MotionChecks.Run(Tell); return; }
 if (args is ["--covers"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); MountainBrushChecks.Run(Say); CoverChecks.Run(Say); return; }
 var checks = 0;
 void Check(bool value, string message) { if (!value) throw new Exception(message); checks++; Console.WriteLine($"PASS {message}"); }

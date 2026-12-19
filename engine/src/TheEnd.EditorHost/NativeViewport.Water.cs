@@ -108,15 +108,41 @@ public sealed partial class NativeViewport
     private const int WaterRow = WaterMotion.Cells + 1;
     private readonly List<(int X, int Z, WaterPoint[] Points)> waterShown = []; private (float X, float Z, XColor Color)[] waterWaves = [];
 
+    private Texture2D? fallTile;
+    /// <summary>The water of waterfalls runs down: light streaks pulled over the baked fall. Only the falls on screen, close enough to be seen.</summary>
+    private void DrawFalls(XMatrix camera, int width, int height)
+    {
+        if (ledges is not { Empty: false } walls || ledgeArt is null || camera.M22 < 4) return;
+        var (left, top, right, bottom) = Seen(camera, width, height); int points = 0, indices = 0; const double size = 256 / LedgeKit.PixelsPerMetre; var run = (DateTime.UtcNow - playStarted).TotalSeconds * 5 / size % 1; double from = Math.Floor(left / size);
+        foreach (var l in walls.In(left - 1, top - LedgeRaster.Below, right + 1, bottom + 1))
+        {
+            if (l.Biome != Waterfall.Biome || l.DownZ < .25 || Math.Abs(l.AX - l.BX) < .02 || points > 32000) continue;
+            if (points + 4 > waterPoints.Length) Array.Resize(ref waterPoints, waterPoints.Length * 2); if (indices + 6 > waterIndex.Length) Array.Resize(ref waterIndex, waterIndex.Length * 2);
+            var glow = new XColor(255, 255, 255, (int)(150 * Math.Min(1, (l.DownZ - .12) / .3)));
+            for (var k = 0; k < 4; k++)
+            {
+                double x = k % 2 == 0 ? l.AX : l.BX, z = (k % 2 == 0 ? l.AZ : l.BZ) + (k < 2 ? .1 : l.Drop);
+                waterPoints[points + k] = new(new((float)x, (float)z, 0), glow, new((float)(x / size - from), (float)((k < 2 ? 0 : l.Drop / size) - run)));
+            }
+            foreach (var k in new[] { 0, 1, 2, 1, 3, 2 }) waterIndex[indices++] = (short)(points + k); points += 4;
+        }
+        if (indices == 0) return;
+        if (fallTile is null) { fallTile = new(device, 256, 256); fallTile.SetData(Waterfall.Streaks.Rgba); }
+        waterEffect ??= new(device!) { TextureEnabled = true, VertexColorEnabled = true, LightingEnabled = false };
+        waterEffect.World = camera; waterEffect.View = XMatrix.Identity; waterEffect.Projection = XMatrix.CreateOrthographicOffCenter(0, width, height, 0, 0, 1); waterEffect.Texture = fallTile;
+        device!.BlendState = BlendState.NonPremultiplied; device.DepthStencilState = DepthStencilState.None; device.RasterizerState = RasterizerState.CullNone; device.SamplerStates[0] = SamplerState.LinearWrap;
+        foreach (var pass in waterEffect.CurrentTechnique.Passes) { pass.Apply(); device.DrawUserIndexedPrimitives(PrimitiveType.TriangleList, waterPoints, 0, points, waterIndex, 0, indices / 3); }
+    }
+
     /// <summary>The map changed: the currents are worked out again, those of a drawn map on a worker the first time.</summary>
     private void PrepareWater()
     {
-        if (waterAsked) return; waterAsked = true; var field = covers!; var list = drawList!; var map = groundMap?.Map;
+        if (waterAsked) return; waterAsked = true; var field = covers!; var list = drawList!; var map = groundMap?.Map; var walls = ledges;
         var bottom = list.Ground is { } id ? TerrainMaterials.Find(id) : null;
         _ = Task.Run(() =>
         {
             WaterMotion? made = null;
-            try { made = new(field, list.TerrainStrokes, map?.Over(list.Width, list.Depth), map is null ? null : RiverMap.Of(map, list.Width, list.Depth), bottom, list.Width, list.Depth); }
+            try { made = new(field, list.TerrainStrokes, map?.Over(list.Width, list.Depth), map is null ? null : RiverMap.Of(map, list.Width, list.Depth), bottom, list.Width, list.Depth, walls); }
             finally { _ = Dispatcher.BeginInvoke(() => { waterAsked = false; waterFor = field; water = made; waterSquares.Clear(); }); }
         });
     }
@@ -132,7 +158,7 @@ public sealed partial class NativeViewport
 
     private void ClearWater()
     {
-        foreach (var texture in waterTiles.Values) texture.Dispose(); waterTiles.Clear(); waterTilesOf = null; waterEffect?.Dispose(); waterEffect = null; waterSquares.Clear(); water = null; waterFor = null;
+        foreach (var texture in waterTiles.Values) texture.Dispose(); waterTiles.Clear(); waterTilesOf = null; fallTile?.Dispose(); fallTile = null; waterEffect?.Dispose(); waterEffect = null; waterSquares.Clear(); water = null; waterFor = null;
     }
 
     // ---------- Trees in the wind ----------

@@ -21,7 +21,8 @@ public sealed class LedgeArt(IEnumerable<(string Biome, string Part, string? Hei
 {
     private readonly Dictionary<string, LedgeSprite[]> parts = sprites.GroupBy(s => Key(s.Biome, s.Part, s.Height)).ToDictionary(g => g.Key, g => g.Select(s => s.Sprite).ToArray());
     public bool Empty => parts.Count == 0;
-    public LedgeSprite[]? Of(string biome, string part, string? height = null) => parts.GetValueOrDefault(Key(biome, part, height));
+    /// <summary>The pictures of one part; a waterfall the kit has not drawn yet is painted by the engine.</summary>
+    public LedgeSprite[]? Of(string biome, string part, string? height = null) => parts.GetValueOrDefault(Key(biome, part, height)) ?? (biome == Waterfall.Biome ? Waterfall.Of(part, height) : null);
     private static string Key(string biome, string part, string? height) => biome + "/" + part + "/" + height;
 }
 
@@ -32,7 +33,7 @@ public static class LedgeKit
     /// <summary>Points of the pictures in one metre of the world.</summary>
     public const double PixelsPerMetre = 48;
     public static readonly string Bundled = Path.Combine(AppContext.BaseDirectory, "asset-packs", Pack);
-    /// <summary>The ledge of each ground. Water, roads and the ground under mountains have none: a road makes a way up.</summary>
+    /// <summary>The ledge of each ground. Water falls over it; roads and the ground under mountains have none: a road makes a way up.</summary>
     public static string? Biome(TerrainMaterial? ground) => ground?.Id switch
     {
         "grass" or "meadow" or "dirt" => "earth",
@@ -41,6 +42,7 @@ public static class LedgeKit
         "sand" or "desert" => "sandstone",
         "snow" => "snow",
         "mud" or "swamp" => "bank",
+        "water" or "shallow" or "deepwater" => Waterfall.Biome,
         _ => null
     };
     /// <summary>The pictures the kit holds, with the row of each picture's edge line; the strips only (the rest waits for later).</summary>
@@ -58,19 +60,15 @@ public static class LedgeKit
 }
 
 /// <summary>
-/// The ledges of the land: walls where the author raised a cliff with the cliff brush, never on their own. A step gets a wall on
-/// every contour each <see cref="Step"/> metres up, a high one where it climbs five metres. Computed in squares of
-/// <see cref="Region"/> metres when somebody looks there or walks there, always the same for the same land, so squares join.
+/// The ledges of the land: one wall along the edge of what the author raised with the cliff brushes, never on their own. The wall
+/// follows the shape of all strokes together, so hills, other strokes and water beside it neither tear it nor double it. Computed in
+/// squares of <see cref="Region"/> metres when somebody looks there or walks there, always the same for the same land, so squares join.
 /// </summary>
 public sealed class LedgeField
 {
-    public const double Step = 2.5, Region = 64, Grid = 1;
-    /// <summary>Slopes, metres up a metre across: a middle ledge starts and stands whole; a high one starts and stands whole.</summary>
-    public const double MidFrom = .45, MidFull = .65, HighFrom = 1.0, HighFull = 1.25;
+    public const double Region = 64, Grid = 1;
     /// <summary>Less than this of a wall does not stop anybody: the slope is climbed there.</summary>
     public const double Stops = .35;
-    /// <summary>How far down the slope water still makes it a shore: a steep bank falling to the sea gets no ledges.</summary>
-    private const int ShoreReach = 52;
     private readonly Relief relief; private readonly Func<double, double, TerrainMaterial?> groundAt; private readonly double width, depth;
     private readonly ConcurrentDictionary<(int X, int Z), Ledge[]> regions = new();
 
@@ -111,77 +109,46 @@ public sealed class LedgeField
         double x0 = region.X * Region, z0 = region.Z * Region;
         // Ledges stand only where the author drew them with the cliff brush; the land of the map alone is shown by light.
         if (!relief.CliffIn(x0 - 8, z0 - 8, x0 + Region + 8, z0 + Region + 8)) return [];
-        // A quick look over the square first: most land climbs gently and has no ledges at all.
-        const int Coarse = 8; var steep = false;
-        var rough = new double[Coarse + 1, Coarse + 1];
-        for (var j = 0; j <= Coarse; j++) for (var i = 0; i <= Coarse; i++) rough[i, j] = relief.At(x0 + i * Region / Coarse, z0 + j * Region / Coarse);
-        for (var j = 0; j < Coarse && !steep; j++)
-            for (var i = 0; i < Coarse && !steep; i++)
-            {
-                double a = rough[i, j], b = rough[i + 1, j], c = rough[i, j + 1], d = rough[i + 1, j + 1];
-                // A sharp step inside a square of 8 m shows as a difference: one ledge height there is reason to look closer.
-                if (Math.Max(Math.Max(a, b), Math.Max(c, d)) - Math.Min(Math.Min(a, b), Math.Min(c, d)) > Math.Min(Step * .8, MidFrom * .8 * Region / Coarse)) steep = true;
-            }
-        if (!steep) return [];
-        var n = (int)(Region / Grid);
-        var h = new double[n + 1, n + 1];
-        for (var j = 0; j <= n; j++) for (var i = 0; i <= n; i++) h[i, j] = relief.At(x0 + i * Grid, z0 + j * Grid);
-        var biomes = new Dictionary<(int, int), string?>();
-        var found = new List<Ledge>();
-        for (var j = 0; j < n; j++)
-            for (var i = 0; i < n; i++)
-            {
-                double h00 = h[i, j], h10 = h[i + 1, j], h01 = h[i, j + 1], h11 = h[i + 1, j + 1];
-                double gx = (h10 - h00 + h11 - h01) / (2 * Grid), gz = (h01 - h00 + h11 - h10) / (2 * Grid), slope = Math.Sqrt(gx * gx + gz * gz);
-                if (slope < MidFrom) continue;
-                double cx = x0 + (i + .5) * Grid, cz = z0 + (j + .5) * Grid, ux = gx / slope, uz = gz / slope;
-                // A step or an even slope? The land five to seven metres up and down: a step has gentle land on both sides.
-                var rise = relief.At(cx + ux * 3, cz + uz * 3) - relief.At(cx - ux * 3, cz - uz * 3);
-                var around = Math.Max(relief.At(cx + ux * 7, cz + uz * 7) - relief.At(cx + ux * 5, cz + uz * 5), relief.At(cx - ux * 5, cz - uz * 5) - relief.At(cx - ux * 7, cz - uz * 7)) / 2;
-                // How much of a step it is: the ends of a short break fade into the land instead of standing cut off.
-                var stepness = Smooth(.3, .6, slope - 3 * around);
-                if (stepness > 0 && rise >= 2)
-                {
-                    // Every contour of a step has its wall: a middle one, or one high one where it climbs five metres. A taller break
-                    // keeps only the walls of its middle five metres: walls stacked one on another look like barrels, not a cliff.
-                    var middle = (relief.At(cx + ux * 3, cz + uz * 3) + relief.At(cx - ux * 3, cz - uz * 3)) / 2;
-                    double mid = Smooth(MidFrom, MidFull, slope), high = Smooth(HighFrom, HighFull, slope), tall = Smooth(3.5, 4.5, rise), real = Smooth(.8, 2, rise);
-                    for (var k = (long)Math.Ceiling(Math.Min(Math.Min(h00, h10), Math.Min(h01, h11)) / Step - .5); (k + .5) * Step <= Math.Max(Math.Max(h00, h10), Math.Max(h01, h11)); k++)
-                    {
-                        var (drop, strength) = k % 2 == 0 && tall >= .5 ? (5.0, Math.Max(mid, high) * tall) : (2.5, mid * real * (1 - tall));
-                        if (rise > 6 && Math.Abs((k + .5) * Step - middle) > Step) continue;
-                        Add(h, i, j, (k + .5) * Step, drop, strength * stepness, cx, cz, gx, gz, slope);
-                    }
-                }
-            }
+        var n = (int)(Region / Grid); var found = new List<Ledge>(); var near = new double[n + 1, n + 1]; var high = new double[n + 1, n + 1];
+        for (var j = 0; j <= n; j++) for (var i = 0; i <= n; i++) { near[i, j] = relief.InCliff(x0 + i * Grid, z0 + j * Grid, false); high[i, j] = relief.InCliff(x0 + i * Grid, z0 + j * Grid, true); }
+        Span<(double X, double Z)> cross = stackalloc (double, double)[4];
+        Along(high, true, cross); Along(near, false, cross);
         return [.. found];
 
-        void Add(double[,] g, int i, int j, double level, double drop, double strength, double cx, double cz, double gx, double gz, double slope)
+        // The contour of one shape, cell by cell (marching squares), half a metre inside its rim, where the land climbs most.
+        void Along(double[,] g, bool tall, Span<(double X, double Z)> cross)
         {
-            if (strength < .05) return;
-            // The ground of this very cell: a road two metres wide still opens the wall.
-            if (!biomes.TryGetValue((i, j), out var biome))
-            {
-                biome = LedgeKit.Biome(groundAt(cx, cz));
-                // A wall standing in water, or on the bank falling to it, is the shore: the water's edge draws that, not a ledge.
-                for (var d = 4; biome is not null && d <= ShoreReach; d += 12)
-                    if (groundAt(cx - gx / slope * d, cz - gz / slope * d) is { Water: true }) biome = null;
-                biomes[(i, j)] = biome;
-            }
-            if (biome is null) return;
-            if (biome == "bank" && drop > 2.5) drop = 2.5; // banks are never high
-            // Marching squares: where the contour crosses the sides of the cell.
-            Span<(double X, double Z)> cross = stackalloc (double, double)[4];
-            var count = 0; double ax = x0 + i * Grid, az = z0 + j * Grid;
-            Edge(g[i, j], g[i + 1, j], ax, az, ax + Grid, az, level, cross, ref count);
-            Edge(g[i + 1, j], g[i + 1, j + 1], ax + Grid, az, ax + Grid, az + Grid, level, cross, ref count);
-            Edge(g[i, j + 1], g[i + 1, j + 1], ax, az + Grid, ax + Grid, az + Grid, level, cross, ref count);
-            Edge(g[i, j], g[i, j + 1], ax, az, ax, az + Grid, level, cross, ref count);
-            for (var p = 0; p + 1 < count; p += 2)
-            {
-                found.Add(new(cross[p].X, cross[p].Z, cross[p + 1].X, cross[p + 1].Z, drop, strength, strength, -gx / slope, -gz / slope, biome));
-            }
+            const double level = .5;
+            for (var j = 0; j < n; j++)
+                for (var i = 0; i < n; i++)
+                {
+                    var above = (g[i, j] >= level ? 1 : 0) + (g[i + 1, j] >= level ? 1 : 0) + (g[i, j + 1] >= level ? 1 : 0) + (g[i + 1, j + 1] >= level ? 1 : 0); if (above is 0 or 4) continue;
+                    double ax = x0 + i * Grid, az = z0 + j * Grid, cx = ax + Grid / 2, cz = az + Grid / 2;
+                    double gx = g[i + 1, j] - g[i, j] + g[i + 1, j + 1] - g[i, j + 1], gz = g[i, j + 1] - g[i, j] + g[i + 1, j + 1] - g[i + 1, j], slope = Math.Sqrt(gx * gx + gz * gz); if (slope < 1e-6) continue;
+                    double downX = -gx / slope, downZ = -gz / slope;
+                    // Under a high cliff the edge of a low one is buried; a high one standing on a low one falls only onto it.
+                    if (!tall && relief.InCliff(cx, cz, true) >= level) continue;
+                    var drop = tall && relief.InCliff(cx + downX * 1.5, cz + downZ * 1.5, false) < level ? Relief.HighCliff : Relief.Cliff;
+                    // The ground of this very cell: a road two metres wide still opens the wall.
+                    if (LedgeKit.Biome(groundAt(cx, cz)) is not { } biome) continue;
+                    // A fall needs water below it too: at the very shore the wall is already land.
+                    if (biome == Waterfall.Biome && LedgeKit.Biome(groundAt(cx + downX * 1.5, cz + downZ * 1.5)) is { } under && under != biome) biome = under;
+                    if (biome == "bank") drop = Relief.Cliff; // banks are never high
+                    var count = 0;
+                    Edge(g[i, j], g[i + 1, j], ax, az, ax + Grid, az, level, cross, ref count);
+                    Edge(g[i + 1, j], g[i + 1, j + 1], ax + Grid, az, ax + Grid, az + Grid, level, cross, ref count);
+                    Edge(g[i, j + 1], g[i + 1, j + 1], ax, az + Grid, ax + Grid, az + Grid, level, cross, ref count);
+                    Edge(g[i, j], g[i, j + 1], ax, az, ax, az + Grid, level, cross, ref count);
+                    for (var p = 0; p + 1 < count; p += 2) found.Add(new(cross[p].X, cross[p].Z, cross[p + 1].X, cross[p + 1].Z, drop, 1, 1, downX, downZ, biome));
+                }
         }
+    }
+    /// <summary>Whether the picture of a wall hangs over this point: the moving water of the game must not run over it.</summary>
+    public bool Hangs(double x, double z)
+    {
+        foreach (var l in In(x - 1, z - LedgeRaster.Below, x + 1, z + .6))
+            if (l.DownZ > .12 && x >= Math.Min(l.AX, l.BX) - .4 && x <= Math.Max(l.AX, l.BX) + .4 && z <= Math.Max(l.AZ, l.BZ) + l.Drop + .9) return true;
+        return false;
     }
     private static void Edge(double a, double b, double ax, double az, double bx, double bz, double level, Span<(double X, double Z)> cross, ref int count)
     {

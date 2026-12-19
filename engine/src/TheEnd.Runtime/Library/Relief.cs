@@ -88,34 +88,79 @@ public sealed class Relief
 {
     /// <summary>How far one stroke of the raise or lower brush moves the ground at its middle, as a share of its radius.</summary>
     public const double Push = .12;
-    /// <summary>How much one stroke of the cliff brush lifts the land inside it: one middle ledge. Two strokes make a high one.</summary>
-    public const double Cliff = 2.5;
+    /// <summary>How much the cliff brush lifts the land inside it: one middle ledge, or a high one. Strokes that touch are one cliff, however many there are.</summary>
+    public const double Cliff = 2.5, HighCliff = 5;
     /// <summary>Metres over which the cliff brush climbs: steep, so a ledge stands there.</summary>
     public const double CliffEdge = 1;
     /// <summary>Sun from the upper left of the screen, as everything else in the world is lit.</summary>
     private const double LightX = -.7071, LightZ = -.7071;
     private readonly HeightMap? map; private readonly double cellX, cellZ;
     private readonly (TerrainStroke Stroke, string Kind, double MinX, double MinZ, double MaxX, double MaxZ)[] brushes;
-    public bool Flat => map is null && brushes.Length == 0;
+    // The strokes that make cliffs, with the eraser between them, in the order they were painted.
+    private readonly (TerrainStroke Stroke, double Radius, string Kind, double MinX, double MinZ, double MaxX, double MaxZ)[] cliffs;
+    /// <summary>A dab thinner than this would be a needle, not a piece of cliff.</summary>
+    private const double Thinnest = 1.5;
+    /// <summary>Farther outside a cliff than this nobody asks how far it is.</summary>
+    private const double CliffNear = 3;
+    /// <summary>A slit narrower than this between two strokes is closed, metres.</summary>
+    private const double CliffBridge = 3.4;
+    public bool Flat => map is null && brushes.Length == 0 && cliffs.Length == 0;
     /// <summary>Whether nothing lifts or lowers the land near this box: one hill somewhere must not cost the whole continent its light.</summary>
-    public bool FlatIn(double x0, double z0, double x1, double z1) => map is null && !brushes.Any(b => b.MaxX >= x0 && b.MinX <= x1 && b.MaxZ >= z0 && b.MinZ <= z1);
+    public bool FlatIn(double x0, double z0, double x1, double z1) => map is null && !cliffs.Any(b => b.Kind != "erase" && b.MaxX >= x0 && b.MinX <= x1 && b.MaxZ >= z0 && b.MinZ <= z1) && !brushes.Any(b => b.Kind != "erase" && b.MaxX >= x0 && b.MinX <= x1 && b.MaxZ >= z0 && b.MinZ <= z1);
     /// <summary>Whether a stroke of the cliff brush reaches into this box: ledges stand only where the author drew a cliff.</summary>
     public bool CliffIn(double x0, double z0, double x1, double z1)
     {
-        foreach (var b in brushes)
-            if (b.Kind == "height_cliff" && b.MaxX + CliffEdge >= x0 && b.MinX - CliffEdge <= x1 && b.MaxZ + CliffEdge >= z0 && b.MinZ - CliffEdge <= z1) return true;
+        foreach (var b in cliffs)
+            if (b.Kind != "erase" && b.MaxX >= x0 && b.MinX <= x1 && b.MaxZ >= z0 && b.MinZ <= z1) return true;
         return false;
+    }
+    /// <summary>
+    /// How deep inside the cliffs of one height a point lies, metres (negative: outside, no less than -3). All strokes together are one
+    /// shape, so a dab beside a cliff carries its edge on, and a slit between two strokes facing each other closes; the eraser bites pieces
+    /// out of what was painted before it.
+    /// </summary>
+    internal double InCliff(double x, double z, bool high)
+    {
+        // From the last stroke back: an eraser limits only what lies under it.
+        double best = -CliffNear, bestX = 0, bestZ = 0, limit = double.MaxValue, bridge = 0; Span<(double Inside, double X, double Z)> others = stackalloc (double, double, double)[24]; var count = 0;
+        for (var i = cliffs.Length - 1; i >= 0; i--)
+        {
+            var b = cliffs[i]; if (b.Kind != "erase" && b.Kind != (high ? "height_cliff_high" : "height_cliff") || x < b.MinX || x > b.MaxX || z < b.MinZ || z > b.MaxZ) continue;
+            var (far, dx, dz) = Nearest(b.Stroke, x, z); var d = b.Radius - far;
+            if (b.Kind == "erase") { limit = Math.Min(limit, -d); if (limit <= -CliffNear) break; continue; }
+            d = Math.Min(d, limit); if (far > 1e-9) { dx /= far; dz /= far; }
+            if (count < others.Length) others[count++] = (d, dx, dz);
+            if (d > best) (best, bestX, bestZ) = (d, dx, dz);
+        }
+        if (best is >= 1 or <= -CliffNear) return best;
+        // Between two rims that look at each other, less than the bridge apart, the land stands as high as on both sides.
+        for (var i = 0; i < count; i++)
+        {
+            var (d, dx, dz) = others[i]; var opposite = -(dx * bestX + dz * bestZ); if (opposite <= .2) continue;
+            bridge = Math.Max(bridge, Math.Clamp((opposite - .2) / .4, 0, 1) * Math.Clamp((CliffBridge + Math.Min(0, best) + Math.Min(0, d)) / .8, 0, 1));
+        }
+        return best + (1 - best) * bridge;
+    }
+    private double Cliffs(double x, double z)
+    {
+        if (cliffs.Length == 0) return 0;
+        static double Edge(double inside) { var t = Math.Clamp(inside / CliffEdge, 0, 1); return t * t * (3 - 2 * t); }
+        return Math.Max(Cliff * Edge(InCliff(x, z, false)), HighCliff * Edge(InCliff(x, z, true)));
     }
 
     public Relief(HeightMap? map, IEnumerable<TerrainStroke> strokes, double width, double depth)
     {
         this.map = map; cellX = map is null ? 1 : width / map.Width; cellZ = map is null ? 1 : depth / map.Height;
-        brushes = [.. strokes.Where(s => s.Points.Count > 0 && TerrainMaterials.Find(s.Material)?.IsHeight == true).Select(s => (s, s.Material,
+        // The eraser levels what was raised before it and takes cliffs away; with nothing raised before it there is nothing to do.
+        var all = strokes.Where(s => s.Points.Count > 0 && (s.Material == "erase" || TerrainMaterials.Find(s.Material)?.IsHeight == true)).ToList();
+        static bool Stands(TerrainStroke s) => s.Material is "height_cliff" or "height_cliff_high";
+        cliffs = [.. all.SkipWhile(s => !Stands(s)).Where(s => Stands(s) || s.Material == "erase").Select(s => { double r = Stands(s) ? Math.Max(Thinnest, s.Radius) : s.Radius, far = r + CliffNear; return (s, r, s.Material, s.Points.Min(p => p.X) - far, s.Points.Min(p => p.Z) - far, s.Points.Max(p => p.X) + far, s.Points.Max(p => p.Z) + far); })];
+        brushes = [.. all.Where(s => !Stands(s)).SkipWhile(s => s.Material == "erase").Select(s => (s, s.Material,
             s.Points.Min(p => p.X) - s.Radius, s.Points.Min(p => p.Z) - s.Radius, s.Points.Max(p => p.X) + s.Radius, s.Points.Max(p => p.Z) + s.Radius))];
     }
 
     /// <summary>Metres above the sea.</summary>
-    public double At(double x, double z) => At(x, z, brushes.Length);
+    public double At(double x, double z) => At(x, z, brushes.Length) + Cliffs(x, z);
 
     private double At(double x, double z, int upTo)
     {
@@ -129,8 +174,8 @@ public sealed class Relief
             {
                 "height_raise" => h + stroke.Radius * Push * reach,
                 "height_lower" => h - stroke.Radius * Push * reach,
-                // A step: the land inside the stroke stands one ledge higher, with a sharp edge where a ledge will stand.
-                "height_cliff" => h + Cliff * Edge(stroke, x, z),
+                // Back to the land of the map, softly at the rim.
+                "erase" => h + (Map(x, z) - h) * Math.Min(1, reach * 2),
                 // The level where the stroke began, before it: a terrace for a house, a road, a field.
                 "height_flat" => h + (At(stroke.Points[0].X, stroke.Points[0].Z, i) - h) * Math.Min(1, reach * 1.6),
                 // The mean of the ground around, without the brushes that smooth: soft, never a sudden pit.
@@ -152,8 +197,8 @@ public sealed class Relief
         for (var i = 0; i < upTo; i++)
         {
             var (stroke, kind, minX, minZ, maxX, maxZ) = brushes[i];
-            if (kind is not ("height_raise" or "height_lower" or "height_cliff") || x < minX || x > maxX || z < minZ || z > maxZ) continue;
-            h += kind == "height_cliff" ? Cliff * Edge(stroke, x, z) : (kind == "height_raise" ? 1 : -1) * stroke.Radius * Push * Reach(stroke, x, z);
+            if (kind is not ("height_raise" or "height_lower" or "erase") || x < minX || x > maxX || z < minZ || z > maxZ) continue;
+            if (kind == "erase") h += (Map(x, z) - h) * Math.Min(1, Reach(stroke, x, z) * 2); else h += (kind == "height_raise" ? 1 : -1) * stroke.Radius * Push * Reach(stroke, x, z);
         }
         return h;
     }
@@ -162,10 +207,16 @@ public sealed class Relief
     {
         var d = Distance(stroke, x, z) / stroke.Radius; return d >= 1 ? 0 : .5 + .5 * Math.Cos(d * Math.PI);
     }
-    /// <summary>1 inside the stroke, 0 outside, the change taking <see cref="CliffEdge"/> metres: steep enough for a ledge.</summary>
-    private static double Edge(TerrainStroke stroke, double x, double z)
+    /// <summary>Metres from the path of the stroke, and the way to its nearest point.</summary>
+    private static (double Far, double X, double Z) Nearest(TerrainStroke stroke, double x, double z)
     {
-        var t = Math.Clamp((stroke.Radius - Distance(stroke, x, z)) / CliffEdge, 0, 1); return t * t * (3 - 2 * t);
+        double best = double.MaxValue, bx = 0, bz = 0; var points = stroke.Points;
+        for (var p = 0; p < Math.Max(1, points.Count - 1); p++)
+        {
+            var from = points[p]; var to = p + 1 < points.Count ? points[p + 1] : from; double dx = to.X - from.X, dz = to.Z - from.Z, length = dx * dx + dz * dz, px = x - from.X, pz = z - from.Z;
+            var t = length > 0 ? Math.Clamp((px * dx + pz * dz) / length, 0, 1) : 0; px -= dx * t; pz -= dz * t; var d = px * px + pz * pz; if (d < best) (best, bx, bz) = (d, -px, -pz);
+        }
+        return (Math.Sqrt(best), bx, bz);
     }
     /// <summary>Metres from the path of the stroke.</summary>
     private static double Distance(TerrainStroke stroke, double x, double z)

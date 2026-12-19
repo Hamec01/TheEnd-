@@ -97,7 +97,7 @@ public sealed partial class NativeViewport
         {
             DrawSprites(belowTerrain);
             DrawTerrain(false, camera, width, height);
-            batch.End(); DrawWater(camera, width, height);
+            batch.End(); DrawWater(camera, width, height); DrawFalls(camera, width, height);
             batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
             DrawSprites(ground);
         }

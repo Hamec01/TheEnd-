@@ -61,8 +61,25 @@ public static class TerrainRaster
             "mud" => Tone(tile, .55, .5, .45, 1.25),
             "road" => Road(tile, packTile("terrain_v1_gravel") is { } gravel ? Resample(Seamless(gravel), tile.Size) : null),
             "swamp" => Swamp(tile, packTile("terrain_v1_water_shallow") is { } water ? Resample(Seamless(water), tile.Size) : null),
-            _ => tile
+            _ => material.Water ? Even(tile) : tile
         };
+    }
+
+    /// <summary>The tile without broad light and dark bands: repeated over a lake they would rule it with stripes. The small pattern stays.</summary>
+    private static TerrainTile Even(TerrainTile tile)
+    {
+        var n = tile.Size; var output = (byte[])tile.Rgba.Clone(); var reach = Math.Max(1, n / 12);
+        for (var c = 0; c < 3; c++)
+            foreach (var down in new[] { true, false })
+            {
+                var mean = new double[n]; double all = 0; for (var a = 0; a < n; a++) { for (var b = 0; b < n; b++) mean[a] += output[(down ? a * n + b : b * n + a) * 4 + c]; mean[a] /= n; all += mean[a] / n; }
+                for (var a = 0; a < n; a++)
+                {
+                    double near = 0; for (var k = -reach; k <= reach; k++) near += mean[((a + k) % n + n) % n]; near /= 2 * reach + 1;
+                    for (var b = 0; b < n; b++) { var i = (down ? a * n + b : b * n + a) * 4 + c; output[i] = Byte(output[i] + all - near); }
+                }
+            }
+        return tile with { Rgba = output };
     }
 
     /// <summary>Area-averaged smaller copy of a square picture (a box filter); a picture already that small is returned as it is.</summary>
@@ -296,7 +313,7 @@ public static class TerrainRaster
         // a stroke near the block are measured. A map painted over many times costs about as much as one painted once.
         const int block = 8; var half = block * metre * .7072;
         var nearest = new double[layers.Count]; var close = new List<Segment>();
-        var r = new double[block * block]; var g = new double[block * block]; var b = new double[block * block]; var a = new double[block * block]; // premultiplied while composing
+        var r = new double[block * block]; var g = new double[block * block]; var b = new double[block * block]; var a = new double[block * block]; var wet = new double[block * block]; // premultiplied while composing; wet: how much water lies there already
         for (var by = 0; by < pixels; by += block)
             for (var bx = 0; bx < pixels; bx += block)
             {
@@ -310,14 +327,14 @@ public static class TerrainRaster
                     nearest[first] = least;
                     if (least + half <= layer.Inner) break; // hides everything painted before it
                 }
-                Array.Clear(r); Array.Clear(g); Array.Clear(b); Array.Clear(a);
+                Array.Clear(r); Array.Clear(g); Array.Clear(b); Array.Clear(a); Array.Clear(wet);
                 for (var l = first; l < layers.Count; l++)
                 {
                     var layer = layers[l]; if (nearest[l] - half >= layer.Reach) continue;
                     var material = layer.Material; var erase = material.Kind == "erase";
                     // Deep inside nothing depends on the distance to the edge.
                     var deep = nearest[l] + half <= layer.Inner - (erase ? 0 : material.Water ? 3 : .35);
-                    if (deep && erase) { Array.Clear(r); Array.Clear(g); Array.Clear(b); Array.Clear(a); continue; }
+                    if (deep && erase) { Array.Clear(wet); Array.Clear(r); Array.Clear(g); Array.Clear(b); Array.Clear(a); continue; }
                     close.Clear();
                     if (!deep) for (var i = 0; i < layer.Path.Length; i++) if (layer.FromBlock[i] <= nearest[l] + half * 2) close.Add(layer.Path[i]);
                     for (var y = 0; y < block && by + y < pixels; y++)
@@ -335,15 +352,15 @@ public static class TerrainRaster
                                 cover = Smooth((inside + soft) / (2 * soft)); if (cover <= 0) continue;
                             }
                             var rest = 1 - cover;
-                            if (erase) { r[i] *= rest; g[i] *= rest; b[i] *= rest; a[i] *= rest; continue; }
+                            if (erase) { wet[i] *= rest; r[i] *= rest; g[i] *= rest; b[i] *= rest; a[i] *= rest; continue; }
                             var texture = layer.Texture!;
                             var (cr, cg, cb) = Sample(texture, wx / material.TileMeters * texture.Size - .5, wz / material.TileMeters * texture.Size - .5, true);
                             double fr = cr, fg = cg, fb = cb;
                             if (material.Water)
                             {
                                 // Foam along the bank, then the water darkens as it deepens.
-                                var foam = inside >= .45 ? 0 : Math.Clamp(1 - inside / .45, 0, 1) * (.55 + .45 * WorldNoise(wx / .6 + 9, wz / .6)) * .55;
-                                var depth = Math.Clamp(inside / 3, 0, 1) * .18;
+                                var foam = inside >= .45 ? 0 : Math.Clamp(1 - inside / .45, 0, 1) * (.55 + .45 * WorldNoise(wx / .6 + 9, wz / .6)) * .55 * (1 - wet[i]);
+                                var depth = Math.Max(Math.Clamp(inside / 3, 0, 1), wet[i]) * .18; // water painted over water has no bank inside it
                                 fr = (fr * (1 - depth)) * (1 - foam) + 240 * foam; fg = (fg * (1 - depth)) * (1 - foam) + 248 * foam; fb = (fb * (1 - depth * .5)) * (1 - foam) + 250 * foam;
                             }
                             else
@@ -351,7 +368,7 @@ public static class TerrainRaster
                                 var shade = 1 - Math.Clamp(1 - inside / .35, 0, 1) * .16; // a soft shadow under the rim of the ground
                                 fr *= shade; fg *= shade; fb *= shade;
                             }
-                            r[i] = fr * cover + r[i] * rest; g[i] = fg * cover + g[i] * rest; b[i] = fb * cover + b[i] * rest; a[i] = cover + a[i] * rest;
+                            r[i] = fr * cover + r[i] * rest; g[i] = fg * cover + g[i] * rest; b[i] = fb * cover + b[i] * rest; a[i] = cover + a[i] * rest; wet[i] = (material.Water ? cover : 0) + wet[i] * rest;
                         }
                     }
                 }

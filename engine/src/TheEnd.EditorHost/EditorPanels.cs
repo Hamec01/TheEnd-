@@ -786,6 +786,9 @@ public sealed class TerrainPanel : ContentControl
             System.Windows.Automation.AutomationProperties.SetName(load, what + ": загрузить PNG"); System.Windows.Automation.AutomationProperties.SetName(save, what + ": сохранить PNG"); System.Windows.Automation.AutomationProperties.SetName(remove, what + ": убрать");
             stack.Children.Add(Ui.Row(load, save, remove));
         }
+        RadioButton? rockBrush = null;
+        // Choosing what ridge to draw means wanting to draw it: the brush of the mountains is taken up, whatever was in hand.
+        void TakeRidge() { if (rockBrush is not null) rockBrush.IsChecked = true; toggle.IsChecked = true; }
         // Grounds drawn with the terrain pack's tiles; below them the rule brushes, which change only how the ground is walked.
         foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Лес", new[] { "forest" }), ("Горы", new[] { "mountain", "cover_erase" }), ("Высота", new[] { "height" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {
@@ -794,24 +797,24 @@ public sealed class TerrainPanel : ContentControl
             {
                 var swatch = new System.Windows.Shapes.Rectangle { Width = 10, Height = 10, Margin = new Thickness(0, 0, 4, 0), Fill = new SolidColorBrush(Color.FromRgb(m.Base.R, m.Base.G, m.Base.B)) };
                 var label = new StackPanel { Orientation = Orientation.Horizontal }; label.Children.Add(swatch); label.Children.Add(new TextBlock { Text = m.Name, Foreground = Ui.Text });
-                var rules = m.Kind == "height" ? m.Id switch { "height_raise" => $"поднимает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_lower" => $"опускает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_flat" => "ровняет до высоты, где начат мазок", "height_cliff" => $"поднимает землю внутри мазка на {Relief.Cliff:0.#} м с крутым краем: там встаёт уступ, через него не пройти", _ => "сглаживает бугры и ямы" } : m.Kind == "forest" ? "растёт поверх земли, деревья не пускают" : m.Kind == "mountain" ? "стоят поверх земли, не пройти" : m.Kind == "cover_erase" ? "стирает лес и горы, землю не трогает" : m.Kind == "erase" ? "стирает всё, что нарисовано раньше: землю, дороги, лес и горы" : m.Kind == "erase" ? "стирает мазки под собой" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
+                var rules = m.Kind == "height" ? m.Id switch { "height_raise" => $"поднимает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_lower" => $"опускает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_flat" => "ровняет до высоты, где начат мазок", "height_cliff" => $"стенка {Relief.Cliff:0.#} м по краю мазка, не пройти; новый мазок рядом продолжает ту же стенку, на воде — водопад", "height_cliff_high" => $"стенка {Relief.HighCliff:0.#} м по краю мазка, не пройти; новый мазок рядом продолжает ту же стенку, на воде — водопад", _ => "сглаживает бугры и ямы" } : m.Kind == "forest" ? "растёт поверх земли, деревья не пускают" : m.Kind == "mountain" ? "стоят поверх земли, не пройти" : m.Kind == "cover_erase" ? "стирает лес и горы, землю не трогает" : m.Kind == "erase" ? "стирает всё, что нарисовано раньше: землю, дороги, лес, горы, подъёмы и обрывы" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
                 var button = new RadioButton { Content = label, GroupName = "terrain", IsChecked = m.Id == material, Margin = new Thickness(4), ToolTip = $"{m.Name}: {rules}" };
                 System.Windows.Automation.AutomationProperties.SetName(button, m.Name);
-                var key = m.Id; button.Checked += (_, _) => { material = key; Push(); };
+                var key = m.Id; button.Checked += (_, _) => { material = key; Push(); }; if (key == "mount_rock") rockBrush = button;
                 materials.Children.Add(button);
             }
             if (title == "Горы") stack.Children.Add(Mountains());
         }
         UIElement Mountains()
         {
-            var box = new GroupBox { Header = "Хребет (Каменные горы)" }; var inside = new StackPanel(); box.Content = inside;
+            var box = new GroupBox { Header = "Хребет — кисть «Каменные горы»" }; var inside = new StackPanel(); box.Content = inside;
             void Choice(string name, (string Id, string Name, string Tip)[] options, Func<string> now, Action<string> set)
             {
                 inside.Children.Add(Ui.Label(name)); var row = new WrapPanel(); inside.Children.Add(row);
                 foreach (var (id, title, tip) in options)
                 {
                     var button = new RadioButton { Content = new TextBlock { Text = title, Foreground = Ui.Text }, GroupName = "mountain-" + name, IsChecked = id == now(), Margin = new Thickness(4), ToolTip = tip };
-                    System.Windows.Automation.AutomationProperties.SetName(button, title); button.Checked += (_, _) => set(id); row.Children.Add(button);
+                    System.Windows.Automation.AutomationProperties.SetName(button, title); button.Checked += (_, _) => { set(id); TakeRidge(); }; button.Click += (_, _) => TakeRidge(); row.Children.Add(button); // a click on what is chosen already counts too
                 }
             }
             Choice("Высота", [("crag", "Скалы", "до 14 м"), ("mount", "Горы", "до 36 м"), ("giant", "Исполины", "до 70 м: вблизи видно подножие и стену, вершину — издалека")], () => mountainSize, v => mountainSize = v);
@@ -824,7 +827,7 @@ public sealed class TerrainPanel : ContentControl
                 session.Apply([EditorSession.Op("terrain.remove") with { TerrainStrokeId = last.Id },
                     EditorSession.Op("terrain.paint") with { TerrainStroke = last with { Id = "terrain-" + Guid.NewGuid().ToString("N"), Mountain = MountainFor(last.Material) } }], "Последний хребет собран по-другому.");
             }));
-            inside.Children.Add(Ui.Label("Ведите линию: вдоль неё встанут горы нужной ширины даже от тонкой кисти. Широкая кисть заполняет горами всю область. Не пройти нигде; дорога поверх открывает перевал. Лес гору не стирает, стирает «Убрать лес и горы».", true, 11));
+            inside.Children.Add(Ui.Label("Выбор включает кисть «Каменные горы». Ведите линию: вдоль неё встанут горы нужной ширины даже от тонкой кисти. Широкая кисть заполняет горами всю область. Не пройти нигде; дорога поверх открывает перевал. Лес гору не стирает, стирает «Убрать лес и горы».", true, 11));
             return box;
         }
         // Each step of the slider multiplies: fine for a path, and still reaching the size of a continent's coast.

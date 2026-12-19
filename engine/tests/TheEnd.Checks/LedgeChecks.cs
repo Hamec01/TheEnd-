@@ -27,8 +27,19 @@ public static class LedgeChecks
         var ring = plateau.In(400, 400, 600, 600).ToList();
         check(ring.Count > 100 && ring.All(l => Far(l, 500, 500) is > 28.5 and < 30.2 && l.Drop == 2.5 && l.Biome == "earth"), $"ledges: the cliff brush rings a plateau with one middle wall at its edge ({ring.Count} pieces, {ring.Min(l => Far(l, 500, 500)):0.00}..{ring.Max(l => Far(l, 500, 500)):0.00} m, drops {string.Join(",", ring.Select(l => l.Drop).Distinct())}, {string.Join(",", ring.Select(l => l.Biome).Distinct())})");
         check(ring.All(l => ((l.AX + l.BX) / 2 - 500) * l.DownX + ((l.AZ + l.BZ) / 2 - 500) * l.DownZ > 0) && ring.Count(l => l.Strength > .9) > ring.Count * .9, "ledges: every wall faces down, away from the plateau, and stands whole");
-        var twice = Field([Stroke("cliff", "height_cliff", 30, (500, 500)), Stroke("cliff2", "height_cliff", 30, (500, 500))]).In(400, 400, 600, 600).Where(l => l.Strength > .5).ToList();
-        check(twice.Count > 100 && twice.All(l => l.Drop == 5), "ledges: two strokes of the cliff brush make one high wall, not two middle ones");
+        var twice = Field([Stroke("cliff", "height_cliff", 30, (500, 500)), Stroke("cliff2", "height_cliff", 30, (500, 500))]).In(400, 400, 600, 600).ToList();
+        check(twice.SequenceEqual(ring), "ledges: painting the same cliff again changes nothing");
+        var tower = Field([Stroke("cliff", "height_cliff", 30, (500, 500)), Stroke("top", "height_cliff_high", 12, (500, 500)), Stroke("alone", "height_cliff_high", 12, (600, 500))]);
+        check(tower.In(480, 480, 520, 520).All(l => l.Drop == 2.5) && tower.In(580, 480, 620, 520).ToList() is { Count: > 40 } lone && lone.All(l => l.Drop == 5), "ledges: the high cliff brush makes a wall of 5 m, or one step more on top of a low cliff");
+        // The author's case: a long cliff painted in strokes and dabs, over hills and along a lake, is one unbroken wall.
+        TerrainStroke[] patchwork = [Stroke("h", "height_raise", 40, (520, 520)), Stroke("a", "height_cliff", 11, (440, 500), (480, 505)), Stroke("b", "height_cliff", 11, (495, 506), (540, 500)), Stroke("c", "height_cliff", .5, (487, 516)), Stroke("d", "height_cliff", .5, (470, 514)), Stroke("lake", "shallow", 30, (500, 560)), Stroke("stream", "shallow", 4, (515, 480), (515, 560))];
+        var one = Field(patchwork).In(400, 440, 600, 600).ToList(); var ends = new Dictionary<(long, long), int>(); foreach (var l in one) foreach (var (x, z) in new[] { (l.AX, l.AZ), (l.BX, l.BZ) }) { var key = ((long)Math.Round(x * 1000), (long)Math.Round(z * 1000)); ends[key] = ends.GetValueOrDefault(key) + 1; }
+        check(one.Count > 150 && ends.Values.All(v => v % 2 == 0) && one.All(l => l.Drop == 2.5), $"ledges: a cliff painted in pieces over a hill beside a lake is one closed wall ({one.Count} pieces, {ends.Values.Count(v => v % 2 != 0)} loose ends)");
+        check(one.Any(l => l.Biome == "water" && l.DownZ > .8) && one.Where(l => l.Biome == "water").All(l => Math.Abs((l.AX + l.BX) / 2 - 515) < 6) && one.Any(l => l.Biome == "earth"), "ledges: a stream over the cliff is a waterfall, as wide as the stream");
+        // Two dabs a step apart facing each other: the slit between them closes; far apart they stay two.
+        check(new Relief(null, [Stroke("p", "height_cliff", 10, (480, 500)), Stroke("q", "height_cliff", 10, (502, 500))], side, side).At(491, 500) == 2.5 && new Relief(null, [Stroke("p", "height_cliff", 10, (480, 500)), Stroke("q", "height_cliff", 10, (506, 500))], side, side).At(493, 500) == 0, "ledges: a narrow slit between two strokes closes, a real gap stays");
+        var bitten = new Relief(null, [.. patchwork, Stroke("e", "erase", 15, (460, 500))], side, side); var rest = new LedgeField(bitten, (_, _) => TerrainMaterials.Find("grass"), side, side).In(400, 440, 600, 600).ToList();
+        check(rest.Count > 60 && rest.All(l => Far(l, 460, 500) > 14) && bitten.At(460, 500) == 0 && Math.Abs(bitten.At(520, 500) - 4.9) < .05, "ledges: the eraser bites a piece out of the cliff and levels the land there");
 
         // The land of the map alone, however steep, has no walls: only the author's cliff brush makes them.
         var steepMap = new Relief(HeightMap.FromMetres(64, 64, [.. Enumerable.Range(0, 64 * 64).Select(i => i % 64 * 16 * 1.4 + (i / 64 % 8 < 4 ? 0 : 6))]), [], side, side);
@@ -42,8 +53,7 @@ public static class LedgeChecks
         var shoreStrokes = new[] { Stroke("cliff", "height_cliff", 30, (500, 500)), Stroke("lake", "water", 40, (500, 560)) };
         var shore = new CoverField(shoreStrokes, null, TerrainMaterials.Find("grass"), null, [], side, side);
         var byLake = new LedgeField(new Relief(null, shoreStrokes, side, side), shore.GroundAt, side, side).In(400, 400, 600, 600).ToList();
-        check(byLake.Count > 50 && byLake.All(l => shore.GroundAt((l.AX + l.BX) / 2 + l.DownX * 3, (l.AZ + l.BZ) / 2 + l.DownZ * 3) is not { Water: true }),
-            $"ledges: no wall stands with its foot in water, the water's edge draws that shore ({byLake.Count} pieces stand away from the lake)");
+        check(byLake.Count == ring.Count && byLake.Any(l => l.Biome == "water") && byLake.Any(l => l.Biome == "earth"), $"ledges: a lake beside a cliff tears no holes in it ({byLake.Count} pieces)");
         var roadStrokes = new[] { Stroke("cliff", "height_cliff", 30, (500, 500)), Stroke("road", "road", 3, (500, 440), (500, 500)) };
         var withRoad = Field(roadStrokes);
         check(!withRoad.In(498, 465, 502, 475).Any() && withRoad.In(400, 400, 600, 600).Count() > 100, "ledges: a road through the edge leaves a gap, the rest of the wall stands (ground on the road " + new CoverField(roadStrokes, null, TerrainMaterials.Find("grass"), null, [], side, side).GroundAt(500, 470.5)?.Id + ", in the gap " + string.Join(" ", withRoad.In(497, 465, 503, 475).Select(l => $"{l.AX:0.0},{l.AZ:0.0}")) + ")");

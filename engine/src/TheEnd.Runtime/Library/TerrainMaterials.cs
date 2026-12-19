@@ -65,6 +65,7 @@ public static class TerrainMaterials
         new("height_flat", "Выровнять", "height", "automatic", null, null, null, (0, 0, 0), (150, 150, 120), (0, 0, 0)),
         new("height_smooth", "Сгладить", "height", "automatic", null, null, null, (0, 0, 0), (130, 160, 120), (0, 0, 0)),
         new("height_cliff", "Обрыв", "height", "automatic", null, null, null, (0, 0, 0), (150, 110, 80), (0, 0, 0)),
+        new("height_cliff_high", "Высокий обрыв", "height", "automatic", null, null, null, (0, 0, 0), (112, 74, 50), (0, 0, 0)),
     ];
     private static readonly Dictionary<string, TerrainMaterial> byId = All.ToDictionary(m => m.Id, StringComparer.Ordinal);
 

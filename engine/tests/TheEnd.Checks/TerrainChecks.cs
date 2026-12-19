@@ -8,7 +8,7 @@ static class TerrainChecks
     public static void Run(Action<bool, string> check)
     {
         // Every material the brush offers is one the schema accepts, and every paint material has a texture even without the pack.
-        var schemaMaterials = new[] { "grass", "dirt", "sand", "water", "road", "erase", "swamp", "blocked", "walkable", "danger", "meadow", "steppe", "gravel", "rock", "desert", "snow", "mud", "shallow", "deepwater", "height_raise", "height_lower", "height_flat", "height_smooth", "height_cliff" };
+        var schemaMaterials = new[] { "grass", "dirt", "sand", "water", "road", "erase", "swamp", "blocked", "walkable", "danger", "meadow", "steppe", "gravel", "rock", "desert", "snow", "mud", "shallow", "deepwater", "height_raise", "height_lower", "height_flat", "height_smooth", "height_cliff", "height_cliff_high" };
         check(TerrainMaterials.All.Where(m => !m.IsCover).All(m => schemaMaterials.Contains(m.Id)) && TerrainMaterials.All.Select(m => m.Id).Distinct().Count() == TerrainMaterials.All.Count,
             "terrain: every brush material is a schema material, each once");
         var textures = TerrainMaterials.All.Where(m => m.Kind == "paint").ToDictionary(m => m.Id, m => TerrainRaster.Texture(m, _ => null));

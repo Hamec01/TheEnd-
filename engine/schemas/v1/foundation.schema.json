@@ -303,7 +303,8 @@
             "height_lower",
             "height_flat",
             "height_smooth",
-            "height_cliff"
+            "height_cliff",
+            "height_cliff_high"
           ]
         },
         "radius": {
