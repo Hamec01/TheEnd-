@@ -169,7 +169,8 @@ public sealed class CoverField
     public CoverField(IReadOnlyList<TerrainStroke> strokes, GroundLayer? land, TerrainMaterial? bottom, GroundLayer? area, IEnumerable<CoverClearing> keepFree, double width, double depth)
     {
         (this.land, this.bottom, this.area, this.width, this.depth) = (land, bottom, area, width, depth);
-        covers = [.. strokes.Where(s => TerrainMaterials.Find(s.Material)?.IsCover == true)];
+        // The eraser takes away everything painted before it, trees and mountains too; what is painted after it grows.
+        covers = [.. strokes.Where(s => s.Material == "erase" || TerrainMaterials.Find(s.Material)?.IsCover == true).Select(s => s.Material == "erase" ? s with { Material = TerrainCovers.None } : s)];
         ground = [.. strokes.Where(s => TerrainMaterials.Find(s.Material)?.Kind is "paint" or "erase")];
         woods = [.. covers.Where(s => !MountainKit.Rocky(s.Material))]; rocks = [.. covers.Where(s => MountainKit.Rocky(s.Material) || s.Material == TerrainCovers.None).Select(MountainKit.Widened)];
         rocky = rocks.Any(s => s.Material != TerrainCovers.None) || area?.Map.Materials.Any(m => MountainKit.Rocky(m.Id)) == true;
@@ -177,7 +178,7 @@ public sealed class CoverField
         Largest = rocks.Where(s => s.Mountain is not null).Select(s => MountainKit.SizeOf(s.Mountain)).DefaultIfEmpty(1).Max();
         Tall = Math.Max(TerrainCovers.Tall, MountainKit.Tallest * Largest); Wide = Math.Max(TerrainCovers.Wide, MountainKit.Widest * Largest);
         allFree = [.. keepFree]; foreach (var free in allFree) clearings.Add(free, free.X, free.Z, free.Radius + Tall);
-        Empty = area is null && covers.Count == 0;
+        Empty = area is null && covers.All(s => s.Material == TerrainCovers.None);
     }
     /// <summary>The most a picture of this world can reach above its ground line and to its side, metres; how many times larger than drawn its largest mountains are.</summary>
     public double Tall { get; } public double Wide { get; } internal double Largest { get; }
@@ -187,6 +188,8 @@ public sealed class CoverField
         var hash = new HashCode(); foreach (var s in rocks) if (s.Mountain is { } brush && TerrainRaster.Reaches(s, x0, z0, x1, z1)) { hash.Add(s.Id); hash.Add(brush); }
         return hash.ToHashCode();
     }
+    /// <summary>A sunny opening in the forest: no trees, many flowers.</summary>
+    internal static bool Glade(double x, double z) => TerrainRaster.WorldNoise(x / 28 + 91.3, z / 28 + 17.9) > .86;
     /// <summary>No forest or mountain anywhere.</summary>
     public bool Empty { get; }
     /// <summary>Every cover that may occur in this world.</summary>
@@ -349,7 +352,7 @@ public sealed class CoverField
                 // A road through the mountains is a pass: nothing stands on it nor hides it.
                 for (var up = 0; up < 5; up++) for (var across = -2; across <= 2; across++) if (GroundAt(item.X + item.Width * across * .2, item.Z - item.Height * up * .2)?.Id == "road") return false;
             }
-            else if (CoverTrails.Blocks(item)) return false;
+            else if (item.Plant.Group == "trees" && Glade(item.X, item.Z)) return false;
             if (item.Plant.Mountain) foreach (var side in new[] { -.4, -.2, .2, .4 }) if (GroundAt(item.X + item.Width * side, item.Z - item.Width * .1) is { Water: true }) return false;
             foreach (var free in field.clearings.Near(item.X, item.Z, 0))
                 if (item.Plant.Mountain
@@ -402,7 +405,7 @@ public sealed class CoverField
         if (row.Patch > 0)
         {
             var patch = TerrainRaster.WorldNoise(x / row.Patch + seed * 1.7, z / row.Patch - seed * .9);
-            if (patch < .6 && CoverTrails.Glade(x, z)) patch = .62; else if (patch < .54 && row.Plants[0].Group == "props" && CoverTrails.Distance(x, z) < 4) patch = .54; // flowers line the paths
+            if (patch < .6 && Glade(x, z)) patch = .62;
             if (roll >= row.Density * Math.Clamp((patch - .37) * 5, 0, 1)) return null;
             // One kind rules a patch, a few strangers among it.
             if (pick < .8) pick = Roll((int)Math.Floor(x / row.Patch / 1.5 + pick * .5), (int)Math.Floor(z / row.Patch / 1.5), seed + 6); else pick = (pick - .8) * 5;

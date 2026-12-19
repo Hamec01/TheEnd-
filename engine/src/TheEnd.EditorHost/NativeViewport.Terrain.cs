@@ -165,7 +165,7 @@ public sealed partial class NativeViewport
                     var more = CoverRaster.Reach(square.Detail, field);
                     key += TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - more, top - more, meters + more * 2), field.ClearingsKey(left - more, top - more, left + meters + more, top + meters + more), drawList.CoverMapUri);
                 }
-                else if (field is not null) key += drawList!.CoverMapUri; // only the paths are in the ground here
+                else if (field is not null) key += drawList!.CoverMapUri; // only the stone of the mountains is in the ground here
                 // The stone and the rocks of a brushed ridge lie far beside its thin stroke.
                 if (field is not null) { var beside = square.Detail <= CoverRaster.Finest ? CoverRaster.Reach(square.Detail, field) : 4; key += "|ridges" + field.RidgesKey(left - beside, top - beside, left + meters + beside, top + meters + beside); }
                 // A wall hangs below its edge: a height stroke above the square may put one into it.
@@ -187,7 +187,6 @@ public sealed partial class NativeViewport
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
                     var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land, lay);
                     if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => textures.GetValueOrDefault((id, square.Detail)));
-                    if (field is not null) CoverTrails.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, textures.GetValueOrDefault(("dirt", square.Detail)));
                     if (walls is not null && wallArt is not null) LedgeRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, walls, wallArt);
                     if (field is not null && square.Detail <= CoverRaster.Finest)
                         CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));

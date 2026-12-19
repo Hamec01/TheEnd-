@@ -56,44 +56,54 @@ try
     if (args.Length == 2 && args[0] == "--write-demo") SceneFiles.Save(args[1], demo);
 }
 finally { File.Delete(path); Directory.Delete(tempDir); }
-NavigationChecks.Run(Check, Reject);
-FoundationChecks.Run(Check, Reject);
-AssetChecks.Run(Check);
-WorldLoadChecks.Run(Check);
-EquipmentChecks.Run(Check);
-VillageChecks.Run(Check, Reject);
-InventoryChecks.Run(Check, Reject);
-OrderChecks.Run(Check);
-NpcVisualChecks.Run(Check, Reject);
-SceneAuthoringChecks.Run(Check, Reject);
-LibraryChecks.Run(Check);
-GameplayChecks.Run(Check, Reject);
-SkillChecks.Run(Check);
-ZoneQuestChecks.Run(Check);
-BehavioralCoverageChecks.Run(Check);
-NpcDialogueSocialChecks.Run(Check, Reject);
-QuestRuntimeRepairChecks.Run(Check);
-DataModelChecks.Run(Check, Reject);
-WorldPartitionChecks.Run(Check, Reject);
-EditorOperationChecks.Run(Check);
-VisualChecks.Run(Check, Reject);
-RigChecks.Run(Check, Reject);
-ContentAuthoringChecks.Run(Check);
-SelectionChecks.Run(Check);
-SceneStructureChecks.Run(Check, Reject);
-CompositeChecks.Run(Check);
-VariationChecks.Run(Check);
-ScaleChecks.Run(Check);
-TerrainChecks.Run(Check);
-CoverChecks.Run(Check);
-MountainBrushChecks.Run(Check);
-ReliefChecks.Run(Check);
-LedgeChecks.Run(Check);
-WeatherChecks.Run(Check);
-MatterChecks.Run(Check);
-MotionChecks.Run(Check);
-SmartBrushChecks.Run(Check);
-KeyMapChecks.Run(Check);
-var benchmark = GameBenchmark.Run(quick: true);
-Check(benchmark.Timings.Count > 0 && benchmark.Timings.All(t => t.P50Ms <= t.P95Ms && t.P95Ms <= t.P99Ms && t.P99Ms <= t.MaxMs) && benchmark.Sizes.All(s => s.Value > 0), "benchmark: every scene runs and reports ordered percentiles");
+// "--part 2/3" runs every third suite: three windows at once finish sooner than one. Together the parts are the whole run.
+var part = args is ["--part", var asked] ? asked.Split('/').Select(int.Parse).ToArray() : [1, 1];
+Action[] suites =
+[
+    () => NavigationChecks.Run(Check, Reject),
+    () => FoundationChecks.Run(Check, Reject),
+    () => AssetChecks.Run(Check),
+    () => WorldLoadChecks.Run(Check),
+    () => EquipmentChecks.Run(Check),
+    () => VillageChecks.Run(Check, Reject),
+    () => InventoryChecks.Run(Check, Reject),
+    () => OrderChecks.Run(Check),
+    () => NpcVisualChecks.Run(Check, Reject),
+    () => SceneAuthoringChecks.Run(Check, Reject),
+    () => LibraryChecks.Run(Check),
+    () => GameplayChecks.Run(Check, Reject),
+    () => SkillChecks.Run(Check),
+    () => ZoneQuestChecks.Run(Check),
+    () => BehavioralCoverageChecks.Run(Check),
+    () => NpcDialogueSocialChecks.Run(Check, Reject),
+    () => QuestRuntimeRepairChecks.Run(Check),
+    () => DataModelChecks.Run(Check, Reject),
+    () => WorldPartitionChecks.Run(Check, Reject),
+    () => EditorOperationChecks.Run(Check),
+    () => VisualChecks.Run(Check, Reject),
+    () => RigChecks.Run(Check, Reject),
+    () => ContentAuthoringChecks.Run(Check),
+    () => SelectionChecks.Run(Check),
+    () => SceneStructureChecks.Run(Check, Reject),
+    () => CompositeChecks.Run(Check),
+    () => VariationChecks.Run(Check),
+    () => ScaleChecks.Run(Check),
+    () => TerrainChecks.Run(Check),
+    () => CoverChecks.Run(Check),
+    () => MountainBrushChecks.Run(Check),
+    () => ReliefChecks.Run(Check),
+    () => LedgeChecks.Run(Check),
+    () => WeatherChecks.Run(Check),
+    () => MatterChecks.Run(Check),
+    () => MotionChecks.Run(Check),
+    () => SmartBrushChecks.Run(Check),
+    () => KeyMapChecks.Run(Check),
+    Benchmark
+];
+for (var i = 0; i < suites.Length; i++) if (i % part[1] == part[0] - 1) suites[i]();
+void Benchmark()
+{
+    var benchmark = GameBenchmark.Run(quick: true);
+    Check(benchmark.Timings.Count > 0 && benchmark.Timings.All(t => t.P50Ms <= t.P95Ms && t.P95Ms <= t.P99Ms && t.P99Ms <= t.MaxMs) && benchmark.Sizes.All(s => s.Value > 0), "benchmark: every scene runs and reports ordered percentiles");
+}
 Console.WriteLine($"{checks} checks passed (including 116 TS spatial comparisons).");

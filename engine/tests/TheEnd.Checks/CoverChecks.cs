@@ -104,8 +104,11 @@ public static class CoverChecks
             var kinds = new CoverField([Stroke("leaf", "forest_leaf", 400, (512, 512))], null, null, null, [], side, side).Items(0, 0, side, side);
             check(new[] { "berries", "flowers", "mushrooms" }.All(y => kinds.Count(k => k.Plant.Yield == y) > 200) && kinds.Count(k => k.Plant.LibraryId.Contains("stump")) > 100 && kinds.Select(k => k.Plant.LibraryId).Distinct().Count() > 35 && kinds.Select(k => k.Id).Distinct().Count() == kinds.Count,
                 $"covers: a forest has berries, flowers, mushrooms and stumps ({kinds.Select(k => k.Plant.LibraryId).Distinct().Count()} kinds), each with its own number");
-            var trodden = 0; var onPath = 0; for (var z = 170.0; z < 430; z++) for (var x = 170.0; x < 430; x++) if (CoverTrails.Distance(x, z) < .6) { trodden++; if (world.CanStand(x, z) || world.IsWater(x, z)) onPath++; }
-            check(trodden > 300 && onPath == trodden, $"covers: paths wind through the forest and nothing stands on them ({trodden} m2)");
+            // The plain eraser: trees and mountains painted before it go, a forest painted after it grows.
+            CoverField Wiped(params TerrainStroke[] more) => Field([Stroke("f", "forest_pine", 40, (300, 300)), Stroke("m", "mount_rock", 40, (700, 300)), Stroke("e1", "erase", 15, (300, 300)), Stroke("e2", "erase", 60, (700, 300)), .. more]);
+            bool Near(CoverItem i) => Math.Pow(i.X - 300, 2) + Math.Pow(i.Z - 300, 2) < 14 * 14; var wiped = Wiped().Items(0, 0, side, side);
+            check(wiped.Count > 100 && !wiped.Any(Near) && !wiped.Any(i => i.X > 600) && Wiped(Stroke("again", "forest_leaf", 15, (300, 300))).Items(0, 0, side, side).Any(Near) && Field([Stroke("e", "erase", 60, (700, 300))]).Empty,
+                $"covers: the eraser takes trees and mountains away, a forest painted later grows there ({wiped.Count} things left)");
             // From every open place south of the range walk as far as possible: the middle and the far side of a wide range stay closed.
             var belt = new GameWorld(made with { Spaces = [made.Spaces[0] with { Ground = "grass" }], TerrainStrokes = [Stroke("belt", "mount_rock", 60, (0, 500), (side, 500))] });
             bool Reaches(GameWorld w)
