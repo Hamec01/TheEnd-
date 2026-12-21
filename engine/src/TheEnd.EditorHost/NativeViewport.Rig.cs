@@ -88,6 +88,12 @@ public sealed partial class NativeViewport
         var (overrides, wornKey) = RigOverrides(loaded, actor, character, project);
         var main = overrides is not null && overrides.TryGetValue("token_main", out var held) ? held : look.Slots.GetValueOrDefault("token_main");
         // During a blade blow the weapon leaves the side-view picture and is drawn where the game's blade is (DrawWielded): what is seen is what hits.
+        // The dead let go of what they held: no weapon standing upright beside a body.
+        if (actor.Action == "dead" && main is not null)
+        {
+            overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null, ["token_off"] = null };
+            wornKey += ";dead"; main = null;
+        }
         var blow = playWorld is { } fighting ? TheEnd.Runtime.Gameplay.MeleeView.Current(project, fighting, actor) : null;
         RigModule? wielded = null;
         if (blow is not null && main is not null && loaded.Modules.TryGetValue(main, out var weaponModule) && weaponModule.Local is not null)

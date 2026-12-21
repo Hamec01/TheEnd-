@@ -571,10 +571,12 @@ public sealed partial class GameWorld
         HandleActorMortalityAndRespawn(actor, character);
     }
     private const int MaxCorpses = 40;
+    /// <summary>A body left behind has lain this long already (seconds): it is drawn lying, it does not fall a second time.</summary>
+    public const double CorpseLying = 60;
     private void LeaveCorpse(Actor actor)
     {
         AddActor(new Actor { Id = $"{actor.Id}-corpse-{++serial}", CharacterId = actor.CharacterId, PlacementId = actor.PlacementId, Team = actor.Team,
-            X = actor.X, Z = actor.Z, HomeX = actor.X, HomeZ = actor.Z, FacingX = actor.FacingX, FacingZ = actor.FacingZ, Hp = 0, MaxHp = actor.MaxHp, Action = "dead" });
+            X = actor.X, Z = actor.Z, HomeX = actor.X, HomeZ = actor.Z, FacingX = actor.FacingX, FacingZ = actor.FacingZ, Hp = 0, MaxHp = actor.MaxHp, Action = "dead", ActionTime = CorpseLying });
         var corpses = actors.Where(a => a.Id.Contains("-corpse-", StringComparison.Ordinal)).ToList();
         foreach (var old in corpses.Take(Math.Max(0, corpses.Count - MaxCorpses))) RemoveActor(old);
     }

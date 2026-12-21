@@ -294,7 +294,8 @@ public sealed partial class NativeViewport
             : actor.Moving ? character.MoveSpeed >= 4.5 ? "run" : "walk" : "idle";
         // Attacks restart with every new action ID so each swing plays from its first frame.
         var key = clip + (actor.Action is "windup" or "active" or "recovery" ? ":" + actor.ActionId : "");
-        var started = previous.Clip == key ? previous.Started : now;
+        // A body seen for the first time has been dead for its ActionTime already: a corpse left at a respawn lies still instead of falling again.
+        var started = previous.Clip == key ? previous.Started : clip == "death" ? now - TimeSpan.FromSeconds(Math.Min(600, actor.ActionTime)) : now;
         motionState[actor.Id] = (key, started, actor.Hp, hitAt);
         return (clip, started);
     }
