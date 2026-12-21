@@ -70,7 +70,7 @@ public sealed partial class NativeViewport
         var player = actor.Id == TheEnd.Runtime.Gameplay.GameWorld.PlayerId && playWorld is not null;
         if (player)
         {
-            var worn = RigWear.Overrides(loaded, project, character, true, playWorld!.EquippedWeaponId, playWorld.EquippedArmorId);
+            var w = playWorld!; var worn = RigWear.Overrides(loaded, project, character, true, new(w.EquippedWeaponId, w.EquippedOffHandId, w.EquippedArmorId, w.EquippedHeadId, w.CombatMode));
             return (worn, ChibiRig.WornKey(worn));
         }
         if (!ReferenceEquals(npcWearOf, project)) { npcWearOf = project; npcWear.Clear(); }

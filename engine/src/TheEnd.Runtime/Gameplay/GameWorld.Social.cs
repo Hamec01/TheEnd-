@@ -1565,6 +1565,10 @@ public sealed partial class GameWorld
                 {
                     Event("dialogue", $"{speakerName}: Сегодня лавка закрыта. Приходи в {openAt:00}:00.");
                 }
+                else if (actors.FirstOrDefault(a => a.Alive && (a.Id == speakerId || a.CharacterId == speakerId) && characters[a.CharacterId].ShopItemIds.Count > 0) is { } trader)
+                {
+                    OpenShop(trader);
+                }
                 else
                 {
                     Event("dialogue", $"{speakerName}: Посмотри мои товары.");

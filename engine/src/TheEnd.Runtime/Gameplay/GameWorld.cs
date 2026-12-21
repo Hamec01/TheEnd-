@@ -121,8 +121,17 @@ public sealed partial class GameWorld
     public long Gold { get; private set; }
     public long Xp { get; private set; }
     public List<string> Bag { get; } = [];
+    /// <summary>The right hand.</summary>
     public string? EquippedWeaponId { get; private set; }
+    /// <summary>The body.</summary>
     public string? EquippedArmorId { get; private set; }
+    /// <summary>The left hand: empty while the right one holds a two-handed weapon.</summary>
+    public string? EquippedOffHandId { get; private set; }
+    public string? EquippedHeadId { get; private set; }
+    /// <summary>The trader whose goods the hero is looking at; walking away closes the shop.</summary>
+    public string? ShopNpcId { get; private set; }
+    /// <summary>Farther from the trader than this the shop closes, metres.</summary>
+    public const double ShopReach = 4;
     public bool CombatMode { get; private set; }
     private long serial;
     private Actor Player => actors[0];
@@ -206,11 +215,25 @@ public sealed partial class GameWorld
     private void EquipBest()
     {
         foreach (var id in Bag.ToList())
+            if (EquipmentSlots.Of(items[id]) is { } slot && Worn(slot) is null && !(slot == EquipmentSlots.OffHand && TwoHanded(EquippedWeaponId))) { Bag.Remove(id); Wear(slot, id); }
+    }
+    private string? Worn(string slot) => slot switch
+    {
+        EquipmentSlots.MainHand => EquippedWeaponId, EquipmentSlots.OffHand => EquippedOffHandId, EquipmentSlots.Body => EquippedArmorId, EquipmentSlots.Head => EquippedHeadId, _ => null
+    };
+    private void Wear(string slot, string? id)
+    {
+        switch (slot)
         {
-            if (EquippedWeaponId is null && items[id].Kind == "weapon") { EquippedWeaponId = id; Bag.Remove(id); }
-            else if (EquippedArmorId is null && items[id].Kind == "armor") { EquippedArmorId = id; Bag.Remove(id); }
+            case EquipmentSlots.MainHand: EquippedWeaponId = id; break;
+            case EquipmentSlots.OffHand: EquippedOffHandId = id; break;
+            case EquipmentSlots.Body: EquippedArmorId = id; break;
+            case EquipmentSlots.Head: EquippedHeadId = id; break;
         }
     }
+    private bool TwoHanded(string? id) => id is not null && items.TryGetValue(id, out var item) && item.TwoHanded == true;
+    /// <summary>Everything the hero wears, slot by slot.</summary>
+    public IEnumerable<string> WornItems => new[] { EquippedWeaponId, EquippedOffHandId, EquippedArmorId, EquippedHeadId }.OfType<string>();
 
     // ---------- Input ----------
     public void Input(PlayerInput input)
@@ -251,6 +274,8 @@ public sealed partial class GameWorld
             case "dropItem" when input.ItemId is { } drop: DropItem(drop); break;
             case "sellItem" when input.ItemId is { } sell: SellItem(sell); break;
             case "tradeItem" when input.ItemId is { } trade: TradeItem(trade); break;
+            case "buyItem" when input.ItemId is { } buy: Buy(buy); break;
+            case "closeShop": ShopNpcId = null; break;
             case "acceptQuest": AcceptQuest(input.QuestId); break;
             case "declineQuest": DeclineQuest(input.QuestId); break;
             case "chooseInteraction": ChooseInteraction(input.InteractionId, input.ChoiceId); break;
@@ -285,6 +310,7 @@ public sealed partial class GameWorld
     {
         Tick++;
         var dt = TickSeconds;
+        KeepShop();
         foreach (var actor in actors.ToList())
         {
             if (!actor.Alive)
@@ -369,7 +395,7 @@ public sealed partial class GameWorld
         return weapon is not null && items.TryGetValue(weapon, out var item) && item.Attack is { } attack ? attack : characters[actor.CharacterId].Attack;
     }
     private double Armor(Actor actor) => characters[actor.CharacterId].Armor +
-        (actor.Id == PlayerId && EquippedArmorId is { } armor && items.TryGetValue(armor, out var item) ? item.Armor ?? 0 : 0);
+        (actor.Id == PlayerId ? WornItems.Sum(id => items.TryGetValue(id, out var item) ? item.Armor ?? 0 : 0) : 0);
 
     private void StartAttack(Actor actor, Actor target)
     {
@@ -591,6 +617,8 @@ public sealed partial class GameWorld
             if (Hostile(Player, npc)) { Event("error", "Враг не будет разговаривать."); return; }
             DiscoverFactsAboutSubject(npc.CharacterId, "discovery");
             Talk(characters[npc.CharacterId]);
+            // A trader with nothing else to say shows the goods, unless the shop is shut for the night.
+            if (activeDialogue is null && characters[npc.CharacterId].ShopItemIds.Count > 0 && (ResolveNpcState(npc.Id) is not { } trading || IsNpcShopOpen(trading, out _))) OpenShop(npc);
             TryTriggerQuestInteraction("npc_interact", npc.CharacterId);
             return;
         }
@@ -679,17 +707,48 @@ public sealed partial class GameWorld
     }
     private void Equip(string id)
     {
-        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || item.Kind is not ("weapon" or "armor")) { Event("error", "Этот предмет нельзя надеть."); return; }
+        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || EquipmentSlots.Of(item) is not { } slot) { Event("error", "Этот предмет нельзя надеть."); return; }
         Bag.Remove(id);
-        if (item.Kind == "weapon") { if (EquippedWeaponId is { } old) Bag.Add(old); EquippedWeaponId = id; }
-        else { if (EquippedArmorId is { } old) Bag.Add(old); EquippedArmorId = id; }
+        if (Worn(slot) is { } old) Bag.Add(old);
+        Wear(slot, id);
+        // Two hands for a two-handed weapon; something in the left hand takes it out of the right.
+        if (slot == EquipmentSlots.MainHand && item.TwoHanded == true && EquippedOffHandId is { } left) { Bag.Add(left); EquippedOffHandId = null; Event("item", $"Снято: {items[left].Name}: оружие двуручное."); }
+        if (slot == EquipmentSlots.OffHand && TwoHanded(EquippedWeaponId)) { Bag.Add(EquippedWeaponId!); Event("item", $"Снято: {items[EquippedWeaponId!].Name}: левая рука занята."); EquippedWeaponId = null; }
         Event("item", $"Надето: {item.Name}.");
     }
     private void Unequip(string id)
     {
-        if (EquippedWeaponId == id) EquippedWeaponId = null; else if (EquippedArmorId == id) EquippedArmorId = null;
-        else { Event("error", "Этот предмет не надет."); return; }
+        if (EquipmentSlots.All.FirstOrDefault(slot => Worn(slot) == id) is not { } slot) { Event("error", "Этот предмет не надет."); return; }
+        Wear(slot, null);
         Bag.Add(id); Event("item", $"Снято: {items[id].Name}.");
+    }
+
+    // ---------- Shop ----------
+    /// <summary>What the open shop sells, in the trader's order.</summary>
+    public IReadOnlyList<ItemDefinition> ShopGoods() =>
+        ShopNpcId is { } npc && Find(npc) is { } trader ? [.. characters[trader.CharacterId].ShopItemIds.Where(items.ContainsKey).Select(id => items[id])] : [];
+    private void OpenShop(Actor trader)
+    {
+        var character = characters[trader.CharacterId];
+        if (character.ShopItemIds.Count == 0) return;
+        ShopNpcId = trader.Id; activeDialogue = null;
+        Event("dialogue", $"{character.Name}: Посмотри мои товары.");
+    }
+    private void Buy(string id)
+    {
+        if (ShopNpcId is not { } npc || Find(npc) is not { Alive: true } trader) { ShopNpcId = null; Event("error", "Лавка закрыта."); return; }
+        if (!characters[trader.CharacterId].ShopItemIds.Contains(id) || !items.TryGetValue(id, out var item)) { Event("error", "Такого товара здесь нет."); return; }
+        if (Gold < item.Price) { Event("error", $"Не хватает золота: {item.Name} стоит {item.Price}, у вас {Gold}."); return; }
+        if (Bag.Count >= 1000) { Event("error", "Сумка переполнена."); return; }
+        Gold -= item.Price;
+        Bag.Add(id); Event("item", $"Куплено: {item.Name} за {item.Price} золота.");
+        Triggers("itemAcquire", id); RecheckQuests();
+    }
+    /// <summary>The shop stays open while the hero stands by the trader.</summary>
+    private void KeepShop()
+    {
+        if (ShopNpcId is not { } npc) return;
+        if (Find(npc) is not { Alive: true } trader || !Player.Alive || Distance(Player, trader) > ShopReach) { ShopNpcId = null; Event("info", "Лавка закрыта: вы отошли."); }
     }
     private void Use(string id)
     {
@@ -887,7 +946,7 @@ public sealed partial class GameWorld
     // ---------- State transport and saves ----------
     public GameWorldState State() => new()
     {
-        PlayerId = PlayerId, Gold = Gold, Xp = Xp, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, CombatMode = CombatMode,
+        PlayerId = PlayerId, Gold = Gold, Xp = Xp, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds] }).ToList(),
@@ -959,7 +1018,7 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds] }));
         world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
-        world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.CombatMode = state.CombatMode;
+        world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId; world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);

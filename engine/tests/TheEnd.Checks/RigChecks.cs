@@ -123,7 +123,14 @@ static class RigChecks
         check(others == 2, "rig: other seeds give other clothes");
         var hero = RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true)!;
         check(hero.ContainsKey("token_main") && hero["token_main"] is null, "rig: a hero without a weapon has empty hands");
-        check(RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true, equippedWeaponId: "item_axe")![axe.Slot] == axe.Id, "rig: the equipped weapon changes on the hero");
+        var helmet = rig.Modules.Values.First(m => m.Slot == "token_headgear"); var shield = rig.Modules.Values.First(m => m.Slot == "token_off");
+        var dressed = project with { Items = [.. project.Items, new() { Id = "item_helm", Name = "Шлем", Kind = "armor", Price = 1, Slot = "head", VisualModuleId = helmet.Id },
+            new() { Id = "item_shield", Name = "Щит", Kind = "armor", Price = 1, Slot = "offHand", VisualModuleId = shield.Id }, new() { Id = "item_mail", Name = "Броня", Kind = "armor", Price = 1, VisualModuleId = torso[0] }] };
+        var bare = npc with { VariationInstanceId = null };
+        var peace = RigWear.Overrides(rig, dressed, bare, player: true, new("item_axe", "item_shield", "item_mail", "item_helm", Armed: false))!;
+        var armed = RigWear.Overrides(rig, dressed, bare, player: true, new("item_axe", "item_shield", "item_mail", "item_helm", Armed: true))!;
+        check(peace["token_main"] is null && peace["token_off"] is null && peace["token_headgear"] == helmet.Id && peace["token_torso"] == torso[0], "rig: at peace the hands are empty, armour and helmet stay on");
+        check(armed[axe.Slot] == axe.Id && armed["token_off"] == shield.Id && armed["token_headgear"] == helmet.Id, "rig: in combat the weapon and the shield are in the hands");
     }
 
     /// <summary>The frame cache gives exactly what assembly gives, and a village of variants measures without errors.</summary>

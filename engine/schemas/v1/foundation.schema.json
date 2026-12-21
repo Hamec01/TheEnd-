@@ -2133,6 +2133,18 @@
         "knowledgeFactId": {
           "type": "string",
           "maxLength": 100
+        },
+        "slot": {
+          "type": "string",
+          "enum": [
+            "mainHand",
+            "offHand",
+            "body",
+            "head"
+          ]
+        },
+        "twoHanded": {
+          "type": "boolean"
         }
       }
     },
@@ -2370,6 +2382,16 @@
           "type": "number",
           "minimum": 0.1,
           "maximum": 1000000
+        },
+        "shopItemIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 200
         }
       }
     },
@@ -3459,6 +3481,18 @@
             "$ref": "#/$defs/MovedThing"
           },
           "maxItems": 20000
+        },
+        "equippedOffHandId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "equippedHeadId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "shopNpcId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3499,7 +3533,9 @@
             "socialInteract",
             "presentEvidence",
             "startDialogue",
-            "setWeather"
+            "setWeather",
+            "buyItem",
+            "closeShop"
           ]
         },
         "x": {

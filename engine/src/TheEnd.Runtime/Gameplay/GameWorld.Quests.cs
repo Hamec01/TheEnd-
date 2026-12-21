@@ -122,7 +122,7 @@ public sealed partial class GameWorld
     };
 
     private long Have(string itemId) =>
-        Bag.Count(id => id == itemId) + (EquippedWeaponId == itemId ? 1 : 0) + (EquippedArmorId == itemId ? 1 : 0);
+        Bag.Count(id => id == itemId) + WornItems.Count(id => id == itemId);
 
     private bool CanStart(QuestDefinition quest)
     {
@@ -1858,8 +1858,7 @@ public sealed partial class GameWorld
                     {
                         if (!Bag.Remove(o.TargetId))
                         {
-                            if (EquippedWeaponId == o.TargetId) EquippedWeaponId = null;
-                            else if (EquippedArmorId == o.TargetId) EquippedArmorId = null;
+                            if (EquipmentSlots.All.FirstOrDefault(slot => Worn(slot) == o.TargetId) is { } worn) Wear(worn, null);
                         }
                     }
                     state.Done.Add(o.Id); Event("quest", $"Передано: {items[o.TargetId].Name} ×{o.Count}."); said = true;
@@ -1891,7 +1890,8 @@ public sealed partial class GameWorld
                 said = true;
             }
         }
-        if (!said) Event("dialogue", $"{npc.Name}: {(npc.Dialogue is { Length: > 0 } line ? line : "…")}");
+        // A trader with nothing to say shows the goods instead (see Interact).
+        if (!said && (npc.Dialogue is { Length: > 0 } || npc.ShopItemIds.Count == 0)) Event("dialogue", $"{npc.Name}: {(npc.Dialogue is { Length: > 0 } line ? line : "…")}");
     }
 
     // ---------- Saves ----------

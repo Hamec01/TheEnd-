@@ -1129,9 +1129,39 @@ public sealed class PlayPanel : ContentControl
                 hud.Children.Add(Ui.Label($"    {(done ? "✓" : "○")} {o.Text}{(o.Count > 1 ? $" ({Math.Min(count, o.Count)}/{o.Count})" : "")}{(o.Optional == true ? " · необязательно" : "")}", done));
             }
         }
+        void Send(string type, string? itemId = null)
+        {
+            if (session.PlaySessionId is not { } sid) return;
+            try { session.Sessions.Input(sid, new PlayerInput { Type = type, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }
+        }
+        string Traits(ItemDefinition item) =>
+            string.Join(", ", new[] { item.Attack is { } attack ? $"урон {attack.Damage:0.#}" : null, item.Armor is > 0 ? $"броня {item.Armor:0.#}" : null, item.TwoHanded == true ? "двуручное" : null }.OfType<string>());
+        // Combat mode: the weapon is in the hands and seen. Peace: the hands are empty.
+        var mode = new WrapPanel { Margin = new Thickness(0, 6, 0, 2) };
+        mode.Children.Add(Ui.Label(world.CombatMode ? "⚔ Боевой режим: оружие в руках " : "☮ Мирный режим: руки свободны ", true));
+        mode.Children.Add(Ui.Button(world.CombatMode ? "Убрать оружие (Z)" : "Достать оружие (Z)", () => Send("toggleCombat")));
+        hud.Children.Add(mode);
+        if (world.ShopNpcId is { } shopId && world.Actors.FirstOrDefault(a => a.Id == shopId) is { } trader && package.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is { } seller)
+        {
+            hud.Children.Add(Ui.Title($"Лавка: {seller.Name}"));
+            var goods = new StackPanel();
+            foreach (var good in seller.ShopItemIds.Select(id => package.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>())
+            {
+                var slot = TheEnd.Runtime.Gameplay.EquipmentSlots.Of(good); var traits = Traits(good);
+                var buy = Ui.Button($"{good.Name} — {good.Price} зол.{(slot is null ? "" : " · " + TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot).ToLowerInvariant())}{(traits.Length > 0 ? " · " + traits : "")}", () => Send("buyItem", good.Id));
+                buy.IsEnabled = world.Gold >= good.Price; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
+            }
+            hud.Children.Add(goods);
+            hud.Children.Add(Ui.Button("Закрыть лавку", () => Send("closeShop")));
+        }
         hud.Children.Add(Ui.Title("Снаряжение и сумка"));
-        string Item(string? itemId) => itemId is null ? "—" : package.Items.FirstOrDefault(i => i.Id == itemId)?.Name ?? itemId;
-        hud.Children.Add(Ui.Label($"Оружие: {Item(world.EquippedWeaponId)} · Броня: {Item(world.EquippedArmorId)}"));
+        foreach (var (slot, worn) in new[] { ("mainHand", world.EquippedWeaponId), ("offHand", world.EquippedOffHandId), ("body", world.EquippedArmorId), ("head", world.EquippedHeadId) })
+        {
+            var row = new WrapPanel(); var def = worn is null ? null : package.Items.FirstOrDefault(i => i.Id == worn);
+            row.Children.Add(Ui.Label($"{TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot)}: {(worn is null ? "—" : def?.Name ?? worn)}{(def is not null && Traits(def) is { Length: > 0 } t ? $" ({t})" : "")} "));
+            if (worn is not null) row.Children.Add(Ui.Button("снять", () => Send("unequip", worn)));
+            hud.Children.Add(row);
+        }
         var bag = new WrapPanel();
         foreach (var itemId in world.Bag.Distinct())
         {
