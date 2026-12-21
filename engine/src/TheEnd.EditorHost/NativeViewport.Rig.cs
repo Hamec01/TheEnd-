@@ -87,12 +87,21 @@ public sealed partial class NativeViewport
         if (play is not { } attachment || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
         var (overrides, wornKey) = RigOverrides(loaded, actor, character, project);
         var main = overrides is not null && overrides.TryGetValue("token_main", out var held) ? held : look.Slots.GetValueOrDefault("token_main");
+        // During a blade blow the weapon leaves the side-view picture and is drawn where the game's blade is (DrawWielded): what is seen is what hits.
+        var blow = playWorld is { } fighting ? TheEnd.Runtime.Gameplay.MeleeView.Current(project, fighting, actor) : null;
+        RigModule? wielded = null;
+        if (blow is not null && main is not null && loaded.Modules.TryGetValue(main, out var weaponModule) && weaponModule.Local is not null)
+        {
+            wielded = weaponModule;
+            overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null };
+            wornKey += ";blow";
+        }
         var now = DateTime.UtcNow;
         var (name, started) = ChooseClip(actor, character, project, now, loaded.AttackClip(look.Age, main, "sword_attack"));
         if ((loaded.Clip(look.Age, name) ?? loaded.Clip(look.Age, "idle")) is not { } clip) return false;
         var elapsed = (now - started).TotalMilliseconds;
         // A blade blow: the clip follows the blow's phases from the game, so the swing on screen lands when the blade is active.
-        if (playWorld is { } w && TheEnd.Runtime.Gameplay.MeleeView.Current(project, w, actor) is { } blow)
+        if (blow is not null)
             elapsed = TheEnd.Runtime.Gameplay.MeleeView.ClipProgress(blow, actor.Action, actor.ActionTime) * clip.DurationMs * .999;
         // Skill clips are long; compressed to the cast so the gesture lands with the release.
         else if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
@@ -112,6 +121,44 @@ public sealed partial class NativeViewport
             batch!.Draw(texture, position + new XPoint((float)sprite.X, (float)sprite.Y) * unit, new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
+        if (wielded is not null && blow is not null) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint));
         return true;
+    }
+
+    /// <summary>How high above the feet the hands are drawn: the blade is the game's ground segment lifted to the chest, so it crosses a body where it hits it.</summary>
+    private const float HandHeight = .8f;
+    /// <summary>Weapons in mid-blow, drawn after every figure: a blade crossing an enemy must be seen over it, not hidden behind it.</summary>
+    private readonly List<Action> wieldedLater = [];
+
+    /// <summary>
+    /// The weapon in a fist, laid along the game's blade: from the hand to the tip of the reach, turned as the blade turns. Raised at the
+    /// start of the swing while the blow is prepared, sweeping while it is active, resting at the end while recovering. The swept ground
+    /// glows behind it during the active part, so the path of the blow is seen.
+    /// </summary>
+    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition attack, ActorState actor, XPoint feet, XColor tint)
+    {
+        var (fx, fz) = (actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ);
+        var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
+        var lift = new XPoint(0, -HandHeight);
+        if (actor.Action == "active")
+            for (var i = 0; i < 10; i++)
+            {
+                var trail = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress * i / 10);
+                DrawLine(new XPoint((float)trail.Ax, (float)trail.Az) + lift, new XPoint((float)trail.Bx, (float)trail.Bz) + lift, .06f, new XColor(255, 255, 255) * (.08f + .25f * i / 10));
+            }
+        var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
+        XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
+        if (RigTexture(attachment, loaded.AtlasFile(weapon.Atlas)) is { } texture)
+        {
+            // The module is drawn upright with its grip at the bone: the grip goes in the fist, "up" points along the blade, scaled to the reach.
+            var grip = new XPoint((float)(-weapon.Local![4] / weapon.Size[0] * weapon.Rect[2]), (float)(-weapon.Local[5] / weapon.Size[1] * weapon.Rect[3]));
+            var length = Math.Max(.05f, (tip - hand).Length()); var scale = length / grip.Y;
+            var angle = (float)Math.Atan2(tip.Y - hand.Y, tip.X - hand.X) + (float)(Math.PI / 2);
+            batch!.Draw(texture, hand, new XRectangle(weapon.Rect[0], weapon.Rect[1], weapon.Rect[2], weapon.Rect[3]), tint, angle, grip, new XPoint(scale), SpriteEffects.None, 0);
+        }
+        else DrawLine(hand, tip, .07f, new XColor(210, 215, 225));
+        // The fist holding it: the hand only, no arm.
+        batch!.Draw(circle!, hand, null, new XColor(70, 45, 30), 0, new XPoint(CircleSize / 2f), new XPoint(.26f / CircleSize), SpriteEffects.None, 0);
+        batch!.Draw(circle!, hand, null, XColor.Lerp(new XColor(236, 196, 156), tint, .15f), 0, new XPoint(CircleSize / 2f), new XPoint(.2f / CircleSize), SpriteEffects.None, 0);
     }
 }

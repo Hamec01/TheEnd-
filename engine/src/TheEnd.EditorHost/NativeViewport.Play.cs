@@ -26,7 +26,9 @@ public sealed partial class NativeViewport
     private readonly Dictionary<string, bool> drawnLeft = [];
     private bool DrawnLeft(ActorState actor)
     {
-        var left = TheEnd.Runtime.Gameplay.VisualFacing.IsLeft(drawnLeft.GetValueOrDefault(actor.Id), actor.FacingX);
+        // During a blow the figure looks where the blow goes, even when it steps another way.
+        var facingX = actor.Action is "windup" or "active" or "recovery" ? actor.AttackFacingX ?? actor.FacingX : actor.FacingX;
+        var left = TheEnd.Runtime.Gameplay.VisualFacing.IsLeft(drawnLeft.GetValueOrDefault(actor.Id), facingX);
         drawnLeft[actor.Id] = left;
         return left;
     }
@@ -158,6 +160,7 @@ public sealed partial class NativeViewport
                 oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; bending = InWind(sprite, attachment.Project, now, storm); DrawSprites(oneSprite); bending = null;
                 DrawFlame(sprite.Id);
             }
+        foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);

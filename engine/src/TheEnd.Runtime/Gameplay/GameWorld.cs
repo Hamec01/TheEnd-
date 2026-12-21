@@ -249,9 +249,9 @@ public sealed partial class GameWorld
         {
             case "moveTo" when input.X is { } mx && input.Z is { } mz:
                 if (!player.Alive) return;
-                // Walking does not call back a blow already begun: the hero steps on, slower, while it lands. A spell being prepared is dropped.
-                // A blow that has landed (its recovery) is cut short by the step: strike and step away at once.
-                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; if (player.CastSkillId is not null) CancelWindup(player);
+                // A step calls off a blow still being raised (or a spell being prepared): walking away does not swing the other way.
+                // A swing already moving finishes, slowed; a blow that has landed (its recovery) is cut short: strike and step away at once.
+                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; CancelWindup(player);
                 if (player.Action == "recovery") { player.Action = "idle"; player.ActionTime = 0; player.Attack = null; player.CastSkillId = null; }
                 break;
             case "strike" when input.X is { } sx && input.Z is { } sz: Strike(player, input.AttackId, sx, sz); break;
@@ -314,7 +314,7 @@ public sealed partial class GameWorld
     private static void CancelWindup(Actor actor)
     {
         // Only the preparation can be cancelled; an active swing and its recovery always finish.
-        if (actor.Action == "windup") { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; actor.Held = false; }
+        if (actor.Action == "windup") { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; actor.Held = false; actor.Attack = null; }
     }
 
     // ---------- Simulation ----------

@@ -117,11 +117,16 @@ static class MeleeChecks
         var landed = Hp(kite, "d1"); kite.Input(new() { Type = "moveTo", X = 6, Z = 30 }); var cut = kite.State().Actors[0]; kite.Step();
         check(landed < 1000 && cut.Action == "idle" && kite.State().Actors[0].X < 10, $"melee: a step cuts a landed blow's recovery short and the hero walks off ({cut.Action})");
 
-        // Stepping back out of reach while one's own blow is prepared: the blade passes in front.
+        // A step while the blow is still raised calls it off: walking away never swings the other way. A swing already moving finishes, slowed.
         var still = World(9.7); still.Input(new() { Type = "toggleCombat" }); Strike(still, "slash", 11.2, 30); Steps(still, 30);
-        var back = World(9.7); back.Input(new() { Type = "toggleCombat" }); Strike(back, "slash", 11.2, 30); back.Input(new() { Type = "moveTo", X = 7, Z = 30 }); Steps(back, 6); var during = back.State().Actors[0].X; Steps(back, 24);
-        check(Hp(still, "d1") == 990 && Hp(back, "d1") == 1000, "melee: the same blow misses when the striker walks back during it");
-        check(Math.Abs(during - (9.7 - 5 * .5 * 6 / 30.0)) < .02, $"melee: walking during a blow is slowed to half, not stopped (x {during:0.00})");
+        var back = World(9.7); back.Input(new() { Type = "toggleCombat" }); Strike(back, "slash", 11.2, 30); Steps(back, 3); back.Input(new() { Type = "moveTo", X = 7, Z = 30 });
+        var dropped = back.State().Actors[0].Action; Steps(back, 6); var during = back.State().Actors[0].X; Steps(back, 24);
+        check(Hp(still, "d1") == 990 && Hp(back, "d1") == 1000 && dropped == "idle", $"melee: a step while the blow is raised calls it off ({dropped})");
+        check(Math.Abs(during - (9.7 - 5 * 6 / 30.0)) < .02, $"melee: once the blow is called off the hero walks at full speed (x {during:0.00})");
+        var swinging = World(9.7); swinging.Input(new() { Type = "toggleCombat" }); Strike(swinging, "slash", 11.2, 30);
+        for (var i = 0; i < 60 && swinging.State().Actors[0].Action != "active"; i++) swinging.Step();
+        var from = swinging.State().Actors[0].X; swinging.Input(new() { Type = "moveTo", X = 7, Z = 30 }); swinging.Step(); var moved = from - swinging.State().Actors[0].X;
+        check(swinging.State().Actors[0].Action is "active" or "recovery" && moved > 0 && moved < 5 / 30.0 * .5, $"melee: a swing already moving is not called off by a step, only slowed ({moved:0.000})");
 
         // An enemy's blow: standing still costs health, stepping out during its windup does not.
         GameWorld Duel(string enemy, bool dodge, double dx, double dz)
