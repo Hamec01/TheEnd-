@@ -3556,7 +3556,10 @@
             "setWeather",
             "buyItem",
             "closeShop",
-            "strike"
+            "strike",
+            "charge",
+            "aim",
+            "release"
           ]
         },
         "x": {

@@ -89,6 +89,28 @@ static class MeleeChecks
         Strike(w1, "thrust", 11.2, 30); Steps(w1, 30);
         check(Hp(w1, "d1") == 976 && Hp(w1, "d2") == 990, "melee: a thrust stops in the first body");
 
+        // Every direction is the same: the hero standing anywhere round a dummy and striking at it meets it.
+        var sides = 0;
+        for (var k = 0; k < 8; k++)
+        {
+            var (sin, cos) = Math.SinCos(k * Math.PI / 4);
+            var round = World(11.2 + cos * 1.2, 30 + sin * 1.2); round.Input(new() { Type = "toggleCombat" }); Strike(round, "slash", 11.2, 30); Steps(round, 30);
+            if (Hp(round, "d1") < 1000) sides++;
+        }
+        check(sides == 8, $"melee: a slash at a dummy meets it from all eight sides ({sides})");
+
+        // A charged blow: the weapon stays raised while held, turns after the cursor and lands only when let go, where it points then.
+        var charged = World(); charged.Input(new() { Type = "toggleCombat" });
+        charged.Input(new() { Type = "charge", AttackId = "slash", X = 8, Z = 30 }); Steps(charged, 60);
+        var raised = charged.State().Actors[0];
+        charged.Input(new() { Type = "aim", X = 11.2, Z = 30 }); var turned = charged.State().Actors[0];
+        check(raised.Action == "windup" && Hp(charged, "d1") == 1000 && turned.AttackFacingX > .99, $"melee: a charged blow waits raised for two seconds and turns to where it is aimed ({raised.Action})");
+        charged.Input(new() { Type = "release" }); Steps(charged, 30);
+        check(Hp(charged, "d1") < 1000 && charged.State().Actors[0].Action == "idle", "melee: let go, the charged blow lands where it was turned");
+        var quick = World(); quick.Input(new() { Type = "toggleCombat" });
+        quick.Input(new() { Type = "charge", AttackId = "slash", X = 11.2, Z = 30 }); quick.Input(new() { Type = "release" }); Steps(quick, 30);
+        check(Hp(quick, "d1") < 1000, "melee: a click (charge let go at once) is one ordinary blow");
+
         // Stepping back out of reach while one's own blow is prepared: the blade passes in front.
         var still = World(9.7); still.Input(new() { Type = "toggleCombat" }); Strike(still, "slash", 11.2, 30); Steps(still, 30);
         var back = World(9.7); back.Input(new() { Type = "toggleCombat" }); Strike(back, "slash", 11.2, 30); back.Input(new() { Type = "moveTo", X = 7, Z = 30 }); Steps(back, 6); var during = back.State().Actors[0].X; Steps(back, 24);

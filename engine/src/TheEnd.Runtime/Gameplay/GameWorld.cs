@@ -26,6 +26,8 @@ public sealed partial class GameWorld
         public required string Id; public required string CharacterId; public string? PlacementId; public required string Team;
         public double X, Z, HomeX, HomeZ, FacingX = 1, FacingZ, Hp, MaxHp, ActionTime, PushX, PushZ;
         public string Action = "idle"; public long ActionId; public double AttackFacingX = 1, AttackFacingZ;
+        /// <summary>A charged blow: the weapon stays raised at the end of the windup until the player lets go.</summary>
+        public bool Held;
         public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
         public string? ArenaRunId; public double Respawn; public bool Moving; public string? LastAttackerId;
         public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
@@ -250,6 +252,9 @@ public sealed partial class GameWorld
                 // Walking does not call back a blow already begun: the hero steps on, slower, while it lands. A spell being prepared is dropped.
                 player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; if (player.CastSkillId is not null) CancelWindup(player); break;
             case "strike" when input.X is { } sx && input.Z is { } sz: Strike(player, input.AttackId, sx, sz); break;
+            case "charge" when input.X is { } cx && input.Z is { } cz: Strike(player, input.AttackId, cx, cz); if (player.Action == "windup" && player.CastSkillId is null) player.Held = true; break;
+            case "aim" when input.X is { } ax && input.Z is { } az: Aim(player, ax, az); break;
+            case "release": player.Held = false; break;
             case "attack" when input.TargetId is { } target:
                 if (!player.Alive) return;
                 if (Find(target) is not { } enemy || !Hostile(player, enemy) || !enemy.Alive) { Event("error", "Эту цель нельзя атаковать."); return; }
@@ -306,7 +311,7 @@ public sealed partial class GameWorld
     private static void CancelWindup(Actor actor)
     {
         // Only the preparation can be cancelled; an active swing and its recovery always finish.
-        if (actor.Action == "windup") { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; }
+        if (actor.Action == "windup") { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; actor.Held = false; }
     }
 
     // ---------- Simulation ----------
@@ -416,7 +421,8 @@ public sealed partial class GameWorld
         }
         var attack = CurrentAttack(actor);
         actor.ActionTime += dt;
-        if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = 0; actor.HasBlade = false; }
+        if (actor.Held && actor.Action == "windup") actor.ActionTime = Math.Min(actor.ActionTime, attack.WindupMs / 1000);
+        else if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = 0; actor.HasBlade = false; }
         if (actor.Action == "active")
         {
             SweepBlade(actor, attack, actor.ActionTime / (attack.ActiveMs / 1000));

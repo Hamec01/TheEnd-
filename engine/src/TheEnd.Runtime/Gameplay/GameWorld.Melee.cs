@@ -51,7 +51,7 @@ public sealed partial class GameWorld
         var length = Math.Sqrt(dx * dx + dz * dz); if (length < 1e-9) (dx, dz, length) = (actor.FacingX, actor.FacingZ, 1);
         actor.FacingX = actor.AttackFacingX = dx / length; actor.FacingZ = actor.AttackFacingZ = dz / length;
         actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
-        actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null;
+        actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null; actor.Held = false;
     }
     /// <summary>The hero strikes towards a point with the attack asked for (by id, or by kind: slash, thrust). At peace nothing happens: the weapon is drawn on purpose (Z).</summary>
     private void Strike(Actor player, string? attackId, double x, double z)
@@ -63,6 +63,15 @@ public sealed partial class GameWorld
         var attack = attacks.FirstOrDefault(a => a.Id == attackId) ?? attacks.FirstOrDefault(a => a.Type == attackId) ?? attacks[0];
         if (player.Order == "attack") player.Order = "none";
         StartStrike(player, attack, x - player.X, z - player.Z);
+    }
+
+    /// <summary>While the weapon is still raised the blow turns after the cursor: it goes where the player points when it is let go.</summary>
+    private void Aim(Actor player, double x, double z)
+    {
+        if (!player.Alive || player.Action != "windup" || player.CastSkillId is not null) return;
+        double dx = x - player.X, dz = z - player.Z, length = Math.Sqrt(dx * dx + dz * dz);
+        if (length < .05) return;
+        player.FacingX = player.AttackFacingX = dx / length; player.FacingZ = player.AttackFacingZ = dz / length;
     }
 
     /// <summary>One step of the active part: the blade moves on, what it met is hit once.</summary>

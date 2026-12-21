@@ -37,9 +37,13 @@ public sealed partial class NativeViewport
     private int? aimingSlot;
     /// <summary>The enemy the player picked with a click: marked under its feet so it is plain whom the hero is fighting.</summary>
     private string? chosenTargetId;
-    /// <summary>While the left button is held in combat: the kind of blow repeated each time the hero is free again (slash, or thrust with Shift).</summary>
+    /// <summary>The blow charged with the left button held in combat (slash, or thrust with Shift): raised while held, let go on release.</summary>
     private string? heldStrike;
     private DateTime heldStrikeSent;
+    /// <summary>The hero's action number when the button went down: a new number means the charged blow has begun.</summary>
+    private long heldPressId;
+    private bool heldStarted, heldReleased;
+    private XPoint heldAim;
     private readonly Dictionary<string, (Texture2D Texture, LibraryEntry Entry)> vfx = [];
     private readonly HashSet<string> vfxLoading = [];
     private readonly DateTime playStarted = DateTime.UtcNow;
@@ -493,18 +497,44 @@ public sealed partial class NativeViewport
             DrawRing(new((float)hover.X, (float)hover.Z), .62f, line, new XColor(255, 150, 120, 170));
     }
 
-    /// <summary>A held left button keeps striking: the next blow starts as soon as the last one is over, at the picked enemy or else at the cursor.</summary>
+    /// <summary>
+    /// A charged blow: the hero raises the weapon while the button is held and the blow turns after the cursor; it lands when the button
+    /// is let go. A press while the last blow is still ending waits for the hero to be free.
+    /// </summary>
     private void RepeatHeldStrike(PlayAttachment attachment, GameWorldState world, Matrix camera)
     {
         if (heldStrike is null) return;
         var hero = world.Actors[0];
         if (!world.CombatMode || hero.Action == "dead") { heldStrike = null; return; }
-        if (aimingSlot is not null || hero.Action != "idle" || DateTime.UtcNow - heldStrikeSent < TimeSpan.FromMilliseconds(80)) return;
+        if (!heldStarted && hero.ActionId != heldPressId && hero.Action != "idle") heldStarted = true;
+        if (heldStarted && (heldReleased || hero.Action == "idle")) { heldStrike = null; return; }
+        var cursor = ScreenToWorld(mouse, camera);
+        // Pointing at the picked enemy's figure aims at its feet, as the first click did; elsewhere the blow follows the cursor.
         var chosen = chosenTargetId is null ? null : world.Actors.FirstOrDefault(a => a.Id == chosenTargetId && a.Action != "dead");
-        var toward = chosen is not null ? new XPoint((float)chosen.X, (float)chosen.Z) : ScreenToWorld(mouse, camera);
-        heldStrikeSent = DateTime.UtcNow;
-        try { attachment.Sessions.Input(attachment.SessionId, new() { Type = "strike", AttackId = heldStrike, X = toward.X, Z = toward.Y }); }
+        var toward = chosen is not null && FigureAt(world, cursor, hostileOnly: true)?.Id == chosen.Id ? new XPoint((float)chosen.X, (float)chosen.Z) : cursor;
+        try
+        {
+            if (!heldStarted)
+            {
+                if (aimingSlot is not null || hero.Action != "idle" || DateTime.UtcNow - heldStrikeSent < TimeSpan.FromMilliseconds(80)) return;
+                heldStrikeSent = DateTime.UtcNow; heldAim = toward;
+                attachment.Sessions.Input(attachment.SessionId, new() { Type = heldReleased ? "strike" : "charge", AttackId = heldStrike, X = toward.X, Z = toward.Y });
+            }
+            else if (hero.Action == "windup" && XPoint.Distance(toward, heldAim) > .03f)
+            {
+                heldAim = toward;
+                attachment.Sessions.Input(attachment.SessionId, new() { Type = "aim", X = toward.X, Z = toward.Y });
+            }
+        }
         catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { heldStrike = null; PlayMessage?.Invoke(error.Message); }
+    }
+
+    private void LetGoHeldStrike(PlayAttachment attachment)
+    {
+        if (heldStrike is null) return;
+        heldReleased = true;
+        try { attachment.Sessions.Input(attachment.SessionId, new() { Type = "release" }); }
+        catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { heldStrike = null; }
     }
 
     /// <summary>Play input. Returns true when the message was consumed.</summary>
@@ -513,8 +543,8 @@ public sealed partial class NativeViewport
         var attachment = play!;
         const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101;
         if (msg == WM_MOUSEMOVE) { mouse = point; return false; }
-        if (msg == 0x0215) { heldStrike = null; return false; } // WM_CAPTURECHANGED: the mouse went elsewhere, the held blow stops.
-        if (msg == WM_LBUTTONUP) { if (heldStrike is not null) { heldStrike = null; ReleaseCapture(); return true; } return false; }
+        if (msg == 0x0215) { LetGoHeldStrike(attachment); return false; } // WM_CAPTURECHANGED: the mouse went elsewhere, the raised blow is let go.
+        if (msg == WM_LBUTTONUP) { if (heldStrike is not null) { LetGoHeldStrike(attachment); ReleaseCapture(); return true; } return false; }
         if (msg is not (WM_LBUTTONDOWN or WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
@@ -529,7 +559,7 @@ public sealed partial class NativeViewport
         XPoint Clamp(XPoint p) => new(Math.Clamp(p.X, 0, (float)space.Width), Math.Clamp(p.Y, 0, (float)space.Depth));
         if (msg == WM_LBUTTONDOWN)
         {
-            // One click, one blow towards the cursor: it lands only on whoever the blade meets. Shift: a thrust. Held down: blow after blow. At peace nothing is drawn.
+            // Press: the weapon is raised towards the cursor and follows it; release: the blow lands on whoever the blade meets. Shift: a thrust. At peace nothing is drawn.
             SetFocus(hwnd); mouse = point;
             if (aimingSlot is not null) return true;
             if (!world.CombatMode) { PlayMessage?.Invoke("Оружие убрано: Z — достать."); return true; }
@@ -537,8 +567,9 @@ public sealed partial class NativeViewport
             // A click on an enemy picks it and aims at its middle; a click on the ground strikes there and drops the pick.
             if (FigureAt(world, toward, hostileOnly: true) is { } enemy) { chosenTargetId = enemy.Id; toward = new((float)enemy.X, (float)enemy.Z); }
             else chosenTargetId = null;
-            heldStrike = (wParam.ToInt64() & 0x0004) != 0 ? "thrust" : "slash"; heldStrikeSent = DateTime.UtcNow; SetCapture(hwnd);
-            Send(new() { Type = "strike", AttackId = heldStrike, X = toward.X, Z = toward.Y });
+            heldStrike = (wParam.ToInt64() & 0x0004) != 0 ? "thrust" : "slash"; heldStrikeSent = DateTime.UtcNow; heldAim = toward;
+            heldPressId = world.Actors[0].ActionId; heldStarted = heldReleased = false; SetCapture(hwnd);
+            Send(new() { Type = "charge", AttackId = heldStrike, X = toward.X, Z = toward.Y });
             return true;
         }
         if (msg == WM_RBUTTONDOWN)
