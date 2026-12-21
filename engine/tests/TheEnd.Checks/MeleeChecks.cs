@@ -111,6 +111,12 @@ static class MeleeChecks
         quick.Input(new() { Type = "charge", AttackId = "slash", X = 11.2, Z = 30 }); quick.Input(new() { Type = "release" }); Steps(quick, 30);
         check(Hp(quick, "d1") < 1000, "melee: a click (charge let go at once) is one ordinary blow");
 
+        // Strike and step away: once the blow has landed, a step cuts its recovery short and the hero walks off at once.
+        var kite = World(); kite.Input(new() { Type = "toggleCombat" }); Strike(kite, "slash", 11.2, 30);
+        for (var i = 0; i < 60 && kite.State().Actors[0].Action != "recovery"; i++) kite.Step();
+        var landed = Hp(kite, "d1"); kite.Input(new() { Type = "moveTo", X = 6, Z = 30 }); var cut = kite.State().Actors[0]; kite.Step();
+        check(landed < 1000 && cut.Action == "idle" && kite.State().Actors[0].X < 10, $"melee: a step cuts a landed blow's recovery short and the hero walks off ({cut.Action})");
+
         // Stepping back out of reach while one's own blow is prepared: the blade passes in front.
         var still = World(9.7); still.Input(new() { Type = "toggleCombat" }); Strike(still, "slash", 11.2, 30); Steps(still, 30);
         var back = World(9.7); back.Input(new() { Type = "toggleCombat" }); Strike(back, "slash", 11.2, 30); back.Input(new() { Type = "moveTo", X = 7, Z = 30 }); Steps(back, 6); var during = back.State().Actors[0].X; Steps(back, 24);

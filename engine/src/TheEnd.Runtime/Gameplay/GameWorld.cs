@@ -250,7 +250,10 @@ public sealed partial class GameWorld
             case "moveTo" when input.X is { } mx && input.Z is { } mz:
                 if (!player.Alive) return;
                 // Walking does not call back a blow already begun: the hero steps on, slower, while it lands. A spell being prepared is dropped.
-                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; if (player.CastSkillId is not null) CancelWindup(player); break;
+                // A blow that has landed (its recovery) is cut short by the step: strike and step away at once.
+                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; if (player.CastSkillId is not null) CancelWindup(player);
+                if (player.Action == "recovery") { player.Action = "idle"; player.ActionTime = 0; player.Attack = null; player.CastSkillId = null; }
+                break;
             case "strike" when input.X is { } sx && input.Z is { } sz: Strike(player, input.AttackId, sx, sz); break;
             case "charge" when input.X is { } cx && input.Z is { } cz: Strike(player, input.AttackId, cx, cz); if (player.Action == "windup" && player.CastSkillId is null) player.Held = true; break;
             case "aim" when input.X is { } ax && input.Z is { } az: Aim(player, ax, az); break;

@@ -592,6 +592,8 @@ public sealed partial class NativeViewport
                 .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))
                 .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();
             if (placement is not null) { Send(new() { Type = "interact", TargetId = placement.Id }); return true; }
+            // A step on open ground leaves the fight, as in LoL: the pick is dropped.
+            chosenTargetId = null;
             Send(new() { Type = "moveTo", X = target.X, Z = target.Y });
             return true;
         }
