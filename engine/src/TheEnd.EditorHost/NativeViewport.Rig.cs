@@ -24,7 +24,7 @@ public sealed partial class NativeViewport
         {
             rigPackageId = attachment.Package.Id; rig = null; rigTexturesLoading.Clear();
             foreach (var texture in rigTextures.Values) texture.Dispose();
-            rigTextures.Clear();
+            rigTextures.Clear(); grips.Clear();
             var ages = attachment.Package.Project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().ToList();
             var packageId = attachment.Package.Id;
             rigLoading = Task.Run(() =>
@@ -114,6 +114,10 @@ public sealed partial class NativeViewport
         var ready = quads.All(q => q.Module != "head" || RigTexture(attachment, q.Texture) is not null);
         if (!ready) return false;
         const float unit = (float)(1 / WorldLaw.ComposerUnitsPerMetre);
+        // A weapon held away from the camera is behind the body: drawn first, the figure covers it. One held towards the camera is drawn after
+        // every figure, so a blade crossing an enemy is seen over it.
+        var behind = wielded is not null && blow is not null && WieldedHandZ(actor, blow) < actor.Z;
+        if (behind) DrawWielded(attachment, loaded, wielded!, blow!, actor, position, tint);
         foreach (var quad in quads)
         {
             if (RigTexture(attachment, quad.Texture) is not { } texture) continue;
@@ -121,12 +125,12 @@ public sealed partial class NativeViewport
             batch!.Draw(texture, position + new XPoint((float)sprite.X, (float)sprite.Y) * unit, new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
-        if (wielded is not null && blow is not null) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint));
+        if (wielded is not null && blow is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint));
         return true;
     }
 
     /// <summary>How high above the feet the hands are drawn: the blade is the game's ground segment lifted to the chest, so it crosses a body where it hits it.</summary>
-    private const float HandHeight = .8f;
+    private const float HandHeight = .62f;
     /// <summary>Weapons in mid-blow, drawn after every figure: a blade crossing an enemy must be seen over it, not hidden behind it.</summary>
     private readonly List<Action> wieldedLater = [];
 
@@ -148,17 +152,58 @@ public sealed partial class NativeViewport
             }
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
+        var along = tip - hand; var length = Math.Max(.05f, along.Length()); along /= length;
+        var second = (XPoint?)null;
         if (RigTexture(attachment, loaded.AtlasFile(weapon.Atlas)) is { } texture)
         {
-            // The module is drawn upright with its grip at the bone: the grip goes in the fist, "up" points along the blade, scaled to the reach.
-            var grip = new XPoint((float)(-weapon.Local![4] / weapon.Size[0] * weapon.Rect[2]), (float)(-weapon.Local[5] / weapon.Size[1] * weapon.Rect[3]));
-            var length = Math.Max(.05f, (tip - hand).Length()); var scale = length / grip.Y;
-            var angle = (float)Math.Atan2(tip.Y - hand.Y, tip.X - hand.X) + (float)(Math.PI / 2);
+            // The weapon is drawn upright in its picture: its grip goes in the fist, its top points along the blade, scaled to the reach.
+            var (grip, top, otherHand) = GripOf(texture, weapon);
+            var scale = length / Math.Max(1, grip.Y - top);
+            var angle = (float)Math.Atan2(along.Y, along.X) + (float)(Math.PI / 2);
             batch!.Draw(texture, hand, new XRectangle(weapon.Rect[0], weapon.Rect[1], weapon.Rect[2], weapon.Rect[3]), tint, angle, grip, new XPoint(scale), SpriteEffects.None, 0);
+            if (weapon.TwoHanded) second = hand + along * (grip.Y - otherHand) * scale;
         }
         else DrawLine(hand, tip, .07f, new XColor(210, 215, 225));
-        // The fist holding it: the hand only, no arm.
-        batch!.Draw(circle!, hand, null, new XColor(70, 45, 30), 0, new XPoint(CircleSize / 2f), new XPoint(.26f / CircleSize), SpriteEffects.None, 0);
-        batch!.Draw(circle!, hand, null, XColor.Lerp(new XColor(236, 196, 156), tint, .15f), 0, new XPoint(CircleSize / 2f), new XPoint(.2f / CircleSize), SpriteEffects.None, 0);
+        // The fists holding it, on the handle: the hands only, no arms. A two-handed weapon is held by both, the second a little up the handle.
+        foreach (var fist in second is { } up ? new[] { up, hand } : [hand])
+        {
+            batch!.Draw(circle!, fist, null, new XColor(70, 45, 30), 0, new XPoint(CircleSize / 2f), new XPoint(.2f / CircleSize), SpriteEffects.None, 0);
+            batch!.Draw(circle!, fist, null, XColor.Lerp(new XColor(236, 196, 156), tint, .15f), 0, new XPoint(CircleSize / 2f), new XPoint(.15f / CircleSize), SpriteEffects.None, 0);
+        }
     }
+
+    private static double WieldedHandZ(ActorState actor, AttackDefinition attack)
+    {
+        var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
+        return TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ, attack, progress).Az - .05;
+    }
+
+    /// <summary>
+    /// Where a weapon's picture is held, in pixels of its cell: the middle of the handle near its lower end (the grip), the top of the drawn
+    /// weapon, and where a second hand goes. Found from the picture itself, once per module: the packs' attachment points sit beside the
+    /// handle for many axes, so they cannot say where a fist closes.
+    /// </summary>
+    private (XPoint Grip, float Top, float OtherHand) GripOf(Texture2D texture, RigModule weapon)
+    {
+        if (grips.TryGetValue(weapon.Id, out var known)) return known;
+        int w = weapon.Rect[2], h = weapon.Rect[3];
+        var pixels = new XColor[w * h];
+        texture.GetData(0, new XRectangle(weapon.Rect[0], weapon.Rect[1], w, h), pixels, 0, pixels.Length);
+        bool Solid(int x, int y) => pixels[y * w + x].A > 100;
+        int top = 0, bottom = h - 1;
+        while (top < h - 1 && !Enumerable.Range(0, w).Any(x => Solid(x, top))) top++;
+        while (bottom > top && !Enumerable.Range(0, w).Any(x => Solid(x, bottom))) bottom--;
+        // The handle is the narrow part at the bottom: the fist closes a little above its end, round the middle of what is drawn there.
+        float Middle(int y)
+        {
+            var xs = Enumerable.Range(0, w).Where(x => Solid(x, y)).ToList();
+            return xs.Count == 0 ? w / 2f : (xs.Min() + xs.Max()) / 2f;
+        }
+        var height = bottom - top;
+        var gripY = bottom - height * .1f;
+        var made = (new XPoint(Middle((int)gripY), gripY), (float)top, bottom - height * .28f);
+        grips[weapon.Id] = made;
+        return made;
+    }
+    private readonly Dictionary<string, (XPoint Grip, float Top, float OtherHand)> grips = [];
 }

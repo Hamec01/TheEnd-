@@ -10,8 +10,8 @@ namespace TheEnd.Runtime.Gameplay;
 /// </summary>
 public static class MeleeTrace
 {
-    /// <summary>Where the blade starts: the hand, this far in front of the fighter's middle, metres.</summary>
-    public const double Hand = .25;
+    /// <summary>Where the blade starts: the hand, an arm's length in front of the fighter's middle (just past the body), metres.</summary>
+    public const double Hand = .45;
     public const double DefaultTraceRadius = .08;
 
     /// <summary>The blade at one moment: from A (the hand) to B (the tip); O is the fighter's middle, the angle and length are measured from it.</summary>
