@@ -53,11 +53,11 @@ public sealed partial class GameWorld
         actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
         actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null;
     }
-    /// <summary>The hero strikes towards a point with the attack asked for (by id, or by kind: slash, thrust). At peace it first draws the weapon.</summary>
+    /// <summary>The hero strikes towards a point with the attack asked for (by id, or by kind: slash, thrust). At peace nothing happens: the weapon is drawn on purpose (Z).</summary>
     private void Strike(Actor player, string? attackId, double x, double z)
     {
         if (!player.Alive) return;
-        if (!CombatMode) { CombatMode = true; Event("info", "Оружие наготове."); return; }
+        if (!CombatMode) { Event("info", "Оружие убрано: Z — достать."); return; }
         if (player.Action != "idle") return;
         var attacks = AttacksOf(player);
         var attack = attacks.FirstOrDefault(a => a.Id == attackId) ?? attacks.FirstOrDefault(a => a.Type == attackId) ?? attacks[0];

@@ -27,6 +27,11 @@ static class MeleeChecks
         var shove = MeleeTrace.At(0, 0, 1, 0, Thrust, 0); var full = MeleeTrace.At(0, 0, 1, 0, Thrust, 1);
         check(Math.Abs(shove.Length - .8) < 1e-9 && Math.Abs(full.Length - 2.2) < 1e-9 && MeleeTrace.Sweep(shove, full, 2, 0, .48) is not null && MeleeTrace.Sweep(shove, full, 1.5, .7, .48) is null,
             "melee: a thrust reaches forward along a narrow line; a step aside leaves it");
+        // Two dummies a step apart, the hero aiming at the nearer one (as in the author's meadow): a sword's slash meets both.
+        var sword = Slash with { Reach = 1.9, ArcFrom = -60, ArcTo = 60 };
+        double r = GameWorld.ActorRadius + .08; var swept = 0;
+        for (var i = 1; i <= 5; i++) foreach (var (x, z) in new[] { (1.3, 0.0), (2.1, .7) }) if (MeleeTrace.Sweep(MeleeTrace.At(0, 0, 1, 0, sword, (i - 1) / 5.0), MeleeTrace.At(0, 0, 1, 0, sword, i / 5.0), x, z, r) is not null) { swept |= x < 2 ? 1 : 2; }
+        check(swept == 3, "melee: a sword's slash aimed at the nearer of two dummies a step apart meets both");
         var old = MeleeTrace.Plain(new() { Damage = 5, Range = 1.3, ArcDegrees = 90, WindupMs = 250, ActiveMs = 120, RecoveryMs = 350 });
         check(old.Type == "slash" && old.ArcFrom == -45 && old.ArcTo == 45 && old.Reach == 1.3 && ReferenceEquals(old, MeleeTrace.Plain(new() { Damage = 5, Range = 1.3, ArcDegrees = 90, WindupMs = 250, ActiveMs = 120, RecoveryMs = 350 })),
             "melee: an old single attack becomes a slash sweeping the same cone, made once");
@@ -75,10 +80,10 @@ static class MeleeChecks
         static void Steps(GameWorld w, int n) { for (var i = 0; i < n; i++) w.Step(); }
         static void Strike(GameWorld w, string kind, double x, double z) => w.Input(new() { Type = "strike", AttackId = kind, X = x, Z = z });
 
-        // At peace the first press only draws the weapon.
+        // At peace a press does nothing: the weapon is drawn on purpose.
         var w1 = World(); Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
-        check(w1.CombatMode && Hp(w1, "d1") == 1000, "melee: at peace a strike only draws the weapon");
-        Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
+        check(!w1.CombatMode && Hp(w1, "d1") == 1000 && w1.State().Actors[0].Action == "idle", "melee: at peace a strike neither draws the weapon nor swings");
+        w1.Input(new() { Type = "toggleCombat" }); Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
         check(Hp(w1, "d1") == 990 && Hp(w1, "d2") == 990, $"melee: one wide slash meets both dummies in its arc, each once ({Hp(w1, "d1")}, {Hp(w1, "d2")})");
         check(w1.State().Log.Count(e => e.Kind == "hit") == 2 && w1.State().Log.Where(e => e.Kind == "hit").All(e => e.ContactX is not null), "melee: a whole swing deals one hit per body, with the point of contact");
         Strike(w1, "thrust", 11.2, 30); Steps(w1, 30);

@@ -35,6 +35,8 @@ public sealed partial class NativeViewport
     private double playViewMeters = 18;
     private XPoint mouse;
     private int? aimingSlot;
+    /// <summary>The enemy the player picked with a click: marked under its feet so it is plain whom the hero is fighting.</summary>
+    private string? chosenTargetId;
     private readonly Dictionary<string, (Texture2D Texture, LibraryEntry Entry)> vfx = [];
     private readonly HashSet<string> vfxLoading = [];
     private readonly DateTime playStarted = DateTime.UtcNow;
@@ -43,7 +45,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        play = new(sessionId, sessions, package, library); aimingSlot = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null;
+        play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null;
         if (child != IntPtr.Zero) SetFocus(child);
     }
     public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; PlayDetached?.Invoke(); }
@@ -113,6 +115,7 @@ public sealed partial class NativeViewport
         foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
         if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(new((float)ox, (float)oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
         if (aimingSlot is { } slot && SkillFor(attachment.Project, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
+        DrawTargets(world, ScreenToWorld(mouse, camera), px);
         DrawQuestMarkers(world, px);
         // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses. Only what the camera can see:
         // a village of thousands of objects costs what is on screen, not what is in the world.
@@ -465,6 +468,27 @@ public sealed partial class NativeViewport
         }
     }
 
+    /// <summary>The figure drawn under a point of the ground: from above the head to just below the feet.</summary>
+    private static ActorState? FigureAt(GameWorldState world, XPoint at, bool hostileOnly) =>
+        world.Actors.Skip(1).Where(a => a.Action != "dead" && (!hostileOnly || a.Team == "hostile") && Math.Abs(a.X - at.X) < 1.2 && at.Y > a.Z - 2.6 && at.Y < a.Z + .5)
+            .OrderBy(a => XPoint.Distance(new((float)a.X, (float)a.Z), at)).FirstOrDefault();
+
+    /// <summary>The picked enemy gets a red double ring under its feet; with the weapon out, the enemy under the cursor a thin one.</summary>
+    private void DrawTargets(GameWorldState world, XPoint cursor, float px)
+    {
+        var line = Math.Max(px * 2, .03f);
+        var chosen = chosenTargetId is null ? null : world.Actors.FirstOrDefault(a => a.Id == chosenTargetId && a.Action != "dead");
+        if (chosen is null) chosenTargetId = null;
+        else
+        {
+            var at = new XPoint((float)chosen.X, (float)chosen.Z); var beat = .5f + .5f * MathF.Sin((float)(DateTime.UtcNow - playStarted).TotalSeconds * 6);
+            DrawRing(at, .62f, line * 2.2f, new XColor(235, 45, 40, 235));
+            DrawRing(at, .78f + beat * .06f, line, new XColor(255, 120, 90, (int)(120 + beat * 100)));
+        }
+        if (world.CombatMode && aimingSlot is null && FigureAt(world, cursor, hostileOnly: true) is { } hover && hover.Id != chosenTargetId)
+            DrawRing(new((float)hover.X, (float)hover.Z), .62f, line, new XColor(255, 150, 120, 170));
+    }
+
     /// <summary>Play input. Returns true when the message was consumed.</summary>
     private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point)
     {
@@ -488,7 +512,11 @@ public sealed partial class NativeViewport
             // A blow towards the cursor, with no target chosen: it lands only on whoever the blade meets. Shift: a thrust. At peace it draws the weapon.
             SetFocus(hwnd); mouse = point;
             if (aimingSlot is not null) return true;
+            if (!world.CombatMode) { PlayMessage?.Invoke("Оружие убрано: Z — достать."); return true; }
             var toward = Clamp(ScreenToWorld(point, camera));
+            // A click on an enemy picks it and aims at its middle; a click on the ground strikes there and drops the pick.
+            if (FigureAt(world, toward, hostileOnly: true) is { } enemy) { chosenTargetId = enemy.Id; toward = new((float)enemy.X, (float)enemy.Z); }
+            else chosenTargetId = null;
             Send(new() { Type = "strike", AttackId = (wParam.ToInt64() & 0x0004) != 0 ? "thrust" : "slash", X = toward.X, Z = toward.Y });
             return true;
         }
@@ -498,9 +526,16 @@ public sealed partial class NativeViewport
             var target = Clamp(ScreenToWorld(point, camera));
             var hero = world.Actors[0];
             // The click area is the drawn figure: from above the head to just below the feet.
-            var actor = world.Actors.Skip(1).Where(a => a.Action != "dead" && Math.Abs(a.X - target.X) < 1.2 && target.Y > a.Z - 2.6 && target.Y < a.Z + .5)
-                .OrderBy(a => XPoint.Distance(new((float)a.X, (float)a.Z), target)).FirstOrDefault();
-            if (actor is not null) { Send(new() { Type = actor.Team == "hostile" ? "attack" : "interact", TargetId = actor.Id }); return true; }
+            var actor = FigureAt(world, target, hostileOnly: false);
+            if (actor is not null && actor.Team == "hostile")
+            {
+                // An enemy: picked and marked. With the weapon out the hero goes to fight it; at peace only walks up.
+                chosenTargetId = actor.Id;
+                if (world.CombatMode) Send(new() { Type = "attack", TargetId = actor.Id });
+                else { Send(new() { Type = "moveTo", X = actor.X, Z = actor.Z }); PlayMessage?.Invoke("Оружие убрано: Z — достать."); }
+                return true;
+            }
+            if (actor is not null) { Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
             var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
                 .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))
                 .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();
