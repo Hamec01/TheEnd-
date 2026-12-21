@@ -49,7 +49,8 @@ public sealed class ConversationOverlay
     {
         last = world; lastProject = project;
         var dialogue = world.ActiveDialogue; var interaction = world.ActiveInteraction; var offers = Offers(world, project).ToList();
-        var sig = dialogue is not null
+        var shop = dialogue is null && interaction is null && world.ShopNpcId is { } shopId ? Shop(world, project, shopId) : null;
+        var sig = shop is not null ? "s|" + shop.Value.Signature : dialogue is not null
             ? $"d|{dialogue.DialogueId}|{dialogue.NodeId}|{dialogue.Text}|{string.Join(",", dialogue.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
             : interaction is not null
                 ? $"i|{interaction.InteractionId}|{string.Join(",", interaction.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
@@ -57,7 +58,7 @@ public sealed class ConversationOverlay
         if (sig == signature && (sig == "" || popup.IsOpen)) return;
         signature = sig;
         if (sig == "") { popup.IsOpen = false; return; }
-        Build(dialogue, interaction, offers);
+        if (shop is not null) BuildShop(world, shop.Value.Seller, shop.Value.Goods); else Build(dialogue, interaction, offers);
         Place();
     }
 
@@ -106,6 +107,44 @@ public sealed class ConversationOverlay
                 Answer("✕ Отклонить", true, null, () => send(new PlayerInput { Type = "declineQuest", QuestId = id }));
             }
         }
+    }
+
+    /// <summary>The trader the hero stands at and what is for sale, with what the hero has and wears, so the window follows every purchase.</summary>
+    private static (string Seller, List<ItemDefinition> Goods, string Signature)? Shop(GameWorldState world, ProjectDocument project, string shopId)
+    {
+        if (world.Actors.FirstOrDefault(a => a.Id == shopId) is not { } trader || project.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is not { } seller) return null;
+        var goods = seller.ShopItemIds.Select(id => project.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>().ToList();
+        var worn = string.Join(",", new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId });
+        return (seller.Name, goods, $"{shopId}|{world.Gold}|{string.Join(",", world.Bag)}|{worn}");
+    }
+    private void BuildShop(GameWorldState world, string seller, List<ItemDefinition> goods)
+    {
+        body.Children.Clear();
+        Title($"⚒ Лавка: {seller}");
+        Words($"Золото: {world.Gold}. Купленное можно сразу надеть.");
+        var worn = new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId };
+        var list = new WrapPanel();
+        foreach (var item in goods)
+        {
+            var id = item.Id;
+            var slot = item.Slot switch { "offHand" => "левая рука", "head" => "голова", "body" => "тело", _ => item.TwoHanded == true ? "обе руки" : "правая рука" };
+            var traits = item.Attacks.Count > 0 ? "урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } at ? $"урон {at.Damage:0.#}" : item.Armor is > 0 ? $"броня {item.Armor:0.#}" : "";
+            var (text, enabled, input) = worn.Contains(id) ? ($"✓ {item.Name} — надето", false, (PlayerInput?)null)
+                : world.Bag.Contains(id) ? ($"Надеть: {item.Name}", true, new PlayerInput { Type = "equip", ItemId = id })
+                : ($"{item.Name} — {item.Price} зол.", world.Gold >= item.Price, new PlayerInput { Type = "buyItem", ItemId = id });
+            var button = Ui.Button(text, () => { if (input is not null) send(input); returnFocus(); });
+            // Name on top, what it is below; long names wrap instead of being cut.
+            button.Content = new StackPanel { Width = 187, HorizontalAlignment = HorizontalAlignment.Left, Children =
+            {
+                new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold },
+                new TextBlock { Text = $"{slot} · {traits}", Foreground = Ui.Muted, FontSize = 11 }
+            } };
+            button.IsEnabled = enabled; button.Width = 205; button.Padding = new Thickness(8, 4, 8, 4); button.HorizontalContentAlignment = HorizontalAlignment.Stretch; button.Margin = new Thickness(0, 0, 6, 6); button.VerticalContentAlignment = VerticalAlignment.Top;
+            System.Windows.Automation.AutomationProperties.SetName(button, text);
+            list.Children.Add(button);
+        }
+        body.Children.Add(new ScrollViewer { Content = list, MaxHeight = Math.Max(200, target.ActualHeight * .6), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        Answer("Закрыть лавку (Esc)", true, null, () => send(new PlayerInput { Type = "closeShop" }));
     }
 
     private void Title(string text) => body.Children.Add(new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, Margin = new Thickness(0, 0, 0, 4) });

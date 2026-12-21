@@ -133,12 +133,9 @@ public sealed class EditorShell : Window
             {
                 if (conversation?.IsOpen == true && session.PlaySessionId is { } sid)
                 {
-                    try
-                    {
-                        session.Sessions.Input(sid, new PlayerInput { Type = "closeDialogue" });
-                        session.Sessions.Input(sid, new PlayerInput { Type = "closeInteraction" });
-                    }
-                    catch (Exception) { }
+                    // Whatever the window shows: a conversation, an event or the trader's goods.
+                    foreach (var close in new[] { "closeDialogue", "closeInteraction", "closeShop" })
+                        try { session.Sessions.Input(sid, new PlayerInput { Type = close }); } catch (Exception) { }
                     e.Handled = true;
                     return;
                 }

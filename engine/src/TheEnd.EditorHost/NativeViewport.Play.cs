@@ -521,6 +521,7 @@ public sealed partial class NativeViewport
                 if (aimingSlot is not null) aimingSlot = null;
                 else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
                 else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });
+                else if (world.ShopNpcId is not null) Send(new() { Type = "closeShop" });
                 else PlayExitRequested?.Invoke();
                 return true;
             }
