@@ -372,6 +372,8 @@ public sealed partial class GameWorld
     private ArenaDefinition? arenaOf((WorldPlacement Placement, PrefabComponents Components) p) =>
         p.Components.Links?.DefinitionId is { } id && arenas.TryGetValue(id, out var definition) ? definition : null;
 
+    /// <summary>How far a provoked fighter follows the one who struck it before it gives up and goes home, metres.</summary>
+    public const double ProvokedLeash = 12;
     private void Brain(Actor actor, double dt)
     {
         if (actor.Team != "hostile") return;
@@ -390,6 +392,12 @@ public sealed partial class GameWorld
                 .OrderBy(a => Distance(actor, a))
                 .FirstOrDefault();
         }
+        // Struck by the player, an armed fighter answers even when it would not start a fight (aggro 0): it fights back while the player stays near.
+        // Bare hands do not: a training dummy only stands there.
+        if (target is null && actor.LastAttackerId == player.Id && player.Alive && actor.ArenaRunId is null && !InSafeZone(player)
+            && character.WeaponItemId is not null && Distance(actor, player) <= Math.Max(character.AggroRadius, ProvokedLeash))
+            target = player;
+        else if (actor.LastAttackerId == player.Id && Distance(actor, player) > Math.Max(character.AggroRadius, ProvokedLeash)) actor.LastAttackerId = null;
         if (target is null)
         {
             if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) MoveToward(actor, actor.HomeX, actor.HomeZ, dt);

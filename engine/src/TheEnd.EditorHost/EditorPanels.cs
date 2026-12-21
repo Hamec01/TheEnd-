@@ -1141,7 +1141,7 @@ public sealed class PlayPanel : ContentControl
         mode.Children.Add(Ui.Label(world.CombatMode ? "⚔ Боевой режим: оружие в руках " : "☮ Мирный режим: руки свободны ", true));
         mode.Children.Add(Ui.Button(world.CombatMode ? "Убрать оружие (Z)" : "Достать оружие (Z)", () => Send("toggleCombat")));
         hud.Children.Add(mode);
-        if (world.CombatMode) hud.Children.Add(Ui.Label("ЛКМ — рубящий удар к курсору, Shift+ЛКМ — колющий. F3 — отладка боя.", false));
+        if (world.CombatMode) hud.Children.Add(Ui.Label("ПКМ по врагу — бить его, ПКМ по земле — идти (удар срывается). F3 — отладка боя.", false));
         if (viewport.CombatDebug && world.Melee is { } melee)
             hud.Children.Add(Ui.Label($"Отладка боя: бьют {melee.Attackers} · проверок {melee.Queries} · тел проверено {melee.Candidates} · попаданий {melee.Hits} (за такт)", false));
         if (world.ShopNpcId is { } shopId && world.Actors.FirstOrDefault(a => a.Id == shopId) is { } trader && package.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is { } seller)

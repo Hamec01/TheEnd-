@@ -60,12 +60,14 @@ static class MeleeChecks
             Op("character.upsert") with { Character = Person("dummy", "hostile", 1000, 0) },
             Op("character.upsert") with { Character = Person("bandit", "hostile", 1000, 8, "sword") },
             Op("character.upsert") with { Character = Person("spearman", "hostile", 1000, 8, "spear") },
+            Op("character.upsert") with { Character = Person("sparring", "hostile", 1000, 0, "sword") },
             Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["sword"] } },
             Op("object.place") with { Placement = Place("spawn", "spawn", 10, 30, null) },
             Op("object.place") with { Placement = Place("d1", "npc", 11.2, 30, "dummy") },
             Op("object.place") with { Placement = Place("d2", "npc", 11.0, 30.8, "dummy") },
             Op("object.place") with { Placement = Place("bandit", "npc", 60, 30, "bandit") },
             Op("object.place") with { Placement = Place("spear", "npc", 120, 30, "spearman") },
+            Op("object.place") with { Placement = Place("sparring", "npc", 150, 30, "sparring") },
             .. Enumerable.Range(0, 40).Select(i => Op("object.place") with { Placement = Place("crowd-" + i, "npc", 25 + i % 10 * 1.5, 50 + i / 10 * 1.5, "dummy") })] });
         check(made.Result.Accepted, "melee: weapons with slash and thrust, dummies and fighters saved through one editor command");
         project = repository.Open(project.Id).Project;
@@ -98,6 +100,13 @@ static class MeleeChecks
             if (Hp(round, "d1") < 1000) sides++;
         }
         check(sides == 8, $"melee: a slash at a dummy meets it from all eight sides ({sides})");
+
+        // A peaceful armed fighter (aggro 0) leaves the hero alone until struck, then answers; a bare dummy never does.
+        var spar = World(148.8, 30); Steps(spar, 60); var calm = Hp(spar, "player");
+        spar.Input(new() { Type = "toggleCombat" }); Strike(spar, "slash", 150, 30); Steps(spar, 90);
+        var bare = World(); bare.Input(new() { Type = "toggleCombat" }); Strike(bare, "slash", 11.2, 30); Steps(bare, 90);
+        check(calm == 1000 && Hp(spar, "sparring") < 1000 && Hp(spar, "player") < 1000 && Hp(bare, "player") == 1000,
+            $"melee: an armed fighter that would not start a fight answers once struck; a bare dummy does not ({calm}, {Hp(spar, "player")}, {Hp(bare, "player")})");
 
         // A charged blow: the weapon stays raised while held, turns after the cursor and lands only when let go, where it points then.
         var charged = World(); charged.Input(new() { Type = "toggleCombat" });
