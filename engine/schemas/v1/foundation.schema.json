@@ -2145,6 +2145,13 @@
         },
         "twoHanded": {
           "type": "boolean"
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AttackDefinition"
+          },
+          "maxItems": 8
         }
       }
     },
@@ -2953,6 +2960,10 @@
           "type": "number",
           "minimum": -100,
           "maximum": 100
+        },
+        "attackId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3180,6 +3191,12 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000000
+        },
+        "contactX": {
+          "type": "number"
+        },
+        "contactZ": {
+          "type": "number"
         }
       }
     },
@@ -3493,6 +3510,9 @@
         "shopNpcId": {
           "type": "string",
           "maxLength": 100
+        },
+        "melee": {
+          "$ref": "#/$defs/MeleeCounters"
         }
       }
     },
@@ -3535,7 +3555,8 @@
             "startDialogue",
             "setWeather",
             "buyItem",
-            "closeShop"
+            "closeShop",
+            "strike"
           ]
         },
         "x": {
@@ -3614,6 +3635,10 @@
           "maxLength": 100
         },
         "socialInteractionKind": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "attackId": {
           "type": "string",
           "maxLength": 100
         }
@@ -7579,6 +7604,141 @@
           "type": "number",
           "minimum": -100,
           "maximum": 100
+        }
+      }
+    },
+    "AttackDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "damage",
+        "windupMs",
+        "activeMs",
+        "recoveryMs",
+        "reach"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "slash",
+            "thrust"
+          ]
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "windupMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "activeMs": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "recoveryMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "reach": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "reachFrom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "traceRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "arcFrom": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "arcTo": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "maxTargets": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "moveWindup": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moveActive": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moveRecovery": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "staminaCost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "push": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "MeleeCounters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attackers",
+        "queries",
+        "candidates",
+        "hits"
+      ],
+      "properties": {
+        "attackers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "queries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hits": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

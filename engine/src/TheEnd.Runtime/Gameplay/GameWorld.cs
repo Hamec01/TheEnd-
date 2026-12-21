@@ -29,6 +29,8 @@ public sealed partial class GameWorld
         public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
         public string? ArenaRunId; public double Respawn; public bool Moving; public string? LastAttackerId;
         public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
+        /// <summary>The blow under way and where its blade was at the last step.</summary>
+        public AttackDefinition? Attack; public MeleeTrace.Blade Blade; public bool HasBlade;
         public bool Alive => Action != "dead";
     }
     private sealed record Obstacle(string PlacementId, string Shape, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin)
@@ -245,7 +247,9 @@ public sealed partial class GameWorld
         {
             case "moveTo" when input.X is { } mx && input.Z is { } mz:
                 if (!player.Alive) return;
-                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; CancelWindup(player); break;
+                // Walking does not call back a blow already begun: the hero steps on, slower, while it lands. A spell being prepared is dropped.
+                player.Order = "move"; player.OrderX = mx; player.OrderZ = mz; player.OrderTargetId = null; if (player.CastSkillId is not null) CancelWindup(player); break;
+            case "strike" when input.X is { } sx && input.Z is { } sz: Strike(player, input.AttackId, sx, sz); break;
             case "attack" when input.TargetId is { } target:
                 if (!player.Alive) return;
                 if (Find(target) is not { } enemy || !Hostile(player, enemy) || !enemy.Alive) { Event("error", "Эту цель нельзя атаковать."); return; }
@@ -311,6 +315,7 @@ public sealed partial class GameWorld
         Tick++;
         var dt = TickSeconds;
         KeepShop();
+        BuildCells(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0;
         foreach (var actor in actors.ToList())
         {
             if (!actor.Alive)
@@ -323,6 +328,7 @@ public sealed partial class GameWorld
             AdvanceAction(actor, dt);
             if (actor.Id == PlayerId) PlayerOrders(actor, dt); else Brain(actor, dt);
         }
+        MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
         UpdateBodies(dt);
         UpdateWeather();
         UpdateEffects(dt);
@@ -341,7 +347,7 @@ public sealed partial class GameWorld
                 break;
             case "attack":
                 if (Find(player.OrderTargetId!) is not { Alive: true } target) { player.Order = "none"; break; }
-                if (Distance(player, target) > Attack(player).Range + ActorRadius * .5) { if (player.Action == "idle") MoveToward(player, target.X, target.Z, dt); }
+                if (Distance(player, target) > Reach(player) + ActorRadius * .5) { if (player.Action == "idle") MoveToward(player, target.X, target.Z, dt); }
                 else StartAttack(player, target);
                 break;
             case "interact":
@@ -383,26 +389,19 @@ public sealed partial class GameWorld
         }
         // Enemies use their skills too, with the same visible windup the hero can dodge.
         if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
-                && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Attack(actor).Range * .6) is { } ready)
+                && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Reach(actor) * .6) is { } ready)
         { StartCast(actor, ready, target.X, target.Z); return; }
-        if (Distance(actor, target) > Attack(actor).Range + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
+        if (Distance(actor, target) > Reach(actor) + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
         else StartAttack(actor, target);
     }
 
-    private AttackProfile Attack(Actor actor)
-    {
-        var weapon = actor.Id == PlayerId ? EquippedWeaponId : characters[actor.CharacterId].WeaponItemId;
-        return weapon is not null && items.TryGetValue(weapon, out var item) && item.Attack is { } attack ? attack : characters[actor.CharacterId].Attack;
-    }
     private double Armor(Actor actor) => characters[actor.CharacterId].Armor +
         (actor.Id == PlayerId ? WornItems.Sum(id => items.TryGetValue(id, out var item) ? item.Armor ?? 0 : 0) : 0);
 
     private void StartAttack(Actor actor, Actor target)
     {
         if (actor.Action != "idle") return;
-        var (dx, dz) = Direction(actor.X, actor.Z, target.X, target.Z);
-        actor.FacingX = actor.AttackFacingX = dx; actor.FacingZ = actor.AttackFacingZ = dz;
-        actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
+        StartStrike(actor, AttacksOf(actor)[0], target.X - actor.X, target.Z - actor.Z);
     }
     private void AdvanceAction(Actor actor, double dt)
     {
@@ -415,45 +414,17 @@ public sealed partial class GameWorld
             else if (actor.Action == "recovery" && actor.ActionTime >= SkillRecoverySeconds) { actor.Action = "idle"; actor.ActionTime = 0; actor.CastSkillId = null; }
             return;
         }
-        var attack = Attack(actor);
+        var attack = CurrentAttack(actor);
         actor.ActionTime += dt;
-        if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = 0; }
+        if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = 0; actor.HasBlade = false; }
         if (actor.Action == "active")
         {
-            ResolveHits(actor, attack);
+            SweepBlade(actor, attack, actor.ActionTime / (attack.ActiveMs / 1000));
             if (actor.ActionTime >= attack.ActiveMs / 1000) { actor.Action = "recovery"; actor.ActionTime = 0; }
         }
-        else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; }
+        else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
     }
-    /// <summary>Swing geometry decides the hit: range, arc and walls. A target that stepped out takes nothing.</summary>
-    private void ResolveHits(Actor attacker, AttackProfile attack)
-    {
-        var cosHalf = Math.Cos(Math.Min(360, attack.ArcDegrees) * Math.PI / 360);
-        var push = attack.Push ?? MatterLaw.BlowOf(attack.Damage);
-        // Copy: a lethal hit on the hero resets the arena and edits the actor list.
-        foreach (var target in actors.ToList())
-        {
-            if (target == attacker || !target.Alive || !Hostile(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
-            var distance = Distance(attacker, target);
-            if (distance > attack.Range + ActorRadius) continue;
-            if (distance > .01)
-            {
-                var (dx, dz) = Direction(attacker.X, attacker.Z, target.X, target.Z);
-                if (dx * attacker.AttackFacingX + dz * attacker.AttackFacingZ < cosHalf) continue;
-            }
-            if (!ClearLine(attacker.X, attacker.Z, target.X, target.Z)) continue;
-            attacker.HitIds.Add(target.Id);
-            Damage(attacker, target, attack.Damage, null);
-            var (px, pz) = distance > .01 ? Direction(attacker.X, attacker.Z, target.X, target.Z) : (attacker.AttackFacingX, attacker.AttackFacingZ); Shove(target, px, pz, push);
-        }
-        foreach (var body in BodiesNear(attacker.X, attacker.Z, attack.Range).ToList())
-        {
-            if (attacker.HitIds.Contains(body.Id) || Distance(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z) > attack.Range + body.Round) continue;
-            var (bx, bz) = Direction(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z); if (bx * attacker.AttackFacingX + bz * attacker.AttackFacingZ < cosHalf) continue;
-            attacker.HitIds.Add(body.Id); Shove(body, bx, bz, push);
-        }
-    }
-    private void Damage(Actor attacker, Actor target, double amount, string? skillName)
+    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null)
     {
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)));
@@ -464,7 +435,7 @@ public sealed partial class GameWorld
             return;
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
-        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage }); TrimLog();
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, ContactX = atX, ContactZ = atZ }); TrimLog();
         if (target.Hp <= 0) Die(target);
     }
 
@@ -795,7 +766,7 @@ public sealed partial class GameWorld
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
         var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
-        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
@@ -983,8 +954,9 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ
-        }).ToList()
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id
+        }).ToList(),
+        Melee = MeleeCounters
     };
     public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null, TheEnd.Runtime.Library.HeightMap? heightMap = null)
     {
@@ -1018,7 +990,8 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds] }));
         world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
-        world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId; world.CombatMode = state.CombatMode;
+        world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId;
+        foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);

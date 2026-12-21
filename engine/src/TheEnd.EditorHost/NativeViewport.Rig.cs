@@ -91,8 +91,11 @@ public sealed partial class NativeViewport
         var (name, started) = ChooseClip(actor, character, project, now, loaded.AttackClip(look.Age, main, "sword_attack"));
         if ((loaded.Clip(look.Age, name) ?? loaded.Clip(look.Age, "idle")) is not { } clip) return false;
         var elapsed = (now - started).TotalMilliseconds;
-        // Attack clips are long; compressed to the gameplay action so the swing lands with the hit.
-        if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
+        // A blade blow: the clip follows the blow's phases from the game, so the swing on screen lands when the blade is active.
+        if (playWorld is { } w && TheEnd.Runtime.Gameplay.MeleeView.Current(project, w, actor) is { } blow)
+            elapsed = TheEnd.Runtime.Gameplay.MeleeView.ClipProgress(blow, actor.Action, actor.ActionTime) * clip.DurationMs * .999;
+        // Skill clips are long; compressed to the cast so the gesture lands with the release.
+        else if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
         var quads = loaded.ComposeCached(lookId, overrides, clip, ChibiRig.FrameAt(clip, elapsed), wornKey);
         var left = DrawnLeft(actor);
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;

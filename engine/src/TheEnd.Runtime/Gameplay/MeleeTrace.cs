@@ -1,0 +1,108 @@
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Gameplay;
+
+/// <summary>
+/// Where a blade is on the ground during a blow, and whether it touched a body. The fighters are drawn from the side but stand on the
+/// ground seen from above, so the blade is a segment on the ground: from the hand along the direction of the blow, as long as the attack
+/// reaches. A slash turns it from one angle to another, a thrust pushes it forward. Between two steps of the world the blade sweeps a
+/// sector, so a fast swing cannot jump over anybody. Pure functions: the game, the checks and the debug picture use the same ones.
+/// </summary>
+public static class MeleeTrace
+{
+    /// <summary>Where the blade starts: the hand, this far in front of the fighter's middle, metres.</summary>
+    public const double Hand = .25;
+    public const double DefaultTraceRadius = .08;
+
+    /// <summary>The blade at one moment: from A (the hand) to B (the tip); O is the fighter's middle, the angle and length are measured from it.</summary>
+    public readonly record struct Blade(double Ox, double Oz, double Ax, double Az, double Bx, double Bz, double Angle, double Length);
+
+    /// <summary>The attacks a fighter has: those of the weapon, or one plain slash made from the old single attack.</summary>
+    public static IReadOnlyList<AttackDefinition> Attacks(ItemDefinition? weapon, AttackProfile fallback) =>
+        weapon is { Attacks.Count: > 0 } ? weapon.Attacks : [Plain(weapon?.Attack ?? fallback)];
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<AttackProfile, AttackDefinition> plain = new();
+    /// <summary>The old attack, a cone, as a slash that sweeps the same cone during its active time and hits everybody in it.</summary>
+    public static AttackDefinition Plain(AttackProfile p) => plain.GetOrAdd(p, a => new()
+    {
+        Id = "basic", Name = "Удар", Type = "slash", Damage = a.Damage, WindupMs = a.WindupMs, ActiveMs = Math.Max(1, a.ActiveMs), RecoveryMs = a.RecoveryMs,
+        Reach = a.Range, ReachFrom = a.Range, TraceRadius = DefaultTraceRadius, ArcFrom = -Math.Min(360, a.ArcDegrees) / 2, ArcTo = Math.Min(360, a.ArcDegrees) / 2, MaxTargets = 100, Push = a.Push
+    });
+
+    /// <summary>The blade at progress <paramref name="t"/> (0 to 1) of the active time, for a fighter at x, z striking towards fx, fz.</summary>
+    public static Blade At(double x, double z, double fx, double fz, AttackDefinition attack, double t)
+    {
+        t = Math.Clamp(t, 0, 1);
+        double from = attack.ArcFrom ?? 0, to = attack.ArcTo ?? 0, start = attack.ReachFrom ?? attack.Reach;
+        var angle = Math.Atan2(fz, fx) + (from + (to - from) * t) * Math.PI / 180;
+        var length = start + (attack.Reach - start) * t; var hand = Math.Min(Hand, length);
+        var (sin, cos) = Math.SinCos(angle);
+        return new(x, z, x + cos * hand, z + sin * hand, x + cos * length, z + sin * length, angle, length);
+    }
+
+    /// <summary>
+    /// Where the blade moving from <paramref name="before"/> to <paramref name="now"/> touched a body round <paramref name="cx"/>, <paramref name="cz"/>
+    /// (its radius plus the blade's thickness), or null when it passed by.
+    /// </summary>
+    public static (double X, double Z)? Sweep(Blade before, Blade now, double cx, double cz, double radius)
+    {
+        if (Touch(now, cx, cz, radius) is { } hit) return hit;
+        if (Touch(before, cx, cz, radius) is { } early) return early;
+        // Between the two: the sector the blade turned through, around the fighter's middle now.
+        var turned = Wrap(now.Angle - before.Angle);
+        if (Math.Abs(turned) < 1e-9) return null;
+        double dx = cx - now.Ox, dz = cz - now.Oz, far = Math.Sqrt(dx * dx + dz * dz), where = Wrap(Math.Atan2(dz, dx) - before.Angle);
+        if (turned > 0 ? where < 0 || where > turned : where > 0 || where < turned) return null;
+        if (far < Hand - radius || far > Math.Max(before.Length, now.Length) + radius) return null;
+        var (sin, cos) = Math.SinCos(before.Angle + where); var reach = Math.Clamp(far, 0, Math.Max(before.Length, now.Length));
+        return (now.Ox + cos * reach, now.Oz + sin * reach);
+    }
+
+    /// <summary>The nearest point of the blade when the body is within <paramref name="radius"/> of it.</summary>
+    public static (double X, double Z)? Touch(Blade blade, double cx, double cz, double radius)
+    {
+        double vx = blade.Bx - blade.Ax, vz = blade.Bz - blade.Az, length = vx * vx + vz * vz;
+        var t = length > 0 ? Math.Clamp(((cx - blade.Ax) * vx + (cz - blade.Az) * vz) / length, 0, 1) : 0;
+        double px = blade.Ax + vx * t, pz = blade.Az + vz * t;
+        return (cx - px) * (cx - px) + (cz - pz) * (cz - pz) <= radius * radius ? (px, pz) : null;
+    }
+
+    private static double Wrap(double angle) { angle %= 2 * Math.PI; return angle > Math.PI ? angle - 2 * Math.PI : angle <= -Math.PI ? angle + 2 * Math.PI : angle; }
+
+    /// <summary>How fast the fighter may walk in each part of the blow: slowed, never stopped, unless the attack says so.</summary>
+    public static double MoveFactor(AttackDefinition attack, string action) => action switch
+    {
+        "windup" => attack.MoveWindup ?? .5, "active" => attack.MoveActive ?? .25, "recovery" => attack.MoveRecovery ?? .5, _ => 1
+    };
+}
+
+/// <summary>What the picture needs to know about a blow under way, read from the state the game sends.</summary>
+public static class MeleeView
+{
+    /// <summary>The attack the fighter is making now, or null when it is not striking with a blade.</summary>
+    public static AttackDefinition? Current(ProjectDocument project, GameWorldState world, ActorState actor)
+    {
+        if (actor.Action is not ("windup" or "active" or "recovery") || actor.CastSkillId is not null) return null;
+        var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId); if (character is null) return null;
+        var weaponId = actor.Id == world.PlayerId ? world.EquippedWeaponId : character.WeaponItemId;
+        var attacks = MeleeTrace.Attacks(weaponId is null ? null : project.Items.FirstOrDefault(i => i.Id == weaponId), character.Attack);
+        return attacks.FirstOrDefault(a => a.Id == actor.AttackId) ?? attacks[0];
+    }
+
+    /// <summary>
+    /// How far through its attack clip a fighter is, 0 to 1. The phases come from the attack's data; the clip only follows them:
+    /// the clip's moment of impact (<paramref name="impact"/>, a share of the clip) falls on the start of the active part.
+    /// </summary>
+    public static double ClipProgress(AttackDefinition attack, string action, double actionTime, double impact = .45)
+    {
+        const double strike = .2;   // the share of the clip the active part takes, from the moment of impact on
+        double Part(double ms) => ms <= 0 ? 1 : Math.Clamp(actionTime / (ms / 1000), 0, 1);
+        return action switch
+        {
+            "windup" => impact * Part(attack.WindupMs),
+            "active" => impact + strike * Part(attack.ActiveMs),
+            "recovery" => Math.Min(1, impact + strike + (1 - impact - strike) * Part(attack.RecoveryMs)),
+            _ => 0
+        };
+    }
+}

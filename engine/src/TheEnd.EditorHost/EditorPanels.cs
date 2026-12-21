@@ -1135,12 +1135,15 @@ public sealed class PlayPanel : ContentControl
             try { session.Sessions.Input(sid, new PlayerInput { Type = type, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }
         }
         string Traits(ItemDefinition item) =>
-            string.Join(", ", new[] { item.Attack is { } attack ? $"урон {attack.Damage:0.#}" : null, item.Armor is > 0 ? $"броня {item.Armor:0.#}" : null, item.TwoHanded == true ? "двуручное" : null }.OfType<string>());
+            string.Join(", ", new[] { item.Attacks.Count > 0 ? "урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } attack ? $"урон {attack.Damage:0.#}" : null, item.Armor is > 0 ? $"броня {item.Armor:0.#}" : null, item.TwoHanded == true ? "двуручное" : null }.OfType<string>());
         // Combat mode: the weapon is in the hands and seen. Peace: the hands are empty.
         var mode = new WrapPanel { Margin = new Thickness(0, 6, 0, 2) };
         mode.Children.Add(Ui.Label(world.CombatMode ? "⚔ Боевой режим: оружие в руках " : "☮ Мирный режим: руки свободны ", true));
         mode.Children.Add(Ui.Button(world.CombatMode ? "Убрать оружие (Z)" : "Достать оружие (Z)", () => Send("toggleCombat")));
         hud.Children.Add(mode);
+        if (world.CombatMode) hud.Children.Add(Ui.Label("ЛКМ — рубящий удар к курсору, Shift+ЛКМ — колющий. F3 — отладка боя.", false));
+        if (viewport.CombatDebug && world.Melee is { } melee)
+            hud.Children.Add(Ui.Label($"Отладка боя: бьют {melee.Attackers} · проверок {melee.Queries} · тел проверено {melee.Candidates} · попаданий {melee.Hits} (за такт)", false));
         if (world.ShopNpcId is { } shopId && world.Actors.FirstOrDefault(a => a.Id == shopId) is { } trader && package.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is { } seller)
         {
             hud.Children.Add(Ui.Title($"Лавка: {seller.Name}"));

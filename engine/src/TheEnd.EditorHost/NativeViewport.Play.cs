@@ -148,6 +148,7 @@ public sealed partial class NativeViewport
                 DrawFlame(sprite.Id);
             }
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
+        if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
         batch.End();
         DrawLight(camera, width, height);
@@ -335,10 +336,13 @@ public sealed partial class NativeViewport
             }
             return;
         }
-        var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
-        var weapon = isHero ? null : character?.WeaponItemId;
-        var attack = (weapon is null ? null : project.Items.FirstOrDefault(i => i.Id == weapon)?.Attack) ?? character?.Attack;
-        if (attack is not null) DrawFan(origin, facing, (float)attack.Range + .4f, (float)attack.ArcDegrees, color);
+        if (playWorld is null || TheEnd.Runtime.Gameplay.MeleeView.Current(project, playWorld, actor) is not { } attack) return;
+        // The ground the blade will sweep: a fan for a slash, a narrow line for a thrust.
+        if (attack.Type == "thrust") { DrawBeam(origin, facing, (float)attack.Reach + .4f, .5f, color); return; }
+        double from = attack.ArcFrom ?? 0, to = attack.ArcTo ?? 0, middle = (from + to) / 2 * Math.PI / 180;
+        var (sin, cos) = Math.SinCos(middle);
+        var turned = new XPoint((float)(facing.X * cos - facing.Y * sin), (float)(facing.X * sin + facing.Y * cos));
+        DrawFan(origin, turned, (float)attack.Reach + .4f, (float)Math.Abs(to - from), color);
     }
     private void DrawAreaWarning(EffectState effect, ProjectDocument project, float px)
     {
@@ -467,8 +471,7 @@ public sealed partial class NativeViewport
         var attachment = play!;
         const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101;
         if (msg == WM_MOUSEMOVE) { mouse = point; return false; }
-        if (msg is WM_LBUTTONDOWN) { SetFocus(hwnd); mouse = point; return true; }
-        if (msg is not (WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
+        if (msg is not (WM_LBUTTONDOWN or WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
         if (world is null || !GetClientRect(hwnd, out var rect)) return true;
@@ -480,6 +483,15 @@ public sealed partial class NativeViewport
         }
         var space = attachment.Project.Spaces[0];
         XPoint Clamp(XPoint p) => new(Math.Clamp(p.X, 0, (float)space.Width), Math.Clamp(p.Y, 0, (float)space.Depth));
+        if (msg == WM_LBUTTONDOWN)
+        {
+            // A blow towards the cursor, with no target chosen: it lands only on whoever the blade meets. Shift: a thrust. At peace it draws the weapon.
+            SetFocus(hwnd); mouse = point;
+            if (aimingSlot is not null) return true;
+            var toward = Clamp(ScreenToWorld(point, camera));
+            Send(new() { Type = "strike", AttackId = (wParam.ToInt64() & 0x0004) != 0 ? "thrust" : "slash", X = toward.X, Z = toward.Y });
+            return true;
+        }
         if (msg == WM_RBUTTONDOWN)
         {
             SetFocus(hwnd); mouse = point; aimingSlot = null;
@@ -503,6 +515,7 @@ public sealed partial class NativeViewport
             if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
             if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
             if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
+            if (key == 0x72) { ToggleCombatDebug(); return true; }                     // F3: combat debug picture
             if (key == 0x1B)   // Esc: first closes a conversation or event, only then leaves the game
             {
                 if (aimingSlot is not null) aimingSlot = null;

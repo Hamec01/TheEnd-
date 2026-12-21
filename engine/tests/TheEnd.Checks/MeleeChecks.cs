@@ -1,0 +1,125 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
+
+/// <summary>Combat v0.1, Phase B: a blow hits only where its moving blade meets a body.</summary>
+static class MeleeChecks
+{
+    static readonly AttackDefinition Slash = new() { Id = "slash", Type = "slash", Damage = 10, WindupMs = 300, ActiveMs = 150, RecoveryMs = 300, Reach = 1.6, ArcFrom = -60, ArcTo = 60, MaxTargets = 3 };
+    static readonly AttackDefinition Thrust = new() { Id = "thrust", Type = "thrust", Damage = 14, WindupMs = 300, ActiveMs = 120, RecoveryMs = 350, Reach = 2.2, ReachFrom = .8, MaxTargets = 1 };
+    static EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
+
+    public static void Run(Action<bool, string> check)
+    {
+        Pure(check);
+        var root = Path.Combine(Path.GetTempPath(), "theend-melee-" + Guid.NewGuid().ToString("N"));
+        try { Worlds(root, check); }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    static void Pure(Action<bool, string> check)
+    {
+        // A fast slash turns 120° in one step: the target in the middle is between the two blades and still hit.
+        var before = MeleeTrace.At(0, 0, 1, 0, Slash, 0); var now = MeleeTrace.At(0, 0, 1, 0, Slash, 1);
+        check(MeleeTrace.Touch(before, 1, 0, .48) is null && MeleeTrace.Touch(now, 1, 0, .48) is null && MeleeTrace.Sweep(before, now, 1, 0, .48) is not null,
+            "melee: a blade that jumps over a body between two steps still meets it (swept test)");
+        check(MeleeTrace.Sweep(before, now, -1, 0, .48) is null && MeleeTrace.Sweep(before, now, 2.3, 0, .48) is null, "melee: behind the fighter or beyond the reach the sweep meets nothing");
+        var shove = MeleeTrace.At(0, 0, 1, 0, Thrust, 0); var full = MeleeTrace.At(0, 0, 1, 0, Thrust, 1);
+        check(Math.Abs(shove.Length - .8) < 1e-9 && Math.Abs(full.Length - 2.2) < 1e-9 && MeleeTrace.Sweep(shove, full, 2, 0, .48) is not null && MeleeTrace.Sweep(shove, full, 1.5, .7, .48) is null,
+            "melee: a thrust reaches forward along a narrow line; a step aside leaves it");
+        var old = MeleeTrace.Plain(new() { Damage = 5, Range = 1.3, ArcDegrees = 90, WindupMs = 250, ActiveMs = 120, RecoveryMs = 350 });
+        check(old.Type == "slash" && old.ArcFrom == -45 && old.ArcTo == 45 && old.Reach == 1.3 && ReferenceEquals(old, MeleeTrace.Plain(new() { Damage = 5, Range = 1.3, ArcDegrees = 90, WindupMs = 250, ActiveMs = 120, RecoveryMs = 350 })),
+            "melee: an old single attack becomes a slash sweeping the same cone, made once");
+    }
+
+    static void Worlds(string root, Action<bool, string> check)
+    {
+        var repository = new ProjectRepository(root);
+        var project = repository.Create(new() { Name = "Полигон", Width = 200, Depth = 60 }).Project;
+        var marker = repository.ImportMarker(project.Id, "arena"); var enemyArt = repository.ImportMarker(project.Id, "enemy");
+        var plain = new AttackProfile { Damage = 3, Range = 1.2, ArcDegrees = 90, WindupMs = 300, ActiveMs = 120, RecoveryMs = 300 };
+        CharacterDefinition Person(string id, string role, double hp, double aggro, string? weapon = null) => new()
+        {
+            Id = id, Name = id, Role = role, MaxHp = hp, Armor = 0, MoveSpeed = 5, AggroRadius = aggro, RewardGold = 0, RewardXp = 0, Attack = plain, WeaponItemId = weapon
+        };
+        WorldPlacement Place(string id, string kind, double x, double z, string? definition) => new()
+        {
+            Id = id, AssetId = kind == "spawn" ? marker.Id : enemyArt.Id, SpaceId = "world-main", X = x, Z = z, Width = 2, Height = 2, Rotation = 0, Kind = kind, Name = id,
+            Overrides = definition is null ? null : new() { Links = new() { DefinitionId = definition } }
+        };
+        var current = repository.Open(project.Id).Project;
+        var made = repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = current.Id, ExpectedRevision = current.Revision, Type = "editor.batch", Operations = [
+            Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Price = 1, Slot = "mainHand", Attacks = [Slash, Thrust] } },
+            Op("item.upsert") with { Item = new() { Id = "spear", Name = "Копьё", Kind = "weapon", Price = 1, Slot = "mainHand", TwoHanded = true, Attacks = [Thrust with { Id = "jab" }] } },
+            Op("character.upsert") with { Character = Person("hero", "player", 1000, 0) },
+            Op("character.upsert") with { Character = Person("dummy", "hostile", 1000, 0) },
+            Op("character.upsert") with { Character = Person("bandit", "hostile", 1000, 8, "sword") },
+            Op("character.upsert") with { Character = Person("spearman", "hostile", 1000, 8, "spear") },
+            Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["sword"] } },
+            Op("object.place") with { Placement = Place("spawn", "spawn", 10, 30, null) },
+            Op("object.place") with { Placement = Place("d1", "npc", 11.2, 30, "dummy") },
+            Op("object.place") with { Placement = Place("d2", "npc", 11.0, 30.8, "dummy") },
+            Op("object.place") with { Placement = Place("bandit", "npc", 60, 30, "bandit") },
+            Op("object.place") with { Placement = Place("spear", "npc", 120, 30, "spearman") },
+            .. Enumerable.Range(0, 40).Select(i => Op("object.place") with { Placement = Place("crowd-" + i, "npc", 25 + i % 10 * 1.5, 50 + i / 10 * 1.5, "dummy") })] });
+        check(made.Result.Accepted, "melee: weapons with slash and thrust, dummies and fighters saved through one editor command");
+        project = repository.Open(project.Id).Project;
+
+        GameWorld World(double heroX = 10, double heroZ = 30)
+        {
+            var world = new GameWorld(project); var state = world.State();
+            state.Actors[0] = state.Actors[0] with { X = heroX, Z = heroZ, HomeX = heroX, HomeZ = heroZ };
+            return GameWorld.Restore(project, state, world.Tick);
+        }
+        static double Hp(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id).Hp;
+        static void Steps(GameWorld w, int n) { for (var i = 0; i < n; i++) w.Step(); }
+        static void Strike(GameWorld w, string kind, double x, double z) => w.Input(new() { Type = "strike", AttackId = kind, X = x, Z = z });
+
+        // At peace the first press only draws the weapon.
+        var w1 = World(); Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
+        check(w1.CombatMode && Hp(w1, "d1") == 1000, "melee: at peace a strike only draws the weapon");
+        Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
+        check(Hp(w1, "d1") == 990 && Hp(w1, "d2") == 990, $"melee: one wide slash meets both dummies in its arc, each once ({Hp(w1, "d1")}, {Hp(w1, "d2")})");
+        check(w1.State().Log.Count(e => e.Kind == "hit") == 2 && w1.State().Log.Where(e => e.Kind == "hit").All(e => e.ContactX is not null), "melee: a whole swing deals one hit per body, with the point of contact");
+        Strike(w1, "thrust", 11.2, 30); Steps(w1, 30);
+        check(Hp(w1, "d1") == 976 && Hp(w1, "d2") == 990, "melee: a thrust stops in the first body");
+
+        // Stepping back out of reach while one's own blow is prepared: the blade passes in front.
+        var still = World(9.7); still.Input(new() { Type = "toggleCombat" }); Strike(still, "slash", 11.2, 30); Steps(still, 30);
+        var back = World(9.7); back.Input(new() { Type = "toggleCombat" }); Strike(back, "slash", 11.2, 30); back.Input(new() { Type = "moveTo", X = 7, Z = 30 }); Steps(back, 6); var during = back.State().Actors[0].X; Steps(back, 24);
+        check(Hp(still, "d1") == 990 && Hp(back, "d1") == 1000, "melee: the same blow misses when the striker walks back during it");
+        check(Math.Abs(during - (9.7 - 5 * .5 * 6 / 30.0)) < .02, $"melee: walking during a blow is slowed to half, not stopped (x {during:0.00})");
+
+        // An enemy's blow: standing still costs health, stepping out during its windup does not.
+        GameWorld Duel(string enemy, bool dodge, double dx, double dz)
+        {
+            var w = World(enemy == "bandit" ? 57 : 117); Steps(w, 1);
+            for (var i = 0; i < 300 && w.State().Actors.Single(a => a.Id == enemy).Action != "windup"; i++) w.Step();
+            var hero = w.State().Actors[0];
+            if (dodge) w.Input(new() { Type = "moveTo", X = hero.X + dx, Z = hero.Z + dz });
+            for (var i = 0; i < 30 && w.State().Actors.Single(a => a.Id == enemy).Action != "recovery"; i++) w.Step();
+            if (dodge) w.Input(new() { Type = "stop" });
+            return w;
+        }
+        check(Duel("bandit", false, 0, 0).State().Actors[0].Hp < 1000 && Duel("bandit", true, -2.5, 0).State().Actors[0].Hp == 1000,
+            "melee: an enemy's slash lands on a hero who stands and misses one who steps back");
+        check(Duel("spear", false, 0, 0).State().Actors[0].Hp < 1000 && Duel("spear", true, 0, 2.5).State().Actors[0].Hp == 1000,
+            "melee: an enemy's thrust misses a hero who steps aside");
+        var into = World(57); Steps(into, 1);
+        for (var i = 0; i < 300 && into.State().Actors.Single(a => a.Id == "bandit").Action != "windup"; i++) into.Step();
+        var at = into.State().Actors[0]; into.Input(new() { Type = "moveTo", X = at.X - 1.2, Z = at.Z }); Steps(into, 4); into.Input(new() { Type = "moveTo", X = at.X, Z = at.Z });
+        for (var i = 0; i < 30 && into.State().Actors.Single(a => a.Id == "bandit").Action != "recovery"; i++) into.Step();
+        check(into.State().Actors[0].Hp < 1000, "melee: walking back into the blade while it is active is a hit");
+
+        // A crowd far away costs nothing; the same inputs give the same world.
+        var crowd = World(); crowd.Input(new() { Type = "toggleCombat" }); Strike(crowd, "slash", 11.2, 30); var most = 0;
+        for (var i = 0; i < 20; i++) { crowd.Step(); most = Math.Max(most, (int)crowd.MeleeCounters.Candidates); }
+        check(most is > 0 and <= 4, $"melee: a blade tests only the bodies near it, not the crowd of 40 nearby ({most} at most)");
+        var a1 = World(); var a2 = World();
+        foreach (var w in new[] { a1, a2 }) { w.Input(new() { Type = "toggleCombat" }); Strike(w, "slash", 12, 31); w.Input(new() { Type = "moveTo", X = 12, Z = 29 }); Steps(w, 40); }
+        check(ContractJson.Write(a1.State()) == ContractJson.Write(a2.State()), "melee: the same inputs give exactly the same world");
+        var mid = World(); mid.Input(new() { Type = "toggleCombat" }); Strike(mid, "thrust", 11.2, 30); Steps(mid, 10);
+        var saved = GameWorld.Restore(project, mid.State(), mid.Tick);
+        check(mid.State().Actors[0].AttackId == "thrust" && saved.State().Actors[0].AttackId == "thrust", "melee: a blow under way survives a save");
+    }
+}
