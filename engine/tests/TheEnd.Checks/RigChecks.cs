@@ -25,7 +25,7 @@ static class RigChecks
             foreach (var sample in look.Value.EnumerateArray())
             {
                 var clip = rig.Clip("adult", sample.GetProperty("clip").GetString()!)!;
-                var quads = rig.Compose(look.Name, null, clip, sample.GetProperty("frame").GetInt32());
+                var quads = rig.Compose(look.Name, null, clip, sample.GetProperty("frame").GetInt32()).Where(q => q.Module != ChibiRig.UnderHead).ToList();
                 var expected = sample.GetProperty("quads").EnumerateArray().ToList();
                 var names = quads.Select(q => q.Module).ToList();
                 var wanted = expected.Select(e => e.GetProperty("module").GetString()!).ToList();

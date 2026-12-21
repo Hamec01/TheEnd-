@@ -25,6 +25,10 @@ public sealed class ChibiRig
         ["FAR_BACK"] = 0, ["FAR_LIMB"] = 10, ["BODY_BACK"] = 20, ["BODY"] = 30, ["CROSS_BODY"] = 40, ["NEAR_LIMB"] = 50, ["BODY_FRONT"] = 55, ["HAND_FRONT"] = 60, ["EQUIPMENT_FRONT"] = 70
     };
     private const double BodyOrder = -900, HeadOrder = -790;
+    /// <summary>The bare face drawn under a head baked with a hat (Composer has no such quad: it fills holes the bake left).</summary>
+    public const string UnderHead = "head-under";
+    /// <summary>Where a helmet's brim sits in a head cell, as a share of its height from the top: below it is face, above it hair.</summary>
+    private const double FaceBelowBrim = .6;
     private readonly Func<string, string?> readText;
     private readonly string folder;
     private readonly Dictionary<string, Dictionary<string, RigClip>> ages = new(StringComparer.Ordinal);
@@ -174,6 +178,15 @@ public sealed class ChibiRig
         var face = frame < clip.Faces.Count ? clip.Faces[frame] : "neutral";
         var baked = look.Heads.TryGetValue((hat ?? "") + "/" + face, out var cell);
         if (!baked) cell = look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral");
+        // A head baked with a hat can have holes where the bake cut the face away under the helmet: the bare face goes underneath, so no
+        // ground shows through the eyes. It is the same cell size and place, one more quad per helmeted figure.
+        // Only the face below the brim goes under it: the bare hair would stick out round the helmet.
+        if (baked && hat is not null && (look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral")) is { } bare)
+        {
+            var cut = (int)(bare[3] * FaceBelowBrim);
+            Add("", DepthSlots["BODY_FRONT"], Placed(UnderHead, "head", [1, 0, 0, 1, headRect[0], headRect[1] + headRect[3] * FaceBelowBrim], look.Sheet,
+                [bare[0], bare[1] + cut, bare[2], bare[3] - cut], false, headRect[2], headRect[3] * (1 - FaceBelowBrim)), HeadOrder - .5);
+        }
         if (cell is not null)
             Add("", DepthSlots["BODY_FRONT"], Placed("head", "head", [1, 0, 0, 1, headRect[0], headRect[1]], look.Sheet, cell, false, headRect[2], headRect[3]), HeadOrder);
         if (!baked && hat is not null && Modules.TryGetValue(hat, out var loose) && loose.Local is not null)
