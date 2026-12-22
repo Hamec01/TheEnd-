@@ -123,6 +123,26 @@
         "#482a1c",
         "#301d14"
       ]
+    },
+    "water": {
+      "light": [
+        "#f4fbf9",
+        "#dff4f0",
+        "#bfe8df",
+        "#a7dbbd"
+      ],
+      "middle": [
+        "#6fc1aa",
+        "#45afa3",
+        "#269a9a",
+        "#2b8fa6"
+      ],
+      "shadow": [
+        "#0f7f8f",
+        "#0d6b80",
+        "#0b546b",
+        "#083e52"
+      ]
     }
   },
   "assets": [
@@ -6555,6 +6575,360 @@
       "collisionRadius": 0,
       "part": "boulder",
       "foot": 0.88
+    },
+    {
+      "id": "ledge_kit_v1_water_face_mid_1",
+      "name": "water face mid 1",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "51bbc45f4481058d07f7f6f3a8942e72cfa50d964310925543774731daaa752c",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_water_face_mid_2",
+      "name": "water face mid 2",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "78e1df78847430a1a9826595d2d9e6a81305736172dda13b16b2927294068a17",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_water_face_mid_3",
+      "name": "water face mid 3",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "sha256": "1bd2894988e0c60b4543b19a696f17be7c74c0598c8d656cdfe5c6d1ece5b613",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705
+    },
+    {
+      "id": "ledge_kit_v1_water_face_high_1",
+      "name": "water face high 1",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "96b550cc32868d3dcd68ebeddf4b1156fd77ee69e5675442b18a888dd76bc1a9",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_water_face_high_2",
+      "name": "water face high 2",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "204cf900896ea7e7382b9c76d09aab0de3508b722e4694b0dc0c2da3aef0bc80",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_water_face_high_3",
+      "name": "water face high 3",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512.0,
+        8.0
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "sha256": "5a937940ce422cd9de7fe8380072b61e2b62eadf65659b32c0d288428e56907e",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "face",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125
+    },
+    {
+      "id": "ledge_kit_v1_water_lip_1",
+      "name": "water lip 1",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "8a597b5bcbaa2481857bfbe68048950ff0c489db2fc849bdf339cef03274d2a5",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_water_lip_2",
+      "name": "water lip 2",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "843d48018acd9c4322ddd8b756a1761bf5484a62cc6444f4e8029829052a4b72",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_water_lip_3",
+      "name": "water lip 3",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512.0,
+        51.0
+      ],
+      "composerHeight": 200.0,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.0,
+      "pixelsPerMetre": 48,
+      "sha256": "a88492cac5dfc90dd2c31dd9fed0c8fcf5bf148acb47d968123aaafed5ed8468",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "lip",
+      "tile": true,
+      "edge": 0.53125
+    },
+    {
+      "id": "ledge_kit_v1_water_foot_1",
+      "name": "water foot 1",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "7ba4a87b35a3bef20265edc74f18b5c51acbb5aa713f4219aa8b7be8216029de",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_water_foot_2",
+      "name": "water foot 2",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "1274fc88d8d8827bf7fdd5eec0c835c0d536a98d5f63b63284dd0c99e4205372",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_water_foot_3",
+      "name": "water foot 3",
+      "group": "ledges",
+      "biome": "water",
+      "file": "water_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512.0,
+        28.0
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "sha256": "fe8ffc01d9aa0af2600529fa33fb07144edb0ad1ccafbdda9225e26f0ab3cca8",
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "part": "foot",
+      "tile": true,
+      "edge": 0.21875
     }
   ]
 }
