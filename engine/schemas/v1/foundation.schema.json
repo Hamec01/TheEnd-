@@ -2111,6 +2111,12 @@
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$"
         },
+        "handsLook": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
         "linkedQuestId": {
           "type": "string",
           "maxLength": 100
@@ -4020,7 +4026,9 @@
           "enum": [
             "projectile",
             "area",
-            "impact"
+            "impact",
+            "arrow",
+            "stuck"
           ]
         },
         "x": {
@@ -4042,6 +4050,29 @@
           "type": "number",
           "minimum": -1,
           "maximum": 1
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "push": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "range": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "heavy": {
+          "type": "boolean"
         },
         "traveled": {
           "type": "number",
@@ -7662,7 +7693,8 @@
           "type": "string",
           "enum": [
             "slash",
-            "thrust"
+            "thrust",
+            "shot"
           ]
         },
         "damage": {
@@ -7689,6 +7721,11 @@
           "type": "number",
           "minimum": 0.1,
           "maximum": 20
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
         },
         "reachFrom": {
           "type": "number",

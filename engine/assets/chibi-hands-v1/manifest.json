@@ -1,0 +1,1724 @@
+{
+  "schemaVersion": 1,
+  "id": "chibi-hands-v1",
+  "name": "THE END · Ладони и жесты чиби",
+  "palettes": [
+    {
+      "id": "warm",
+      "name": "Тёплая кожа",
+      "baseColor": "#C19A73",
+      "kind": "skin"
+    },
+    {
+      "id": "light",
+      "name": "Светлая кожа",
+      "baseColor": "#F0C6A2",
+      "kind": "skin"
+    },
+    {
+      "id": "dark",
+      "name": "Тёмная кожа",
+      "baseColor": "#765035",
+      "kind": "skin"
+    },
+    {
+      "id": "olive",
+      "name": "Оливковая кожа",
+      "baseColor": "#8A8C64",
+      "kind": "skin"
+    },
+    {
+      "id": "leather",
+      "name": "Кожаная перчатка",
+      "baseColor": "#8B603D",
+      "kind": "glove"
+    },
+    {
+      "id": "steel",
+      "name": "Стальная рукавица",
+      "baseColor": "#8998A1",
+      "kind": "gauntlet"
+    }
+  ],
+  "poses": [
+    {
+      "id": "fist",
+      "name": "Кулак",
+      "usage": "Удар без оружия"
+    },
+    {
+      "id": "open",
+      "name": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок"
+    },
+    {
+      "id": "relaxed",
+      "name": "Свободная кисть",
+      "usage": "Покой и ходьба"
+    },
+    {
+      "id": "grip",
+      "name": "Хват",
+      "usage": "Оружие, инструмент, факел"
+    },
+    {
+      "id": "point",
+      "name": "Указание",
+      "usage": "Направление и команда"
+    },
+    {
+      "id": "pinch",
+      "name": "Щепоть",
+      "usage": "Поднять маленький предмет"
+    },
+    {
+      "id": "two_fingers",
+      "name": "Два пальца",
+      "usage": "Сигнал и жест"
+    },
+    {
+      "id": "cup",
+      "name": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи"
+    }
+  ],
+  "directions": [
+    "right",
+    "left"
+  ],
+  "spritePixels": 128,
+  "assets": [
+    {
+      "id": "hand_fist_warm_right",
+      "file": "fist_warm_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "72d520f14183e0b98718ea181418137a60afa494c02d1dee915d792160961505"
+    },
+    {
+      "id": "hand_fist_warm_left",
+      "file": "fist_warm_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "214a5197c80fb3ca09e452e64cbdf152bd54dcdbdd92ebca9157df7a6b4f6072"
+    },
+    {
+      "id": "hand_open_warm_right",
+      "file": "open_warm_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "242856de0713bab1775b7daaf6676d64d6c0de98514b3413fe88285c446d784f"
+    },
+    {
+      "id": "hand_open_warm_left",
+      "file": "open_warm_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "237c423198ea03ad61b29183a403995eb962c1e1ce1d98a876f6af0ba64ffedc"
+    },
+    {
+      "id": "hand_relaxed_warm_right",
+      "file": "relaxed_warm_right.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "260e9363330f7b021c21f4f9e6dcbe7940e9c0c8de9e1d774b76cb6cd8c5961b"
+    },
+    {
+      "id": "hand_relaxed_warm_left",
+      "file": "relaxed_warm_left.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "d36f1eab28ccecbcc63633e7d83df7938429ddb0f0c200d3f369a79df1954381"
+    },
+    {
+      "id": "hand_grip_warm_right",
+      "file": "grip_warm_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "01d4b159ea188ffaf634147c783ffbea976087cb6c5f3c9a5bbdde739a01ed44"
+    },
+    {
+      "id": "hand_grip_warm_left",
+      "file": "grip_warm_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "ec4867445eac1396ace4dc757be6e0c2d2a8518bad55cbdacfc9575e613f7229"
+    },
+    {
+      "id": "hand_point_warm_right",
+      "file": "point_warm_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "45f03bdd6fa49f1881721e59690903239dd030814ca442f0201c0165f33dd7d9"
+    },
+    {
+      "id": "hand_point_warm_left",
+      "file": "point_warm_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "963d3a2825d7de412ed2668b0098ed80739b70e4ecd8d5ba23a574f3f4725966"
+    },
+    {
+      "id": "hand_pinch_warm_right",
+      "file": "pinch_warm_right.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "bd47d80a8c0cb24b3fbebd1b8c7a4ee84afaa43f4e7c91594d84faf2a6390694"
+    },
+    {
+      "id": "hand_pinch_warm_left",
+      "file": "pinch_warm_left.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "22ba5703380e944751f6eb2a6f2b9bcb4c9860ff242f2a5783d8a516875306b7"
+    },
+    {
+      "id": "hand_two_fingers_warm_right",
+      "file": "two_fingers_warm_right.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "17b5e826b267a5c5447ea26c7c6d79437ab29f8f3fced0b195620eec98fc7789"
+    },
+    {
+      "id": "hand_two_fingers_warm_left",
+      "file": "two_fingers_warm_left.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "88a20b4a21d84d4ee8b610d0f82a0b323881980c9a508d1df45ef6ed38bd28c7"
+    },
+    {
+      "id": "hand_cup_warm_right",
+      "file": "cup_warm_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "warm",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "d8e7a84365ed4d99169d5a633cb8ce05a77c9f1d6625462800b0af452fc7adb1"
+    },
+    {
+      "id": "hand_cup_warm_left",
+      "file": "cup_warm_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "warm",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "f7a32921d6e219c65a7d3b025ab61dc1cfc873c9707fca19060b054e8432e674"
+    },
+    {
+      "id": "hand_fist_light_right",
+      "file": "fist_light_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "eb558114b483167246d27e719fff53ac6c2e6624c223ce1a0f54dc0b85b247c7"
+    },
+    {
+      "id": "hand_fist_light_left",
+      "file": "fist_light_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "c152503ff2fe5fd928d19996d38484a3f25f7b127239e339b5aa087be8f4a99c"
+    },
+    {
+      "id": "hand_open_light_right",
+      "file": "open_light_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "4e7fc738ac155cd595017e81f8a58759e5eff94b4abf77af791a325f398bf9ae"
+    },
+    {
+      "id": "hand_open_light_left",
+      "file": "open_light_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "89d5a0226566b228e364689c89da6d564a28bb59eb8058a1d66b9af9abd8fc6f"
+    },
+    {
+      "id": "hand_relaxed_light_right",
+      "file": "relaxed_light_right.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "7db005d73098244241981d992d3b45cf59c91f4c6114510d5d086b7f74882429"
+    },
+    {
+      "id": "hand_relaxed_light_left",
+      "file": "relaxed_light_left.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "09707de0abecab9877bf50bd08e243dd6b6cac2d25e03f3ae3139a44fea7992b"
+    },
+    {
+      "id": "hand_grip_light_right",
+      "file": "grip_light_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "346c9528b56fd113e5c558be9b27ac596be79a3c4096867c7e1383d21a69a0a7"
+    },
+    {
+      "id": "hand_grip_light_left",
+      "file": "grip_light_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "7f72ca191a45c699710c909b28408635001ea3fc252bdcd14964611f334cee34"
+    },
+    {
+      "id": "hand_point_light_right",
+      "file": "point_light_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "0776c249c06d95b3f2764606f1be43580f7ae312e300145027907f62194e5f30"
+    },
+    {
+      "id": "hand_point_light_left",
+      "file": "point_light_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "3fbf83a5ecd089eb3df82da77a49ea8756f6c7d8889c95da9922ffb2d467dd24"
+    },
+    {
+      "id": "hand_pinch_light_right",
+      "file": "pinch_light_right.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "953f6fcdd4f4ef63a07904762769bba5ed2574559864a9fc2f846adfd17a5e61"
+    },
+    {
+      "id": "hand_pinch_light_left",
+      "file": "pinch_light_left.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "2f460db06a6ae7e444cafeb3eb2300e00065c5994bdb55374b584382e38cce57"
+    },
+    {
+      "id": "hand_two_fingers_light_right",
+      "file": "two_fingers_light_right.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "518808c5f0d0db325e37b944e068b05f14731cd891313caaf29016e052c61e9d"
+    },
+    {
+      "id": "hand_two_fingers_light_left",
+      "file": "two_fingers_light_left.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "e8592238519636b0b93ac550bc3ef6708452e294e341f6e9af14d36893f260ed"
+    },
+    {
+      "id": "hand_cup_light_right",
+      "file": "cup_light_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "light",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "5d77a34e485d4e038e5827130185b3c0358ac3ac313755dd10d1e70d719049b4"
+    },
+    {
+      "id": "hand_cup_light_left",
+      "file": "cup_light_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "light",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "efb2710925edf866e2d988a305423fd2fb049ada77f9a3fd18bcf7055a2d1baa"
+    },
+    {
+      "id": "hand_fist_dark_right",
+      "file": "fist_dark_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "77945342dc9045a8a925fa8d3bc4927740045a21ef762a7852480da6c7392afc"
+    },
+    {
+      "id": "hand_fist_dark_left",
+      "file": "fist_dark_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "769acc280f4ce9865aa6c8e461773b6873ea02361ebee322e70972645af1fbc9"
+    },
+    {
+      "id": "hand_open_dark_right",
+      "file": "open_dark_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "0dab2a78eefb5765f371202aae4e59887ade3f004deccd969c2d1d090f9da846"
+    },
+    {
+      "id": "hand_open_dark_left",
+      "file": "open_dark_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "9b6554d013708fbbb8a463f1b6644d9c10d815da6fd45437f6b1f39e6913bdcb"
+    },
+    {
+      "id": "hand_relaxed_dark_right",
+      "file": "relaxed_dark_right.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "371965d6f6099b8c815d228e6164e791af43c4709a7a2edb1aca0cb0c16982c5"
+    },
+    {
+      "id": "hand_relaxed_dark_left",
+      "file": "relaxed_dark_left.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "f7a8c44cb8c4420c67352b7308110c960ab268e6bc8a2bc12a896a93b46d0008"
+    },
+    {
+      "id": "hand_grip_dark_right",
+      "file": "grip_dark_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "4aff7162ca8560fc0a1b2b57706c6e76413b0be9da69972896c8437481c6c02e"
+    },
+    {
+      "id": "hand_grip_dark_left",
+      "file": "grip_dark_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "388c4a4b940e8501f0187dcc385586913c21957e5c5090802387ad22d7c9e073"
+    },
+    {
+      "id": "hand_point_dark_right",
+      "file": "point_dark_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "4c41915876aefbe4b0b7be65d54fa5fadd11175120fe3c46fd3646a6bf51be7a"
+    },
+    {
+      "id": "hand_point_dark_left",
+      "file": "point_dark_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "1877efacdcfaaf73070aeb79c1124be7c54e3687cc56de0d3b7d58e4db11f885"
+    },
+    {
+      "id": "hand_pinch_dark_right",
+      "file": "pinch_dark_right.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "f5ddfbe17135d174f03a1fd4dce331529420b64ea13f71691845aa02f6858eae"
+    },
+    {
+      "id": "hand_pinch_dark_left",
+      "file": "pinch_dark_left.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "c9bb0e17ddf345b48896961e8a8f864df5e5f123a7c4b656fd25eee32eb34304"
+    },
+    {
+      "id": "hand_two_fingers_dark_right",
+      "file": "two_fingers_dark_right.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "f3ef5a84bc1e01204f6189f8bddd7ace069287f54609814da9b65364d5f40a4c"
+    },
+    {
+      "id": "hand_two_fingers_dark_left",
+      "file": "two_fingers_dark_left.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "80d1f3befce11db22cac93ad0d3faa0f98afcf589c7af5d7474fa9526f16ee1f"
+    },
+    {
+      "id": "hand_cup_dark_right",
+      "file": "cup_dark_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "dark",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "8dcbd65ea2896c67d99623ffdaf6d0d9eca37a3cdee7051064e1c14e9338de7b"
+    },
+    {
+      "id": "hand_cup_dark_left",
+      "file": "cup_dark_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "dark",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "6a8612d552d2d7adeb4168b3258b4c97160b566ca614bb2751ffd1653cb615fe"
+    },
+    {
+      "id": "hand_fist_olive_right",
+      "file": "fist_olive_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "26e7c024421538c7f2a3ec054b213520b1bf4a3a87565d5f1eaae760a6604579"
+    },
+    {
+      "id": "hand_fist_olive_left",
+      "file": "fist_olive_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "736ca56194068d107b6cb02423c707b4346cec086fd7e8f3c62c30d54137799f"
+    },
+    {
+      "id": "hand_open_olive_right",
+      "file": "open_olive_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "211f7adad6181b21f1975687c19de1fb182e85a3740d1720c7db6e4712477a34"
+    },
+    {
+      "id": "hand_open_olive_left",
+      "file": "open_olive_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "df7c144e1f1234822baff43cfcf6129a51f81edb72af1fcee262e8dbb4976eab"
+    },
+    {
+      "id": "hand_relaxed_olive_right",
+      "file": "relaxed_olive_right.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "e53fefe8224e10af0fd5853465d07b87214fcccf0857bcee9f4f64396411a45a"
+    },
+    {
+      "id": "hand_relaxed_olive_left",
+      "file": "relaxed_olive_left.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "cba133389eaf5e0c9ca161258534e9f272b6a7da0beb46128ef1b1e3bfffda1c"
+    },
+    {
+      "id": "hand_grip_olive_right",
+      "file": "grip_olive_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "187f33a52fa5e04c3f7c6ffb295a995d0e64290d950f15d9b3489d99e12d3a3f"
+    },
+    {
+      "id": "hand_grip_olive_left",
+      "file": "grip_olive_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "8244f1cb5d4a54c3ebfa0de3e821ba68edf51e67f9e271999e4803df4cc6f1f7"
+    },
+    {
+      "id": "hand_point_olive_right",
+      "file": "point_olive_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "46ff51fe8b62658b115540303ca953451d8381af4a492e21eb6c23bb56541d52"
+    },
+    {
+      "id": "hand_point_olive_left",
+      "file": "point_olive_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "bdbc4cd6fedb5eed68c0a8d00b82675b6e620717a1d64f9d72c0657678f94533"
+    },
+    {
+      "id": "hand_pinch_olive_right",
+      "file": "pinch_olive_right.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "5fad7a7c60a6c142243b1c4201691f033b9e5baaac08ee10de65286d72765ff4"
+    },
+    {
+      "id": "hand_pinch_olive_left",
+      "file": "pinch_olive_left.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "f653eb88f0ef93cf5f8ad6b3416d0c61b7c5a4eda8a0421958b7843186f521e9"
+    },
+    {
+      "id": "hand_two_fingers_olive_right",
+      "file": "two_fingers_olive_right.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a93faaf8a53161114c6c6a0f6ef666f415f00542e0bfee16aa1897d16b647e4c"
+    },
+    {
+      "id": "hand_two_fingers_olive_left",
+      "file": "two_fingers_olive_left.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "03a7d504bebf7cc50a01c796f3b5fd44f60aaaa605fb79a7ac15d1b330b1c1e5"
+    },
+    {
+      "id": "hand_cup_olive_right",
+      "file": "cup_olive_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "olive",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "972121d807f20bd702aadeacbe1d39d96b18e5c42a6d2ae481df00cee908f44d"
+    },
+    {
+      "id": "hand_cup_olive_left",
+      "file": "cup_olive_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "olive",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "9412428189ee2e4c39371a2f8a8e763d6e53d3c9aa889c41f33f16e34b8df2cb"
+    },
+    {
+      "id": "hand_fist_leather_right",
+      "file": "fist_leather_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a53c5be9cf0dea042ea06dafe53044a45ccb8523573d49f8171ee9b7ae30ac6a"
+    },
+    {
+      "id": "hand_fist_leather_left",
+      "file": "fist_leather_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "2ee6ffe606a1c9e0c0b5b6377e6129bc0b8eccbbd2bec478a3a7c4ecc7fc2fcc"
+    },
+    {
+      "id": "hand_open_leather_right",
+      "file": "open_leather_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a3014867bd84ee192b3f650495967382b2d9da258d397a97dc4901f2d8f71873"
+    },
+    {
+      "id": "hand_open_leather_left",
+      "file": "open_leather_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "1377940e26e840be7159afaf8d2f39951f0b2c47ad2f22c884b85b59ed6f21f6"
+    },
+    {
+      "id": "hand_relaxed_leather_right",
+      "file": "relaxed_leather_right.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "492043846d0fef485e4c551093a0cbc563fb430ca2b85ba2c5f92ee434680fc7"
+    },
+    {
+      "id": "hand_relaxed_leather_left",
+      "file": "relaxed_leather_left.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "1ce9a72b0253a8cc30f3cb05c1d4b8b4f531ebcfc9692ca342fcdded246aa9f6"
+    },
+    {
+      "id": "hand_grip_leather_right",
+      "file": "grip_leather_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "8378a50db3a401d860f8325d14c8a8325920b8e3d86e54fadc4ebcb041a3ea95"
+    },
+    {
+      "id": "hand_grip_leather_left",
+      "file": "grip_leather_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "c8abd68b5bc7f2237ea9b88e148a6199145f82392a03f572df324bc9b973a278"
+    },
+    {
+      "id": "hand_point_leather_right",
+      "file": "point_leather_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "023215d7c382e9be89ab980fcad3de82aa4bd7dccae5f556165ffba20b6a9fb7"
+    },
+    {
+      "id": "hand_point_leather_left",
+      "file": "point_leather_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "4ebef0864bd21fbc8a3a5239080664aa45d4292ef632a509aa7ae7f066d52097"
+    },
+    {
+      "id": "hand_pinch_leather_right",
+      "file": "pinch_leather_right.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "41d1293488a55788584fbaf6534ae3578f650ec7371922bf81e6a9ebed0514ac"
+    },
+    {
+      "id": "hand_pinch_leather_left",
+      "file": "pinch_leather_left.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "b578d0cc1099bde7f1342909d93fef4ef77d67e87cab19734a0f9eecc8f8dadf"
+    },
+    {
+      "id": "hand_two_fingers_leather_right",
+      "file": "two_fingers_leather_right.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "178ab0c62c60d552e1f9942cfdcc69bbd875c887459610af2ad4bafc4baf83f3"
+    },
+    {
+      "id": "hand_two_fingers_leather_left",
+      "file": "two_fingers_leather_left.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a0dc1a7c3089cb548996cbe9187a58cf18e8236039c76aedd0c7088321ab6ac4"
+    },
+    {
+      "id": "hand_cup_leather_right",
+      "file": "cup_leather_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "leather",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "95292f8f8dc6d5fb3d5ab488586983b46638ff2b1bb45a35755cdfa79a83057a"
+    },
+    {
+      "id": "hand_cup_leather_left",
+      "file": "cup_leather_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "leather",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "e3684cf9a82569d4e9ba76f70ab9c82430336fb69ef2a29fedba597aa95f6ae4"
+    },
+    {
+      "id": "hand_fist_steel_right",
+      "file": "fist_steel_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "ab002ba2cfb33ad64bde5a7ddb94ea6ad7a8482ba74612f824eeafd727daf15a"
+    },
+    {
+      "id": "hand_fist_steel_left",
+      "file": "fist_steel_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "59f27080009a30857dda5cb49f95d52fc7818ac107631b68925db43756bfe845"
+    },
+    {
+      "id": "hand_open_steel_right",
+      "file": "open_steel_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "f63547ee177b37dbe0bfd05483227ee8e949b25303a98c4d8cb215056e8b29fc"
+    },
+    {
+      "id": "hand_open_steel_left",
+      "file": "open_steel_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "bf9f797e0dba23f2945bbfb9f5042749de78cd37f865dbc6c107f381b2c0b208"
+    },
+    {
+      "id": "hand_relaxed_steel_right",
+      "file": "relaxed_steel_right.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "424ae498a2b946b53f7201d3c4bc5fcfd1f0bcafbafae1a423aabd0f45423f17"
+    },
+    {
+      "id": "hand_relaxed_steel_left",
+      "file": "relaxed_steel_left.png",
+      "pose": "relaxed",
+      "poseName": "Свободная кисть",
+      "usage": "Покой и ходьба",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "9f24314d3632d78eb1dde2dfa2906f18398d13dc851038b04c2340f2e4eafaec"
+    },
+    {
+      "id": "hand_grip_steel_right",
+      "file": "grip_steel_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "663bc9011e5289898586c1f8564978a683e41151aa39002e2d2e9ac6e90202d3"
+    },
+    {
+      "id": "hand_grip_steel_left",
+      "file": "grip_steel_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Оружие, инструмент, факел",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "9ca3ec6df3ac066aef65e28302b87862de302b1ea03cf0a31f8f1a181d0dc35e"
+    },
+    {
+      "id": "hand_point_steel_right",
+      "file": "point_steel_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "e2de6b3040e4e68d9b745a70f0f326ed65f4cdf6bde99a48e205389a4430074d"
+    },
+    {
+      "id": "hand_point_steel_left",
+      "file": "point_steel_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Направление и команда",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "e15b74bf743e9e2b85e30370e39f25347e86605fe9e26a3baec4558c173862c1"
+    },
+    {
+      "id": "hand_pinch_steel_right",
+      "file": "pinch_steel_right.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "628262fba9e367a8b8b01023db040a915418d2fc0516804355a3333651f003a7"
+    },
+    {
+      "id": "hand_pinch_steel_left",
+      "file": "pinch_steel_left.png",
+      "pose": "pinch",
+      "poseName": "Щепоть",
+      "usage": "Поднять маленький предмет",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "ab505fc468cd8bfdf1501072571d168db9897166e5de0c9af30e694508e2b342"
+    },
+    {
+      "id": "hand_two_fingers_steel_right",
+      "file": "two_fingers_steel_right.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a75681df8f0f86d9a388f7dc8dfbfa14dd175cc7f4984f1c379ef93bbe22b4ae"
+    },
+    {
+      "id": "hand_two_fingers_steel_left",
+      "file": "two_fingers_steel_left.png",
+      "pose": "two_fingers",
+      "poseName": "Два пальца",
+      "usage": "Сигнал и жест",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "10845a4f4e592593259be5ea34d18cfe80a96469707430688883d46c4612321f"
+    },
+    {
+      "id": "hand_cup_steel_right",
+      "file": "cup_steel_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "steel",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "1ac9025678199e653364d10246885e8cfa89d07091b33c904cc5d98cb00a2ae7"
+    },
+    {
+      "id": "hand_cup_steel_left",
+      "file": "cup_steel_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Вода, зерно, мелкие вещи",
+      "palette": "steel",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "1ecf40f018a254a1715a9da1edf831e887856d11f1bd0ef507cf4c04e7abbffb"
+    }
+  ]
+}

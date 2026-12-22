@@ -41,14 +41,15 @@ public sealed partial class NativeViewport
                 BitmapSource frame = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0];
                 if (frame.Format != System.Windows.Media.PixelFormats.Bgra32) frame = new FormatConvertedBitmap(frame, System.Windows.Media.PixelFormats.Bgra32, null, 0);
                 frame.Freeze();
-                var found = new List<(string Id, (XPoint, float, float) Grip)>();
+                var found = new List<(string Id, (XPoint, float, float) Grip)>(); var strung = new List<(string Id, BowCell Cell)>();
                 foreach (var weapon in weapons)
                 {
                     int w = weapon.Rect[2], h = weapon.Rect[3]; var pixels = new byte[w * h * 4];
                     frame.CopyPixels(new Int32Rect(weapon.Rect[0], weapon.Rect[1], w, h), pixels, w * 4, 0);
                     found.Add((weapon.Id, GripIn(pixels, w, h)));
+                    if (IsBow(attachment.Project, weapon.Id) && Unstring(pixels, w, h) is { } cell) strung.Add((weapon.Id, cell));
                 }
-                await Dispatcher.BeginInvoke(() => { if (rigPackageId == packageId) foreach (var (id, grip) in found) grips[id] = grip; });
+                await Dispatcher.BeginInvoke(() => { if (rigPackageId != packageId) return; foreach (var (id, grip) in found) grips[id] = grip; foreach (var (id, cell) in strung) KeepBow(id, cell); });
                 int width = frame.PixelWidth, height = frame.PixelHeight, rows = Math.Max(1, BandBytes / (width * 4));
                 for (var top = 0; top < height; top += rows)
                 {

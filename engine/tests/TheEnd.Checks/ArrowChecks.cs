@@ -1,0 +1,73 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
+
+/// <summary>Bows: an arrow is a thing that flies, not a hit at a distance.</summary>
+static class ArrowChecks
+{
+    public static void Run(Action<bool, string> check)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "theend-arrows-" + Guid.NewGuid().ToString("N"));
+        try { Range(root, check); }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+    static void Range(string root, Action<bool, string> check)
+    {
+        var repository = new ProjectRepository(root); var project = repository.Create(new() { Name = "Стрельбище", Width = 100, Depth = 60 }).Project;
+        var marker = repository.ImportMarker(project.Id, "arena"); var art = repository.ImportMarker(project.Id, "enemy");
+        var fists = new AttackProfile { Damage = 3, Range = 1.2, ArcDegrees = 90, WindupMs = 300, ActiveMs = 120, RecoveryMs = 300 };
+        var shot = new AttackDefinition { Id = "shot", Type = "shot", Damage = 10, WindupMs = 300, ActiveMs = 1, RecoveryMs = 300, Reach = 10, Speed = 20 };
+        CharacterDefinition Person(string id, string role, double aggro, string? weapon = null) => new() { Id = id, Name = id, Role = role, MaxHp = 1000, Armor = 0, MoveSpeed = 4, AggroRadius = aggro, RewardGold = 0, RewardXp = 0, Attack = fists, WeaponItemId = weapon };
+        WorldPlacement Place(string id, string kind, double x, double z, string? who) => new() { Id = id, AssetId = kind == "spawn" ? marker.Id : art.Id, SpaceId = "world-main", X = x, Z = z, Width = 2, Height = 2, Rotation = 0, Kind = kind, Name = id, Overrides = who is null ? null : new() { Links = new() { DefinitionId = who } } };
+        EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
+        var current = repository.Open(project.Id).Project;
+        var made = repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = current.Id, ExpectedRevision = current.Revision, Type = "editor.batch", Operations = [
+            Op("item.upsert") with { Item = new() { Id = "bow", Name = "Лук", Kind = "weapon", Price = 1, Slot = "mainHand", TwoHanded = true, Attacks = [shot] } },
+            Op("item.upsert") with { Item = new() { Id = "shield", Name = "Щит", Kind = "armor", Price = 1, Slot = "offHand" } },
+            Op("item.upsert") with { Item = new() { Id = "mail", Name = "Кольчуга", Kind = "armor", Price = 1, Slot = "body", HandsLook = "steel" } },
+            Op("character.upsert") with { Character = Person("hero", "player", 0) }, Op("character.upsert") with { Character = Person("dummy", "hostile", 0) }, Op("character.upsert") with { Character = Person("archer", "hostile", 14, "bow") },
+            Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["bow"] } },
+            Op("object.place") with { Placement = Place("spawn", "spawn", 10, 30, null) }, Op("object.place") with { Placement = Place("d1", "npc", 17, 30, "dummy") }, Op("object.place") with { Placement = Place("a1", "npc", 80, 30, "archer") }] });
+        check(made.Result.Accepted, "bow: a weapon that shoots is saved like any other"); project = repository.Open(project.Id).Project;
+        check(TheEnd.Runtime.Library.RigWear.Glove(project, "mail") == "steel" && TheEnd.Runtime.Library.RigWear.Glove(project, "shield") is null && TheEnd.Runtime.Library.RigWear.Glove(project, null) is null, "hands: worn armour may put gloves on the hands, saved with the item; without it they are bare");
+        GameWorld World(double x = 10, bool shield = false)
+        {
+            var world = new GameWorld(project); var state = world.State(); state.Actors[0] = state.Actors[0] with { X = x, HomeX = x };
+            if (shield) state = state with { EquippedWeaponId = null, EquippedOffHandId = "shield" };
+            return GameWorld.Restore(project, state, 0);
+        }
+        static ActorState Who(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id);
+        static int Until(GameWorld w, Func<GameWorldState, bool> met, int most = 600) { for (var n = 0; n < most; n++) { if (met(w.State())) return n; w.StepPart(); } return -1; }
+        static bool Flying(GameWorldState s) => s.Effects.Any(e => e.Kind == "arrow");
+        GameWorld Ready() { var w = World(); w.Input(new() { Type = "toggleCombat" }); return w; }
+
+        var click = Ready(); click.Input(new() { Type = "attack", TargetId = "d1" }); var leaves = Until(click, Flying); var early = Who(click, "d1").Hp; var lands = Until(click, s => s.Log.Any(e => e.Kind == "hit"));
+        check(Math.Abs((leaves - 1) * GameWorld.PartSeconds - .3) < .02 && early == 1000 && lands * GameWorld.PartSeconds is > .25 and < .4 && Who(click, "d1").Hp == 990 && Who(click, "player").X == 10,
+            $"bow: a click draws, looses in {(leaves - 1) * GameWorld.PartSeconds * 1000:0} ms and the arrow hits when it gets there, {lands * GameWorld.PartSeconds * 1000:0} ms later, from where the hero stands");
+        var hold = Ready(); hold.Input(new() { Type = "attack", TargetId = "d1", Held = true }); for (var i = 0; i < 60; i++) hold.StepPart(); var full = Who(hold, "player"); hold.Input(new() { Type = "release" });
+        Until(hold, Flying); var fast = hold.State().Effects.Single(); Until(hold, s => s.Log.Any(e => e.Kind == "hit"));
+        check(full.Heavy == true && fast.Speed > 20 && Who(hold, "d1").Hp == 980, "bow: kept down, the string is drawn full: a faster arrow, twice the harm");
+        // Who steps aside is missed, and the arrow ends in the ground.
+        var miss = Ready(); miss.Input(new() { Type = "attack", TargetId = "d1" }); Until(miss, Flying); miss.Input(new() { Type = "stop" }); var moved = miss.State(); var k = moved.Actors.FindIndex(a => a.Id == "d1"); moved.Actors[k] = moved.Actors[k] with { Z = 33 };
+        var flown = GameWorld.Restore(project, moved, moved.Actors.Count); Until(flown, s => s.Effects.Any(e => e.Kind == "stuck")); var stuck = flown.State().Effects.Single(); Until(flown, s => s.Effects.Count == 0, 800);
+        check(Who(flown, "d1").Hp == 1000 && Math.Abs(stuck.X - 21) < .5 && flown.State().Effects.Count == 0, $"bow: an arrow in the air survives a save, misses who stepped aside, sticks in the ground ({stuck.X - 10:0.0} m away) and is gone later");
+        var step = Ready(); step.Input(new() { Type = "attack", TargetId = "d1" }); for (var i = 0; i < 6; i++) step.StepPart(); step.Input(new() { Type = "moveTo", X = 5, Z = 30 }); for (var i = 0; i < 60; i++) step.StepPart();
+        check(step.State().Effects.Count == 0 && Who(step, "player").X < 9, "bow: a step while drawing calls the shot off");
+        // The archer: shoots from afar; a shield stops the arrow, a guard in time turns it aside, bare hands or a bow do not hold it.
+        (GameWorld World, double Lost) Shot(bool shield, bool guard, bool parry)
+        {
+            var w = World(72, shield); if (guard) w.Input(new() { Type = "toggleCombat" });
+            Until(w, s => s.Effects.Any(e => e.Kind == "arrow")); var hp = Who(w, "player").Hp;
+            if (parry) Until(w, s => s.Effects.Any(e => e.Kind == "arrow" && e.X - s.Actors[0].X < 2));
+            if (guard) w.Input(new() { Type = "guard", X = 80, Z = 30 });
+            for (var i = 0; i < (parry ? 9 : 0); i++) w.StepPart();
+            Until(w, s => !s.Effects.Any(e => e.Kind == "arrow")); return (w, hp - Who(w, "player").Hp);
+        }
+        var open = Shot(false, false, false); var shielded = Shot(true, true, false); var bare = Shot(false, true, false); var turned = Shot(false, true, true);
+        check(open.Lost is 10 or 20 && Who(open.World, "a1").X > 76, $"bow: an archer shoots from afar and hits who stands still ({open.Lost})");
+        check(shielded.Lost == 0 && shielded.World.State().Log.Any(e => e.Kind == "block") && bare.Lost > 0, $"bow: a raised shield stops the arrow whole, a guard without one does not ({shielded.Lost}, {bare.Lost})");
+        check(turned.Lost == 0 && turned.World.State().Log.Any(e => e.Kind == "parry") && Who(turned.World, "a1").Action != "stagger", $"bow: a guard in time turns the arrow aside, the far archer keeps its feet ({turned.Lost})");
+        var near = World(77.5); var from = Who(near, "a1").X; Until(near, Flying); for (var i = 0; i < 40; i++) near.StepPart();
+        check(Who(near, "a1").X > from + .5, $"bow: an archer steps back from an enemy come too near ({Who(near, "a1").X - from:0.0} m)");
+    }
+}

@@ -33,6 +33,8 @@ public sealed partial class GameWorld
         public bool Held;
         /// <summary>The player's attack button is down: the next blow stays raised until it is let go. Heavy: this blow has gathered its full strength.</summary>
         public bool Pressed, Heavy;
+        /// <summary>An archer stepping back from an enemy come too near, seconds left; whom it last fought.</summary>
+        public double BackOff; public string? LastTargetId;
         /// <summary>Guard: the button was let go during the parry window (the guard ends with it); a blow was parried in this guard; how long an NPC holds it.</summary>
         public bool GuardLetGo, Parried; public double GuardFor;
         /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
@@ -54,6 +56,9 @@ public sealed partial class GameWorld
     {
         public required string Id; public required string OwnerId; public required string SkillId; public required string Kind;
         public double X, Z, DirX, DirZ, Traveled, Time; public HashSet<string> HitIds = [];
+        /// <summary>What an arrow carries from its bow.</summary>
+        public double Damage, Push, Speed, Range; public bool Heavy;
+        public bool Arrow => Kind is "arrow" or "stuck";
     }
 
     private readonly ProjectDocument project;
@@ -376,8 +381,8 @@ public sealed partial class GameWorld
                 break;
             case "attack":
                 if (Find(player.OrderTargetId!) is not { Alive: true } target) { player.Order = "none"; break; }
-                var gathering = player.Held && player.Action == "windup" && player.CastSkillId is null;
-                if (Distance(player, target) > Reach(player) + ActorRadius * .5) { if (player.Action == "idle" || gathering) MoveToward(player, target.X, target.Z, dt); }
+                var gathering = (player.Held || IsShot(player.Attack)) && player.Action == "windup" && player.CastSkillId is null;
+                if (!InReach(player, target)) { if (player.Action == "idle" || gathering) MoveToward(player, target.X, target.Z, dt); }
                 else StartAttack(player, target);
                 if (gathering) Face(player, target.X, target.Z); // A blow kept raised follows its enemy.
                 break;
@@ -432,9 +437,16 @@ public sealed partial class GameWorld
         { StartCast(actor, ready, target.X, target.Z); return; }
         if (actor.Action == "guard") { Face(actor, target.X, target.Z); return; }
         // A heavy blow follows its target until the strength is gathered (the glint); from then on it goes where it points: time to step aside or parry.
-        if (actor.Held && !actor.Heavy) Face(actor, target.X, target.Z);
+        if (actor.Action == "windup" && actor.CastSkillId is null && (actor.Held || IsShot(actor.Attack)) && !actor.Heavy) Face(actor, target.X, target.Z);
+        actor.LastTargetId = target.Id;
+        if (actor.BackOff > 0)
+        {
+            actor.BackOff -= dt; var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z);
+            if (MoveToward(actor, Math.Clamp(actor.X + ax * 2, 0, Width), Math.Clamp(actor.Z + az * 2, 0, Depth), dt)) return;
+            actor.BackOff = 0; // Its back is against something: it stands and shoots.
+        }
         if (MaybeBlock(actor, character, target)) return;
-        if (Distance(actor, target) > Reach(actor) + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
+        if (!InReach(actor, target)) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
         else StartAttack(actor, target);
     }
 
@@ -468,6 +480,7 @@ public sealed partial class GameWorld
             if (actor.Id != PlayerId && actor.ActionTime >= full + HeavyWarnSeconds) actor.Held = false;
         }
         // What is left over of a step goes into the next phase: a blow of 130 ms lasts 130, not as many whole steps as cover it.
+        else if (IsShot(attack) && actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) Loose(actor, attack);
         else if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = Left(actor.ActionTime, attack.WindupMs); actor.HasBlade = false; }
         if (actor.Action == "active")
         {
@@ -551,6 +564,7 @@ public sealed partial class GameWorld
         foreach (var effect in effects.ToList())
         {
             effect.Time += dt;
+            if (effect.Arrow) { Fly(effect, dt); continue; }
             var skill = skills[effect.SkillId];
             if (effect.Kind == "impact") { if (effect.Time >= ImpactSeconds) effects.Remove(effect); continue; }
             if (Find(effect.OwnerId) is not { } owner) { effects.Remove(effect); continue; }
@@ -975,7 +989,8 @@ public sealed partial class GameWorld
         PlayerId = PlayerId, Gold = Gold, Xp = Xp, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
-            DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds] }).ToList(),
+            DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds],
+            Damage = e.Arrow ? e.Damage : null, Push = e.Arrow ? e.Push : null, Speed = e.Arrow ? e.Speed : null, Range = e.Arrow ? e.Range : null, Heavy = e.Arrow && e.Heavy ? true : null }).ToList(),
         Quests = QuestStates(),
         DiscoveredZoneIds = [.. discoveredZones], Flags = [.. flags], ZoneIds = [.. currentZones],
         ZoneCooldowns = zoneCooldowns.Select(c => new ZoneCooldown { ZoneId = c.Key, Remaining = c.Value }).ToList(),
@@ -1041,9 +1056,10 @@ public sealed partial class GameWorld
         foreach (var a in state.Actors)
             if (a.CastSkillId is { } cast && !world.skills.ContainsKey(cast) || a.Cooldowns.Any(c => !world.skills.ContainsKey(c.SkillId))) throw new InvalidDataException($"Сохранение: неизвестное умение у {a.Id}.");
         foreach (var e in state.Effects)
-            if (!world.skills.ContainsKey(e.SkillId)) throw new InvalidDataException("Сохранение: неизвестное умение эффекта.");
+            if (e.Kind is not ("arrow" or "stuck") && !world.skills.ContainsKey(e.SkillId)) throw new InvalidDataException("Сохранение: неизвестное умение эффекта.");
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
-            DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds] }));
+            DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
+            Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true }));
         world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
         world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;

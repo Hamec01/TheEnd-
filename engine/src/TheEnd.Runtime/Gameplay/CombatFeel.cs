@@ -68,7 +68,7 @@ public sealed class CombatFeel
         if (e.Kind == "parry")
         {
             marks.Add(("parry", now, x, z, dx, dz, seed));
-            if (source is not null) marks.Add(("dust", now, source.X, source.Z, -dx, -dz, seed));
+            if (source is not null && length < 3) marks.Add(("dust", now, source.X, source.Z, -dx, -dz, seed));
             (body.GuardAt, body.GuardSize) = (now, -.16);
             if (ofHero) Shake(now, .045, dx, dz);
             return;

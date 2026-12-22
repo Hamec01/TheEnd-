@@ -110,7 +110,7 @@ public sealed partial class NativeViewport
         var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PlayCamera(width, height, hero); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
-        UploadRigBands(); PrepareFeel();
+        UploadRigBands(); PrepareFeel(); PrepareHands();
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
@@ -131,7 +131,7 @@ public sealed partial class NativeViewport
             DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, false);
         }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
-        DrawSpots();
+        DrawSpots(); foreach (var fallen in world.Effects) if (OnGround(fallen)) DrawArrow(fallen);
         // Telegraphs under the actors: the player must see enemy attacks coming.
         foreach (var actor in world.Actors.Where(a => a.Action == "windup")) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
         foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
@@ -368,6 +368,7 @@ public sealed partial class NativeViewport
         }
         if (playWorld is null || TheEnd.Runtime.Gameplay.MeleeView.Current(project, playWorld, actor) is not { } attack) return;
         // The ground the blade will sweep: a fan for a slash, a narrow line for a thrust.
+        if (attack.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot) { DrawBeam(origin, facing, (float)attack.Reach, .1f, new XColor(color.R, color.G, color.B, (byte)(color.A * .6f))); return; }
         if (attack.Type == "thrust") { DrawBeam(origin, facing, (float)attack.Reach + .4f, .5f, color); return; }
         double from = attack.ArcFrom ?? 0, to = attack.ArcTo ?? 0, middle = (from + to) / 2 * Math.PI / 180;
         var (sin, cos) = Math.SinCos(middle);
@@ -399,6 +400,7 @@ public sealed partial class NativeViewport
     }
     private void DrawEffect(EffectState effect, ProjectDocument project)
     {
+        if (effect.Kind is "arrow" or "stuck") { if (!OnGround(effect)) DrawArrow(effect); return; }
         if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill) return;
         var entryId = effect.Kind == "impact" ? skill.ImpactVfxEntryId ?? skill.VfxEntryId : skill.VfxEntryId;
         var center = new XPoint((float)effect.X, (float)effect.Z);

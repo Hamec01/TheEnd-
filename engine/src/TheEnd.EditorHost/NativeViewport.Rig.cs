@@ -24,7 +24,7 @@ public sealed partial class NativeViewport
         {
             rigPackageId = attachment.Package.Id; rig = null; rigTexturesLoading.Clear();
             foreach (var texture in rigTextures.Values) texture.Dispose();
-            rigTextures.Clear(); grips.Clear();
+            rigTextures.Clear(); grips.Clear(); ClearBows(); arrowModule = null;
             foreach (var texture in rigUploading.Values) texture.Dispose();
             rigUploading.Clear();
             var ages = attachment.Package.Project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().ToList();
@@ -120,8 +120,10 @@ public sealed partial class NativeViewport
         const float unit = (float)(1 / WorldLaw.ComposerUnitsPerMetre);
         // A weapon held away from the camera is behind the body: drawn first, the figure covers it. One held towards the camera is drawn after
         // every figure, so a blade crossing an enemy is seen over it.
-        var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && WieldedHandZ(actor, blow) < actor.Z);
-        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, (float)pose.Recoil);
+        var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && (blow.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot ? (actor.AttackFacingZ ?? actor.FacingZ) < -.6 : WieldedHandZ(actor, blow) < actor.Z));
+        var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId) : null;
+        var hands = HandsOf(look.Skin, glove, position, left);
+        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, (float)pose.Recoil, hands);
         foreach (var quad in quads)
         {
             if (RigTexture(attachment, quad.Texture) is not { } texture) continue;
@@ -130,7 +132,7 @@ public sealed partial class NativeViewport
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
         if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
-        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil));
+        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil, hands));
         return true;
     }
 
@@ -144,13 +146,17 @@ public sealed partial class NativeViewport
     /// start of the swing while the blow is prepared, sweeping while it is active, resting at the end while recovering. The swept ground
     /// glows behind it during the active part, so the path of the blow is seen.
     /// </summary>
-    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition? attack, ActorState actor, XPoint feet, XColor tint, float recoil)
+    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition? attack, ActorState actor, XPoint feet, XColor tint, float recoil, Hands hands)
     {
         var (fx, fz) = (actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ);
         // A blow met by the guard knocks it back towards the body; a parry throws it out to meet the blade.
         if (attack is null) feet -= new XPoint((float)fx, (float)fz) * recoil;
+        if (bows.TryGetValue(weapon.Id, out var bow) && (attack is null || attack.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot))
+        {
+            DrawBow(attachment, loaded, weapon, bow, attack, actor, feet, new XPoint((float)fx, (float)fz), tint, hands); return;
+        }
         if (attack is null && weapon.Category == "shield") { DrawShieldForward(attachment, loaded, weapon, feet, fx, fz, tint); return; }
-        if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint); return; }
+        if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint, hands); return; }
         var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
         var lift = new XPoint(0, -HandHeight);
         DrawBladeTrail(actor, attack, fx, fz, progress, lift);
@@ -159,7 +165,7 @@ public sealed partial class NativeViewport
         // The strength is gathered: the raised weapon trembles, and a glint flashes near its point at that very moment.
         var full = TheEnd.Runtime.Gameplay.GameWorld.HeavyAt(attack);
         if (actor.Action == "windup" && actor.Heavy == true) { var tremble = new XPoint(MathF.Sin((float)actor.ActionTime * 90) * .012f, 0); hand += tremble; tip += tremble; }
-        DrawHeld(attachment, loaded, weapon, hand, tip - hand, (tip - hand).Length(), tint);
+        DrawHeld(attachment, loaded, weapon, hand, tip - hand, (tip - hand).Length(), tint, hands);
         if (actor.Action == "windup" && actor.Heavy == true) DrawFx("charge_glint", Math.Max(0, actor.ActionTime - full), XPoint.Lerp(hand, tip, .8f), 0, 1.2f, .08);
     }
 
@@ -167,13 +173,13 @@ public sealed partial class NativeViewport
     /// The guard: the weapon held across in front, towards where the guard faces, its tip up and to the side. Not the game's blade (a guard
     /// strikes nothing): its own length, as drawn.
     /// </summary>
-    private void DrawGuard(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint feet, double fx, double fz, XColor tint)
+    private void DrawGuard(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint feet, double fx, double fz, XColor tint, Hands hands)
     {
         var facing = new XPoint((float)fx, (float)fz);
         var hand = feet + facing * (float)TheEnd.Runtime.Gameplay.MeleeTrace.Hand + new XPoint(0, -HandHeight);
         var side = new XPoint(-facing.Y, facing.X); if (side.Y > 0 || Math.Abs(side.Y) < 1e-3 && fx < 0) side = -side;
         var along = XPoint.Normalize(side + new XPoint(0, -.9f) + facing * .25f);
-        DrawHeld(attachment, loaded, weapon, hand, along, null, tint);
+        DrawHeld(attachment, loaded, weapon, hand, along, null, tint, hands);
     }
 
     /// <summary>
@@ -193,7 +199,7 @@ public sealed partial class NativeViewport
     }
 
     /// <summary>A weapon in its fists: the grip at <paramref name="hand"/>, pointing along <paramref name="along"/>, as long as asked or as drawn.</summary>
-    private void DrawHeld(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint hand, XPoint along, float? reach, XColor tint)
+    private void DrawHeld(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint hand, XPoint along, float? reach, XColor tint, Hands hands)
     {
         along = along.LengthSquared() > 1e-6 ? XPoint.Normalize(along) : new XPoint(0, -1);
         var length = Math.Max(.05f, reach ?? 1f); var tip = hand + along * length;
@@ -210,11 +216,14 @@ public sealed partial class NativeViewport
         }
         else DrawLine(hand, tip, .07f, new XColor(210, 215, 225));
         // The fists holding it, on the handle: the hands only, no arms. A two-handed weapon is held by both, the second a little up the handle.
-        foreach (var fist in second is { } up ? new[] { up, hand } : [hand])
-        {
-            batch!.Draw(circle!, fist, null, new XColor(70, 45, 30), 0, new XPoint(CircleSize / 2f), new XPoint(.2f / CircleSize), SpriteEffects.None, 0);
-            batch!.Draw(circle!, fist, null, XColor.Lerp(new XColor(236, 196, 156), tint, .15f), 0, new XPoint(CircleSize / 2f), new XPoint(.15f / CircleSize), SpriteEffects.None, 0);
-        }
+        if (second is { } up) DrawHand(hands, Grip, up, tint, second: true);
+        DrawHand(hands, Grip, hand, tint);
+    }
+    /// <summary>A plain fist, when the hands' pictures are not at hand.</summary>
+    private void DrawFist(XPoint fist, XColor tint)
+    {
+        batch!.Draw(circle!, fist, null, new XColor(70, 45, 30), 0, new XPoint(CircleSize / 2f), new XPoint(.2f / CircleSize), SpriteEffects.None, 0);
+        batch!.Draw(circle!, fist, null, XColor.Lerp(new XColor(236, 196, 156), tint, .15f), 0, new XPoint(CircleSize / 2f), new XPoint(.15f / CircleSize), SpriteEffects.None, 0);
     }
 
     private static double WieldedHandZ(ActorState actor, AttackDefinition attack)

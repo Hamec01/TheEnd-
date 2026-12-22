@@ -145,14 +145,17 @@ public sealed partial class GameWorld
     {
         if (target.Action != "guard") return null;
         var (dx, dz) = Distance(target, attacker) > .01 ? Direction(target.X, target.Z, attacker.X, attacker.Z) : (target.AttackFacingX, target.AttackFacingZ);
+        return GuardFrom(target, dx, dz);
+    }
+    /// <summary>The same for a blow coming from the side dx, dz points to.</summary>
+    private static string? GuardFrom(Actor target, double dx, double dz)
+    {
+        if (target.Action != "guard") return null;
         if (dx * target.AttackFacingX + dz * target.AttackFacingZ < Math.Cos(GuardArc * Math.PI / 180)) return null;
         return target.Id == PlayerId && target.ActionTime <= ParryWindow ? "parry" : "block";
     }
-    private double BlockShare(Actor actor)
-    {
-        var off = actor.Id == PlayerId ? EquippedOffHandId : null;
-        return off is not null && items.TryGetValue(off, out var item) && item.Kind != "weapon" ? ShieldBlock : WeaponBlock;
-    }
+    private bool HasShield(Actor actor) => actor.Id == PlayerId && EquippedOffHandId is { } off && items.TryGetValue(off, out var item) && item.Kind != "weapon";
+    private double BlockShare(Actor actor) => HasShield(actor) ? ShieldBlock : WeaponBlock;
     /// <summary>The parried striker is thrown off balance: its blow ends and it cannot act for a moment.</summary>
     private static void Stagger(Actor actor)
     {
@@ -162,6 +165,7 @@ public sealed partial class GameWorld
     private bool MaybeBlock(Actor actor, CharacterDefinition character, Actor target)
     {
         if (actor.Action != "idle" || character.WeaponItemId is null || target.Action != "windup" || target.Attack is not { } blow || target.CastSkillId is not null) return false;
+        if (IsShot(blow) || Shoots(actor)) return false; // A blade does not stop an arrow, and a bow is no guard.
         if (Distance(actor, target) > blow.Reach + ActorRadius + .3) return false;
         var roll = (uint)(target.ActionId * 2654435761L) ^ (uint)StableHash(actor.Id);
         if (roll % 100 >= NpcBlockPercent) return false;
