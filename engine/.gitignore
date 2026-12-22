@@ -4,10 +4,3 @@
 output/
 *.user
 **/__pycache__/
-# Copies of Asset Composer pack PNGs (230 MB). Originals live in the Composer repo;
-# restore with: node engine/scripts/sync-composer-assets.cjs
-assets/nature-expansion-v1/*.png
-assets/fantasy-village-v1/*.png
-assets/fantasy-village-v1/roads/*.png
-assets/terrain-pack-v1/*.png
-assets/composer-trees-v1/*.png
