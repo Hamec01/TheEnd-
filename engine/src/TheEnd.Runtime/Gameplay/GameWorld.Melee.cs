@@ -65,10 +65,103 @@ public sealed partial class GameWorld
         StartStrike(player, attack, x - player.X, z - player.Z);
     }
 
+    // ---------- Guard: block and parry (one button) ----------
+    /// <summary>The first moments of a guard parry: a blow met then is turned aside and its striker is thrown off balance. Seconds.</summary>
+    public const double ParryWindow = .2;
+    /// <summary>How long a parried striker cannot act; how long a parry that met nothing leaves the guard open. Seconds.</summary>
+    public const double StaggerSeconds = .7, FumbleSeconds = .35;
+    /// <summary>A guard covers this far either side of where it faces, degrees: a blow from behind or the flank is not stopped.</summary>
+    public const double GuardArc = 75;
+    /// <summary>What a block takes off a blow from the front: with a shield, with the weapon alone.</summary>
+    public const double ShieldBlock = .8, WeaponBlock = .5;
+
+    /// <summary>The guard goes up towards a point. A blow still being raised is called off for it; a swing already moving is not.</summary>
+    private void Guard(Actor actor, double x, double z)
+    {
+        if (!actor.Alive) return;
+        if (actor.Id == PlayerId && !CombatMode) { Event("info", "Оружие убрано: Z — достать."); return; }
+        // The guard stops the fight on the right button; a blow being raised is called off, a recovery cut (as a step does), a moving swing is
+        // finished first and the guard goes up after it.
+        if (actor.Order == "attack") actor.Order = "none";
+        if (actor.Action == "windup") CancelWindup(actor);
+        if (actor.Action == "recovery") { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; actor.CastSkillId = null; }
+        if (actor.Action == "active") { actor.GuardQueued = true; actor.GuardX = x; actor.GuardZ = z; return; }
+        if (actor.Action != "idle") return;
+        actor.Action = "guard"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.GuardLetGo = actor.Parried = false; actor.Attack = null; actor.HasBlade = false; actor.GuardFor = 0;
+        Face(actor, x, z);
+    }
+    /// <summary>The button is let go: a block ends at once; a tap keeps the parry window open to its end.</summary>
+    private void LetGoGuard(Actor actor)
+    {
+        actor.GuardQueued = false;
+        if (actor.Action != "guard") return;
+        if (actor.ActionTime >= ParryWindow) { actor.Action = "idle"; actor.ActionTime = 0; }
+        else actor.GuardLetGo = true;
+    }
+    /// <summary>Guard, stagger and fumble run on their own clocks. True when the actor was in one of them.</summary>
+    private bool AdvanceGuard(Actor actor, double dt)
+    {
+        switch (actor.Action)
+        {
+            case "guard":
+                actor.ActionTime += dt;
+                // A tap that parried nothing leaves the fighter open for a moment: the price of guessing.
+                if (actor.GuardLetGo && actor.ActionTime >= ParryWindow) { actor.Action = actor.Parried ? "idle" : "fumble"; actor.ActionTime = 0; }
+                else if (actor.GuardFor > 0 && actor.ActionTime >= actor.GuardFor) { actor.Action = "idle"; actor.ActionTime = 0; }
+                return true;
+            case "stagger" or "fumble":
+                actor.ActionTime += dt;
+                if (actor.ActionTime >= (actor.Action == "stagger" ? StaggerSeconds : FumbleSeconds)) { actor.Action = "idle"; actor.ActionTime = 0; }
+                return true;
+        }
+        return false;
+    }
+    private static double GuardMoveFactor(Actor actor) => actor.Action switch { "guard" => .5, "stagger" => 0, "fumble" => .6, _ => 1 };
+    private static void Face(Actor actor, double x, double z)
+    {
+        double dx = x - actor.X, dz = z - actor.Z, length = Math.Sqrt(dx * dx + dz * dz);
+        if (length < .05) return;
+        actor.FacingX = actor.AttackFacingX = dx / length; actor.FacingZ = actor.AttackFacingZ = dz / length;
+    }
+    /// <summary>
+    /// How a guard meets a blow from <paramref name="attacker"/>: "parry" in its first moments (the player's only), "block" after, null when there is
+    /// no guard or the blow comes from outside it.
+    /// </summary>
+    private string? GuardAgainst(Actor target, Actor attacker)
+    {
+        if (target.Action != "guard") return null;
+        var (dx, dz) = Distance(target, attacker) > .01 ? Direction(target.X, target.Z, attacker.X, attacker.Z) : (target.AttackFacingX, target.AttackFacingZ);
+        if (dx * target.AttackFacingX + dz * target.AttackFacingZ < Math.Cos(GuardArc * Math.PI / 180)) return null;
+        return target.Id == PlayerId && target.ActionTime <= ParryWindow ? "parry" : "block";
+    }
+    private double BlockShare(Actor actor)
+    {
+        var off = actor.Id == PlayerId ? EquippedOffHandId : null;
+        return off is not null && items.TryGetValue(off, out var item) && item.Kind != "weapon" ? ShieldBlock : WeaponBlock;
+    }
+    /// <summary>The parried striker is thrown off balance: its blow ends and it cannot act for a moment.</summary>
+    private static void Stagger(Actor actor)
+    {
+        actor.Action = "stagger"; actor.ActionTime = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = false; actor.CastSkillId = null;
+    }
+    /// <summary>An armed NPC sometimes raises its guard against a blow it sees coming: decided once per blow, the same in every replay.</summary>
+    private bool MaybeBlock(Actor actor, CharacterDefinition character, Actor target)
+    {
+        if (actor.Action != "idle" || character.WeaponItemId is null || target.Action != "windup" || target.Attack is not { } blow || target.CastSkillId is not null) return false;
+        if (Distance(actor, target) > blow.Reach + ActorRadius + .3) return false;
+        var roll = (uint)(target.ActionId * 2654435761L) ^ (uint)StableHash(actor.Id);
+        if (roll % 100 >= NpcBlockPercent) return false;
+        Guard(actor, target.X, target.Z); actor.GuardFor = .6;
+        return true;
+    }
+    /// <summary>The share of blows an armed NPC tries to block, percent.</summary>
+    public const int NpcBlockPercent = 35;
+    private static int StableHash(string text) { unchecked { var h = (int)2166136261; foreach (var c in text) h = (h ^ c) * 16777619; return h; } }
+
     /// <summary>While the weapon is still raised the blow turns after the cursor: it goes where the player points when it is let go.</summary>
     private void Aim(Actor player, double x, double z)
     {
-        if (!player.Alive || player.Action != "windup" || player.CastSkillId is not null) return;
+        if (!player.Alive || player.Action is not ("windup" or "guard") || player.CastSkillId is not null) return;
         double dx = x - player.X, dz = z - player.Z, length = Math.Sqrt(dx * dx + dz * dz);
         if (length < .05) return;
         player.FacingX = player.AttackFacingX = dx / length; player.FacingZ = player.AttackFacingZ = dz / length;
@@ -101,8 +194,23 @@ public sealed partial class GameWorld
         {
             if (attacker.HitIds.Count >= limit) break;
             attacker.HitIds.Add(target.Id); meleeHits++;
+            var (px, pz) = Distance(attacker, target) > .01 ? Direction(attacker.X, attacker.Z, target.X, target.Z) : (attacker.AttackFacingX, attacker.AttackFacingZ);
+            switch (GuardAgainst(target, attacker))
+            {
+                case "parry":
+                    // Turned aside: no harm, the blow ends here and its striker is open.
+                    target.Parried = true;
+                    log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz }); TrimLog();
+                    Stagger(attacker);
+                    return;
+                case "block":
+                    log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz }); TrimLog();
+                    Damage(attacker, target, attack.Damage * (1 - BlockShare(target)), null, cx, cz); Shove(target, px, pz, push * .3);
+                    if (attack.Type == "thrust") return;
+                    continue;
+            }
             Damage(attacker, target, attack.Damage, null, cx, cz);
-            var (px, pz) = Distance(attacker, target) > .01 ? Direction(attacker.X, attacker.Z, target.X, target.Z) : (attacker.AttackFacingX, attacker.AttackFacingZ); Shove(target, px, pz, push);
+            Shove(target, px, pz, push);
         }
         foreach (var body in BodiesNear(attacker.X, attacker.Z, now.Length).ToList())
         {

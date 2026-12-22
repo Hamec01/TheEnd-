@@ -2862,7 +2862,10 @@
             "windup",
             "active",
             "recovery",
-            "dead"
+            "dead",
+            "guard",
+            "stagger",
+            "fumble"
           ]
         },
         "actionTime": {
@@ -3170,7 +3173,9 @@
             "quest",
             "arena",
             "item",
-            "error"
+            "error",
+            "parry",
+            "block"
           ]
         },
         "text": {
@@ -3559,7 +3564,9 @@
             "strike",
             "charge",
             "aim",
-            "release"
+            "release",
+            "guard",
+            "unguard"
           ]
         },
         "x": {

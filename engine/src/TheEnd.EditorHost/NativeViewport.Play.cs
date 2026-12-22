@@ -39,6 +39,8 @@ public sealed partial class NativeViewport
     private int? aimingSlot;
     /// <summary>The enemy the player picked with a click: marked under its feet so it is plain whom the hero is fighting.</summary>
     private string? chosenTargetId;
+    /// <summary>The left button is down with the weapon out: the guard is up and follows the cursor.</summary>
+    private bool guarding;
     private readonly Dictionary<string, (Texture2D Texture, LibraryEntry Entry)> vfx = [];
     private readonly HashSet<string> vfxLoading = [];
     private readonly DateTime playStarted = DateTime.UtcNow;
@@ -497,9 +499,9 @@ public sealed partial class NativeViewport
     private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point)
     {
         var attachment = play!;
-        const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101;
-        if (msg == WM_MOUSEMOVE) { mouse = point; return false; }
-        if (msg is not (WM_LBUTTONDOWN or WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
+        const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, MK_LBUTTON = 1;
+        if (msg == WM_MOUSEMOVE && !guarding) { mouse = point; return false; }
+        if (msg is not (WM_MOUSEMOVE or WM_LBUTTONDOWN or WM_LBUTTONUP or WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
         if (world is null || !GetClientRect(hwnd, out var rect)) return true;
@@ -511,12 +513,34 @@ public sealed partial class NativeViewport
         }
         var space = attachment.Project.Spaces[0];
         XPoint Clamp(XPoint p) => new(Math.Clamp(p.X, 0, (float)space.Width), Math.Clamp(p.Y, 0, (float)space.Depth));
+        // The guard follows the cursor while the left button is down; let go (here or outside the window) and it ends.
+        if (msg == WM_MOUSEMOVE)
+        {
+            mouse = point;
+            var at = Clamp(ScreenToWorld(point, camera));
+            if ((wParam.ToInt64() & MK_LBUTTON) == 0) { guarding = false; Send(new() { Type = "unguard" }); }
+            else Send(new() { Type = "aim", X = at.X, Z = at.Y });
+            return false;
+        }
+        if (msg == WM_LBUTTONUP)
+        {
+            if (guarding) { guarding = false; ReleaseCapture(); Send(new() { Type = "unguard" }); }
+            return true;
+        }
         if (msg == WM_LBUTTONDOWN)
         {
-            // As in LoL the left button does not fight: it only picks an enemy to look at (marked under its feet). The fight is on the right button.
+            // The left button never strikes (the fight is on the right, as in LoL). It picks an enemy, and with the weapon out it raises the guard
+            // towards the cursor: a tap in time parries, holding it blocks.
             SetFocus(hwnd); mouse = point;
             if (aimingSlot is not null) return true;
-            chosenTargetId = FigureAt(world, Clamp(ScreenToWorld(point, camera)), hostileOnly: true)?.Id;
+            var at = Clamp(ScreenToWorld(point, camera));
+            var picked = FigureAt(world, at, hostileOnly: true);
+            chosenTargetId = picked?.Id;
+            if (world.CombatMode)
+            {
+                guarding = true; SetCapture(hwnd);
+                Send(new() { Type = "guard", X = picked?.X ?? at.X, Z = picked?.Z ?? at.Y });
+            }
             return true;
         }
         if (msg == WM_RBUTTONDOWN)

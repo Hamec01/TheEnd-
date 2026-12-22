@@ -28,6 +28,10 @@ public sealed partial class GameWorld
         public string Action = "idle"; public long ActionId; public double AttackFacingX = 1, AttackFacingZ;
         /// <summary>A charged blow: the weapon stays raised at the end of the windup until the player lets go.</summary>
         public bool Held;
+        /// <summary>Guard: the button was let go during the parry window (the guard ends with it); a blow was parried in this guard; how long an NPC holds it.</summary>
+        public bool GuardLetGo, Parried; public double GuardFor;
+        /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
+        public bool GuardQueued; public double GuardX, GuardZ;
         public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
         public string? ArenaRunId; public double Respawn; public bool Moving; public string? LastAttackerId;
         public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
@@ -258,6 +262,8 @@ public sealed partial class GameWorld
             case "charge" when input.X is { } cx && input.Z is { } cz: Strike(player, input.AttackId, cx, cz); if (player.Action == "windup" && player.CastSkillId is null) player.Held = true; break;
             case "aim" when input.X is { } ax && input.Z is { } az: Aim(player, ax, az); break;
             case "release": player.Held = false; break;
+            case "guard" when input.X is { } gx && input.Z is { } gz: Guard(player, gx, gz); break;
+            case "unguard": LetGoGuard(player); break;
             case "attack" when input.TargetId is { } target:
                 if (!player.Alive) return;
                 if (Find(target) is not { } enemy || !Hostile(player, enemy) || !enemy.Alive) { Event("error", "Эту цель нельзя атаковать."); return; }
@@ -334,6 +340,7 @@ public sealed partial class GameWorld
             actor.Moving = false;
             foreach (var key in actor.Cooldowns.Keys.ToList()) if ((actor.Cooldowns[key] -= dt) <= 0) actor.Cooldowns.Remove(key);
             AdvanceAction(actor, dt);
+            if (actor.GuardQueued && actor.Action == "idle") { actor.GuardQueued = false; Guard(actor, actor.GuardX, actor.GuardZ); }
             if (actor.Id == PlayerId) PlayerOrders(actor, dt); else Brain(actor, dt);
         }
         MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
@@ -407,6 +414,8 @@ public sealed partial class GameWorld
         if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
                 && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Reach(actor) * .6) is { } ready)
         { StartCast(actor, ready, target.X, target.Z); return; }
+        if (actor.Action == "guard") { Face(actor, target.X, target.Z); return; }
+        if (MaybeBlock(actor, character, target)) return;
         if (Distance(actor, target) > Reach(actor) + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
         else StartAttack(actor, target);
     }
@@ -422,6 +431,7 @@ public sealed partial class GameWorld
     private void AdvanceAction(Actor actor, double dt)
     {
         if (actor.Action == "idle") return;
+        if (AdvanceGuard(actor, dt)) return;
         if (actor.CastSkillId is { } casting)
         {
             var skill = skills[casting];
@@ -785,7 +795,7 @@ public sealed partial class GameWorld
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
         var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
-        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }

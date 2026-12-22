@@ -96,7 +96,8 @@ public sealed partial class NativeViewport
         }
         var blow = playWorld is { } fighting ? TheEnd.Runtime.Gameplay.MeleeView.Current(project, fighting, actor) : null;
         RigModule? wielded = null;
-        if (blow is not null && main is not null && loaded.Modules.TryGetValue(main, out var weaponModule) && weaponModule.Local is not null)
+        var raised = actor.Action == "guard";
+        if ((blow is not null || raised) && main is not null && loaded.Modules.TryGetValue(main, out var weaponModule) && weaponModule.Local is not null)
         {
             wielded = weaponModule;
             overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null };
@@ -122,8 +123,8 @@ public sealed partial class NativeViewport
         const float unit = (float)(1 / WorldLaw.ComposerUnitsPerMetre);
         // A weapon held away from the camera is behind the body: drawn first, the figure covers it. One held towards the camera is drawn after
         // every figure, so a blade crossing an enemy is seen over it.
-        var behind = wielded is not null && blow is not null && WieldedHandZ(actor, blow) < actor.Z;
-        if (behind) DrawWielded(attachment, loaded, wielded!, blow!, actor, position, tint);
+        var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && WieldedHandZ(actor, blow) < actor.Z);
+        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint);
         foreach (var quad in quads)
         {
             if (RigTexture(attachment, quad.Texture) is not { } texture) continue;
@@ -131,7 +132,7 @@ public sealed partial class NativeViewport
             batch!.Draw(texture, position + new XPoint((float)sprite.X, (float)sprite.Y) * unit, new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
-        if (wielded is not null && blow is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint));
+        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint));
         return true;
     }
 
@@ -145,9 +146,10 @@ public sealed partial class NativeViewport
     /// start of the swing while the blow is prepared, sweeping while it is active, resting at the end while recovering. The swept ground
     /// glows behind it during the active part, so the path of the blow is seen.
     /// </summary>
-    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition attack, ActorState actor, XPoint feet, XColor tint)
+    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition? attack, ActorState actor, XPoint feet, XColor tint)
     {
         var (fx, fz) = (actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ);
+        if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint); return; }
         var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
         var lift = new XPoint(0, -HandHeight);
         if (actor.Action == "active")
@@ -158,13 +160,34 @@ public sealed partial class NativeViewport
             }
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
-        var along = tip - hand; var length = Math.Max(.05f, along.Length()); along /= length;
+        DrawHeld(attachment, loaded, weapon, hand, tip - hand, (tip - hand).Length(), tint);
+    }
+
+    /// <summary>
+    /// The guard: the weapon held across in front, towards where the guard faces, its tip up and to the side. Not the game's blade (a guard
+    /// strikes nothing): its own length, as drawn.
+    /// </summary>
+    private void DrawGuard(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint feet, double fx, double fz, XColor tint)
+    {
+        var facing = new XPoint((float)fx, (float)fz);
+        var hand = feet + facing * (float)TheEnd.Runtime.Gameplay.MeleeTrace.Hand + new XPoint(0, -HandHeight);
+        var side = new XPoint(-facing.Y, facing.X); if (side.Y > 0 || Math.Abs(side.Y) < 1e-3 && fx < 0) side = -side;
+        var along = XPoint.Normalize(side + new XPoint(0, -.9f) + facing * .25f);
+        DrawHeld(attachment, loaded, weapon, hand, along, null, tint);
+    }
+
+    /// <summary>A weapon in its fists: the grip at <paramref name="hand"/>, pointing along <paramref name="along"/>, as long as asked or as drawn.</summary>
+    private void DrawHeld(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint hand, XPoint along, float? reach, XColor tint)
+    {
+        along = along.LengthSquared() > 1e-6 ? XPoint.Normalize(along) : new XPoint(0, -1);
+        var length = Math.Max(.05f, reach ?? 1f); var tip = hand + along * length;
         var second = (XPoint?)null;
         if (RigTexture(attachment, loaded.AtlasFile(weapon.Atlas)) is { } texture)
         {
             // The weapon is drawn upright in its picture: its grip goes in the fist, its top points along the blade, scaled to the reach.
             var (grip, top, otherHand) = GripOf(texture, weapon);
-            var scale = length / Math.Max(1, grip.Y - top);
+            // As drawn: the module's size in the pack, Composer units of 1 cm.
+            var scale = reach is null ? (float)(weapon.Size[1] / weapon.Rect[3] / TheEnd.Runtime.Library.WorldLaw.ComposerUnitsPerMetre) : length / Math.Max(1, grip.Y - top);
             var angle = (float)Math.Atan2(along.Y, along.X) + (float)(Math.PI / 2);
             batch!.Draw(texture, hand, new XRectangle(weapon.Rect[0], weapon.Rect[1], weapon.Rect[2], weapon.Rect[3]), tint, angle, grip, new XPoint(scale), SpriteEffects.None, 0);
             if (weapon.TwoHanded) second = hand + along * (grip.Y - otherHand) * scale;

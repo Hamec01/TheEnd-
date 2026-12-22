@@ -158,6 +158,37 @@ static class MeleeChecks
         for (var i = 0; i < 30 && into.State().Actors.Single(a => a.Id == "bandit").Action != "recovery"; i++) into.Step();
         check(into.State().Actors[0].Hp < 1000, "melee: walking back into the blade while it is active is a hit");
 
+        // Guard on one button: a guard raised just before the blade parries it, one held longer blocks half of it, one facing away does nothing.
+        GameWorld Guarded(double raiseAt, bool away)
+        {
+            var w = World(57); Steps(w, 1);
+            for (var i = 0; i < 300 && w.State().Actors.Single(a => a.Id == "bandit").Action != "windup"; i++) w.Step();
+            while (w.State().Actors.Single(a => a.Id == "bandit") is { Action: "windup" } b && b.ActionTime < raiseAt) w.Step();
+            var bandit = w.State().Actors.Single(a => a.Id == "bandit"); var hero = w.State().Actors[0];
+            w.Input(new() { Type = "toggleCombat" });
+            w.Input(new() { Type = "guard", X = away ? hero.X - 5 : bandit.X, Z = bandit.Z });
+            for (var i = 0; i < 30 && w.State().Actors.Single(a => a.Id == "bandit").Action is "windup" or "active"; i++) w.Step();
+            return w;
+        }
+        var parried = Guarded(.27, false); var blocked = Guarded(0, false); var facedAway = Guarded(0, true);
+        check(Hp(parried, "player") == 1000 && parried.State().Actors.Single(a => a.Id == "bandit").Action == "stagger" && parried.State().Log.Any(e => e.Kind == "parry"),
+            $"melee: a guard raised just before the blade parries it: no harm, the striker is thrown off balance ({Hp(parried, "player")}, {parried.State().Actors.Single(a => a.Id == "bandit").Action})");
+        check(Hp(blocked, "player") == 995 && blocked.State().Log.Any(e => e.Kind == "block"), $"melee: a guard held up blocks half a blow from the front ({Hp(blocked, "player")})");
+        check(Hp(facedAway, "player") == 990, $"melee: a guard turned away does not stop a blow from behind ({Hp(facedAway, "player")})");
+        var tap = World(); tap.Input(new() { Type = "toggleCombat" }); tap.Input(new() { Type = "guard", X = 12, Z = 30 }); tap.Input(new() { Type = "unguard" }); Steps(tap, 7);
+        var open = tap.State().Actors[0].Action; Strike(tap, "slash", 11.2, 30); var after = tap.State().Actors[0].Action;
+        var held = World(); held.Input(new() { Type = "toggleCombat" }); held.Input(new() { Type = "guard", X = 12, Z = 30 }); Steps(held, 15); held.Input(new() { Type = "unguard" });
+        check(open == "fumble" && after == "fumble" && held.State().Actors[0].Action == "idle", $"melee: a parry that met nothing leaves a moment open; a block let go ends at once ({open}, {after})");
+        var busy = World(); busy.Input(new() { Type = "toggleCombat" }); busy.Input(new() { Type = "attack", TargetId = "d1" });
+        for (var i = 0; i < 200 && busy.State().Actors[0].Action != "active"; i++) busy.Step();
+        busy.Input(new() { Type = "guard", X = 12, Z = 30 }); var midSwing = busy.State().Actors[0].Action; Steps(busy, 15);
+        check(midSwing == "active" && busy.State().Actors[0].Action == "guard" && busy.State().Actors[0].Order == "none",
+            $"melee: the guard asked for mid-swing goes up when the swing is done and stops the attack order ({busy.State().Actors[0].Action})");
+        var sparred = World(148.8, 30); sparred.Input(new() { Type = "toggleCombat" });
+        for (var i = 0; i < 12; i++) { sparred.Input(new() { Type = "attack", TargetId = "sparring" }); Steps(sparred, 25); }
+        check(sparred.State().Log.Any(e => e.Kind == "block") && sparred.State().Log.Any(e => e.Kind == "hit" && e.Text.Contains("→ sparring")),
+            "melee: an armed enemy blocks some of the hero's blows, not all");
+
         // A crowd far away costs nothing; the same inputs give the same world.
         var crowd = World(); crowd.Input(new() { Type = "toggleCombat" }); Strike(crowd, "slash", 11.2, 30); var most = 0;
         for (var i = 0; i < 20; i++) { crowd.Step(); most = Math.Max(most, (int)crowd.MeleeCounters.Candidates); }
