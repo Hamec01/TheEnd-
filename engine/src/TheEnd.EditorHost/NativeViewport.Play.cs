@@ -49,10 +49,21 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null;
+        motion.Clear(); playWorld = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
-    public void DetachPlay() { play = null; aimingSlot = null; renderDirty = true; PlayDetached?.Invoke(); }
+    /// <summary>What is shown between the steps of the rules.</summary>
+    private readonly TheEnd.Runtime.Gameplay.MotionView motion = new();
+    /// <summary>
+    /// While a game goes on it comes before programs working in the background (a build, a render), and rubbish is collected without long stops.
+    /// </summary>
+    private static void PlayFirst(bool on)
+    {
+        try { using var me = System.Diagnostics.Process.GetCurrentProcess(); me.PriorityClass = on ? System.Diagnostics.ProcessPriorityClass.AboveNormal : System.Diagnostics.ProcessPriorityClass.Normal; }
+        catch (System.ComponentModel.Win32Exception) { } // Not allowed on this machine: the game goes on as an ordinary program.
+        System.Runtime.GCSettings.LatencyMode = on ? System.Runtime.GCLatencyMode.SustainedLowLatency : System.Runtime.GCLatencyMode.Interactive;
+    }
+    public void DetachPlay() { if (play is not null) PlayFirst(false); StopBeat(); play = null; aimingSlot = null; renderDirty = true; PlayDetached?.Invoke(); }
     /// <summary>The game ended, for whatever reason. May come from inside a frame.</summary>
     public event Action? PlayDetached;
     /// <summary>Esc outside aiming: the player wants out.</summary>
@@ -85,15 +96,17 @@ public sealed partial class NativeViewport
     {
         var attachment = play!;
         GameWorldState? world;
-        try { world = attachment.Sessions.Frame(attachment.SessionId); }
+        PaceBegin();
+        try { world = attachment.Sessions.FrameAt(attachment.SessionId) is { } frame ? motion.Show(frame.World, frame.Due, TheEnd.EditorBridge.FoundationClock.Now, frame.Late) : null; }
         catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
         if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
         playWorld = world;
         ReportEvents(world);
         var hero = world.Actors[0];
-        var camera = PlayCamera(width, height, hero);
+        var camera = PlayCamera(width, height, hero); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
+        UploadRigBands();
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
@@ -103,7 +116,7 @@ public sealed partial class NativeViewport
         {
             DrawSprites(belowTerrain);
             DrawTerrain(false, camera, width, height);
-            batch.End(); DrawWater(camera, width, height); DrawFalls(camera, width, height);
+            batch.End(); PaceEnd(1); DrawWater(camera, width, height); DrawFalls(camera, width, height); PaceEnd(2);
             batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
             DrawSprites(ground);
         }
@@ -144,7 +157,7 @@ public sealed partial class NativeViewport
         var heroDepth = DepthAmong(trees, hero.X, hero.Z);
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
-        double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0;
+        double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0; PaceEnd(3);
         foreach (var (_, index, isActor) in playDrawables)
             if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
             else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1, WindLaw.Bends(trees[~index].Plant.LibraryId) ? WindLaw.Lean(trees[~index].X, trees[~index].Z, now, storm) : 0);
@@ -158,9 +171,9 @@ public sealed partial class NativeViewport
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
-        batch.End();
+        batch.End(); PaceEnd(4);
         DrawLight(camera, width, height);
-        DrawMinimapOverlay(width, height, attachment.Project, world, hero);
+        DrawMinimapOverlay(width, height, attachment.Project, world, hero); PaceEnd(5);
     }
 
     /// <summary>Metres beyond the screen edge still drawn: tall trees and houses whose foot is off screen still show their top.</summary>
@@ -505,10 +518,12 @@ public sealed partial class NativeViewport
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
         if (world is null || !GetClientRect(hwnd, out var rect)) return true;
+        // A click means what is on the screen: everyone stands where they were last drawn.
+        if (playWorld is { } drawn && drawn.Actors[0].CharacterId == world.Actors[0].CharacterId) world = world with { Actors = drawn.Actors };
         var camera = PlayCamera(rect.Right, rect.Bottom, world.Actors[0]);
         void Send(PlayerInput input)
         {
-            try { attachment.Sessions.Input(attachment.SessionId, input); }
+            try { attachment.Sessions.Order(attachment.SessionId, input); }
             catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { PlayMessage?.Invoke(error.Message); }
         }
         var space = attachment.Project.Spaces[0];

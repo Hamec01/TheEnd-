@@ -215,7 +215,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     }
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
-        CompositionTarget.Rendering -= Render;
+        CompositionTarget.Rendering -= Render; StopBeat();
         ClearTerrain(); ClearCovers(); ClearWater(); ClearRain(); ClearLight(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
@@ -273,7 +273,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         var y = (height - (drawList?.Depth ?? 0) * scale) * .5 + pan.Y;
         return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)x, (float)y, 0);
     }
-    private void Render(object? sender, EventArgs e)
+    private void Render(object? sender, EventArgs e) { if (!beating) DrawFrame(); }
+    private void DrawFrame()
     {
         if (child == IntPtr.Zero || !IsVisible || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
         var resized = device is null || device.PresentationParameters.BackBufferWidth != rect.Right || device.PresentationParameters.BackBufferHeight != rect.Bottom;
@@ -335,7 +336,9 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 using var target = new RenderTarget2D(device, w, h); target.SetData(pixels);
                 using var png = new MemoryStream(); target.SaveAsPng(png, w, h); request.TrySetResult(png.ToArray());
             }
+            if (play is not null) paceMark = Stopwatch.GetTimestamp();
             device.Present(); frames++;
+            if (play is not null) { PaceEnd(6); PaceFrameDone(start); } else { paceLast = 0; if (pace.Count > 0) pace.Clear(); }
             samples.Add(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
             if (samples.Count > 600) samples.RemoveAt(0);
             if (frames % 60 == 0)
@@ -349,7 +352,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         catch (Exception error)
         {
             metrics = metrics with { Error = error.Message }; WriteReport();
-            CompositionTarget.Rendering -= Render;
+            CompositionTarget.Rendering -= Render; StopBeat();
         }
     }
     private void DrawSprites(IEnumerable<DrawSprite> sprites)

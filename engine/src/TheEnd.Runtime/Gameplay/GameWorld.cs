@@ -12,6 +12,9 @@ namespace TheEnd.Runtime.Gameplay;
 public sealed partial class GameWorld
 {
     public const double TickSeconds = 1.0 / 30;
+    /// <summary>Walking and blows are worked out in parts of a tick: orders are answered and blows timed twice as finely as the world's slow life goes.</summary>
+    public const int PartsPerTick = 2;
+    public const double PartSeconds = TickSeconds / PartsPerTick;
     public const double ActorRadius = .4;
     public const double InteractDistance = 2.2;
     public const string PlayerId = "player";
@@ -324,12 +327,29 @@ public sealed partial class GameWorld
     }
 
     // ---------- Simulation ----------
-    public void Step()
+    /// <summary>The world goes on to the end of its tick.</summary>
+    public void Step() { while (!StepPart()) { } }
+    private int part;
+    /// <summary>One part of a tick: everyone walks and fights. The last part also does the rest of the world. True when the tick is over.</summary>
+    public bool StepPart()
     {
-        Tick++;
-        var dt = TickSeconds;
-        KeepShop();
-        BuildCells(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0;
+        if (part == 0) { Tick++; KeepShop(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
+        StepActors(PartSeconds);
+        UpdateEffects(PartSeconds);
+        if (++part < PartsPerTick) return false;
+        part = 0;
+        MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
+        UpdateBodies(TickSeconds);
+        UpdateWeather();
+        UpdateArena(TickSeconds);
+        UpdateZones(TickSeconds);
+        UpdateP2Systems();
+        UpdateP3Systems(TickSeconds);
+        return true;
+    }
+    private void StepActors(double dt)
+    {
+        BuildCells();
         foreach (var actor in actors.ToList())
         {
             if (!actor.Alive)
@@ -343,14 +363,6 @@ public sealed partial class GameWorld
             if (actor.GuardQueued && actor.Action == "idle") { actor.GuardQueued = false; Guard(actor, actor.GuardX, actor.GuardZ); }
             if (actor.Id == PlayerId) PlayerOrders(actor, dt); else Brain(actor, dt);
         }
-        MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
-        UpdateBodies(dt);
-        UpdateWeather();
-        UpdateEffects(dt);
-        UpdateArena(dt);
-        UpdateZones(dt);
-        UpdateP2Systems();
-        UpdateP3Systems(dt);
     }
 
     private void PlayerOrders(Actor player, double dt)
@@ -443,14 +455,16 @@ public sealed partial class GameWorld
         var attack = CurrentAttack(actor);
         actor.ActionTime += dt;
         if (actor.Held && actor.Action == "windup") actor.ActionTime = Math.Min(actor.ActionTime, attack.WindupMs / 1000);
-        else if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = 0; actor.HasBlade = false; }
+        // What is left over of a step goes into the next phase: a blow of 130 ms lasts 130, not as many whole steps as cover it.
+        else if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = Left(actor.ActionTime, attack.WindupMs); actor.HasBlade = false; }
         if (actor.Action == "active")
         {
             SweepBlade(actor, attack, actor.ActionTime / (attack.ActiveMs / 1000));
-            if (actor.ActionTime >= attack.ActiveMs / 1000) { actor.Action = "recovery"; actor.ActionTime = 0; }
+            if (actor.Action == "active" && actor.ActionTime >= attack.ActiveMs / 1000) { actor.Action = "recovery"; actor.ActionTime = Left(actor.ActionTime, attack.ActiveMs); }
         }
         else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
     }
+    private static double Left(double time, double phaseMs) => Math.Clamp(time - phaseMs / 1000, 0, PartSeconds);
     private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null)
     {
         if (!target.Alive) return;

@@ -97,19 +97,50 @@ public static class FoundationEndpoints
     }
 }
 
-public sealed class FoundationClock(PackageSessions sessions) : BackgroundService
+public sealed class FoundationClock(PackageSessions sessions) : IHostedService, IDisposable
 {
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <summary>The steady clock steps and frames are measured by, seconds.</summary>
+    public static double Now => System.Diagnostics.Stopwatch.GetTimestamp() / (double)System.Diagnostics.Stopwatch.Frequency;
+    private readonly ManualResetEventSlim stop = new();
+    private Thread? thread;
+    public Task StartAsync(CancellationToken cancellationToken)
     {
-        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(GameWorld.TickSeconds));
-        var clock = new TheEnd.Runtime.FixedStepClock(GameWorld.TickSeconds, maxStepsPerAdvance: 15);
-        var last = System.Diagnostics.Stopwatch.GetTimestamp();
-        while (await timer.WaitForNextTickAsync(stoppingToken))
+        // Its own thread, before ordinary work: a step that waits its turn in a busy pool is a blow that lands late.
+        thread = new(Run) { IsBackground = true, Name = "TheEnd game clock", Priority = ThreadPriority.Highest };
+        thread.Start(); return Task.CompletedTask;
+    }
+    public Task StopAsync(CancellationToken cancellationToken) { stop.Set(); return Task.CompletedTask; }
+    public void Dispose() { stop.Set(); thread?.Join(500); }
+    private void Run()
+    {
+        using var timer = new PreciseTimer();
+        var next = Now;
+        while (!stop.IsSet)
         {
-            var now = System.Diagnostics.Stopwatch.GetTimestamp();
-            var steps = clock.Advance(System.Diagnostics.Stopwatch.GetElapsedTime(last, now).TotalSeconds);
-            last = now;
-            for (var i = 0; i < steps; i++) sessions.Tick();
+            if (!sessions.Running) { stop.Wait(20); next = Now + GameWorld.PartSeconds; continue; }
+            var left = next - Now;
+            if (left > 0) { timer.Wait(left); continue; }
+            // A short stall is caught up; a long one (sleep, debugger) is dropped, so game time never jumps.
+            if (left < -.5) next = Now;
+            sessions.TickPart(next, Now);
+            next += GameWorld.PartSeconds;
         }
     }
+}
+
+/// <summary>Waits a few milliseconds and means it. The usual Windows timer wakes only every 15.6 ms, which is a whole step of the game.</summary>
+public sealed class PreciseTimer : IDisposable
+{
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] private static extern IntPtr CreateWaitableTimerExW(IntPtr attributes, string? name, uint flags, uint access);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern bool SetWaitableTimer(IntPtr timer, in long due, int period, IntPtr routine, IntPtr argument, bool resume);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern uint WaitForSingleObject(IntPtr handle, uint milliseconds);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
+    private const uint HighResolution = 2, AllAccess = 0x1F0003;
+    private readonly IntPtr timer = OperatingSystem.IsWindows() ? CreateWaitableTimerExW(IntPtr.Zero, null, HighResolution, AllAccess) : IntPtr.Zero;
+    public void Wait(double seconds)
+    {
+        if (timer != IntPtr.Zero && SetWaitableTimer(timer, -Math.Max(1, (long)(seconds * 1e7)), 0, IntPtr.Zero, IntPtr.Zero, false)) _ = WaitForSingleObject(timer, 100);
+        else Thread.Sleep(Math.Max(1, (int)(seconds * 1000)));
+    }
+    public void Dispose() { if (timer != IntPtr.Zero) CloseHandle(timer); }
 }

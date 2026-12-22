@@ -25,6 +25,8 @@ public sealed partial class NativeViewport
             rigPackageId = attachment.Package.Id; rig = null; rigTexturesLoading.Clear();
             foreach (var texture in rigTextures.Values) texture.Dispose();
             rigTextures.Clear(); grips.Clear();
+            foreach (var texture in rigUploading.Values) texture.Dispose();
+            rigUploading.Clear();
             var ages = attachment.Package.Project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().ToList();
             var packageId = attachment.Package.Id;
             rigLoading = Task.Run(() =>
@@ -48,20 +50,6 @@ public sealed partial class NativeViewport
         if (rigTexturesLoading.Add(path)) _ = LoadRigTexture(attachment, path, rigPackageId);
         return null;
     }
-    private async Task LoadRigTexture(PlayAttachment attachment, string path, string? packageId)
-    {
-        try
-        {
-            if (attachment.Sessions.RigFile(attachment.Package, path) is not { } file) return;
-            var bytes = await File.ReadAllBytesAsync(file);
-            if (device is null || device.IsDisposed || rigPackageId != packageId) return;
-            using var stream = new MemoryStream(bytes);
-            rigTextures[path] = Texture2D.FromStream(device, stream);
-            renderDirty = true;
-        }
-        catch (Exception e) when (e is IOException or InvalidOperationException or NotSupportedException) { }
-    }
-
     /// <summary>What an NPC wears does not change during a session: worked out once per character, with its key for the frame cache.</summary>
     private readonly Dictionary<string, (Dictionary<string, string?>? Overrides, string Key)> npcWear = [];
     private ProjectDocument? npcWearOf;
@@ -210,7 +198,7 @@ public sealed partial class NativeViewport
         if (RigTexture(attachment, loaded.AtlasFile(weapon.Atlas)) is { } texture)
         {
             // The weapon is drawn upright in its picture: its grip goes in the fist, its top points along the blade, scaled to the reach.
-            var (grip, top, otherHand) = GripOf(texture, weapon);
+            var (grip, top, otherHand) = GripOf(weapon);
             // As drawn: the module's size in the pack, Composer units of 1 cm.
             var scale = reach is null ? (float)(weapon.Size[1] / weapon.Rect[3] / TheEnd.Runtime.Library.WorldLaw.ComposerUnitsPerMetre) : length / Math.Max(1, grip.Y - top);
             var angle = (float)Math.Atan2(along.Y, along.X) + (float)(Math.PI / 2);
@@ -231,33 +219,4 @@ public sealed partial class NativeViewport
         var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
         return TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ, attack, progress).Az - .05;
     }
-
-    /// <summary>
-    /// Where a weapon's picture is held, in pixels of its cell: the middle of the handle near its lower end (the grip), the top of the drawn
-    /// weapon, and where a second hand goes. Found from the picture itself, once per module: the packs' attachment points sit beside the
-    /// handle for many axes, so they cannot say where a fist closes.
-    /// </summary>
-    private (XPoint Grip, float Top, float OtherHand) GripOf(Texture2D texture, RigModule weapon)
-    {
-        if (grips.TryGetValue(weapon.Id, out var known)) return known;
-        int w = weapon.Rect[2], h = weapon.Rect[3];
-        var pixels = new XColor[w * h];
-        texture.GetData(0, new XRectangle(weapon.Rect[0], weapon.Rect[1], w, h), pixels, 0, pixels.Length);
-        bool Solid(int x, int y) => pixels[y * w + x].A > 100;
-        int top = 0, bottom = h - 1;
-        while (top < h - 1 && !Enumerable.Range(0, w).Any(x => Solid(x, top))) top++;
-        while (bottom > top && !Enumerable.Range(0, w).Any(x => Solid(x, bottom))) bottom--;
-        // The handle is the narrow part at the bottom: the fist closes a little above its end, round the middle of what is drawn there.
-        float Middle(int y)
-        {
-            var xs = Enumerable.Range(0, w).Where(x => Solid(x, y)).ToList();
-            return xs.Count == 0 ? w / 2f : (xs.Min() + xs.Max()) / 2f;
-        }
-        var height = bottom - top;
-        var gripY = bottom - height * .1f;
-        var made = (new XPoint(Middle((int)gripY), gripY), (float)top, bottom - height * .28f);
-        grips[weapon.Id] = made;
-        return made;
-    }
-    private readonly Dictionary<string, (XPoint Grip, float Top, float OtherHand)> grips = [];
 }

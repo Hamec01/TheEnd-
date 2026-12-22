@@ -20,11 +20,14 @@ public static class Program
         catch (IOException) { }
         MessageBox.Show($"Редактор столкнулся с ошибкой ({where}):{Environment.NewLine}{error.Message}{Environment.NewLine}{Environment.NewLine}Подробности сохранены в {CrashLog}", "THE END", MessageBoxButton.OK, MessageBoxImage.Error);
     }
+    private const int DefaultPort = 5388;
+    private static readonly int Port = int.TryParse(Environment.GetEnvironmentVariable("THEEND_PORT"), out var asked) && asked is > 1024 and < 65536 ? asked : DefaultPort;
     [STAThread]
     public static void Main(string[] args)
     {
         // One editor at a time: a second launch brings the first window forward instead of fighting over port 5388.
-        using var single = new System.Threading.Mutex(true, "TheEnd.EditorHost.Single", out var first);
+        // A check run may take another port (THEEND_PORT) and then does not touch the author's open editor.
+        using var single = new System.Threading.Mutex(true, "TheEnd.EditorHost.Single" + (Port == DefaultPort ? "" : "." + Port), out var first);
         if (!first)
         {
             var other = System.Diagnostics.Process.GetProcessesByName("TheEnd.EditorHost").FirstOrDefault(p => p.Id != Environment.ProcessId && p.MainWindowHandle != IntPtr.Zero);
@@ -47,7 +50,7 @@ public static class Program
         // The web build only feeds the temporary "Контент" panel; the native editor runs without it.
         var hasWebPanel = File.Exists(Path.Combine(webRoot, "index.html"));
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = [], WebRootPath = hasWebPanel ? webRoot : null });
-        builder.WebHost.UseUrls("http://127.0.0.1:5388");
+        builder.WebHost.UseUrls($"http://127.0.0.1:{Port}");
         builder.Logging.ClearProviders();
         var repository = new ProjectRepository(Environment.GetEnvironmentVariable("THEEND_PROJECTS_ROOT")
             ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects"));
@@ -68,6 +71,7 @@ public static class Program
         var session = new EditorSession(repository, server.Services.GetRequiredService<PackageSessions>(), server.Services.GetRequiredService<TheEnd.Runtime.Library.ComposerPackLibrary>(), stills);
         var window = new EditorShell(session, stills, webRoot, Value(args, "--report"));
         server.MapGet("/api/host/metrics", () => window.Viewport.Metrics);
+        server.MapGet("/api/host/pace", () => new { parts = NativeViewport.PaceParts, frames = window.Dispatcher.Invoke(window.Viewport.Pace) });
         server.MapGet("/api/host/startup", () => window.StartupStatus);
         server.MapGet("/api/host/play-session", () => new { sessionId = session.PlaySessionId });
         server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });

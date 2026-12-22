@@ -235,9 +235,40 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
                 if (!sessions[id].Paused)
                 {
                     var world = worlds[id]; world.Step();
-                    sessions[id] = sessions[id] with { WorldTick = world.Tick };
+                    sessions[id] = sessions[id] with { WorldTick = world.Tick }; frames.Remove(id);
                 }
     }
+    /// <summary>Is there a game that goes on now.</summary>
+    public bool Running { get { lock (gate) return sessions.Values.Any(s => !s.Paused); } }
+    /// <summary>One part of a tick (<see cref="GameWorld.StepPart"/>) for every running game. <paramref name="due"/>: the moment it stands for, <paramref name="now"/>: the moment it is done, seconds of the steady clock.</summary>
+    public void TickPart(double due, double now)
+    {
+        lock (gate)
+        {
+            steppedDue = due; late = Math.Max(now - due, late * .995);
+            foreach (var id in sessions.Keys.ToArray())
+                if (!sessions[id].Paused)
+                {
+                    var world = worlds[id]; world.StepPart();
+                    if (sessions[id].WorldTick != world.Tick) sessions[id] = sessions[id] with { WorldTick = world.Tick };
+                    frames.Remove(id);
+                }
+        }
+    }
+    private double steppedDue, late;
+    private readonly Dictionary<string, GameWorldState> frames = [];
+    /// <summary>The newest state with the moment it stands for and how late steps have lately been. The same object until the world changes: a frame in between copies nothing.</summary>
+    public (GameWorldState World, double Due, double Late)? FrameAt(string id)
+    {
+        lock (gate)
+        {
+            if (!worlds.TryGetValue(id, out var world)) return null;
+            if (!frames.TryGetValue(id, out var state)) { if (frames.Count > 4) frames.Clear(); frames[id] = state = world.State(); }
+            return (state, steppedDue, late);
+        }
+    }
+    /// <summary>An order from the window. Unlike <see cref="Input"/> it does not copy the whole world to answer.</summary>
+    public void Order(string id, PlayerInput input) { lock (gate) { _ = State(id); worlds[id].Input(input); frames.Remove(id); } }
     private GameSave State(string id)
     {
         ProjectRepository.CheckId(id);
@@ -252,7 +283,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         lock (gate)
         {
             var state = State(id);
-            worlds[id].Input(input);
+            worlds[id].Input(input); frames.Remove(id);
             return WithWorld(state);
         }
     }

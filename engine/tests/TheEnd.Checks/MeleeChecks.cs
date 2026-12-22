@@ -189,6 +189,30 @@ static class MeleeChecks
         check(sparred.State().Log.Any(e => e.Kind == "block") && sparred.State().Log.Any(e => e.Kind == "hit" && e.Text.Contains("→ sparring")),
             "melee: an armed enemy blocks some of the hero's blows, not all");
 
+        // Time: walking and blows go in halves of a tick, an order is answered in the first of them, the rest of the world keeps its tick.
+        var prompt = World(); var stood = prompt.State().Actors[0]; prompt.Input(new() { Type = "moveTo", X = stood.X - 5, Z = stood.Z }); var over = prompt.StepPart(); var set = prompt.State().Actors[0];
+        check(!over && set.X < stood.X && prompt.StepPart() && prompt.Tick == 1, $"time: an order is answered within {GameWorld.PartSeconds * 1000:0} ms, two parts are one tick");
+        var timed = World(); timed.Input(new() { Type = "toggleCombat" }); Strike(timed, "slash", 11.2, 30); var parts = 0;
+        while (parts < 200 && timed.State().Actors[0].Action != "idle") { timed.StepPart(); parts++; }
+        var asked = Slash; var asks = (asked.WindupMs + asked.ActiveMs + asked.RecoveryMs) / 1000;
+        check(Math.Abs(parts * GameWorld.PartSeconds - asks) <= GameWorld.PartSeconds + 1e-9, $"time: a blow lasts what its phases say, {asks * 1000:0} ms, not whole steps for each ({parts * GameWorld.PartSeconds * 1000:0} ms)");
+        // What is shown between steps: even walking from uneven steps, never back; a blow's clock runs on to the very moment.
+        var walker = World(); walker.Input(new() { Type = "moveTo", X = walker.State().Actors[0].X - 8, Z = walker.State().Actors[0].Z }); var view = new MotionView(); double clock = 0, dueAt = 0; var places = new List<double>(); var stepNo = 0;
+        var newestShown = walker.State();
+        for (var i = 0; i < 200; i++)
+        {
+            clock = i / 144.0;
+            // Every third step comes 5 ms late.
+            while (stepNo * GameWorld.PartSeconds + (stepNo % 3 == 0 ? .005 : 0) <= clock) { dueAt = stepNo * GameWorld.PartSeconds; walker.StepPart(); newestShown = walker.State(); stepNo++; }
+            places.Add(view.Show(newestShown, dueAt, clock, .005).Actors[0].X);
+        }
+        var moves = places.Zip(places.Skip(1), (l, r) => l - r).Skip(20).ToList();
+        check(moves.Min() > 0 && moves.Max() < moves.Average() * 1.05, $"time: uneven steps are shown as even walking ({moves.Min() * 1000:0.0}–{moves.Max() * 1000:0.0} mm a frame)");
+        var swing = World(); swing.Input(new() { Type = "toggleCombat" }); Strike(swing, "slash", 11.2, 30); swing.StepPart(); var raw = swing.State(); var shown = new MotionView().Show(raw, 1, 1.01);
+        check(raw.Actors[0].Action == "windup" && Math.Abs(shown.Actors[0].ActionTime - raw.Actors[0].ActionTime - .01) < 1e-9, "time: a blow is shown from the newest step, its clock carried on to this moment");
+        var leap = new MotionView(); leap.Show(raw, 1, 1); var far = raw with { Actors = [raw.Actors[0] with { X = raw.Actors[0].X + 30 }, .. raw.Actors.Skip(1)] };
+        check(leap.Show(far, 1 + GameWorld.PartSeconds, 1 + GameWorld.PartSeconds * 1.5).Actors[0].X == far.Actors[0].X, "time: who is put somewhere else is shown there at once, not flying over");
+
         // A crowd far away costs nothing; the same inputs give the same world.
         var crowd = World(); crowd.Input(new() { Type = "toggleCombat" }); Strike(crowd, "slash", 11.2, 30); var most = 0;
         for (var i = 0; i < 20; i++) { crowd.Step(); most = Math.Max(most, (int)crowd.MeleeCounters.Candidates); }

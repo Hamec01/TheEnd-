@@ -931,6 +931,7 @@ public sealed class PlayPanel : ContentControl
         stack.Children.Add(hud);
         Content = Ui.Scroll(stack);
         timer.Tick += (_, _) => Refresh();
+        IsVisibleChanged += (_, _) => { if (IsVisible) Dispatcher.BeginInvoke(Refresh); };
     }
     /// <param name="from">A place of the map to start at; without it the hero appears at the spawn point.</param>
     public async Task Start((double X, double Z)? from = null)
@@ -991,6 +992,9 @@ public sealed class PlayPanel : ContentControl
     private void Refresh()
     {
         if (session.PlaySessionId is not { } id) return;
+        if (session.Sessions.FrameAt(id) is null) { Stop(); return; }
+        // Hidden while the game has the whole window: nobody sees it, and building it would hold up the map's frames.
+        if (!IsVisible) return;
         GameSave save;
         try { save = session.Sessions.Snapshot(id); } catch (KeyNotFoundException) { Stop(); return; }
         if (save.World is not { } world) return;
