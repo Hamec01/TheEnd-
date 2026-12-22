@@ -97,7 +97,15 @@ public sealed partial class NativeViewport
         var blow = playWorld is { } fighting ? TheEnd.Runtime.Gameplay.MeleeView.Current(project, fighting, actor) : null;
         RigModule? wielded = null;
         var raised = actor.Action == "guard";
-        if ((blow is not null || raised) && main is not null && loaded.Modules.TryGetValue(main, out var weaponModule) && weaponModule.Local is not null)
+        // A guard with a shield puts the shield forward, towards the blow; the weapon stays where it is held.
+        var off = overrides is not null && overrides.TryGetValue("token_off", out var carried) ? carried : look.Slots.GetValueOrDefault("token_off");
+        if (raised && off is not null && loaded.Modules.TryGetValue(off, out var shieldModule) && shieldModule.Category == "shield")
+        {
+            wielded = shieldModule;
+            overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_off"] = null };
+            wornKey += ";shield";
+        }
+        else if ((blow is not null || raised) && main is not null && loaded.Modules.TryGetValue(main, out var weaponModule) && weaponModule.Local is not null)
         {
             wielded = weaponModule;
             overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null };
@@ -149,6 +157,7 @@ public sealed partial class NativeViewport
     private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition? attack, ActorState actor, XPoint feet, XColor tint)
     {
         var (fx, fz) = (actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ);
+        if (attack is null && weapon.Category == "shield") { DrawShieldForward(attachment, loaded, weapon, feet, fx, fz, tint); return; }
         if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint); return; }
         var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
         var lift = new XPoint(0, -HandHeight);
@@ -174,6 +183,22 @@ public sealed partial class NativeViewport
         var side = new XPoint(-facing.Y, facing.X); if (side.Y > 0 || Math.Abs(side.Y) < 1e-3 && fx < 0) side = -side;
         var along = XPoint.Normalize(side + new XPoint(0, -.9f) + facing * .25f);
         DrawHeld(attachment, loaded, weapon, hand, along, null, tint);
+    }
+
+    /// <summary>
+    /// A shield put forward in a block: its face towards where the guard looks, out at arm's reach and up at the chest, a little larger than
+    /// carried (it is nearer the eye and covers the body). Seen from the side it narrows, as a disc turned edge-on would.
+    /// </summary>
+    private void DrawShieldForward(PlayAttachment attachment, ChibiRig loaded, RigModule shield, XPoint feet, double fx, double fz, XColor tint)
+    {
+        if (RigTexture(attachment, loaded.AtlasFile(shield.Atlas)) is not { } texture) return;
+        var facing = new XPoint((float)fx, (float)fz);
+        var centre = feet + facing * ((float)TheEnd.Runtime.Gameplay.MeleeTrace.Hand + .12f) + new XPoint(0, -HandHeight + .08f);
+        var size = (float)(shield.Size[0] / WorldLaw.ComposerUnitsPerMetre) * 1.15f;
+        var across = .55f + .45f * Math.Abs(facing.Y);
+        var rect = new XRectangle(shield.Rect[0], shield.Rect[1], shield.Rect[2], shield.Rect[3]);
+        batch!.Draw(texture, centre, rect, tint, 0, new XPoint(rect.Width / 2f, rect.Height / 2f), new XPoint(size * across / rect.Width, size / rect.Height),
+            fx < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
     }
 
     /// <summary>A weapon in its fists: the grip at <paramref name="hand"/>, pointing along <paramref name="along"/>, as long as asked or as drawn.</summary>
