@@ -72,9 +72,9 @@ static class MeleeChecks
         check(made.Result.Accepted, "melee: weapons with slash and thrust, dummies and fighters saved through one editor command");
         project = repository.Open(project.Id).Project;
 
-        GameWorld World(double heroX = 10, double heroZ = 30)
+        GameWorld World(double heroX = 10, double heroZ = 30, long serial = 0)
         {
-            var world = new GameWorld(project); var state = world.State();
+            var world = new GameWorld(project); var state = world.State(); if (serial > 0) state = state with { NextSerial = serial };
             state.Actors[0] = state.Actors[0] with { X = heroX, Z = heroZ, HomeX = heroX, HomeZ = heroZ };
             return GameWorld.Restore(project, state, world.Tick);
         }
@@ -120,6 +120,41 @@ static class MeleeChecks
         quick.Input(new() { Type = "charge", AttackId = "slash", X = 11.2, Z = 30 }); quick.Input(new() { Type = "release" }); Steps(quick, 30);
         check(Hp(quick, "d1") < 1000, "melee: a click (charge let go at once) is one ordinary blow");
 
+        // The heavy blow: the same press, kept down. Let go within the ordinary windup nothing changes; kept, it gathers, glints and strikes hard.
+        GameWorld Pressed(double hold, bool release = true)
+        {
+            var w = World(); w.Input(new() { Type = "toggleCombat" }); w.Input(new() { Type = "attack", TargetId = "d1", Held = true });
+            for (var t = 0.0; t < hold - 1e-9; t += GameWorld.PartSeconds) w.StepPart();
+            if (release) w.Input(new() { Type = "release" });
+            return w;
+        }
+        static int UntilHit(GameWorld w) { var n = 0; while (n < 200 && !w.State().Log.Any(e => e.Kind == "hit")) { w.StepPart(); n++; } return n; }
+        double First(GameWorld w) { UntilHit(w); return 1000 - Hp(w, "d1"); }
+        var clicked = World(); clicked.Input(new() { Type = "toggleCombat" }); clicked.Input(new() { Type = "attack", TargetId = "d1" });
+        var tapped = Pressed(GameWorld.PartSeconds * 2); int plainTime = UntilHit(clicked), tapTime = UntilHit(tapped) + 2;
+        var full = GameWorld.HeavyAt(Slash); var half = Pressed(full - .1); var heavy = Pressed(full + .05); var ready = heavy.State().Actors[0]; var kept = Pressed(3, false);
+        check(plainTime == tapTime && 1000 - Hp(tapped, "d1") == 10, $"heavy: a click is as quick as ever, {tapTime * GameWorld.PartSeconds * 1000:0} ms to the hit, and an ordinary blow");
+        check(half.State().Actors[0].Heavy is null && First(half) == 10 && ready is { Action: "windup", Heavy: true } && First(heavy) == 20 && heavy.State().Log.First(e => e.Kind == "hit").Heavy == true,
+            "heavy: let go early it is an ordinary blow, let go after the glint it does twice the harm");
+        check(kept.State().Actors[0] is { Action: "windup", Heavy: true } && Hp(kept, "d1") == 1000, "heavy: kept down, the blow waits raised");
+        Steps(heavy, 40); check(heavy.State().Log.Where(e => e.Kind == "hit" && e.TargetId == "d1").Skip(1).All(e => e.Heavy is null) && heavy.State().Log.Count(e => e.Kind == "hit" && e.TargetId == "d1") > 1, "heavy: the blows after it are ordinary again");
+        // Against a guard: an ordinary blow is blocked, a heavy one beats it aside and its holder is open; a parry still turns it.
+        GameWorld Broken(bool parry)
+        {
+            var w = World(57); Steps(w, 1);
+            for (var i = 0; i < 4000 && w.State().Actors.Single(a => a.Id == "bandit") is not { Action: "windup", Heavy: true }; i++) w.StepPart();
+            var b = w.State().Actors.Single(a => a.Id == "bandit"); w.Input(new() { Type = "toggleCombat" });
+            if (parry) for (var i = 0; i < 6; i++) w.StepPart();
+            w.Input(new() { Type = "guard", X = b.X, Z = b.Z }); var had = w.State().Log.Count(e => e.Kind is "break" or "parry");
+            for (var i = 0; i < 60 && w.State().Log.Count(e => e.Kind is "break" or "parry") == had; i++) w.StepPart();
+            return w;
+        }
+        var beaten = Broken(false); var turnedAside = Broken(true);
+        check(beaten.State().Log.Any(e => e.Kind == "break" && e.TargetId == "player") && beaten.State().Actors[0].Action == "stagger", $"heavy: an armed enemy strikes heavy blows too, one beats a block aside and leaves its holder open ({beaten.State().Actors[0].Action})");
+        check(turnedAside.State().Log.Any(e => e.Kind == "parry") && turnedAside.State().Actors.Single(a => a.Id == "bandit").Action == "stagger" && turnedAside.State().Actors[0].Action != "stagger", "heavy: a parry turns even a heavy blow");
+        var broke = new CombatFeel(); broke.Read(beaten.State() with { Log = [] }, 10); broke.Read(beaten.State() with { Log = [.. beaten.State().Log.SkipWhile(e => e.Kind != "break")] }, 10);
+        check(broke.Marks(10).Any(m => m.Kind == "break") && !broke.Marks(10).Any(m => m.Kind is "hit" or "heavy"), "feel: a guard beaten aside has its own flash");
+
         // Strike and step away: once the blow has landed, a step cuts its recovery short and the hero walks off at once.
         var kite = World(); kite.Input(new() { Type = "toggleCombat" }); Strike(kite, "slash", 11.2, 30);
         for (var i = 0; i < 60 && kite.State().Actors[0].Action != "recovery"; i++) kite.Step();
@@ -159,9 +194,16 @@ static class MeleeChecks
         check(into.State().Actors[0].Hp < 1000, "melee: walking back into the blade while it is active is a hit");
 
         // Guard on one button: a guard raised just before the blade parries it, one held longer blocks half of it, one facing away does nothing.
+        // Which blows are heavy goes by their number: these scenes need an ordinary one.
+        var plainSerial = Enumerable.Range(100, 50).First(s =>
+        {
+            var w = World(57, 30, s); var seen = false;
+            for (var i = 0; i < 600; i++) { w.StepPart(); var act = w.State().Actors.Single(a => a.Id == "bandit"); if (act.Heavy == true) return false; if (act.Action == "active") { seen = true; break; } }
+            return seen;
+        });
         GameWorld Guarded(double raiseAt, bool away)
         {
-            var w = World(57); Steps(w, 1);
+            var w = World(57, 30, plainSerial); Steps(w, 1);
             for (var i = 0; i < 300 && w.State().Actors.Single(a => a.Id == "bandit").Action != "windup"; i++) w.Step();
             while (w.State().Actors.Single(a => a.Id == "bandit") is { Action: "windup" } b && b.ActionTime < raiseAt) w.Step();
             var bandit = w.State().Actors.Single(a => a.Id == "bandit"); var hero = w.State().Actors[0];

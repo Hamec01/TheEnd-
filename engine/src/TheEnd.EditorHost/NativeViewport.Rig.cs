@@ -156,7 +156,11 @@ public sealed partial class NativeViewport
         DrawBladeTrail(actor, attack, fx, fz, progress, lift);
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
+        // The strength is gathered: the raised weapon trembles, and a glint flashes near its point at that very moment.
+        var full = TheEnd.Runtime.Gameplay.GameWorld.HeavyAt(attack);
+        if (actor.Action == "windup" && actor.Heavy == true) { var tremble = new XPoint(MathF.Sin((float)actor.ActionTime * 90) * .012f, 0); hand += tremble; tip += tremble; }
         DrawHeld(attachment, loaded, weapon, hand, tip - hand, (tip - hand).Length(), tint);
+        if (actor.Action == "windup" && actor.Heavy == true) DrawFx("charge_glint", Math.Max(0, actor.ActionTime - full), XPoint.Lerp(hand, tip, .8f), 0, 1.2f, .08);
     }
 
     /// <summary>

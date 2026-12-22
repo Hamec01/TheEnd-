@@ -62,7 +62,7 @@ public sealed partial class NativeViewport
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without a picture that part of the fight is not drawn.
     }
     /// <summary>Sheets kept in video memory: those the fight shows today.</summary>
-    private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust"];
+    private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break"];
     private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; }
 
     /// <summary>One moment of a sheet standing by its pivot. The last frames thin out, so an effect goes and does not blink off.</summary>
@@ -101,6 +101,8 @@ public sealed partial class NativeViewport
                 case "parry": DrawFx("parry_sparks", mark.Age, at, 0, 1.1f, .09); break;
                 // A block throws its sparks back at the striker, a wound opens along the blow.
                 case "block": DrawFx("block_sparks", mark.Age, at, along + MathF.PI, 1.35f, .07); break;
+                case "break": DrawFx("guard_break", mark.Age, at, 0, 1.1f, .08); break;
+                case "heavy": DrawFx("blood_spray", mark.Age, at, along, 1.1f); DrawFx("heavy_impact", mark.Age, at, 0, .75f, .06); break;
                 case "hit": DrawFx("blood_spray", mark.Age, at, along, .8f); DrawFx("hit_flash", mark.Age, at, along, .6f); break;
             }
         }

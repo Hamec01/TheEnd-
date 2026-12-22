@@ -10,7 +10,7 @@ namespace TheEnd.Runtime.Gameplay;
 /// </summary>
 public sealed class CombatFeel
 {
-    /// <summary>A flash to draw where blades met something. Kind: "parry", "block" or "hit", and "dust" under the feet of who is thrown back; the direction is where the blow was going.</summary>
+    /// <summary>A flash to draw where blades met something. Kind: "parry", "block", "break" (a guard beaten aside), "hit" or "heavy", and "dust" under the feet of who is thrown back; the direction is where the blow was going.</summary>
     public readonly record struct Mark(string Kind, double X, double Z, double DirX, double DirZ, double Age, int Seed);
     /// <summary>A flying drop: its ground place, height above it, and size, metres.</summary>
     public readonly record struct Drop(double X, double Z, double Height, double Size, int Look);
@@ -46,7 +46,7 @@ public sealed class CombatFeel
         var from = !started ? log.Count : last is null ? 0 : log.FindLastIndex(e => ReferenceEquals(e, last) || e == last) + 1;
         started = true;
         for (var i = from; i < log.Count; i++)
-            if (log[i].Kind is "hit" or "block" or "parry") Take(world, log, i, now);
+            if (log[i].Kind is "hit" or "block" or "parry" or "break") Take(world, log, i, now);
         last = log.Count > 0 ? log[^1] : null;
         marks.RemoveAll(m => now - m.Born > MarkSeconds);
         drops.RemoveAll(d => now - d.Born > d.Lands + SpotSeconds);
@@ -73,6 +73,13 @@ public sealed class CombatFeel
             if (ofHero) Shake(now, .045, dx, dz);
             return;
         }
+        if (e.Kind == "break")
+        {
+            marks.Add(("break", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
+            (body.GuardAt, body.GuardSize) = (now, .35);
+            if (ofHero) Shake(now, .065, dx, dz);
+            return;
+        }
         if (e.Kind == "block")
         {
             marks.Add(("block", now, x, z, dx, dz, seed));
@@ -83,12 +90,13 @@ public sealed class CombatFeel
         }
         (body.HurtAt, body.HurtSize) = (now, .35);
         // What still came through a block is a bruise: the block has already answered, no blood.
-        if (index > 0 && log[index - 1] is { Kind: "block" } met && met.TargetId == e.TargetId && met.SourceId == e.SourceId && met.Tick == e.Tick) return;
+        if (index > 0 && log[index - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.SourceId == e.SourceId && met.Tick == e.Tick) return;
         body.HurtSize = 1;
-        marks.Add(("hit", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
-        (body.LeanAt, body.LeanX, body.LeanSize) = (now, dx, .17);
-        if (ofHero) Shake(now, targetId == world.PlayerId ? .06 : .03, dx, dz);
-        var count = 3 + (int)Math.Min(5, (e.Amount ?? 0) / Math.Max(1, target.MaxHp) * 12);
+        var heavy = e.Heavy == true;
+        marks.Add((heavy ? "heavy" : "hit", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
+        (body.LeanAt, body.LeanX, body.LeanSize) = (now, dx, heavy ? .3 : .17);
+        if (ofHero) Shake(now, heavy ? MaxShake : targetId == world.PlayerId ? .06 : .03, dx, dz);
+        var count = (heavy ? 6 : 3) + (int)Math.Min(5, (e.Amount ?? 0) / Math.Max(1, target.MaxHp) * 12);
         for (var i = 0; i < count; i++)
         {
             if (drops.Count >= MaxDrops) drops.RemoveAt(0);

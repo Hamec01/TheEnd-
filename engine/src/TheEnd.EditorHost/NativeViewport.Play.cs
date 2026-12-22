@@ -41,6 +41,8 @@ public sealed partial class NativeViewport
     private string? chosenTargetId;
     /// <summary>The left button is down with the weapon out: the guard is up and follows the cursor.</summary>
     private bool guarding;
+    /// <summary>The right button is down on an enemy: the blow it began stays raised until the button is let go.</summary>
+    private bool charging;
     private readonly Dictionary<string, (Texture2D Texture, LibraryEntry Entry)> vfx = [];
     private readonly HashSet<string> vfxLoading = [];
     private readonly DateTime playStarted = DateTime.UtcNow;
@@ -49,7 +51,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); feel.Clear(); playWorld = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); playWorld = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -349,7 +351,8 @@ public sealed partial class NativeViewport
     {
         var origin = new XPoint((float)actor.X, (float)actor.Z);
         var facing = new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ));
-        var color = isHero ? new XColor(110, 180, 255, 70) : new XColor(255, 50, 40, 150);
+        // A heavy blow, ready: gold, to be told from an ordinary one at a glance.
+        var color = actor.Heavy == true ? new XColor(255, 190, 50, isHero ? 90 : 170) : isHero ? new XColor(110, 180, 255, 70) : new XColor(255, 50, 40, 150);
         if (actor.CastSkillId is { } skillId && project.Skills.FirstOrDefault(s => s.Id == skillId) is { } skill)
         {
             switch (skill.Shape)
@@ -517,9 +520,10 @@ public sealed partial class NativeViewport
     private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point)
     {
         var attachment = play!;
-        const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, MK_LBUTTON = 1;
-        if (msg == WM_MOUSEMOVE && !guarding) { mouse = point; return false; }
-        if (msg is not (WM_MOUSEMOVE or WM_LBUTTONDOWN or WM_LBUTTONUP or WM_RBUTTONDOWN or WM_KEYDOWN or WM_KEYUP)) return false;
+        const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, MK_LBUTTON = 1, WM_RBUTTONUP = 0x0205, MK_RBUTTON = 2;
+        if (msg == WM_RBUTTONUP && !charging) return false;
+        if (msg == WM_MOUSEMOVE && !guarding && !charging) { mouse = point; return false; }
+        if (msg is not (WM_MOUSEMOVE or WM_LBUTTONDOWN or WM_LBUTTONUP or WM_RBUTTONDOWN or WM_RBUTTONUP or WM_KEYDOWN or WM_KEYUP)) return false;
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
         if (world is null || !GetClientRect(hwnd, out var rect)) return true;
@@ -538,13 +542,22 @@ public sealed partial class NativeViewport
         {
             mouse = point;
             var at = Clamp(ScreenToWorld(point, camera));
+            if (charging && (wParam.ToInt64() & MK_RBUTTON) == 0) { charging = false; Send(new() { Type = "release" }); }
+            if (!guarding) return false;
             if ((wParam.ToInt64() & MK_LBUTTON) == 0) { guarding = false; Send(new() { Type = "unguard" }); }
             else Send(new() { Type = "aim", X = at.X, Z = at.Y });
             return false;
         }
+        if (msg == WM_RBUTTONUP)
+        {
+            // Let go: the raised blow goes out now, heavy if it has gathered its strength, ordinary if not.
+            charging = false; if (!guarding) ReleaseCapture();
+            Send(new() { Type = "release" });
+            return true;
+        }
         if (msg == WM_LBUTTONUP)
         {
-            if (guarding) { guarding = false; ReleaseCapture(); Send(new() { Type = "unguard" }); }
+            if (guarding) { guarding = false; if (!charging) ReleaseCapture(); Send(new() { Type = "unguard" }); }
             return true;
         }
         if (msg == WM_LBUTTONDOWN)
@@ -574,7 +587,7 @@ public sealed partial class NativeViewport
             {
                 // An enemy: picked and marked. With the weapon out the hero goes to fight it; at peace only walks up.
                 chosenTargetId = actor.Id;
-                if (world.CombatMode) Send(new() { Type = "attack", TargetId = actor.Id });
+                if (world.CombatMode) { charging = true; SetCapture(hwnd); Send(new() { Type = "attack", TargetId = actor.Id, Held = true }); }
                 else { Send(new() { Type = "moveTo", X = actor.X, Z = actor.Z }); PlayMessage?.Invoke("Оружие убрано: Z — достать."); }
                 return true;
             }

@@ -2964,6 +2964,9 @@
           "minimum": -100,
           "maximum": 100
         },
+        "heavy": {
+          "type": "boolean"
+        },
         "attackId": {
           "type": "string",
           "maxLength": 100
@@ -3175,7 +3178,8 @@
             "item",
             "error",
             "parry",
-            "block"
+            "block",
+            "break"
           ]
         },
         "text": {
@@ -3196,6 +3200,9 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000000
+        },
+        "heavy": {
+          "type": "boolean"
         },
         "contactX": {
           "type": "number"
@@ -3655,6 +3662,9 @@
         "socialInteractionKind": {
           "type": "string",
           "maxLength": 100
+        },
+        "held": {
+          "type": "boolean"
         },
         "attackId": {
           "type": "string",

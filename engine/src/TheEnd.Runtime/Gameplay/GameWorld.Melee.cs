@@ -51,7 +51,7 @@ public sealed partial class GameWorld
         var length = Math.Sqrt(dx * dx + dz * dz); if (length < 1e-9) (dx, dz, length) = (actor.FacingX, actor.FacingZ, 1);
         actor.FacingX = actor.AttackFacingX = dx / length; actor.FacingZ = actor.AttackFacingZ = dz / length;
         actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
-        actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null; actor.Held = false;
+        actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null; actor.Held = actor.Heavy = false;
     }
     /// <summary>The hero strikes towards a point with the attack asked for (by id, or by kind: slash, thrust). At peace nothing happens: the weapon is drawn on purpose (Z).</summary>
     private void Strike(Actor player, string? attackId, double x, double z)
@@ -64,6 +64,19 @@ public sealed partial class GameWorld
         if (player.Order == "attack") player.Order = "none";
         StartStrike(player, attack, x - player.X, z - player.Z);
     }
+
+    // ---------- Heavy blow ----------
+    /// <summary>How long a raised blow gathers its strength after its ordinary windup; how long an NPC shows it is ready before it strikes. Seconds.</summary>
+    public const double ChargeSeconds = .45, HeavyWarnSeconds = .15;
+    /// <summary>What a heavy blow does more: harm and push.</summary>
+    public const double HeavyDamage = 2, HeavyPush = 1.8;
+    /// <summary>The share of an armed NPC's blows that are heavy, percent.</summary>
+    public const int NpcHeavyPercent = 20;
+    /// <summary>The moment of the windup, seconds, from which a blow kept raised is heavy.</summary>
+    public static double HeavyAt(AttackDefinition attack) => attack.WindupMs / 1000 + ChargeSeconds;
+    /// <summary>Decided once per blow, the same in every replay. Bare hands never.</summary>
+    private bool GoesHeavy(Actor actor) => characters[actor.CharacterId].WeaponItemId is not null
+        && ((uint)(actor.ActionId * 2246822519L) ^ (uint)StableHash(actor.Id)) % 100 < NpcHeavyPercent;
 
     // ---------- Guard: block and parry (one button) ----------
     /// <summary>The first moments of a guard parry: a blow met then is turned aside and its striker is thrown off balance. Seconds.</summary>
@@ -83,6 +96,7 @@ public sealed partial class GameWorld
         // The guard stops the fight on the right button; a blow being raised is called off, a recovery cut (as a step does), a moving swing is
         // finished first and the guard goes up after it.
         if (actor.Order == "attack") actor.Order = "none";
+        actor.Pressed = false;
         if (actor.Action == "windup") CancelWindup(actor);
         if (actor.Action == "recovery") { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; actor.CastSkillId = null; }
         if (actor.Action == "active") { actor.GuardQueued = true; actor.GuardX = x; actor.GuardZ = z; return; }
@@ -142,7 +156,7 @@ public sealed partial class GameWorld
     /// <summary>The parried striker is thrown off balance: its blow ends and it cannot act for a moment.</summary>
     private static void Stagger(Actor actor)
     {
-        actor.Action = "stagger"; actor.ActionTime = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = false; actor.CastSkillId = null;
+        actor.Action = "stagger"; actor.ActionTime = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = actor.Heavy = false; actor.CastSkillId = null;
     }
     /// <summary>An armed NPC sometimes raises its guard against a blow it sees coming: decided once per blow, the same in every replay.</summary>
     private bool MaybeBlock(Actor actor, CharacterDefinition character, Actor target)
@@ -189,7 +203,7 @@ public sealed partial class GameWorld
         }
         // The nearest are met first; a blade that may hit one stops in the first body.
         contactBuffer.Sort((a, b) => a.Far.CompareTo(b.Far));
-        var push = attack.Push ?? MatterLaw.BlowOf(attack.Damage);
+        var damage = attack.Damage * (attacker.Heavy ? HeavyDamage : 1); var push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (attacker.Heavy ? HeavyPush : 1);
         foreach (var (target, cx, cz, _) in contactBuffer)
         {
             if (attacker.HitIds.Count >= limit) break;
@@ -203,13 +217,20 @@ public sealed partial class GameWorld
                     log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Stagger(attacker);
                     return;
+                case "block" when attacker.Heavy:
+                    // The guard is beaten aside: it still took its share of the harm, but its holder is open now.
+                    log.Add(new() { Tick = Tick, Kind = "break", Text = target.Id == PlayerId ? "Ваш блок пробит!" : $"Блок пробит: {Name(target)} открыт.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+                    var share = BlockShare(target); Stagger(target); target.GuardQueued = false;
+                    Damage(attacker, target, damage * (1 - share), null, cx, cz); Shove(target, px, pz, push * .6);
+                    if (attack.Type == "thrust") return;
+                    continue;
                 case "block":
                     log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
-                    Damage(attacker, target, attack.Damage * (1 - BlockShare(target)), null, cx, cz); Shove(target, px, pz, push * .3);
+                    Damage(attacker, target, damage * (1 - BlockShare(target)), null, cx, cz); Shove(target, px, pz, push * .3);
                     if (attack.Type == "thrust") return;
                     continue;
             }
-            Damage(attacker, target, attack.Damage, null, cx, cz);
+            Damage(attacker, target, damage, null, cx, cz, attacker.Heavy);
             Shove(target, px, pz, push);
         }
         foreach (var body in BodiesNear(attacker.X, attacker.Z, now.Length).ToList())

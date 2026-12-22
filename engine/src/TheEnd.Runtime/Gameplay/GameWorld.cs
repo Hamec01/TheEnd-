@@ -31,6 +31,8 @@ public sealed partial class GameWorld
         public string Action = "idle"; public long ActionId; public double AttackFacingX = 1, AttackFacingZ;
         /// <summary>A charged blow: the weapon stays raised at the end of the windup until the player lets go.</summary>
         public bool Held;
+        /// <summary>The player's attack button is down: the next blow stays raised until it is let go. Heavy: this blow has gathered its full strength.</summary>
+        public bool Pressed, Heavy;
         /// <summary>Guard: the button was let go during the parry window (the guard ends with it); a blow was parried in this guard; how long an NPC holds it.</summary>
         public bool GuardLetGo, Parried; public double GuardFor;
         /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
@@ -262,16 +264,16 @@ public sealed partial class GameWorld
                 if (player.Action == "recovery") { player.Action = "idle"; player.ActionTime = 0; player.Attack = null; player.CastSkillId = null; }
                 break;
             case "strike" when input.X is { } sx && input.Z is { } sz: Strike(player, input.AttackId, sx, sz); break;
-            case "charge" when input.X is { } cx && input.Z is { } cz: Strike(player, input.AttackId, cx, cz); if (player.Action == "windup" && player.CastSkillId is null) player.Held = true; break;
+            case "charge" when input.X is { } cx && input.Z is { } cz: Strike(player, input.AttackId, cx, cz); if (player.Action == "windup" && player.CastSkillId is null) player.Held = player.Pressed = true; break;
             case "aim" when input.X is { } ax && input.Z is { } az: Aim(player, ax, az); break;
-            case "release": player.Held = false; break;
+            case "release": player.Held = player.Pressed = false; break;
             case "guard" when input.X is { } gx && input.Z is { } gz: Guard(player, gx, gz); break;
             case "unguard": LetGoGuard(player); break;
             case "attack" when input.TargetId is { } target:
                 if (!player.Alive) return;
                 if (Find(target) is not { } enemy || !Hostile(player, enemy) || !enemy.Alive) { Event("error", "Эту цель нельзя атаковать."); return; }
                 if (!CombatMode) { CombatMode = true; Event("info", "Оружие наготове."); }
-                player.Order = "attack"; player.OrderTargetId = target; break;
+                player.Order = "attack"; player.OrderTargetId = target; player.Pressed = input.Held == true; break;
             case "interact" when input.TargetId is { } other:
                 if (!player.Alive) return;
                 if (Find(other) is null && !placements.ContainsKey(other) && !zones.ContainsKey(other)) { Event("error", "Объект не найден."); return; }
@@ -374,8 +376,10 @@ public sealed partial class GameWorld
                 break;
             case "attack":
                 if (Find(player.OrderTargetId!) is not { Alive: true } target) { player.Order = "none"; break; }
-                if (Distance(player, target) > Reach(player) + ActorRadius * .5) { if (player.Action == "idle") MoveToward(player, target.X, target.Z, dt); }
+                var gathering = player.Held && player.Action == "windup" && player.CastSkillId is null;
+                if (Distance(player, target) > Reach(player) + ActorRadius * .5) { if (player.Action == "idle" || gathering) MoveToward(player, target.X, target.Z, dt); }
                 else StartAttack(player, target);
+                if (gathering) Face(player, target.X, target.Z); // A blow kept raised follows its enemy.
                 break;
             case "interact":
                 var id = player.OrderTargetId!;
@@ -427,6 +431,8 @@ public sealed partial class GameWorld
                 && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Reach(actor) * .6) is { } ready)
         { StartCast(actor, ready, target.X, target.Z); return; }
         if (actor.Action == "guard") { Face(actor, target.X, target.Z); return; }
+        // A heavy blow follows its target until the strength is gathered (the glint); from then on it goes where it points: time to step aside or parry.
+        if (actor.Held && !actor.Heavy) Face(actor, target.X, target.Z);
         if (MaybeBlock(actor, character, target)) return;
         if (Distance(actor, target) > Reach(actor) + ActorRadius * .5) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
         else StartAttack(actor, target);
@@ -439,6 +445,7 @@ public sealed partial class GameWorld
     {
         if (actor.Action != "idle") return;
         StartStrike(actor, AttacksOf(actor)[0], target.X - actor.X, target.Z - actor.Z);
+        actor.Held = actor.Id == PlayerId ? actor.Pressed : GoesHeavy(actor);
     }
     private void AdvanceAction(Actor actor, double dt)
     {
@@ -454,7 +461,12 @@ public sealed partial class GameWorld
         }
         var attack = CurrentAttack(actor);
         actor.ActionTime += dt;
-        if (actor.Held && actor.Action == "windup") actor.ActionTime = Math.Min(actor.ActionTime, attack.WindupMs / 1000);
+        if (actor.Held && actor.Action == "windup")
+        {
+            var full = HeavyAt(attack);
+            if (actor.ActionTime >= full - 1e-9) actor.Heavy = true;
+            if (actor.Id != PlayerId && actor.ActionTime >= full + HeavyWarnSeconds) actor.Held = false;
+        }
         // What is left over of a step goes into the next phase: a blow of 130 ms lasts 130, not as many whole steps as cover it.
         else if (actor.Action == "windup" && actor.ActionTime >= attack.WindupMs / 1000) { actor.Action = "active"; actor.ActionTime = Left(actor.ActionTime, attack.WindupMs); actor.HasBlade = false; }
         if (actor.Action == "active")
@@ -465,7 +477,7 @@ public sealed partial class GameWorld
         else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
     }
     private static double Left(double time, double phaseMs) => Math.Clamp(time - phaseMs / 1000, 0, PartSeconds);
-    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null)
+    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false)
     {
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)));
@@ -476,7 +488,7 @@ public sealed partial class GameWorld
             return;
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
-        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
         if (target.Hp <= 0) Die(target);
     }
 
@@ -997,7 +1009,7 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
         Melee = MeleeCounters
     };
@@ -1034,7 +1046,7 @@ public sealed partial class GameWorld
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds] }));
         world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
         world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId;
-        foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); world.CombatMode = state.CombatMode;
+        foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);
