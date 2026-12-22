@@ -75,8 +75,8 @@ public sealed partial class GameWorld
     /// <summary>The moment of the windup, seconds, from which a blow kept raised is heavy.</summary>
     public static double HeavyAt(AttackDefinition attack) => attack.WindupMs / 1000 + ChargeSeconds;
     /// <summary>Decided once per blow, the same in every replay. Bare hands never.</summary>
-    private bool GoesHeavy(Actor actor) => characters[actor.CharacterId].WeaponItemId is not null
-        && ((uint)(actor.ActionId * 2246822519L) ^ (uint)StableHash(actor.Id)) % 100 < NpcHeavyPercent;
+    private bool GoesHeavy(Actor actor, Actor target) => characters[actor.CharacterId].WeaponItemId is not null
+        && ((uint)(actor.ActionId * 2246822519L) ^ (uint)StableHash(actor.Id)) % 100 < (target.Action == "guard" && target.ActionTime > GuardSeen && GuardCovers(target, actor) ? GuardBreakPercent : NpcHeavyPercent);
 
     // ---------- Guard: block and parry (one button) ----------
     /// <summary>The first moments of a guard parry: a blow met then is turned aside and its striker is thrown off balance. Seconds.</summary>

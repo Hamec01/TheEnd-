@@ -35,6 +35,8 @@ public sealed partial class GameWorld
         public bool Pressed, Heavy;
         /// <summary>An archer stepping back from an enemy come too near, seconds left; whom it last fought.</summary>
         public double BackOff; public string? LastTargetId;
+        /// <summary>Tactics: how long it still waits, whose turn it is and since when, how long it has walked round a guard, which way it goes round, the last action it has thought over.</summary>
+        public double Wait, EngagedFor, Flank; public bool Engaged, WasGuarding; public int Side = 1; public long DoneId;
         /// <summary>Guard: the button was let go during the parry window (the guard ends with it); a blow was parried in this guard; how long an NPC holds it.</summary>
         public bool GuardLetGo, Parried; public double GuardFor;
         /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
@@ -428,6 +430,7 @@ public sealed partial class GameWorld
         else if (actor.LastAttackerId == player.Id && Distance(actor, player) > Math.Max(character.AggroRadius, ProvokedLeash)) actor.LastAttackerId = null;
         if (target is null)
         {
+            actor.Engaged = false; actor.LastTargetId = null; actor.BackOff = actor.Wait = 0;
             if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) MoveToward(actor, actor.HomeX, actor.HomeZ, dt);
             return;
         }
@@ -435,17 +438,20 @@ public sealed partial class GameWorld
         if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
                 && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Reach(actor) * .6) is { } ready)
         { StartCast(actor, ready, target.X, target.Z); return; }
-        if (actor.Action == "guard") { Face(actor, target.X, target.Z); return; }
+        if (actor.Action == "guard") { actor.WasGuarding = true; Face(actor, target.X, target.Z); return; }
         // A heavy blow follows its target until the strength is gathered (the glint); from then on it goes where it points: time to step aside or parry.
         if (actor.Action == "windup" && actor.CastSkillId is null && (actor.Held || IsShot(actor.Attack)) && !actor.Heavy) Face(actor, target.X, target.Z);
         actor.LastTargetId = target.Id;
-        if (actor.BackOff > 0)
+        var fences = Fences(actor);
+        if (!fences && actor.BackOff > 0)
         {
             actor.BackOff -= dt; var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z);
-            if (MoveToward(actor, Math.Clamp(actor.X + ax * 2, 0, Width), Math.Clamp(actor.Z + az * 2, 0, Depth), dt)) return;
+            if (MoveToward(actor, Math.Clamp(actor.X + ax * 2, 0, Width), Math.Clamp(actor.Z + az * 2, 0, Depth), dt)) { Face(actor, target.X, target.Z); return; }
             actor.BackOff = 0; // Its back is against something: it stands and shoots.
         }
         if (MaybeBlock(actor, character, target)) return;
+        if (fences && Fence(actor, target, dt)) return;
+        if (!fences && Shoots(actor) && !InReach(actor, target) && FindShot(actor, target, dt)) return;
         if (!InReach(actor, target)) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
         else StartAttack(actor, target);
     }
@@ -457,7 +463,7 @@ public sealed partial class GameWorld
     {
         if (actor.Action != "idle") return;
         StartStrike(actor, AttacksOf(actor)[0], target.X - actor.X, target.Z - actor.Z);
-        actor.Held = actor.Id == PlayerId ? actor.Pressed : GoesHeavy(actor);
+        actor.Held = actor.Id == PlayerId ? actor.Pressed : GoesHeavy(actor, target); actor.EngagedFor = 0;
     }
     private void AdvanceAction(Actor actor, double dt)
     {

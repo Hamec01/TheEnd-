@@ -1,0 +1,125 @@
+namespace TheEnd.Runtime.Gameplay;
+
+/// <summary>
+/// How armed enemies fight. They come in, strike, step back and look for the next moment instead of standing toe to toe: whoever misses is
+/// answered, whoever hides behind a guard is walked round or beaten through, and of several only some strike while the rest take the other
+/// side. Everything they do is seen coming: a blow still has its windup. Bare hands and beasts simply go for their enemy.
+/// </summary>
+public sealed partial class GameWorld
+{
+    /// <summary>After its blow a fighter steps back this often, percent; otherwise it strikes on. How often it steps out of a blow it sees coming.</summary>
+    public const int StepBackPercent = 65, StepOutPercent = 25;
+    public const double StepBackSeconds = .45, StepOutSeconds = .35;
+    /// <summary>How far outside its own reach a waiting fighter keeps; from how much farther still it goes for one who is open. Metres.</summary>
+    public const double WaitGap = 1, PunishGap = 1.8;
+    /// <summary>A guard held this long is seen as such; how long a fighter tries to walk round it before it strikes at it; how often that blow is heavy, percent.</summary>
+    public const double GuardSeen = .4, FlankSeconds = 1.6; public const int GuardBreakPercent = 60;
+    private const double Sidling = .75, TurnGivenUp = 3;
+
+    /// <summary>Whether this one fights with sense: it has a weapon, and one for close fighting.</summary>
+    private bool Fences(Actor actor) => characters[actor.CharacterId].WeaponItemId is not null && !Shoots(actor);
+    /// <summary>One who cannot answer now: thrown off balance, or done with a swing that met nobody.</summary>
+    private static bool IsOpen(Actor target) => target.Action is "stagger" or "fumble" || target.Action == "recovery" && target.CastSkillId is null && target.HitIds.Count == 0;
+    /// <summary>0..99 for a decision, the same in every replay. The bits are mixed through: blows have numbers in a row, their rolls must not.</summary>
+    private static uint Roll(long seed, Actor actor, int salt) => Chance(seed, StableHash(actor.Id), salt);
+    public static uint Chance(long seed, int who, int salt)
+    {
+        unchecked
+        {
+            var h = (uint)seed * 2654435761u ^ (uint)who ^ (uint)salt * 3266489917u;
+            h ^= h >> 16; h *= 2246822507u; h ^= h >> 13; h *= 3266489909u; h ^= h >> 16;
+            return h % 100;
+        }
+    }
+    private bool GuardCovers(Actor target, Actor from)
+    {
+        var (dx, dz) = Direction(target.X, target.Z, from.X, from.Z); return GuardFrom(target, dx, dz) is not null;
+    }
+    /// <summary>How many may strike at one enemy at once: one of up to three, more of a crowd.</summary>
+    public static int StrikersAllowed(int fighters) => fighters < 4 ? 1 : fighters < 8 ? 2 : 3;
+
+    /// <summary>What an armed fighter that is free to act does instead of simply striking. True when it has done it for this step.</summary>
+    private bool Fence(Actor actor, Actor target, double dt)
+    {
+        if (actor.Action != "idle") return false;
+        var open = IsOpen(target); var distance = Distance(actor, target); var reach = Reach(actor);
+        if (actor.DoneId != actor.ActionId)
+        {
+            // Something it did is over. After a blow it mostly steps back; after a guard it answers at once.
+            actor.DoneId = actor.ActionId;
+            if (!actor.WasGuarding && !open && Roll(actor.ActionId, actor, 1) < StepBackPercent) StepAway(actor, StepBackSeconds, .3 + Roll(actor.ActionId, actor, 2) * .008);
+            actor.WasGuarding = false;
+        }
+        // A blow is coming: some step out of its way, and then find the striker open.
+        if (actor.BackOff <= 0 && target.Action == "windup" && target.CastSkillId is null && target.Attack is { } blow && !IsShot(blow)
+            && distance <= blow.Reach + ActorRadius + .3 && Roll(target.ActionId, actor, 3) < StepOutPercent) StepAway(actor, StepOutSeconds, .1);
+        if (open && distance <= reach + PunishGap) actor.BackOff = actor.Wait = 0;
+        if (actor.BackOff > 0)
+        {
+            actor.BackOff -= dt; var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z);
+            var went = MoveToward(actor, Math.Clamp(actor.X + ax * 2, 0, Width), Math.Clamp(actor.Z + az * 2, 0, Depth), dt); Face(actor, target.X, target.Z);
+            if (went) return true;
+            actor.BackOff = 0; // Its back is against something.
+        }
+        var (fighters, striking, companion) = Around(actor, target);
+        if (actor.Engaged && (actor.EngagedFor += dt) > TurnGivenUp) { actor.Engaged = false; actor.Wait = .5; } // It cannot get there: let another try.
+        actor.Wait -= dt;
+        if (actor.Wait > 0 || !actor.Engaged && striking >= StrikersAllowed(fighters))
+        {
+            actor.Engaged = false; Circle(actor, target, reach + WaitGap, companion, dt); return true;
+        }
+        if (!actor.Engaged) { actor.Engaged = true; actor.EngagedFor = 0; }
+        // Behind a guard: round it, and when that takes too long, through it.
+        if (target.Action != "guard") actor.Flank = 0;
+        else if (target.ActionTime > GuardSeen && distance <= reach + WaitGap && actor.Flank < FlankSeconds && GuardCovers(target, actor))
+        {
+            actor.Flank += dt; actor.EngagedFor = 0; Circle(actor, target, reach * .95, companion, dt); return true;
+        }
+        return false;
+    }
+    private static void StepAway(Actor actor, double seconds, double wait) { actor.BackOff = seconds; actor.Wait = wait; actor.Engaged = false; actor.Side = -actor.Side; }
+
+    /// <summary>Those who fight the same enemy near it: how many, how many of the others have their turn now, and the nearest of them.</summary>
+    private (int Fighters, int Striking, Actor? Nearest) Around(Actor actor, Actor target)
+    {
+        int fighters = 1, striking = 0; Actor? nearest = null; var far = double.MaxValue;
+        ActorsNear(target.X, target.Z, 6, nearBuffer);
+        foreach (var other in nearBuffer)
+        {
+            if (other == actor || !other.Alive || other.Team != actor.Team || other.LastTargetId != target.Id) continue;
+            fighters++; if (other.Engaged) striking++;
+            var d = Distance(actor, other); if (d < far) (nearest, far) = (other, d);
+        }
+        return (fighters, striking, nearest);
+    }
+
+    /// <summary>Walks round the enemy at a distance, its face to it: away from a companion on this side, so that two come from two sides.</summary>
+    private void Circle(Actor actor, Actor target, double radius, Actor? companion, double dt)
+    {
+        var (ux, uz) = Distance(target, actor) > .01 ? Direction(target.X, target.Z, actor.X, actor.Z) : (1.0, 0.0);
+        if (companion is not null && Distance(target, companion) > .01)
+        {
+            var (cx, cz) = Direction(target.X, target.Z, companion.X, companion.Z);
+            if (ux * cx + uz * cz > -.3) actor.Side = ux * cz - uz * cx > 0 ? -1 : 1;
+        }
+        var (sin, cos) = Math.SinCos(.5 * actor.Side);
+        var tx = Math.Clamp(target.X + (ux * cos - uz * sin) * radius, 0, Width); var tz = Math.Clamp(target.Z + (ux * sin + uz * cos) * radius, 0, Depth);
+        if (!MoveToward(actor, tx, tz, Distance(actor, target) > radius + 2 ? dt : dt * Sidling)) actor.Side = -actor.Side;
+        Face(actor, target.X, target.Z);
+    }
+
+    /// <summary>An archer whose enemy hid behind something goes sideways to where it sees it again. False when there is no such place near.</summary>
+    private bool FindShot(Actor archer, Actor target, double dt)
+    {
+        if (archer.Action != "idle" || Distance(archer, target) > Reach(archer) + ActorRadius * .5) return false;
+        var (ux, uz) = Direction(target.X, target.Z, archer.X, archer.Z);
+        foreach (var aside in (ReadOnlySpan<double>)[1, 2, 3.5, 5])
+            foreach (var side in (ReadOnlySpan<int>)[archer.Side, -archer.Side])
+            {
+                double x = archer.X - uz * aside * side, z = archer.Z + ux * aside * side;
+                if (!CanStand(archer, x, z) || !ClearLine(x, z, target.X, target.Z)) continue;
+                archer.Side = side; return MoveToward(archer, x, z, dt);
+            }
+        return false;
+    }
+}
