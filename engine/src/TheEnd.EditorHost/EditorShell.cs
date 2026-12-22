@@ -372,7 +372,7 @@ public sealed class EditorShell : Window
     private ConversationOverlay? conversation;
     private ConversationOverlay Conversation() => conversation ??= new ConversationOverlay(Viewport,
         input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } },
-        Viewport.FocusMap);
+        Viewport.FocusMap, Viewport.ItemPictures);
     // A popup, because nothing drawn by WPF can lie over the map's own window.
     private readonly System.Windows.Controls.Primitives.Popup banner = new() { Placement = System.Windows.Controls.Primitives.PlacementMode.Relative, AllowsTransparency = true, IsHitTestVisible = false };
     private readonly TextBlock bannerText = new() { Foreground = Ui.Text, FontSize = 15, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, TextAlignment = TextAlignment.Center };

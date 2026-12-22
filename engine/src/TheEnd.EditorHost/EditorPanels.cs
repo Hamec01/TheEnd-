@@ -1138,6 +1138,12 @@ public sealed class PlayPanel : ContentControl
             if (session.PlaySessionId is not { } sid) return;
             try { session.Sessions.Input(sid, new PlayerInput { Type = type, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }
         }
+        void WithPicture(Button button, ItemDefinition item, double size)
+        {
+            var words = (string)button.Content; System.Windows.Automation.AutomationProperties.SetName(button, words);
+            var picture = viewport.ItemPictures.Of(item, size); DockPanel.SetDock(picture, Dock.Left);
+            button.Content = new DockPanel { Children = { picture, new TextBlock { Text = words, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) } } };
+        }
         string Traits(ItemDefinition item) =>
             string.Join(", ", new[] { item.Attacks.Count > 0 ? "урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } attack ? $"урон {attack.Damage:0.#}" : null, item.Armor is > 0 ? $"броня {item.Armor:0.#}" : null, item.TwoHanded == true ? "двуручное" : null }.OfType<string>());
         // Combat mode: the weapon is in the hands and seen. Peace: the hands are empty.
@@ -1156,7 +1162,7 @@ public sealed class PlayPanel : ContentControl
             {
                 var slot = TheEnd.Runtime.Gameplay.EquipmentSlots.Of(good); var traits = Traits(good);
                 var buy = Ui.Button($"{good.Name} — {good.Price} зол.{(slot is null ? "" : " · " + TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot).ToLowerInvariant())}{(traits.Length > 0 ? " · " + traits : "")}", () => Send("buyItem", good.Id));
-                buy.IsEnabled = world.Gold >= good.Price; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
+                WithPicture(buy, good, 34); buy.IsEnabled = world.Gold >= good.Price; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
             }
             hud.Children.Add(goods);
             hud.Children.Add(Ui.Button("Закрыть лавку", () => Send("closeShop")));
@@ -1165,6 +1171,7 @@ public sealed class PlayPanel : ContentControl
         foreach (var (slot, worn) in new[] { ("mainHand", world.EquippedWeaponId), ("offHand", world.EquippedOffHandId), ("body", world.EquippedArmorId), ("head", world.EquippedHeadId) })
         {
             var row = new WrapPanel(); var def = worn is null ? null : package.Items.FirstOrDefault(i => i.Id == worn);
+            if (def is not null) { var shown = viewport.ItemPictures.Of(def, 34); shown.Margin = new Thickness(0, 1, 6, 1); row.Children.Add(shown); }
             row.Children.Add(Ui.Label($"{TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot)}: {(worn is null ? "—" : def?.Name ?? worn)}{(def is not null && Traits(def) is { Length: > 0 } t ? $" ({t})" : "")} "));
             if (worn is not null) row.Children.Add(Ui.Button("снять", () => Send("unequip", worn)));
             hud.Children.Add(row);
@@ -1179,6 +1186,7 @@ public sealed class PlayPanel : ContentControl
                 if (action is null || session.PlaySessionId is not { } sid) return;
                 try { session.Sessions.Input(sid, new PlayerInput { Type = action, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }
             });
+            if (def is not null) WithPicture(button, def, 34);
             button.IsEnabled = action is not null; bag.Children.Add(button);
         }
         hud.Children.Add(bag);

@@ -16,6 +16,12 @@ static class RigChecks
         Wearing(rig, check);
         Cached(rig, check);
         HandsAtRest(rig, check);
+        var sword = new ItemDefinition { Id = "s", Name = "Меч", Kind = "weapon", Price = 1, VisualModuleId = "weapons_2" }; var none = NpcDialogueSocialChecks.BaseWorld() with { Assets = [new() { Id = "icon", Uri = "assets/icon.png", Sha256 = new string('0', 64), MediaType = "image/png" }] };
+        var seen = ItemPicture.Of(none, rig, sword); var potion = sword with { VisualModuleId = null };
+        check(seen is { Icon: null, Slanted: true } && seen.RigFile == rig.AtlasFile("weapons") && seen.Cell!.SequenceEqual(rig.Modules["weapons_2"].Rect) && ItemPicture.Of(none, rig, sword with { VisualModuleId = "weapons_6" }) is { Slanted: false },
+            "item picture: a sword is shown as the one the character holds, laid across; a shield upright");
+        check(ItemPicture.Of(none, rig, sword with { IconAssetId = "icon" })?.Icon?.Id == "icon" && ItemPicture.Of(none, rig, potion) is null && ItemPicture.Of(none, rig, sword with { VisualModuleId = "gone" }) is null,
+            "item picture: an icon chosen by the author comes first; without any picture there is none");
         check(ChibiRig.LookOf("look:knight") == "knight" && ChibiRig.LookOf("chibi-adult") is null && ChibiRig.LookOf(null) is null, "rig: motion set names a look");
 
         // Parity: same modules in the same order at the same place as Composer's own evaluation.

@@ -27,7 +27,7 @@ static class TacticsChecks
             Op("character.upsert") with { Character = Person("archer", "hostile", 12, "bow") },
             Op("character.upsert") with { Character = Person("hero", "player", 0) }, Op("character.upsert") with { Character = Person("fighter", "hostile", 12, "sword") }, Op("character.upsert") with { Character = Person("brute", "hostile", 12) },
             Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["sword"] } },
-            Op("object.place") with { Placement = Place("spawn", "spawn", 10, 30, null) }, Op("object.place") with { Placement = Place("one", "npc", 50, 30, "fighter") },
+            Op("object.place") with { Placement = Place("spawn", "spawn", 10, 30, null) }, Op("character.upsert") with { Character = Person("calm", "hostile", 0, "sword") }, Op("object.place") with { Placement = Place("calm", "npc", 15, 30, "calm") }, Op("object.place") with { Placement = Place("one", "npc", 50, 30, "fighter") },
             .. Enumerable.Range(0, 3).Select(i => Op("object.place") with { Placement = Place("three-" + i, "npc", 120, 29 + i, "fighter") }), Op("object.place") with { Placement = Place("brute", "npc", 200, 30, "brute") }, Op("object.place") with { Placement = Place("archer", "npc", 252, 30, "archer") },
             Op("object.place") with { Placement = Place("wall", "object", 248, 30, null) with { Overrides = new() { Physics = new() { Shape = "box", Solid = true, Width = .6, Depth = 3, Radius = 1 } } } }] });
         check(made.Result.Accepted, "tactics: fighters are saved"); project = repository.Open(project.Id).Project;
@@ -99,6 +99,15 @@ static class TacticsChecks
         var cover = World(244); var shotFrom = 0.0; var shotAt = 0; for (var i = 0; i < 900 && shotFrom == 0; i++) { cover.StepPart(); var s = cover.State(); if (s.Effects.Any(e => e.Kind == "arrow")) { shotFrom = Far(s.Actors.Single(a => a.Id == "archer"), s.Actors[0]); shotAt = i; } }
         for (var i = 0; i < 120; i++) cover.StepPart();
         check(shotFrom > 6.5 && cover.State().Actors[0].Hp < 5000, $"tactics: an archer finds a place to shoot past a wall, {shotFrom:0.0} m away, after {shotAt * GameWorld.PartSeconds:0.0} s, and hits");
+
+        // One who only answered a blow is done when it has won: the hero comes back near it and is left alone; struck again, it answers again.
+        var lost = World(13.4).State(); lost.Actors[0] = lost.Actors[0] with { Hp = 4 }; var beaten = GameWorld.Restore(project, lost with { CombatMode = true }, 0);
+        void Hit() => beaten.Input(new() { Type = "strike", AttackId = "slash", X = beaten.State().Actors.Single(a => a.Id == "calm").X, Z = beaten.State().Actors.Single(a => a.Id == "calm").Z });
+        Hit(); var fell = false; for (var i = 0; i < 1200 && !fell; i++) { beaten.StepPart(); fell = beaten.State().Actors[0].Action == "dead" || beaten.State().Actors[0].Hp > 100; }
+        for (var i = 0; i < 1500; i++) beaten.StepPart(); var after = beaten.State(); var quiet = after.Actors.Single(a => a.Id == "calm");
+        check(fell && after.Actors[0].Action != "dead" && after.Actors[0].Hp == after.Actors[0].MaxHp && Far(quiet, after.Actors[0]) < 12 && Math.Abs(quiet.X - quiet.HomeX) < .5, $"tactics: after its win a fighter goes home and leaves the hero alone ({Far(quiet, after.Actors[0]):0.0} m away)");
+        beaten.Input(new() { Type = "moveTo", X = 13.4, Z = 30 }); for (var i = 0; i < 200; i++) beaten.StepPart(); if (!beaten.CombatMode) beaten.Input(new() { Type = "toggleCombat" }); Hit(); for (var i = 0; i < 300; i++) beaten.StepPart();
+        check(beaten.State().Actors[0].Hp < 5000, "tactics: struck again, it answers again");
 
         // Bare hands go straight for their enemy, as before.
         var brute = World(197); var gone = 0; var met = false;

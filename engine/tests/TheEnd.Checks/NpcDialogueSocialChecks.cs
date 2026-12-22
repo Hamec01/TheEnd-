@@ -37,7 +37,7 @@ internal static class NpcDialogueSocialChecks
         Overrides = defId is null ? null : new PlacementOverrides { Links = new LinkComponent { DefinitionId = defId } }
     };
 
-    private static ProjectDocument BaseWorld() => new()
+    internal static ProjectDocument BaseWorld() => new()
     {
         SchemaVersion = 1,
         Id = "p3-checks-world",

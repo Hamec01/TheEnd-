@@ -18,6 +18,15 @@ public sealed partial class NativeViewport
     private readonly Dictionary<string, Texture2D> rigTextures = [];
     private readonly HashSet<string> rigTexturesLoading = [];
 
+    /// <summary>Pictures of the game's items, for its windows.</summary>
+    public ItemPictures ItemPictures => itemPictures ??= new(item =>
+    {
+        if (play is not { } attachment || ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture) return null;
+        var file = picture.Icon is { } icon ? attachment.Sessions.VisualFile(icon) : attachment.Sessions.RigFile(attachment.Package, picture.RigFile!);
+        return file is null ? null : (file, picture);
+    });
+    private ItemPictures? itemPictures;
+
     private ChibiRig? RigFor(PlayAttachment attachment)
     {
         if (rigPackageId != attachment.Package.Id)

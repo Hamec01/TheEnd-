@@ -642,6 +642,8 @@ public sealed partial class GameWorld
     }
     private void PlayerDefeated()
     {
+        // The quarrel is over with the win: who only answered a blow goes home and does not come after the hero again.
+        foreach (var foe in actors) if (foe.LastAttackerId == PlayerId && foe.Alive) foe.LastAttackerId = null;
         var player = Player;
         QuestsOnHeroDefeat();
         if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }

@@ -16,14 +16,15 @@ public sealed class ConversationOverlay
     private readonly FrameworkElement target;
     private readonly Action<PlayerInput> send;
     private readonly Action returnFocus;
+    private readonly ItemPictures pictures;
     private GameWorldState? last;
     private ProjectDocument? lastProject;
     /// <summary>The same words and answers as before: nothing to rebuild, and the buttons under the mouse stay put.</summary>
     private string signature = "";
 
-    public ConversationOverlay(FrameworkElement target, Action<PlayerInput> send, Action returnFocus)
+    public ConversationOverlay(FrameworkElement target, Action<PlayerInput> send, Action returnFocus, ItemPictures pictures)
     {
-        this.target = target; this.send = send; this.returnFocus = returnFocus;
+        this.target = target; this.send = send; this.returnFocus = returnFocus; this.pictures = pictures;
         popup.PlacementTarget = target;
         popup.Child = new Border
         {
@@ -133,12 +134,17 @@ public sealed class ConversationOverlay
                 : world.Bag.Contains(id) ? ($"Надеть: {item.Name}", true, new PlayerInput { Type = "equip", ItemId = id })
                 : ($"{item.Name} — {item.Price} зол.", world.Gold >= item.Price, new PlayerInput { Type = "buyItem", ItemId = id });
             var button = Ui.Button(text, () => { if (input is not null) send(input); returnFocus(); });
-            // Name on top, what it is below; long names wrap instead of being cut.
-            button.Content = new StackPanel { Width = 187, HorizontalAlignment = HorizontalAlignment.Left, Children =
+            // The thing itself on the left; beside it its name, what it is, and the price or what can be done with it. Long names wrap instead of being cut.
+            var owned = worn.Contains(id) || world.Bag.Contains(id);
+            var words = new StackPanel { Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Children =
             {
-                new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold },
-                new TextBlock { Text = $"{slot} · {traits}", Foreground = Ui.Muted, FontSize = 11 }
+                new TextBlock { Text = item.Name, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold },
+                new TextBlock { Text = traits.Length > 0 ? $"{slot} · {traits}" : slot, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Muted, FontSize = 11 },
+                new TextBlock { Text = worn.Contains(id) ? "✓ надето" : owned ? "Надеть" : $"{item.Price} зол.", FontWeight = FontWeights.SemiBold, Foreground = owned || enabled ? Ui.Accent : Ui.Bad, FontSize = 12 }
             } };
+            var card = new DockPanel { Width = 187, HorizontalAlignment = HorizontalAlignment.Left };
+            var picture = pictures.Of(item, 60, faint: !owned && !enabled); DockPanel.SetDock(picture, Dock.Left); card.Children.Add(picture); card.Children.Add(words);
+            button.Content = card;
             button.IsEnabled = enabled; button.Width = 205; button.Padding = new Thickness(8, 4, 8, 4); button.HorizontalContentAlignment = HorizontalAlignment.Stretch; button.Margin = new Thickness(0, 0, 6, 6); button.VerticalContentAlignment = VerticalAlignment.Top;
             System.Windows.Automation.AutomationProperties.SetName(button, text);
             list.Children.Add(button);
