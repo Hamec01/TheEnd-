@@ -15,6 +15,7 @@ static class RigChecks
         check(rig.FilesFor(["knight"], []).Contains(rig.Looks["knight"].Sheet) && rig.FilesFor(["knight"], ["axes_fantasy_0"]).Any(f => f.EndsWith("axes_fantasy.png", StringComparison.Ordinal)), "rig: a package takes the look's files and the items' atlases");
         Wearing(rig, check);
         Cached(rig, check);
+        HandsAtRest(rig, check);
         check(ChibiRig.LookOf("look:knight") == "knight" && ChibiRig.LookOf("chibi-adult") is null && ChibiRig.LookOf(null) is null, "rig: motion set names a look");
 
         // Parity: same modules in the same order at the same place as Composer's own evaluation.
@@ -131,6 +132,19 @@ static class RigChecks
         var armed = RigWear.Overrides(rig, dressed, bare, player: true, new("item_axe", "item_shield", "item_mail", "item_helm", Armed: true))!;
         check(peace["token_main"] is null && peace["token_off"] is null && peace["token_headgear"] == helmet.Id && peace["token_torso"] == torso[0], "rig: at peace the hands are empty, armour and helmet stay on");
         check(armed[axe.Slot] == axe.Id && armed["token_off"] == shield.Id && armed["token_headgear"] == helmet.Id, "rig: in combat the weapon and the shield are in the hands");
+    }
+
+    /// <summary>The hands stay at the ends of the sleeves, one on each side, and swing against each other on the walk.</summary>
+    static void HandsAtRest(ChibiRig rig, Action<bool, string> check)
+    {
+        RigClip idle = rig.Clip("adult", "idle")!, walk = rig.Clip("adult", "walk")!;
+        var still = Enumerable.Range(0, idle.Frames.Count).Select(f => (Main: RigHands.At(idle, f, true), Off: RigHands.At(idle, f, false))).ToList();
+        check(still.All(h => h.Main.X is > 58 and < 66 && h.Off.X is > -66 and < -58 && h.Main.Y is > -36 and < -24 && h.Main.ShoulderY < h.Main.Y - 30), "hands: at rest they hang at the ends of the sleeves, wrists to the shoulders");
+        var step = Enumerable.Range(0, walk.Frames.Count).Select(f => (Main: RigHands.At(walk, f, true), Off: RigHands.At(walk, f, false), Held: RigHands.At(walk, f, true, holds: true))).ToList();
+        double Swing(IEnumerable<double> x) { var all = x.ToList(); return all.Max() - all.Min(); }
+        var jump = Enumerable.Range(0, step.Count).Max(i => Math.Abs(step[i].Main.X - step[(i + 1) % step.Count].Main.X));
+        check(Swing(step.Select(h => h.Main.X)) > 10 && Swing(step.Select((h, f) => h.Main.X + h.Off.X - 2 * walk.Frames[f]["chest"][4])) < 3 && Swing(step.Select(h => h.Held.X)) < Swing(step.Select(h => h.Main.X)) && jump < 4,
+            $"hands: walking swings them against each other without a jump, less with a weapon ({jump:0.0} at most between frames)");
     }
 
     /// <summary>The frame cache gives exactly what assembly gives, and a village of variants measures without errors.</summary>

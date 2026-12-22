@@ -108,7 +108,8 @@ public sealed partial class NativeViewport
             elapsed = TheEnd.Runtime.Gameplay.MeleeView.ClipProgress(blow, actor.Action, actor.ActionTime) * clip.DurationMs * .999;
         // Skill clips are long; compressed to the cast so the gesture lands with the release.
         else if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
-        var quads = loaded.ComposeCached(lookId, overrides, clip, ChibiRig.FrameAt(clip, elapsed), wornKey);
+        var frame = ChibiRig.FrameAt(clip, elapsed);
+        var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
@@ -124,13 +125,18 @@ public sealed partial class NativeViewport
         var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId) : null;
         var hands = HandsOf(look.Skin, glove, position, left);
         if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, (float)pose.Recoil, hands);
+        // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.
+        RigModule? InHand(string? id) => id is not null && loaded.Modules.TryGetValue(id, out var known) && known.Local is not null ? known : null;
+        var inMain = InHand(main); var inOff = inMain?.TwoHanded == true ? null : InHand(off);
         foreach (var quad in quads)
         {
+            if (actor.Action != "dead" && (quad.Module == inMain?.Id || quad.Module == inOff?.Id && inOff!.Category != "shield")) continue;
             if (RigTexture(attachment, quad.Texture) is not { } texture) continue;
             var sprite = ChibiRig.ToSprite(quad, left);
             batch!.Draw(texture, position + Turn(new XPoint((float)sprite.X, (float)sprite.Y) * unit, lean), new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation + lean,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
+        if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded, blow, actor, position, tint, hands, lean);
         if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
         if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil, hands));
         return true;
