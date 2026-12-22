@@ -175,6 +175,26 @@ static class MeleeChecks
             $"melee: a guard raised just before the blade parries it: no harm, the striker is thrown off balance ({Hp(parried, "player")}, {parried.State().Actors.Single(a => a.Id == "bandit").Action})");
         check(Hp(blocked, "player") == 995 && blocked.State().Log.Any(e => e.Kind == "block"), $"melee: a guard held up blocks half a blow from the front ({Hp(blocked, "player")})");
         check(Hp(facedAway, "player") == 990, $"melee: a guard turned away does not stop a blow from behind ({Hp(facedAway, "player")})");
+        // The answer to a blow: read from the same events, at once, and gone in a moment.
+        CombatFeel Felt(GameWorldState end)
+        {
+            var seen = new CombatFeel(); seen.Read(end with { Log = [] }, 10); seen.Read(end, 10); return seen;
+        }
+        ActorState Who(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id);
+        var byParry = Felt(parried.State()); var byBlock = Felt(blocked.State()); var byWound = Felt(facedAway.State());
+        check(parried.State().Log.Single(e => e.Kind == "parry") is { SourceId: "bandit", TargetId: "player" } && byParry.Marks(10).Single(m => m.Kind != "dust").Kind == "parry" && !byParry.Drops(10).Any()
+            && byParry.PoseOf(Who(parried, "player"), 10).Recoil < 0 && Math.Abs(byParry.PoseOf(Who(parried, "bandit") with { ActionTime = 0 }, 10).Lean) > .2,
+            "feel: a parry flashes in the same frame, throws the guard out and rocks the striker, no blood");
+        check(byBlock.Marks(10).Single(m => m.Kind != "dust").Kind == "block" && !byBlock.Drops(10).Any() && byBlock.PoseOf(Who(blocked, "player"), 10) is { Recoil: > .1, Hurt: > 0 and < .5 },
+            "feel: a block knocks the guard back, what came through is a faint flush without blood");
+        var bled = byWound.Drops(10).Count(); var wounded = byWound.PoseOf(Who(facedAway, "player"), 10);
+        check(byWound.Marks(10).Single(m => m.Kind != "dust").Kind == "hit" && bled >= 3 && wounded is { Hurt: 1 } && Math.Abs(wounded.Lean) > .1, $"feel: a wound flushes, bends the body and bleeds at once ({bled} drops)");
+        var shakes = Enumerable.Range(0, 60).Select(i => byWound.ShakeAt(10 + i * .005)).Select(s => Math.Sqrt(s.X * s.X + s.Z * s.Z)).ToList();
+        check(shakes.Max() is > 0 and <= CombatFeel.MaxShake && shakes[^1] == 0, $"feel: the picture shakes no more than {CombatFeel.MaxShake * 100:0} cm and stands still after it");
+        var idle = Who(facedAway, "player") with { Action = "idle" };
+        check(byWound.PoseOf(idle, 11) == new CombatFeel.Pose(0, 0, 0) && !byWound.Marks(11).Any() && byWound.Spots(11.5).Count() == bled && !byWound.Spots(30).Any(), "feel: a second later the body is still, the drops lie on the ground and then fade");
+        var late = new CombatFeel(); late.Read(facedAway.State(), 10); var twice = Felt(facedAway.State()); twice.Read(facedAway.State(), 10);
+        check(!late.Marks(10).Any() && twice.Drops(10).Count() == bled, "feel: old blows are not shown when a game is opened, and no blow is shown twice");
         var tap = World(); tap.Input(new() { Type = "toggleCombat" }); tap.Input(new() { Type = "guard", X = 12, Z = 30 }); tap.Input(new() { Type = "unguard" }); Steps(tap, 7);
         var open = tap.State().Actors[0].Action; Strike(tap, "slash", 11.2, 30); var after = tap.State().Actors[0].Action;
         var held = World(); held.Input(new() { Type = "toggleCombat" }); held.Input(new() { Type = "guard", X = 12, Z = 30 }); Steps(held, 15); held.Input(new() { Type = "unguard" });

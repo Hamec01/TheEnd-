@@ -113,6 +113,7 @@ public sealed partial class NativeViewport
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         if (actor.Action == "dead") tint = XColor.Lerp(tint, new XColor(120, 120, 120), .35f);
+        var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean;
         // Nothing until the head is ready: the stand-in token is better than a headless body.
         var ready = quads.All(q => q.Module != "head" || RigTexture(attachment, q.Texture) is not null);
         if (!ready) return false;
@@ -120,15 +121,16 @@ public sealed partial class NativeViewport
         // A weapon held away from the camera is behind the body: drawn first, the figure covers it. One held towards the camera is drawn after
         // every figure, so a blade crossing an enemy is seen over it.
         var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && WieldedHandZ(actor, blow) < actor.Z);
-        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint);
+        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, (float)pose.Recoil);
         foreach (var quad in quads)
         {
             if (RigTexture(attachment, quad.Texture) is not { } texture) continue;
             var sprite = ChibiRig.ToSprite(quad, left);
-            batch!.Draw(texture, position + new XPoint((float)sprite.X, (float)sprite.Y) * unit, new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation,
+            batch!.Draw(texture, position + Turn(new XPoint((float)sprite.X, (float)sprite.Y) * unit, lean), new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation + lean,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
-        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint));
+        if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
+        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil));
         return true;
     }
 
@@ -142,19 +144,16 @@ public sealed partial class NativeViewport
     /// start of the swing while the blow is prepared, sweeping while it is active, resting at the end while recovering. The swept ground
     /// glows behind it during the active part, so the path of the blow is seen.
     /// </summary>
-    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition? attack, ActorState actor, XPoint feet, XColor tint)
+    private void DrawWielded(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, AttackDefinition? attack, ActorState actor, XPoint feet, XColor tint, float recoil)
     {
         var (fx, fz) = (actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ);
+        // A blow met by the guard knocks it back towards the body; a parry throws it out to meet the blade.
+        if (attack is null) feet -= new XPoint((float)fx, (float)fz) * recoil;
         if (attack is null && weapon.Category == "shield") { DrawShieldForward(attachment, loaded, weapon, feet, fx, fz, tint); return; }
         if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint); return; }
         var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
         var lift = new XPoint(0, -HandHeight);
-        if (actor.Action == "active")
-            for (var i = 0; i < 10; i++)
-            {
-                var trail = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress * i / 10);
-                DrawLine(new XPoint((float)trail.Ax, (float)trail.Az) + lift, new XPoint((float)trail.Bx, (float)trail.Bz) + lift, .06f, new XColor(255, 255, 255) * (.08f + .25f * i / 10));
-            }
+        DrawBladeTrail(actor, attack, fx, fz, progress, lift);
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
         DrawHeld(attachment, loaded, weapon, hand, tip - hand, (tip - hand).Length(), tint);

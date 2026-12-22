@@ -49,7 +49,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); playWorld = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); playWorld = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -101,12 +101,14 @@ public sealed partial class NativeViewport
         catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
         if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
         playWorld = world;
-        ReportEvents(world);
+        ReportEvents(world); feelNow = TheEnd.EditorBridge.FoundationClock.Now; feel.Read(world, feelNow);
         var hero = world.Actors[0];
-        var camera = PlayCamera(width, height, hero); paceHero = (hero.X, hero.Z); PaceEnd(0);
+        var (shakenX, shakenZ) = feel.ShakeAt(feelNow);
+        // Clicks go by the still camera (PlayCamera); only the picture shakes.
+        var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PlayCamera(width, height, hero); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
-        UploadRigBands();
+        UploadRigBands(); PrepareFeel();
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
@@ -127,6 +129,7 @@ public sealed partial class NativeViewport
             DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, false);
         }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
+        DrawSpots();
         // Telegraphs under the actors: the player must see enemy attacks coming.
         foreach (var actor in world.Actors.Where(a => a.Action == "windup")) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
         foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
@@ -168,6 +171,7 @@ public sealed partial class NativeViewport
                 DrawFlame(sprite.Id);
             }
         foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();
+        DrawFeel();
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
@@ -332,11 +336,12 @@ public sealed partial class NativeViewport
         var source = new XRectangle(f.X, f.Y, f.W, f.H);
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
+        var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose);
         // Metres per pixel from the clip's camera: the chibi is 2.22 m in every clip (world law).
         var metresPerPixel = (float)(meta.CameraSize / meta.FrameWidth / TheEnd.Runtime.Library.WorldLaw.ComposerUnitsPerMetre);
         var flip = DrawnLeft(actor);
         var pivot = new XPoint(flip ? f.W - f.PivotX : f.PivotX, f.PivotY);
-        batch!.Draw(sheet.Texture, position, source, tint, 0, pivot, new XPoint(metresPerPixel), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        batch!.Draw(sheet.Texture, position, source, tint, (float)pose.Lean, pivot, new XPoint(metresPerPixel), flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         return true;
     }
 

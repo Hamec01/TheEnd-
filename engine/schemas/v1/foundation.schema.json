@@ -3200,6 +3200,14 @@
         "contactX": {
           "type": "number"
         },
+        "sourceId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 100
+        },
         "contactZ": {
           "type": "number"
         }

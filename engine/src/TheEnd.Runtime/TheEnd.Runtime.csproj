@@ -9,6 +9,7 @@
              Link="asset-packs/nature-brush-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/matter-fire-v1/*.png;../../assets/matter-fire-v1/manifest.json" Link="asset-packs/matter-fire-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/combat-fx-v1/*.png;../../assets/combat-fx-v1/manifest.json" Link="asset-packs/combat-fx-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/mountain-kit-v1/*.png;../../assets/mountain-kit-v1/manifest.json" Link="asset-packs/mountain-kit-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/ledge-kit-v1/*_face_*.png;../../assets/ledge-kit-v1/*_lip_*.png;../../assets/ledge-kit-v1/*_foot_*.png;../../assets/ledge-kit-v1/manifest.json" Link="asset-packs/ledge-kit-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/rain-sprites-v1/*.png" Link="asset-packs/rain-sprites-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

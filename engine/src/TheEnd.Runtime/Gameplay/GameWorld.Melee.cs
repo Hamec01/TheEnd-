@@ -200,11 +200,11 @@ public sealed partial class GameWorld
                 case "parry":
                     // Turned aside: no harm, the blow ends here and its striker is open.
                     target.Parried = true;
-                    log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz }); TrimLog();
+                    log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Stagger(attacker);
                     return;
                 case "block":
-                    log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz }); TrimLog();
+                    log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Damage(attacker, target, attack.Damage * (1 - BlockShare(target)), null, cx, cz); Shove(target, px, pz, push * .3);
                     if (attack.Type == "thrust") return;
                     continue;

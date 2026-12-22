@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "combat-fx-v1",
+  "name": "THE END · Эффекты ближнего боя",
+  "pixelsPerMetre": 96,
+  "layout": "horizontal",
+  "cellPadding": 4,
+  "assets": [
+    {
+      "id": "parry_sparks",
+      "file": "parry_sparks.png",
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "frames": 8,
+      "fps": 30,
+      "pivot": [
+        128,
+        128
+      ],
+      "playback": "once",
+      "sha256": "6e182eded47ca14aa68df2d001eb9e04eb71a92cb18226af298de3e1b7959845"
+    },
+    {
+      "id": "block_sparks",
+      "file": "block_sparks.png",
+      "cellWidth": 192,
+      "cellHeight": 192,
+      "frames": 6,
+      "fps": 30,
+      "pivot": [
+        4,
+        96
+      ],
+      "playback": "once",
+      "sha256": "dea77ce5c5b2e75a98e0f82184bbfa7a942be3b2245e0ea2b833362d159a46de"
+    },
+    {
+      "id": "hit_flash",
+      "file": "hit_flash.png",
+      "cellWidth": 192,
+      "cellHeight": 192,
+      "frames": 5,
+      "fps": 30,
+      "pivot": [
+        96,
+        96
+      ],
+      "playback": "once",
+      "sha256": "b57618f2d025626b13d372c1e241e5915d0afa226cc5988f3890d84c3f09df06"
+    },
+    {
+      "id": "blood_spray",
+      "file": "blood_spray.png",
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "frames": 8,
+      "fps": 24,
+      "pivot": [
+        4,
+        128
+      ],
+      "playback": "once",
+      "sha256": "e645958b491e68a39fb433999795af12eaafee0e3cc65f287f4b21ae791f0387"
+    },
+    {
+      "id": "blood_drops",
+      "file": "blood_drops.png",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        16,
+        16
+      ],
+      "playback": "variants",
+      "sha256": "bdc15bd94756e221f2cce4818726c205eb0b175f34e1acf2b093d69990e0b352"
+    },
+    {
+      "id": "blood_ground",
+      "file": "blood_ground.png",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        64,
+        60
+      ],
+      "playback": "variants",
+      "sha256": "a19b1b47884b082cc38883a68e7a71091a4c9399c894a668d9261a4c6f77a200"
+    },
+    {
+      "id": "stun_stars",
+      "file": "stun_stars.png",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "frames": 8,
+      "fps": 12,
+      "pivot": [
+        64,
+        60
+      ],
+      "playback": "loop",
+      "sha256": "7f6e7bd993967a9dd1200baff9a76fb39613f525b91dd8b8151b432ff9939dbf"
+    },
+    {
+      "id": "step_dust",
+      "file": "step_dust.png",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 20,
+      "pivot": [
+        64,
+        60
+      ],
+      "playback": "once",
+      "sha256": "f529d63f522ab9b3e4a195a6de9e26e219c36c843a4cf0f8a3b73d35ce5e29b5"
+    },
+    {
+      "id": "charge_glint",
+      "file": "charge_glint.png",
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "frames": 6,
+      "fps": 20,
+      "pivot": [
+        48,
+        48
+      ],
+      "playback": "once",
+      "sha256": "ff41bc43c0fc38c3df7e96dab94b771881e2fc777e5b216351cc3cb67f03ef63"
+    },
+    {
+      "id": "heavy_impact",
+      "file": "heavy_impact.png",
+      "cellWidth": 320,
+      "cellHeight": 320,
+      "frames": 8,
+      "fps": 30,
+      "pivot": [
+        160,
+        160
+      ],
+      "playback": "once",
+      "sha256": "57bab1025eaa62087a95aeacaa7160ce816af125b5c892e0bc42b0e6b025b818"
+    },
+    {
+      "id": "guard_break",
+      "file": "guard_break.png",
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "frames": 8,
+      "fps": 30,
+      "pivot": [
+        128,
+        128
+      ],
+      "playback": "once",
+      "sha256": "9ffed21688e75b7126055ca0401d7d5716651bc731bfd5153a53b1a5dc517270"
+    },
+    {
+      "id": "wood_chips",
+      "file": "wood_chips.png",
+      "cellWidth": 192,
+      "cellHeight": 192,
+      "frames": 6,
+      "fps": 24,
+      "pivot": [
+        4,
+        96
+      ],
+      "playback": "once",
+      "sha256": "26ae4d16f6d068487525ee9d676e136200891a46181fee89c5395e84e18bba83"
+    }
+  ]
+}
