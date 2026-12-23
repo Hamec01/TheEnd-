@@ -39,7 +39,7 @@ if (-not $sourcesChanged) {
 if ($RebuildFrontend -or $sourcesChanged) {
     # Only the temporary web "Content" panel needs this build; the native editor does not wait for anything else.
     Push-Location $repo
-    try { & npm run build --workspace '@theend/frontend'; if ($LASTEXITCODE -ne 0) { Fail 'Building Content web panel failed. See console for details.' } }
+    try { & npm.cmd run build --workspace '@theend/frontend'; if ($LASTEXITCODE -ne 0) { Fail 'Building Content web panel failed. See console for details.' } }
     finally { Pop-Location }
 }
 $dotnet = Join-Path $PSScriptRoot '.tools/dotnet/dotnet.exe'
