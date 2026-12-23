@@ -104,7 +104,7 @@ public sealed partial class GameWorld
         }
         var (sin, cos) = Math.SinCos(.5 * actor.Side);
         var tx = Math.Clamp(target.X + (ux * cos - uz * sin) * radius, 0, Width); var tz = Math.Clamp(target.Z + (ux * sin + uz * cos) * radius, 0, Depth);
-        if (!MoveToward(actor, tx, tz, Distance(actor, target) > radius + 2 ? dt : dt * Sidling)) actor.Side = -actor.Side;
+        if (!(Distance(actor, target) > radius + 2 ? GoTo(actor, tx, tz, dt) : MoveToward(actor, tx, tz, dt * Sidling))) actor.Side = -actor.Side;
         Face(actor, target.X, target.Z);
     }
 

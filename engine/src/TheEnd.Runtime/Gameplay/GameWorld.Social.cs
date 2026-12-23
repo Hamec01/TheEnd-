@@ -507,7 +507,7 @@ public sealed partial class GameWorld
                 }
                 else
                 {
-                    MoveToward(actor, actor.HomeX, actor.HomeZ, effectiveDt);
+                    GoTo(actor, actor.HomeX, actor.HomeZ, effectiveDt);
                 }
             }
         }

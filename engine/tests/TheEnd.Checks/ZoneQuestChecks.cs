@@ -54,9 +54,12 @@ static class ZoneQuestChecks
         QuestProgress Q(GameWorld world, string id) => world.State().Quests.Single(q => q.QuestId == id);
         var hero = (GameWorld world) => world.State().Actors[0];
 
-        // Blocked zone: walking straight through the rock stops at its edge.
-        var w = new GameWorld(Project());
-        Go(w, 30, 40, 6);
+        // Blocked zone: nobody walks through the rock, the way goes round it; into the rock itself there is none.
+        var w = new GameWorld(Project()); var closest = double.MaxValue;
+        w.Input(new() { Type = "moveTo", X = 30, Z = 40 });
+        for (var i = 0; i < 240; i++) { w.Step(); closest = Math.Min(closest, Math.Sqrt(Math.Pow(hero(w).X - 20, 2) + Math.Pow(hero(w).Z - 40, 2))); }
+        check(closest >= 3 && Math.Abs(hero(w).X - 30) < .2, $"blocked zone is walked round, never through ({closest:0.0} m from its middle, radius 3; at x {hero(w).X:0.0})");
+        w = new GameWorld(Project()); Go(w, 20, 40, 6);
         check(hero(w).X < 17.2, $"blocked zone stops movement at its border (x {hero(w).X:0.0}, rock edge 17)");
 
         // Locked bridge: refused until the first quest is completed, with the zone's own message.
@@ -1185,8 +1188,13 @@ static class ZoneQuestChecks
 
             // Hero attempts to walk through the river where there is no bridge (Z = 30)
             w.Input(new() { Type = "moveTo", X = 30, Z = 30 });
-            Tick(w, 120);
-            check(w.State().Actors[0].X < 18, "TERRAIN-01: player movement stops before water stroke (cannot cross)");
+            var wet = false; var crossedAt = double.NaN;
+            for (var t = 0; t < 400; t++) { w.Step(); var at = w.State().Actors[0]; wet |= !w.CanStand(at.X, at.Z); if (double.IsNaN(crossedAt) && at.X >= 20) crossedAt = at.Z; }
+            check(!wet && Math.Abs(crossedAt - 15) < 3 && w.State().Actors[0].X > 29, $"TERRAIN-01: the hero never steps into the water and crosses by the bridge (at z {crossedAt:0.0})");
+            var unbridged = new GameWorld(pTerrain with { TerrainStrokes = [.. pTerrain.TerrainStrokes!.Where(s => s.Passability != "walkable")] });
+            unbridged.Input(new() { Type = "moveTo", X = 30, Z = 30 }); Tick(unbridged, 300);
+            check(!unbridged.CanStand(20, 15) && unbridged.State().Actors[0].X < 18, "TERRAIN-01: player movement stops before water stroke (cannot cross without the bridge)");
+            w = new GameWorld(pTerrain);
 
             // TERRAIN-02: Walkable bridge stroke overrides underlying water stroke
             check(!w.IsBlockedTerrain(20, 15), "TERRAIN-02: walkable bridge painted over river is not blocked");

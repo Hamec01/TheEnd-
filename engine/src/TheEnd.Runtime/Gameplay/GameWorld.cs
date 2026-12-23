@@ -50,6 +50,8 @@ public sealed partial class GameWorld
         public AttackDefinition? Attack; public MeleeTrace.Blade Blade; public bool HasBlade;
         /// <summary>How much of its health the hero took: the hero's share of its experience.</summary>
         public double HeroDamage;
+        /// <summary>The way it goes round something, and the tick from which it may look for another.</summary>
+        public Way? Way; public long NextWay;
         public bool Alive => Action != "dead";
     }
     private sealed record Obstacle(string PlacementId, string Shape, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin)
@@ -358,12 +360,12 @@ public sealed partial class GameWorld
         switch (player.Order)
         {
             case "move":
-                if (Distance(player.X, player.Z, player.OrderX, player.OrderZ) < .12 || !MoveToward(player, player.OrderX, player.OrderZ, dt)) player.Order = "none";
+                if (Distance(player.X, player.Z, player.OrderX, player.OrderZ) < .12 || !GoTo(player, player.OrderX, player.OrderZ, dt)) player.Order = "none";
                 break;
             case "attack":
                 if (Find(player.OrderTargetId!) is not { Alive: true } target) { player.Order = "none"; break; }
                 var gathering = (player.Held || IsShot(player.Attack)) && player.Action == "windup" && player.CastSkillId is null;
-                if (!InReach(player, target)) { if (player.Action == "idle" || gathering) MoveToward(player, target.X, target.Z, dt); }
+                if (!InReach(player, target)) { if (player.Action == "idle" || gathering) GoTo(player, target.X, target.Z, dt); }
                 else StartAttack(player, target);
                 if (gathering) Face(player, target.X, target.Z); // A blow kept raised follows its enemy.
                 break;
@@ -374,7 +376,7 @@ public sealed partial class GameWorld
                     : zones.TryGetValue(id, out var zn) ? (zn.X, zn.Z, Math.Max(InteractDistance, zn.Radius ?? 2.5))
                     : (player.X, player.Z, 0);
                 if (Distance(player.X, player.Z, tx, tz) <= reach) { player.Order = "none"; Interact(id); }
-                else if (player.Action == "idle" && !MoveToward(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
+                else if (player.Action == "idle" && !GoTo(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
                 break;
             case "pickup": Pickup(player, dt); break;
         }
@@ -411,7 +413,7 @@ public sealed partial class GameWorld
         if (target is null)
         {
             actor.Engaged = false; actor.LastTargetId = null; actor.BackOff = actor.Wait = 0;
-            if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) MoveToward(actor, actor.HomeX, actor.HomeZ, dt);
+            if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) GoTo(actor, actor.HomeX, actor.HomeZ, dt);
             return;
         }
         // Enemies use their skills too, with the same visible windup the hero can dodge.
@@ -432,7 +434,7 @@ public sealed partial class GameWorld
         if (MaybeBlock(actor, character, target)) return;
         if (fences && Fence(actor, target, dt)) return;
         if (!fences && Shoots(actor) && !InReach(actor, target) && FindShot(actor, target, dt)) return;
-        if (!InReach(actor, target)) { if (actor.Action == "idle") MoveToward(actor, target.X, target.Z, dt); }
+        if (!InReach(actor, target)) { if (actor.Action == "idle") GoTo(actor, target.X, target.Z, dt); }
         else StartAttack(actor, target);
     }
 
@@ -628,7 +630,7 @@ public sealed partial class GameWorld
     }
     private void Revive(Actor actor)
     {
-        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0;
+        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0; actor.Way = null;
     }
     private void PlayerDefeated()
     {
@@ -638,7 +640,7 @@ public sealed partial class GameWorld
         QuestsOnHeroDefeat();
         if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }
         else Event("death", "Вы пали. Возвращение к точке появления; вещи сохранены.");
-        player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.PushX = player.PushZ = 0; player.Order = "none"; player.ArenaRunId = null;
+        player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.PushX = player.PushZ = 0; player.Order = "none"; player.ArenaRunId = null; player.Way = null;
         foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
     }
 
@@ -765,7 +767,8 @@ public sealed partial class GameWorld
     }
 
     // ---------- Geometry ----------
-    private bool MoveToward(Actor actor, double tx, double tz, double dt)
+    /// <summary>A step towards a place. Straight: only that; otherwise it also slides along what is in the way.</summary>
+    private bool MoveToward(Actor actor, double tx, double tz, double dt, bool straight = false)
     {
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
@@ -775,6 +778,7 @@ public sealed partial class GameWorld
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
         if (actor.Id == PlayerId && PushAhead(actor, dx, dz, step)) return true;
+        if (straight) return false;
         // Slide along the obstacle instead of sticking to it.
         if (Math.Abs(dx) > .05 && CanStand(actor, actor.X + Math.Sign(dx) * step, actor.Z)) { actor.X += Math.Sign(dx) * step; actor.Moving = true; return true; }
         if (Math.Abs(dz) > .05 && CanStand(actor, actor.X, actor.Z + Math.Sign(dz) * step)) { actor.Z += Math.Sign(dz) * step; actor.Moving = true; return true; }

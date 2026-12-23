@@ -69,11 +69,11 @@ static class SkillChecks
         for (var i = 0; i < 90; i++) walk.Step();
         var hero2 = walk.State().Actors[0];
         check(hero2.X > 17.5, $"hero walks freely across the roof area above the house base (x {hero2.X:0.0})");
-        walk = new GameWorld(Project(house));
+        walk = new GameWorld(Project(house)); var aside = 0.0; var through = false;
         walk.Input(new() { Type = "moveTo", X = 18, Z = 29.3 });
-        for (var i = 0; i < 90; i++) walk.Step();
+        for (var i = 0; i < 150; i++) { walk.Step(); var at = walk.State().Actors[0]; aside = Math.Max(aside, Math.Abs(at.Z - 29.3)); through |= !walk.CanStand(at.X, at.Z); }
         hero2 = walk.State().Actors[0];
-        check(hero2.X < 12.2, $"house foundation at the image base blocks the hero walking along the ground line (stops at x {hero2.X:0.0}, wall at 12.5)");
+        check(!through && aside > .9 && hero2.X > 17.5 && !walk.CanStand(14, 29.3), $"house foundation at the image base blocks the ground line: the hero goes round it ({aside:0.0} m aside, ends at x {hero2.X:0.0})");
         // Author offset moves the obstacle in the game too: shifted 2 m up, the base line is free and the new spot blocks.
         var shifted = house with { Overrides = new() { Physics = house.Overrides!.Physics! with { OffsetZ = -2 } } };
         walk = new GameWorld(Project(shifted));
@@ -83,9 +83,9 @@ static class SkillChecks
         walk = new GameWorld(Project(shifted));
         walk.Input(new() { Type = "moveTo", X = 10, Z = 27.3 });
         for (var i = 0; i < 30; i++) walk.Step();
-        walk.Input(new() { Type = "moveTo", X = 18, Z = 27.3 });
-        for (var i = 0; i < 90; i++) walk.Step();
-        check(freed > 17.5 && walk.State().Actors[0].X < 12.2, $"collider offset moves the obstacle in Play (old line x {freed:0.0}, new line x {walk.State().Actors[0].X:0.0})");
+        walk.Input(new() { Type = "moveTo", X = 18, Z = 27.3 }); aside = 0; through = false;
+        for (var i = 0; i < 150; i++) { walk.Step(); var at = walk.State().Actors[0]; aside = Math.Max(aside, Math.Abs(at.Z - 27.3)); through |= !walk.CanStand(at.X, at.Z); }
+        check(freed > 17.5 && walk.CanStand(14, 29.3) && !walk.CanStand(14, 27.3) && !through && aside > .9, $"collider offset moves the obstacle in Play (old line free to x {freed:0.0}, on the new line the hero goes {aside:0.0} m round)");
         var saved = world.State();
         check(saved.Actors[0].Cooldowns.Any(c => c.SkillId == "dash"), "cooldowns are part of the saved world");
         var restored = GameWorld.Restore(Project(), saved, 15);

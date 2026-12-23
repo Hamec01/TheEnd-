@@ -167,6 +167,7 @@ public sealed partial class NativeViewport
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0; PaceEnd(3);
+        BeginVeils();
         foreach (var (_, index, isActor) in playDrawables)
             if (isActor && index >= world.Actors.Count) DrawPouch(world.GroundPouches[index - world.Actors.Count], px);
             else if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
@@ -174,7 +175,7 @@ public sealed partial class NativeViewport
             else
             {
                 var sprite = drawList!.Sprites[index]; var (mx, mz) = MovedBy(sprite.Id);
-                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; bending = InWind(sprite, attachment.Project, now, storm); DrawSprites(oneSprite); bending = null;
+                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; bending = InWind(sprite, attachment.Project, now, storm); spriteAlpha = Veil(oneSprite[0], world); DrawSprites(oneSprite); spriteAlpha = 1; bending = null;
                 DrawFlame(sprite.Id);
             }
         foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();

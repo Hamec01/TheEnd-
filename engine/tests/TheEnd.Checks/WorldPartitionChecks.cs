@@ -94,12 +94,13 @@ static class WorldPartitionChecks
         }
 
         // Collisions at a border, from both sides and for things spanning it.
+        // Where the straight walk ends: at the goal, or where something makes the hero stop or turn aside to go round it.
+        double Straight(GameWorld world, int ticks) { var x = Hero(world).X; for (var i = 0; i < ticks && Math.Abs(Hero(world).Z - 30) < .001; i++) { x = Hero(world).X; Run(world, 1); } return Math.Abs(Hero(world).Z - 30) < .001 ? Hero(world).X : x; }
         double Stop(double from, double to, params WorldPlacement[] extra)
         {
             var world = new GameWorld(Project(300, from, extra));
             world.Input(new() { Type = "moveTo", X = to, Z = 30 });
-            Run(world, 120);
-            return Hero(world).X;
+            return Straight(world, 120);
         }
         var edge = 1.5 + GameWorld.ActorRadius;
         check(Math.Abs(Stop(58, 70, Placed("rock", "object", 64, 30, null, Circle(1.5))) - (64 - edge)) < .25, "partition: rock on the border blocks from the left");
@@ -134,7 +135,7 @@ static class WorldPartitionChecks
             EditOperation Op(string type, WorldPlacement placement) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null, Placement = placement };
             var statue = Placed("statue", "object", 60, 30, null, Circle(1.5)) with { AssetId = art.Id };
             Command("editor.batch", Op("object.place", Placed("spawn", "spawn", 50, 30) with { AssetId = art.Id }), Op("object.place", statue));
-            double Reach(ProjectDocument project, double x) { var world = new GameWorld(project); world.Input(new() { Type = "moveTo", X = x, Z = 30 }); Run(world, 180); return Hero(world).X; }
+            double Reach(ProjectDocument project, double x) { var world = new GameWorld(project); world.Input(new() { Type = "moveTo", X = x, Z = 30 }); return Straight(world, 180); }
             check(Reach(repository.Open(created.Id).Project, 80) < 58.5, "partition: object in chunk 0 blocks there");
             var moved = Command("editor.batch", Op("object.transform", statue with { X = 70 }));
             check(WorldChunkKey.At(new(moved.Placements[1].X, 30), moved.Spaces[0].ChunkSize).X == 1 && Reach(moved, 80) is > 67 and < 68.5, "partition: object moved to chunk 1 blocks in its new place only");

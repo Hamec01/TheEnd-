@@ -63,7 +63,7 @@ public sealed partial class GameWorld
         var far = Distance(player.X, player.Z, pouch.X, pouch.Z);
         if (far > PouchReach)
         {
-            if (player.Action != "idle" || MoveToward(player, pouch.X, pouch.Z, dt)) return;
+            if (player.Action != "idle" || GoTo(player, pouch.X, pouch.Z, dt)) return;
             if (far > InteractDistance) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); return; }
         }
         player.Order = "none"; Empty(pouch, player.OrderStack);
