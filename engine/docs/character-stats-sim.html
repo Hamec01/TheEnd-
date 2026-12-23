@@ -49,6 +49,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--ink2)}
 <h2>Свой герой</h2>
 <div class="grid">
 <div class="card">
+<p><label>Раса <select id="race"></select></label></p>
 <div class="ctl"><label for="level">Уровень</label><input type="range" id="level" min="1" max="99"><b></b></div>
 <p id="points"></p><div id="attrs"></div>
 <p><label>Броня <select id="armor"></select></label> <label>Профессия <select id="prof"></select></label></p>
@@ -65,6 +66,12 @@ const A=[['str','Сила'],['con','Телосложение'],['dex','Ловк�
 const DEF={start:10,perLevel:3,hpBase:100,hpLevel:10,hpCon:8,hpPt:5,mpPt:4,staPt:4,strDiv:50,dexDmg:0.25,dexSpd:1,conFree:20,conPen:0.25};
 const RULES=[['start','Очков на старте',0,30,1],['perLevel','Очков за уровень',1,8,1],['hpLevel','HP за уровень',0,30,1],['hpCon','HP за 1 Телосложения',1,20,1],['hpPt','HP за очко в HP',1,20,1],['mpPt','Маны за очко в ману',1,20,1],['staPt','Стамины за очко в стамину',1,20,1],['strDiv','Сила: делитель урона',20,150,5],['dexDmg','Ловкость: −% урона за очко',0,0.6,0.05],['dexSpd','Ловкость: +% скорости за очко',0.2,1.5,0.1],['conPen','Тел. выше 20: −% подвижности',0,0.6,0.05]];
 const RES=[['hp','Очки в HP'],['mp','Очки в ману'],['sta','Очки в стамину']],ALL=[...RES,...A];
+const RACE={
+ human:{n:'Человек',b:{str:5,con:5,dex:5,int:5,wil:5,per:5,luk:5}},
+ dwarf:{n:'Гном',b:{str:7,con:8,dex:3,int:4,wil:6,per:3,luk:4}},
+ high:{n:'Высший эльф',b:{str:4,con:3,dex:5,int:8,wil:6,per:5,luk:4}},
+ wood:{n:'Лесной эльф',b:{str:4,con:3,dex:7,int:5,wil:5,per:7,luk:4}}};
+const MAGES=['human','high','wood'],HUMAN=['human'],PROFRACE={mage:MAGES,shaman:HUMAN};
 const ARMOR={light:{n:'Лёгкая',slow:0,sta:1,cut:.08},medium:{n:'Средняя',slow:.10,sta:1.25,cut:.20},heavy:{n:'Тяжёлая',slow:.25,sta:1.6,cut:.35}};
 const PROF={none:{n:'Без профессии',b:{},comp:0},warrior:{n:'Воин',b:{str:5,con:3},comp:.5},hunter:{n:'Охотник',b:{per:5,dex:3},comp:.25},mage:{n:'Маг',b:{int:5,wil:3},comp:0},shaman:{n:'Шаман',b:{wil:5,per:3},comp:0}};
 const BUILDS=[
@@ -73,8 +80,8 @@ const BUILDS=[
  {n:'Маг',armor:'light',prof:'mage',kind:'staff',w:{int:.5,wil:.25,con:.15,per:.1}},
  {n:'Шаман',armor:'light',prof:'shaman',kind:'drum',w:{wil:.5,per:.2,con:.2,luk:.1}}];
 const WEAPON={melee:{base:10,time:.9,sta:10},bow:{base:14,time:1.1,sta:8},staff:{base:10,time:1.2,sta:5},drum:{base:10,time:1.2,sta:5}};
-const REQS=[['Меч','Предмет',{str:10}],['Лук','Предмет',{str:10,dex:12,per:10}],['Посох','Предмет',{int:15}],['Бубен шамана','Предмет',{wil:20,per:10}],['Тяжёлая броня','Предмет',{str:15,con:10,sta:15}],['Чтение следов','Навык',{per:25}],['Огненный шар','Заклинание',{int:25,wil:10}],['Магия крови','Запретное',{wil:40,int:20}],['Запретный шаманизм','Запретное',{wil:60,per:25}]];
-const INIT={level:10,armor:'light',prof:'none',stats:{hp:0,mp:0,sta:0,str:15,con:10,dex:5,int:5,wil:5,per:5,luk:5},rules:{...DEF}};
+const REQS=[['Меч','Предмет',{str:10}],['Лук','Предмет',{str:10,dex:12,per:10}],['Посох','Предмет',{int:15},MAGES],['Бубен шамана','Предмет',{wil:20,per:10},HUMAN],['Тяжёлая броня','Предмет',{str:15,con:10,sta:15}],['Чтение следов','Навык',{per:25}],['Огненный шар','Заклинание',{int:25,wil:10},MAGES],['Магия крови','Запретное',{wil:40,int:20},HUMAN],['Запретный шаманизм','Запретное',{wil:60,per:25},HUMAN]];
+const INIT={race:'human',level:10,armor:'light',prof:'none',stats:{hp:0,mp:0,sta:0,str:15,con:10,dex:5,int:5,wil:5,per:5,luk:5},rules:{...DEF}};
 let S=structuredClone(INIT);
 const BASE=5,CAP=100,$=id=>document.getElementById(id);
 const R=()=>S.rules,pool=L=>R().start+R().perLevel*(L-1);
@@ -127,19 +134,20 @@ function draw(){
  hero()}
 function hero(){
  RES.forEach(([k])=>$('a-'+k).max=pool(99));
- const L=S.level,spent=A.reduce((t,[k])=>t+S.stats[k]-BASE,0)+RES.reduce((t,[k])=>t+S.stats[k],0),left=pool(L)-spent;
+ const L=S.level,spent=A.reduce((t,[k])=>t+S.stats[k]-RACE[S.race].b[k],0)+RES.reduce((t,[k])=>t+S.stats[k],0),left=pool(L)-spent;
  $('points').innerHTML=left>=0?`Свободных очков: <b>${left}</b> из ${pool(L)}`:`<b class="no">Перерасход ${-left} очков</b> для этого уровня`;
  const kind={mage:'staff',shaman:'drum',hunter:'bow'}[S.prof]||'melee',d=derive(L,S.stats,S.armor,S.prof,kind);
- const rows=[['Здоровье',d.hp],['Мана',d.mp],['Стамина',d.stamina],['Урон за удар',d.hit],['Шанс крита, %',d.crit*100],['Скорость, ×',d.speed],['Урон в секунду',d.dps],['Ударов, чтобы убить врага',d.toKill],['Ударов врага выдержит',d.survive],['Расход стамины за удар',d.staCost],['Восстановление маны в с',d.manaRegen],['Заметит врага за, м',d.sight]];
- $('derived').innerHTML=rows.map(([n,v])=>`<tr><td>${n}</td><td>${num(v)}</td></tr>`).join('');
+ const rows=[['Здоровье',d.hp],['Мана',S.race==='dwarf'?'нет':d.mp],['Стамина',d.stamina],['Урон за удар',d.hit],['Шанс крита, %',d.crit*100],['Скорость, ×',d.speed],['Урон в секунду',d.dps],['Ударов, чтобы убить врага',d.toKill],['Ударов врага выдержит',d.survive],['Расход стамины за удар',d.staCost],['Восстановление маны в с',d.manaRegen],['Заметит врага за, м',d.sight]];
+ $('derived').innerHTML=rows.map(([n,v])=>`<tr><td>${n}</td><td>${typeof v==='string'?v:num(v)}</td></tr>`).join('');
  const bonus=PROF[S.prof].b;
- $('reqs').innerHTML='<tr><th>Что</th><th>Тип</th><th>Требует</th><th>Сейчас</th><th>Минимальный уровень</th></tr>'+REQS.map(([n,type,q])=>{
-  const base=k=>RES.some(a=>a[0]===k)?0:BASE;
+ $('reqs').innerHTML='<tr><th>Что</th><th>Тип</th><th>Требует</th><th>Сейчас</th><th>Минимальный уровень</th></tr>'+REQS.map(([n,type,q,races])=>{
+  const banned=races&&!races.includes(S.race);
+  const base=k=>RES.some(a=>a[0]===k)?0:RACE[S.race].b[k];
   const miss=Object.entries(q).filter(([k,v])=>S.stats[k]+(bonus[k]||0)<v);
   const need=Object.entries(q).reduce((t,[k,v])=>t+Math.max(0,v-base(k)-(bonus[k]||0)),0);
   const min=1+Math.ceil(Math.max(0,need-R().start)/R().perLevel);
   const txt=Object.entries(q).map(([k,v])=>ALL.find(a=>a[0]===k)[1]+' '+v).join(', ');
-  return `<tr><td>${n}</td><td>${type}</td><td>${txt}</td><td class="${miss.length?'no':'yes'}">${miss.length?'✖ не хватает':'✔ можно'}</td><td>${min}</td></tr>`}).join('')}
+  return `<tr><td>${n}</td><td>${type}</td><td>${txt}</td><td class="${banned||miss.length?'no':'yes'}">${banned?'✖ раса не может':miss.length?'✖ не хватает':'✔ можно'}</td><td>${banned?'—':min}</td></tr>`}).join('')}
 function slider(host,id,label,min,max,step,get,set,after){
  const row=document.createElement('div');row.className='ctl';
  row.innerHTML=`<label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"><b></b>`;
@@ -148,9 +156,12 @@ function slider(host,id,label,min,max,step,get,set,after){
 function build(){
  $('rules').innerHTML='';RULES.forEach(([k,n,a,b,st])=>slider($('rules'),'r-'+k,n,a,b,st,()=>S.rules[k],v=>S.rules[k]=v,draw));
  $('attrs').innerHTML='';RES.forEach(([k,n])=>slider($('attrs'),'a-'+k,n,0,pool(99),1,()=>S.stats[k],v=>S.stats[k]=v,hero));
- A.forEach(([k,n])=>slider($('attrs'),'a-'+k,n,BASE,CAP,1,()=>S.stats[k],v=>S.stats[k]=v,hero));
+ A.forEach(([k,n])=>slider($('attrs'),'a-'+k,n,RACE[S.race].b[k],CAP,1,()=>S.stats[k],v=>S.stats[k]=v,hero));
  const lv=$('level');lv.value=S.level;lv.nextElementSibling.textContent=S.level;lv.oninput=()=>{S.level=+lv.value;lv.nextElementSibling.textContent=lv.value;hero()};
- [['armor',ARMOR],['prof',PROF]].forEach(([k,src])=>{const e=$(k);e.innerHTML=Object.entries(src).map(([v,o])=>`<option value="${v}">${o.n}</option>`).join('');e.value=S[k];e.onchange=()=>{S[k]=e.value;hero()}});
+ if(PROFRACE[S.prof]&&!PROFRACE[S.prof].includes(S.race))S.prof='none';
+ const rc=$('race');rc.innerHTML=Object.entries(RACE).map(([v,o])=>`<option value="${v}">${o.n}</option>`).join('');rc.value=S.race;
+ rc.onchange=()=>{const old=RACE[S.race].b,now=RACE[rc.value].b;A.forEach(([k])=>S.stats[k]=Math.min(CAP,now[k]+S.stats[k]-old[k]));S.race=rc.value;build()};
+ [['armor',ARMOR],['prof',Object.fromEntries(Object.entries(PROF).filter(([v])=>!PROFRACE[v]||PROFRACE[v].includes(S.race)))]].forEach(([k,src])=>{const e=$(k);e.innerHTML=Object.entries(src).map(([v,o])=>`<option value="${v}">${o.n}</option>`).join('');e.value=S[k];e.onchange=()=>{S[k]=e.value;hero()}});
  draw()}
 $('charts').innerHTML=[0,1,2,3].map(i=>`<div class="card" id="c${i}"></div>`).join('');
 $('reset').onclick=()=>{S=structuredClone(INIT);build()};
