@@ -30,6 +30,7 @@ public static class GameplayRules
         {
             if (item.Kind == "weapon" && item.Attack is null) Error($"items[{item.Id}].attack", $"Оружию «{item.Name}» нужны параметры удара.");
             if (InventoryRules.LacksRecipe(item)) Error($"items[{item.Id}].composition", $"У «{item.Name}» нет рецепта: укажите, из чего вещь сделана, или отметьте её артефактом.", "item.recipe.missing");
+            foreach (var ammo in item.Attacks.Select(a => a.AmmoItemId).OfType<string>().Distinct()) ItemRef($"items[{item.Id}].attacks", ammo, "material");
             foreach (var part in item.Composition?.Parts ?? [])
             {
                 ItemRef($"items[{item.Id}].composition", part.MaterialId, "material");
@@ -725,7 +726,7 @@ public static class GameplayRules
     {
         var result = new List<string>();
         foreach (var i in p.Items)
-            if (i.LinkedQuestId == id || i.Composition is { } made && made.Parts.Any(part => part.MaterialId == id)) result.Add("предмет " + i.Name);
+            if (i.LinkedQuestId == id || i.Attacks.Any(a => a.AmmoItemId == id) || i.Composition is { } made && made.Parts.Any(part => part.MaterialId == id)) result.Add("предмет " + i.Name);
         foreach (var c in p.Characters)
             if (c.WeaponItemId == id || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id) || c.ArchetypeId == id || c.SettlementId == id || c.DialogueIds.Contains(id)) result.Add("персонаж " + c.Name);
         foreach (var dlg in p.Dialogues)

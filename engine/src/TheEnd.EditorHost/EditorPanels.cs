@@ -1184,10 +1184,10 @@ public sealed class PlayPanel : ContentControl
                 hud.Children.Add(Ui.Label($"    {(done ? "✓" : "○")} {o.Text}{(o.Count > 1 ? $" ({Math.Min(count, o.Count)}/{o.Count})" : "")}{(o.Optional == true ? " · необязательно" : "")}", done));
             }
         }
-        void Send(string type, string? itemId = null)
+        void Send(string type, string? itemId = null, long? quantity = null)
         {
             if (session.PlaySessionId is not { } sid) return;
-            try { session.Sessions.Input(sid, new PlayerInput { Type = type, ItemId = itemId }); } catch (InvalidDataException e) { session.Say(e.Message); }
+            try { session.Sessions.Input(sid, new PlayerInput { Type = type, ItemId = itemId, Quantity = quantity }); } catch (InvalidDataException e) { session.Say(e.Message); }
         }
         void WithPicture(Button button, ItemDefinition item, double size)
         {
@@ -1211,9 +1211,9 @@ public sealed class PlayPanel : ContentControl
             var goods = new StackPanel();
             foreach (var good in seller.ShopItemIds.Select(id => package.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>())
             {
-                var slot = TheEnd.Runtime.Gameplay.EquipmentSlots.Of(good); var traits = Traits(good);
-                var buy = Ui.Button($"{good.Name} — {good.Price} зол.{(slot is null ? "" : " · " + TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot).ToLowerInvariant())}{(traits.Length > 0 ? " · " + traits : "")}", () => Send("buyItem", good.Id));
-                WithPicture(buy, good, 34); buy.IsEnabled = world.Gold >= good.Price; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
+                var slot = TheEnd.Runtime.Gameplay.EquipmentSlots.Of(good); var traits = Traits(good); var many = TheEnd.Runtime.Gameplay.InventoryRules.SoldBy(package, good);
+                var buy = Ui.Button($"{good.Name}{(many > 1 ? $" ×{many}" : "")} — {good.Price * many} зол.{(slot is null ? "" : " · " + TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot).ToLowerInvariant())}{(traits.Length > 0 ? " · " + traits : "")}", () => Send("buyItem", good.Id, many));
+                WithPicture(buy, good, 34); buy.IsEnabled = world.Gold >= good.Price * many; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
             }
             hud.Children.Add(goods);
             hud.Children.Add(Ui.Button("Закрыть лавку", () => Send("closeShop")));

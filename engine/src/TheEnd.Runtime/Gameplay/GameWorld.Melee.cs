@@ -62,6 +62,7 @@ public sealed partial class GameWorld
         var attacks = AttacksOf(player);
         var attack = attacks.FirstOrDefault(a => a.Id == attackId) ?? attacks.FirstOrDefault(a => a.Type == attackId) ?? attacks[0];
         if (player.Order == "attack") player.Order = "none";
+        if (!HasAmmo(player, attack)) return;
         StartStrike(player, attack, x - player.X, z - player.Z);
     }
 

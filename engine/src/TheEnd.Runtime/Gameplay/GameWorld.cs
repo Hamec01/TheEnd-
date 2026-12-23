@@ -284,7 +284,7 @@ public sealed partial class GameWorld
             case "takeAll" when input.TargetId is { } pouch: OrderPickup(pouch, null, null); break;
             case "sellItem" when input.ItemId is { } sell: SellItem(sell); break;
             case "tradeItem" when input.ItemId is { } trade: TradeItem(trade); break;
-            case "buyItem" when input.ItemId is { } buy: Buy(buy); break;
+            case "buyItem" when input.ItemId is { } buy: Buy(buy, input.Quantity ?? 1); break;
             case "closeShop": ShopNpcId = null; break;
             case "acceptQuest": AcceptQuest(input.QuestId); break;
             case "declineQuest": DeclineQuest(input.QuestId); break;
@@ -444,6 +444,7 @@ public sealed partial class GameWorld
     private void StartAttack(Actor actor, Actor target)
     {
         if (actor.Action != "idle") return;
+        if (!HasAmmo(actor, AttacksOf(actor)[0])) { actor.Order = "none"; return; }
         StartStrike(actor, AttacksOf(actor)[0], target.X - actor.X, target.Z - actor.Z);
         actor.Held = actor.Id == PlayerId ? actor.Pressed : GoesHeavy(actor, target); actor.EngagedFor = 0;
     }
@@ -750,14 +751,15 @@ public sealed partial class GameWorld
         ShopNpcId = trader.Id; activeDialogue = null;
         Event("dialogue", $"{character.Name}: Посмотри мои товары.");
     }
-    private void Buy(string id)
+    /// <summary>One thing, or so many of it at once; all of them or none.</summary>
+    private void Buy(string id, long quantity)
     {
         if (ShopNpcId is not { } npc || Find(npc) is not { Alive: true } trader) { ShopNpcId = null; Event("error", "Лавка закрыта."); return; }
         if (!characters[trader.CharacterId].ShopItemIds.Contains(id) || !items.TryGetValue(id, out var item)) { Event("error", "Такого товара здесь нет."); return; }
-        if (Gold < item.Price) { Event("error", $"Не хватает золота: {item.Name} стоит {item.Price}, у вас {Gold}."); return; }
-        var bought = Make(item);
-        if (Fits(bought) == 0) { Event("error", $"Не купить «{item.Name}»: {WhyNot(bought)}."); return; }
-        Gold -= item.Price; TakeIn(bought, $"Куплено за {item.Price} золота");
+        var bought = Make(item, Math.Clamp(quantity, 1, 1000)); var price = item.Price * bought.Quantity;
+        if (Gold < price) { Event("error", $"Не хватает золота: {Told(bought)} стоит {price}, у вас {Gold}."); return; }
+        if (Fits(bought) < bought.Quantity) { Event("error", $"Не купить «{item.Name}»: {WhyNot(bought)}."); return; }
+        Gold -= price; TakeIn(bought, $"Куплено за {price} золота");
     }
     /// <summary>The shop stays open while the hero stands by the trader.</summary>
     private void KeepShop()

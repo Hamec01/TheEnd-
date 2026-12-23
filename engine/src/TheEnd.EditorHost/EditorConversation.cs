@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Gameplay;
 
 namespace TheEnd.EditorHost;
 
@@ -59,7 +60,7 @@ public sealed class ConversationOverlay
         if (sig == signature && (sig == "" || popup.IsOpen)) return;
         signature = sig;
         if (sig == "") { popup.IsOpen = false; return; }
-        if (shop is not null) BuildShop(world, shop.Value.Seller, shop.Value.Goods); else Build(dialogue, interaction, offers);
+        if (shop is not null) BuildShop(world, project, shop.Value.Seller, shop.Value.Goods); else Build(dialogue, interaction, offers);
         Place();
     }
 
@@ -118,7 +119,7 @@ public sealed class ConversationOverlay
         var worn = string.Join(",", new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId });
         return (seller.Name, goods, $"{shopId}|{world.Gold}|{string.Join(",", world.Bag)}|{worn}");
     }
-    private void BuildShop(GameWorldState world, string seller, List<ItemDefinition> goods)
+    private void BuildShop(GameWorldState world, ProjectDocument project, string seller, List<ItemDefinition> goods)
     {
         body.Children.Clear();
         Title($"⚒ Лавка: {seller}");
@@ -127,20 +128,20 @@ public sealed class ConversationOverlay
         var list = new WrapPanel();
         foreach (var item in goods)
         {
-            var id = item.Id;
-            var slot = item.Slot switch { "offHand" => "левая рука", "head" => "голова", "body" => "тело", _ => item.TwoHanded == true ? "обе руки" : "правая рука" };
+            // What is not worn is bought again and again; arrows by the bundle.
+            var id = item.Id; var goesOn = EquipmentSlots.Of(item) is not null; var many = InventoryRules.SoldBy(project, item); var cost = item.Price * many; var have = world.Bag.Count(b => b == id); var owned = goesOn && (worn.Contains(id) || have > 0);
+            var slot = !goesOn ? have > 0 ? $"в сумке: {have}" : many > 1 ? $"связка: {many} шт." : "в сумку" : item.Slot switch { "offHand" => "левая рука", "head" => "голова", "body" => "тело", _ => item.TwoHanded == true ? "обе руки" : "правая рука" };
             var traits = item.Attacks.Count > 0 ? "урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } at ? $"урон {at.Damage:0.#}" : item.Armor is > 0 ? $"броня {item.Armor:0.#}" : "";
             var (text, enabled, input) = worn.Contains(id) ? ($"✓ {item.Name} — надето", false, (PlayerInput?)null)
-                : world.Bag.Contains(id) ? ($"Надеть: {item.Name}", true, new PlayerInput { Type = "equip", ItemId = id })
-                : ($"{item.Name} — {item.Price} зол.", world.Gold >= item.Price, new PlayerInput { Type = "buyItem", ItemId = id });
+                : owned ? ($"Надеть: {item.Name}", true, new PlayerInput { Type = "equip", ItemId = id })
+                : ($"{item.Name}{(many > 1 ? $" ×{many}" : "")} — {cost} зол.", world.Gold >= cost, new PlayerInput { Type = "buyItem", ItemId = id, Quantity = many });
             var button = Ui.Button(text, () => { if (input is not null) send(input); returnFocus(); });
             // The thing itself on the left; beside it its name, what it is, and the price or what can be done with it. Long names wrap instead of being cut.
-            var owned = worn.Contains(id) || world.Bag.Contains(id);
             var words = new StackPanel { Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Children =
             {
-                new TextBlock { Text = item.Name, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold },
+                new TextBlock { Text = many > 1 ? $"{item.Name} ×{many}" : item.Name, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold },
                 new TextBlock { Text = traits.Length > 0 ? $"{slot} · {traits}" : slot, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Muted, FontSize = 11 },
-                new TextBlock { Text = worn.Contains(id) ? "✓ надето" : owned ? "Надеть" : $"{item.Price} зол.", FontWeight = FontWeights.SemiBold, Foreground = owned || enabled ? Ui.Accent : Ui.Bad, FontSize = 12 }
+                new TextBlock { Text = worn.Contains(id) ? "✓ надето" : owned ? "Надеть" : $"{cost} зол.", FontWeight = FontWeights.SemiBold, Foreground = owned || enabled ? Ui.Accent : Ui.Bad, FontSize = 12 }
             } };
             var card = new DockPanel { Width = 187, HorizontalAlignment = HorizontalAlignment.Left };
             var picture = pictures.Of(item, 60, faint: !owned && !enabled); DockPanel.SetDock(picture, Dock.Left); card.Children.Add(picture); card.Children.Add(words);

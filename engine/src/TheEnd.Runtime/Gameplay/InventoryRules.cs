@@ -71,5 +71,8 @@ public sealed record InventoryRules
 
     // ---------- Recipes ----------
     /// <summary>No recipe, no thing in the game. Materials are what recipes are made of; an artifact is not made by anyone.</summary>
+    /// <summary>How many of the thing a trader sells at once: arrows go by the bundle.</summary>
+    public const int Bundle = 20;
+    public static int SoldBy(ProjectDocument project, ItemDefinition item) => project.Items.Any(i => i.Attacks.Any(a => a.AmmoItemId == item.Id)) ? Bundle : 1;
     public static bool LacksRecipe(ItemDefinition item) => item.Kind != "material" && item.Artifact != true && item.Composition is not { Parts.Count: > 0 };
 }

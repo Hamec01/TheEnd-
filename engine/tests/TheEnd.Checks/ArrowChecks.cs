@@ -48,6 +48,19 @@ static class ArrowChecks
         var hold = Ready(); hold.Input(new() { Type = "attack", TargetId = "d1", Held = true }); for (var i = 0; i < 60; i++) hold.StepPart(); var full = Who(hold, "player"); hold.Input(new() { Type = "release" });
         Until(hold, Flying); var fast = hold.State().Effects.Single(); Until(hold, s => s.Log.Any(e => e.Kind == "hit"));
         check(full.Heavy == true && fast.Speed > 20 && Same(Who(hold, "d1").Hp, 1000 - 20 * might), "bow: kept down, the string is drawn full: a faster arrow, twice the harm");
+        // A bow that shoots things out of the bag: one an arrow, none without them; the trader sells them by the bundle.
+        ItemDefinition arrowItem = new() { Id = "arrows", Name = "Стрелы", Kind = "material", Price = 1, MassGrams = 40 };
+        var counted = project with { Items = [.. project.Items.Select(i => i.Id == "bow" ? i with { Attacks = [shot with { AmmoItemId = "arrows" }] } : i), arrowItem],
+            Characters = [.. project.Characters.Select(c => c.Id == "archer" ? c with { Role = "neutral", AggroRadius = 0, ShopItemIds = ["arrows"] } : c)], Gameplay = project.Gameplay! with { StartingGold = 45 },
+            Placements = [.. project.Placements.Select(p => p.Id == "a1" ? p with { X = 10, Z = 31.5 } : p)] };
+        var quiver = new GameWorld(counted); quiver.Input(new() { Type = "toggleCombat" }); quiver.Input(new() { Type = "attack", TargetId = "d1" }); for (var i = 0; i < 90; i++) quiver.StepPart();
+        check(Who(quiver, "d1").Hp == 1000 && quiver.State().Effects.Count == 0 && quiver.State().Log.Count(e => e.Text.Contains("Нечем стрелять")) == 1, "bow: without arrows it does not shoot and says so once");
+        quiver.Input(new() { Type = "interact", TargetId = "a1" }); quiver.Step(); quiver.Step();
+        for (var i = 0; i < 3; i++) quiver.Input(new() { Type = "buyItem", ItemId = "arrows", Quantity = InventoryRules.SoldBy(counted, arrowItem) });
+        check(quiver.ShopNpcId == "a1" && quiver.Bag.Count(id => id == "arrows") == 40 && quiver.Gold == 5, "bow: arrows are bought by twenty, a third bundle is not to be had for 5 gold");
+        quiver.Input(new() { Type = "attack", TargetId = "d1" }); for (var i = 0; i < 10; i++) quiver.StepPart(); var drawn = quiver.Bag.Count(id => id == "arrows"); Until(quiver, Flying);
+        check(drawn == 40 && quiver.Bag.Count(id => id == "arrows") == 39, $"bow: the arrow leaves the bag when the string is let go ({drawn}, then {quiver.Bag.Count(id => id == "arrows")}; {quiver.State().Effects.Count} in the air)");
+        check(GameplayRules.Diagnose(counted with { Items = [.. counted.Items.Where(i => i.Id != "arrows")] }).Errors.Any(e => e.Path == "items[bow].attacks"), "bow: arrows that do not exist are reported");
         // The arrow stays in whom it hit, turns and falls with the body, and goes some time after the fight; blood goes with healing.
         var struck = click.State(); var seen = new CombatFeel(); seen.Read(struck with { Log = [] }, 10); seen.Read(struck, 10); var dummy = struck.Actors.Single(a => a.Id == "d1");
         var inside = seen.Body.Arrows("d1", 10).Single(); var torn = seen.Body.Wounds("d1", false).Single();

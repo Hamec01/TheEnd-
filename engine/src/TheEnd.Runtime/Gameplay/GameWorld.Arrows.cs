@@ -24,9 +24,17 @@ public sealed partial class GameWorld
     private bool InReach(Actor actor, Actor target) => Distance(actor, target) <= Reach(actor) + ActorRadius * .5
         && (!Shoots(actor) || ClearLine(actor.X, actor.Z, target.X, target.Z));
 
-    /// <summary>The string is let go.</summary>
+    /// <summary>Whether the hero has what the weapon shoots. Others always do: nobody counts the arrows of an NPC.</summary>
+    private bool HasAmmo(Actor actor, AttackDefinition attack)
+    {
+        if (actor.Id != PlayerId || attack.AmmoItemId is not { } ammo || bag.Any(s => s.ItemId == ammo)) return true;
+        Event("error", $"Нечем стрелять: нужны «{ItemOf(ammo)?.Name ?? ammo}»."); return false;
+    }
+    /// <summary>The string is let go. The arrow leaves the bag only now: a shot broken off keeps it.</summary>
     private void Loose(Actor archer, AttackDefinition attack)
     {
+        if (!HasAmmo(archer, attack)) { archer.Action = "idle"; archer.ActionTime = 0; archer.Attack = null; archer.Order = "none"; return; }
+        if (archer.Id == PlayerId && attack.AmmoItemId is { } ammo) RemoveItem(ammo);
         effects.Add(new()
         {
             Id = "fx-" + (++serial), OwnerId = archer.Id, SkillId = attack.Id, Kind = "arrow", X = archer.X, Z = archer.Z, DirX = archer.AttackFacingX, DirZ = archer.AttackFacingZ,
