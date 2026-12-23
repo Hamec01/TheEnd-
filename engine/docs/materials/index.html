@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+THE END: один файл для агентов.
+Художнику: раздел <template id="task-art"> ниже и список картинок в <script type="text/plain" id="pictures">.
+Программисту: раздел <template id="task-code"> ниже и данные в <script type="application/json" id="data">.
+-->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -51,11 +56,966 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <div class="row" id="tabs"></div>
 </header>
 <main id="main"></main>
+<template id="task-art">
+<h2 id="t-art">Художнику: какие картинки нужны</h2>
+<p>Список — в этом же файле, блок <code>&lt;script type="text/plain" id="pictures"&gt;</code> (на странице — вкладка «Картинки»). Одна строка — одна картинка:</p>
+<pre>[ ] | имя файла | длинная сторона | чей материал | сумка или мир | что нарисовать</pre>
+<ol>
+<li>Брать строки с пустой галочкой <code>[ ]</code> по порядку разделов. Сначала раздел 1.</li>
+<li>PNG с прозрачным фоном. Свет сверху слева. Одна вещь — один файл, поле вокруг 4 точки, низ вещи на нижнем краю рамки. Без тени на земле и без куска земли. Светящееся — без ореола.</li>
+<li>Значки для сумки — в стиле уже готовых слитков из <code>engine/assets/matter-fire-v1</code>, картинки для мира — в стиле <code>nature-brush-v2</code> и <code>fantasy-village-v1</code>.</li>
+<li>Класть в <code>engine/assets/materials-v1/имя.png</code>, рядом вести <code>manifest.json</code> того же вида, что у <code>matter-fire-v1</code>.</li>
+<li>Отметить готовое: в этом файле заменить <code>[ ]</code> на <code>[x]</code> и дописать в конец строки <code>| engine/assets/materials-v1/имя.png</code>. Больше в файле ничего не менять.</li>
+</ol>
+</template>
+<template id="task-code">
+<h2 id="t-code">Программисту: что сделать в игре</h2>
+<p>Ветка <code>engine/editor-4gq4le</code>, код в <code>engine/</code>. Данные — в этом же файле, блок <code>&lt;script type="application/json" id="data"&gt;</code>: <code>basic</code> — рецепты всех вещей игры (id как в проекте мира), <code>stock</code> — всё, что может лежать в мешочке на пути к этим вещам, <code>materials</code> — полный справочник на будущее.</p>
+<h3>Правила (решено автором)</h3>
+<ul>
+<li>У каждой вещи есть рецепт. Без рецепта вещь в игру не попадает, кроме артефактов.</li>
+<li>Вещь всегда хранит, из чего сделана. В игре это не пишется; видно только в кузнечном разделе, когда играешь за кузнеца.</li>
+<li>У героя есть предел веса, его дают Сила и Телосложение. Перегруз: взять можно, но герой идёт медленнее и не может пользоваться быстрым перемещением (когда оно появится). Позже вещи можно будет переложить на коня или осла.</li>
+<li>В сумке есть места под предметы.</li>
+<li>Материалы в мире лежат мешочком. Наводишь мышь — окно с картинкой и описанием; можно взять или оставить. Оставленное исчезает через время или когда герой явно отошёл. Важное не исчезает.</li>
+</ul>
+<h3>Задания (числа — предложения, держать настраиваемыми)</h3>
+<ol>
+<li><b>Материалы.</b> Завести всё из <code>stock</code> как вещи: название, описание (<code>desc</code>), вес за штуку (<code>kg</code>), значок (<code>icon</code> — имя в списке картинок; пока галочки нет, ставить заглушку).</li>
+<li><b>Состав и вес вещей.</b> Дать каждой вещи из <code>basic</code> её части: <code>stock</code> и количество. Вес вещи — сумма <code>kg</code> частей.</li>
+<li><b>Без рецепта нельзя.</b> Редактор и проверки проекта не принимают вещь без состава, кроме помеченной как артефакт.</li>
+<li><b>Вес героя.</b> Предел, кг = 20 + Сила + Телосложение. Считается и сумка, и надетое. Выше предела скорость −30% и нет быстрого перемещения. Больше 130% предела взять нельзя: из стопки берётся столько, сколько влезает. В сумке видно «занято / можно».</li>
+<li><b>Сумка.</b> 24 места, надетое мест не занимает. Материалы по 20 в место, зелья по 10, оружие и броня по одному.</li>
+<li><b>Мешочек.</b> Появляется, когда герой выбросил вещь, когда добыча не влезла и когда что-то выпало из врага. Всё ближе 1 м друг к другу — в одном мешочке. По наведению окно: картинка, название, описание, количество, вес; кнопки «Взять», «Оставить», «Взять всё». Перед «Взять» герой подходит. Пустой мешочек исчезает. В редакторе должна быть возможность положить мешочек с выбранным содержимым на карту.</li>
+<li><b>Исчезновение.</b> Через 5 минут; если герой дальше 60 м — через 30 секунд. Не исчезает мешочек с квестовой вещью, вещью редкости IV и выше, именной вещью или артефактом.</li>
+<li><b>Картинки.</b> Всё, что в списке картинок отмечено <code>[x]</code>, подключить в библиотеку редактора.</li>
+</ol>
+<p><b>Пока не делать:</b> кузницу и ремёсла, добычу жил и деревьев, коня и осла.</p>
+<p><b>Готово, если:</b> герой с Силой 5 и Телосложением 5 на 31-м килограмме идёт на 30% медленнее, а 40-й взять не может; выброшенный меч лежит в мешочке и через 5 минут пропадает; мешочек с квестовой вещью не пропадает; состав меча нигде в сумке не виден, но сохраняется после загрузки; все проверки движка проходят.</p>
+<h3>Что лежит в stock</h3>
+</template>
+
 <div id="dlg"><div id="side"></div></div>
-<script src="catalog.js"></script>
-<script src="sprites-done.js"></script>
+<script type="application/json" id="data">
+{
+"basic": [
+{"id":"w_training_sword","name":"Учебный меч","price":1,"parts":[{"part":"клинок без заточки","m":"iron","what":"железный слиток","icon":"ingot_iron","n":1,"kg":0.5,"stock":"ingot_iron"},{"part":"гарда и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"рукоять","m":"oak","what":"дубовый брус","icon":"icon_billet","n":1,"kg":0.15,"via":"billet","stock":"billet_oak"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":5,"img":"engine/docs/materials/art/w_training_sword.png"},
+{"id":"w_shortsword","name":"Короткий железный меч","price":40,"parts":[{"part":"клинок","m":"iron","what":"железный слиток","icon":"ingot_iron","n":1,"kg":0.5,"stock":"ingot_iron"},{"part":"гарда и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"рукоять","m":"oak","what":"дубовый брус","icon":"icon_billet","n":1,"kg":0.15,"via":"billet","stock":"billet_oak"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":10,"img":"engine/docs/materials/art/w_shortsword.png"},
+{"id":"w_sword","name":"Меч","price":60,"parts":[{"part":"клинок","m":"iron","what":"железный слиток","icon":"ingot_iron","n":2,"kg":1,"stock":"ingot_iron"},{"part":"гарда и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"рукоять","m":"oak","what":"дубовый брус","icon":"icon_billet","n":1,"kg":0.15,"via":"billet","stock":"billet_oak"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":12,"img":"engine/docs/materials/art/w_sword.png"},
+{"id":"w_longsword","name":"Стальной длинный меч","price":90,"parts":[{"part":"клинок","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":3,"kg":1.5,"stock":"ingot_steel"},{"part":"гарда и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"вставки","m":"blue_glass","what":"синее стекло","icon":"icon_blue_glass","n":2,"kg":0.04,"stock":"blue_glass"},{"part":"рукоять","m":"walnut","what":"ореховый брус","icon":"icon_billet","n":1,"kg":0.15,"via":"billet","stock":"billet_walnut"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"},{"part":"краска обмотки","m":"woad","what":"синяя краска (вайда)","icon":"icon_woad","n":1,"kg":0.05,"stock":"woad"}],"damage":14,"img":"engine/docs/materials/art/w_longsword.png"},
+{"id":"w_sabre","name":"Сабля с золотой гардой","price":85,"parts":[{"part":"клинок","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":2,"kg":1,"stock":"ingot_steel"},{"part":"гарда","m":"gold_fitting","what":"золотые накладки","icon":"icon_gold_fitting","n":1,"kg":0.1,"stock":"gold_fitting"},{"part":"рукоять","m":"walnut","what":"ореховый брус","icon":"icon_billet","n":1,"kg":0.15,"via":"billet","stock":"billet_walnut"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":11,"img":"engine/docs/materials/art/w_sabre.png"},
+{"id":"w_axe","name":"Топор","price":70,"parts":[{"part":"голова","m":"iron","what":"железный слиток","icon":"ingot_iron","n":2,"kg":1,"stock":"ingot_iron"},{"part":"кольцо","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"топорище","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":2,"kg":0.4,"via":"billet","stock":"billet_ash"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":15,"img":"engine/docs/materials/art/w_axe.png"},
+{"id":"w_mace","name":"Булава","price":75,"parts":[{"part":"головка","m":"iron","what":"железный слиток","icon":"ingot_iron","n":3,"kg":1.5,"stock":"ingot_iron"},{"part":"кольца и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":2,"kg":0.2,"stock":"bronze_fitting"},{"part":"древко","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":2,"kg":0.4,"via":"billet","stock":"billet_ash"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":16,"img":"engine/docs/materials/art/w_mace.png"},
+{"id":"w_spear","name":"Копьё","price":80,"parts":[{"part":"наконечник","m":"iron","what":"железный слиток","icon":"ingot_iron","n":1,"kg":0.5,"stock":"ingot_iron"},{"part":"кольца","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"древко","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":5,"kg":1,"via":"billet","stock":"billet_ash"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":14,"img":"engine/docs/materials/art/w_spear.png"},
+{"id":"w_greatsword","name":"Двуручный меч","price":150,"parts":[{"part":"клинок","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":4,"kg":2,"stock":"ingot_steel"},{"part":"гарда и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"рукоять","m":"oak","what":"дубовый брус","icon":"icon_billet","n":2,"kg":0.3,"via":"billet","stock":"billet_oak"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":2,"kg":0.1,"stock":"straps"}],"damage":22,"img":"engine/docs/materials/art/w_greatsword.png"},
+{"id":"w_danish_axe","name":"Двуручный датский топор","price":160,"parts":[{"part":"голова","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":3,"kg":1.5,"stock":"ingot_steel"},{"part":"узор","m":"wire","what":"серебряная проволока","icon":"icon_wire","n":3,"kg":0.06,"stock":"wire"},{"part":"топорище","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":5,"kg":1,"via":"billet","stock":"billet_ash"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":2,"kg":0.1,"stock":"straps"}],"damage":24,"img":"engine/docs/materials/art/w_danish_axe.png"},
+{"id":"w_halberd","name":"Алебарда","price":170,"parts":[{"part":"голова и пика","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":3,"kg":1.5,"stock":"ingot_steel"},{"part":"кольца","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":2,"kg":0.2,"stock":"bronze_fitting"},{"part":"древко","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":6,"kg":1.2,"via":"billet","stock":"billet_ash"},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"damage":20,"img":"engine/docs/materials/art/w_halberd.png"},
+{"id":"s_round","name":"Круглый щит","price":50,"parts":[{"part":"щит","m":"oak","what":"дубовые доски","icon":"icon_planks","n":3,"kg":2.1,"via":"planks","stock":"planks_oak"},{"part":"обод и умбон","m":"iron","what":"железный слиток","icon":"ingot_iron","n":2,"kg":1,"stock":"ingot_iron"},{"part":"заклёпки","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"хват","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"armor":6,"img":"engine/docs/materials/art/s_round.png"},
+{"id":"h_leather","name":"Кожаный шлем","price":30,"parts":[{"part":"купол и уши","m":"leather","what":"дублёная кожа","icon":"icon_leather","n":1,"kg":0.6,"stock":"leather"},{"part":"пряжка","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"ремешки","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"armor":2,"img":"engine/docs/materials/art/h_leather.png"},
+{"id":"h_steel","name":"Открытый стальной шлем","price":70,"parts":[{"part":"купол","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":2,"kg":1,"stock":"ingot_steel"},{"part":"заклёпки","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1,"stock":"bronze_fitting"},{"part":"подшлемник","m":"cloth","what":"полотно","icon":"icon_cloth","n":1,"kg":0.5,"stock":"cloth"},{"part":"ремешок","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"armor":4,"img":"engine/docs/materials/art/h_steel.png"},
+{"id":"b_leather","name":"Кожаная броня","price":60,"parts":[{"part":"основа","m":"leather","what":"дублёная кожа","icon":"icon_leather","n":4,"kg":2.4,"stock":"leather"},{"part":"ремни","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":3,"kg":0.15,"stock":"straps"},{"part":"пряжки и клёпки","m":"rivets","what":"заклёпки","icon":"icon_rivets","n":10,"kg":0.2,"stock":"rivets"}],"armor":6,"img":"engine/docs/materials/art/b_leather.png"},
+{"id":"b_quilted","name":"Стёганый доспех","price":80,"parts":[{"part":"стёганая основа","m":"cloth","what":"полотно","icon":"icon_cloth","n":5,"kg":2.5,"stock":"cloth"},{"part":"набивка","m":"wool","what":"шерсть","icon":"icon_wool","n":3,"kg":0.9,"stock":"wool"},{"part":"кольчужные плечи","m":"rings","what":"кольца кольчуги","icon":"icon_rings","n":20,"kg":1,"stock":"rings"},{"part":"застёжки","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":3,"kg":0.15,"stock":"straps"},{"part":"краска","m":"lorinara","what":"красная краска (Лори'нара)","icon":"icon_lorinara","n":1,"kg":0.05,"stock":"lorinara"}],"armor":8,"img":"engine/docs/materials/art/b_quilted.png"},
+{"id":"b_mail","name":"Кольчуга с синим табардом","price":150,"parts":[{"part":"кольчуга","m":"rings","what":"кольца кольчуги","icon":"icon_rings","n":80,"kg":4,"stock":"rings"},{"part":"наплечники","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":2,"kg":1,"stock":"ingot_steel"},{"part":"табард","m":"cloth","what":"полотно","icon":"icon_cloth","n":2,"kg":1,"stock":"cloth"},{"part":"краска табарда","m":"woad","what":"синяя краска (вайда)","icon":"icon_woad","n":2,"kg":0.1,"stock":"woad"},{"part":"отделка","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":2,"kg":0.2,"stock":"bronze_fitting"},{"part":"пояс","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":3,"kg":0.15,"stock":"straps"}],"armor":12,"img":"engine/docs/materials/art/b_mail.png"}
+],
+"stock": [
+{"id":"coal","name":"Каменный уголь","icon":"icon_coal","kg":0.5,"desc":"Чёрные блестящие куски. Топливо для горна."},
+{"id":"ore_iron","name":"Руда: железо","icon":"ore_iron","kg":1,"desc":"Кусок породы с кулак, в нём железо."},
+{"id":"ingot_iron","name":"Слиток: железо","icon":"ingot_iron","kg":0.5,"desc":"Выплавленный слиток, железо.","recipe":[["ore_iron",2],["coal",1]],"out":1},
+{"id":"ore_copper","name":"Руда: медь","icon":"ore_copper","kg":1,"desc":"Кусок породы с кулак, в нём медь."},
+{"id":"ingot_copper","name":"Слиток: медь","icon":"ingot_copper","kg":0.5,"desc":"Выплавленный слиток, медь.","recipe":[["ore_copper",2],["coal",1]],"out":1},
+{"id":"ore_tin","name":"Руда: олово","icon":"ore_tin","kg":1,"desc":"Кусок породы с кулак, в нём олово."},
+{"id":"ingot_tin","name":"Слиток: олово","icon":"ingot_tin","kg":0.5,"desc":"Выплавленный слиток, олово.","recipe":[["ore_tin",2],["coal",1]],"out":1},
+{"id":"ingot_bronze","name":"Слиток: бронза","icon":"ingot_bronze","kg":0.5,"desc":"Сплав, бронза.","recipe":[["ingot_copper",3],["ingot_tin",1]],"out":4},
+{"id":"bronze_fitting","name":"Бронзовые накладки","icon":"icon_bronze_fitting","kg":0.1,"desc":"Гарда, навершие или кольцо из бронзы.","recipe":[["ingot_bronze",1]],"out":4},
+{"id":"log_oak","name":"Бревно: дуб","icon":"log_oak","kg":4,"desc":"Неочищенное бревно, дуб."},
+{"id":"billet_oak","name":"Дубовый брус","icon":"icon_billet","kg":0.15,"desc":"Ровная заготовка из дерева.","recipe":[["log_oak",1]],"out":2},
+{"id":"hide","name":"Шкура","icon":"icon_hide","kg":2,"desc":"Сырая шкура. Без выделки быстро портится."},
+{"id":"oak_bark","name":"Дубовая кора","icon":"icon_oak_bark","kg":0.2,"desc":"Кора дуба. Ею дубят шкуры."},
+{"id":"cave_salt","name":"Пещерная соль","icon":"icon_cave_salt","kg":0.5,"desc":"Мутные солёные кристаллы из пещер."},
+{"id":"leather","name":"Дублёная кожа","icon":"icon_leather","kg":0.6,"desc":"Выделанная мягкая кожа.","recipe":[["hide",1],["oak_bark",1],["cave_salt",1]],"out":1},
+{"id":"straps","name":"Ремни","icon":"icon_straps","kg":0.05,"desc":"Моток узких кожаных ремней.","recipe":[["leather",1]],"out":3},
+{"id":"sulfur","name":"Серная корка","icon":"icon_sulfur","kg":0.5,"desc":"Жёлтая ломкая корка с резким запахом."},
+{"id":"flux","name":"Флюс","icon":"icon_flux","kg":0.2,"desc":"Порошок, без которого не сварить сталь.","recipe":[["sulfur",1],["cave_salt",1],["coal",1]],"out":2},
+{"id":"ingot_steel","name":"Слиток: сталь","icon":"ingot_steel","kg":0.5,"desc":"Сплав, сталь.","recipe":[["ingot_iron",2],["coal",2],["flux",1]],"out":1},
+{"id":"sand","name":"Песок","icon":"icon_sand","kg":1,"desc":"Горсть чистого песка. Из него варят стекло."},
+{"id":"blue_glass","name":"Синее стекло","icon":"icon_blue_glass","kg":0.02,"desc":"Гранёные синие стёклышки.","recipe":[["sand",2],["ingot_copper",1],["coal",1]],"out":4},
+{"id":"log_walnut","name":"Бревно: орех","icon":"log_walnut","kg":4,"desc":"Неочищенное бревно, орех."},
+{"id":"billet_walnut","name":"Ореховый брус","icon":"icon_billet","kg":0.15,"desc":"Ровная заготовка из дерева.","recipe":[["log_walnut",1]],"out":2},
+{"id":"woad","name":"Вайда","icon":"icon_woad","kg":0.05,"desc":"Листья, из которых делают синюю краску."},
+{"id":"ore_gold","name":"Руда: золото","icon":"ore_gold","kg":1,"desc":"Кусок породы с кулак, в нём золото."},
+{"id":"ingot_gold","name":"Слиток: золото","icon":"ingot_gold","kg":0.5,"desc":"Выплавленный слиток, золото.","recipe":[["ore_gold",2],["coal",1]],"out":1},
+{"id":"gold_fitting","name":"Золотые накладки","icon":"icon_gold_fitting","kg":0.1,"desc":"Дорогая золотая отделка.","recipe":[["ingot_gold",1]],"out":8},
+{"id":"log_ash","name":"Бревно: ясень","icon":"log_ash","kg":4,"desc":"Неочищенное бревно, ясень."},
+{"id":"billet_ash","name":"Ясеневый брус","icon":"icon_billet","kg":0.2,"desc":"Ровная заготовка из дерева.","recipe":[["log_ash",1]],"out":2},
+{"id":"ore_silver","name":"Руда: серебро","icon":"ore_silver","kg":1,"desc":"Кусок породы с кулак, в нём серебро."},
+{"id":"ingot_silver","name":"Слиток: серебро","icon":"ingot_silver","kg":0.5,"desc":"Выплавленный слиток, серебро.","recipe":[["ore_silver",2],["coal",1]],"out":1},
+{"id":"wire","name":"Проволока","icon":"icon_wire","kg":0.02,"desc":"Тонкая серебряная проволока.","recipe":[["ingot_silver",1]],"out":10},
+{"id":"planks_oak","name":"Дубовые доски","icon":"icon_planks","kg":0.7,"desc":"Ровная заготовка из дерева.","recipe":[["log_oak",1]],"out":2},
+{"id":"flax","name":"Лён","icon":"icon_flax","kg":0.2,"desc":"Связка стеблей льна. Из них ткут полотно."},
+{"id":"cloth","name":"Полотно","icon":"icon_cloth","kg":0.5,"desc":"Отрез простой ткани.","recipe":[["flax",3]],"out":1},
+{"id":"rivets","name":"Заклёпки","icon":"icon_rivets","kg":0.02,"desc":"Горсть железных заклёпок.","recipe":[["ingot_iron",1]],"out":10},
+{"id":"wool","name":"Шерсть","icon":"icon_wool","kg":0.3,"desc":"Клок овечьей шерсти."},
+{"id":"rings","name":"Кольца для кольчуги","icon":"icon_rings","kg":0.05,"desc":"Железные колечки для кольчуги.","recipe":[["ingot_iron",1]],"out":10},
+{"id":"lorinara","name":"Лори'нара","icon":"icon_lorinara","kg":0.05,"desc":"Цветы, из которых делают красную краску."}
+],
+"materials": [
+{"id":"zeptirit","name":"Зептирит","group":"metal","src":"Л","where":"глубины Терамора","biome":"Горы и пещеры","rar":3,"rho":11.5,"mohs":5,"temp":"1700","st":[3,5,1,3,3,1,2],"nrav":"Опора: тяжёлый, держит удар, не даёт сбить с ног"},
+{"id":"felendar","name":"Фелендар","group":"metal","src":"Л","where":"рудники у Обители Свечения, Колодец Гуран'тара","biome":"Край огненных теней","rar":3,"rho":8.2,"mohs":6,"temp":"2400","st":[4,3,2,5,1,2,2],"nrav":"Жаростой: копит жар и не плавится"},
+{"id":"vintarion","name":"Винтарион","group":"metal","src":"Л","where":"горы Айлас'сил","biome":"Снега","rar":4,"rho":5.8,"mohs":6,"temp":"1300","st":[4,3,2,2,5,4,3],"nrav":"Хранитель: держит заряд магии, особенно холода"},
+{"id":"akvarion","name":"Акварион","group":"metal","src":"Л","where":"реки и озёра Илар'аэн","biome":"Реки и озёра","rar":2,"rho":4.2,"mohs":3.5,"temp":"900","st":[2,2,4,1,3,3,2],"nrav":"Течение: гасит огонь, любит украшения"},
+{"id":"luminium","name":"Люминиум","group":"metal","src":"Л","where":"места сильной магии","biome":"Особые места","rar":4,"rho":3.2,"mohs":5,"temp":"1100","st":[3,4,3,2,3,4,3],"nrav":"Свет: сияет в темноте, жжёт нечисть"},
+{"id":"solarit","name":"Соларит","group":"metal","src":"Л","where":"пески Тел'фарена, после бурь","biome":"Пустыня","rar":3,"rho":6.5,"mohs":4.5,"temp":"1600","st":[3,3,2,4,0,3,1],"nrav":"Солнце: копит тепло днём, отдаёт ударом"},
+{"id":"verdantin","name":"Вердантин","group":"metal","src":"Л","where":"леса Мирил'нуар","biome":"Болота","rar":2,"rho":7,"mohs":3.5,"temp":"1050","st":[2,4,3,2,2,2,3],"nrav":"Нетленный: не ржавеет, дружит с живым"},
+{"id":"miridian","name":"Миридиан","group":"metal","src":"Л","where":"только гора Айриэль","biome":"Особые места","rar":5,"rho":2.9,"mohs":3,"temp":"1200","st":[2,2,2,2,2,5,3],"nrav":"Усилитель: умножает чужую черту"},
+{"id":"kelerit","name":"Келерит","group":"metal","src":"Л","where":"трещины на дне океана","biome":"Реки и озёра","rar":5,"rho":6.4,"mohs":4.5,"temp":"1350","st":[3,4,5,2,3,3,2],"nrav":"Память формы: возвращает форму, может менять её"},
+{"id":"astarion","name":"Астарион","group":"metal","src":"Л","where":"звездопады Айлас'сила","biome":"Снега","rar":5,"rho":14,"mohs":8,"temp":"2600","st":[5,4,1,4,4,5,1],"nrav":"Тяготение: меняет вес предмета"},
+{"id":"mithril","name":"Мифрил","group":"metal","src":"Л","where":"эльфийские доспехи, место не названо","biome":"Особые места","rar":4,"rho":2.4,"mohs":7,"temp":"1600","st":[4,5,4,3,3,2,1],"nrav":"Перо: броня почти без веса"},
+{"id":"sangrit","name":"Сангрит","group":"metal","src":"Л","where":"глубоко под дюнами Тел'фарена","biome":"Пустыня","rar":6,"rho":8,"mohs":5,"temp":"1100","st":[4,3,3,3,1,3,5],"nrav":"Жажда: пьёт силы врага, туманит разум хозяина; порошок останавливает кровь"},
+{"id":"copper","name":"Медь","group":"metal","src":"М","where":"горы везде","biome":"Горы и пещеры","rar":1,"rho":8.96,"mohs":3,"temp":"1085","st":[1,2,4,2,3,2,2],"nrav":"проводит молнию"},
+{"id":"tin","name":"Олово","group":"metal","src":"М","where":"горы","biome":"Горы и пещеры","rar":1,"rho":7.3,"mohs":1.5,"temp":"232","st":[0,1,4,0,0,0,0],"nrav":"для сплавов, на морозе крошится"},
+{"id":"iron","name":"Железо","group":"metal","src":"М","where":"горы и болота","biome":"Горы и пещеры","rar":1,"rho":7.87,"mohs":4,"temp":"1538","st":[2,3,2,3,2,0,1],"nrav":"отпугивает духов, мешает рунам"},
+{"id":"silver","name":"Серебро","group":"metal","src":"М","where":"горы","biome":"Горы и пещеры","rar":2,"rho":10.49,"mohs":2.5,"temp":"962","st":[1,1,3,1,2,3,4],"nrav":"против оборотней и вампиров (лор)"},
+{"id":"gold","name":"Золото","group":"metal","src":"М","where":"горы, речной песок","biome":"Горы и пещеры","rar":3,"rho":19.3,"mohs":2.5,"temp":"1064","st":[0,1,5,2,2,3,3],"nrav":"цена и чары: не тускнеет"},
+{"id":"lead","name":"Свинец","group":"metal","src":"М","where":"горы","biome":"Горы и пещеры","rar":1,"rho":11.34,"mohs":1.5,"temp":"327","st":[0,1,4,0,1,0,0],"nrav":"глушит магию"},
+{"id":"platinum","name":"Платина","group":"metal","src":"М","where":"редкие жилы","biome":"Горы и пещеры","rar":4,"rho":21.45,"mohs":4,"temp":"1768","st":[2,4,3,5,4,1,1],"nrav":"ничто её не разъедает"},
+{"id":"meteoric","name":"Метеоритное железо","group":"metal","src":"М","where":"места падения","biome":"Особые места","rar":3,"rho":7.9,"mohs":5,"temp":"1500","st":[3,3,2,4,4,2,4],"nrav":"небесное: духи его слышат"},
+{"id":"storm_copper","name":"Грозовая медь","group":"metal","src":"Н","where":"скалы, куда бьют молнии","biome":"Горы и пещеры","rar":3,"rho":8.9,"mohs":3,"temp":"1100","st":[2,2,4,2,3,3,2],"nrav":"копит разряд"},
+{"id":"mute_ore","name":"Немая руда","group":"metal","src":"Н","where":"под руинами священных мест","biome":"Особые места","rar":4,"rho":9.5,"mohs":5,"temp":"1400","st":[3,4,1,3,2,0,0],"nrav":"в ней не живут ни чары, ни духи"},
+{"id":"bone_iron","name":"Костяное железо","group":"metal","src":"Н","where":"старые поля битв в болотах","biome":"Болота","rar":3,"rho":6.5,"mohs":4.5,"temp":"1350","st":[3,3,3,2,2,1,4],"nrav":"крепнет от крови врагов"},
+{"id":"rust_stone","name":"Ржавь-камень","group":"metal","src":"Н","where":"Пещера Шепота","biome":"Горы и пещеры","rar":3,"rho":5.2,"mohs":4,"temp":"1200","st":[2,2,1,2,2,2,3],"nrav":"шепчет о близкой опасности"},
+{"id":"bronze","name":"Бронза","group":"alloy","src":"М","where":"плавка","biome":"Ремесло","rar":1,"rho":8.8,"mohs":3,"temp":"950","st":[2,3,2,2,4,1,2],"nrav":"звон: колокола и гонги шаманов","recipe":[["copper",3],["tin",1]],"out":4},
+{"id":"brass","name":"Латунь","group":"alloy","src":"М","where":"плавка","biome":"Ремесло","rar":1,"rho":8.5,"mohs":3,"temp":"930","st":[2,2,3,1,2,1,0],"nrav":"механизмы и шестерни","recipe":[["copper",3]],"out":4,"note":"нужен цинк, его в списке пока нет"},
+{"id":"steel","name":"Сталь","group":"alloy","src":"М","where":"плавка","biome":"Ремесло","rar":2,"rho":7.85,"mohs":5.5,"temp":"1450","st":[4,4,3,3,2,0,0],"nrav":"послушна кузнецу: больше всех растёт от качества","recipe":[["iron",2],["coal",2],["flux",1]],"out":1},
+{"id":"patterned_steel","name":"Узорчатая сталь","group":"alloy","src":"М","where":"ковка мастера","biome":"Ремесло","rar":3,"rho":7.8,"mohs":6,"temp":"1450","st":[5,4,4,3,3,0,1],"nrav":"режет глубже, узор — подпись мастера","recipe":[["steel",2],["iron",1]],"out":1},
+{"id":"gnome_iron","name":"Гномий чугун-монолит","group":"alloy","src":"Н","where":"сплав гномов","biome":"Ремесло","rar":2,"rho":7.2,"mohs":6,"temp":"1200","st":[4,4,0,5,2,0,1],"nrav":"не боится жара, для механизмов","recipe":[["iron",3],["deep_coal",1]],"out":2},
+{"id":"deep_steel","name":"Глубинная сталь","group":"alloy","src":"Н","where":"сплав","biome":"Ремесло","rar":3,"rho":9.5,"mohs":6,"temp":"1600","st":[4,5,2,3,3,1,1],"nrav":"щиты и тяжёлая броня","recipe":[["steel",2],["zeptirit",1]],"out":2},
+{"id":"forge_steel","name":"Горнило-сталь","group":"alloy","src":"Н","where":"сплав","biome":"Ремесло","rar":3,"rho":8,"mohs":6.5,"temp":"2000","st":[5,4,3,5,2,1,1],"nrav":"не теряет закалку в огне","recipe":[["steel",2],["felendar",1]],"out":2},
+{"id":"moon_silver","name":"Лунное серебро","group":"alloy","src":"Н","where":"сплав","biome":"Ремесло","rar":4,"rho":7.5,"mohs":4.5,"temp":"1050","st":[3,3,3,2,3,4,4],"nrav":"оружие паладинов","recipe":[["silver",2],["luminium",1]],"out":2},
+{"id":"living_bronze","name":"Живая бронза","group":"alloy","src":"Н","where":"сплав","biome":"Ремесло","rar":3,"rho":8.2,"mohs":4,"temp":"1000","st":[3,4,3,2,3,2,3],"nrav":"не ржавеет и медленно чинится","recipe":[["bronze",2],["verdantin",1]],"out":2},
+{"id":"ringing_ice","name":"Звонкий лёд","group":"alloy","src":"Н","where":"сплав","biome":"Ремесло","rar":5,"rho":4.3,"mohs":5.5,"temp":"1250","st":[4,2,1,2,5,5,3],"nrav":"лучший металл для магического оружия, хрупок в ковке","recipe":[["vintarion",2],["miridian",1]],"out":1},
+{"id":"anchor_metal","name":"Якорный металл","group":"alloy","src":"Н","where":"сплав","biome":"Ремесло","rar":5,"rho":12.5,"mohs":6.5,"temp":"2100","st":[5,5,1,4,4,4,2],"nrav":"весит столько, сколько хочет хозяин","recipe":[["zeptirit",2],["astarion",1]],"out":1},
+{"id":"snow_sentinel","name":"Снежный Дозорник","group":"wood","src":"Л","where":"Айлас'сил","biome":"Снега","rar":2,"rho":0.55,"mohs":2.5,"temp":"300","st":[2,2,1,1,5,2,2],"nrav":"хранит тепло"},
+{"id":"steelleaf","name":"Сталелист","group":"wood","src":"Л","where":"Айлас'сил","biome":"Снега","rar":3,"rho":1.05,"mohs":4,"temp":"450","st":[4,4,1,3,5,1,1],"nrav":"листья как сталь: деревянная броня"},
+{"id":"mountain_guard","name":"Горный Страж","group":"wood","src":"Л","where":"Терамор","biome":"Горы и пещеры","rar":1,"rho":0.85,"mohs":3.5,"temp":"320","st":[3,4,2,2,3,0,1],"nrav":"балки и осадные щиты"},
+{"id":"gnome_heart","name":"Сердце Гнома","group":"wood","src":"Л","where":"Терамор","biome":"Горы и пещеры","rar":2,"rho":1.2,"mohs":4,"temp":"380","st":[4,5,1,3,3,0,0],"nrav":"не берут чары"},
+{"id":"sand_lord","name":"Песчаный Властелин","group":"wood","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":2,"rho":0.8,"mohs":3,"temp":"420","st":[3,3,2,4,1,1,2],"nrav":"смола коры лечит раны; факелы"},
+{"id":"sahara_shade","name":"Тень Сахары","group":"wood","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"rho":0.7,"mohs":2.5,"temp":"450","st":[2,3,3,5,0,2,2],"nrav":"прячет от зноя и среди дюн"},
+{"id":"sunflame","name":"Солнцепламень","group":"wood","src":"Л","where":"возвышенности Тел'фарена","biome":"Пустыня","rar":4,"rho":0.95,"mohs":3.5,"temp":"600","st":[3,3,1,5,2,3,2],"nrav":"отдаёт тепло даже вдали от пустыни"},
+{"id":"thorntrunk","name":"Песчаный Шипоствол","group":"wood","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"rho":0.98,"mohs":4,"temp":"380","st":[4,3,1,4,1,1,3],"nrav":"уголь без дыма; срубленный без молитвы трескается"},
+{"id":"blood_root","name":"Кровавый Корнедрев","group":"wood","src":"Л","where":"овраги Тел'фарена","biome":"Пустыня","rar":5,"rho":1.15,"mohs":4,"temp":"330","st":[4,5,3,3,1,2,4],"nrav":"пьёт влагу и кровь; работать с ним смертельно опасно"},
+{"id":"rain_palm","name":"Дождепадная Пальма","group":"wood","src":"Л","where":"оазисы Тел'фарена","biome":"Пустыня","rar":3,"rho":0.45,"mohs":1.5,"temp":"360","st":[1,2,4,4,0,2,2],"nrav":"собирает влагу, охлаждает"},
+{"id":"forest_star","name":"Лесная Звезда","group":"wood","src":"Л","where":"леса Края огненных теней","biome":"Край огненных теней","rar":2,"rho":0.72,"mohs":3,"temp":"450","st":[3,3,3,4,1,2,2],"nrav":"строительное и торговое, жара не боится"},
+{"id":"stonewood","name":"Окаменелое дерево Мор'дакара","group":"wood","src":"Л","where":"горные леса Мор'дакар","biome":"Край огненных теней","rar":3,"rho":2.4,"mohs":6,"temp":"не горит","st":[5,2,0,5,2,1,3],"nrav":"мёртвый камень: не горит, колется"},
+{"id":"green_whisper","name":"Зелёный Шёпот","group":"wood","src":"Л","where":"Илар'аэн","biome":"Лес","rar":1,"rho":0.58,"mohs":2.5,"temp":"300","st":[2,3,5,1,2,2,3],"nrav":"лучшее луковое дерево"},
+{"id":"elven_song","name":"Эльфийская Песнь","group":"wood","src":"Л","where":"Илар'аэн","biome":"Лес","rar":3,"rho":0.5,"mohs":2.5,"temp":"320","st":[2,3,4,1,2,5,4],"nrav":"поёт: сердцевина посохов"},
+{"id":"ingalad","name":"Ин'галад","group":"wood","src":"Л","where":"Илар'аэн","biome":"Лес","rar":1,"rho":0.55,"mohs":2,"temp":"300","st":[1,2,3,1,2,1,2],"nrav":"листья бодрят: рукоять возвращает стамину"},
+{"id":"golden_reaper","name":"Золотой Жнец","group":"wood","src":"Л","where":"Мирил'нуар","biome":"Болота","rar":2,"rho":0.62,"mohs":2.5,"temp":"300","st":[2,2,3,1,1,2,3],"nrav":"лечит: смола и плоды"},
+{"id":"royal_doll","name":"Королевская Куколка","group":"wood","src":"Л","where":"Мирил'нуар","biome":"Болота","rar":2,"rho":0.6,"mohs":2.5,"temp":"300","st":[2,2,3,1,1,3,2],"nrav":"церемонии, красота"},
+{"id":"tirsillin","name":"Тир'силлин","group":"wood","src":"Л","where":"Мирил'нуар","biome":"Болота","rar":1,"rho":0.66,"mohs":3,"temp":"300","st":[2,3,2,1,2,1,1],"nrav":"ягоды и кора-лекарство"},
+{"id":"flame_vortex","name":"Пламенный Вихрь","group":"wood","src":"Л","where":"Край огненных теней","biome":"Край огненных теней","rar":3,"rho":0.9,"mohs":3.5,"temp":"не горит","st":[3,3,2,5,0,2,2],"nrav":"не горит"},
+{"id":"feralas_dance","name":"Танец Фераласа","group":"wood","src":"Л","where":"Край огненных теней","biome":"Край огненных теней","rar":4,"rho":0.92,"mohs":4,"temp":"не горит","st":[4,3,2,5,0,4,5],"nrav":"живое пламя на ветвях; тёмное"},
+{"id":"tarhol_fire","name":"Огонь Тар'хола","group":"wood","src":"Л","where":"Роща Тар'хола","biome":"Край огненных теней","rar":3,"rho":0.75,"mohs":2.5,"temp":"горит долго","st":[2,2,2,4,1,3,4],"nrav":"горит дольше и ярче: топливо для горна и обрядов"},
+{"id":"luna_wind","name":"Ветры Луна'ана","group":"wood","src":"Л","where":"леса Луна'ан","biome":"Край огненных теней","rar":3,"rho":2.2,"mohs":5.5,"temp":"900","st":[3,1,1,2,3,4,3],"nrav":"стеклянные ветви, светится"},
+{"id":"terragon","name":"Каменный корень гор: Террагон","group":"wood","src":"Л","where":"святыня гномов","biome":"Особые места","rar":5,"rho":1.6,"mohs":6,"temp":"не горит","st":[5,5,1,5,5,2,5],"nrav":"древо бога земли: берут только упавшее"},
+{"id":"ivandres","name":"Ивандрес","group":"wood","src":"Л","where":"уцелели щепки-реликвии","biome":"Особые места","rar":5,"rho":0.85,"mohs":5,"temp":"1000","st":[4,5,4,4,4,5,5],"nrav":"древо Мириэль; уцелели лишь щепки-реликвии"},
+{"id":"aurelia","name":"Аурелия","group":"wood","src":"Л","where":"Сад Аурелии","biome":"Особые места","rar":4,"rho":0.64,"mohs":2.5,"temp":"300","st":[2,3,3,2,2,4,4],"nrav":"смола-янтарь лечит"},
+{"id":"oak","name":"Дуб","group":"wood","src":"М","where":"леса","biome":"Лес","rar":1,"rho":0.69,"mohs":3,"temp":"300","st":[3,4,2,2,2,1,1],"nrav":"крепкий: щиты, бочки, балки"},
+{"id":"ash","name":"Ясень","group":"wood","src":"М","where":"леса","biome":"Лес","rar":1,"rho":0.68,"mohs":3,"temp":"300","st":[2,3,4,1,2,1,1],"nrav":"упругий: древки копий и топоров"},
+{"id":"yew","name":"Тис","group":"wood","src":"М","where":"старые леса","biome":"Лес","rar":2,"rho":0.67,"mohs":3,"temp":"300","st":[2,3,5,1,2,1,2],"nrav":"длинные луки; ядовит"},
+{"id":"maple","name":"Клён","group":"wood","src":"М","where":"леса","biome":"Лес","rar":1,"rho":0.65,"mohs":3,"temp":"300","st":[3,3,3,1,2,1,1],"nrav":"не трескается: рукояти"},
+{"id":"elm","name":"Вяз","group":"wood","src":"М","where":"леса, поймы","biome":"Лес","rar":1,"rho":0.62,"mohs":2.5,"temp":"300","st":[2,4,3,1,2,1,0],"nrav":"не раскалывается: колёса, луки"},
+{"id":"beech","name":"Бук","group":"wood","src":"М","where":"леса","biome":"Лес","rar":1,"rho":0.72,"mohs":3,"temp":"300","st":[3,3,2,1,2,0,0],"nrav":"ложа арбалетов, мебель"},
+{"id":"birch","name":"Берёза","group":"wood","src":"М","where":"леса","biome":"Лес","rar":1,"rho":0.63,"mohs":2.5,"temp":"280","st":[2,2,3,1,3,1,2],"nrav":"гибкая, даёт дёготь"},
+{"id":"pine","name":"Сосна","group":"wood","src":"М","where":"леса, горы","biome":"Лес","rar":1,"rho":0.52,"mohs":2,"temp":"270","st":[1,2,3,1,3,0,0],"nrav":"дешёвые доски, смола"},
+{"id":"spruce","name":"Ель","group":"wood","src":"М","where":"леса, снега","biome":"Лес","rar":1,"rho":0.45,"mohs":2,"temp":"270","st":[1,2,3,1,3,0,0],"nrav":"дешёвые доски, смола"},
+{"id":"cedar","name":"Кедр","group":"wood","src":"М","where":"горные леса","biome":"Горы и пещеры","rar":2,"rho":0.57,"mohs":2,"temp":"300","st":[2,3,2,2,3,1,2],"nrav":"не гниёт: лодки, сваи"},
+{"id":"larch","name":"Лиственница","group":"wood","src":"М","where":"холодные леса","biome":"Снега","rar":2,"rho":0.59,"mohs":2.5,"temp":"300","st":[3,4,2,2,4,0,1],"nrav":"не гниёт, от воды твердеет"},
+{"id":"walnut","name":"Орех","group":"wood","src":"М","where":"тёплые долины","biome":"Поля","rar":2,"rho":0.63,"mohs":3,"temp":"300","st":[3,3,2,1,2,1,1],"nrav":"красивый: дорогие рукояти"},
+{"id":"willow","name":"Ива","group":"wood","src":"М","where":"берега и болота","biome":"Реки и озёра","rar":1,"rho":0.45,"mohs":2,"temp":"300","st":[1,2,4,1,2,1,3],"nrav":"корзины, кора снимает боль; любят духи"},
+{"id":"aspen","name":"Осина","group":"wood","src":"М","where":"леса","biome":"Лес","rar":1,"rho":0.45,"mohs":2,"temp":"280","st":[1,2,2,1,2,1,2],"nrav":"против вампиров: колья"},
+{"id":"rowan","name":"Рябина","group":"wood","src":"М","where":"леса и поля","biome":"Лес","rar":1,"rho":0.73,"mohs":3,"temp":"300","st":[2,3,3,1,2,2,3],"nrav":"обереги против дурных духов"},
+{"id":"ebony","name":"Чёрное дерево","group":"wood","src":"М","where":"южные страны, торговля","biome":"Поля","rar":3,"rho":1.1,"mohs":4,"temp":"350","st":[4,4,1,2,2,2,2],"nrav":"тяжёлое и плотное: жезлы"},
+{"id":"bamboo","name":"Бамбук","group":"wood","src":"М","where":"влажный юг","biome":"Болота","rar":1,"rho":0.7,"mohs":3,"temp":"300","st":[2,2,5,1,1,0,0],"nrav":"лёгкий: стрелы, удилища"},
+{"id":"iron_boxwood","name":"Железный самшит","group":"wood","src":"Н","where":"ущелья","biome":"Горы и пещеры","rar":3,"rho":1.25,"mohs":4.5,"temp":"400","st":[5,5,1,2,3,0,1],"nrav":"тонет в воде: дубины, клинья"},
+{"id":"weeper","name":"Дерево-плакальщик","group":"wood","src":"Н","where":"могильники","biome":"Болота","rar":3,"rho":0.68,"mohs":2.5,"temp":"300","st":[2,3,3,1,2,3,5],"nrav":"держит духов"},
+{"id":"mushroom_trunk","name":"Грибной ствол Терамора","group":"wood","src":"Н","where":"пещеры","biome":"Горы и пещеры","rar":1,"rho":0.25,"mohs":1.5,"temp":"250","st":[1,1,2,1,2,1,1],"nrav":"растёт за месяц, лёгкий"},
+{"id":"dead_oak","name":"Мёртвый дуб","group":"wood","src":"Н","where":"после удара молнии","biome":"Лес","rar":3,"rho":0.75,"mohs":3,"temp":"320","st":[3,3,1,3,2,4,4],"nrav":"принимает руны"},
+{"id":"rock","name":"Камень","group":"stone","src":"Р","where":"везде в горах","biome":"Горы и пещеры","rar":1,"rho":2.5,"mohs":6,"temp":"1200","st":[3,3,0,3,3,0,0],"nrav":"стройка"},
+{"id":"hard_rock","name":"Твёрдый камень","group":"stone","src":"Р","where":"горы","biome":"Горы и пещеры","rar":1,"rho":2.8,"mohs":7,"temp":"1200","st":[4,4,0,3,3,0,0],"nrav":"точила, жернова"},
+{"id":"granite","name":"Гранит","group":"stone","src":"Р","where":"горы","biome":"Горы и пещеры","rar":1,"rho":2.7,"mohs":6.5,"temp":"1215","st":[4,5,0,4,3,0,0],"nrav":"вечный в кладке"},
+{"id":"basalt","name":"Чёрный базальт","group":"stone","src":"Р","where":"вулканические места","biome":"Край огненных теней","rar":1,"rho":3,"mohs":6,"temp":"1100","st":[3,4,0,4,3,0,1],"nrav":"формы для отливки"},
+{"id":"flint","name":"Кремень","group":"stone","src":"Р","where":"холмы, берега","biome":"Поля","rar":1,"rho":2.6,"mohs":7,"temp":"1600","st":[4,1,0,3,2,0,0],"nrav":"искра: огниво"},
+{"id":"marble","name":"Мрамор","group":"stone","src":"М","where":"горы","biome":"Горы и пещеры","rar":2,"rho":2.7,"mohs":3,"temp":"825","st":[2,3,0,2,3,1,1],"nrav":"красивая кладка"},
+{"id":"sandstone","name":"Песчаник","group":"stone","src":"М","where":"пустыни и холмы","biome":"Пустыня","rar":1,"rho":2.3,"mohs":6,"temp":"1500","st":[2,2,0,3,2,0,0],"nrav":"мягко обрабатывается"},
+{"id":"limestone","name":"Известняк","group":"stone","src":"М","where":"холмы","biome":"Поля","rar":1,"rho":2.6,"mohs":3,"temp":"825","st":[2,2,0,2,2,0,0],"nrav":"известь для плавки"},
+{"id":"clay","name":"Глина","group":"stone","src":"М","where":"берега","biome":"Реки и озёра","rar":1,"rho":1.8,"mohs":2,"temp":"1200","st":[1,1,3,3,2,0,0],"nrav":"горшки, формы"},
+{"id":"sand","name":"Песок","group":"stone","src":"М","where":"берега, пустыни","biome":"Пустыня","rar":1,"rho":1.6,"mohs":7,"temp":"1700","st":[0,0,0,3,2,0,0],"nrav":"стекло"},
+{"id":"coal","name":"Каменный уголь","group":"fuel","src":"Р","where":"горы","biome":"Горы и пещеры","rar":1,"rho":1.35,"mohs":2.5,"temp":"горит 450","st":[1,0,0,4,0,0,0],"nrav":"топливо горна"},
+{"id":"charcoal","name":"Древесный уголь","group":"fuel","src":"М","where":"выжигают из дерева","biome":"Ремесло","rar":1,"rho":0.4,"mohs":1,"temp":"горит 350","st":[0,0,0,4,0,0,0],"nrav":"чистое топливо","recipe":[["@wood",2]],"out":3},
+{"id":"deep_coal","name":"Глубинный уголь","group":"fuel","src":"Р","where":"глубокие шахты","biome":"Горы и пещеры","rar":3,"rho":1.5,"mohs":3,"temp":"горит 600","st":[1,1,0,5,0,1,1],"nrav":"самый жаркий горн"},
+{"id":"sulfur","name":"Серная корка","group":"fuel","src":"Р","where":"вулканические щели","biome":"Край огненных теней","rar":1,"rho":2,"mohs":2,"temp":"горит 230","st":[0,0,0,2,0,1,1],"nrav":"флюс, зелья, взрыв"},
+{"id":"cave_salt","name":"Пещерная соль","group":"fuel","src":"Р","where":"пещеры","biome":"Горы и пещеры","rar":1,"rho":2.16,"mohs":2.5,"temp":"801","st":[0,0,0,2,2,1,3],"nrav":"флюс, дубление, обереги"},
+{"id":"morgul_salt","name":"Соль Мор'гул","group":"fuel","src":"Р","where":"проклятые места","biome":"Особые места","rar":4,"rho":2.2,"mohs":2.5,"temp":"800","st":[0,0,0,2,2,3,5],"nrav":"тёмные ритуалы"},
+{"id":"mountain_sapphire","name":"Горный сапфир","group":"gem","src":"Р","where":"снежные горы","biome":"Снега","rar":3,"rho":4,"mohs":9,"temp":"2000","st":[4,3,0,3,5,4,2],"nrav":"холод"},
+{"id":"desert_topaz","name":"Пустынный топаз","group":"gem","src":"Р","where":"пустыни","biome":"Пустыня","rar":3,"rho":3.5,"mohs":8,"temp":"1300","st":[4,2,0,4,1,3,2],"nrav":"солнце"},
+{"id":"forest_emerald","name":"Лесной изумруд","group":"gem","src":"Р","where":"леса","biome":"Лес","rar":3,"rho":2.7,"mohs":7.5,"temp":"1300","st":[3,2,0,2,2,4,3],"nrav":"природа"},
+{"id":"mirror_opal","name":"Опал Озера Зеркал","group":"gem","src":"Р","where":"Озеро Зеркал","biome":"Край огненных теней","rar":4,"rho":2.1,"mohs":6,"temp":"900","st":[2,1,0,2,2,4,4],"nrav":"иллюзии"},
+{"id":"black_onyx","name":"Чёрный оникс","group":"gem","src":"Р","where":"пещеры","biome":"Горы и пещеры","rar":2,"rho":2.6,"mohs":7,"temp":"1600","st":[3,2,0,2,2,3,3],"nrav":"тьма"},
+{"id":"blood_garnet","name":"Кровавый гранат","group":"gem","src":"Р","where":"горы","biome":"Горы и пещеры","rar":3,"rho":3.9,"mohs":7,"temp":"1200","st":[3,2,0,3,2,3,4],"nrav":"кровь"},
+{"id":"quartz","name":"Чистый кварц","group":"gem","src":"Р","where":"горы","biome":"Горы и пещеры","rar":2,"rho":2.65,"mohs":7,"temp":"1670","st":[3,2,0,2,3,3,1],"nrav":"фокус, механизмы"},
+{"id":"cracked_crystal","name":"Треснувший кристалл","group":"gem","src":"Р","where":"заброшенные шахты","biome":"Горы и пещеры","rar":1,"rho":2.6,"mohs":6,"temp":"1000","st":[2,0,0,1,1,2,1],"nrav":"слабый, для учёбы"},
+{"id":"ruby","name":"Рубин","group":"gem","src":"М","where":"горы","biome":"Горы и пещеры","rar":3,"rho":4,"mohs":9,"temp":"2000","st":[4,3,0,4,2,3,2],"nrav":"жар и страсть"},
+{"id":"diamond","name":"Алмаз","group":"gem","src":"М","where":"глубокие жилы","biome":"Горы и пещеры","rar":4,"rho":3.52,"mohs":10,"temp":"горит 850","st":[5,4,0,3,3,2,1],"nrav":"режет всё"},
+{"id":"amethyst","name":"Аметист","group":"gem","src":"М","where":"пещеры","biome":"Горы и пещеры","rar":2,"rho":2.65,"mohs":7,"temp":"1600","st":[3,2,0,2,2,3,3],"nrav":"ясный разум"},
+{"id":"amber","name":"Янтарь","group":"gem","src":"М","where":"берега","biome":"Реки и озёра","rar":2,"rho":1.07,"mohs":2.5,"temp":"горит 300","st":[1,1,1,1,1,2,4],"nrav":"хранит то, что внутри"},
+{"id":"pearl","name":"Жемчуг","group":"gem","src":"М","where":"реки и море","biome":"Реки и озёра","rar":3,"rho":2.7,"mohs":3.5,"temp":"800","st":[1,1,0,1,3,3,3],"nrav":"вода и луна"},
+{"id":"jade","name":"Нефрит","group":"gem","src":"М","where":"восточные горы","biome":"Горы и пещеры","rar":3,"rho":3,"mohs":6.5,"temp":"1000","st":[3,5,1,2,3,2,4],"nrav":"крепкий оберег"},
+{"id":"inseralite","name":"Инсералит","group":"crystal","src":"Л","where":"жилы под пустыней Инсеран","biome":"Пустыня","rar":4,"rho":3.2,"mohs":6,"temp":"900","st":[3,3,1,1,5,4,2],"nrav":"Стужа: замедляет врага, охлаждает клинок"},
+{"id":"pirraxite","name":"Пирраксит","group":"crystal","src":"Л","where":"разломы Тел'фарена","biome":"Пустыня","rar":4,"rho":3.6,"mohs":6,"temp":"1800","st":[3,2,0,5,0,4,3],"nrav":"Ярость огня: металл «дышит», но нестабилен; жжёт хозяина"},
+{"id":"glass_spar","name":"Стеклошпат","group":"crystal","src":"Л","where":"пески Тел'фарена","biome":"Пустыня","rar":3,"rho":2.4,"mohs":5,"temp":"1500","st":[2,0,0,2,2,4,1],"nrav":"Мираж: усиливает свет; в закрытом сосуде взрывается"},
+{"id":"aurishel","name":"Аури'шель","group":"crystal","src":"Л","where":"скальные массивы Тел'фарена","biome":"Пустыня","rar":4,"rho":2.2,"mohs":3,"temp":"700","st":[3,1,0,3,2,4,3],"nrav":"Ослепление, отгоняет злых духов"},
+{"id":"dust_onyx","name":"Пыльный Оникс","group":"crystal","src":"Л","where":"пещеры Тел'фарена","biome":"Пустыня","rar":4,"rho":2.7,"mohs":6.5,"temp":"1400","st":[3,2,0,2,2,5,3],"nrav":"Сосуд: запирает заклинание; сушит кожу"},
+{"id":"kvarrilite","name":"Кваррилит","group":"crystal","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"rho":2.65,"mohs":7,"temp":"1600","st":[3,1,0,4,2,3,3],"nrav":"Звон от жара: сторожевые амулеты"},
+{"id":"ash_crystal","name":"Пепельный кристалл","group":"crystal","src":"Р","where":"пепельные равнины","biome":"Край огненных теней","rar":3,"rho":2.8,"mohs":6,"temp":"1500","st":[3,2,0,4,1,3,3],"nrav":"сосуд огня и пепла"},
+{"id":"fire_heart","name":"Кристалл огненного сердца","group":"crystal","src":"Р","where":"вулканы","biome":"Край огненных теней","rar":4,"rho":3.4,"mohs":7,"temp":"2000","st":[3,2,0,5,0,4,3],"nrav":"сосуд огня"},
+{"id":"frost_crystal","name":"Морозный кристалл","group":"crystal","src":"Р","where":"снега","biome":"Снега","rar":3,"rho":2.2,"mohs":6,"temp":"тает в горне","st":[2,1,0,0,5,3,2],"nrav":"сосуд холода"},
+{"id":"frost_core","name":"Глубинное морозное ядро","group":"crystal","src":"Р","where":"ледяные пещеры","biome":"Снега","rar":5,"rho":2.8,"mohs":7,"temp":"не тает","st":[3,3,0,1,5,5,3],"nrav":"холод, который не уходит"},
+{"id":"wind_crystal","name":"Кристалл ветрового резонанса","group":"crystal","src":"Р","where":"высокие вершины","biome":"Горы и пещеры","rar":3,"rho":1.5,"mohs":6,"temp":"1200","st":[2,1,0,2,2,4,3],"nrav":"ветер и звук"},
+{"id":"night_glass","name":"Осколок ночного стекла","group":"crystal","src":"Р","where":"вулканические поля","biome":"Край огненных теней","rar":3,"rho":2.4,"mohs":5.5,"temp":"1100","st":[4,0,0,3,2,3,4],"nrav":"тьма и острота"},
+{"id":"luna_shard","name":"Стеклянный осколок Луна'ан","group":"crystal","src":"Л","where":"леса Луна'ан","biome":"Край огненных теней","rar":3,"rho":2.4,"mohs":5.5,"temp":"900","st":[3,1,1,3,2,4,2],"nrav":"звенит и светится"},
+{"id":"venom_crystal","name":"Кристалл ядовитой жилы","group":"crystal","src":"Р","where":"болотные пещеры","biome":"Болота","rar":3,"rho":2.6,"mohs":5,"temp":"900","st":[2,1,0,1,1,3,3],"nrav":"яд"},
+{"id":"light_shard","name":"Световой осколок","group":"crystal","src":"Р","where":"священные места","biome":"Особые места","rar":3,"rho":2.5,"mohs":6,"temp":"1300","st":[2,1,0,2,2,4,4],"nrav":"свет"},
+{"id":"life_crystal","name":"Кристалл живого источника","group":"crystal","src":"Р","where":"чистые родники","biome":"Реки и озёра","rar":4,"rho":2.6,"mohs":6,"temp":"900","st":[2,2,1,2,3,4,5],"nrav":"исцеление"},
+{"id":"death_obsidian","name":"Обсидиан смерти","group":"crystal","src":"Р","where":"места гибели","biome":"Особые места","rar":4,"rho":2.4,"mohs":5.5,"temp":"1000","st":[4,1,0,3,2,4,5],"nrav":"смерть"},
+{"id":"gravity_tear","name":"Кристалл гравитационной слезы","group":"crystal","src":"Р","where":"места звездопадов","biome":"Снега","rar":5,"rho":9,"mohs":8,"temp":"2400","st":[4,4,0,4,4,5,2],"nrav":"меняет вес"},
+{"id":"black_flame_glass","name":"Стекло чёрного пламени","group":"crystal","src":"Р","where":"Край огненных теней","biome":"Край огненных теней","rar":5,"rho":2.5,"mohs":6,"temp":"не плавится","st":[4,1,0,5,1,4,5],"nrav":"запретный огонь"},
+{"id":"moss_stone","name":"Светящийся мшистый камень","group":"crystal","src":"Р","where":"сырые пещеры","biome":"Горы и пещеры","rar":2,"rho":2.4,"mohs":5,"temp":"1000","st":[2,2,0,2,2,2,2],"nrav":"свет в темноте"},
+{"id":"rune_stone","name":"Малый цельный рунный камень","group":"crystal","src":"Р","where":"орочьи руины","biome":"Особые места","rar":4,"rho":2.8,"mohs":7,"temp":"1300","st":[3,3,0,3,3,4,5],"nrav":"готовая основа под руну"},
+{"id":"terragon_root_stone","name":"Корневой камень Террагона","group":"crystal","src":"Р","where":"один на мир","biome":"Особые места","rar":6,"rho":5,"mohs":8,"temp":"не плавится","st":[5,5,0,5,5,3,5],"nrav":"сила земли"},
+{"id":"lumeari_tear","name":"Слеза Люмеари","group":"crystal","src":"Р","where":"один на мир","biome":"Особые места","rar":6,"rho":2,"mohs":7,"temp":"не тает","st":[3,4,1,4,5,5,5],"nrav":"чистота и исцеление"},
+{"id":"nocturne_eye","name":"Глубинное око Ноктюрны","group":"crystal","src":"Р","where":"один на мир","biome":"Особые места","rar":6,"rho":4.5,"mohs":8,"temp":"не плавится","st":[4,4,0,4,4,5,5],"nrav":"тьма и видение"},
+{"id":"mist_stone","name":"Камень тумана","group":"crystal","src":"Л","where":"гномий артефакт связи","biome":"Особые места","rar":5,"rho":2.8,"mohs":6.5,"temp":"1300","st":[3,4,0,3,3,4,2],"nrav":"связь на расстоянии"},
+{"id":"hide","name":"Шкура","group":"creature","src":"М","where":"любой зверь","biome":"Существа","rar":1,"rho":1,"mohs":2,"temp":"горит 300","st":[1,3,4,1,3,0,1],"nrav":"сырьё для кожи"},
+{"id":"leather","name":"Дублёная кожа","group":"creature","src":"М","where":"из шкуры","biome":"Ремесло","rar":1,"rho":0.86,"mohs":2,"temp":"горит 300","st":[1,3,4,2,3,0,0],"nrav":"лёгкая и средняя броня","recipe":[["hide",1],["oak",1],["cave_salt",1]],"out":1},
+{"id":"fur","name":"Мех","group":"creature","src":"М","where":"пушные звери","biome":"Существа","rar":1,"rho":1.3,"mohs":1,"temp":"горит 280","st":[0,2,5,1,5,0,1],"nrav":"тепло"},
+{"id":"wool","name":"Шерсть","group":"creature","src":"М","where":"овцы, козы","biome":"Поля","rar":1,"rho":1.31,"mohs":1,"temp":"горит 320","st":[0,1,5,2,4,0,0],"nrav":"тёплая ткань"},
+{"id":"bone","name":"Кость","group":"creature","src":"М","where":"любой зверь","biome":"Существа","rar":1,"rho":1.9,"mohs":3.5,"temp":"горит 600","st":[2,2,1,2,3,1,3],"nrav":"клей, амулеты"},
+{"id":"horn","name":"Рог","group":"creature","src":"М","where":"звери","biome":"Существа","rar":1,"rho":1.3,"mohs":2.5,"temp":"горит 400","st":[2,3,4,2,3,0,1],"nrav":"составные луки, рукояти"},
+{"id":"fang","name":"Клык","group":"creature","src":"М","where":"хищники","biome":"Существа","rar":1,"rho":2,"mohs":5,"temp":"горит 600","st":[3,2,1,2,3,1,3],"nrav":"подвески, наконечники"},
+{"id":"sinew","name":"Жилы","group":"creature","src":"М","where":"любой зверь","biome":"Существа","rar":1,"rho":1.3,"mohs":2,"temp":"горит 300","st":[1,4,5,1,2,0,0],"nrav":"тетива"},
+{"id":"feathers","name":"Перья","group":"creature","src":"М","where":"птицы","biome":"Существа","rar":1,"rho":0.1,"mohs":1,"temp":"горит 250","st":[0,0,4,0,2,1,2],"nrav":"оперение стрел"},
+{"id":"dragon_scale","name":"Чешуя дракона","group":"creature","src":"Л","where":"Пламенные Драконы","biome":"Существа","rar":5,"rho":2.5,"mohs":7,"temp":"не горит","st":[5,5,1,5,3,4,3],"nrav":"жаростойкость"},
+{"id":"steel_hide","name":"Стальная шкура","group":"creature","src":"Л","where":"Сталехищники","biome":"Существа","rar":4,"rho":3,"mohs":5.5,"temp":"горит 900","st":[4,5,3,3,3,1,1],"nrav":"броня без веса металла"},
+{"id":"stone_skin","name":"Каменная кожа","group":"creature","src":"Л","where":"Скалоборцы","biome":"Существа","rar":3,"rho":2.6,"mohs":6,"temp":"1100","st":[4,5,1,4,3,0,1],"nrav":"не пробить"},
+{"id":"phoenix_feather","name":"Перо феникса","group":"creature","src":"Л","where":"Золотые Фениксы","biome":"Существа","rar":5,"rho":0.2,"mohs":2,"temp":"не горит","st":[0,2,4,5,1,5,5],"nrav":"возрождение: спасает один раз"},
+{"id":"crab_shell","name":"Панцирь-кристалл","group":"creature","src":"Л","where":"Кристальные Крабы","biome":"Существа","rar":3,"rho":2.4,"mohs":6,"temp":"800","st":[4,2,0,3,3,3,1],"nrav":"свет в темноте"},
+{"id":"ice_wool","name":"Ледяная шерсть","group":"creature","src":"Л","where":"Ледяношкур, Странники Белого Тумана","biome":"Существа","rar":3,"rho":1.2,"mohs":1,"temp":"горит 400","st":[0,3,5,0,5,2,2],"nrav":"холод не берёт, прячет в снегу"},
+{"id":"glow_hide","name":"Светящаяся шкура","group":"creature","src":"Л","where":"Лунные Рыси","biome":"Существа","rar":3,"rho":1,"mohs":2,"temp":"горит 350","st":[1,3,4,2,3,3,3],"nrav":"тихий шаг"},
+{"id":"crystal_antler","name":"Хрустальный рог","group":"creature","src":"Л","where":"Хрустальные Олени","biome":"Существа","rar":4,"rho":2.2,"mohs":5,"temp":"900","st":[3,2,1,2,3,4,3],"nrav":"ловит свет, фокус"},
+{"id":"seer_eye","name":"Глаз провидца","group":"creature","src":"Л","where":"Лесные Провидцы","biome":"Существа","rar":4,"rho":1.1,"mohs":1,"temp":"горит 250","st":[0,1,2,1,1,5,4],"nrav":"миг предвидения"},
+{"id":"kraken_ink","name":"Чернила кракена","group":"creature","src":"Л","where":"Глубинные Кракены","biome":"Существа","rar":4,"rho":1.1,"temp":"кипит 110","st":[0,0,0,1,3,4,4],"nrav":"руны воды"},
+{"id":"water_scale","name":"Чешуя Раджари","group":"creature","src":"Л","where":"Раджари, Тенери","biome":"Существа","rar":2,"rho":1.2,"mohs":3,"temp":"горит 500","st":[2,3,3,2,3,1,1],"nrav":"не тонет"},
+{"id":"fire_fang","name":"Клык Огненной Змеи","group":"creature","src":"Л","where":"Огненные Змеи","biome":"Существа","rar":3,"rho":2,"mohs":5,"temp":"горит 700","st":[3,2,1,4,1,2,3],"nrav":"жгучий яд"},
+{"id":"guard_bone","name":"Кости стража","group":"creature","src":"Л","where":"Костяные Стражи","biome":"Существа","rar":4,"rho":2.1,"mohs":4,"temp":"горит 700","st":[3,3,1,2,3,3,5],"nrav":"держат духа"},
+{"id":"boulder_eye","name":"Глаз-камень Глыбоглаза","group":"creature","src":"Л","where":"Глыбоглаз","biome":"Существа","rar":3,"rho":3,"mohs":7,"temp":"1300","st":[4,3,0,4,3,3,2],"nrav":"чует дрожь земли"},
+{"id":"uzh_scale","name":"Чешуя Песчаного Ужа","group":"creature","src":"Л","where":"сброшенная, Тел'фарен","biome":"Пустыня","rar":3,"rho":1.6,"mohs":4,"temp":"горит 600","st":[3,4,3,4,2,1,1],"nrav":"лёгкая броня от жара и бурь"},
+{"id":"walker_hide","name":"Кожа Ходока Теней","group":"creature","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"rho":1,"mohs":2,"temp":"горит 300","st":[1,3,4,2,3,2,4],"nrav":"«глаза ночи»"},
+{"id":"scorpion_shell","name":"Панцирь Скара'гула","group":"creature","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":4,"rho":1.5,"mohs":5,"temp":"горит 500","st":[4,4,1,3,2,1,2],"nrav":"лёгкий крепкий щит"},
+{"id":"drakolisk_scale","name":"Чешуя Стеклянного Драколиска","group":"creature","src":"Л","where":"Каменный Лабиринт","biome":"Пустыня","rar":5,"rho":2.6,"mohs":7,"temp":"1200","st":[4,3,1,4,4,5,3],"nrav":"отражает заклинания"},
+{"id":"worm_plate","name":"Панцирь Ксар'тула","group":"creature","src":"Л","where":"ещё никто не добыл","biome":"Пустыня","rar":6,"rho":3.2,"mohs":8,"temp":"1800","st":[5,5,0,5,5,2,3],"nrav":"прочен как камень"},
+{"id":"zharokryl_feather","name":"Перо Жарокрыла","group":"creature","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"rho":0.15,"mohs":1,"temp":"не сгорает","st":[0,1,4,5,0,4,2],"nrav":"горит и не сгорает"},
+{"id":"spider_silk","name":"Паутина Хрустального Паука","group":"creature","src":"Л","where":"Каменный Лабиринт","biome":"Пустыня","rar":4,"rho":1.3,"mohs":4,"temp":"горит 450","st":[4,5,5,2,2,3,2],"nrav":"режущая нить"},
+{"id":"manta_bone","name":"Кость Песчаной Манты","group":"creature","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"rho":0.9,"mohs":3,"temp":"горит 500","st":[2,2,3,3,3,4,3],"nrav":"амулеты ветра"},
+{"id":"dust_goat_wool","name":"Шерсть Пылевого Козла","group":"creature","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":1,"rho":1.3,"mohs":1,"temp":"горит 320","st":[0,2,5,4,3,0,0],"nrav":"от жары днём и холода ночью"},
+{"id":"silk","name":"Шёлк","group":"creature","src":"М","where":"торговля","biome":"Поля","rar":3,"rho":1.34,"mohs":2.5,"temp":"горит 300","st":[0,3,5,1,2,3,2],"nrav":"тонкая ткань для магов"},
+{"id":"woad","name":"Вайда","group":"plant","src":"М","where":"поля","biome":"Поля","rar":1,"power":0,"tox":0,"nrav":"синяя краска"},
+{"id":"albos","name":"Мертвящий Альбос","group":"plant","src":"Л","where":"холодные горы","biome":"Снега","rar":4,"power":5,"tox":5,"nrav":"сила и нет боли, потом крах"},
+{"id":"kalendra","name":"Календра","group":"plant","src":"Л","where":"горные оазисы Тел'фарена","biome":"Пустыня","rar":2,"power":3,"tox":0,"nrav":"заживляет раны","gather":"сорванная грубо теряет силу"},
+{"id":"feinora","name":"Феин'ора","group":"plant","src":"Л","where":"тень лесов Илар'аэн","biome":"Лес","rar":2,"power":2,"tox":0,"nrav":"успокаивает, от страха"},
+{"id":"artanvaar","name":"Артан'ваар","group":"plant","src":"Л","where":"пустыни Тел'фарена","biome":"Пустыня","rar":3,"power":3,"tox":0,"nrav":"вода в корнях, защита от жара","gather":"повреждённый корень долго не цветёт"},
+{"id":"lorfennis","name":"Лор'феннис","group":"plant","src":"Л","where":"влажные леса Илар'аэн","biome":"Лес","rar":1,"power":1,"tox":0,"nrav":"освежает; лиана на верёвки"},
+{"id":"nargullis","name":"Нар'гуллис","group":"plant","src":"Л","where":"болота Мирил'нуар","biome":"Болота","rar":2,"power":3,"tox":0,"nrav":"иммунитет, от яда"},
+{"id":"morduun","name":"Мор'дуун","group":"plant","src":"Л","where":"скалы Айлас'сил","biome":"Снега","rar":2,"power":2,"tox":0,"nrav":"защита, пропитка кожи"},
+{"id":"fialaran","name":"Фиал'аран","group":"plant","src":"Л","where":"Терамор","biome":"Горы и пещеры","rar":1,"power":1,"tox":0,"nrav":"ягоды на вино"},
+{"id":"galindras","name":"Галин'драс","group":"plant","src":"Л","where":"болота Мирил'нуар","biome":"Болота","rar":2,"power":3,"tox":1,"nrav":"усыпляет"},
+{"id":"aelinsur","name":"Аэлин'сур","group":"plant","src":"Л","where":"склоны Айлас'сил","biome":"Снега","rar":1,"power":2,"tox":0,"nrav":"от простуды"},
+{"id":"lorinara","name":"Лори'нара","group":"plant","src":"Л","where":"пустыни Тел'фарена","biome":"Пустыня","rar":2,"power":1,"tox":0,"nrav":"краситель"},
+{"id":"silidora","name":"Сили'дора","group":"plant","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":2,"power":1,"tox":0,"nrav":"пряность, придаёт сил в пути"},
+{"id":"arfellan","name":"Ар'феллан","group":"plant","src":"Л","where":"поля Мирил'нуар","biome":"Поля","rar":1,"power":1,"tox":0,"nrav":"аромат, духи"},
+{"id":"dunagalad","name":"Дуна'галад","group":"plant","src":"Л","where":"тёмные чащи Илар'аэн","biome":"Лес","rar":3,"power":4,"tox":1,"nrav":"видеть магические ауры"},
+{"id":"firkales","name":"Фир'калес","group":"plant","src":"Л","where":"пещеры Терамора","biome":"Горы и пещеры","rar":3,"power":4,"tox":0,"nrav":"усиливает магию, мана"},
+{"id":"lamiannor","name":"Лам'ианнор","group":"plant","src":"Л","where":"снега Айлас'сил","biome":"Снега","rar":2,"power":3,"tox":0,"nrav":"хранит тепло"},
+{"id":"aiefellon","name":"Айэ'феллон","group":"plant","src":"Л","where":"Мирил'нуар","biome":"Болота","rar":3,"power":3,"tox":2,"nrav":"иллюзии"},
+{"id":"selinar","name":"Сели'нар","group":"plant","src":"Л","where":"вершины Айлас'сил","biome":"Снега","rar":4,"power":5,"tox":0,"nrav":"сильное восстановление"},
+{"id":"galtana","name":"Гал'тана","group":"plant","src":"Л","where":"пустыни Тел'фарена","biome":"Пустыня","rar":4,"power":4,"tox":5,"nrav":"семена гасят магию"},
+{"id":"braigol_whisper","name":"Шепот Брай'гола","group":"plant","src":"Л","where":"пустыня Брай'гол","biome":"Край огненных теней","rar":3,"power":2,"tox":0,"nrav":"гудит перед бурей; пряность"},
+{"id":"lumeari_light","name":"Свет Люмиари","group":"plant","src":"Л","where":"оазис Люмеари","biome":"Особые места","rar":5,"power":5,"tox":0,"nrav":"мощное лечение, свет во тьме"},
+{"id":"mordakar_shade","name":"Тени Мор'дакара","group":"plant","src":"Л","where":"леса Мор'дакара","biome":"Край огненных теней","rar":3,"power":2,"tox":2,"nrav":"краска, рунные чернила"},
+{"id":"leortar_flower","name":"Каменный Цветок Леор'тара","group":"plant","src":"Л","where":"лавовые равнины","biome":"Край огненных теней","rar":4,"power":4,"tox":0,"nrav":"присадка: твёрдость и упругость металлу"},
+{"id":"pozhen_cactus","name":"Пожень-Кактус","group":"plant","src":"Л","where":"разломы и пещеры","biome":"Край огненных теней","rar":2,"power":1,"tox":0,"nrav":"вода; закалка"},
+{"id":"mirakar_drops","name":"Капли Мир'акара","group":"plant","src":"Л","where":"вулканическое стекло","biome":"Край огненных теней","rar":2,"power":1,"tox":0,"nrav":"вода"},
+{"id":"brogaar","name":"Брог'аар","group":"plant","src":"Л","where":"пещеры Айлас'сил","biome":"Снега","rar":1,"power":1,"tox":0,"nrav":"тепло; подкладка брони"},
+{"id":"silamar","name":"Силь'амар","group":"plant","src":"Л","where":"пещеры Терамора","biome":"Горы и пещеры","rar":2,"power":1,"tox":0,"nrav":"светится; краска"},
+{"id":"belgalad","name":"Бел'галад","group":"plant","src":"Л","where":"леса Илар'аэн","biome":"Лес","rar":2,"power":3,"tox":0,"nrav":"лечит дыхание"},
+{"id":"fainkad","name":"Фаин'кад","group":"plant","src":"Л","where":"леса Айлас'сил","biome":"Снега","rar":1,"power":2,"tox":0,"nrav":"целебный бульон"},
+{"id":"stoneleaf","name":"Камнелист","group":"plant","src":"Л","where":"каменистые плато Тел'фарена","biome":"Пустыня","rar":2,"power":3,"tox":1,"nrav":"сок: выносливость; листья звенят"},
+{"id":"flameseed","name":"Пламесемя","group":"plant","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":3,"power":3,"tox":1,"nrav":"семена греются от влаги и вспыхивают"},
+{"id":"moon_cactus","name":"Лунный Кактус","group":"plant","src":"Л","where":"Тел'фарен","biome":"Пустыня","rar":4,"power":4,"tox":0,"nrav":"сон; сок усиливает воду и свет","gather":"цветёт несколько ночей в году"},
+{"id":"chamomile","name":"Ромашка","group":"plant","src":"М","where":"поля","biome":"Поля","rar":1,"power":1,"tox":0,"nrav":"лечение"},
+{"id":"stjohnswort","name":"Зверобой","group":"plant","src":"М","where":"поля","biome":"Поля","rar":1,"power":1,"tox":0,"nrav":"лечение, бодрость"},
+{"id":"plantain","name":"Подорожник","group":"plant","src":"М","where":"везде","biome":"Поля","rar":1,"power":1,"tox":0,"nrav":"останавливает кровь"},
+{"id":"thyme","name":"Чабрец","group":"plant","src":"М","where":"сухие холмы","biome":"Поля","rar":1,"power":1,"tox":0,"nrav":"от кашля"},
+{"id":"wormwood","name":"Полынь","group":"plant","src":"М","where":"степь","biome":"Поля","rar":1,"power":2,"tox":1,"nrav":"отгоняет духов"},
+{"id":"aconite","name":"Аконит","group":"plant","src":"М","where":"горные луга","biome":"Горы и пещеры","rar":3,"power":4,"tox":5,"nrav":"против оборотней"},
+{"id":"garlic","name":"Чеснок","group":"plant","src":"М","where":"огороды","biome":"Поля","rar":1,"power":2,"tox":0,"nrav":"против вампиров"},
+{"id":"belladonna","name":"Белладонна","group":"plant","src":"М","where":"лесные опушки","biome":"Лес","rar":2,"power":3,"tox":4,"nrav":"яд, расширяет зрачки"},
+{"id":"hemlock","name":"Болиголов","group":"plant","src":"М","where":"сырые луга","biome":"Болота","rar":2,"power":3,"tox":5,"nrav":"яд"},
+{"id":"mandrake","name":"Мандрагора","group":"plant","src":"М","where":"старые кладбища","biome":"Особые места","rar":4,"power":4,"tox":3,"nrav":"ритуалы"},
+{"id":"poppy","name":"Мак","group":"plant","src":"М","where":"поля","biome":"Поля","rar":1,"power":2,"tox":2,"nrav":"обезболивание"},
+{"id":"nettle","name":"Крапива","group":"plant","src":"М","where":"везде","biome":"Поля","rar":1,"power":1,"tox":0,"nrav":"волокно, кровь"},
+{"id":"flax","name":"Лён","group":"plant","src":"М","where":"поля","biome":"Поля","rar":1,"power":0,"tox":0,"nrav":"волокно: полотно"},
+{"id":"hemp","name":"Конопля","group":"plant","src":"М","where":"поля","biome":"Поля","rar":1,"power":0,"tox":0,"nrav":"волокно: верёвки, тетива"},
+{"id":"valerian","name":"Валериана","group":"plant","src":"М","where":"сырые луга","biome":"Поля","rar":1,"power":2,"tox":0,"nrav":"сон"},
+{"id":"fly_agaric","name":"Мухомор","group":"plant","src":"М","where":"леса","biome":"Лес","rar":1,"power":3,"tox":4,"nrav":"ярость и видения"},
+{"id":"cinderwort","name":"Пепельник","group":"plant","src":"Н","where":"на кострищах","biome":"Поля","rar":2,"power":2,"tox":0,"nrav":"зола для флюса"},
+{"id":"forge_fern","name":"Кузнечный папоротник","group":"plant","src":"Н","where":"только над рудной жилой","biome":"Горы и пещеры","rar":3,"power":1,"tox":0,"nrav":"подсказка горняку: тут руда"},
+{"id":"weep_grass","name":"Плач-трава","group":"plant","src":"Н","where":"сырые низины","biome":"Болота","rar":3,"power":2,"tox":0,"nrav":"вянет рядом с вампиром"},
+{"id":"star_lichen","name":"Звёздный лишайник","group":"plant","src":"Н","where":"кратеры звездопадов","biome":"Снега","rar":5,"power":4,"tox":0,"nrav":"хранит звёздный свет"},
+{"id":"hush_root","name":"Корень-молчун","group":"plant","src":"Н","where":"глухие чащи","biome":"Лес","rar":4,"power":4,"tox":3,"nrav":"лишает голоса и заклинаний"},
+{"id":"water","name":"Вода","group":"liquid","src":"М","where":"реки, колодцы","biome":"Реки и озёра","rar":1,"nrav":"основа зелий; закалка: твёрже, может треснуть"},
+{"id":"oil","name":"Масло","group":"liquid","src":"М","where":"из семян","biome":"Поля","rar":1,"nrav":"закалка: прочнее; основа составов"},
+{"id":"brine","name":"Рассол","group":"liquid","src":"М","where":"соль и вода","biome":"Ремесло","rar":1,"nrav":"жёсткая закалка"},
+{"id":"fat","name":"Жир","group":"liquid","src":"М","where":"от зверя","biome":"Существа","rar":1,"nrav":"основа ядов и масел на клинок"},
+{"id":"beeswax","name":"Пчелиный воск","group":"liquid","src":"М","where":"ульи","biome":"Поля","rar":1,"nrav":"пропитка, печати"},
+{"id":"wine","name":"Вино Фиал'арана","group":"liquid","src":"Л","where":"Терамор","biome":"Горы и пещеры","rar":2,"nrav":"основа сильных зелий"},
+{"id":"blood","name":"Кровь","group":"liquid","src":"Л","where":"жертва или враг","biome":"Особые места","rar":3,"nrav":"цена рун; закалка на крови"},
+{"id":"seven_hues","name":"Вода Реки Семи Оттенков","group":"liquid","src":"Л","where":"одна река","biome":"Особые места","rar":5,"nrav":"черта зависит от часа"},
+{"id":"mirror_water","name":"Вода Озера Зеркал","group":"liquid","src":"Л","where":"Озеро Зеркал","biome":"Край огненных теней","rar":4,"nrav":"отражение"},
+{"id":"plateau_snow","name":"Снег Замёрзшего Плато","group":"liquid","src":"Н","where":"снега","biome":"Снега","rar":3,"nrav":"закалка холодом"},
+{"id":"green_flame_oil","name":"Масло зелёного пламени","group":"liquid","src":"Р","where":"алхимики","biome":"Особые места","rar":4,"nrav":"горит в воде"},
+{"id":"necro_ink","name":"Чернила некроманта","group":"liquid","src":"Р","where":"тёмные культы","biome":"Особые места","rar":4,"nrav":"тёмные письмена"},
+{"id":"rune_dust","name":"Рунная пыль","group":"ritual","src":"Р","where":"орочьи руины","biome":"Особые места","rar":3,"nrav":"оживляет слабую руну"},
+{"id":"rune_shard","name":"Слабый рунный осколок","group":"ritual","src":"Р","where":"руины","biome":"Особые места","rar":2,"nrav":"обрывок формулы"},
+{"id":"orc_carving","name":"Осколок орочьей резьбы","group":"ritual","src":"Р","where":"орочьи руины","biome":"Особые места","rar":3,"nrav":"образец для гнома-резчика"},
+{"id":"gnome_mark","name":"Гномья связующая метка","group":"ritual","src":"Р","where":"гномы","biome":"Горы и пещеры","rar":3,"nrav":"держит руну в металле"},
+{"id":"rune_chalk","name":"Рунный мел","group":"ritual","src":"Р","where":"гномы","biome":"Горы и пещеры","rar":2,"nrav":"разметка рун"},
+{"id":"bone_ash","name":"Костяной пепел","group":"ritual","src":"Р","where":"сожжённые кости","biome":"Ремесло","rar":1,"nrav":"флюс, ритуалы"},
+{"id":"soul_ash","name":"Пепел души","group":"ritual","src":"Р","where":"нежить","biome":"Особые места","rar":5,"nrav":"запретный; требует высокой Воли"},
+{"id":"soul_slag","name":"Чёрный душесвязный шлак","group":"ritual","src":"Р","where":"тёмные горны","biome":"Особые места","rar":5,"nrav":"связывает душу с металлом"},
+{"id":"demon_ore","name":"Демонически спаянная руда","group":"ritual","src":"Р","where":"разломы","biome":"Край огненных теней","rar":5,"nrav":"демоническая сила"},
+{"id":"spirit_ore","name":"Руда с духовным следом","group":"ritual","src":"Р","where":"старые шахты","biome":"Горы и пещеры","rar":4,"nrav":"в металле чей-то дух"},
+{"id":"feralas_flake","name":"Пепельная чешуйка руны Фераласа","group":"ritual","src":"Р","where":"Край огненных теней","biome":"Край огненных теней","rar":5,"nrav":"след божьего огня"},
+{"id":"flux","name":"Флюс","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"смесь для чистой плавки","recipe":[["sulfur",1],["cave_salt",1],["coal",1]],"out":2},
+{"id":"planks","name":"Доски","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"щиты, ложа, мебель","recipe":[["@wood",1]],"out":2},
+{"id":"billet","name":"Брус","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"рукояти, древки, основы","recipe":[["@wood",1]],"out":2},
+{"id":"glue","name":"Клей и смола","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"склейка составных частей","recipe":[["pine",1],["bone",1]],"out":1},
+{"id":"straps","name":"Ремни","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"крепления","recipe":[["leather",1]],"out":3},
+{"id":"cloth","name":"Полотно","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"лёгкая броня, обмотки","recipe":[["flax",3]],"out":1},
+{"id":"bowstring","name":"Тетива","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"луки и арбалеты","recipe":[["sinew",2]],"out":1},
+{"id":"rivets","name":"Заклёпки","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"средняя броня, шлемы","recipe":[["iron",1]],"out":10},
+{"id":"rings","name":"Кольца для кольчуги","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"кольчуга","recipe":[["iron",1]],"out":10},
+{"id":"wire","name":"Проволока","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"украшения, обмотка","recipe":[["silver",1]],"out":10},
+{"id":"bronze_fitting","name":"Бронзовые накладки","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"гарды, навершия, кольца","recipe":[["bronze",1]],"out":4},
+{"id":"gold_fitting","name":"Золотые накладки","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":3,"nrav":"дорогие гарды и отделка","recipe":[["gold",1]],"out":8},
+{"id":"blue_glass","name":"Синее стекло","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":2,"nrav":"вставки в гарды","recipe":[["sand",2],["copper",1],["coal",1]],"out":4}
+],
+"items": [
+{"id":"dagger","name":"Кинжал","cat":"Оружие","base":"урон 7","matters":"твёрдость","parts":[["@metal",1],["billet",1],["straps",1]]},
+{"id":"sword","name":"Меч","cat":"Оружие","base":"урон 10","matters":"твёрдость, прочность","parts":[["@metal",2],["bronze_fitting",1],["billet",1],["straps",1]]},
+{"id":"greatsword","name":"Двуручный меч","cat":"Оружие","base":"урон 16","matters":"прочность, плотность","parts":[["@metal",4],["billet",1],["straps",2]]},
+{"id":"axe","name":"Топор","cat":"Оружие","base":"урон 12","matters":"плотность, твёрдость","parts":[["@metal",2],["bronze_fitting",1],["billet",2],["straps",1]]},
+{"id":"mace","name":"Булава","cat":"Оружие","base":"урон 12","matters":"плотность","parts":[["@metal",3],["billet",1]]},
+{"id":"spear","name":"Копьё","cat":"Оружие","base":"урон 11","matters":"гибкость древка","parts":[["@metal",1],["billet",2]]},
+{"id":"short_bow","name":"Короткий лук","cat":"Луки","base":"урон 11","matters":"гибкость","parts":[["billet",1],["bowstring",1],["straps",1]]},
+{"id":"long_bow","name":"Длинный лук","cat":"Луки","base":"урон 14","matters":"гибкость, прочность","parts":[["billet",2],["bowstring",1],["straps",1]]},
+{"id":"crossbow","name":"Арбалет","cat":"Луки","base":"урон 18, медленный","matters":"прочность","parts":[["planks",2],["@metal",1],["brass",1],["bowstring",1]]},
+{"id":"arrows","name":"Стрелы (20)","cat":"Луки","base":"добавка от наконечника","matters":"твёрдость","parts":[["billet",2],["@metal",1],["feathers",1]]},
+{"id":"staff","name":"Посох","cat":"Магия","base":"урон 10","matters":"магия, дух","parts":[["billet",2],["@gem",1],["straps",1]]},
+{"id":"wand","name":"Жезл","cat":"Магия","base":"урон 7","matters":"магия, дух","parts":[["billet",1],["@gem",1]]},
+{"id":"drum","name":"Бубен","cat":"Магия","base":"урон 10","matters":"дух","parts":[["planks",1],["hide",1],["sinew",1]]},
+{"id":"wood_shield","name":"Деревянный щит","cat":"Щиты","base":"защита","matters":"прочность","parts":[["planks",3],["@metal",1],["straps",1]]},
+{"id":"bound_shield","name":"Окованный щит","cat":"Щиты","base":"защита","matters":"прочность","parts":[["planks",3],["@metal",2],["leather",1]]},
+{"id":"metal_shield","name":"Железный щит","cat":"Щиты","base":"защита","matters":"прочность, плотность","parts":[["@metal",4],["straps",2]]},
+{"id":"light_cuirass","name":"Лёгкая кираса","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",4]]},
+{"id":"light_helm","name":"Лёгкий шлем","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",2]]},
+{"id":"light_legs","name":"Лёгкие поножи","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",3]]},
+{"id":"light_gloves","name":"Лёгкие перчатки","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1]]},
+{"id":"light_boots","name":"Лёгкие сапоги","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1]]},
+{"id":"medium_cuirass","name":"Средняя кираса","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",4],["rivets",10]]},
+{"id":"medium_helm","name":"Средний шлем","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",2],["rivets",5]]},
+{"id":"medium_legs","name":"Средние поножи","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",3],["rivets",8]]},
+{"id":"medium_gloves","name":"Средние перчатки","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1],["rivets",3]]},
+{"id":"medium_boots","name":"Средние сапоги","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1],["rivets",3]]},
+{"id":"heavy_cuirass","name":"Тяжёлая кираса","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",6],["straps",2]]},
+{"id":"heavy_helm","name":"Тяжёлый шлем","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",3],["straps",1]]},
+{"id":"heavy_legs","name":"Тяжёлые поножи","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",4],["straps",2]]},
+{"id":"heavy_gloves","name":"Тяжёлые перчатки","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",2],["straps",1]]},
+{"id":"heavy_boots","name":"Тяжёлые сапоги","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",2],["straps",1]]},
+{"id":"ring","name":"Кольцо","cat":"Украшения","base":"без урона","matters":"магия камня","parts":[["wire",1]]},
+{"id":"amulet","name":"Амулет","cat":"Украшения","base":"без урона","matters":"магия, дух","parts":[["straps",1],["@gem",1]]},
+{"id":"pickaxe","name":"Кирка","cat":"Инструменты","base":"добыча руды","matters":"твёрдость","parts":[["@metal",2],["billet",1]]},
+{"id":"wood_axe","name":"Топор лесоруба","cat":"Инструменты","base":"рубка дерева","matters":"твёрдость","parts":[["@metal",2],["billet",1]]},
+{"id":"hammer","name":"Молот кузнеца","cat":"Инструменты","base":"ковка","matters":"плотность","parts":[["@metal",2],["billet",1]]},
+{"id":"sickle","name":"Серп","cat":"Инструменты","base":"сбор трав","matters":"твёрдость","parts":[["@metal",1],["billet",1]]},
+{"id":"skinning_knife","name":"Нож для шкур","cat":"Инструменты","base":"снятие шкур","matters":"твёрдость","parts":[["@metal",1],["billet",1]]},
+{"id":"pouch","name":"Мешочек","cat":"Сумки","base":"в нём лежит всё, что брошено на землю","matters":"нет","parts":[["cloth",1],["straps",1]]}
+],
+"potions": [
+{"id":"heal_small","name":"Малое лечебное","effect":"немного HP","parts":[["water",1],["plantain",2]]},
+{"id":"heal","name":"Лечебное","effect":"HP","parts":[["water",1],["kalendra",2]]},
+{"id":"heal_great","name":"Великое лечебное","effect":"много HP","parts":[["wine",1],["lumeari_light",1]]},
+{"id":"stamina","name":"Выносливости","effect":"стамина","parts":[["water",1],["stoneleaf",1]]},
+{"id":"mana","name":"Маны","effect":"мана","parts":[["water",1],["firkales",1]]},
+{"id":"antidote","name":"Противоядие","effect":"снимает яд","parts":[["water",1],["nargullis",1]]},
+{"id":"cold_ward","name":"От холода","effect":"защита от мороза","parts":[["wine",1],["lamiannor",1]]},
+{"id":"heat_ward","name":"От жары","effect":"защита от зноя","parts":[["water",1],["artanvaar",1]]},
+{"id":"courage","name":"Против страха","effect":"от чар страха","parts":[["water",1],["feinora",1]]},
+{"id":"sight","name":"Зрения","effect":"видеть магические ауры","parts":[["water",1],["dunagalad",1]]},
+{"id":"berserk","name":"Берсерка","effect":"сила и нет боли, потом слабость","parts":[["wine",1],["albos",1]]},
+{"id":"sleep","name":"Сонное","effect":"усыпляет","parts":[["water",1],["valerian",2]]},
+{"id":"poison","name":"Яд на клинок","effect":"урон со временем","parts":[["fat",1],["belladonna",1]]},
+{"id":"hush_poison","name":"Гасящий яд","effect":"не даёт колдовать","parts":[["fat",1],["galtana",1]]},
+{"id":"wolf_oil","name":"Масло против оборотней","effect":"урон оборотням","parts":[["fat",1],["aconite",1],["silver",1]]},
+{"id":"vamp_oil","name":"Масло против вампиров","effect":"урон вампирам","parts":[["fat",1],["garlic",1],["aspen",1]]},
+{"id":"fire_mix","name":"Огненная смесь","effect":"поджигает","parts":[["fat",1],["flameseed",1]]}
+],
+"combos": [
+{"ids":["felendar","frost_crystal"],"text":"ссора: часто трескается, но шедевр бьёт паром"},
+{"ids":["kelerit","feralas_dance"],"text":"живой клинок: пламенный хлыст, по воле снова меч"},
+{"ids":["astarion","gnome_heart"],"text":"молот, лёгкий в руке и тяжёлый при ударе"},
+{"ids":["vintarion","elven_song"],"text":"посох, который поёт перед враждебной магией"},
+{"ids":["miridian"],"text":"с чем угодно: удваивает чужой нрав вместе с недостатком"},
+{"ids":["luminium","silver","aspen"],"text":"Убийца ночи: против вампиров"},
+{"ids":["solarit","seven_hues"],"text":"на рассвете: копьё, вспыхивающее раз в день"},
+{"ids":["bone_iron","blood_garnet","blood"],"text":"растёт с убийствами, но пьёт хозяина"},
+{"ids":["mute_ore","lead"],"text":"оковы и щит против магов"},
+{"ids":["phoenix_feather","selinar","aurelia"],"text":"амулет, спасающий от смерти один раз"},
+{"ids":["steelleaf","steel_hide"],"text":"«деревянный доспех», тихий и лёгкий"},
+{"ids":["pirraxite","inseralite"],"text":"равновесие: ни жара, ни стужа не берут"},
+{"ids":["spider_silk","green_whisper"],"text":"лук с невидимой тетивой"},
+{"ids":["glass_spar","zharokryl_feather"],"text":"клинок, за которым тянутся миражи"},
+{"ids":["blood_root","sangrit"],"text":"копьё, что лечит хозяина чужой кровью и требует всё больше"},
+{"ids":["kvarrilite","gnome_iron"],"text":"сторожевой колокол, звенящий перед бедой"}
+]
+}
+</script>
+<script type="text/plain" id="pictures">
+# Список картинок. Галочка: [ ] заменить на [x] и дописать в конец строки | путь к файлу от корня репозитория.
+# галочка | имя файла без .png | длинная сторона в точках | чей материал | сумка или мир | что нарисовать
+
+# 1. Нужны сейчас: мешочек и значки для сумки всего, из чего сделаны вещи игры
+[ ] | log_oak | 128 | oak | сумка | короткое полено с корой и видимым срезом: раскидистый дуб
+[ ] | log_ash | 128 | ash | сумка | короткое полено с корой и видимым срезом: высокий ясень с перистыми листьями
+[ ] | log_walnut | 128 | walnut | сумка | короткое полено с корой и видимым срезом: ореховое дерево
+[ ] | icon_sand | 128 | sand | сумка | кусок: горка песка
+[ ] | icon_hide | 128 | hide | сумка | растянутая сырая шкура
+[ ] | icon_leather | 128 | leather | сумка | коричневый свёрнутый кусок кожи
+[ ] | icon_wool | 128 | wool | сумка | моток светлой шерсти
+[ ] | icon_woad | 128 | woad | сумка | сорванный пучок или плод: высокое растение с сизыми листьями и жёлтыми цветами
+[ ] | icon_lorinara | 128 | lorinara | сумка | сорванный пучок или плод: яркий красный куст (вид предложен)
+[ ] | icon_flax | 128 | flax | сумка | сорванный пучок или плод: тонкие стебли с голубыми цветами
+[ ] | icon_flux | 128 | flux | сумка | горсть серо-жёлтой смеси
+[ ] | icon_straps | 128 | straps | сумка | связка кожаных ремней
+[ ] | icon_cloth | 128 | cloth | сумка | рулон ткани
+[ ] | icon_bronze_fitting | 128 | bronze_fitting | сумка | бронзовая гарда, навершие и кольцо
+[ ] | icon_gold_fitting | 128 | gold_fitting | сумка | золотая гарда и кольца
+[ ] | icon_blue_glass | 128 | blue_glass | сумка | горсть гранёных синих стекляшек
+[ ] | pouch | 256 | pouch | мир | небольшой завязанный холщовый мешочек, стоит на земле
+[ ] | icon_oak_bark | 128 | oak | сумка | пласт шершавой бурой дубовой коры
+[x] | ore_copper | 128 | copper | сумка | кусок руды размером с кулак: рыжий металл, зелёный налёт | engine/assets/matter-fire-v1/ore_copper.png
+[x] | ingot_copper | 128 | copper | сумка | слиток, цвет и блеск: рыжий металл, зелёный налёт | engine/assets/matter-fire-v1/ingot_copper.png
+[x] | ore_tin | 128 | tin | сумка | кусок руды размером с кулак: тусклый серо-белый | Resurse/assets/upload/images/materials/tin_ore/tin_ore-tin_ore-icon.png
+[x] | ingot_tin | 128 | tin | сумка | слиток, цвет и блеск: тусклый серо-белый | Resurse/assets/upload/images/materials/tin_ingot/tin_ingot-tin_ingot-icon.png
+[x] | ore_iron | 128 | iron | сумка | кусок руды размером с кулак: бурая порода, ржаво-рыжие полосы | engine/assets/matter-fire-v1/ore_iron.png
+[x] | ingot_iron | 128 | iron | сумка | слиток, цвет и блеск: бурая порода, ржаво-рыжие полосы | engine/assets/matter-fire-v1/ingot_iron.png
+[x] | ore_silver | 128 | silver | сумка | кусок руды размером с кулак: белёсые нити в сером камне | engine/assets/matter-fire-v1/ore_silver.png
+[x] | ingot_silver | 128 | silver | сумка | слиток, цвет и блеск: белёсые нити в сером камне | engine/assets/matter-fire-v1/ingot_silver.png
+[x] | ore_gold | 128 | gold | сумка | кусок руды размером с кулак: жёлтые зёрна в светлом кварце | engine/assets/matter-fire-v1/ore_gold.png
+[x] | ingot_gold | 128 | gold | сумка | слиток, цвет и блеск: жёлтые зёрна в светлом кварце | engine/assets/matter-fire-v1/ingot_gold.png
+[x] | ingot_bronze | 128 | bronze | сумка | слиток, цвет и блеск: тёплый коричнево-золотой | Resurse/assets/upload/images/materials/bronze_ingot/bronze_ingot-bronze_ingot-icon.png
+[x] | ingot_steel | 128 | steel | сумка | слиток, цвет и блеск: холодный серый с чистым бликом | Resurse/assets/upload/images/materials/steel_ingot/steel_ingot-steel_ingot-icon.png
+[x] | icon_coal | 128 | coal | сумка | чёрные блестящие пласты | Resurse/assets/upload/images/materials/coal_chunk/coal_chunk-coal_chunk-icon.png
+[x] | icon_sulfur | 128 | sulfur | сумка | жёлтая корка | Resurse/assets/upload/images/materials/sulfur_crust/sulfur_crust-sulfur_crust-icon.png
+[x] | icon_cave_salt | 128 | cave_salt | сумка | белые кубики | Resurse/assets/upload/images/materials/cave_salt/cave_salt-cave_salt-icon.png
+[x] | icon_rivets | 128 | rivets | сумка | горсть заклёпок | Resurse/assets/upload/images/materials/iron_rivets/iron_rivets-iron_rivets-icon.png
+[x] | icon_rings | 128 | rings | сумка | горсть колец | Resurse/assets/upload/images/materials/chain_links/chain_links-chain_links-icon.png
+[x] | icon_wire | 128 | wire | сумка | моток проволоки | Resurse/assets/upload/images/materials/silver_wire/silver_wire-silver_wire-icon.png
+
+# 2. Следом: откуда это добывают (жилы, деревья, кусты)
+[ ] | vein_tin | 256 | tin | мир | выход породы высотой около метра с хорошо видной жилой: тусклый серо-белый
+[ ] | tree_ash | 450 | ash | мир | дерево целиком, без корней и земли: высокий ясень с перистыми листьями
+[ ] | tree_walnut | 450 | walnut | мир | дерево целиком, без корней и земли: ореховое дерево
+[ ] | node_sand | 256 | sand | мир | месторождение около метра, видно: горка песка
+[ ] | plant_woad | 256 | woad | мир | растение целиком на месте роста: высокое растение с сизыми листьями и жёлтыми цветами
+[ ] | plant_lorinara | 256 | lorinara | мир | растение целиком на месте роста: яркий красный куст (вид предложен)
+[ ] | plant_flax | 256 | flax | мир | растение целиком на месте роста: тонкие стебли с голубыми цветами
+[x] | vein_copper | 256 | copper | мир | выход породы высотой около метра с хорошо видной жилой: рыжий металл, зелёный налёт | engine/assets/matter-fire-v1/vein_copper.png
+[x] | vein_iron | 256 | iron | мир | выход породы высотой около метра с хорошо видной жилой: бурая порода, ржаво-рыжие полосы | engine/assets/matter-fire-v1/vein_iron.png
+[x] | vein_silver | 256 | silver | мир | выход породы высотой около метра с хорошо видной жилой: белёсые нити в сером камне | engine/assets/matter-fire-v1/vein_silver.png
+[x] | vein_gold | 256 | gold | мир | выход породы высотой около метра с хорошо видной жилой: жёлтые зёрна в светлом кварце | engine/assets/matter-fire-v1/vein_gold.png
+[x] | tree_oak | 450 | oak | мир | дерево целиком, без корней и земли: раскидистый дуб | engine/assets/nature-brush-v2/oak_ancient.png
+
+# 3. Позже: значки остальных материалов, вещей и зелий
+[ ] | ingot_luminium | 128 | luminium | сумка | слиток, цвет и блеск: молочно-белый, чистый светлый блеск
+[ ] | ingot_miridian | 128 | miridian | сумка | слиток, цвет и блеск: полупрозрачный перламутровый (вид предложен)
+[ ] | ingot_kelerit | 128 | kelerit | сумка | слиток, цвет и блеск: текучий сине-стальной (вид предложен)
+[ ] | ingot_astarion | 128 | astarion | сумка | слиток, цвет и блеск: чёрный метеорит с искрами-звёздами
+[ ] | ore_mithril | 128 | mithril | сумка | кусок руды размером с кулак: очень светлое серебро с голубым отливом
+[ ] | ingot_mithril | 128 | mithril | сумка | слиток, цвет и блеск: очень светлое серебро с голубым отливом
+[ ] | ore_sangrit | 128 | sangrit | сумка | кусок руды размером с кулак: тёмно-алый, поверхность как живая
+[ ] | ingot_sangrit | 128 | sangrit | сумка | слиток, цвет и блеск: тёмно-алый, поверхность как живая
+[ ] | ore_lead | 128 | lead | сумка | кусок руды размером с кулак: тяжёлый матовый сине-серый
+[ ] | ingot_lead | 128 | lead | сумка | слиток, цвет и блеск: тяжёлый матовый сине-серый
+[ ] | ore_platinum | 128 | platinum | сумка | кусок руды размером с кулак: плотный белый, холодный блеск
+[ ] | ingot_platinum | 128 | platinum | сумка | слиток, цвет и блеск: плотный белый, холодный блеск
+[ ] | ore_meteoric | 128 | meteoric | сумка | кусок руды размером с кулак: тёмное железо с узором и оплавленной коркой
+[ ] | ingot_meteoric | 128 | meteoric | сумка | слиток, цвет и блеск: тёмное железо с узором и оплавленной коркой
+[ ] | ore_storm_copper | 128 | storm_copper | сумка | кусок руды размером с кулак: медь с синими прожилками-молниями
+[ ] | ingot_storm_copper | 128 | storm_copper | сумка | слиток, цвет и блеск: медь с синими прожилками-молниями
+[ ] | ore_mute_ore | 128 | mute_ore | сумка | кусок руды размером с кулак: матовый чёрно-серый, не отражает свет
+[ ] | ingot_mute_ore | 128 | mute_ore | сумка | слиток, цвет и блеск: матовый чёрно-серый, не отражает свет
+[ ] | ore_bone_iron | 128 | bone_iron | сумка | кусок руды размером с кулак: бурое железо с белыми прожилками, как кость
+[ ] | ingot_bone_iron | 128 | bone_iron | сумка | слиток, цвет и блеск: бурое железо с белыми прожилками, как кость
+[ ] | ore_rust_stone | 128 | rust_stone | сумка | кусок руды размером с кулак: пористый ржаво-бурый ком с дырочками
+[ ] | ingot_rust_stone | 128 | rust_stone | сумка | слиток, цвет и блеск: пористый ржаво-бурый ком с дырочками
+[ ] | ingot_brass | 128 | brass | сумка | слиток, цвет и блеск: светлый жёлтый
+[ ] | ingot_patterned_steel | 128 | patterned_steel | сумка | слиток, цвет и блеск: серый с волнистым узором
+[ ] | ingot_gnome_iron | 128 | gnome_iron | сумка | слиток, цвет и блеск: тёмный, зернистый, с клеймом гномов
+[ ] | ingot_deep_steel | 128 | deep_steel | сумка | слиток, цвет и блеск: тёмная сталь с жёлтым отливом
+[ ] | ingot_forge_steel | 128 | forge_steel | сумка | слиток, цвет и блеск: чёрная сталь с красной кромкой
+[ ] | ingot_moon_silver | 128 | moon_silver | сумка | слиток, цвет и блеск: серебро с мягким белым свечением
+[ ] | ingot_living_bronze | 128 | living_bronze | сумка | слиток, цвет и блеск: бронза с зелёными жилками
+[ ] | ingot_ringing_ice | 128 | ringing_ice | сумка | слиток, цвет и блеск: ледяно-голубой, почти прозрачный
+[ ] | ingot_anchor_metal | 128 | anchor_metal | сумка | слиток, цвет и блеск: почти чёрный с искрами
+[ ] | log_steelleaf | 128 | steelleaf | сумка | короткое полено с корой и видимым срезом: толстые листья цвета стали
+[ ] | log_sunflame | 128 | sunflame | сумка | короткое полено с корой и видимым срезом: толстые ветви, чёрные кристаллы на коре
+[ ] | log_thorntrunk | 128 | thorntrunk | сумка | короткое полено с корой и видимым срезом: толстый ствол в шипах, почти без листьев
+[ ] | log_blood_root | 128 | blood_root | сумка | короткое полено с корой и видимым срезом: тёмно-серый ствол, красные прожилки, сухая крона
+[ ] | log_rain_palm | 128 | rain_palm | сумка | короткое полено с корой и видимым срезом: высокая, листья веером, капли
+[ ] | log_forest_star | 128 | forest_star | сумка | короткое полено с корой и видимым срезом: звёздчатая тёмная крона (вид предложен)
+[ ] | log_stonewood | 128 | stonewood | сумка | короткое полено с корой и видимым срезом: серый каменный ствол с трещинами
+[ ] | log_ingalad | 128 | ingalad | сумка | короткое полено с корой и видимым срезом: светлый ствол, бодрая яркая листва (вид предложен)
+[ ] | log_tirsillin | 128 | tirsillin | сумка | короткое полено с корой и видимым срезом: куст-дерево с ягодами (вид предложен)
+[ ] | log_tarhol_fire | 128 | tarhol_fire | сумка | короткое полено с корой и видимым срезом: огромное дерево с красными и оранжевыми листьями
+[ ] | log_terragon | 128 | terragon | сумка | короткое полено с корой и видимым срезом: огромные каменные корни, древо бога земли
+[ ] | log_ivandres | 128 | ivandres | сумка | короткое полено с корой и видимым срезом: обломок светлого дерева с внутренним светом
+[ ] | log_aurelia | 128 | aurelia | сумка | короткое полено с корой и видимым срезом: стройное дерево с янтарной смолой
+[ ] | log_yew | 128 | yew | сумка | короткое полено с корой и видимым срезом: тёмная хвоя, красные ягоды
+[ ] | log_maple | 128 | maple | сумка | короткое полено с корой и видимым срезом: клён
+[ ] | log_elm | 128 | elm | сумка | короткое полено с корой и видимым срезом: вяз
+[ ] | log_beech | 128 | beech | сумка | короткое полено с корой и видимым срезом: бук
+[ ] | log_birch | 128 | birch | сумка | короткое полено с корой и видимым срезом: берёза
+[ ] | log_pine | 128 | pine | сумка | короткое полено с корой и видимым срезом: сосна
+[ ] | log_spruce | 128 | spruce | сумка | короткое полено с корой и видимым срезом: ель
+[ ] | log_cedar | 128 | cedar | сумка | короткое полено с корой и видимым срезом: кедр
+[ ] | log_larch | 128 | larch | сумка | короткое полено с корой и видимым срезом: лиственница
+[ ] | log_willow | 128 | willow | сумка | короткое полено с корой и видимым срезом: плакучая ива
+[ ] | log_aspen | 128 | aspen | сумка | короткое полено с корой и видимым срезом: осина
+[ ] | log_rowan | 128 | rowan | сумка | короткое полено с корой и видимым срезом: рябина с ягодами
+[ ] | log_ebony | 128 | ebony | сумка | короткое полено с корой и видимым срезом: тонкий чёрный ствол
+[ ] | log_bamboo | 128 | bamboo | сумка | короткое полено с корой и видимым срезом: пучок стеблей
+[ ] | log_iron_boxwood | 128 | iron_boxwood | сумка | короткое полено с корой и видимым срезом: низкий плотный куст-дерево, мелкие листья
+[ ] | log_weeper | 128 | weeper | сумка | короткое полено с корой и видимым срезом: повислые бледные ветви
+[ ] | log_mushroom_trunk | 128 | mushroom_trunk | сумка | короткое полено с корой и видимым срезом: толстый ствол-гриб с плоской шляпкой
+[ ] | log_dead_oak | 128 | dead_oak | сумка | короткое полено с корой и видимым срезом: обугленный расколотый дуб
+[ ] | icon_marble | 128 | marble | сумка | кусок: белый с прожилками
+[ ] | icon_sandstone | 128 | sandstone | сумка | кусок: жёлтый слоистый
+[ ] | icon_limestone | 128 | limestone | сумка | кусок: светло-серый
+[ ] | icon_clay | 128 | clay | сумка | кусок: ком рыжей глины
+[ ] | icon_charcoal | 128 | charcoal | сумка | лёгкие чёрные куски с рисунком дерева
+[ ] | icon_morgul_salt | 128 | morgul_salt | сумка | серая соль с чёрными зёрнами
+[ ] | icon_ruby | 128 | ruby | сумка | красный гранёный
+[ ] | icon_diamond | 128 | diamond | сумка | бесцветный яркий
+[ ] | icon_amethyst | 128 | amethyst | сумка | фиолетовая друза
+[ ] | icon_amber | 128 | amber | сумка | тёплый оранжевый с мошкой
+[ ] | icon_pearl | 128 | pearl | сумка | перламутровый шарик
+[ ] | icon_jade | 128 | jade | сумка | зелёный матовый
+[ ] | icon_inseralite | 128 | inseralite | сумка | кусок: серебристый кристалл с холодным сиянием
+[ ] | icon_pirraxite | 128 | pirraxite | сумка | кусок: тёмно-красный камень, искрит как лава
+[ ] | icon_glass_spar | 128 | glass_spar | сумка | кусок: прозрачные осколки с радугой
+[ ] | icon_aurishel | 128 | aurishel | сумка | кусок: золотисто-белые кристаллы, как соль
+[ ] | icon_dust_onyx | 128 | dust_onyx | сумка | кусок: матовый чёрный камень
+[ ] | icon_kvarrilite | 128 | kvarrilite | сумка | кусок: кварц с золотистым песком внутри
+[ ] | icon_gravity_tear | 128 | gravity_tear | сумка | кусок: тяжёлая тёмная капля с искрами
+[ ] | icon_mist_stone | 128 | mist_stone | сумка | кусок: серо-синий валун с трещинами-рунами
+[ ] | icon_fur | 128 | fur | сумка | пушистая шкурка
+[ ] | icon_bone | 128 | bone | сумка | белая кость
+[ ] | icon_horn | 128 | horn | сумка | изогнутый рог
+[ ] | icon_fang | 128 | fang | сумка | крупный клык
+[ ] | icon_sinew | 128 | sinew | сумка | пучок сухих жил
+[ ] | icon_feathers | 128 | feathers | сумка | пучок перьев
+[ ] | icon_dragon_scale | 128 | dragon_scale | сумка | крупная красно-чёрная чешуя
+[ ] | icon_steel_hide | 128 | steel_hide | сумка | серая шкура с металлическим отливом
+[ ] | icon_stone_skin | 128 | stone_skin | сумка | пласт серой каменной кожи
+[ ] | icon_phoenix_feather | 128 | phoenix_feather | сумка | золотое перо с огненным кончиком
+[ ] | icon_crab_shell | 128 | crab_shell | сумка | кристальный обломок панциря
+[ ] | icon_ice_wool | 128 | ice_wool | сумка | белая шерсть с инеем
+[ ] | icon_glow_hide | 128 | glow_hide | сумка | серебристая шкура с мягким светом
+[ ] | icon_crystal_antler | 128 | crystal_antler | сумка | прозрачный ветвистый рог
+[ ] | icon_seer_eye | 128 | seer_eye | сумка | светящийся глаз в смоле
+[ ] | icon_kraken_ink | 128 | kraken_ink | сумка | склянка тёмно-синих чернил
+[ ] | icon_water_scale | 128 | water_scale | сумка | сине-зелёная чешуя
+[ ] | icon_fire_fang | 128 | fire_fang | сумка | клык с оранжевой каплей
+[ ] | icon_guard_bone | 128 | guard_bone | сумка | почерневшая кость с резьбой
+[ ] | icon_boulder_eye | 128 | boulder_eye | сумка | синий круглый камень-глаз
+[ ] | icon_uzh_scale | 128 | uzh_scale | сумка | золотисто-бежевая чешуя
+[ ] | icon_walker_hide | 128 | walker_hide | сумка | тёмная шкура в песке
+[ ] | icon_scorpion_shell | 128 | scorpion_shell | сумка | полупрозрачный панцирь
+[ ] | icon_drakolisk_scale | 128 | drakolisk_scale | сумка | стеклянная переливчатая чешуя
+[ ] | icon_worm_plate | 128 | worm_plate | сумка | огромная каменная пластина
+[ ] | icon_zharokryl_feather | 128 | zharokryl_feather | сумка | красно-золото-чёрное горящее перо
+[ ] | icon_spider_silk | 128 | spider_silk | сумка | моток радужной стеклянной нити
+[ ] | icon_manta_bone | 128 | manta_bone | сумка | плоская лёгкая кость
+[ ] | icon_dust_goat_wool | 128 | dust_goat_wool | сумка | рыжеватая жёсткая шерсть
+[ ] | icon_silk | 128 | silk | сумка | блестящий моток
+[ ] | icon_albos | 128 | albos | сумка | сорванный пучок или плод: шесть синих лепестков, белые мясистые листья
+[ ] | icon_kalendra | 128 | kalendra | сумка | сорванный пучок или плод: оранжевые лепестки, тёмные глянцевые листья
+[ ] | icon_feinora | 128 | feinora | сумка | сорванный пучок или плод: светло-голубые цветы
+[ ] | icon_artanvaar | 128 | artanvaar | сумка | сорванный пучок или плод: пурпурные лепестки, золотая середина
+[ ] | icon_lorfennis | 128 | lorfennis | сумка | сорванный пучок или плод: зелёная лиана с мелкими листьями
+[ ] | icon_nargullis | 128 | nargullis | сумка | сорванный пучок или плод: болотный куст с ягодами
+[ ] | icon_morduun | 128 | morduun | сумка | сорванный пучок или плод: восковые листья
+[ ] | icon_fialaran | 128 | fialaran | сумка | сорванный пучок или плод: винные ягоды
+[ ] | icon_galindras | 128 | galindras | сумка | сорванный пучок или плод: пурпурные цветы
+[ ] | icon_aelinsur | 128 | aelinsur | сумка | сорванный пучок или плод: белые лепестки
+[ ] | icon_silidora | 128 | silidora | сумка | сорванный пучок или плод: сухие пряные стебли (вид предложен)
+[ ] | icon_arfellan | 128 | arfellan | сумка | сорванный пучок или плод: светло-розовый цветок
+[ ] | icon_dunagalad | 128 | dunagalad | сумка | сорванный пучок или плод: ягоды, светящиеся в темноте
+[ ] | icon_firkales | 128 | firkales | сумка | сорванный пучок или плод: кристаллические листья
+[ ] | icon_lamiannor | 128 | lamiannor | сумка | сорванный пучок или плод: пушистый цветок в снегу (вид предложен)
+[ ] | icon_aiefellon | 128 | aiefellon | сумка | сорванный пучок или плод: бледный цветок с дымкой (вид предложен)
+[ ] | icon_selinar | 128 | selinar | сумка | сорванный пучок или плод: серебристые цветы
+[ ] | icon_galtana | 128 | galtana | сумка | сорванный пучок или плод: сухой куст с тёмными семенами
+[ ] | icon_braigol_whisper | 128 | braigol_whisper | сумка | сорванный пучок или плод: тонкие полые стебли
+[ ] | icon_lumeari_light | 128 | lumeari_light | сумка | сорванный пучок или плод: крупный светящийся цветок
+[ ] | icon_mordakar_shade | 128 | mordakar_shade | сумка | сорванный пучок или плод: чёрные матовые листья
+[ ] | icon_leortar_flower | 128 | leortar_flower | сумка | сорванный пучок или плод: цветок из каменных лепестков
+[ ] | icon_pozhen_cactus | 128 | pozhen_cactus | сумка | сорванный пучок или плод: приземистый красноватый кактус
+[ ] | icon_mirakar_drops | 128 | mirakar_drops | сумка | сорванный пучок или плод: капли-бусины на стеклянном стебле
+[ ] | icon_brogaar | 128 | brogaar | сумка | сорванный пучок или плод: тёплый рыжий мох на камне
+[ ] | icon_silamar | 128 | silamar | сумка | сорванный пучок или плод: светящийся мох
+[ ] | icon_belgalad | 128 | belgalad | сумка | сорванный пучок или плод: бледный лесной гриб
+[ ] | icon_fainkad | 128 | fainkad | сумка | сорванный пучок или плод: коренастый бурый гриб
+[ ] | icon_stoneleaf | 128 | stoneleaf | сумка | сорванный пучок или плод: твёрдые серые листья
+[ ] | icon_flameseed | 128 | flameseed | сумка | сорванный пучок или плод: серые ветви, огненно-красные семена
+[ ] | icon_moon_cactus | 128 | moon_cactus | сумка | сорванный пучок или плод: серебристый, белые цветы, прозрачные ягоды
+[ ] | icon_chamomile | 128 | chamomile | сумка | сорванный пучок или плод: белые лепестки, жёлтая середина
+[ ] | icon_stjohnswort | 128 | stjohnswort | сумка | сорванный пучок или плод: жёлтые цветы
+[ ] | icon_plantain | 128 | plantain | сумка | сорванный пучок или плод: широкие листья розеткой
+[ ] | icon_thyme | 128 | thyme | сумка | сорванный пучок или плод: низкий кустик с лиловыми цветами
+[ ] | icon_wormwood | 128 | wormwood | сумка | сорванный пучок или плод: серебристые стебли
+[ ] | icon_aconite | 128 | aconite | сумка | сорванный пучок или плод: синие цветы-шлемы
+[ ] | icon_garlic | 128 | garlic | сумка | сорванный пучок или плод: головка чеснока
+[ ] | icon_belladonna | 128 | belladonna | сумка | сорванный пучок или плод: чёрные блестящие ягоды
+[ ] | icon_hemlock | 128 | hemlock | сумка | сорванный пучок или плод: белые зонтики, пятнистый стебель
+[ ] | icon_mandrake | 128 | mandrake | сумка | сорванный пучок или плод: корень, похожий на человечка
+[ ] | icon_poppy | 128 | poppy | сумка | сорванный пучок или плод: красный цветок
+[ ] | icon_nettle | 128 | nettle | сумка | сорванный пучок или плод: зубчатые листья
+[ ] | icon_hemp | 128 | hemp | сумка | сорванный пучок или плод: высокие стебли, волокно
+[ ] | icon_valerian | 128 | valerian | сумка | сорванный пучок или плод: розовые мелкие соцветия
+[ ] | icon_fly_agaric | 128 | fly_agaric | сумка | сорванный пучок или плод: красная шляпка в белых точках
+[ ] | icon_cinderwort | 128 | cinderwort | сумка | сорванный пучок или плод: серый пушистый стебель
+[ ] | icon_forge_fern | 128 | forge_fern | сумка | сорванный пучок или плод: папоротник с ржавым краем листьев
+[ ] | icon_weep_grass | 128 | weep_grass | сумка | сорванный пучок или плод: тонкая трава с каплями
+[ ] | icon_star_lichen | 128 | star_lichen | сумка | сорванный пучок или плод: лишайник с точками-искрами
+[ ] | icon_hush_root | 128 | hush_root | сумка | сорванный пучок или плод: узловатый тёмный корень
+[ ] | icon_water | 128 | water | сумка | ведро или бурдюк с водой
+[ ] | icon_oil | 128 | oil | сумка | кувшин масла
+[ ] | icon_brine | 128 | brine | сумка | мутный раствор в кадке
+[ ] | icon_fat | 128 | fat | сумка | горшочек жира
+[ ] | icon_beeswax | 128 | beeswax | сумка | жёлтый брусок воска
+[ ] | icon_wine | 128 | wine | сумка | тёмная бутыль
+[ ] | icon_blood | 128 | blood | сумка | склянка крови
+[ ] | icon_seven_hues | 128 | seven_hues | сумка | склянка с переливающейся водой
+[ ] | icon_mirror_water | 128 | mirror_water | сумка | склянка с зеркальной водой
+[ ] | icon_plateau_snow | 128 | plateau_snow | сумка | ком голубого снега в тряпице
+[ ] | icon_green_flame_oil | 128 | green_flame_oil | сумка | склянка с зелёным огнём
+[ ] | icon_necro_ink | 128 | necro_ink | сумка | чёрная склянка с черепом
+[ ] | icon_rune_dust | 128 | rune_dust | сумка | мешочек мерцающей пыли
+[ ] | icon_rune_shard | 128 | rune_shard | сумка | осколок с частью знака
+[ ] | icon_orc_carving | 128 | orc_carving | сумка | плитка с грубой резьбой
+[ ] | icon_rune_chalk | 128 | rune_chalk | сумка | брусок светящегося мела
+[ ] | icon_bone_ash | 128 | bone_ash | сумка | горка белого пепла
+[ ] | icon_soul_slag | 128 | soul_slag | сумка | чёрный ноздреватый ком
+[ ] | icon_feralas_flake | 128 | feralas_flake | сумка | тлеющая чешуйка со знаком
+[ ] | icon_glue | 128 | glue | сумка | горшок тёмного клея
+[ ] | icon_bowstring | 128 | bowstring | сумка | свёрнутая тетива
+[ ] | item_dagger | 256 | dagger | сумка | короткий кинжал; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_short_bow | 256 | short_bow | сумка | короткий изогнутый лук; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_long_bow | 256 | long_bow | сумка | длинный лук в рост человека; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_crossbow | 256 | crossbow | сумка | арбалет; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_arrows | 256 | arrows | сумка | пучок стрел; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_staff | 256 | staff | сумка | деревянный посох с камнем в навершии; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_wand | 256 | wand | сумка | короткий жезл с камнем; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_drum | 256 | drum | сумка | шаманский бубен; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_bound_shield | 256 | bound_shield | сумка | щит, окованный металлом; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_metal_shield | 256 | metal_shield | сумка | цельный металлический щит; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_light_cuirass | 256 | light_cuirass | сумка | нагрудник, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_light_helm | 256 | light_helm | сумка | шлем, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_light_legs | 256 | light_legs | сумка | защита ног, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_light_gloves | 256 | light_gloves | сумка | пара перчаток, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_light_boots | 256 | light_boots | сумка | пара сапог, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_medium_cuirass | 256 | medium_cuirass | сумка | нагрудник, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_medium_helm | 256 | medium_helm | сумка | шлем, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_medium_legs | 256 | medium_legs | сумка | защита ног, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_medium_gloves | 256 | medium_gloves | сумка | пара перчаток, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_medium_boots | 256 | medium_boots | сумка | пара сапог, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_heavy_cuirass | 256 | heavy_cuirass | сумка | нагрудник, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_heavy_helm | 256 | heavy_helm | сумка | шлем, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_heavy_legs | 256 | heavy_legs | сумка | защита ног, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_heavy_gloves | 256 | heavy_gloves | сумка | пара перчаток, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_heavy_boots | 256 | heavy_boots | сумка | пара сапог, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_ring | 256 | ring | сумка | простое кольцо; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_amulet | 256 | amulet | сумка | амулет на шнурке; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_pickaxe | 256 | pickaxe | сумка | кирка; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_wood_axe | 256 | wood_axe | сумка | топор лесоруба; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_hammer | 256 | hammer | сумка | кузнечный молот; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_sickle | 256 | sickle | сумка | серп; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | item_skinning_knife | 256 | skinning_knife | сумка | короткий нож с изогнутым лезвием; металл нейтральный серый, цвет материала игра добавит позже
+[ ] | potion_heal_small | 128 | heal_small | сумка | маленький флакон с красной жидкостью
+[ ] | potion_heal | 128 | heal | сумка | флакон с оранжево-красной жидкостью
+[ ] | potion_heal_great | 128 | heal_great | сумка | большой флакон со светящейся золотой жидкостью
+[ ] | potion_stamina | 128 | stamina | сумка | флакон с жёлто-зелёной жидкостью
+[ ] | potion_mana | 128 | mana | сумка | флакон с синей жидкостью
+[ ] | potion_antidote | 128 | antidote | сумка | флакон с мутно-белой жидкостью
+[ ] | potion_cold_ward | 128 | cold_ward | сумка | флакон с тёплой янтарной жидкостью
+[ ] | potion_heat_ward | 128 | heat_ward | сумка | флакон с пурпурной жидкостью
+[ ] | potion_courage | 128 | courage | сумка | флакон с голубой жидкостью
+[ ] | potion_sight | 128 | sight | сумка | флакон со светящимися зёрнами
+[ ] | potion_berserk | 128 | berserk | сумка | флакон с тёмно-синей жидкостью
+[ ] | potion_sleep | 128 | sleep | сумка | флакон с бледно-лиловой жидкостью
+[ ] | potion_poison | 128 | poison | сумка | плоская склянка с чёрно-зелёной мазью
+[ ] | potion_hush_poison | 128 | hush_poison | сумка | склянка с серой мазью
+[ ] | potion_wolf_oil | 128 | wolf_oil | сумка | склянка с серебристым маслом
+[ ] | potion_vamp_oil | 128 | vamp_oil | сумка | склянка с бледно-жёлтым маслом
+[ ] | potion_fire_mix | 128 | fire_mix | сумка | глиняный горшочек с фитилём
+[x] | ore_zeptirit | 128 | zeptirit | сумка | кусок руды размером с кулак: тяжёлый, тусклый жёлтый блеск | engine/assets/matter-fire-v1/ore_zeptirit.png
+[x] | ingot_zeptirit | 128 | zeptirit | сумка | слиток, цвет и блеск: тяжёлый, тусклый жёлтый блеск | engine/assets/matter-fire-v1/ingot_zeptirit.png
+[x] | ore_felendar | 128 | felendar | сумка | кусок руды размером с кулак: чёрно-красный, будто внутри тлеет жар | Resurse/assets/upload/images/materials/felendar_ore/felendar_ore-felendar_ore-icon.png
+[x] | ingot_felendar | 128 | felendar | сумка | слиток, цвет и блеск: чёрно-красный, будто внутри тлеет жар | Resurse/assets/upload/images/materials/felendar_ingot/felendar_ingot-felendar_ingot-icon.png
+[x] | ore_vintarion | 128 | vintarion | сумка | кусок руды размером с кулак: тёмно-серебристый, мягкий звёздный блеск | engine/assets/matter-fire-v1/ore_vintarion.png
+[x] | ingot_vintarion | 128 | vintarion | сумка | слиток, цвет и блеск: тёмно-серебристый, мягкий звёздный блеск | engine/assets/matter-fire-v1/ingot_vintarion.png
+[x] | ore_akvarion | 128 | akvarion | сумка | кусок руды размером с кулак: светло-синий, влажный блеск | engine/assets/matter-fire-v1/ore_akvarion.png
+[x] | ingot_akvarion | 128 | akvarion | сумка | слиток, цвет и блеск: светло-синий, влажный блеск | engine/assets/matter-fire-v1/ingot_akvarion.png
+[x] | ore_luminium | 128 | luminium | сумка | кусок руды размером с кулак: молочно-белый, чистый светлый блеск | Resurse/assets/upload/images/materials/luminium_white_vein/luminium_white_vein-luminium_white_vein-icon.png
+[x] | ore_solarit | 128 | solarit | сумка | кусок руды размером с кулак: ярко-оранжевый, будто горит изнутри | engine/assets/matter-fire-v1/ore_solarit.png
+[x] | ingot_solarit | 128 | solarit | сумка | слиток, цвет и блеск: ярко-оранжевый, будто горит изнутри | engine/assets/matter-fire-v1/ingot_solarit.png
+[x] | ore_verdantin | 128 | verdantin | сумка | кусок руды размером с кулак: зеленоватый, среди корней и мха | engine/assets/matter-fire-v1/ore_verdantin.png
+[x] | ingot_verdantin | 128 | verdantin | сумка | слиток, цвет и блеск: зеленоватый, среди корней и мха | engine/assets/matter-fire-v1/ingot_verdantin.png
+[x] | ore_miridian | 128 | miridian | сумка | кусок руды размером с кулак: полупрозрачный перламутровый (вид предложен) | Resurse/assets/upload/images/materials/miridian_splinter/miridian_splinter-miridian_splinter-icon.png
+[x] | ore_kelerit | 128 | kelerit | сумка | кусок руды размером с кулак: текучий сине-стальной (вид предложен) | Resurse/assets/upload/images/materials/kelerite_fragment/kelerite_fragment-kelerite_fragment-icon.png
+[x] | ore_astarion | 128 | astarion | сумка | кусок руды размером с кулак: чёрный метеорит с искрами-звёздами | Resurse/assets/upload/images/materials/astarion_meteor_shard/astarion_meteor_shard-astarion_meteor_shard-icon.png
+[x] | log_snow_sentinel | 128 | snow_sentinel | сумка | короткое полено с корой и видимым срезом: толстая белая кора, хрупкие ветви в инее | Resurse/assets/upload/images/materials/snow_watcher_log/snow_watcher_log-snow_watcher_log-icon.png
+[x] | log_mountain_guard | 128 | mountain_guard | сумка | короткое полено с корой и видимым срезом: высокий, мощный, толстая кора | Resurse/assets/upload/images/materials/mountain_guardian_log/mountain_guardian_log-mountain_guardian_log-icon.png
+[x] | log_gnome_heart | 128 | gnome_heart | сумка | короткое полено с корой и видимым срезом: низкое, толстое, грубая кора | Resurse/assets/upload/images/materials/dwarf_heart_log/dwarf_heart_log-dwarf_heart_log-icon.png
+[x] | log_sand_lord | 128 | sand_lord | сумка | короткое полено с корой и видимым срезом: серо-бурая кора, узкие восковые листья | Resurse/assets/upload/images/materials/sand_lord_rootwood/sand_lord_rootwood-sand_lord_rootwood-icon.png
+[x] | log_sahara_shade | 128 | sahara_shade | сумка | короткое полено с корой и видимым срезом: витой ствол, крона-зонт в песке | Resurse/assets/upload/images/materials/sahara_shadow_bark/sahara_shadow_bark-sahara_shadow_bark-icon.png
+[x] | log_green_whisper | 128 | green_whisper | сумка | короткое полено с корой и видимым срезом: гибкие ветви, много оттенков зелёного | Resurse/assets/upload/images/materials/green_whisper_branch/green_whisper_branch-green_whisper_branch-icon.png
+[x] | log_elven_song | 128 | elven_song | сумка | короткое полено с корой и видимым срезом: тонкие изогнутые ветви | Resurse/assets/upload/images/materials/elven_song_branch/elven_song_branch-elven_song_branch-icon.png
+[x] | log_golden_reaper | 128 | golden_reaper | сумка | короткое полено с корой и видимым срезом: золотые плоды | Resurse/assets/upload/images/materials/golden_reaper_wood/golden_reaper_wood-golden_reaper_wood-icon.png
+[x] | log_royal_doll | 128 | royal_doll | сумка | короткое полено с корой и видимым срезом: пышная крона куполом, крупные яркие цветы | Resurse/assets/upload/images/materials/royal_cocoon_wood/royal_cocoon_wood-royal_cocoon_wood-icon.png
+[x] | log_flame_vortex | 128 | flame_vortex | сумка | короткое полено с корой и видимым срезом: закрученный ствол, красно-оранжевые листья | Resurse/assets/upload/images/materials/flame_whirl_log/flame_whirl_log-flame_whirl_log-icon.png
+[x] | log_feralas_dance | 128 | feralas_dance | сумка | короткое полено с корой и видимым срезом: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами) | Resurse/assets/upload/images/materials/feralas_dance_blackwood/feralas_dance_blackwood-feralas_dance_blackwood-icon.png
+[x] | log_luna_wind | 128 | luna_wind | сумка | короткое полено с корой и видимым срезом: кристаллическое дерево, стеклянные ветви | Resurse/assets/upload/images/materials/lunaan_crystal_branch/lunaan_crystal_branch-lunaan_crystal_branch-icon.png
+[x] | icon_rock | 128 | rock | сумка | кусок: серый обломок камня | Resurse/assets/upload/images/materials/raw_stone/raw_stone-raw_stone-icon.png
+[x] | icon_hard_rock | 128 | hard_rock | сумка | кусок: плотный тёмно-серый обломок | Resurse/assets/upload/images/materials/hard_stone/hard_stone-hard_stone-icon.png
+[x] | icon_granite | 128 | granite | сумка | кусок: розово-серый с крапинами | Resurse/assets/upload/images/materials/granite_block/granite_block-granite_block-icon.png
+[x] | icon_basalt | 128 | basalt | сумка | кусок: чёрный ровный камень | Resurse/assets/upload/images/materials/black_basalt/black_basalt-black_basalt-icon.png
+[x] | icon_flint | 128 | flint | сумка | кусок: тёмный скол с острым краем | Resurse/assets/upload/images/materials/flint_shard/flint_shard-flint_shard-icon.png
+[x] | icon_deep_coal | 128 | deep_coal | сумка | чёрный с синим отливом | Resurse/assets/upload/images/materials/deep_coal/deep_coal-deep_coal-icon.png
+[x] | icon_mountain_sapphire | 128 | mountain_sapphire | сумка | синий огранённый камень | Resurse/assets/upload/images/materials/mountain_sapphire/mountain_sapphire-mountain_sapphire-icon.png
+[x] | icon_desert_topaz | 128 | desert_topaz | сумка | золотисто-жёлтый кристалл | Resurse/assets/upload/images/materials/desert_topaz/desert_topaz-desert_topaz-icon.png
+[x] | icon_forest_emerald | 128 | forest_emerald | сумка | густой зелёный кристалл | Resurse/assets/upload/images/materials/forest_emerald/forest_emerald-forest_emerald-icon.png
+[x] | icon_mirror_opal | 128 | mirror_opal | сумка | молочный с радужными бликами | Resurse/assets/upload/images/materials/mirror_lake_opal/mirror_lake_opal-mirror_lake_opal-icon.png
+[x] | icon_black_onyx | 128 | black_onyx | сумка | гладкий чёрный камень | Resurse/assets/upload/images/materials/black_onyx/black_onyx-black_onyx-icon.png
+[x] | icon_blood_garnet | 128 | blood_garnet | сумка | тёмно-красные гранёные зёрна | Resurse/assets/upload/images/materials/blood_garnet/blood_garnet-blood_garnet-icon.png
+[x] | icon_quartz | 128 | quartz | сумка | прозрачная друза | Resurse/assets/upload/images/materials/clear_quartz/clear_quartz-clear_quartz-icon.png
+[x] | icon_cracked_crystal | 128 | cracked_crystal | сумка | мутный кристалл с трещиной | Resurse/assets/upload/images/materials/cracked_crystal/cracked_crystal-cracked_crystal-icon.png
+[x] | icon_ash_crystal | 128 | ash_crystal | сумка | кусок: серый с красной сердцевиной | Resurse/assets/upload/images/materials/ember_crystal/ember_crystal-ember_crystal-icon.png
+[x] | icon_fire_heart | 128 | fire_heart | сумка | кусок: красно-оранжевый, светится изнутри | Resurse/assets/upload/images/materials/fire_heart_crystal/fire_heart_crystal-fire_heart_crystal-icon.png
+[x] | icon_frost_crystal | 128 | frost_crystal | сумка | кусок: голубые ледяные иглы | Resurse/assets/upload/images/materials/frost_crystal/frost_crystal-frost_crystal-icon.png
+[x] | icon_frost_core | 128 | frost_core | сумка | кусок: плотный синий шар во льду | Resurse/assets/upload/images/materials/deep_frost_core/deep_frost_core-deep_frost_core-icon.png
+[x] | icon_wind_crystal | 128 | wind_crystal | сумка | кусок: лёгкий бирюзовый, с полостями | Resurse/assets/upload/images/materials/storm_resonance_crystal/storm_resonance_crystal-storm_resonance_crystal-icon.png
+[x] | icon_night_glass | 128 | night_glass | сумка | кусок: тёмно-фиолетовый острый осколок | Resurse/assets/upload/images/materials/night_glass_shard/night_glass_shard-night_glass_shard-icon.png
+[x] | icon_luna_shard | 128 | luna_shard | сумка | кусок: прозрачная веточка-осколок | Resurse/assets/upload/images/materials/lunaan_glass_splinter/lunaan_glass_splinter-lunaan_glass_splinter-icon.png
+[x] | icon_venom_crystal | 128 | venom_crystal | сумка | кусок: зелёный мутный | Resurse/assets/upload/images/materials/poison_vein_crystal/poison_vein_crystal-poison_vein_crystal-icon.png
+[x] | icon_light_shard | 128 | light_shard | сумка | кусок: тёплый белый осколок | Resurse/assets/upload/images/materials/light_shard/light_shard-light_shard-icon.png
+[x] | icon_life_crystal | 128 | life_crystal | сумка | кусок: мягкий зелёно-голубой | Resurse/assets/upload/images/materials/life_spring_crystal/life_spring_crystal-life_spring_crystal-icon.png
+[x] | icon_death_obsidian | 128 | death_obsidian | сумка | кусок: чёрное стекло с белёсым дымом внутри | Resurse/assets/upload/images/materials/death_obsidian/death_obsidian-death_obsidian-icon.png
+[x] | icon_black_flame_glass | 128 | black_flame_glass | сумка | кусок: чёрное стекло с чёрным пламенем внутри | Resurse/assets/upload/images/materials/black_flame_glass/black_flame_glass-black_flame_glass-icon.png
+[x] | icon_moss_stone | 128 | moss_stone | сумка | кусок: камень в светящемся мхе | Resurse/assets/upload/images/materials/glowing_cave_moss_stone/glowing_cave_moss_stone-glowing_cave_moss_stone-icon.png
+[x] | icon_rune_stone | 128 | rune_stone | сумка | кусок: гладкий камень с одной руной | Resurse/assets/upload/images/materials/full_minor_rune_stone/full_minor_rune_stone-full_minor_rune_stone-icon.png
+[x] | icon_terragon_root_stone | 128 | terragon_root_stone | сумка | кусок: камень, оплетённый каменным корнем | Resurse/assets/upload/images/materials/terragons_root_stone/terragons_root_stone-terragons_root_stone-icon.png
+[x] | icon_lumeari_tear | 128 | lumeari_tear | сумка | кусок: голубая капля в камне | Resurse/assets/upload/images/materials/lumeares_teardrop_stone/lumeares_teardrop_stone-lumeares_teardrop_stone-icon.png
+[x] | icon_nocturne_eye | 128 | nocturne_eye | сумка | кусок: чёрная сфера с узким зрачком света | Resurse/assets/upload/images/materials/nocturna_deep_eye/nocturna_deep_eye-nocturna_deep_eye-icon.png
+[x] | icon_gnome_mark | 128 | gnome_mark | сумка | маленькая металлическая бляшка с клеймом | Resurse/assets/upload/images/materials/dwarf_binding_mark/dwarf_binding_mark-dwarf_binding_mark-icon.png
+[x] | icon_soul_ash | 128 | soul_ash | сумка | бледный пепел, поднимающийся дымом | Resurse/assets/upload/images/materials/soul_ash/soul_ash-soul_ash-icon.png
+[x] | icon_demon_ore | 128 | demon_ore | сумка | руда с красными швами | Resurse/assets/upload/images/materials/demon_fused_ore/demon_fused_ore-demon_fused_ore-icon.png
+[x] | icon_spirit_ore | 128 | spirit_ore | сумка | руда с бледным свечением в трещинах | Resurse/assets/upload/images/materials/spirit_trace_ore/spirit_trace_ore-spirit_trace_ore-icon.png
+[x] | icon_planks | 128 | planks | сумка | стопка досок | Resurse/assets/upload/images/materials/sand_lord_plank/sand_lord_plank-sand_lord_plank-icon.png
+[x] | icon_billet | 128 | billet | сумка | ровный деревянный брус | Resurse/assets/upload/images/materials/wooden_shaft/wooden_shaft-wooden_shaft-icon.png
+[x] | item_sword | 256 | sword | сумка | прямой одноручный меч; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/item_sword.png
+[x] | item_greatsword | 256 | greatsword | сумка | длинный двуручный меч; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/w_greatsword.png
+[x] | item_axe | 256 | axe | сумка | боевой топор; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/item_axe.png
+[x] | item_mace | 256 | mace | сумка | булава с гранями; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/w_mace.png
+[x] | item_spear | 256 | spear | сумка | копьё; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/w_spear.png
+[x] | item_wood_shield | 256 | wood_shield | сумка | круглый деревянный щит с умбоном; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/s_round.png
+
+# 4. Позже: остальное в мире
+[ ] | vein_felendar | 256 | felendar | мир | выход породы высотой около метра с хорошо видной жилой: чёрно-красный, будто внутри тлеет жар
+[ ] | vein_luminium | 256 | luminium | мир | выход породы высотой около метра с хорошо видной жилой: молочно-белый, чистый светлый блеск
+[ ] | vein_miridian | 256 | miridian | мир | выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен)
+[ ] | vein_kelerit | 256 | kelerit | мир | выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен)
+[ ] | vein_astarion | 256 | astarion | мир | выход породы высотой около метра с хорошо видной жилой: чёрный метеорит с искрами-звёздами
+[ ] | vein_mithril | 256 | mithril | мир | выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом
+[ ] | vein_sangrit | 256 | sangrit | мир | выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая
+[ ] | vein_lead | 256 | lead | мир | выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый
+[ ] | vein_platinum | 256 | platinum | мир | выход породы высотой около метра с хорошо видной жилой: плотный белый, холодный блеск
+[ ] | vein_meteoric | 256 | meteoric | мир | оплавленный тёмный метеорит в небольшой воронке
+[ ] | vein_storm_copper | 256 | storm_copper | мир | выход породы высотой около метра с хорошо видной жилой: медь с синими прожилками-молниями
+[ ] | vein_mute_ore | 256 | mute_ore | мир | выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет
+[ ] | vein_bone_iron | 256 | bone_iron | мир | выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость
+[ ] | vein_rust_stone | 256 | rust_stone | мир | выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками
+[ ] | tree_snow_sentinel | 450 | snow_sentinel | мир | дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее
+[ ] | tree_steelleaf | 450 | steelleaf | мир | дерево целиком, без корней и земли: толстые листья цвета стали
+[ ] | tree_mountain_guard | 450 | mountain_guard | мир | дерево целиком, без корней и земли: высокий, мощный, толстая кора
+[ ] | tree_gnome_heart | 450 | gnome_heart | мир | дерево целиком, без корней и земли: низкое, толстое, грубая кора
+[ ] | tree_sand_lord | 450 | sand_lord | мир | дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья
+[ ] | tree_sahara_shade | 450 | sahara_shade | мир | дерево целиком, без корней и земли: витой ствол, крона-зонт в песке
+[ ] | tree_sunflame | 450 | sunflame | мир | дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре
+[ ] | tree_thorntrunk | 450 | thorntrunk | мир | дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев
+[ ] | tree_blood_root | 450 | blood_root | мир | дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона
+[ ] | tree_rain_palm | 450 | rain_palm | мир | дерево целиком, без корней и земли: высокая, листья веером, капли
+[ ] | tree_forest_star | 450 | forest_star | мир | дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен)
+[ ] | tree_stonewood | 450 | stonewood | мир | дерево целиком, без корней и земли: серый каменный ствол с трещинами
+[ ] | tree_green_whisper | 450 | green_whisper | мир | дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного
+[ ] | tree_elven_song | 450 | elven_song | мир | дерево целиком, без корней и земли: тонкие изогнутые ветви
+[ ] | tree_ingalad | 450 | ingalad | мир | дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен)
+[ ] | tree_golden_reaper | 450 | golden_reaper | мир | дерево целиком, без корней и земли: золотые плоды
+[ ] | tree_royal_doll | 450 | royal_doll | мир | дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы
+[ ] | tree_tirsillin | 450 | tirsillin | мир | дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен)
+[ ] | tree_flame_vortex | 450 | flame_vortex | мир | дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья
+[ ] | tree_feralas_dance | 450 | feralas_dance | мир | дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами)
+[ ] | tree_tarhol_fire | 450 | tarhol_fire | мир | дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями
+[ ] | tree_luna_wind | 450 | luna_wind | мир | дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви
+[ ] | tree_terragon | 450 | terragon | мир | дерево целиком, без корней и земли: огромные каменные корни, древо бога земли
+[ ] | tree_ivandres | 450 | ivandres | мир | дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом
+[ ] | tree_aurelia | 450 | aurelia | мир | дерево целиком, без корней и земли: стройное дерево с янтарной смолой
+[ ] | tree_yew | 450 | yew | мир | дерево целиком, без корней и земли: тёмная хвоя, красные ягоды
+[ ] | tree_ebony | 450 | ebony | мир | дерево целиком, без корней и земли: тонкий чёрный ствол
+[ ] | tree_bamboo | 450 | bamboo | мир | дерево целиком, без корней и земли: пучок стеблей
+[ ] | tree_iron_boxwood | 450 | iron_boxwood | мир | дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья
+[ ] | tree_weeper | 450 | weeper | мир | дерево целиком, без корней и земли: повислые бледные ветви
+[ ] | tree_mushroom_trunk | 450 | mushroom_trunk | мир | дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой
+[ ] | tree_dead_oak | 450 | dead_oak | мир | дерево целиком, без корней и земли: обугленный расколотый дуб
+[ ] | node_rock | 256 | rock | мир | месторождение около метра, видно: серый обломок камня
+[ ] | node_hard_rock | 256 | hard_rock | мир | месторождение около метра, видно: плотный тёмно-серый обломок
+[ ] | node_granite | 256 | granite | мир | месторождение около метра, видно: розово-серый с крапинами
+[ ] | node_basalt | 256 | basalt | мир | месторождение около метра, видно: чёрный ровный камень
+[ ] | node_flint | 256 | flint | мир | месторождение около метра, видно: тёмный скол с острым краем
+[ ] | node_marble | 256 | marble | мир | месторождение около метра, видно: белый с прожилками
+[ ] | node_sandstone | 256 | sandstone | мир | месторождение около метра, видно: жёлтый слоистый
+[ ] | node_limestone | 256 | limestone | мир | месторождение около метра, видно: светло-серый
+[ ] | node_clay | 256 | clay | мир | месторождение около метра, видно: ком рыжей глины
+[ ] | node_inseralite | 256 | inseralite | мир | месторождение около метра, видно: серебристый кристалл с холодным сиянием
+[ ] | node_pirraxite | 256 | pirraxite | мир | месторождение около метра, видно: тёмно-красный камень, искрит как лава
+[ ] | node_glass_spar | 256 | glass_spar | мир | месторождение около метра, видно: прозрачные осколки с радугой
+[ ] | node_aurishel | 256 | aurishel | мир | месторождение около метра, видно: золотисто-белые кристаллы, как соль
+[ ] | node_dust_onyx | 256 | dust_onyx | мир | месторождение около метра, видно: матовый чёрный камень
+[ ] | node_kvarrilite | 256 | kvarrilite | мир | месторождение около метра, видно: кварц с золотистым песком внутри
+[ ] | node_ash_crystal | 256 | ash_crystal | мир | месторождение около метра, видно: серый с красной сердцевиной
+[ ] | node_fire_heart | 256 | fire_heart | мир | месторождение около метра, видно: красно-оранжевый, светится изнутри
+[ ] | node_frost_crystal | 256 | frost_crystal | мир | месторождение около метра, видно: голубые ледяные иглы
+[ ] | node_frost_core | 256 | frost_core | мир | месторождение около метра, видно: плотный синий шар во льду
+[ ] | node_wind_crystal | 256 | wind_crystal | мир | месторождение около метра, видно: лёгкий бирюзовый, с полостями
+[ ] | node_night_glass | 256 | night_glass | мир | месторождение около метра, видно: тёмно-фиолетовый острый осколок
+[ ] | node_luna_shard | 256 | luna_shard | мир | месторождение около метра, видно: прозрачная веточка-осколок
+[ ] | node_venom_crystal | 256 | venom_crystal | мир | месторождение около метра, видно: зелёный мутный
+[ ] | node_light_shard | 256 | light_shard | мир | месторождение около метра, видно: тёплый белый осколок
+[ ] | node_life_crystal | 256 | life_crystal | мир | месторождение около метра, видно: мягкий зелёно-голубой
+[ ] | node_death_obsidian | 256 | death_obsidian | мир | месторождение около метра, видно: чёрное стекло с белёсым дымом внутри
+[ ] | node_gravity_tear | 256 | gravity_tear | мир | месторождение около метра, видно: тяжёлая тёмная капля с искрами
+[ ] | node_black_flame_glass | 256 | black_flame_glass | мир | месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри
+[ ] | node_moss_stone | 256 | moss_stone | мир | месторождение около метра, видно: камень в светящемся мхе
+[ ] | node_rune_stone | 256 | rune_stone | мир | месторождение около метра, видно: гладкий камень с одной руной
+[ ] | node_terragon_root_stone | 256 | terragon_root_stone | мир | месторождение около метра, видно: камень, оплетённый каменным корнем
+[ ] | node_lumeari_tear | 256 | lumeari_tear | мир | месторождение около метра, видно: голубая капля в камне
+[ ] | node_nocturne_eye | 256 | nocturne_eye | мир | месторождение около метра, видно: чёрная сфера с узким зрачком света
+[ ] | node_mist_stone | 256 | mist_stone | мир | месторождение около метра, видно: серо-синий валун с трещинами-рунами
+[ ] | plant_albos | 256 | albos | мир | растение целиком на месте роста: шесть синих лепестков, белые мясистые листья
+[ ] | plant_kalendra | 256 | kalendra | мир | растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья
+[ ] | bush_feinora | 256 | feinora | мир | растение целиком на месте роста: светло-голубые цветы
+[ ] | plant_artanvaar | 256 | artanvaar | мир | растение целиком на месте роста: пурпурные лепестки, золотая середина
+[ ] | plant_lorfennis | 256 | lorfennis | мир | растение целиком на месте роста: зелёная лиана с мелкими листьями
+[ ] | bush_nargullis | 256 | nargullis | мир | растение целиком на месте роста: болотный куст с ягодами
+[ ] | plant_morduun | 256 | morduun | мир | растение целиком на месте роста: восковые листья
+[ ] | bush_fialaran | 256 | fialaran | мир | растение целиком на месте роста: винные ягоды
+[ ] | plant_galindras | 256 | galindras | мир | растение целиком на месте роста: пурпурные цветы
+[ ] | plant_aelinsur | 256 | aelinsur | мир | растение целиком на месте роста: белые лепестки
+[ ] | plant_silidora | 256 | silidora | мир | растение целиком на месте роста: сухие пряные стебли (вид предложен)
+[ ] | plant_arfellan | 256 | arfellan | мир | растение целиком на месте роста: светло-розовый цветок
+[ ] | bush_dunagalad | 256 | dunagalad | мир | растение целиком на месте роста: ягоды, светящиеся в темноте
+[ ] | plant_firkales | 256 | firkales | мир | растение целиком на месте роста: кристаллические листья
+[ ] | plant_lamiannor | 256 | lamiannor | мир | растение целиком на месте роста: пушистый цветок в снегу (вид предложен)
+[ ] | plant_aiefellon | 256 | aiefellon | мир | растение целиком на месте роста: бледный цветок с дымкой (вид предложен)
+[ ] | plant_selinar | 256 | selinar | мир | растение целиком на месте роста: серебристые цветы
+[ ] | plant_galtana | 256 | galtana | мир | растение целиком на месте роста: сухой куст с тёмными семенами
+[ ] | plant_braigol_whisper | 256 | braigol_whisper | мир | растение целиком на месте роста: тонкие полые стебли
+[ ] | plant_lumeari_light | 256 | lumeari_light | мир | растение целиком на месте роста: крупный светящийся цветок
+[ ] | plant_mordakar_shade | 256 | mordakar_shade | мир | растение целиком на месте роста: чёрные матовые листья
+[ ] | plant_leortar_flower | 256 | leortar_flower | мир | растение целиком на месте роста: цветок из каменных лепестков
+[ ] | cactus_pozhen_cactus | 256 | pozhen_cactus | мир | растение целиком на месте роста: приземистый красноватый кактус
+[ ] | plant_mirakar_drops | 256 | mirakar_drops | мир | растение целиком на месте роста: капли-бусины на стеклянном стебле
+[ ] | moss_brogaar | 256 | brogaar | мир | растение целиком на месте роста: тёплый рыжий мох на камне
+[ ] | moss_silamar | 256 | silamar | мир | растение целиком на месте роста: светящийся мох
+[ ] | mushroom_belgalad | 256 | belgalad | мир | растение целиком на месте роста: бледный лесной гриб
+[ ] | mushroom_fainkad | 256 | fainkad | мир | растение целиком на месте роста: коренастый бурый гриб
+[ ] | bush_stoneleaf | 256 | stoneleaf | мир | растение целиком на месте роста: твёрдые серые листья
+[ ] | bush_flameseed | 256 | flameseed | мир | растение целиком на месте роста: серые ветви, огненно-красные семена
+[ ] | cactus_moon_cactus | 256 | moon_cactus | мир | растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды
+[ ] | plant_stjohnswort | 256 | stjohnswort | мир | растение целиком на месте роста: жёлтые цветы
+[ ] | plant_plantain | 256 | plantain | мир | растение целиком на месте роста: широкие листья розеткой
+[ ] | plant_thyme | 256 | thyme | мир | растение целиком на месте роста: низкий кустик с лиловыми цветами
+[ ] | plant_aconite | 256 | aconite | мир | растение целиком на месте роста: синие цветы-шлемы
+[ ] | plant_garlic | 256 | garlic | мир | растение целиком на месте роста: головка чеснока
+[ ] | bush_belladonna | 256 | belladonna | мир | растение целиком на месте роста: чёрные блестящие ягоды
+[ ] | plant_hemlock | 256 | hemlock | мир | растение целиком на месте роста: белые зонтики, пятнистый стебель
+[ ] | plant_mandrake | 256 | mandrake | мир | растение целиком на месте роста: корень, похожий на человечка
+[ ] | plant_nettle | 256 | nettle | мир | растение целиком на месте роста: зубчатые листья
+[ ] | plant_hemp | 256 | hemp | мир | растение целиком на месте роста: высокие стебли, волокно
+[ ] | plant_valerian | 256 | valerian | мир | растение целиком на месте роста: розовые мелкие соцветия
+[ ] | plant_cinderwort | 256 | cinderwort | мир | растение целиком на месте роста: серый пушистый стебель
+[ ] | plant_forge_fern | 256 | forge_fern | мир | растение целиком на месте роста: папоротник с ржавым краем листьев
+[ ] | plant_weep_grass | 256 | weep_grass | мир | растение целиком на месте роста: тонкая трава с каплями
+[ ] | moss_star_lichen | 256 | star_lichen | мир | растение целиком на месте роста: лишайник с точками-искрами
+[ ] | plant_hush_root | 256 | hush_root | мир | растение целиком на месте роста: узловатый тёмный корень
+[x] | vein_zeptirit | 256 | zeptirit | мир | выход породы высотой около метра с хорошо видной жилой: тяжёлый, тусклый жёлтый блеск | engine/assets/matter-fire-v1/vein_zeptirit.png
+[x] | vein_vintarion | 256 | vintarion | мир | выход породы высотой около метра с хорошо видной жилой: тёмно-серебристый, мягкий звёздный блеск | engine/assets/matter-fire-v1/vein_vintarion.png
+[x] | vein_akvarion | 256 | akvarion | мир | выход породы высотой около метра с хорошо видной жилой: светло-синий, влажный блеск | engine/assets/matter-fire-v1/vein_akvarion.png
+[x] | vein_solarit | 256 | solarit | мир | выход породы высотой около метра с хорошо видной жилой: ярко-оранжевый, будто горит изнутри | engine/assets/matter-fire-v1/vein_solarit.png
+[x] | vein_verdantin | 256 | verdantin | мир | выход породы высотой около метра с хорошо видной жилой: зеленоватый, среди корней и мха | engine/assets/matter-fire-v1/vein_verdantin.png
+[x] | tree_maple | 450 | maple | мир | дерево целиком, без корней и земли: клён | engine/assets/nature-expansion-v1/maple.png
+[x] | tree_elm | 450 | elm | мир | дерево целиком, без корней и земли: вяз | engine/assets/nature-expansion-v1/elm.png
+[x] | tree_beech | 450 | beech | мир | дерево целиком, без корней и земли: бук | engine/assets/nature-brush-v2/beech_twins.png
+[x] | tree_birch | 450 | birch | мир | дерево целиком, без корней и земли: берёза | engine/assets/nature-brush-v2/birch_forked.png
+[x] | tree_pine | 450 | pine | мир | дерево целиком, без корней и земли: сосна | engine/assets/nature-brush-v2/pine_scots.png
+[x] | tree_spruce | 450 | spruce | мир | дерево целиком, без корней и земли: ель | engine/assets/nature-expansion-v1/spruce.png
+[x] | tree_cedar | 450 | cedar | мир | дерево целиком, без корней и земли: кедр | engine/assets/nature-expansion-v1/cedar.png
+[x] | tree_larch | 450 | larch | мир | дерево целиком, без корней и земли: лиственница | engine/assets/nature-expansion-v1/larch.png
+[x] | tree_willow | 450 | willow | мир | дерево целиком, без корней и земли: плакучая ива | engine/assets/nature-expansion-v1/willow.png
+[x] | tree_aspen | 450 | aspen | мир | дерево целиком, без корней и земли: осина | engine/assets/nature-expansion-v1/aspen.png
+[x] | tree_rowan | 450 | rowan | мир | дерево целиком, без корней и земли: рябина с ягодами | engine/assets/nature-expansion-v1/rowan.png
+</script>
 <script>
-const C=window.CATALOG,DONE=window.SPRITES_DONE||{};
+const C=JSON.parse(document.getElementById('data').textContent),DONE={},PICS=[];
+let section='';
+for(const l of document.getElementById('pictures').textContent.split('\n')){
+  if(l.startsWith('# ')){section=l.slice(2);continue}
+  const a=l.split('|').map(x=>x.trim());if(!/^\[[ xх]\]$/i.test(a[0]))continue;
+  PICS.push({name:a[1],size:+a[2],ownerId:a[3],kind:a[4]==='мир'?'world':'bag',look:a[5],section});
+  if(a[0]!=='[ ]')DONE[a[1]]=a[6]||'-';
+}
+C.basic.forEach(b=>{b.art=b.id;DONE[b.id]=b.img});
 const GROUP={metal:'Металлы',alloy:'Сплавы',wood:'Деревья',stone:'Камни',fuel:'Топливо и соли',gem:'Самоцветы',crystal:'Кристаллы и минералы',creature:'Части существ и ткани',plant:'Травы и грибы',liquid:'Жидкости',ritual:'Рунное и ритуальное',made:'Заготовки'};
 const SRC={'Л':'лор','Р':'старый редактор','М':'реальный мир','Н':'придумано'};
 const ROM=['','I','II','III','IV','V','VI'];
@@ -64,15 +1024,15 @@ const SHORT=['Тв','Пр','Гб','Жр','Хл','Мг','Дх'];
 const CLS={'@metal':'любой металл или сплав','@wood':'любое дерево','@gem':'самоцвет или кристалл','@soft':'ткань или кожа','@zinc':'цинк'};
 const by={};C.materials.forEach(m=>by[m.id]=m);
 const all=[...C.materials,...C.items,...C.potions];
-const sprites=all.flatMap(o=>o.sprites.map(s=>({name:s[0],kind:s[1],look:s[2],owner:o})));
+const owner={};all.forEach(o=>owner[o.id]=o);
+const sprites=PICS.map(s=>({...s,owner:owner[s.ownerId]||{name:s.ownerId}}));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const link=o=>`<a class="l" data-id="${o.id}">${esc(o.name)}</a>`;
 const part=([p,n])=>`${p[0]==='@'?esc(CLS[p]||p):link(by[p])} ×${n}`;
 
 const STYLE='PNG с прозрачным фоном, стиль и ракурс как у паков nature-brush-v2 и fantasy-village-v1. Свет сверху слева. Одна вещь — один файл. Поле вокруг 4 точки, низ вещи на нижнем краю рамки. Без тени на земле и без куска земли. Светящееся рисовать без ореола, пламя отдельной полоской кадров.';
-function size(s){if(s.name.startsWith('tree_'))return 'длинная сторона до 450 точек';if(s.kind==='world'||s.name.startsWith('item_'))return 'длинная сторона 256 точек';return 'длинная сторона 128 точек'}
-const prompt=s=>`Файл: ${s.name}.png\nЧто: ${s.owner.name} (${s.kind==='world'?'в мире':'в сумке'})\nВид: ${s.look}\nРазмер: ${size(s)}\nСтиль: ${STYLE}`;
+const prompt=s=>`Файл: ${s.name}.png\nЧто: ${s.owner.name} (${s.kind==='world'?'в мире':'в сумке'})\nВид: ${s.look}\nРазмер: длинная сторона ${s.size} точек\nСтиль: ${STYLE}`;
 
 function usedIn(m){
   const cls=[];
@@ -84,7 +1044,7 @@ function usedIn(m){
   return {made:C.materials.filter(x=>x.recipe&&hit(x)),items:C.items.filter(hit),potions:C.potions.filter(hit),combos:C.combos.filter(c=>c.ids.includes(m.id))};
 }
 
-function artImg(name){const p=DONE[name];if(p&&p.startsWith('data:'))return `<img class="art" alt="${esc(name)}" src="${p}">`;return p?`<img class="art" alt="${esc(name)}" src="../../../${p}" data-alt="${p}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}
+function artImg(name){const p=DONE[name]==='-'?'':DONE[name],d=p&&window.IMG&&window.IMG[p];if(d)return `<img class="art" alt="${esc(name)}" src="${d}">`;return p?`<img class="art" alt="${esc(name)}" src="../../../${p}" data-alt="${p}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}
 function spriteBlock(s){
   return `<div class="card"><h4>${s.name}.png ${DONE[s.name]?'<span class="done">✓ готово</span>':''}</h4>${artImg(s.name)}<p class="mute">${s.kind==='world'?'в мире':'в сумке'}: ${esc(s.look)}</p>${DONE[s.name]?'':`<pre>${esc(prompt(s))}</pre><button data-copy="${s.name}">Копировать промпт</button>`}</div>`;
 }
@@ -113,8 +1073,8 @@ function open_(id){
   $('#side').innerHTML=h;$('#side').scrollTop=0;$('#dlg').classList.add('on');
 }
 
-let tab='basic',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',group:''};
-const TABS={basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Спрайты'};
+let tab='tasks',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',section:''};
+const TABS={tasks:'Задания',basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Картинки'};
 
 function select(key,label,opts,cur){return `<select data-f="${key}" aria-label="${label}"><option value="">${label}: все</option>${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`}
 const groupOpts=Object.entries(GROUP),biomes=[...new Set(C.materials.map(m=>m.biome))];
@@ -150,7 +1110,9 @@ function needs(b){const set=new Set();
   const walk=id=>{const m=by[id];if(m.group==='metal'||m.group==='alloy')set.add('горн').add('наковальня').add('молот');if(id==='leather')set.add('чан для дубления');if(id==='cloth')set.add('ткацкий станок');if(m.recipe)m.recipe.forEach(([p])=>p[0]==='@'||walk(p))};
   b.parts.forEach(p=>{if(p.via)set.add('верстак');walk(p.m)});return [...set].join(', ')||'верстак'}
 const KIND=b=>b.id.startsWith('w_')?'Оружие':b.id.startsWith('s_')?'Щиты':'Броня';
+const stockBy={};C.stock.forEach(e=>stockBy[e.id]=e);
 const VIEW={
+  tasks:()=>`<div class="row"><button data-jump="t-art">Художнику: картинки</button><button data-jump="t-code">Программисту: код</button></div>`+$('#task-art').innerHTML+`<p><b>Готово ${sprites.filter(s=>DONE[s.name]).length} из ${sprites.length}.</b> Из первой очереди не хватает: ${sprites.filter(s=>s.section.startsWith('1.')&&!DONE[s.name]).map(s=>`<code>${s.name}</code>`).join(', ')||'ничего'}.</p>`+$('#task-code').innerHTML+`<div class="scroll"><table><thead><tr><th></th><th>id</th><th>Название</th><th class="n">кг</th><th>Из чего (выход)</th></tr></thead><tbody>${C.stock.map(e=>`<tr><td>${pic(e.icon)}</td><td><code>${e.id}</code></td><td>${esc(e.name)}</td><td class="n">${e.kg}</td><td>${e.recipe?e.recipe.map(([i,n])=>`${esc(stockBy[i].name)} ×${n}`).join(', ')+` (${e.out})`:'<span class="mute">добывается</span>'}</td></tr>`).join('')}</tbody></table></div>`,
   basic:()=>`<p><b>Правило: у каждой вещи есть рецепт. Без рецепта вещь в игру не попадает. Исключение — артефакты.</b></p><p class="mute">Здесь все ${C.basic.length} вещей, которые сейчас есть в игре. Урон, защита и цена взяты из игры и не менялись. Составы и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p><p class="mute">«Добыть» считается целыми партиями: из одной плавки бронзы выходит больше накладок, чем нужно на вещь, остаток остаётся кузнецу.</p>`+['Оружие','Щиты','Броня'].map(g=>`<div class="row"><span class="mute">${g}:</span>${C.basic.filter(b=>KIND(b)===g).map(b=>`<button data-jump="r-${b.id}">${esc(b.name)}</button>`).join('')}</div>`).join('')+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
     return `<h2 id="r-${b.id}">${esc(b.name)}</h2><div class="row">${pic(b.art,112)}<p>${b.damage!==undefined?'Урон '+b.damage:'Защита '+b.armor} · цена ${b.price} · вес ${kg.toFixed(2)} кг<br><span class="mute"><code>${b.id}</code></span></p></div><div class="scroll"><table><thead><tr><th></th><th>Часть</th><th>Из чего</th><th class="n">Шт. и вес</th></tr></thead><tbody>${b.parts.map(p=>`<tr class="click" data-id="${p.m}"><td>${pic(p.icon)}</td><td>${esc(p.part)}</td><td><a class="l">${esc(p.what)}</a></td><td class="n">×${p.n}<br><span class="mute">${p.kg} кг</span></td></tr>`).join('')}</tbody></table></div><p><b>Добыть:</b> ${totals(b)}</p><p><b>Нужно:</b> ${needs(b)}</p><details><summary>Вся цепочка от добычи</summary><ul>${b.parts.map(p=>p.via?`<li>${esc(p.what)} ×${p.n}<ul><li>бревно: ${link(by[p.m])} ×${Math.ceil(p.n/2)} <span class="mute">(из бревна выходит 2)</span></li></ul></li>`:chain(p.m,p.n)).join('')}</ul></details>`}).join(''),
   mat:()=>`<div class="row"><input type="search" id="q" placeholder="Поиск: название, место, свойство" value="${esc(f.q)}">${select('group','Группа',groupOpts,f.group)}${select('biome','Местность',biomes.map(b=>[b,b]),f.biome)}${select('rar','Редкость',[1,2,3,4,5,6].map(r=>[r,ROM[r]]),f.rar)}${select('src','Источник',Object.entries(SRC),f.src)}</div><p class="mute">Свойства по шкале 0–5: Тв твёрдость, Пр прочность, Гб гибкость, Жр жар, Хл холод, Мг магия, Дх дух. Вес предмета считается по плотности. Все числа — предложения.</p><div id="rows">${matTable()}</div>`,
@@ -159,10 +1121,10 @@ const VIEW={
     return `<h2>Заготовки</h2><div class="grid">${C.materials.filter(m=>m.recipe).map(m=>`<div class="card"><h4>${link(m)}</h4><p class="mute">выход: ${m.out}</p><p>${m.recipe.map(part).join(', ')}</p></div>`).join('')}</div>`+cats.map(c=>`<h2>${c}</h2><div class="grid">${C.items.filter(i=>i.cat===c).map(i=>card(i,i.base)).join('')}</div>`).join('')+`<h2>Зелья и составы</h2><div class="grid">${C.potions.map(p=>card(p,p.effect)).join('')}</div><h2>Артефакты: встречи нравов</h2><div class="grid">${C.combos.map(c=>`<div class="card"><p>${c.ids.map(i=>link(by[i])).join(' + ')}</p><p>${esc(c.text)}</p></div>`).join('')}</div>`},
   map:()=>biomes.map(b=>{const a=C.materials.filter(m=>m.biome===b);return `<h2>${esc(b)} <span class="mute">${a.length}</span></h2><div class="grid">${Object.keys(GROUP).map(g=>{const x=a.filter(m=>m.group===g).sort((p,q)=>p.rar-q.rar);return x.length?`<div class="card"><h4>${GROUP[g]}</h4><p>${x.map(m=>`${link(m)} <span class="r">${ROM[m.rar]}</span>`).join(', ')}</p></div>`:''}).join('')}</div>`}).join(''),
   spr:()=>{const n=sprites.filter(s=>DONE[s.name]).length;
-    const list=sprites.filter(s=>(!sq.kind||s.kind===sq.kind)&&(!sq.group||s.owner.group===sq.group)&&(sq.state==='all'||!!DONE[s.name]===(sq.state==='done')));
+    const list=sprites.filter(s=>(!sq.kind||s.kind===sq.kind)&&(!sq.section||s.section===sq.section)&&(sq.state==='all'||!!DONE[s.name]===(sq.state==='done')));
     return `<p><b>Готово ${n} из ${sprites.length}</b></p><progress max="${sprites.length}" value="${n}"></progress>
-<p>Как отмечать: нарисованный файл положить в пак в <code>engine/assets/</code> вместе с <code>manifest.json</code>, затем добавить строку в <code>engine/docs/materials/sprites-done.js</code>. Это и есть галочка.</p>
-<div class="row"><select data-s="state" aria-label="Состояние">${[['todo','Ещё рисовать'],['done','Готовые'],['all','Все']].map(([v,t])=>`<option value="${v}"${sq.state===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="kind" aria-label="Вид">${[['','В сумке и в мире'],['bag','Только в сумке'],['world','Только в мире']].map(([v,t])=>`<option value="${v}"${sq.kind===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="group" aria-label="Группа"><option value="">Все группы</option>${groupOpts.map(([v,t])=>`<option value="${v}"${sq.group===v?' selected':''}>${t}</option>`).join('')}</select><button data-copyall>Копировать промпты из списка (первые 20)</button></div>
+<p class="mute">Как отмечать — на вкладке «Задания».</p>
+<div class="row"><select data-s="state" aria-label="Состояние">${[['todo','Ещё рисовать'],['done','Готовые'],['all','Все']].map(([v,t])=>`<option value="${v}"${sq.state===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="kind" aria-label="Вид">${[['','В сумке и в мире'],['bag','Только в сумке'],['world','Только в мире']].map(([v,t])=>`<option value="${v}"${sq.kind===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="section" aria-label="Очередь"><option value="">Все очереди</option>${[...new Set(sprites.map(s=>s.section))].map(v=>`<option${sq.section===v?' selected':''}>${esc(v)}</option>`).join('')}</select><button data-copyall>Копировать промпты из списка (первые 20)</button></div>
 <div class="scroll"><table><thead><tr><th>Файл</th><th>Что</th><th>Вид</th><th>Статус</th></tr></thead><tbody>${list.map(s=>`<tr class="click" data-id="${s.owner.id}"><td><code>${s.name}</code></td><td>${esc(s.owner.name)}</td><td>${esc(s.look)}</td><td>${DONE[s.name]?'<span class="done">✓</span>':''}</td></tr>`).join('')}</tbody></table></div>`;}
 };
 let shown=[];
@@ -177,7 +1139,7 @@ document.addEventListener('click',e=>{
   if(el('[data-close]')||t.id==='dlg'){$('#dlg').classList.remove('on');return}
   if(el('[data-tab]')){tab=el('[data-tab]').dataset.tab;render();return}
   if(el('[data-copy]')){const b=el('[data-copy]');copy(prompt(sprites.find(s=>s.name===b.dataset.copy)),b);return}
-  if(el('[data-copyall]')){const a=sprites.filter(s=>!DONE[s.name]&&(!sq.kind||s.kind===sq.kind)&&(!sq.group||s.owner.group===sq.group)).slice(0,20);copy(a.map(prompt).join('\n\n'),el('[data-copyall]'));return}
+  if(el('[data-copyall]')){const a=sprites.filter(s=>!DONE[s.name]&&(!sq.kind||s.kind===sq.kind)&&(!sq.section||s.section===sq.section)).slice(0,20);copy(a.map(prompt).join('\n\n'),el('[data-copyall]'));return}
   if(el('[data-sort]')){const k=el('[data-sort]').dataset.sort;f.dir=f.sort===k?-f.dir:(k==='name'?1:-1);f.sort=k;$('#rows').innerHTML=matTable();return}
   if(el('tr[data-id],a[data-id]'))open_(el('[data-id]').dataset.id);
 });
