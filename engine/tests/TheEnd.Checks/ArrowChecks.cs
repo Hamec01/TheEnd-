@@ -59,9 +59,19 @@ static class ArrowChecks
         var twice = With(a => a with { Hp = a.Hp - 10 }); twice.Log.Add(twice.Log.Last(e => e.Kind == "hit") with { Tick = twice.Log[^1].Tick + 5, Shot = null, Amount = 10 });
         var cutUp = new CombatFeel(); cutUp.Read(struck with { Log = [] }, 10); cutUp.Read(struck, 10); cutUp.Read(twice, 11);
         check(cutUp.Body.Wounds("d1", false).Count() == 2 && cutUp.Body.Wounds("d1", true).Count() == 1 && cutUp.Body.Arrows("d1", 11).Count() == 1, "marks: a second wound bloodies the clothes and marks the face");
+        var bled = false; List<string> Marks(Func<GameEvent, GameEvent> blow)
+        {
+            var end = With(a => a with { Hp = a.Hp - 40 }); var one = end.Log.Last(e => e.Kind == "hit") with { Shot = null, Amount = 10 }; end.Log.Clear();
+            for (var i = 0; i < 4; i++) end.Log.Add(blow(one with { Tick = one.Tick + 9 * i }));
+            var f = new CombatFeel(); f.Read(end with { Log = [] }, 10); f.Read(end, 10); bled = f.Drops(10).Any(); return [.. f.Body.Wounds("d1", false).Concat(f.Body.Wounds("d1", true)).Select(w => w.Kind).Distinct()];
+        }
+        var byFists = Marks(e => e with { Blunt = true }); var clean = !bled; var byHeavy = Marks(e => e with { Heavy = true }); var byBlade = Marks(e => e);
+        check(clean && bled && byFists.Contains("bruise") && !byFists.Intersect(["blood", "smear", "cut", "chop", "face-splash", "face-chop"]).Any() && byHeavy.Contains("chop") && byHeavy.Contains("face-chop") && byBlade.All(k => k is "blood" or "smear" or "cut" or "scrape" or "face-splash"),
+            "marks: fists leave bruises and no blood, a heavy blade a deep wound, an ordinary one blood and cuts");
         var fell = new CombatFeel(); fell.Read(struck with { Log = [] }, 10); fell.Read(struck, 10); fell.Read(With(a => a with { Action = "dead", Hp = 0 }), 11);
         var risen = click.State(); risen.Actors.Add(dummy with { Id = "d1-corpse-9", Action = "dead", Hp = 0 }); fell.Read(risen, 12);
         check(fell.Body.Arrows("d1-corpse-9", 12).Any() && !fell.Body.Any("d1"), "marks: the fallen body keeps its arrows, who comes back to life has none");
+        HudChecks.Run(click.State(), check);
         // Who steps aside is missed, and the arrow ends in the ground.
         var miss = Ready(); miss.Input(new() { Type = "attack", TargetId = "d1" }); Until(miss, Flying); miss.Input(new() { Type = "stop" }); var moved = miss.State(); var k = moved.Actors.FindIndex(a => a.Id == "d1"); moved.Actors[k] = moved.Actors[k] with { Z = 33 };
         var flown = GameWorld.Restore(project, moved, moved.Actors.Count); Until(flown, s => s.Effects.Any(e => e.Kind == "stuck")); var stuck = flown.State().Effects.Single(); Until(flown, s => s.Effects.Count == 0, 800);

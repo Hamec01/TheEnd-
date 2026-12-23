@@ -14,6 +14,13 @@ public sealed partial class NativeViewport
     private const float RigUnit = (float)(1 / WorldLaw.ComposerUnitsPerMetre);
     private static readonly XColor OldBlood = new(125, 18, 20), DeepBlood = new(78, 10, 14), Graze = new(196, 78, 66);
 
+    /// <summary>The sheet of the wounds' pack for each kind of mark; on the face some have a smaller drawing of their own.</summary>
+    private static readonly Dictionary<string, string> WoundSheets = new()
+    {
+        ["blood"] = "wound_blood", ["smear"] = "blood_clothes_extra", ["pierce"] = "wound_pierce", ["chop"] = "wound_chop_body", ["bruise"] = "bruise_body",
+        ["cut"] = "wound_cut", ["scrape"] = "wound_scrape", ["face-splash"] = "blood_face", ["face-chop"] = "wound_chop_face", ["face-bruise"] = "bruise_face"
+    };
+
     private static XPoint OnQuad(in RigQuad quad, double u, double v, bool left, XPoint feet, float lean)
     {
         var (x, y) = ChibiRig.PointOn(quad, u, v, left); return feet + Turn(new XPoint((float)x, (float)y) * RigUnit, lean);
@@ -27,14 +34,15 @@ public sealed partial class NativeViewport
         var size = (float)quad.Width * RigUnit * (face ? .085f : .2f);
         foreach (var wound in feel.Body.Wounds(actorId, face))
         {
+            if (wound.Kind == "bruise" && quad.Module != "body") continue; // Under the clothes nobody sees it.
             var (u, v) = helmet ? BodyMarks.UnderHelmet(wound) : (wound.U, wound.V); var at = OnQuad(quad, u, v, left, feet, lean); var angle = turned + (float)wound.Turn * (left ? -1 : 1);
-            if (fxSheets?.GetValueOrDefault("wound_" + wound.Kind) is { } sheet)
+            if (WoundSheets.GetValueOrDefault(wound.Kind) is { } id && fxSheets?.GetValueOrDefault(id) is { } sheet)
             {
                 // Seen from the height of the game a scratch as thin as it is drawn would be lost: larger than life, and laid twice, a hair apart.
-                var scale = sheet.Metres * size / (face ? .238f : .26f) * (wound.Kind switch { "blood" => 1.25f, "pierce" => 1.45f, _ => 1.3f });
+                var scale = sheet.Metres * size / (face ? .238f : .26f) * (wound.Kind switch { "blood" or "smear" or "chop" or "bruise" => 1.25f, "pierce" => 1.45f, "face-bruise" => 1.6f, _ => 1.3f });
                 // Blood runs down: a drawn mark is only a little askew.
                 var askew = turned + (angle - turned) * .4f; var cell = new XRectangle(wound.Look % sheet.Frames * sheet.Width, 0, sheet.Width, sheet.Height);
-                for (var pass = 0; pass < (face ? 2 : 1); pass++)
+                for (var pass = 0; pass < (face && wound.Kind != "face-splash" ? 2 : 1); pass++)
                     batch!.Draw(sheet.Texture, at + new XPoint(0, pass * size * .05f), cell, tint, askew, sheet.Pivot, scale, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
                 continue;
             }
@@ -44,8 +52,8 @@ public sealed partial class NativeViewport
             var uneven = (float)CombatFeel.Roll(wound.Look, 5, 1) * .2f;
             switch (wound.Kind)
             {
-                case "cut": Stroke(-.5f, .5f, 0, .2f, DeepBlood); Stroke(-.4f, .42f, 0, .1f, OldBlood); Blot(-.1f, .22f, .22f, OldBlood); Blot(-.08f, .5f + uneven, .15f, OldBlood); break;
-                case "scrape": Stroke(-.45f, .3f, -.22f, .07f, Graze); Stroke(-.3f, .5f, 0, .09f, Graze); Stroke(-.42f, .28f, .22f, .07f, Graze); break;
+                case "cut" or "chop" or "face-chop": Stroke(-.5f, .5f, 0, .2f, DeepBlood); Stroke(-.4f, .42f, 0, .1f, OldBlood); Blot(-.1f, .22f, .22f, OldBlood); Blot(-.08f, .5f + uneven, .15f, OldBlood); break;
+                case "scrape" or "face-bruise" or "bruise": Stroke(-.45f, .3f, -.22f, .07f, Graze); Stroke(-.3f, .5f, 0, .09f, Graze); Stroke(-.42f, .28f, .22f, .07f, Graze); break;
                 case "pierce": Blot(0, 0, .5f, OldBlood); Blot(.02f, .24f, .28f, OldBlood); Blot(0, 0, .22f, DeepBlood); break;
                 default: Blot(0, 0, .72f, OldBlood); Blot(.32f, .12f + uneven, .42f, OldBlood); Blot(-.36f, .1f, .34f + uneven, OldBlood); Blot(.05f, .42f, .26f, OldBlood); Blot(-.02f, -.02f, .36f, DeepBlood); Blot(.62f, -.2f, .13f, OldBlood); break;
             }

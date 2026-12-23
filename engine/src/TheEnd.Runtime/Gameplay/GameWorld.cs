@@ -496,6 +496,9 @@ public sealed partial class GameWorld
         else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
     }
     private static double Left(double time, double phaseMs) => Math.Clamp(time - phaseMs / 1000, 0, PartSeconds);
+    /// <summary>Strikes with fists: a person (a chibi has hands, a beast has teeth) with no weapon.</summary>
+    private bool BareHands(Actor actor) => (actor.Id == PlayerId ? EquippedWeaponId : characters[actor.CharacterId].WeaponItemId) is null
+        && TheEnd.Runtime.Library.ChibiRig.LookOf(characters[actor.CharacterId].MotionSet) is not null;
     private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false, bool shot = false)
     {
         if (!target.Alive) return;
@@ -507,7 +510,7 @@ public sealed partial class GameWorld
             return;
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
-        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, Blunt = skillName is null && !shot && BareHands(attacker) ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
         if (target.Hp <= 0) Die(target);
     }
 

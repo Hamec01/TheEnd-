@@ -58,7 +58,7 @@ public sealed partial class NativeViewport
             var metres = 1f / manifest.RootElement.GetProperty("pixelsPerMetre").GetSingle();
             foreach (var a in manifest.RootElement.GetProperty("assets").EnumerateArray())
             {
-                var id = a.GetProperty("id").GetString()!; if (!FxUsed.Contains(id)) continue;
+                var id = a.GetProperty("id").GetString()!; if (!FxUsed.Contains(id) && !WoundSheets.ContainsValue(id)) continue;
                 using var file = File.OpenRead(Path.Combine(folder, Path.GetFileName(a.GetProperty("file").GetString()!)));
                 fxSheets![id] = new(Texture2D.FromStream(device, file), a.GetProperty("cellWidth").GetInt32(), a.GetProperty("cellHeight").GetInt32(), a.GetProperty("frames").GetInt32(),
                     a.GetProperty("fps").GetDouble(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), metres, a.GetProperty("playback").GetString() == "loop");
@@ -67,7 +67,7 @@ public sealed partial class NativeViewport
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without a picture that part of the fight is not drawn.
     }
     /// <summary>Sheets kept in video memory: those the fight shows today.</summary>
-    private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break", "wound_blood", "wound_pierce", "wound_cut", "wound_scrape"];
+    private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break"];
     private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; }
 
     /// <summary>One moment of a sheet standing by its pivot. The last frames thin out, so an effect goes and does not blink off.</summary>
@@ -108,6 +108,7 @@ public sealed partial class NativeViewport
                 case "block": DrawFx("block_sparks", mark.Age, at, along + MathF.PI, 1.35f, .07); break;
                 case "break": DrawFx("guard_break", mark.Age, at, 0, 1.1f, .08); break;
                 case "heavy": DrawFx("blood_spray", mark.Age, at, along, 1.1f); DrawFx("heavy_impact", mark.Age, at, 0, .75f, .06); break;
+                case "punch": DrawFx("hit_flash", mark.Age, at, along, .6f); break;
                 case "hit": DrawFx("blood_spray", mark.Age, at, along, .8f); DrawFx("hit_flash", mark.Age, at, along, .6f); break;
             }
         }

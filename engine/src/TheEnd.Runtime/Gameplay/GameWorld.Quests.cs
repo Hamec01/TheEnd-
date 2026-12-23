@@ -43,7 +43,7 @@ public sealed partial class GameWorld
     private string navigationHintPreference = "all";
 
     /// <summary>Level until the progression system is rebuilt: 1 + one level per 100 experience.</summary>
-    public long Level => 1 + Xp / 100;
+    public long Level => PlayerHud.LevelAt(Xp);
 
     private IEnumerable<QuestDefinition> AllQuestDefinitions() =>
         questDefinitions.Concat(dynamicQuests.Select(d => d.Quest));

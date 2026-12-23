@@ -10,7 +10,7 @@ namespace TheEnd.Runtime.Gameplay;
 /// </summary>
 public sealed class CombatFeel
 {
-    /// <summary>A flash to draw where blades met something. Kind: "parry", "block", "break" (a guard beaten aside), "hit" or "heavy", and "dust" under the feet of who is thrown back; the direction is where the blow was going.</summary>
+    /// <summary>A flash to draw where blades met something. Kind: "parry", "block", "break" (a guard beaten aside), "hit" or "heavy", "punch" of a fist, and "dust" under the feet of who is thrown back; the direction is where the blow was going.</summary>
     public readonly record struct Mark(string Kind, double X, double Z, double DirX, double DirZ, double Age, int Seed);
     /// <summary>A flying drop: its ground place, height above it, and size, metres.</summary>
     public readonly record struct Drop(double X, double Z, double Height, double Size, int Look);
@@ -100,9 +100,10 @@ public sealed class CombatFeel
         Body.Struck(e, target, DrawnLeft(target), dx, dz, bruise, seed, now); if (bruise) return;
         body.HurtSize = 1;
         var heavy = e.Heavy == true;
-        marks.Add((heavy ? "heavy" : "hit", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
+        marks.Add((e.Blunt == true ? "punch" : heavy ? "heavy" : "hit", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
         (body.LeanAt, body.LeanX, body.LeanSize) = (now, dx, heavy ? .3 : .17);
         if (ofHero) Shake(now, heavy ? MaxShake : targetId == world.PlayerId ? .06 : .03, dx, dz);
+        if (e.Blunt == true) return; // A fist draws no blood.
         var count = (heavy ? 6 : 3) + (int)Math.Min(5, (e.Amount ?? 0) / Math.Max(1, target.MaxHp) * 12);
         for (var i = 0; i < count; i++)
         {

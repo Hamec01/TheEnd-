@@ -3213,6 +3213,9 @@
         "shot": {
           "type": "boolean"
         },
+        "blunt": {
+          "type": "boolean"
+        },
         "contactX": {
           "type": "number"
         },

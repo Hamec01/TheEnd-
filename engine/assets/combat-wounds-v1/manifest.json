@@ -61,6 +61,90 @@
       ],
       "playback": "variants",
       "sha256": "968f6b895700ced7104a617133d2e6ea95af6d4c8df51433cc97277b6d9b458b"
+    },
+    {
+      "id": "bruise_face",
+      "file": "bruise_face.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        32,
+        32
+      ],
+      "playback": "variants",
+      "sha256": "31e80516f1a87ee0b66c780474f8ccea4d0b4bf51cd4fda94bfdcfce83d92562"
+    },
+    {
+      "id": "bruise_body",
+      "file": "bruise_body.png",
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        48,
+        48
+      ],
+      "playback": "variants",
+      "sha256": "d0a7678d497aea223ef3ccd5a95cc70e0327fc78d1c882e127657a07aba61b06"
+    },
+    {
+      "id": "wound_chop_face",
+      "file": "wound_chop_face.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        32,
+        32
+      ],
+      "playback": "variants",
+      "sha256": "9813787e6e7ec1b80dda4b5f2d5c192d7860302e5ea4112d75ba0092fcbdae51"
+    },
+    {
+      "id": "wound_chop_body",
+      "file": "wound_chop_body.png",
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        48,
+        48
+      ],
+      "playback": "variants",
+      "sha256": "b2aa41bb9fb2ed1b6bd56433623935e846955bcda2ddbf0a7b477d9ae6c830c0"
+    },
+    {
+      "id": "blood_clothes_extra",
+      "file": "blood_clothes_extra.png",
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        48,
+        48
+      ],
+      "playback": "variants",
+      "sha256": "d0ca6f60bbc70ad1d5ea222a9be254711c1d34f06155e7ed7e8d9201a8643935"
+    },
+    {
+      "id": "blood_face",
+      "file": "blood_face.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        32,
+        32
+      ],
+      "playback": "variants",
+      "sha256": "3dac43585d47c5a622efd3114c2fdcce420fd20573a5762486cec265c61b1f29"
     }
   ]
 }

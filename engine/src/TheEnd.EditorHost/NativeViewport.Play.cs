@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
 using TheEnd.Runtime.Library;
 using XColor = Microsoft.Xna.Framework.Color;
 using XPoint = Microsoft.Xna.Framework.Vector2;
@@ -179,7 +180,7 @@ public sealed partial class NativeViewport
         if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
         batch.End(); PaceEnd(4);
         DrawLight(camera, width, height);
-        DrawMinimapOverlay(width, height, attachment.Project, world, hero); PaceEnd(5);
+        DrawMinimapOverlay(width, height, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); PaceEnd(5);
     }
 
     /// <summary>Metres beyond the screen edge still drawn: tall trees and houses whose foot is off screen still show their top.</summary>
@@ -562,6 +563,13 @@ public sealed partial class NativeViewport
             if (guarding) { guarding = false; if (!charging) ReleaseCapture(); Send(new() { Type = "unguard" }); }
             return true;
         }
+        // The hero's corner takes its clicks: the map under it does not hear them.
+        if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && PlayerHud.For(rect.Right, rect.Bottom) is var corner && PlayerHud.Covers(corner, point.X, point.Y))
+        {
+            SetFocus(hwnd); mouse = point;
+            if (msg == WM_LBUTTONDOWN && PlayerHud.ButtonAt(corner, point.X, point.Y) is { } button) { if (button.Id == PlayerHud.Weapon) Send(new() { Type = "toggleCombat" }); else PlayerWindowRequested?.Invoke(button.Id); }
+            return true;
+        }
         if (msg == WM_LBUTTONDOWN)
         {
             // The left button never strikes (the fight is on the right, as in LoL). It picks an enemy, and with the weapon out it raises the guard
@@ -609,6 +617,7 @@ public sealed partial class NativeViewport
         {
             if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
             if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
+            if (key is 0x49 or 0x4A) { PlayerWindowRequested?.Invoke(key == 0x49 ? PlayerHud.Bag : PlayerHud.Quests); return true; }   // I, J
             if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
             if (key == 0x72) { ToggleCombatDebug(); return true; }                     // F3: combat debug picture
             if (key == 0x1B)   // Esc: first closes a conversation or event, only then leaves the game
@@ -617,6 +626,7 @@ public sealed partial class NativeViewport
                 else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
                 else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });
                 else if (world.ShopNpcId is not null) Send(new() { Type = "closeShop" });
+                else if (PlayerWindow is not null) PlayerWindowRequested?.Invoke("");
                 else PlayExitRequested?.Invoke();
                 return true;
             }

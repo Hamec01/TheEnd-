@@ -10,7 +10,7 @@ public sealed class BodyMarks
 {
     /// <summary>An arrow in the chest or in the shield: where it went in, and which way it flew, for the figure looking right.</summary>
     public readonly record struct Arrow(bool InShield, double U, double V, double DirX, double DirY, double Shown);
-    /// <summary>Kind: "blood" on the clothes, "pierce" under an arrow, "cut" and "scrape" on the face.</summary>
+    /// <summary>Kind, on the body: "blood", "smear", "chop" of a heavy blade, "pierce" under an arrow, "bruise"; on the face: "cut", "scrape", "face-splash", "face-chop", "face-bruise".</summary>
     public readonly record struct Wound(string Kind, bool Face, double U, double V, double Turn, int Look);
 
     /// <summary>Arrows stay this long after the last blow the body took: the whole fight, and a little after it. The last second they fade.</summary>
@@ -49,9 +49,11 @@ public sealed class BodyMarks
             return;
         }
         if (e.Kind == "block") return;
-        if (bruise) { Face("scrape"); return; }
-        var (atU, atV) = Place(); Add(new("blood", false, atU, atV, (Roll(6) - .5) * .8, seed), MaxOnClothes);
-        if (Marked()) Face(Roll(7) < .5 ? "cut" : "scrape");
+        var (atU, atV) = Place(); void Body(string kind) => Add(new(kind, false, atU, atV, (Roll(6) - .5) * .8, seed), MaxOnClothes);
+        // Fists and what comes through a block leave bruises and scrapes, not blood.
+        if (bruise || e.Blunt == true) { Body("bruise"); if (bruise || body.Wounds.Count(w => w.Mark.Face) == 0 || Marked()) Face(Roll(7) < .6 ? "face-bruise" : "scrape"); return; }
+        var heavy = e.Heavy == true; Body(heavy ? "chop" : Roll(8) < .5 ? "blood" : "smear");
+        if (Marked()) Face(heavy ? "face-chop" : Roll(7) switch { < .45 => "cut", < .75 => "face-splash", _ => "scrape" });
 
         // The first blood is on the clothes; the second wound marks the face too, the next ones now and then, a heavy blow more often.
         bool Marked() => body.Wounds.Count == 2 || body.Wounds.Count > 2 && Roll(3) < (e.Heavy == true ? .7 : .4);

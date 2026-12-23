@@ -139,6 +139,7 @@ public sealed class EditorShell : Window
                     e.Handled = true;
                     return;
                 }
+                if (Viewport.PlayerWindow is not null) { PlayerWindows().Toggle(""); e.Handled = true; return; }
                 playPanel.Stop();
                 e.Handled = true;
             }
@@ -373,6 +374,9 @@ public sealed class EditorShell : Window
     private ConversationOverlay Conversation() => conversation ??= new ConversationOverlay(Viewport,
         input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } },
         Viewport.FocusMap, Viewport.ItemPictures);
+    private PlayerWindows? playerWindows;
+    private PlayerWindows PlayerWindows() => playerWindows ??= new PlayerWindows(Viewport,
+        input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } });
     // A popup, because nothing drawn by WPF can lie over the map's own window.
     private readonly System.Windows.Controls.Primitives.Popup banner = new() { Placement = System.Windows.Controls.Primitives.PlacementMode.Relative, AllowsTransparency = true, IsHitTestVisible = false };
     private readonly TextBlock bannerText = new() { Foreground = Ui.Text, FontSize = 15, TextWrapping = TextWrapping.Wrap, MaxWidth = 560, TextAlignment = TextAlignment.Center };
@@ -565,11 +569,12 @@ public sealed class EditorShell : Window
         // Never from inside the map's frame callback: opening a window there stops the frames.
         Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));
         playPanel.Started += EnterPlayView;
-        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(() => { conversation?.Reset(); LeavePlayView(); });
+        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(() => { conversation?.Reset(); playerWindows?.Reset(); LeavePlayView(); });
         // Never from inside the map's frame: the state is only handed over, the window is built by the interface thread.
-        Viewport.PlayState += (world, project) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => { if (Viewport.Playing) Conversation().Update(world, project); });
-        Activated += (_, _) => { if (Viewport.Playing) conversation?.Activated(); };
-        Deactivated += (_, _) => { if (!Viewport.Playing) conversation?.Hide(); };
+        Viewport.PlayState += (world, project) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => { if (!Viewport.Playing) return; Conversation().Update(world, project); PlayerWindows().Update(world, project); });
+        Viewport.PlayerWindowRequested += id => Dispatcher.BeginInvoke(() => { if (Viewport.Playing) PlayerWindows().Toggle(id); });
+        Activated += (_, _) => { if (Viewport.Playing) { conversation?.Activated(); playerWindows?.Activated(); } };
+        Deactivated += (_, _) => { if (!Viewport.Playing) { conversation?.Hide(); playerWindows?.Hide(); } };
         Viewport.PlayExitRequested += () => Dispatcher.BeginInvoke(playPanel.Stop);
         Viewport.PlayPanelRequested += () => Dispatcher.BeginInvoke(TogglePlayPanel);
         Viewport.BrushStamped += session.PlaceStamps;
