@@ -41,7 +41,7 @@ public static class GameplayRules
         }
         foreach (var c in p.Characters)
         {
-            if (c.Role == "hostile" && c.RewardXp > 0 && c.Level is null) Warn($"characters[{c.Id}].level", $"У врага «{c.Name}» не задан уровень: опыт за него не урезается, сколько бы ни вырос герой.");
+            if (c.Role == "hostile" && c.RewardXp > 0 && c.Level is null) Warn($"characters[{c.Id}].level", $"У врага «{c.Name}» не задан уровень: он считается врагом 1 уровня, и опыт за него падает, как только герой вырастет.");
             if (c.WeaponItemId is { Length: > 0 } weapon) ItemRef($"characters[{c.Id}].weaponItemId", weapon, "weapon");
             foreach (var loot in c.LootItemIds) ItemRef($"characters[{c.Id}].lootItemIds", loot);
             foreach (var skill in c.SkillIds)

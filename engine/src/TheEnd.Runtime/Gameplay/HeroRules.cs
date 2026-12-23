@@ -71,19 +71,27 @@ public static class HeroRules
         return Stats.FirstOrDefault(stat => StartStat + Get(spent, stat) + Get(more, stat) > MaxStat) is { } over ? $"{Name(over)} не бывает выше {MaxStat}." : null;
     }
 
-    // ---------- Experience for a victory ----------
-    /// <summary>So many levels below the hero an enemy still teaches everything; each level lower takes this share away.</summary>
-    public const long FairGap = 3; public const double CutPerLevel = .2, BonusPerLevel = .1, MostBonus = .5;
-    /// <summary>What an enemy's experience is worth to a hero of this level. An enemy whose level nobody has set is worth all of it.</summary>
+    // ---------- Experience for a fight ----------
+    /// <summary>An enemy this many levels below the hero teaches this many times less; each level in between takes its even part of it.</summary>
+    public const double WeakGap = 9, WeakTimes = 5, BonusPerLevel = .1, MostBonus = .5;
+    /// <summary>An enemy whose experience the author has not set gives a point for so much harm.</summary>
+    public const double HarmPerXp = 10;
+    /// <summary>What an enemy's experience is worth to a hero of this level. An enemy whose level nobody has set counts as one of the first.</summary>
     public static double XpFactor(long heroLevel, long? enemyLevel)
     {
-        if (enemyLevel is not { } enemy) return 1;
-        var below = heroLevel - enemy;
-        return below > FairGap ? Math.Max(0, 1 - (below - FairGap) * CutPerLevel) : below < 0 ? 1 + Math.Min(MostBonus, -below * BonusPerLevel) : 1;
+        var below = heroLevel - (enemyLevel ?? 1);
+        return below > 0 ? Math.Pow(WeakTimes, -below / WeakGap) : 1 + Math.Min(MostBonus, -below * BonusPerLevel);
     }
-    /// <summary>Experience for a fallen enemy: its reward, by the share of its health the hero took, by the difference of levels.</summary>
-    public static long VictoryXp(long reward, double heroDamage, double maxHp, long heroLevel, long? enemyLevel) =>
-        (long)Math.Round(reward * Math.Clamp(heroDamage / Math.Max(1, maxHp) + 1e-9, 0, 1) * XpFactor(heroLevel, enemyLevel), MidpointRounding.AwayFromZero);
+    /// <summary>
+    /// Experience for a blow: the enemy's reward is spread over its health. Harm is what the hero has taken from it before the blow and after it,
+    /// so the rounded parts of a fight add up to the whole.
+    /// </summary>
+    public static long HarmXp(long reward, double harmBefore, double harmAfter, double maxHp, long heroLevel, long? enemyLevel)
+    {
+        var worth = (reward > 0 ? reward : maxHp / HarmPerXp) * XpFactor(heroLevel, enemyLevel);
+        long Upto(double harm) => (long)Math.Round(worth * Math.Clamp(harm / Math.Max(1, maxHp) + 1e-9, 0, 1), MidpointRounding.AwayFromZero);
+        return Math.Max(0, Upto(harmAfter) - Upto(harmBefore));
+    }
 
     // ---------- What the points do ----------
     public static double MaxHp(double heroHp, long level, StatPoints? spent, StatPoints? bonus = null) =>

@@ -483,15 +483,18 @@ public sealed partial class GameWorld
     {
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)) * (target.Id == PlayerId ? 1 - HeroRules.Weight(BodyWeight).Absorb : 1));
+        var harmBefore = target.HeroDamage;
         if (attacker.Id == PlayerId) target.HeroDamage = Math.Min(target.MaxHp, target.HeroDamage + Math.Min(damage, target.Hp));
         if (target.Hp - damage <= 0 && target.Id != PlayerId && IsCharacterProtected(target.CharacterId, out var protReason))
         {
             target.Hp = 1; target.LastAttackerId = attacker.Id;
             Event("info", protReason, target.X, target.Z);
+            if (attacker.Id == PlayerId) LearnFrom(target, harmBefore);
             return;
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
         log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, Blunt = skillName is null && !shot && BareHands(attacker) ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+        if (attacker.Id == PlayerId) LearnFrom(target, harmBefore);
         if (target.Hp <= 0) Die(target);
     }
 
@@ -599,7 +602,6 @@ public sealed partial class GameWorld
         if (actor.Id == PlayerId) { PlayerDefeated(); return; }
         var character = characters[actor.CharacterId];
         Event("death", $"{character.Name} повержен.", actor.X, actor.Z);
-        LearnFrom(actor, character);
         if (actor.LastAttackerId == PlayerId)
         {
             Gold += character.RewardGold;
@@ -637,7 +639,7 @@ public sealed partial class GameWorld
         if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }
         else Event("death", "Вы пали. Возвращение к точке появления; вещи сохранены.");
         player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.PushX = player.PushZ = 0; player.Order = "none"; player.ArenaRunId = null;
-        foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.HeroDamage = 0; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
+        foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
     }
 
     // ---------- Interaction, quests, arena ----------
@@ -720,7 +722,7 @@ public sealed partial class GameWorld
         }
         // An arena can be fought again and again, so it teaches as its strongest fighter does.
         var levels = definition.Waves.Select(w => characters[w.CharacterId].Level).ToList();
-        var learned = (long)Math.Round(definition.RewardXp * HeroRules.XpFactor(Level, levels.Contains(null) ? null : levels.Max()), MidpointRounding.AwayFromZero);
+        var learned = (long)Math.Round(definition.RewardXp * HeroRules.XpFactor(Level, levels.Max(l => l ?? 1)), MidpointRounding.AwayFromZero);
         Gold += definition.RewardGold;
         Event("arena", $"Победа на арене «{definition.Name}»! +{definition.RewardGold} золота, +{learned} опыта."); GainXp(learned);
         foreach (var item in definition.RewardItemIds) AddItem(item);

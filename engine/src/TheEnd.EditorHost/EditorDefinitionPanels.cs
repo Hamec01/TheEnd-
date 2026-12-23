@@ -283,9 +283,9 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Агрессия, м", c.AggroRadius);
         var mass = Number(s, "Вес, кг", c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass);
         s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя.", true, 11));
-        var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за победу", c.RewardXp); var level = Number(s, "Уровень", c.Level ?? 0);
+        var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за всё здоровье врага (0 — по 1 за каждые 10 урона)", c.RewardXp); var level = Number(s, "Уровень", c.Level ?? 0);
         s.Children.Add(Ui.Label(c.Role == "player" ? $"Это сила героя без очков. На 1 уровне к здоровью добавляется {HeroRules.HpPerConstitution * HeroRules.StartStat:0} от Телосложения."
-            : $"Уровень 0 — не задан, опыт не урезается. Ориентир для опыта: 10 × уровень, это около десяти побед на уровень. Если герой старше врага больше чем на {HeroRules.FairGap} уровня, опыта меньше.", true, 11));
+            : $"Опыт идёт сразу за каждый удар, по доле снятого здоровья. Уровень 0 — не задан, враг считается 1 уровня. Чем герой старше врага, тем опыта меньше: на {HeroRules.WeakGap:0} уровней — в {HeroRules.WeakTimes:0} раз. Ориентир для опыта: 10 × уровень.", true, 11));
         var attack = AttackFields(f, "Обычная атака", c.Attack);
 
         var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);

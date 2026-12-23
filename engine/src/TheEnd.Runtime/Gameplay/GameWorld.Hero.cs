@@ -22,14 +22,17 @@ public sealed partial class GameWorld
         if (Level > before) Event("level", $"Новый уровень: {Level}! Свободных очков: {HeroRules.Free(Level, SpentPoints)} (C — распределить).");
     }
     /// <summary>
-    /// An enemy's experience goes to whoever did the work: the hero gets it by the share of its health the hero took, whoever struck last.
-    /// Harm by itself gives nothing, so nobody learns by beating what does not fall.
+    /// The hero learns with every blow, by the harm done. What was taken from an enemy counts once until it rises again: beating one that
+    /// cannot fall, or coming back to a healed one after a defeat, teaches nothing twice.
     /// </summary>
-    private void LearnFrom(Actor fallen, CharacterDefinition character)
+    private void LearnFrom(Actor enemy, double harmBefore)
     {
-        if (fallen.HeroDamage <= 0 || character.RewardXp <= 0) return;
-        var learned = HeroRules.VictoryXp(character.RewardXp, fallen.HeroDamage, fallen.MaxHp, Level, character.Level); var factor = HeroRules.XpFactor(Level, character.Level);
-        Event("item", learned == 0 ? "Противник слишком слаб: опыта нет." : $"+{learned} опыта{(factor < 1 ? $" (противник слабее вас: {factor * 100:0}%)" : factor > 1 ? $" (противник сильнее вас: {factor * 100:0}%)" : "")}.");
+        var character = characters[enemy.CharacterId];
+        if (character.RewardXp <= 0 && enemy.Team != "hostile") return;
+        var learned = HeroRules.HarmXp(character.RewardXp, harmBefore, enemy.HeroDamage, enemy.MaxHp, Level, character.Level);
+        if (learned == 0) return;
+        var factor = HeroRules.XpFactor(Level, character.Level);
+        Event("item", $"+{learned} опыта{(factor < 1 ? $" (противник слабее вас: {factor * 100:0}%)" : factor > 1 ? $" (противник сильнее вас: {factor * 100:0}%)" : "")}.");
         GainXp(learned);
     }
     private void SpendPoints(StatPoints more)

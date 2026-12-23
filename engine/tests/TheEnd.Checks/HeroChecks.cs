@@ -35,10 +35,11 @@ static class HeroChecks
         check(HeroRules.CannotSpend(99, null, new() { Strength = 95 }) is null && HeroRules.CannotSpend(99, null, new() { Strength = 96 }) is not null && HeroRules.CannotSpend(99, null, new() { Hp = 304 }) is null && HeroRules.CannotSpend(99, null, new()) is not null
             && HeroRules.CannotSpend(99, new() { Strength = 5 }, new() { Strength = -1, Luck = 1 }) is not null, "hero: a stat stops at 100, health does not, points do not come back");
 
-        // What a victory teaches.
-        check(HeroRules.XpFactor(10, 7) == 1 && Near(HeroRules.XpFactor(10, 6), .8, 0) && Near(HeroRules.XpFactor(10, 3), .2, 0) && HeroRules.XpFactor(10, 2) == 0 && Near(HeroRules.XpFactor(10, 12), 1.2, 0) && HeroRules.XpFactor(10, 60) == 1.5 && HeroRules.XpFactor(50, null) == 1,
-            "xp: three levels weaker is still worth all, eight weaker nothing, a stronger one up to half more");
-        check(HeroRules.VictoryXp(100, 40, 40, 1, 1) == 100 && HeroRules.VictoryXp(100, 10, 40, 1, 1) == 25 && HeroRules.VictoryXp(100, 20, 40, 10, 5) == 30 && HeroRules.VictoryXp(100, 0, 40, 1, 1) == 0, "xp: the reward goes by the share of the harm, then by the difference of levels");
+        // What a fight teaches.
+        check(HeroRules.XpFactor(10, 10) == 1 && Near(HeroRules.XpFactor(10, 1), .2, 1e-9) && Near(HeroRules.XpFactor(10, 9), .836, .001) && Near(HeroRules.XpFactor(19, 1), .04, 1e-9) && Near(HeroRules.XpFactor(10, 12), 1.2, 1e-9) && HeroRules.XpFactor(10, 60) == 1.5
+            && HeroRules.XpFactor(10, null) == HeroRules.XpFactor(10, 1) && Enumerable.Range(1, 98).All(l => HeroRules.XpFactor(99, l) < HeroRules.XpFactor(99, l + 1)), "xp: one level weaker is already worth less, nine levels five times less, a stronger one up to half more");
+        check(HeroRules.HarmXp(100, 0, 40, 40, 1, 1) == 100 && HeroRules.HarmXp(100, 0, 10, 40, 1, 1) == 25 && HeroRules.HarmXp(100, 10, 10, 40, 1, 1) == 0 && HeroRules.HarmXp(100, 0, 40, 40, 10, 1) == 20 && HeroRules.HarmXp(0, 0, 100, 300, 1, 1) == 10
+            && Enumerable.Range(0, 7).Sum(i => HeroRules.HarmXp(10, i * 3, Math.Min(20, i * 3 + 3), 20, 1, 1)) == 10, "xp: a blow is worth its share of the enemy's health, and the parts add up to the whole");
 
         // One thing against another.
         var on = new HeroRules.Worn(Weapon("sword", 10), shield, null, null); var two = on.Wearing(great);
@@ -67,7 +68,7 @@ static class HeroChecks
         world.Input(new() { Type = "equip", ItemId = "plate" });
         check(world.EquippedArmorId is null && world.Bag.Contains("plate") && world.State().Log[^1] is { Kind: "error" } refused && refused.Text.Contains("Сила 15"), "hero: armour too heavy is refused, and the refusal says what is missing");
         var won = Win(project); var after = won.State();
-        check(after.Xp == 400 && won.Level == 3 && after.Gold == 3 && after.Actors[0].MaxHp == 160 && after.Actors[0].Hp <= 160 && after.Log.Any(e => e.Kind == "level"), $"xp: an enemy fallen to the hero gives its whole reward, the level rises and health with it ({after.Xp}, level {won.Level})");
+        check(after.Xp is > 300 and < 400 && won.Level == 3 && after.Gold == 3 && after.Actors[0].MaxHp == 160 && after.Actors[0].Hp <= 160 && after.Log.Any(e => e.Kind == "level"), $"xp: a beaten enemy teaches blow by blow, less once the hero has outgrown it, the level rises and health with it ({after.Xp}, level {won.Level})");
         won.Input(new() { Type = "spendPoints", Points = new() { Strength = 17 } }); var tooMany = won.SpentPoints;
         won.Input(new() { Type = "spendPoints", Points = new() { Strength = 10, Constitution = 5, Hp = 1 } }); won.Input(new() { Type = "equip", ItemId = "plate" });
         check(tooMany == HeroRules.None && HeroRules.Free(won.Level, won.SpentPoints) == 0 && won.State().Actors[0].MaxHp == 160 + 40 + 5 && won.EquippedArmorId == "plate", "hero: points go in all at once or not at all, and open the armour");
@@ -78,7 +79,13 @@ static class HeroChecks
         var ally = Win(project, s => { var i = s.Actors.FindIndex(x => x.Id == "foe-1"); s.Actors[i] = s.Actors[i] with { Hp = 5 }; return s; }).State();
         check(ally.Xp == 100, $"xp: a quarter of the harm is a quarter of the experience, though the last blow was the hero's ({ally.Xp})");
         long Learned(long? level) => Win(Project(level), s => s with { Xp = HeroRules.XpAt(10) }).State().Xp - HeroRules.XpAt(10);
-        check((Learned(10), Learned(5), Learned(1), Learned(null)) == (400, 240, 0, 400), "xp: in the world a weak enemy teaches less, a much weaker one nothing, one without a level everything");
-        check(Win(Project(1, 0)).State().Xp == 0, "xp: an enemy without a reward teaches nothing however long it is beaten");
+        check((Learned(10), Learned(5), Learned(1), Learned(null)) == (400, 164, 80, 80), "xp: in the world a hero of the tenth level gets five times less from the first, and as much from an enemy without a level");
+        check(Win(Project(1, 0)).State().Xp == 2, "xp: an enemy without a reward teaches by the harm alone, a point for ten");
+        var tough = Project(1); tough = tough with { Characters = [tough.Characters[0], tough.Characters[1] with { MaxHp = 300, RewardXp = 0 }] };
+        var hit = new GameWorld(tough); hit.Input(new() { Type = "toggleCombat" }); hit.Input(new() { Type = "attack", TargetId = "foe-1" }); for (var i = 0; i < 40; i++) hit.Step();
+        check(hit.State() is { Xp: > 0 } midway && midway.Actors.Single(x => x.Id == "foe-1").Hp > 0 && midway.Log.Any(e => e.Text.Contains("опыта")), "xp: the very first blow teaches, the enemy need not fall");
+        // Healed after the hero's defeat, it does not teach the same again.
+        var again = Win(project, s => { var i = s.Actors.FindIndex(x => x.Id == "foe-1"); s.Actors[i] = s.Actors[i] with { HeroDamage = 20 }; return s; }).State();
+        check(again.Xp == 0 && again.Actors.Single(x => x.Id == "foe-1").Action == "dead", "xp: what was taken from an enemy once teaches nothing twice");
     }
 }
