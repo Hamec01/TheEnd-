@@ -87,10 +87,10 @@ static class WorldPartitionChecks
             {
                 walker.Step();
                 var x = Hero(walker).X;
-                worst = Math.Max(worst, Math.Abs(x - previous - 6 * GameWorld.TickSeconds));
+                worst = Math.Max(worst, Math.Abs(x - previous - 6 * HeroRules.Speed(null, null, null) * GameWorld.TickSeconds));
                 previous = x; chunks.Add(WorldChunkKey.At(new(x, 30), Chunk).X);
             }
-            check(chunks.Count == 2 && worst < 1e-6 && Math.Abs(previous - (start + 10)) < 1e-6, $"partition: walking across a chunk border at x≈{start + 6} keeps a constant step (worst error {worst:0.0e0} m)");
+            check(chunks.Count == 2 && worst < 1e-6 && Math.Abs(previous - (start + 10 * HeroRules.Speed(null, null, null))) < 1e-6, $"partition: walking across a chunk border at x≈{start + 6} keeps a constant step (worst error {worst:0.0e0} m)");
         }
 
         // Collisions at a border, from both sides and for things spanning it.

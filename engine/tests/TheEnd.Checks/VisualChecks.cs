@@ -137,6 +137,6 @@ static class VisualChecks
         turner.Input(new() { Type = "moveTo", X = 30, Z = 40 });
         for (var i = 0; i < 30; i++) turner.Step();
         var state = turner.State().Actors[0];
-        check(Math.Abs(state.X - 35) < 1e-9 && Math.Abs(state.FacingX + 1) < 1e-9, "visuals: facing follows movement exactly, and turning left costs no distance");
+        check(Math.Abs(state.X - (40 - 5 * HeroRules.Speed(null, null, null))) < 1e-9 && Math.Abs(state.FacingX + 1) < 1e-9, "visuals: facing follows movement exactly, and turning left costs no distance");
     }
 }

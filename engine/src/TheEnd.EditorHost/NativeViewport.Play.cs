@@ -617,7 +617,7 @@ public sealed partial class NativeViewport
         {
             if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
             if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
-            if (key is 0x49 or 0x4A) { PlayerWindowRequested?.Invoke(key == 0x49 ? PlayerHud.Bag : PlayerHud.Quests); return true; }   // I, J
+            if (key is 0x49 or 0x4A or 0x43) { PlayerWindowRequested?.Invoke(key switch { 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, _ => PlayerHud.Quests }); return true; }   // I, J, C
             if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
             if (key == 0x72) { ToggleCombatDebug(); return true; }                     // F3: combat debug picture
             if (key == 0x1B)   // Esc: first closes a conversation or event, only then leaves the game

@@ -2158,6 +2158,25 @@
             "$ref": "#/$defs/AttackDefinition"
           },
           "maxItems": 8
+        },
+        "requirements": {
+          "$ref": "#/$defs/StatPoints"
+        },
+        "weight": {
+          "type": "string",
+          "enum": [
+            "light",
+            "medium",
+            "heavy"
+          ]
+        },
+        "damageStat": {
+          "type": "string",
+          "enum": [
+            "strength",
+            "intelligence",
+            "willpower"
+          ]
         }
       }
     },
@@ -2405,6 +2424,11 @@
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
           "maxItems": 200
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
         }
       }
     },
@@ -2976,6 +3000,11 @@
         "attackId": {
           "type": "string",
           "maxLength": 100
+        },
+        "heroDamage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
         }
       }
     },
@@ -3185,7 +3214,8 @@
             "error",
             "parry",
             "block",
-            "break"
+            "break",
+            "level"
           ]
         },
         "text": {
@@ -3545,6 +3575,9 @@
         },
         "melee": {
           "$ref": "#/$defs/MeleeCounters"
+        },
+        "spentPoints": {
+          "$ref": "#/$defs/StatPoints"
         }
       }
     },
@@ -3593,7 +3626,8 @@
             "aim",
             "release",
             "guard",
-            "unguard"
+            "unguard",
+            "spendPoints"
           ]
         },
         "x": {
@@ -3681,6 +3715,9 @@
         "attackId": {
           "type": "string",
           "maxLength": 100
+        },
+        "points": {
+          "$ref": "#/$defs/StatPoints"
         }
       }
     },
@@ -7810,6 +7847,63 @@
         "hits": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "StatPoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "strength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "constitution": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "dexterity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "intelligence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "willpower": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "perception": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "luck": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "hp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "mana": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "stamina": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
         }
       }
     }

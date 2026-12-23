@@ -1,13 +1,16 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Gameplay;
 
 namespace TheEnd.EditorHost;
 
 /// <summary>
-/// The player's own windows over the map, opened by the buttons of the hero's corner: the bag with what is worn, and the quests.
+/// The player's own windows over the map, opened by the buttons of the hero's corner: the hero (what is worn, the bag, one thing against another;
+/// levels, stats and points) and the quests. All numbers come from <see cref="HeroRules"/>, the same the fight uses.
 /// A popup, as the conversation is; rebuilt only when what it shows has changed.
 /// </summary>
 public sealed class PlayerWindows
@@ -17,21 +20,25 @@ public sealed class PlayerWindows
     private readonly NativeViewport map;
     private readonly Action<PlayerInput> send;
     private GameWorldState? world; private ProjectDocument? project; private string shown = "";
+    private readonly Border frame; private readonly ScrollViewer whole; private ScrollViewer? bagScroll;
+    /// <summary>The thing looked at in the bag or on the hero, and the points put aside but not yet confirmed.</summary>
+    private string? picked; private bool pickedWorn; private StatPoints pending = HeroRules.None;
 
     public PlayerWindows(NativeViewport map, Action<PlayerInput> send)
     {
         this.map = map; this.send = send; popup.PlacementTarget = map;
-        popup.Child = new Border { Background = Ui.Panel, BorderBrush = Ui.Accent, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(14, 10, 14, 10), Width = 380, Child = body };
+        whole = new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        popup.Child = frame = new Border { Background = Ui.Panel, BorderBrush = Ui.Accent, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(14, 10, 14, 10), Child = whole };
         System.Windows.Automation.AutomationProperties.SetName(popup.Child, "Окно игрока");
     }
 
     /// <summary>Opens the window, or closes it when it is the one open.</summary>
     public void Toggle(string id)
     {
-        map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = "";
+        map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = ""; pending = HeroRules.None;
         if (world is not null && project is not null) Update(world, project); else if (map.PlayerWindow is null) popup.IsOpen = false;
     }
-    public void Reset() { popup.IsOpen = false; map.PlayerWindow = null; shown = ""; world = null; project = null; }
+    public void Reset() { popup.IsOpen = false; map.PlayerWindow = null; shown = ""; world = null; project = null; picked = null; pending = HeroRules.None; }
     public void Hide() => popup.IsOpen = false;
     public void Activated() { shown = ""; if (world is not null && project is not null) Update(world, project); }
 
@@ -39,48 +46,180 @@ public sealed class PlayerWindows
     {
         world = now; project = of;
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
-        var text = id == PlayerHud.Bag ? $"b|{now.Gold}|{string.Join(",", now.Bag)}|{string.Join(",", Worn(now).Select(w => w.Id))}"
+        var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{string.Join(",", now.Bag)}|{string.Join(",", Worn(now).Select(w => w.Id))}"
             : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
-        shown = text; body.Children.Clear();
-        if (id == PlayerHud.Bag) BuildBag(now, of); else BuildQuests(now, of);
+        shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
+        // The hero's windows are wide, but never wider than the map.
+        frame.Width = Math.Min(id == PlayerHud.Quests ? 380 : 860, Math.Max(320, map.ActualWidth - 24));
+        if (id == PlayerHud.Quests) BuildQuests(now, of);
+        else
+        {
+            body.Children.Add(Tabs(id, now));
+            if (id == PlayerHud.Bag) BuildBag(now, of); else BuildHero(now, of);
+            bagScroll?.ScrollToVerticalOffset(seen);
+        }
         var close = Ui.Button("Закрыть (Esc)", () => { Toggle(""); map.FocusMap(); }); close.Margin = new Thickness(0, 10, 0, 0); body.Children.Add(close);
         // Under the hero's corner, which is measured in pixels of the screen.
         var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(map); var corner = PlayerHud.For(map.ActualWidth * dpi.DpiScaleX, map.ActualHeight * dpi.DpiScaleY); var last = corner.Buttons[0].At;
         popup.HorizontalOffset = last.X / dpi.DpiScaleX; popup.VerticalOffset = (last.Y + last.Height + 8) / dpi.DpiScaleY;
+        whole.MaxHeight = Math.Max(200, map.ActualHeight - popup.VerticalOffset - 34);
         popup.IsOpen = true;
     }
 
     private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId)];
     private void Do(string type, string itemId) { send(new() { Type = type, ItemId = itemId }); map.FocusMap(); }
 
+    private static CharacterDefinition HeroOf(GameWorldState now, ProjectDocument of) => of.Characters.FirstOrDefault(c => c.Id == now.Actors[0].CharacterId) ?? GameWorld.DefaultHero;
+    /// <summary>Builds the window again after a choice made in it, and gives the keys back to the game.</summary>
+    private void Again() { if (world is not null && project is not null) Update(world, project); map.FocusMap(); }
+
+    private FrameworkElement Tabs(string id, GameWorldState now)
+    {
+        var level = HeroRules.LevelAt(now.Xp); var free = HeroRules.Free(level, now.SpentPoints);
+        var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
+        var side = new TextBlock { Text = $"Уровень {level} · Золото {now.Gold}", Foreground = Ui.Accent, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(side, Dock.Right); row.Children.Add(side);
+        var tabs = new StackPanel { Orientation = Orientation.Horizontal }; row.Children.Add(tabs);
+        foreach (var (tab, name) in new[] { (PlayerHud.Bag, "Снаряжение (I)"), (PlayerHud.Hero, free > 0 ? $"Характеристики (C) · +{free}" : "Характеристики (C)") })
+        {
+            var button = Ui.Button(name, () => { if (tab != id) Toggle(tab); map.FocusMap(); }); button.Margin = new Thickness(0, 0, 4, 0); button.Padding = new Thickness(12, 5, 12, 5);
+            if (tab == id) { button.Background = Ui.Selected; button.BorderBrush = Ui.Accent; button.FontWeight = FontWeights.SemiBold; }
+            tabs.Children.Add(button);
+        }
+        return row;
+    }
+
+    // ---------- What is worn, the bag, one thing against another ----------
     private void BuildBag(GameWorldState now, ProjectDocument of)
     {
         ItemDefinition? Item(string? id) => id is null ? null : of.Items.FirstOrDefault(i => i.Id == id);
-        body.Children.Add(Heading("Сумка", $"Золото: {now.Gold}"));
-        body.Children.Add(Note("Надето — нажмите, чтобы снять"));
+        // What was looked at may have been put on, sold or used since.
+        if (picked is not null)
+        {
+            var inBag = now.Bag.Contains(picked); var on = Worn(now).Any(w => w.Id == picked);
+            if (pickedWorn ? !on : !inBag) { if (on || inBag) pickedWorn = on; else picked = null; }
+        }
+        var (left, right) = Columns(5, 4);
+        left.Children.Add(Note("Надето"));
         var worn = new UniformGrid { Columns = 4 };
-        foreach (var (slot, id) in Worn(now)) worn.Children.Add(Cell(Item(id), EquipmentSlots.Name(slot), id is null ? null : () => Do("unequip", id), 1));
-        body.Children.Add(worn);
-        body.Children.Add(Note("В сумке — нажмите, чтобы надеть или использовать"));
-        var things = new UniformGrid { Columns = 4, VerticalAlignment = VerticalAlignment.Top };
+        foreach (var (slot, id) in Worn(now)) worn.Children.Add(Cell(Item(id), id is null ? EquipmentSlots.Name(slot) : Item(id)?.Name ?? id, id, true, 1, false));
+        left.Children.Add(worn);
+        left.Children.Add(Note(now.Bag.Count == 0 ? "Сумка пуста" : "В сумке: щелчок — посмотреть и сравнить, двойной — надеть или использовать"));
+        var things = new UniformGrid { Columns = 5, VerticalAlignment = VerticalAlignment.Top };
         foreach (var kind in now.Bag.GroupBy(id => id))
         {
-            var item = Item(kind.Key); var act = item?.Kind is "weapon" or "armor" ? "equip" : item?.Kind is "consumable" or "quest" ? "use" : null;
-            things.Children.Add(Cell(item, item?.Name ?? kind.Key, act is null ? null : () => Do(act, kind.Key), kind.Count()));
+            var item = Item(kind.Key);
+            things.Children.Add(Cell(item, item?.Name ?? kind.Key, kind.Key, false, kind.Count(), item is not null && EquipmentSlots.Of(item) is not null && HeroRules.CannotWear(item, now.SpentPoints) is not null));
         }
-        if (now.Bag.Count == 0) body.Children.Add(new TextBlock { Text = "Пусто", Foreground = Ui.Muted });
-        body.Children.Add(new ScrollViewer { Content = things, MaxHeight = Math.Max(160, map.ActualHeight * .4), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        left.Children.Add(bagScroll = new ScrollViewer { Content = things, MaxHeight = Math.Max(200, map.ActualHeight * .42), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        BuildDetails(right, now, of, Item(picked));
     }
-    private FrameworkElement Cell(ItemDefinition? item, string under, Action? act, int count)
+    private (StackPanel Left, StackPanel Right) Columns(double left, double right)
+    {
+        var grid = new Grid(); grid.ColumnDefinitions.Add(new() { Width = new GridLength(left, GridUnitType.Star) }); grid.ColumnDefinitions.Add(new() { Width = new GridLength(right, GridUnitType.Star) });
+        var a = new StackPanel { Margin = new Thickness(0, 0, 14, 0) }; var b = new StackPanel(); var edge = new Border { Child = b, BorderBrush = Ui.Border, BorderThickness = new Thickness(1, 0, 0, 0), Padding = new Thickness(14, 0, 0, 0) };
+        Grid.SetColumn(edge, 1); grid.Children.Add(a); grid.Children.Add(edge); body.Children.Add(grid); return (a, b);
+    }
+    private static string? Act(ItemDefinition? item) => item is null ? null : EquipmentSlots.Of(item) is not null ? "equip" : item.Kind is "consumable" or "quest" ? "use" : null;
+    private FrameworkElement Cell(ItemDefinition? item, string under, string? id, bool worn, int count, bool barred)
     {
         var inside = new StackPanel { Width = 74 };
-        inside.Children.Add(item is null ? new Border { Width = 56, Height = 56, CornerRadius = new CornerRadius(4), Background = Ui.Field } : map.ItemPictures.Of(item, 56));
-        inside.Children.Add(new TextBlock { Text = count > 1 ? $"{under} ×{count}" : under, FontSize = 11, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Foreground = item is null ? Ui.Muted : Ui.Text, Margin = new Thickness(0, 3, 0, 0) });
-        var button = Ui.Button("", () => act?.Invoke(), item is null ? null : Traits(item)); button.Content = inside; button.Padding = new Thickness(2, 4, 2, 4); button.Margin = new Thickness(0, 0, 4, 4); button.IsEnabled = act is not null; button.VerticalContentAlignment = VerticalAlignment.Top;
+        inside.Children.Add(item is null ? new Border { Width = 56, Height = 56, CornerRadius = new CornerRadius(4), Background = Ui.Field } : map.ItemPictures.Of(item, 56, barred));
+        inside.Children.Add(new TextBlock { Text = count > 1 ? $"{under} ×{count}" : under, FontSize = 11, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Foreground = barred ? Ui.Bad : item is null ? Ui.Muted : Ui.Text, Margin = new Thickness(0, 3, 0, 0) });
+        var button = Ui.Button("", () => { picked = id; pickedWorn = worn; Again(); }, barred ? "Не хватает характеристик" : null);
+        button.Content = inside; button.Padding = new Thickness(2, 4, 2, 4); button.Margin = new Thickness(0, 0, 4, 4); button.IsEnabled = id is not null; button.VerticalContentAlignment = VerticalAlignment.Top;
+        if (id is not null && id == picked && worn == pickedWorn) { button.BorderBrush = Ui.Accent; button.Background = Ui.Selected; }
+        // The second click of two meets a cell built anew, so the count of clicks is asked and not the button's own event.
+        button.PreviewMouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2 && id is not null && (worn ? "unequip" : Act(item)) is { } act) { e.Handled = true; Do(act, id); } };
         System.Windows.Automation.AutomationProperties.SetName(button, item is null ? under + ": пусто" : item.Name); return button;
     }
-    private static string Traits(ItemDefinition item) => item.Name + (item.Attacks.Count > 0 ? " · урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } attack ? $" · урон {attack.Damage:0.#}" : item.Armor is > 0 ? $" · броня {item.Armor:0.#}" : "") + (item.TwoHanded == true ? " · двуручное" : "");
+    private void BuildDetails(StackPanel to, GameWorldState now, ProjectDocument of, ItemDefinition? item)
+    {
+        var hero = HeroOf(now, of); var level = HeroRules.LevelAt(now.Xp); var on = HeroRules.Worn.Of(now, of.Items); var sheet = HeroRules.Of(hero, level, now.SpentPoints, on);
+        if (item is null)
+        {
+            to.Children.Add(Heading("Герой сейчас", "")); foreach (var row in HeroRules.Compare(sheet, sheet)) to.Children.Add(Line(row.Name, row.Before, "", "", 0));
+            to.Children.Add(Note("Выберите вещь, чтобы сравнить её с надетой.")); return;
+        }
+        var top = new DockPanel(); var picture = map.ItemPictures.Of(item, 64); picture.Margin = new Thickness(0, 0, 10, 0); DockPanel.SetDock(picture, Dock.Left); top.Children.Add(picture);
+        var head = new StackPanel(); top.Children.Add(head); to.Children.Add(top); var slot = EquipmentSlots.Of(item);
+        head.Children.Add(new TextBlock { Text = item.Name, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, TextWrapping = TextWrapping.Wrap });
+        head.Children.Add(Ui.Label(string.Join(" · ", new[] { slot is null ? item.Kind switch { "consumable" => "Расходник", "quest" => "Предмет задания", _ => "Материал" } : EquipmentSlots.Name(slot), item.TwoHanded == true ? "двуручное" : null, slot == EquipmentSlots.Body && item.Weight is not null ? HeroRules.WeightName(item.Weight) : null, $"цена {item.Price}" }.OfType<string>()), true, 11));
+        if (item.Description is { Length: > 0 } about) to.Children.Add(Ui.Label(about, true));
+        if (item.Heal is > 0 and var heal) to.Children.Add(Ui.Label($"Лечит {heal:0.#} здоровья"));
+        if (item.Attacks.Count > 1) to.Children.Add(Ui.Label("Удары: " + string.Join(", ", item.Attacks.Select(a => $"{a.Name ?? (a.Type switch { "slash" => "рубящий", "thrust" => "колющий", _ => "выстрел" })} {a.Damage:0.#}")) + " (без ваших характеристик)", true, 11));
+        foreach (var need in HeroRules.Needs(item, now.SpentPoints)) to.Children.Add(new TextBlock { Text = $"{(need.Met ? "✓" : "✗")} Нужно: {HeroRules.Name(need.Stat)} {need.Needed}, у вас {need.Have}", Foreground = need.Met ? Ui.Good : Ui.Bad, Margin = new Thickness(0, 2, 0, 0) });
+        if (slot is not null && !pickedWorn)
+        {
+            var then = on.Wearing(item); var against = on.In(slot);
+            to.Children.Add(Note(against is null ? "Место пусто. Если надеть:" : $"Вместо «{against.Name}»:"));
+            var rows = HeroRules.Compare(sheet, HeroRules.Of(hero, level, now.SpentPoints, then)).Where(r => r.Better != 0).ToList();
+            foreach (var row in rows) to.Children.Add(Line(row.Name, row.Before, row.After, row.Change, row.Better));
+            if (rows.Count == 0) to.Children.Add(Ui.Label("Ничего не изменится."));
+            foreach (var other in on.Things.Where(x => x != against && !then.Things.Contains(x))) to.Children.Add(new TextBlock { Text = $"Снимется: {other.Name}", Foreground = Ui.Bad, Margin = new Thickness(0, 4, 0, 0) });
+        }
+        if ((pickedWorn ? "unequip" : Act(item)) is not { } act) return;
+        var barred = act == "equip" && HeroRules.CannotWear(item, now.SpentPoints) is not null;
+        var button = Ui.Button(act switch { "unequip" => "Снять", "equip" => barred ? "Не хватает характеристик" : "Надеть", _ => "Использовать" }, () => Do(act, item.Id));
+        button.IsEnabled = !barred; button.Margin = new Thickness(0, 10, 0, 0); button.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(button);
+    }
+    private static FrameworkElement Line(string name, string before, string after, string change, int better)
+    {
+        var row = new Grid { Margin = new Thickness(0, 2, 0, 2) };
+        foreach (var share in new[] { 5.0, 3, 3, 3 }) row.ColumnDefinitions.Add(new() { Width = new GridLength(share, GridUnitType.Star) });
+        void Put(int at, string text, Brush colour) { var t = new TextBlock { Text = text, Foreground = colour, TextAlignment = at == 0 ? TextAlignment.Left : TextAlignment.Right }; Grid.SetColumn(t, at); row.Children.Add(t); }
+        Put(0, name, Ui.Muted); Put(1, before, better == 0 ? Ui.Text : Ui.Muted);
+        if (better != 0) { Put(2, "→ " + after, Ui.Text); Put(3, change, better > 0 ? Ui.Good : Ui.Bad); }
+        return row;
+    }
+
+    // ---------- Level, stats, points ----------
+    private static string Gives(string stat) => stat switch
+    {
+        HeroRules.Strength => "Урон оружия: +2% за очко, луки +1%", HeroRules.Constitution => "+8 здоровья, +3 стамины; выше 20 замедляет", HeroRules.Dexterity => "+1% к бегу и скорости удара, −0,25% к урону оружия",
+        HeroRules.Intelligence => "+6 маны, +2% к умениям и посохам", HeroRules.Willpower => "+2 маны, +2% к бубнам", HeroRules.Perception => "Пока только для требований вещей", HeroRules.Luck => "Пока только для требований вещей",
+        HeroRules.Hp => "+5 за очко, без потолка", HeroRules.Mana => "+4 за очко; траты маны ещё нет", _ => "+4 за очко; траты стамины ещё нет"
+    };
+    private void BuildHero(GameWorldState now, ProjectDocument of)
+    {
+        var level = HeroRules.LevelAt(now.Xp); var spent = now.SpentPoints ?? HeroRules.None; var (into, needed) = HeroRules.Progress(now.Xp);
+        if (HeroRules.Total(pending) > 0 && HeroRules.CannotSpend(level, spent, pending) is not null) pending = HeroRules.None;
+        var free = HeroRules.Free(level, spent) - HeroRules.Total(pending);
+        var (left, right) = Columns(6, 4);
+        left.Children.Add(Heading($"Уровень {level}", free > 0 ? $"Свободных очков: {free}" : "Свободных очков нет"));
+        left.Children.Add(new ProgressBar { Minimum = 0, Maximum = Math.Max(1, needed), Value = needed == 0 ? 1 : into, Height = 8, Foreground = Ui.Accent, Background = Ui.Field, Margin = new Thickness(0, 6, 0, 2) });
+        left.Children.Add(Ui.Label(needed == 0 ? "Высший уровень" : $"Опыт {into} из {needed} до уровня {level + 1}", true, 11));
+        foreach (var stat in HeroRules.All)
+        {
+            if (stat == HeroRules.Hp) left.Children.Add(Note("Очки прямо в запас"));
+            var row = new Grid { Margin = new Thickness(0, 2, 0, 2) }; foreach (var width in new[] { 104.0, 28, 44, 28 }) row.ColumnDefinitions.Add(new() { Width = new GridLength(width) }); row.ColumnDefinitions.Add(new());
+            void Put(int at, FrameworkElement element) { element.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(element, at); row.Children.Add(element); }
+            var more = HeroRules.Get(pending, stat); var isStat = HeroRules.Stats.Contains(stat); var value = (isStat ? HeroRules.StartStat : 0) + HeroRules.Get(spent, stat) + more;
+            Button Step(string sign, long by, bool can)
+            {
+                var button = Ui.Button(sign, () =>
+                {
+                    // Shift moves five at once, as far as there is room.
+                    var many = (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 5 : 1; var step = by < 0 ? -Math.Min(many, more) : Math.Min(Math.Min(many, free), isStat ? HeroRules.MaxStat - value : many);
+                    pending = HeroRules.With(pending, stat, more + step); Again();
+                });
+                button.IsEnabled = can; button.Padding = new Thickness(0); button.Width = button.Height = 24; button.Margin = new Thickness(0);
+                System.Windows.Automation.AutomationProperties.SetName(button, $"{HeroRules.Name(stat)}: {(by > 0 ? "добавить" : "убрать")} очко"); return button;
+            }
+            Put(0, new TextBlock { Text = HeroRules.Name(stat), Foreground = Ui.Text }); Put(1, Step("−", -1, more > 0));
+            Put(2, new TextBlock { Text = value.ToString(), FontWeight = FontWeights.SemiBold, Foreground = more > 0 ? Ui.Good : Ui.Text, TextAlignment = TextAlignment.Center });
+            Put(3, Step("+", 1, free > 0 && (!isStat || value < HeroRules.MaxStat)));
+            Put(4, new TextBlock { Text = Gives(stat), FontSize = 11, Foreground = Ui.Muted, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap });
+            left.Children.Add(row);
+        }
+        var hero = HeroOf(now, of); var on = HeroRules.Worn.Of(now, of.Items); var chosen = HeroRules.Total(pending);
+        right.Children.Add(Heading("Герой", chosen > 0 ? "станет" : ""));
+        foreach (var row in HeroRules.Compare(HeroRules.Of(hero, level, spent, on), HeroRules.Of(hero, level, HeroRules.Add(spent, pending), on))) right.Children.Add(Line(row.Name, row.Before, row.After, row.Change, row.Better));
+        var put = Ui.Button(chosen > 0 ? $"Вложить очки: {chosen}" : "Вложить очки", () => { var points = pending; pending = HeroRules.None; send(new() { Type = "spendPoints", Points = points }); map.FocusMap(); });
+        put.IsEnabled = chosen > 0; put.Margin = new Thickness(0, 12, 0, 0); put.Padding = new Thickness(10, 6, 10, 6); right.Children.Add(put);
+        var undo = Ui.Button("Отменить выбор", () => { pending = HeroRules.None; Again(); }); undo.IsEnabled = chosen > 0; undo.Margin = new Thickness(0, 4, 0, 0); right.Children.Add(undo);
+        right.Children.Add(Note("Вложенные очки пока не вернуть: перераспределение появится позже. Shift — по 5 очков."));
+    }
 
     private void BuildQuests(GameWorldState now, ProjectDocument of)
     {
@@ -105,5 +244,5 @@ public sealed class PlayerWindows
         var row = new DockPanel(); var side = new TextBlock { Text = right, Foreground = Ui.Accent, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(side, Dock.Right);
         row.Children.Add(side); row.Children.Add(new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent }); return row;
     }
-    private static TextBlock Note(string text) => new() { Text = text, FontSize = 11, Foreground = Ui.Muted, Margin = new Thickness(0, 8, 0, 4) };
+    private static TextBlock Note(string text) => new() { Text = text, FontSize = 11, Foreground = Ui.Muted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 4) };
 }

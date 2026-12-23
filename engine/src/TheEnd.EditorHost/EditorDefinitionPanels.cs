@@ -282,7 +282,9 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Агрессия, м", c.AggroRadius);
         var mass = Number(s, "Вес, кг", c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass);
         s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя.", true, 11));
-        var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за победу", c.RewardXp);
+        var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за победу", c.RewardXp); var level = Number(s, "Уровень", c.Level ?? 0);
+        s.Children.Add(Ui.Label(c.Role == "player" ? $"Это сила героя без очков. На 1 уровне к здоровью добавляется {HeroRules.HpPerConstitution * HeroRules.StartStat:0} от Телосложения."
+            : $"Уровень 0 — не задан, опыт не урезается. Ориентир для опыта: 10 × уровень, это около десяти побед на уровень. Если герой старше врага больше чем на {HeroRules.FairGap} уровня, опыта меньше.", true, 11));
         var attack = AttackFields(f, "Обычная атака", c.Attack);
 
         var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);
@@ -542,7 +544,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
             MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
             MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000), Mass = Clamped(mass, c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass, .1, 1000000) is var kg && kg == TheEnd.Runtime.Library.MatterLaw.ManMass ? null : kg,
-            RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Attack = attack(), WeaponItemId = weapon.Value,
+            RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Level = (long)Clamped(level, c.Level ?? 0, 0, HeroRules.MaxLevel) is > 0 and var lvl ? lvl : null, Attack = attack(), WeaponItemId = weapon.Value,
             SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue),
             SocialRole = socialRole.Value, AutonomyMode = autonomy.Value, MortalityPolicy = mortality.Value,
             SettlementId = settlement.Value, WorkplacePlacementId = workplace.Value, HomePlacementId = homePlace.Value,
@@ -614,6 +616,20 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
         var attack = i.Kind == "weapon" ? AttackFields(f, "Удар этим оружием", i.Attack ?? ContentAuthoring.NewItem(project, "weapon").Attack!) : null;
         var armor = i.Kind == "armor" ? Number(f, "Броня", i.Armor ?? 0) : null;
         var heal = i.Kind == "consumable" ? Number(f, "Лечит, ед.", i.Heal ?? 0) : null;
+        var weight = i.Kind == "armor" ? Choice(f, "Вес (для одежды на тело)", [("light", "Лёгкая: поглощает 8%"), ("medium", "Средняя: 20%, медленнее на 10%"), ("heavy", "Тяжёлая: 35%, медленнее на 25%")], i.Weight, "Не задан: только броня") : null;
+        var damageStat = i.Kind == "weapon" ? Choice(f, "Урон растёт от", [(HeroRules.Intelligence, "Интеллекта (посох)"), (HeroRules.Willpower, "Воли (бубен)")], i.DamageStat == HeroRules.Strength ? null : i.DamageStat, "Силы (обычное оружие)") : null;
+        var needs = new Dictionary<string, TextBox>();
+        if (i.Kind is "weapon" or "armor")
+        {
+            var box = new GroupBox { Header = "Требования к герою (0 — нет)" }; var n = new StackPanel(); box.Content = n; f.Children.Add(box);
+            foreach (var stat in HeroRules.Stats) needs[stat] = Number(n, HeroRules.Name(stat), HeroRules.Get(i.Requirements, stat));
+        }
+        StatPoints? Asked()
+        {
+            if (needs.Count == 0) return i.Requirements;
+            var asked = needs.Aggregate(HeroRules.None, (sum, n) => HeroRules.With(sum, n.Key, (long)Clamped(n.Value, HeroRules.Get(i.Requirements, n.Key), 0, HeroRules.MaxStat)));
+            return HeroRules.Total(asked) == 0 ? null : asked;
+        }
         RefCombo? view = null;
         if (i.Kind is "weapon" or "armor" && Session.Library.Rig is { } rig)
         {
@@ -649,6 +665,7 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : i.Name, Kind = kind.Value ?? i.Kind, Description = Optional(description),
             Price = (long)Clamped(price, i.Price, 0, 1000000000), Attack = attack is not null ? attack() : i.Attack ?? ((kind.Value ?? i.Kind) == "weapon" ? ContentAuthoring.NewItem(project, "weapon").Attack : null),
             Armor = armor is not null ? Clamped(armor, 0, 0, 10000) : i.Armor, Heal = heal is not null ? Clamped(heal, 0, 0, 1000000) : i.Heal, VisualModuleId = view is not null ? view.Value : i.VisualModuleId,
+            Weight = weight is not null ? weight.Value : i.Weight, DamageStat = damageStat is not null ? damageStat.Value : i.DamageStat, Requirements = Asked(),
             LinkedQuestId = linkedQuest is not null ? linkedQuest.Value : i.LinkedQuestId,
             CanDrop = canDrop is not null ? canDrop.IsChecked == true : i.CanDrop,
             CanSell = canSell is not null ? canSell.IsChecked == true : i.CanSell,

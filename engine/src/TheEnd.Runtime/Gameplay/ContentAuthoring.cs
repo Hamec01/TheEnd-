@@ -33,7 +33,7 @@ public static class ContentAuthoring
     {
         MotionSet = look,
         Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(c => c.Name), role switch { "player" => "Герой", "hostile" => "Новый враг", _ => "Новый персонаж" }), Role = role,
-        MaxHp = role == "player" ? 100 : 50, Armor = 0, MoveSpeed = role == "player" ? 5 : 3, AggroRadius = role == "hostile" ? 8 : 0, RewardGold = 0, RewardXp = 0, Attack = Fists
+        MaxHp = role == "player" ? 100 : 50, Armor = 0, MoveSpeed = role == "player" ? 5 : 3, AggroRadius = role == "hostile" ? 8 : 0, Level = role == "hostile" ? 1 : null, RewardGold = 0, RewardXp = role == "hostile" ? 10 : 0, Attack = Fists
     };
     public static ItemDefinition NewItem(ProjectDocument p, string kind) => new()
     {

@@ -56,7 +56,7 @@ static class MeleeChecks
         var made = repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = current.Id, ExpectedRevision = current.Revision, Type = "editor.batch", Operations = [
             Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Price = 1, Slot = "mainHand", Attacks = [Slash, Thrust] } },
             Op("item.upsert") with { Item = new() { Id = "spear", Name = "Копьё", Kind = "weapon", Price = 1, Slot = "mainHand", TwoHanded = true, Attacks = [Thrust with { Id = "jab" }] } },
-            Op("character.upsert") with { Character = Person("hero", "player", 1000, 0) },
+            Op("character.upsert") with { Character = Person("hero", "player", 1000 - HeroRules.HpPerConstitution * HeroRules.StartStat, 0) },
             Op("character.upsert") with { Character = Person("dummy", "hostile", 1000, 0) },
             Op("character.upsert") with { Character = Person("bandit", "hostile", 1000, 8, "sword") },
             Op("character.upsert") with { Character = Person("spearman", "hostile", 1000, 8, "spear") },
@@ -78,6 +78,8 @@ static class MeleeChecks
             state.Actors[0] = state.Actors[0] with { X = heroX, Z = heroZ, HomeX = heroX, HomeZ = heroZ };
             return GameWorld.Restore(project, state, world.Tick);
         }
+        // The hero starts with stats of five: its blows and its pace are the rules' own, an NPC's are its data's.
+        double might = HeroRules.WeaponPower(null, null, null, false), pace = HeroRules.Speed(null, null, null); static bool Same(double a, double b) => Math.Abs(a - b) < 1e-6;
         static double Hp(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id).Hp;
         static void Steps(GameWorld w, int n) { for (var i = 0; i < n; i++) w.Step(); }
         static void Strike(GameWorld w, string kind, double x, double z) => w.Input(new() { Type = "strike", AttackId = kind, X = x, Z = z });
@@ -86,10 +88,10 @@ static class MeleeChecks
         var w1 = World(); Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
         check(!w1.CombatMode && Hp(w1, "d1") == 1000 && w1.State().Actors[0].Action == "idle", "melee: at peace a strike neither draws the weapon nor swings");
         w1.Input(new() { Type = "toggleCombat" }); Strike(w1, "slash", 11.2, 30); Steps(w1, 30);
-        check(Hp(w1, "d1") == 990 && Hp(w1, "d2") == 990, $"melee: one wide slash meets both dummies in its arc, each once ({Hp(w1, "d1")}, {Hp(w1, "d2")})");
+        check(Same(Hp(w1, "d1"), 1000 - 10 * might) && Same(Hp(w1, "d2"), 1000 - 10 * might), $"melee: one wide slash meets both dummies in its arc, each once ({Hp(w1, "d1")}, {Hp(w1, "d2")})");
         check(w1.State().Log.Count(e => e.Kind == "hit") == 2 && w1.State().Log.Where(e => e.Kind == "hit").All(e => e.ContactX is not null), "melee: a whole swing deals one hit per body, with the point of contact");
         Strike(w1, "thrust", 11.2, 30); Steps(w1, 30);
-        check(Hp(w1, "d1") == 976 && Hp(w1, "d2") == 990, "melee: a thrust stops in the first body");
+        check(Same(Hp(w1, "d1"), 1000 - 24 * might) && Same(Hp(w1, "d2"), 1000 - 10 * might), "melee: a thrust stops in the first body");
 
         // Every direction is the same: the hero standing anywhere round a dummy and striking at it meets it.
         var sides = 0;
@@ -133,8 +135,8 @@ static class MeleeChecks
         var clicked = World(); clicked.Input(new() { Type = "toggleCombat" }); clicked.Input(new() { Type = "attack", TargetId = "d1" });
         var tapped = Pressed(GameWorld.PartSeconds * 2); int plainTime = UntilHit(clicked), tapTime = UntilHit(tapped) + 2;
         var full = GameWorld.HeavyAt(Slash); var half = Pressed(full - .1); var heavy = Pressed(full + .05); var ready = heavy.State().Actors[0]; var kept = Pressed(3, false);
-        check(plainTime == tapTime && 1000 - Hp(tapped, "d1") == 10, $"heavy: a click is as quick as ever, {tapTime * GameWorld.PartSeconds * 1000:0} ms to the hit, and an ordinary blow");
-        check(half.State().Actors[0].Heavy is null && First(half) == 10 && ready is { Action: "windup", Heavy: true } && First(heavy) == 20 && heavy.State().Log.First(e => e.Kind == "hit").Heavy == true,
+        check(plainTime == tapTime && Same(1000 - Hp(tapped, "d1"), 10 * might), $"heavy: a click is as quick as ever, {tapTime * GameWorld.PartSeconds * 1000:0} ms to the hit, and an ordinary blow");
+        check(half.State().Actors[0].Heavy is null && Same(First(half), 10 * might) && ready is { Action: "windup", Heavy: true } && Same(First(heavy), 20 * might) && heavy.State().Log.First(e => e.Kind == "hit").Heavy == true,
             "heavy: let go early it is an ordinary blow, let go after the glint it does twice the harm");
         check(kept.State().Actors[0] is { Action: "windup", Heavy: true } && Hp(kept, "d1") == 1000, "heavy: kept down, the blow waits raised");
         Steps(heavy, 40); check(heavy.State().Log.Where(e => e.Kind == "hit" && e.TargetId == "d1").Skip(1).All(e => e.Heavy is null) && heavy.State().Log.Count(e => e.Kind == "hit" && e.TargetId == "d1") > 1, "heavy: the blows after it are ordinary again");
@@ -165,8 +167,8 @@ static class MeleeChecks
         var still = World(9.7); still.Input(new() { Type = "toggleCombat" }); Strike(still, "slash", 11.2, 30); Steps(still, 30);
         var back = World(9.7); back.Input(new() { Type = "toggleCombat" }); Strike(back, "slash", 11.2, 30); Steps(back, 3); back.Input(new() { Type = "moveTo", X = 7, Z = 30 });
         var dropped = back.State().Actors[0].Action; Steps(back, 6); var during = back.State().Actors[0].X; Steps(back, 24);
-        check(Hp(still, "d1") == 990 && Hp(back, "d1") == 1000 && dropped == "idle", $"melee: a step while the blow is raised calls it off ({dropped})");
-        check(Math.Abs(during - (9.7 - 5 * 6 / 30.0)) < .02, $"melee: once the blow is called off the hero walks at full speed (x {during:0.00})");
+        check(Same(Hp(still, "d1"), 1000 - 10 * might) && Hp(back, "d1") == 1000 && dropped == "idle", $"melee: a step while the blow is raised calls it off ({dropped})");
+        check(Math.Abs(during - (9.7 - 5 * pace * 6 / 30.0)) < .02, $"melee: once the blow is called off the hero walks at full speed (x {during:0.00})");
         var swinging = World(9.7); swinging.Input(new() { Type = "toggleCombat" }); Strike(swinging, "slash", 11.2, 30);
         for (var i = 0; i < 60 && swinging.State().Actors[0].Action != "active"; i++) swinging.Step();
         var from = swinging.State().Actors[0].X; swinging.Input(new() { Type = "moveTo", X = 7, Z = 30 }); swinging.Step(); var moved = from - swinging.State().Actors[0].X;
@@ -256,7 +258,7 @@ static class MeleeChecks
         check(!over && set.X < stood.X && prompt.StepPart() && prompt.Tick == 1, $"time: an order is answered within {GameWorld.PartSeconds * 1000:0} ms, two parts are one tick");
         var timed = World(); timed.Input(new() { Type = "toggleCombat" }); Strike(timed, "slash", 11.2, 30); var parts = 0;
         while (parts < 200 && timed.State().Actors[0].Action != "idle") { timed.StepPart(); parts++; }
-        var asked = Slash; var asks = (asked.WindupMs + asked.ActiveMs + asked.RecoveryMs) / 1000;
+        var asked = Slash; var asks = (asked.WindupMs + asked.ActiveMs + asked.RecoveryMs) / 1000 / pace;
         check(Math.Abs(parts * GameWorld.PartSeconds - asks) <= GameWorld.PartSeconds + 1e-9, $"time: a blow lasts what its phases say, {asks * 1000:0} ms, not whole steps for each ({parts * GameWorld.PartSeconds * 1000:0} ms)");
         // What is shown between steps: even walking from uneven steps, never back; a blow's clock runs on to the very moment.
         var walker = World(); walker.Input(new() { Type = "moveTo", X = walker.State().Actors[0].X - 8, Z = walker.State().Actors[0].Z }); var view = new MotionView(); double clock = 0, dueAt = 0; var places = new List<double>(); var stepNo = 0;

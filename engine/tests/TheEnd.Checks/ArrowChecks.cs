@@ -37,16 +37,17 @@ static class ArrowChecks
             return GameWorld.Restore(project, state, 0);
         }
         static ActorState Who(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id);
+        double might = HeroRules.WeaponPower(null, null, null, true); static bool Same(double a, double b) => Math.Abs(a - b) < 1e-6;
         static int Until(GameWorld w, Func<GameWorldState, bool> met, int most = 600) { for (var n = 0; n < most; n++) { if (met(w.State())) return n; w.StepPart(); } return -1; }
         static bool Flying(GameWorldState s) => s.Effects.Any(e => e.Kind == "arrow");
         GameWorld Ready() { var w = World(); w.Input(new() { Type = "toggleCombat" }); return w; }
 
         var click = Ready(); click.Input(new() { Type = "attack", TargetId = "d1" }); var leaves = Until(click, Flying); var early = Who(click, "d1").Hp; var lands = Until(click, s => s.Log.Any(e => e.Kind == "hit"));
-        check(Math.Abs((leaves - 1) * GameWorld.PartSeconds - .3) < .02 && early == 1000 && lands * GameWorld.PartSeconds is > .25 and < .4 && Who(click, "d1").Hp == 990 && Who(click, "player").X == 10,
+        check(Math.Abs((leaves - 1) * GameWorld.PartSeconds - .3) < .02 && early == 1000 && lands * GameWorld.PartSeconds is > .25 and < .4 && Same(Who(click, "d1").Hp, 1000 - 10 * might) && Who(click, "player").X == 10,
             $"bow: a click draws, looses in {(leaves - 1) * GameWorld.PartSeconds * 1000:0} ms and the arrow hits when it gets there, {lands * GameWorld.PartSeconds * 1000:0} ms later, from where the hero stands");
         var hold = Ready(); hold.Input(new() { Type = "attack", TargetId = "d1", Held = true }); for (var i = 0; i < 60; i++) hold.StepPart(); var full = Who(hold, "player"); hold.Input(new() { Type = "release" });
         Until(hold, Flying); var fast = hold.State().Effects.Single(); Until(hold, s => s.Log.Any(e => e.Kind == "hit"));
-        check(full.Heavy == true && fast.Speed > 20 && Who(hold, "d1").Hp == 980, "bow: kept down, the string is drawn full: a faster arrow, twice the harm");
+        check(full.Heavy == true && fast.Speed > 20 && Same(Who(hold, "d1").Hp, 1000 - 20 * might), "bow: kept down, the string is drawn full: a faster arrow, twice the harm");
         // The arrow stays in whom it hit, turns and falls with the body, and goes some time after the fight; blood goes with healing.
         var struck = click.State(); var seen = new CombatFeel(); seen.Read(struck with { Log = [] }, 10); seen.Read(struck, 10); var dummy = struck.Actors.Single(a => a.Id == "d1");
         var inside = seen.Body.Arrows("d1", 10).Single(); var torn = seen.Body.Wounds("d1", false).Single();

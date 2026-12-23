@@ -18,7 +18,7 @@ static class TacticsChecks
         var marker = repository.ImportMarker(project.Id, "arena"); var art = repository.ImportMarker(project.Id, "enemy");
         var fists = new AttackProfile { Damage = 3, Range = 1.2, ArcDegrees = 90, WindupMs = 300, ActiveMs = 120, RecoveryMs = 300 };
         var slash = new AttackDefinition { Id = "slash", Type = "slash", Damage = 5, WindupMs = 300, ActiveMs = 130, RecoveryMs = 260, Reach = 1.9, ArcFrom = -60, ArcTo = 60, MaxTargets = 3 };
-        CharacterDefinition Person(string id, string role, double aggro, string? weapon = null) => new() { Id = id, Name = id, Role = role, MaxHp = 5000, Armor = 0, MoveSpeed = 2.6, AggroRadius = aggro, RewardGold = 0, RewardXp = 0, Attack = fists, WeaponItemId = weapon };
+        CharacterDefinition Person(string id, string role, double aggro, string? weapon = null) => new() { Id = id, Name = id, Role = role, MaxHp = role == "player" ? 5000 - HeroRules.HpPerConstitution * HeroRules.StartStat : 5000, Armor = 0, MoveSpeed = 2.6, AggroRadius = aggro, RewardGold = 0, RewardXp = 0, Attack = fists, WeaponItemId = weapon };
         WorldPlacement Place(string id, string kind, double x, double z, string? who) => new() { Id = id, AssetId = kind == "spawn" ? marker.Id : art.Id, SpaceId = "world-main", X = x, Z = z, Width = 2, Height = 2, Rotation = 0, Kind = kind, Name = id, Overrides = who is null ? null : new() { Links = new() { DefinitionId = who } } };
         var current = repository.Open(project.Id).Project;
         var made = repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = current.Id, ExpectedRevision = current.Revision, Type = "editor.batch", Operations = [

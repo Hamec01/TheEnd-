@@ -69,7 +69,7 @@ Action[] suites =
     () => EquipmentChecks.Run(Check),
     () => VillageChecks.Run(Check, Reject),
     () => InventoryChecks.Run(Check, Reject),
-    () => ShopChecks.Run(Check),
+    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check),
     () => MeleeChecks.Run(Check), () => ArrowChecks.Run(Check), () => TacticsChecks.Run(Check),
     () => OrderChecks.Run(Check),
     () => NpcVisualChecks.Run(Check, Reject),

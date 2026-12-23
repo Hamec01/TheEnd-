@@ -42,8 +42,7 @@ public sealed partial class GameWorld
     private PendingInteractionState? activeInteraction;
     private string navigationHintPreference = "all";
 
-    /// <summary>Level until the progression system is rebuilt: 1 + one level per 100 experience.</summary>
-    public long Level => PlayerHud.LevelAt(Xp);
+    public long Level => HeroRules.LevelAt(Xp);
 
     private IEnumerable<QuestDefinition> AllQuestDefinitions() =>
         questDefinitions.Concat(dynamicQuests.Select(d => d.Quest));
@@ -571,7 +570,7 @@ public sealed partial class GameWorld
             if (rewardReceipts.Add(receiptKey))
             {
                 Gold += rewardGold;
-                Xp += rewardXp;
+                GainXp(rewardXp);
                 foreach (var flag in rewardFlags) flags.Add(flag);
                 Event("quest", $"Задание «{quest.Name}» выполнено. Награда: {rewardGold} золота, {rewardXp} опыта.");
                 foreach (var item in rewardItems) AddItem(item);
@@ -1258,7 +1257,7 @@ public sealed partial class GameWorld
                 case "grant_xp":
                     if (rewardReceipts.Add(receiptKey))
                     {
-                        Xp = Math.Max(0L, Xp + (effect.Amount ?? 0L));
+                        GainXp(effect.Amount ?? 0L);
                     }
                     break;
                 case "startQuest":

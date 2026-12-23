@@ -30,10 +30,10 @@ static class SkillChecks
         var world = new GameWorld(Project());
         world.Input(new() { Type = "cast", SkillId = "bolt", X = 18, Z = 30 });
         Run(world, 1);
-        check(Hp(world) == 170, $"skillshot flies along the aimed line and hits once (hp {Hp(world)})");
+        check(Math.Abs(Hp(world) - (200 - 30 * HeroRules.SkillPower(null))) < 1e-6, $"skillshot flies along the aimed line and hits once (hp {Hp(world)})");
         world.Input(new() { Type = "cast", SkillId = "bolt", X = 18, Z = 30 });
         Run(world, 1);
-        check(Hp(world) == 170 && world.State().Log.Last(e => e.Kind == "error").Text.Contains("перезарядка"), "cooldown blocks an immediate recast");
+        check(Math.Abs(Hp(world) - (200 - 30 * HeroRules.SkillPower(null))) < 1e-6 && world.State().Log.Last(e => e.Kind == "error").Text.Contains("перезарядка"), "cooldown blocks an immediate recast");
 
         world = new GameWorld(Project());
         world.Input(new() { Type = "cast", SkillId = "bolt", X = 18, Z = 40 });
@@ -52,13 +52,13 @@ static class SkillChecks
         world.Step();
         check(world.State().Effects.Any(e => e.Kind == "area"), "area skill shows its zone before it lands");
         Run(world, 1);
-        check(Hp(world) == 160, $"delayed area damages the target standing in it (hp {Hp(world)})");
+        check(Math.Abs(Hp(world) - (200 - 40 * HeroRules.SkillPower(null))) < 1e-6, $"delayed area damages the target standing in it (hp {Hp(world)})");
 
         world = new GameWorld(Project());
         world.Input(new() { Type = "cast", SkillId = "dash", X = 30, Z = 30 });
         Run(world, .5);
         var hero = world.State().Actors[0];
-        check(hero.X > 18.5 && Hp(world) == 190, $"dash moves the hero and hits enemies on its path once (x {hero.X:0.0}, hp {Hp(world)})");
+        check(hero.X > 18.5 && Math.Abs(Hp(world) - (200 - 10 * HeroRules.SkillPower(null))) < 1e-6, $"dash moves the hero and hits enemies on its path once (x {hero.X:0.0}, hp {Hp(world)})");
         // A house drawn 6 m tall at z=30 blocks at its ground line (z≈33), not at the image centre.
         var house = new WorldPlacement { Id = "house", AssetId = "a", SpaceId = "world-main", X = 14, Z = 27, Width = 4, Height = 6, Rotation = 0, Kind = "object",
             Overrides = new() { Physics = new() { Shape = "box", Solid = true, Width = 3, Depth = 1.4, Radius = 1.5 } } };

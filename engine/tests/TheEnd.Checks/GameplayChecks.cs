@@ -93,7 +93,7 @@ static class GameplayChecks
         world.Input(new() { Type = "attack", TargetId = "bandit-1" });
         for (var i = 0; i < 30 * 8 && world.State().Actors.Single(a => a.Id == "bandit-1").Hp == 40; i++) world.Step();
         var bandit = world.State().Actors.Single(a => a.Id == "bandit-1");
-        check(bandit.Hp == 20, $"hero walks up and one swing deals exactly one hit (hp {bandit.Hp})");
+        check(Math.Abs(bandit.Hp - (40 - 20 * HeroRules.WeaponPower(null, null, null, false))) < 1e-6, $"hero walks up and one swing deals exactly one hit (hp {bandit.Hp})");
         for (var i = 0; i < 30 * 6 && world.State().Actors.Single(a => a.Id == "bandit-1").Action != "dead"; i++) world.Step();
         var after = world.State();
         check(after.Actors.Single(a => a.Id == "bandit-1").Action == "dead" && after.Gold == 3 && after.Xp == 5 && after.Bag.Contains("fang"), "killed enemy grants gold, xp and loot");

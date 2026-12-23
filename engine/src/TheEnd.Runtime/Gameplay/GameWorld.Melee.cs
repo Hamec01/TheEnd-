@@ -207,7 +207,7 @@ public sealed partial class GameWorld
         }
         // The nearest are met first; a blade that may hit one stops in the first body.
         contactBuffer.Sort((a, b) => a.Far.CompareTo(b.Far));
-        var damage = attack.Damage * (attacker.Heavy ? HeavyDamage : 1); var push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (attacker.Heavy ? HeavyPush : 1);
+        var damage = attack.Damage * BlowPower(attacker, attack) * (attacker.Heavy ? HeavyDamage : 1); var push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (attacker.Heavy ? HeavyPush : 1);
         foreach (var (target, cx, cz, _) in contactBuffer)
         {
             if (attacker.HitIds.Count >= limit) break;

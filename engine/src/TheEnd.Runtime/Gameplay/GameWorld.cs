@@ -46,6 +46,8 @@ public sealed partial class GameWorld
         public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
         /// <summary>The blow under way and where its blade was at the last step.</summary>
         public AttackDefinition? Attack; public MeleeTrace.Blade Blade; public bool HasBlade;
+        /// <summary>How much of its health the hero took: the hero's share of its experience.</summary>
+        public double HeroDamage;
         public bool Alive => Action != "dead";
     }
     private sealed record Obstacle(string PlacementId, string Shape, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin)
@@ -223,6 +225,7 @@ public sealed partial class GameWorld
             AddActor(new Actor { Id = placement.Id, CharacterId = character.Id, PlacementId = placement.Id, Team = TeamOf(character),
                 X = placement.X, Z = placement.Z, HomeX = homeX, HomeZ = homeZ, Hp = character.MaxHp, MaxHp = character.MaxHp });
         }
+        SyncHero();
         Gold = project.Gameplay?.StartingGold ?? 0;
         foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.ContainsKey(id)) Bag.Add(id);
         EquipBest();
@@ -235,7 +238,7 @@ public sealed partial class GameWorld
     private void EquipBest()
     {
         foreach (var id in Bag.ToList())
-            if (EquipmentSlots.Of(items[id]) is { } slot && Worn(slot) is null && !(slot == EquipmentSlots.OffHand && TwoHanded(EquippedWeaponId))) { Bag.Remove(id); Wear(slot, id); }
+            if (EquipmentSlots.Of(items[id]) is { } slot && Worn(slot) is null && !(slot == EquipmentSlots.OffHand && TwoHanded(EquippedWeaponId)) && HeroRules.CannotWear(items[id], SpentPoints) is null) { Bag.Remove(id); Wear(slot, id); }
     }
     private string? Worn(string slot) => slot switch
     {
@@ -300,6 +303,7 @@ public sealed partial class GameWorld
                 Event("info", CombatMode ? "Оружие наготове." : "Оружие убрано."); break;
             case "equip" when input.ItemId is { } equip: Equip(equip); break;
             case "unequip" when input.ItemId is { } unequip: Unequip(unequip); break;
+            case "spendPoints" when input.Points is { } points: SpendPoints(points); break;
             case "use" when input.ItemId is { } use: Use(use); break;
             case "dropItem" when input.ItemId is { } drop: DropItem(drop); break;
             case "sellItem" when input.ItemId is { } sell: SellItem(sell); break;
@@ -478,7 +482,7 @@ public sealed partial class GameWorld
             return;
         }
         var attack = CurrentAttack(actor);
-        actor.ActionTime += dt;
+        actor.ActionTime += dt * Pace(actor);
         if (actor.Held && actor.Action == "windup")
         {
             var full = HeavyAt(attack);
@@ -502,7 +506,8 @@ public sealed partial class GameWorld
     private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false, bool shot = false)
     {
         if (!target.Alive) return;
-        var damage = Math.Max(1, amount * 100 / (100 + Armor(target)));
+        var damage = Math.Max(1, amount * 100 / (100 + Armor(target)) * (target.Id == PlayerId ? 1 - HeroRules.Weight(BodyWeight).Absorb : 1));
+        if (attacker.Id == PlayerId) target.HeroDamage = Math.Min(target.MaxHp, target.HeroDamage + Math.Min(damage, target.Hp));
         if (target.Hp - damage <= 0 && target.Id != PlayerId && IsCharacterProtected(target.CharacterId, out var protReason))
         {
             target.Hp = 1; target.LastAttackerId = attacker.Id;
@@ -544,7 +549,7 @@ public sealed partial class GameWorld
                     if (target == caster || !target.Alive || !Hostile(caster, target) || Distance(caster, target) > skill.Range + ActorRadius) continue;
                     var (tx, tz) = Direction(caster.X, caster.Z, target.X, target.Z);
                     if (Distance(caster, target) > .01 && tx * dx + tz * dz < cosHalf || !ClearLine(caster.X, caster.Z, target.X, target.Z)) continue;
-                    Damage(caster, target, skill.Damage, skill.Name); Shove(target, tx, tz, PushOf(skill));
+                    Damage(caster, target, SkillDamage(caster, skill), skill.Name); Shove(target, tx, tz, PushOf(skill));
                 }
                 Blast(caster.X + dx * skill.Range * .5, caster.Z + dz * skill.Range * .5, skill.Range * .5, PushOf(skill));
                 Impact(caster, skill, caster.X + dx * skill.Range * .5, caster.Z + dz * skill.Range * .5);
@@ -559,7 +564,7 @@ public sealed partial class GameWorld
                     caster.X = nx; caster.Z = nz;
                     foreach (var target in actors.ToList())
                         if (target != caster && target.Alive && Hostile(caster, target) && Distance(caster, target) <= skill.Radius + ActorRadius && hit.Add(target.Id))
-                        { Damage(caster, target, skill.Damage, skill.Name); Shove(target, dx, dz, PushOf(skill)); }
+                        { Damage(caster, target, SkillDamage(caster, skill), skill.Name); Shove(target, dx, dz, PushOf(skill)); }
                 }
                 Impact(caster, skill, caster.X, caster.Z);
                 break;
@@ -582,7 +587,7 @@ public sealed partial class GameWorld
                 if (effect.Time < skill.DelayMs / 1000) continue;
                 foreach (var target in actors.ToList())
                     if (target != owner && target.Alive && Hostile(owner, target) && Distance(effect.X, effect.Z, target.X, target.Z) <= skill.Radius + ActorRadius)
-                    { Damage(owner, target, skill.Damage, skill.Name); var (ax, az) = Direction(effect.X, effect.Z, target.X, target.Z); Shove(target, ax, az, PushOf(skill)); }
+                    { Damage(owner, target, SkillDamage(owner, skill), skill.Name); var (ax, az) = Direction(effect.X, effect.Z, target.X, target.Z); Shove(target, ax, az, PushOf(skill)); }
                 Blast(effect.X, effect.Z, skill.Radius, PushOf(skill));
                 effects.Remove(effect); Impact(owner, skill, effect.X, effect.Z); continue;
             }
@@ -601,7 +606,7 @@ public sealed partial class GameWorld
                 foreach (var target in actors.ToList())
                 {
                     if (target == owner || !target.Alive || !Hostile(owner, target) || effect.HitIds.Contains(target.Id) || Distance(effect.X, effect.Z, target.X, target.Z) > skill.Radius + ActorRadius) continue;
-                    effect.HitIds.Add(target.Id); Damage(owner, target, skill.Damage, skill.Name); Shove(target, effect.DirX, effect.DirZ, PushOf(skill));
+                    effect.HitIds.Add(target.Id); Damage(owner, target, SkillDamage(owner, skill), skill.Name); Shove(target, effect.DirX, effect.DirZ, PushOf(skill));
                     if (skill.Pierce != true) { done = true; break; }
                 }
             }
@@ -618,10 +623,11 @@ public sealed partial class GameWorld
         if (actor.Id == PlayerId) { PlayerDefeated(); return; }
         var character = characters[actor.CharacterId];
         Event("death", $"{character.Name} повержен.", actor.X, actor.Z);
+        LearnFrom(actor, character);
         if (actor.LastAttackerId == PlayerId)
         {
-            Gold += character.RewardGold; Xp += character.RewardXp;
-            if (character.RewardGold + character.RewardXp > 0) Event("item", $"+{character.RewardGold} золота, +{character.RewardXp} опыта.");
+            Gold += character.RewardGold;
+            if (character.RewardGold > 0) Event("item", $"+{character.RewardGold} золота.");
             foreach (var loot in character.LootItemIds) AddItem(loot);
             QuestEvent("defeat", character.Id);
             QuestEvent("kill", character.Id);
@@ -641,7 +647,7 @@ public sealed partial class GameWorld
     }
     private void Revive(Actor actor)
     {
-        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Respawn = 0; actor.LastAttackerId = null;
+        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0;
     }
     private void PlayerDefeated()
     {
@@ -652,7 +658,7 @@ public sealed partial class GameWorld
         if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }
         else Event("death", "Вы пали. Возвращение к точке появления; вещи сохранены.");
         player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.PushX = player.PushZ = 0; player.Order = "none"; player.ArenaRunId = null;
-        foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
+        foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.HeroDamage = 0; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
     }
 
     // ---------- Interaction, quests, arena ----------
@@ -733,8 +739,11 @@ public sealed partial class GameWorld
             arena = run with { Wave = run.Wave + 1, NextWaveIn = 0 };
             SpawnWave(definition, (int)run.Wave + 1); return;
         }
-        Gold += definition.RewardGold; Xp += definition.RewardXp;
-        Event("arena", $"Победа на арене «{definition.Name}»! +{definition.RewardGold} золота, +{definition.RewardXp} опыта.");
+        // An arena can be fought again and again, so it teaches as its strongest fighter does.
+        var levels = definition.Waves.Select(w => characters[w.CharacterId].Level).ToList();
+        var learned = (long)Math.Round(definition.RewardXp * HeroRules.XpFactor(Level, levels.Contains(null) ? null : levels.Max()), MidpointRounding.AwayFromZero);
+        Gold += definition.RewardGold;
+        Event("arena", $"Победа на арене «{definition.Name}»! +{definition.RewardGold} золота, +{learned} опыта."); GainXp(learned);
         foreach (var item in definition.RewardItemIds) AddItem(item);
         EndArena();
         QuestEvent("winArena", definition.Id);
@@ -759,6 +768,7 @@ public sealed partial class GameWorld
     private void Equip(string id)
     {
         if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || EquipmentSlots.Of(item) is not { } slot) { Event("error", "Этот предмет нельзя надеть."); return; }
+        if (HeroRules.CannotWear(item, SpentPoints) is { } missing) { Event("error", missing); return; }
         Bag.Remove(id);
         if (Worn(slot) is { } old) Bag.Add(old);
         Wear(slot, id);
@@ -846,7 +856,7 @@ public sealed partial class GameWorld
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
         var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
-        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * Pace(actor) * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
@@ -997,7 +1007,7 @@ public sealed partial class GameWorld
     // ---------- State transport and saves ----------
     public GameWorldState State() => new()
     {
-        PlayerId = PlayerId, Gold = Gold, Xp = Xp, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
+        PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds],
@@ -1035,7 +1045,7 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
         Melee = MeleeCounters
     };
@@ -1061,7 +1071,7 @@ public sealed partial class GameWorld
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
                 OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
         }
         foreach (var a in state.Actors)
@@ -1071,7 +1081,7 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
             Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true }));
-        world.Gold = state.Gold; world.Xp = state.Xp; world.Bag.Clear(); world.Bag.AddRange(state.Bag);
+        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.SyncHero(); world.Bag.Clear(); world.Bag.AddRange(state.Bag);
         world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;

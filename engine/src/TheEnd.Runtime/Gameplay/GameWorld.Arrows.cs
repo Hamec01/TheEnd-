@@ -30,7 +30,7 @@ public sealed partial class GameWorld
         effects.Add(new()
         {
             Id = "fx-" + (++serial), OwnerId = archer.Id, SkillId = attack.Id, Kind = "arrow", X = archer.X, Z = archer.Z, DirX = archer.AttackFacingX, DirZ = archer.AttackFacingZ,
-            Damage = attack.Damage * (archer.Heavy ? HeavyDamage : 1), Push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (archer.Heavy ? HeavyPush : 1) * .5,
+            Damage = attack.Damage * BlowPower(archer, attack) * (archer.Heavy ? HeavyDamage : 1), Push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (archer.Heavy ? HeavyPush : 1) * .5,
             Speed = (attack.Speed ?? ArrowSpeed) * (archer.Heavy ? FullDrawSpeed : 1), Range = attack.Reach * (archer.Heavy ? FullDrawRange : 1.1), Heavy = archer.Heavy
         });
         archer.Action = "recovery"; archer.ActionTime = 0;

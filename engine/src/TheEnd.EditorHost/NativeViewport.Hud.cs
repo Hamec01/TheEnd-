@@ -60,7 +60,7 @@ public sealed partial class NativeViewport
         batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
         Frame(layout.Portrait, new(196, 152, 76), Math.Max(1, 2 * s));
         var badge = new PlayerHud.Box(layout.Portrait.X - 4 * s, layout.Portrait.Y + layout.Portrait.Height - 20 * s, 26 * s, 24 * s);
-        Plate(badge, new(24, 21, 19), new(228, 180, 84), s); Words(PlayerHud.LevelAt(world.Xp).ToString(), 15 * s, Middle(badge), new(250, 224, 160));
+        Plate(badge, new(24, 21, 19), new(228, 180, 84), s); Words(HeroRules.LevelAt(world.Xp).ToString(), 15 * s, Middle(badge), new(250, 224, 160));
         batch.End();
     }
 
