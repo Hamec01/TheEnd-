@@ -256,13 +256,14 @@ materials: [
 {"id":"bowstring","name":"Тетива","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"луки и арбалеты","sprites":[["icon_bowstring","bag","свёрнутая тетива"]],"recipe":[["sinew",2]],"out":1},
 {"id":"rivets","name":"Заклёпки","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"средняя броня, шлемы","sprites":[["icon_rivets","bag","горсть заклёпок"]],"recipe":[["iron",1]],"out":10},
 {"id":"rings","name":"Кольца для кольчуги","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"кольчуга","sprites":[["icon_rings","bag","горсть колец"]],"recipe":[["iron",1]],"out":10},
-{"id":"wire","name":"Проволока","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"украшения, обмотка","sprites":[["icon_wire","bag","моток проволоки"]],"recipe":[["silver",1]],"out":10}
+{"id":"wire","name":"Проволока","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"украшения, обмотка","sprites":[["icon_wire","bag","моток проволоки"]],"recipe":[["silver",1]],"out":10},
+{"id":"bronze_fitting","name":"Бронзовые накладки","group":"made","src":"М","where":"ремесло","biome":"Ремесло","rar":1,"nrav":"гарды, навершия, кольца","sprites":[["icon_bronze_fitting","bag","бронзовая гарда, навершие и кольцо"]],"recipe":[["bronze",1]],"out":4}
 ],
 items: [
 {"id":"dagger","name":"Кинжал","cat":"Оружие","base":"урон 7","matters":"твёрдость","parts":[["@metal",1],["billet",1],["straps",1]],"sprites":[["item_dagger","bag","короткий кинжал; металл нейтральный серый, цвет материала игра добавит позже"]]},
-{"id":"sword","name":"Меч","cat":"Оружие","base":"урон 10","matters":"твёрдость, прочность","parts":[["@metal",2],["billet",1],["straps",1]],"sprites":[["item_sword","bag","прямой одноручный меч; металл нейтральный серый, цвет материала игра добавит позже"]]},
+{"id":"sword","name":"Меч","cat":"Оружие","base":"урон 10","matters":"твёрдость, прочность","parts":[["@metal",2],["bronze_fitting",1],["billet",1],["straps",1]],"sprites":[["item_sword","bag","прямой одноручный меч; металл нейтральный серый, цвет материала игра добавит позже"]]},
 {"id":"greatsword","name":"Двуручный меч","cat":"Оружие","base":"урон 16","matters":"прочность, плотность","parts":[["@metal",4],["billet",1],["straps",2]],"sprites":[["item_greatsword","bag","длинный двуручный меч; металл нейтральный серый, цвет материала игра добавит позже"]]},
-{"id":"axe","name":"Топор","cat":"Оружие","base":"урон 12","matters":"плотность, твёрдость","parts":[["@metal",2],["billet",1]],"sprites":[["item_axe","bag","боевой топор; металл нейтральный серый, цвет материала игра добавит позже"]]},
+{"id":"axe","name":"Топор","cat":"Оружие","base":"урон 12","matters":"плотность, твёрдость","parts":[["@metal",2],["bronze_fitting",1],["billet",2],["straps",1]],"sprites":[["item_axe","bag","боевой топор; металл нейтральный серый, цвет материала игра добавит позже"]]},
 {"id":"mace","name":"Булава","cat":"Оружие","base":"урон 12","matters":"плотность","parts":[["@metal",3],["billet",1]],"sprites":[["item_mace","bag","булава с гранями; металл нейтральный серый, цвет материала игра добавит позже"]]},
 {"id":"spear","name":"Копьё","cat":"Оружие","base":"урон 11","matters":"гибкость древка","parts":[["@metal",1],["billet",2]],"sprites":[["item_spear","bag","копьё; металл нейтральный серый, цвет материала игра добавит позже"]]},
 {"id":"short_bow","name":"Короткий лук","cat":"Луки","base":"урон 11","matters":"гибкость","parts":[["billet",1],["bowstring",1],["straps",1]],"sprites":[["item_short_bow","bag","короткий изогнутый лук; металл нейтральный серый, цвет материала игра добавит позже"]]},
@@ -296,7 +297,8 @@ items: [
 {"id":"wood_axe","name":"Топор лесоруба","cat":"Инструменты","base":"рубка дерева","matters":"твёрдость","parts":[["@metal",2],["billet",1]],"sprites":[["item_wood_axe","bag","топор лесоруба; металл нейтральный серый, цвет материала игра добавит позже"]]},
 {"id":"hammer","name":"Молот кузнеца","cat":"Инструменты","base":"ковка","matters":"плотность","parts":[["@metal",2],["billet",1]],"sprites":[["item_hammer","bag","кузнечный молот; металл нейтральный серый, цвет материала игра добавит позже"]]},
 {"id":"sickle","name":"Серп","cat":"Инструменты","base":"сбор трав","matters":"твёрдость","parts":[["@metal",1],["billet",1]],"sprites":[["item_sickle","bag","серп; металл нейтральный серый, цвет материала игра добавит позже"]]},
-{"id":"skinning_knife","name":"Нож для шкур","cat":"Инструменты","base":"снятие шкур","matters":"твёрдость","parts":[["@metal",1],["billet",1]],"sprites":[["item_skinning_knife","bag","короткий нож с изогнутым лезвием; металл нейтральный серый, цвет материала игра добавит позже"]]}
+{"id":"skinning_knife","name":"Нож для шкур","cat":"Инструменты","base":"снятие шкур","matters":"твёрдость","parts":[["@metal",1],["billet",1]],"sprites":[["item_skinning_knife","bag","короткий нож с изогнутым лезвием; металл нейтральный серый, цвет материала игра добавит позже"]]},
+{"id":"pouch","name":"Мешочек","cat":"Сумки","base":"в нём лежит всё, что брошено на землю","matters":"нет","parts":[["cloth",1],["straps",1]],"sprites":[["pouch","world","небольшой завязанный холщовый мешочек, стоит на земле"]]}
 ],
 potions: [
 {"id":"heal_small","name":"Малое лечебное","effect":"немного HP","parts":[["water",1],["plantain",2]],"sprites":[["potion_heal_small","bag","маленький флакон с красной жидкостью"]]},
@@ -316,6 +318,10 @@ potions: [
 {"id":"wolf_oil","name":"Масло против оборотней","effect":"урон оборотням","parts":[["fat",1],["aconite",1],["silver",1]],"sprites":[["potion_wolf_oil","bag","склянка с серебристым маслом"]]},
 {"id":"vamp_oil","name":"Масло против вампиров","effect":"урон вампирам","parts":[["fat",1],["garlic",1],["aspen",1]],"sprites":[["potion_vamp_oil","bag","склянка с бледно-жёлтым маслом"]]},
 {"id":"fire_mix","name":"Огненная смесь","effect":"поджигает","parts":[["fat",1],["flameseed",1]],"sprites":[["potion_fire_mix","bag","глиняный горшочек с фитилём"]]}
+],
+basic: [
+{"id":"w_sword","name":"Меч","art":"item_sword","damage":12,"price":60,"parts":[{"part":"клинок","m":"iron","what":"железный слиток","icon":"ingot_iron","n":2,"kg":1.0},{"part":"гарда и навершие","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1},{"part":"рукоять","m":"oak","what":"дубовый брус","icon":"icon_billet","n":1,"kg":0.15},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05}]},
+{"id":"w_axe","name":"Топор","art":"item_axe","damage":15,"price":70,"parts":[{"part":"голова","m":"iron","what":"железный слиток","icon":"ingot_iron","n":2,"kg":1.0},{"part":"кольцо","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":1,"kg":0.1},{"part":"топорище","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":2,"kg":0.4},{"part":"обмотка","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05}]}
 ],
 combos: [
 {"ids":["felendar","frost_crystal"],"text":"ссора: часто трескается, но шедевр бьёт паром"},

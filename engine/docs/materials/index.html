@@ -113,8 +113,8 @@ function open_(id){
   $('#side').innerHTML=h;$('#side').scrollTop=0;$('#dlg').classList.add('on');
 }
 
-let tab='mat',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',group:''};
-const TABS={mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Спрайты'};
+let tab='basic',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',group:''};
+const TABS={basic:'Меч и топор',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Спрайты'};
 
 function select(key,label,opts,cur){return `<select data-f="${key}" aria-label="${label}"><option value="">${label}: все</option>${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`}
 const groupOpts=Object.entries(GROUP),biomes=[...new Set(C.materials.map(m=>m.biome))];
@@ -132,7 +132,11 @@ function matTable(){
   return `<p class="mute">Найдено: ${a.length}</p><div class="scroll"><table><thead><tr>${th('name','Название')}${th('rar','Ред.')}${herb?'<th class="n">Сила</th><th class="n">Яд</th>':th('rho','г/см³','n')+SHORT.map((s,i)=>th(String(i),s,'n')).join('')}<th>Где</th><th>Нрав / действие</th></tr></thead><tbody>${a.map(m=>`<tr class="click" data-id="${m.id}"><td><a class="l">${esc(m.name)}</a></td><td><span class="r">${ROM[m.rar]}</span></td>${herb?`<td class="n">${m.power}</td><td class="n">${m.tox}</td>`:`<td class="n">${m.rho??''}</td>`+SHORT.map((_,i)=>`<td class="n">${m.st?m.st[i]:''}</td>`).join('')}<td>${esc(m.where)}</td><td>${esc(m.nrav||'')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+const pic=(n,w=40)=>{const h=artImg(n);return h?h.replace('class="art"',`class="art" style="width:${w}px;height:${w}px;object-fit:contain"`):`<span class="mute" style="font-size:11px">нет картинки</span>`};
+function chain(id,n,depth){const m=by[id];return `<li>${link(m)} ×${n}${m.group==='metal'?` <span class="mute">(на плавку: руда ×${2*n}, уголь ×${n})</span>`:''}${m.recipe?`<ul>${m.recipe.map(([p,k])=>p[0]==='@'?`<li>${esc(CLS[p]||p)} ×${k}</li>`:(depth<3?chain(p,k,depth+1):`<li>${link(by[p])} ×${k}</li>`)).join('')}<li class="mute">из этого выходит ${m.out}</li></ul>`:''}</li>`}
 const VIEW={
+  basic:()=>`<p>Обычный меч и обычный топор, которые уже есть в игре. Урон и цена взяты из игры и не менялись. Состав и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p>`+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
+    return `<h2>${esc(b.name)}</h2><div class="row">${pic(b.art,128)}<p>Урон ${b.damage} · цена ${b.price} · вес ${kg.toFixed(2)} кг<br><span class="mute"><code>${b.id}</code></span></p></div><div class="scroll"><table><thead><tr><th></th><th>Часть</th><th>Из чего</th><th class="n">Шт. и вес</th></tr></thead><tbody>${b.parts.map(p=>`<tr class="click" data-id="${p.m}"><td>${pic(p.icon)}</td><td>${esc(p.part)}</td><td><a class="l">${esc(p.what)}</a></td><td class="n">×${p.n}<br><span class="mute">${p.kg} кг</span></td></tr>`).join('')}</tbody></table></div><h3>Вся цепочка от добычи</h3><ul>${b.parts.map(p=>chain(p.m,p.n,0)).join('')}</ul>`}).join(''),
   mat:()=>`<div class="row"><input type="search" id="q" placeholder="Поиск: название, место, свойство" value="${esc(f.q)}">${select('group','Группа',groupOpts,f.group)}${select('biome','Местность',biomes.map(b=>[b,b]),f.biome)}${select('rar','Редкость',[1,2,3,4,5,6].map(r=>[r,ROM[r]]),f.rar)}${select('src','Источник',Object.entries(SRC),f.src)}</div><p class="mute">Свойства по шкале 0–5: Тв твёрдость, Пр прочность, Гб гибкость, Жр жар, Хл холод, Мг магия, Дх дух. Вес предмета считается по плотности. Все числа — предложения.</p><div id="rows">${matTable()}</div>`,
   make:()=>{const cats=[...new Set(C.items.map(i=>i.cat))];
     const card=(o,sub)=>`<div class="card"><h4>${link(o)}</h4><p class="mute">${esc(sub)}</p><p>${o.parts.map(part).join(', ')}</p></div>`;
@@ -158,7 +162,7 @@ document.addEventListener('click',e=>{
   if(el('[data-copy]')){const b=el('[data-copy]');copy(prompt(sprites.find(s=>s.name===b.dataset.copy)),b);return}
   if(el('[data-copyall]')){const a=sprites.filter(s=>!DONE[s.name]&&(!sq.kind||s.kind===sq.kind)&&(!sq.group||s.owner.group===sq.group)).slice(0,20);copy(a.map(prompt).join('\n\n'),el('[data-copyall]'));return}
   if(el('[data-sort]')){const k=el('[data-sort]').dataset.sort;f.dir=f.sort===k?-f.dir:(k==='name'?1:-1);f.sort=k;$('#rows').innerHTML=matTable();return}
-  if(el('[data-id]'))open_(el('[data-id]').dataset.id);
+  if(el('tr[data-id],a[data-id]'))open_(el('[data-id]').dataset.id);
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;$('#rows').innerHTML=matTable()}});
 document.addEventListener('change',e=>{const d=e.target.dataset;
