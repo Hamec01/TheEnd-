@@ -47,6 +47,21 @@ static class ArrowChecks
         var hold = Ready(); hold.Input(new() { Type = "attack", TargetId = "d1", Held = true }); for (var i = 0; i < 60; i++) hold.StepPart(); var full = Who(hold, "player"); hold.Input(new() { Type = "release" });
         Until(hold, Flying); var fast = hold.State().Effects.Single(); Until(hold, s => s.Log.Any(e => e.Kind == "hit"));
         check(full.Heavy == true && fast.Speed > 20 && Who(hold, "d1").Hp == 980, "bow: kept down, the string is drawn full: a faster arrow, twice the harm");
+        // The arrow stays in whom it hit, turns and falls with the body, and goes some time after the fight; blood goes with healing.
+        var struck = click.State(); var seen = new CombatFeel(); seen.Read(struck with { Log = [] }, 10); seen.Read(struck, 10); var dummy = struck.Actors.Single(a => a.Id == "d1");
+        var inside = seen.Body.Arrows("d1", 10).Single(); var torn = seen.Body.Wounds("d1", false).Single();
+        check(struck.Log.Single(e => e.Kind == "hit").Shot == true && inside is { InShield: false, U: > .2 and < .8, V: > .4 and < .8, Shown: 1 } && (torn.Kind, torn.U, torn.V) == ("pierce", inside.U, inside.V)
+            && Math.Sign(inside.DirX) == (dummy.FacingX < 0 ? -1 : 1), "marks: an arrow stands in the chest it hit from the side it came, in the frame it hit");
+        seen.Read(struck, 10 + BodyMarks.ArrowSeconds - .5); var fading = seen.Body.Arrows("d1", 10 + BodyMarks.ArrowSeconds - .5).Single().Shown; seen.Read(struck, 11 + BodyMarks.ArrowSeconds);
+        var later = seen.Body.Arrows("d1", 11 + BodyMarks.ArrowSeconds).Any(); var bloody = seen.Body.Wounds("d1", false).Any();
+        GameWorldState With(Func<ActorState, ActorState> change) { var s = click.State(); var i = s.Actors.FindIndex(a => a.Id == "d1"); s.Actors[i] = change(s.Actors[i]); return s; }
+        seen.Read(With(a => a with { Hp = a.MaxHp }), 40); check(fading is > 0 and < 1 && !later && bloody && !seen.Body.Any("d1"), "marks: arrows fade after the fight, blood stays until the wound is healed");
+        var twice = With(a => a with { Hp = a.Hp - 10 }); twice.Log.Add(twice.Log.Last(e => e.Kind == "hit") with { Tick = twice.Log[^1].Tick + 5, Shot = null, Amount = 10 });
+        var cutUp = new CombatFeel(); cutUp.Read(struck with { Log = [] }, 10); cutUp.Read(struck, 10); cutUp.Read(twice, 11);
+        check(cutUp.Body.Wounds("d1", false).Count() == 2 && cutUp.Body.Wounds("d1", true).Count() == 1 && cutUp.Body.Arrows("d1", 11).Count() == 1, "marks: a second wound bloodies the clothes and marks the face");
+        var fell = new CombatFeel(); fell.Read(struck with { Log = [] }, 10); fell.Read(struck, 10); fell.Read(With(a => a with { Action = "dead", Hp = 0 }), 11);
+        var risen = click.State(); risen.Actors.Add(dummy with { Id = "d1-corpse-9", Action = "dead", Hp = 0 }); fell.Read(risen, 12);
+        check(fell.Body.Arrows("d1-corpse-9", 12).Any() && !fell.Body.Any("d1"), "marks: the fallen body keeps its arrows, who comes back to life has none");
         // Who steps aside is missed, and the arrow ends in the ground.
         var miss = Ready(); miss.Input(new() { Type = "attack", TargetId = "d1" }); Until(miss, Flying); miss.Input(new() { Type = "stop" }); var moved = miss.State(); var k = moved.Actors.FindIndex(a => a.Id == "d1"); moved.Actors[k] = moved.Actors[k] with { Z = 33 };
         var flown = GameWorld.Restore(project, moved, moved.Actors.Count); Until(flown, s => s.Effects.Any(e => e.Kind == "stuck")); var stuck = flown.State().Effects.Single(); Until(flown, s => s.Effects.Count == 0, 800);

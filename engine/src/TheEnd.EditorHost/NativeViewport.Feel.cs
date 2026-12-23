@@ -12,7 +12,8 @@ namespace TheEnd.EditorHost;
 /// <summary>Draws the answer to a blow: the path of the blade, sparks, drops. What and when is decided by <see cref="CombatFeel"/>.</summary>
 public sealed partial class NativeViewport
 {
-    private readonly CombatFeel feel = new();
+    private CombatFeel? feelOf;
+    private CombatFeel feel => feelOf ??= new() { DrawnLeft = DrawnLeft };
     private double feelNow;
 
     /// <summary>
@@ -46,7 +47,11 @@ public sealed partial class NativeViewport
     private void PrepareFeel()
     {
         if (fxSheets is not null) return;
-        fxSheets = []; var folder = Path.Combine(AppContext.BaseDirectory, "asset-packs", "combat-fx-v1");
+        fxSheets = []; ReadSheets("combat-fx-v1"); ReadSheets("combat-wounds-v1");
+    }
+    private void ReadSheets(string pack)
+    {
+        var folder = Path.Combine(AppContext.BaseDirectory, "asset-packs", pack); if (!Directory.Exists(folder)) return;
         try
         {
             using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json")));
@@ -55,14 +60,14 @@ public sealed partial class NativeViewport
             {
                 var id = a.GetProperty("id").GetString()!; if (!FxUsed.Contains(id)) continue;
                 using var file = File.OpenRead(Path.Combine(folder, Path.GetFileName(a.GetProperty("file").GetString()!)));
-                fxSheets[id] = new(Texture2D.FromStream(device, file), a.GetProperty("cellWidth").GetInt32(), a.GetProperty("cellHeight").GetInt32(), a.GetProperty("frames").GetInt32(),
+                fxSheets![id] = new(Texture2D.FromStream(device, file), a.GetProperty("cellWidth").GetInt32(), a.GetProperty("cellHeight").GetInt32(), a.GetProperty("frames").GetInt32(),
                     a.GetProperty("fps").GetDouble(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), metres, a.GetProperty("playback").GetString() == "loop");
             }
         }
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without a picture that part of the fight is not drawn.
     }
     /// <summary>Sheets kept in video memory: those the fight shows today.</summary>
-    private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break"];
+    private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break", "wound_blood", "wound_pierce", "wound_cut", "wound_scrape"];
     private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; }
 
     /// <summary>One moment of a sheet standing by its pivot. The last frames thin out, so an effect goes and does not blink off.</summary>

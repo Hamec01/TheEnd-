@@ -496,7 +496,7 @@ public sealed partial class GameWorld
         else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
     }
     private static double Left(double time, double phaseMs) => Math.Clamp(time - phaseMs / 1000, 0, PartSeconds);
-    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false)
+    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false, bool shot = false)
     {
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)));
@@ -507,7 +507,7 @@ public sealed partial class GameWorld
             return;
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
-        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
         if (target.Hp <= 0) Die(target);
     }
 

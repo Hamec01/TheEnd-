@@ -27,8 +27,8 @@ public sealed class ChibiRig
     private const double BodyOrder = -900, HeadOrder = -790;
     /// <summary>The bare face drawn under a head baked with a hat (Composer has no such quad: it fills holes the bake left).</summary>
     public const string UnderHead = "head-under";
-    /// <summary>Where a helmet's brim sits in a head cell, as a share of its height from the top: below it is face, above it hair.</summary>
-    private const double FaceBelowBrim = .6;
+    /// <summary>The part of a bare head cell, as shares of it, that is face under any hat of the pack: from the brow down and between the ears. More would let hair stick out round a helmet.</summary>
+    private const double FaceTop = .53, FaceLeft = .335, FaceRight = .715;
     private readonly Func<string, string?> readText;
     private readonly string folder;
     private readonly Dictionary<string, Dictionary<string, RigClip>> ages = new(StringComparer.Ordinal);
@@ -180,12 +180,11 @@ public sealed class ChibiRig
         if (!baked) cell = look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral");
         // A head baked with a hat can have holes where the bake cut the face away under the helmet: the bare face goes underneath, so no
         // ground shows through the eyes. It is the same cell size and place, one more quad per helmeted figure.
-        // Only the face below the brim goes under it: the bare hair would stick out round the helmet.
         if (baked && hat is not null && (look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral")) is { } bare)
         {
-            var cut = (int)(bare[3] * FaceBelowBrim);
-            Add("", DepthSlots["BODY_FRONT"], Placed(UnderHead, "head", [1, 0, 0, 1, headRect[0], headRect[1] + headRect[3] * FaceBelowBrim], look.Sheet,
-                [bare[0], bare[1] + cut, bare[2], bare[3] - cut], false, headRect[2], headRect[3] * (1 - FaceBelowBrim)), HeadOrder - .5);
+            int down = (int)(bare[3] * FaceTop), from = (int)(bare[2] * FaceLeft), wide = (int)(bare[2] * FaceRight) - from;
+            Add("", DepthSlots["BODY_FRONT"], Placed(UnderHead, "head", [1, 0, 0, 1, headRect[0] + headRect[2] * from / bare[2], headRect[1] + headRect[3] * down / bare[3]], look.Sheet,
+                [bare[0] + from, bare[1] + down, wide, bare[3] - down], false, headRect[2] * wide / bare[2], headRect[3] * (bare[3] - down) / bare[3]), HeadOrder - .5);
         }
         if (cell is not null)
             Add("", DepthSlots["BODY_FRONT"], Placed("head", "head", [1, 0, 0, 1, headRect[0], headRect[1]], look.Sheet, cell, false, headRect[2], headRect[3]), HeadOrder);
@@ -217,6 +216,19 @@ public sealed class ChibiRig
             frames[key] = made;
         }
         return made;
+    }
+
+    /// <summary>A place on a quad, as shares of its width and height, in the character's space.</summary>
+    public static (double X, double Y) PointOn(in RigQuad quad, double u, double v, bool left)
+    {
+        var (x, y) = (u * quad.Width, v * quad.Height); var atX = quad.A * x + quad.C * y + quad.E;
+        return (left ? -atX : atX, quad.B * x + quad.D * y + quad.F);
+    }
+    /// <summary>A direction given for the quad standing upright, turned as the quad is turned; one long.</summary>
+    public static (double X, double Y) WayOn(in RigQuad quad, double x, double y, bool left)
+    {
+        var along = Math.Sqrt(quad.A * quad.A + quad.B * quad.B); var (cos, sin) = along > 1e-9 ? (quad.A / along, quad.B / along) : (1, 0);
+        var wayX = x * cos - y * sin; return (left ? -wayX : wayX, x * sin + y * cos);
     }
 
     /// <summary>

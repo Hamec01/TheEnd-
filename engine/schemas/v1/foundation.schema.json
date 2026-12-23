@@ -3210,6 +3210,9 @@
         "heavy": {
           "type": "boolean"
         },
+        "shot": {
+          "type": "boolean"
+        },
         "contactX": {
           "type": "number"
         },

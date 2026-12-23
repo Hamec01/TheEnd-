@@ -72,11 +72,11 @@ public sealed partial class GameWorld
         if (guard == "block" && !HasShield(target)) guard = null;
         if (guard is null)
         {
-            Damage(owner, target, arrow.Damage, null, arrow.X, arrow.Z, arrow.Heavy); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
+            Damage(owner, target, arrow.Damage, null, arrow.X, arrow.Z, arrow.Heavy, true); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
             return;
         }
         if (guard == "parry") target.Parried = true; else Shove(target, arrow.DirX, arrow.DirZ, arrow.Push * .5);
         log.Add(new() { Tick = Tick, Kind = guard, Text = target.Id == PlayerId ? guard == "parry" ? "Вы отбиваете стрелу." : "Стрела в щите." : guard == "parry" ? $"{Name(target)} отбивает стрелу." : $"{Name(target)}: стрела в щите.",
-            X = target.X, Z = target.Z, ContactX = arrow.X, ContactZ = arrow.Z, SourceId = owner.Id, TargetId = target.Id }); TrimLog();
+            Shot = true, X = target.X, Z = target.Z, ContactX = arrow.X, ContactZ = arrow.Z, SourceId = owner.Id, TargetId = target.Id }); TrimLog();
     }
 }

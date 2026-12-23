@@ -28,16 +28,21 @@ public sealed class CombatFeel
     public const double SeenWithin = 40;
     private const double Gravity = 9.8, DropFrom = .9;
 
-    private sealed class Body { public double HurtAt = Never, HurtSize, LeanAt = Never, LeanX, LeanSize, GuardAt = Never, GuardSize; }
+    /// <summary>What stays on the bodies after the blows.</summary>
+    public BodyMarks Body { get; } = new();
+    /// <summary>Whether a figure is drawn looking left: a mark keeps to the side of the body it was made on.</summary>
+    public Func<ActorState, bool> DrawnLeft { get; init; } = actor => actor.FacingX < 0;
+
+    private sealed class Flinch { public double HurtAt = Never, HurtSize, LeanAt = Never, LeanX, LeanSize, GuardAt = Never, GuardSize; }
     private readonly record struct Flying(double Born, double X, double Z, double Vx, double Vz, double Up, double Size, double Lands, int Look);
     private const double Never = double.NegativeInfinity;
-    private readonly Dictionary<string, Body> bodies = [];
+    private readonly Dictionary<string, Flinch> bodies = [];
     private readonly List<(string Kind, double Born, double X, double Z, double DirX, double DirZ, int Seed)> marks = [];
     private readonly List<Flying> drops = [];
     private GameEvent? last; private bool started; private int seed;
     private double shakeAt = Never, shakeSize, shakeX, shakeZ;
 
-    public void Clear() { bodies.Clear(); marks.Clear(); drops.Clear(); last = null; started = false; seed = 0; shakeAt = Never; }
+    public void Clear() { bodies.Clear(); marks.Clear(); drops.Clear(); last = null; started = false; seed = 0; shakeAt = Never; Body.Clear(); }
 
     /// <summary>Takes in the events new since the last frame. What was in the log when the game was opened is past and is not shown.</summary>
     public void Read(GameWorldState world, double now)
@@ -48,6 +53,7 @@ public sealed class CombatFeel
         for (var i = from; i < log.Count; i++)
             if (log[i].Kind is "hit" or "block" or "parry" or "break") Take(world, log, i, now);
         last = log.Count > 0 ? log[^1] : null;
+        Body.Follow(world, now);
         marks.RemoveAll(m => now - m.Born > MarkSeconds);
         drops.RemoveAll(d => now - d.Born > d.Lands + SpotSeconds);
     }
@@ -82,7 +88,7 @@ public sealed class CombatFeel
         }
         if (e.Kind == "block")
         {
-            marks.Add(("block", now, x, z, dx, dz, seed));
+            marks.Add(("block", now, x, z, dx, dz, seed)); Body.Struck(e, target, DrawnLeft(target), dx, dz, false, seed, now);
             (body.GuardAt, body.GuardSize) = (now, .2);
             (body.LeanAt, body.LeanX, body.LeanSize) = (now, dx, .07);
             if (ofHero) Shake(now, .03, dx, dz);
@@ -90,7 +96,8 @@ public sealed class CombatFeel
         }
         (body.HurtAt, body.HurtSize) = (now, .35);
         // What still came through a block is a bruise: the block has already answered, no blood.
-        if (index > 0 && log[index - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.SourceId == e.SourceId && met.Tick == e.Tick) return;
+        var bruise = index > 0 && log[index - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.SourceId == e.SourceId && met.Tick == e.Tick;
+        Body.Struck(e, target, DrawnLeft(target), dx, dz, bruise, seed, now); if (bruise) return;
         body.HurtSize = 1;
         var heavy = e.Heavy == true;
         marks.Add((heavy ? "heavy" : "hit", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
@@ -152,7 +159,7 @@ public sealed class CombatFeel
         }
     }
 
-    private Body Of(string id) { if (!bodies.TryGetValue(id, out var body)) bodies[id] = body = new(); return body; }
+    private Flinch Of(string id) { if (!bodies.TryGetValue(id, out var body)) bodies[id] = body = new(); return body; }
     private void Shake(double now, double size, double dx, double dz)
     {
         // A weaker shake never cuts off a stronger one still going.

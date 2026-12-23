@@ -137,6 +137,7 @@ public sealed partial class NativeViewport
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.
         RigModule? InHand(string? id) => id is not null && loaded.Modules.TryGetValue(id, out var known) && known.Local is not null ? known : null;
         var inMain = InHand(main); var inOff = inMain?.TwoHanded == true ? null : InHand(off);
+        var marked = feel.Body.Any(actor.Id); bool IsChest(in RigQuad quad) => quad.Module == "body" || loaded.Modules.TryGetValue(quad.Module, out var part) && part.Slot == "token_torso";
         foreach (var quad in quads)
         {
             if (actor.Action != "dead" && (quad.Module == inMain?.Id || quad.Module == inOff?.Id && inOff!.Category != "shield")) continue;
@@ -144,8 +145,14 @@ public sealed partial class NativeViewport
             var sprite = ChibiRig.ToSprite(quad, left);
             batch!.Draw(texture, position + Turn(new XPoint((float)sprite.X, (float)sprite.Y) * unit, lean), new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation + lean,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+            if (!marked) continue;
+            if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint);
+            else if (IsChest(quad)) DrawWounds(actor.Id, quad, false, left, position, lean, tint);
         }
         if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded, blow, actor, position, tint, hands, lean);
+        // Over the hands and what they hold: a hero must see how many arrows stand in whom.
+        if (marked) foreach (var quad in quads)
+            if (IsChest(quad) || quad.Module == inOff?.Id && inOff!.Category == "shield") DrawArrowsIn(attachment, loaded, actor.Id, quad, !IsChest(quad), left, position, lean, tint);
         if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
         if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil, hands));
         return true;
@@ -170,7 +177,7 @@ public sealed partial class NativeViewport
         {
             DrawBow(attachment, loaded, weapon, bow, attack, actor, feet, new XPoint((float)fx, (float)fz), tint, hands); return;
         }
-        if (attack is null && weapon.Category == "shield") { DrawShieldForward(attachment, loaded, weapon, feet, fx, fz, tint); return; }
+        if (attack is null && weapon.Category == "shield") { DrawShieldForward(attachment, loaded, weapon, actor, feet, fx, fz, tint); return; }
         if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint, hands); return; }
         var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
         var lift = new XPoint(0, -HandHeight);
@@ -201,7 +208,7 @@ public sealed partial class NativeViewport
     /// A shield put forward in a block: its face towards where the guard looks, out at arm's reach and up at the chest, a little larger than
     /// carried (it is nearer the eye and covers the body). Seen from the side it narrows, as a disc turned edge-on would.
     /// </summary>
-    private void DrawShieldForward(PlayAttachment attachment, ChibiRig loaded, RigModule shield, XPoint feet, double fx, double fz, XColor tint)
+    private void DrawShieldForward(PlayAttachment attachment, ChibiRig loaded, RigModule shield, ActorState actor, XPoint feet, double fx, double fz, XColor tint)
     {
         if (RigTexture(attachment, loaded.AtlasFile(shield.Atlas)) is not { } texture) return;
         var facing = new XPoint((float)fx, (float)fz);
@@ -211,6 +218,10 @@ public sealed partial class NativeViewport
         var rect = new XRectangle(shield.Rect[0], shield.Rect[1], shield.Rect[2], shield.Rect[3]);
         batch!.Draw(texture, centre, rect, tint, 0, new XPoint(rect.Width / 2f, rect.Height / 2f), new XPoint(size * across / rect.Width, size / rect.Height),
             fx < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        // The arrows it has caught move with it.
+        var side = fx < 0 ? -1 : 1;
+        foreach (var arrow in feel.Body.Arrows(actor.Id, feelNow))
+            if (arrow.InShield) DrawStuck(attachment, loaded, centre + new XPoint((float)(arrow.U - .5) * size * across * side, (float)(arrow.V - .5) * size), new XPoint((float)arrow.DirX * side, (float)arrow.DirY), tint, (float)arrow.Shown);
     }
 
     /// <summary>A weapon in its fists: the grip at <paramref name="hand"/>, pointing along <paramref name="along"/>, as long as asked or as drawn.</summary>
