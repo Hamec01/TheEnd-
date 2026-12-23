@@ -84,7 +84,7 @@ function usedIn(m){
   return {made:C.materials.filter(x=>x.recipe&&hit(x)),items:C.items.filter(hit),potions:C.potions.filter(hit),combos:C.combos.filter(c=>c.ids.includes(m.id))};
 }
 
-function artImg(name){const p=DONE[name];return p?`<img class="art" alt="${esc(name)}" src="../../../${p}" data-alt="${p}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}
+function artImg(name){const p=DONE[name];if(p&&p.startsWith('data:'))return `<img class="art" alt="${esc(name)}" src="${p}">`;return p?`<img class="art" alt="${esc(name)}" src="../../../${p}" data-alt="${p}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}
 function spriteBlock(s){
   return `<div class="card"><h4>${s.name}.png ${DONE[s.name]?'<span class="done">✓ готово</span>':''}</h4>${artImg(s.name)}<p class="mute">${s.kind==='world'?'в мире':'в сумке'}: ${esc(s.look)}</p>${DONE[s.name]?'':`<pre>${esc(prompt(s))}</pre><button data-copy="${s.name}">Копировать промпт</button>`}</div>`;
 }
