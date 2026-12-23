@@ -21,7 +21,10 @@ public sealed partial class NativeViewport
     /// <summary>Pictures of the game's items, for its windows.</summary>
     public ItemPictures ItemPictures => itemPictures ??= new(item =>
     {
-        if (play is not { } attachment || ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture) return null;
+        if (play is not { } attachment) return null;
+        if (ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture)
+            // A material: its picture from the library, packed with the game. Until it is drawn there is a sign instead.
+            return attachment.Package.Visuals.FirstOrDefault(v => v.EntryId == item.PictureId) is { } drawn && attachment.Sessions.VisualFile(drawn.Image) is { } packed ? (packed, new ItemPicture(null, null, [(int)drawn.X, (int)drawn.Y, (int)drawn.Width, (int)drawn.Height])) : null;
         var file = picture.Icon is { } icon ? attachment.Sessions.VisualFile(icon) : attachment.Sessions.RigFile(attachment.Package, picture.RigFile!);
         return file is null ? null : (file, picture);
     });

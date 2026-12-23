@@ -28,7 +28,7 @@ static class ContentAuthoringChecks
                 var created = ContentAuthoring.NewItem(Now(), kind);
                 check(Apply(Op("item.upsert") with { Item = created }).Result.Accepted, $"authoring: new {kind} is accepted");
             }
-            check(GameplayRules.Diagnose(Now()).Errors.Count == 0, "authoring: new records raise no publish errors");
+            check(GameplayRules.Diagnose(Now()).Errors is { Count: 4 } asked && asked.All(e => e.Code == "item.recipe.missing"), "authoring: new records raise no publish errors but one: a new thing still needs its recipe");
             check(Now().Characters.Select(c => c.Id).Distinct().Count() == 4 && ContentAuthoring.AllIds(Now()).Count == 9, "authoring: new records get free IDs across all kinds");
             var again = ContentAuthoring.NewCharacter(Now(), "hostile");
             check(again.Name != Now().Characters.Single(c => c.Role == "hostile").Name, "authoring: a second new enemy gets its own name");

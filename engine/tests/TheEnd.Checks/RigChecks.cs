@@ -16,7 +16,7 @@ static class RigChecks
         Wearing(rig, check);
         Cached(rig, check);
         HandsAtRest(rig, check);
-        var sword = new ItemDefinition { Id = "s", Name = "Меч", Kind = "weapon", Price = 1, VisualModuleId = "weapons_2" }; var none = NpcDialogueSocialChecks.BaseWorld() with { Assets = [new() { Id = "icon", Uri = "assets/icon.png", Sha256 = new string('0', 64), MediaType = "image/png" }] };
+        var sword = new ItemDefinition { Id = "s", Name = "Меч", Kind = "weapon", Composition = Made.OfIron, Price = 1, VisualModuleId = "weapons_2" }; var none = NpcDialogueSocialChecks.BaseWorld() with { Assets = [new() { Id = "icon", Uri = "assets/icon.png", Sha256 = new string('0', 64), MediaType = "image/png" }] };
         var seen = ItemPicture.Of(none, rig, sword); var potion = sword with { VisualModuleId = null };
         check(seen is { Icon: null, Slanted: true } && seen.RigFile == rig.AtlasFile("weapons") && seen.Cell!.SequenceEqual(rig.Modules["weapons_2"].Rect) && ItemPicture.Of(none, rig, sword with { VisualModuleId = "weapons_6" }) is { Slanted: false },
             "item picture: a sword is shown as the one the character holds, laid across; a shield upright");
@@ -118,7 +118,7 @@ static class RigChecks
         var torso = rig.Modules.Values.Where(m => m.Slot == "token_torso").Select(m => m.Id).OrderBy(x => x, StringComparer.Ordinal).Take(2).ToList();
         var axe = rig.Modules["axes_fantasy_0"];
         var project = new ProjectDocument { SchemaVersion = 1, Id = "p", Name = "p", Revision = 1, Spaces = [new() { Id = "world-main", Width = 10, Depth = 10, ChunkSize = 64, ReferenceAssetId = null }], Chunks = [], Assets = [],
-            Items = [new() { Id = "item_axe", Name = "Топор", Kind = "weapon", Price = 1, VisualModuleId = axe.Id }],
+            Items = [Made.Iron, new() { Id = "item_axe", Name = "Топор", Kind = "weapon", Composition = Made.OfIron, Price = 1, VisualModuleId = axe.Id }],
             VariationTemplates = [new() { Id = "guard", Name = "Стражник", Kind = "character", Revision = 1, Palettes = [], Slots = [new() { Id = "token_torso", Name = "Одежда", Optional = false, Parts = [.. torso.Select(t => new VariationPart { Id = t, Name = t, Weight = 1, Module = t })] }] }],
             VariationInstances = [new() { Id = "guard-a", TemplateId = "guard", Seed = 1, GeneratorVersion = 1 }] };
         var npc = ContentAuthoring.NewCharacter(project) with { Id = "npc_a", VariationInstanceId = "guard-a", WeaponItemId = "item_axe" };
@@ -131,8 +131,8 @@ static class RigChecks
         var hero = RigWear.Overrides(rig, project, npc with { VariationInstanceId = null }, player: true)!;
         check(hero.ContainsKey("token_main") && hero["token_main"] is null, "rig: a hero without a weapon has empty hands");
         var helmet = rig.Modules.Values.First(m => m.Slot == "token_headgear"); var shield = rig.Modules.Values.First(m => m.Slot == "token_off");
-        var dressed = project with { Items = [.. project.Items, new() { Id = "item_helm", Name = "Шлем", Kind = "armor", Price = 1, Slot = "head", VisualModuleId = helmet.Id },
-            new() { Id = "item_shield", Name = "Щит", Kind = "armor", Price = 1, Slot = "offHand", VisualModuleId = shield.Id }, new() { Id = "item_mail", Name = "Броня", Kind = "armor", Price = 1, VisualModuleId = torso[0] }] };
+        var dressed = project with { Items = [Made.Iron, .. project.Items, new() { Id = "item_helm", Name = "Шлем", Kind = "armor", Composition = Made.OfIron, Price = 1, Slot = "head", VisualModuleId = helmet.Id },
+            new() { Id = "item_shield", Name = "Щит", Kind = "armor", Composition = Made.OfIron, Price = 1, Slot = "offHand", VisualModuleId = shield.Id }, new() { Id = "item_mail", Name = "Броня", Kind = "armor", Composition = Made.OfIron, Price = 1, VisualModuleId = torso[0] }] };
         var bare = npc with { VariationInstanceId = null };
         var peace = RigWear.Overrides(rig, dressed, bare, player: true, new("item_axe", "item_shield", "item_mail", "item_helm", Armed: false))!;
         var armed = RigWear.Overrides(rig, dressed, bare, player: true, new("item_axe", "item_shield", "item_mail", "item_helm", Armed: true))!;
@@ -194,7 +194,7 @@ static class RigChecks
             TheEnd.Contracts.Foundation.EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };
             var operations = new List<TheEnd.Contracts.Foundation.EditOperation>
             {
-                Op("item.upsert") with { Item = new() { Id = "axe", Name = "Топор", Kind = "weapon", Price = 1, Attack = punch, VisualModuleId = "axes_fantasy_0" } },
+                Op("item.upsert") with { Item = Made.Iron }, Op("item.upsert") with { Item = new() { Id = "axe", Name = "Топор", Kind = "weapon", Composition = Made.OfIron, Price = 1, Attack = punch, VisualModuleId = "axes_fantasy_0" } },
                 Op("character.upsert") with { Character = Character("hero", "player", "look:ranger") },
                 Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 } },
                 Op("object.place") with { Placement = new() { Id = "spawn", AssetId = art.Id, SpaceId = "world-main", X = 5, Z = 5, Width = 1, Height = 1, Rotation = 0, Kind = "spawn" } }

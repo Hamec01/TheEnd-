@@ -41,9 +41,9 @@ static class GameplayChecks
             Overrides = definition is null ? null : new() { Links = new() { DefinitionId = definition } }
         };
         var definitions = Edit(
-            Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Price = 10, Attack = Sword } },
-            Op("item.upsert") with { Item = new() { Id = "potion", Name = "Зелье", Kind = "consumable", Price = 5, Heal = 40 } },
-            Op("item.upsert") with { Item = new() { Id = "fang", Name = "Клык", Kind = "quest", Price = 0 } },
+            Op("item.upsert") with { Item = Made.Iron }, Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Composition = Made.OfIron, Price = 10, Attack = Sword } },
+            Op("item.upsert") with { Item = new() { Id = "potion", Name = "Зелье", Kind = "consumable", Composition = Made.OfIron, Price = 5, Heal = 40 } },
+            Op("item.upsert") with { Item = new() { Id = "fang", Name = "Клык", Kind = "quest", Composition = Made.OfIron, Price = 0 } },
             Op("character.upsert") with { Character = new() { Id = "hero", Name = "Герой", Role = "player", MaxHp = 100, Armor = 0, MoveSpeed = 5, AggroRadius = 0, RewardGold = 0, RewardXp = 0,
                 Attack = Sword with { Damage = 5 } } },
             Op("character.upsert") with { Character = new() { Id = "master", Name = "Мастер арены", Role = "neutral", MaxHp = 50, Armor = 0, MoveSpeed = 2, AggroRadius = 0, RewardGold = 0, RewardXp = 0,
@@ -96,7 +96,10 @@ static class GameplayChecks
         check(Math.Abs(bandit.Hp - (40 - 20 * HeroRules.WeaponPower(null, null, null, false))) < 1e-6, $"hero walks up and one swing deals exactly one hit (hp {bandit.Hp})");
         for (var i = 0; i < 30 * 6 && world.State().Actors.Single(a => a.Id == "bandit-1").Action != "dead"; i++) world.Step();
         var after = world.State();
-        check(after.Actors.Single(a => a.Id == "bandit-1").Action == "dead" && after.Gold == 3 && after.Xp == 5 && after.Bag.Contains("fang"), "killed enemy grants gold, xp and loot");
+        check(after.Actors.Single(a => a.Id == "bandit-1").Action == "dead" && after.Gold == 3 && after.Xp == 5 && !after.Bag.Contains("fang") && after.GroundPouches.Single().Stacks.Single() is { ItemId: "fang", Quantity: 1 }, "killed enemy grants gold and xp, its loot lies in a pouch");
+        world.Input(new() { Type = "takeAll", TargetId = after.GroundPouches.Single().Id });
+        for (var i = 0; i < 30 * 5 && world.State().GroundPouches.Count > 0; i++) world.Step();
+        check(world.Bag.Contains("fang") && world.State().GroundPouches.Count == 0, "the hero walks up, takes the loot and the empty pouch is gone");
 
         // Dodge: leaving the swing arc during the enemy windup avoids all damage.
         var dodge = new GameWorld(package.Project);

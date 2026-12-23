@@ -9,7 +9,7 @@ using Matrix = Microsoft.Xna.Framework.Matrix;
 namespace TheEnd.EditorHost;
 
 /// <summary>One asset the brush can paint (several = random mix, e.g. a forest of oak, pine and birch).</summary>
-public sealed record BrushItem(string PrefabId, string AssetId, string Name, string Kind, double Width, double Height, TheEnd.Contracts.Foundation.PrefabDefinition? Prefab = null, string? DefinitionId = null, long Layer = 0, string? CompositeId = null, string? LibraryId = null, double Weight = 1, double MinScale = 1, double MaxScale = 1, string? VariationTemplateId = null);
+public sealed record BrushItem(string PrefabId, string AssetId, string Name, string Kind, double Width, double Height, TheEnd.Contracts.Foundation.PrefabDefinition? Prefab = null, string? DefinitionId = null, long Layer = 0, string? CompositeId = null, string? LibraryId = null, double Weight = 1, double MinScale = 1, double MaxScale = 1, string? VariationTemplateId = null, TheEnd.Contracts.Foundation.PouchComponent? Pouch = null);
 /// <summary>Scatter settings. Spacing 0 = by object size.</summary>
 public sealed record BrushSettings(double Spacing, double ScatterRadius, double ScaleJitter, bool RandomMirror, double RotationJitter, double Density = 1, double MinDistance = 0, bool PreventOverlap = false, long Seed = 1, bool FixedSeed = false)
 {

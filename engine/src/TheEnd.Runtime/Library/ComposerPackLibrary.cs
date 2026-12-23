@@ -25,6 +25,11 @@ public sealed class ComposerPackLibrary(string root)
     internal const string NatureBrushPack = "nature-brush-v2";
     internal const string MatterPack = "matter-fire-v1";
     private static readonly string BundledNatureBrush = Path.Combine(AppContext.BaseDirectory, "asset-packs", NatureBrushPack), BundledMatter = Path.Combine(AppContext.BaseDirectory, "asset-packs", MatterPack);
+    /// <summary>Pouches for what lies on the ground, and the pictures ticked on the materials page.</summary>
+    internal const string InventoryPack = "inventory-v1", PagePack = "materials-page";
+    private static readonly string BundledInventory = Path.Combine(AppContext.BaseDirectory, "asset-packs", InventoryPack), BundledPage = Path.Combine(AppContext.BaseDirectory, "asset-packs", PagePack);
+    /// <summary>The picture of a pouch on the ground.</summary>
+    public const string PouchEntry = "inventory_v1_pouch";
     /// <summary>The kit the mountains are put together from; it always ships with the program.</summary>
     public static readonly string BundledMountains = Path.Combine(AppContext.BaseDirectory, "asset-packs", MountainKit.Pack);
     /// <summary>The matter pack is drawn in real metres; beside chibi people and village barrels its things are this much larger.</summary>
@@ -55,6 +60,7 @@ public sealed class ComposerPackLibrary(string root)
     /// <summary>What a published project needs on screen: its motion sets and skill effects. Rules never read these.</summary>
     public static IEnumerable<string> VisualEntryIds(ProjectDocument project) =>
         project.Characters.Where(c => c.MotionSet is not null).SelectMany(c => ChibiMotions.Select(clip => MotionEntryId(c.MotionSet!, clip)))
+            .Concat(project.Items.Select(i => i.PictureId).OfType<string>()).Append(PouchEntry)
             .Concat(project.Skills.SelectMany(s => new[] { s.VfxEntryId, s.ImpactVfxEntryId }).OfType<string>().Where(id => id.Length > 0))
             .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
     public LibrarySource Find(string id)
@@ -78,6 +84,7 @@ public sealed class ComposerPackLibrary(string root)
         {
             var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
             if (pack == NatureBrushPack && File.Exists(bundledManifest)) dir = BundledNatureBrush;
+            if (pack == InventoryPack && File.Exists(Path.Combine(BundledInventory, "manifest.json"))) dir = BundledInventory;
             if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
             if (pack == MountainKit.Pack && File.Exists(Path.Combine(BundledMountains, "manifest.json"))) dir = BundledMountains;
             var manifest = Path.Combine(dir, "manifest.json");
@@ -90,6 +97,9 @@ public sealed class ComposerPackLibrary(string root)
             catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or IOException)
             { diagnostics.Add(new() { Code = "library.pack_invalid", Path = pack, Message = "Манифест пака не прочитан: " + error.Message }); }
         }
+        try { sources.AddRange(PagePictures(sources)); }
+        catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or InvalidDataException or IOException)
+        { diagnostics.Add(new() { Code = "library.pack_invalid", Path = PagePack, Message = "Страница материалов не прочитана: " + error.Message }); }
         void Motions(string motions, string pack, string set, string? prefix)
         {
             if (!Directory.Exists(motions)) return;
@@ -162,6 +172,8 @@ public sealed class ComposerPackLibrary(string root)
         ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
         (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
         (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal))),
+        (InventoryPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a => Rect(dir, InventoryPack, "inventory_v1_" + a.GetProperty("id").GetString(), a.GetProperty("name").GetString()!, "environment", "items",
+            a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble() * MatterScale, 0, a.GetProperty("composerHeight").GetDouble() * MatterScale))),
         (MatterPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
         {
             var id = "matter_v1_" + a.GetProperty("id").GetString(); var name = a.GetProperty("name").GetString()!; var group = a.GetProperty("group").GetString()!; var file = a.GetProperty("file").GetString()!;
@@ -227,6 +239,31 @@ public sealed class ComposerPackLibrary(string root)
         })),
     ];
 
+    /// <summary>
+    /// Every picture ticked on the materials page, by its name there. Icons for the bag are always listed; what stands on the map only when no
+    /// other pack has the same drawing already.
+    /// </summary>
+    private static IEnumerable<LibrarySource> PagePictures(IReadOnlyList<LibrarySource> known)
+    {
+        var drawn = known.Select(s => (s.Entry.Pack, Path.GetFileName(s.File))).ToHashSet();
+        foreach (var picture in ItemCatalogue.Pictures)
+        {
+            if (picture.World && drawn.Contains((picture.Folder, picture.File))) continue;
+            var file = new[] { BundledPage, BundledMatter, BundledNatureBrush, BundledInventory }.Select(folder => Path.Combine(folder, picture.File)).FirstOrDefault(File.Exists);
+            if (file is null || PngSize(file) is not { } size) continue;
+            // An icon lies on the map as a thing one can hold; a tree of the list is a tree.
+            var tree = picture.Name.StartsWith("tree_", StringComparison.Ordinal); var metres = tree ? 5.6 : picture.World ? 1.2 : .45;
+            var source = Make(Path.GetDirectoryName(file)!, PagePack, ItemCatalogue.PicturePrefix + picture.Name, picture.Title, "environment", tree ? "trees" : "items", picture.File, 0, 0, size.Width, size.Height, .5, 1, metres * size.Width / size.Height, 0);
+            lock (composerHeights) composerHeights[source.Entry.Id] = metres * WorldLaw.ComposerUnitsPerMetre;
+            yield return source;
+        }
+    }
+    private static (int Width, int Height)? PngSize(string file)
+    {
+        Span<byte> head = stackalloc byte[24]; using var stream = File.OpenRead(file);
+        if (stream.ReadAtLeast(head, 24, false) < 24 || head[1] != 'P' || head[2] != 'N' || head[3] != 'G') return null;
+        return (System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(head[16..]), System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(head[20..]));
+    }
     private static IEnumerable<LibrarySource> ReadNature(string dir, JsonElement root, string pack) =>
         root.GetProperty("assets").EnumerateArray().Select(a =>
             Rect(dir, pack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, "environment",

@@ -59,7 +59,8 @@ public abstract class DefinitionPanel<T> : ContentControl where T : class
         list.SelectionChanged += (_, _) =>
         {
             if (filling || list.SelectedItem is not ListBoxItem { Tag: string id } || id == selected) return;
-            if (dirty) SaveDraft();
+            // What cannot be saved is not thrown away: the entry stays open until it is put right.
+            if (dirty && !SaveDraft()) { Dispatcher.BeginInvoke(Fill); return; }
             Select(id);
         };
         session.ProjectChanged += Refresh;
@@ -590,8 +591,10 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             {
                 if (Session.Project is not { } p) return;
                 var value = ContentAuthoring.NewItem(p, kind);
-                if (Session.Apply([.. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
+                if (Session.Apply([.. SaveOperations(value)], kind == "material" ? $"Создан: {value.Name}." : $"Создан: {value.Name}. Укажите рецепт: без него вещь не попадёт в игру.")) Select(value.Id);
             }));
+        row.Children.Add(Ui.Button("Материалы и рецепты", Session.AddMaterials, "Добавляет материалы со страницы docs/materials и рецепты вещей, у которых их ещё нет"));
+        row.Children.Add(Ui.Button("Положить мешочком на карту", () => { if (SaveDraft() && Current is { } thing) _ = Session.StartPlacingPouch(thing); }, "Клик по карте кладёт мешочек с этой вещью"));
         row.Children.Add(Ui.Button("Дублировать", () =>
         {
             if (Session.Project is not { } p || Current is null) return;
@@ -613,6 +616,50 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
         var kind = Choice(f, "Тип", Kinds, i.Kind, null);
         var description = Field(f, "Описание", i.Description, true);
         var price = Number(f, "Цена", i.Price);
+        var making = new GroupBox { Header = i.Kind == "material" ? "Вес и картинка" : "Рецепт: из чего сделано" }; var mk = new StackPanel(); making.Content = mk; f.Children.Add(making);
+        var parts = (i.Composition?.Parts ?? []).ToList(); var rows = new StackPanel(); var total = Ui.Label("", true, 11); var rowsRead = new List<Func<ItemPart>>();
+        var materials = project.Items.Where(x => x.Kind == "material" && x.Id != i.Id).OrderBy(x => x.Name).Select(x => (x.Id, x.Name)).ToList(); var known = project.Items.ToDictionary(x => x.Id);
+        void Weigh() => total.Text = rowsRead.Count == 0 ? "Без рецепта вещь не попадёт в игру." : $"Вес вещи: {InventoryRules.Kg(InventoryRules.MassOf(i with { Composition = new() { Parts = [.. rowsRead.Select(r => r())] } }, id => known.GetValueOrDefault(id)))} кг";
+        void ShowParts()
+        {
+            rows.Children.Clear(); rowsRead.Clear();
+            foreach (var (part, at) in parts.Select((part, at) => (part, at)).ToList())
+            {
+                var what = new TextBox { Text = part.Part, Width = 96, Margin = new Thickness(0, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center }; AutomationProperties.SetName(what, "Часть вещи");
+                var from = new RefCombo(materials.Any(m => m.Id == part.MaterialId) ? materials : [(part.MaterialId, part.MaterialId + " (нет в проекте)"), .. materials], part.MaterialId, null) { MinWidth = 60 }; AutomationProperties.SetName(from, "Материал части");
+                var many = new TextBox { Text = part.Quantity.ToString(), Width = 40, Margin = new Thickness(4, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center }; AutomationProperties.SetName(many, "Сколько штук");
+                rowsRead.Add(() => new() { Part = what.Text.Trim() is { Length: > 0 } said ? said[..Math.Min(120, said.Length)] : "часть", MaterialId = from.Value ?? part.MaterialId, Quantity = (long)Math.Clamp(Math.Round(Ui.Read(many, part.Quantity)), 1, 1000000) });
+                many.TextChanged += (_, _) => Weigh(); from.SelectionChanged += (_, _) => Weigh();
+                var drop = Ui.Button("×", () => { parts = [.. rowsRead.Select(r => r())]; parts.RemoveAt(at); MarkDirty(); ShowParts(); }, "Убрать часть");
+                // One line in a narrow panel: the material takes the room that is left.
+                var line = new DockPanel(); foreach (var (piece, side) in new (UIElement, Dock)[] { (drop, Dock.Right), (many, Dock.Right), (what, Dock.Left) }) { DockPanel.SetDock(piece, side); line.Children.Add(piece); }
+                line.Children.Add(from); rows.Children.Add(line);
+            }
+            Weigh();
+        }
+        if (i.Kind != "material")
+        {
+            mk.Children.Add(rows); mk.Children.Add(total); ShowParts();
+            mk.Children.Add(Ui.Button("＋ Часть", () =>
+            {
+                if (materials.Count == 0) { Session.Say("В проекте нет материалов: нажмите «Материалы и рецепты»."); return; }
+                parts = [.. rowsRead.Select(r => r()), new() { Part = "часть", MaterialId = materials[0].Id, Quantity = 1 }]; MarkDirty(); ShowParts();
+            }));
+        }
+        var artifact = new CheckBox { Content = "Артефакт: рецепта нет и не нужен", IsChecked = i.Artifact == true, Visibility = i.Kind == "material" ? Visibility.Collapsed : Visibility.Visible }; mk.Children.Add(artifact);
+        var named = new CheckBox { Content = "Именная вещь", IsChecked = i.Named == true, Visibility = artifact.Visibility }; mk.Children.Add(named);
+        var grams = Number(mk, i.Kind == "material" ? "Вес одной штуки, кг" : "Свой вес, кг (если нет частей)", (i.MassGrams ?? 0) / 1000.0);
+        var rarity = Choice(mk, "Редкость (IV и выше не исчезает с земли)", [("1", "I обычная"), ("2", "II хорошая"), ("3", "III редкая"), ("4", "IV эпическая"), ("5", "V легендарная"), ("6", "VI запретная")], i.Rarity?.ToString(), "Не задана");
+        var drawings = Session.Library.Index().Entries.Where(e => e.Group == "items").OrderBy(e => e.Name).Select(e => (e.Id, e.Name)).ToList();
+        if (i.PictureId is { } wanted && drawings.All(d => d.Id != wanted)) drawings.Insert(0, (wanted, "ещё не нарисована: " + wanted));
+        var drawing = Choice(mk, "Картинка в сумке", drawings, i.PictureId, i.Kind is "weapon" or "armor" ? "Как на персонаже" : "Значок");
+        var icon = new ContentControl(); mk.Children.Add(icon);
+        void ShowIcon()
+        {
+            try { icon.Content = drawing.Value is { } id && Session.Library.Find(id) is { } found ? Preview(found.File, [found.X, found.Y, found.Width, found.Height], 48) : null; }
+            catch (KeyNotFoundException) { icon.Content = null; }
+        }
+        ShowIcon(); drawing.SelectionChanged += (_, _) => ShowIcon();
         var attack = i.Kind == "weapon" ? AttackFields(f, "Удар этим оружием", i.Attack ?? ContentAuthoring.NewItem(project, "weapon").Attack!) : null;
         var armor = i.Kind == "armor" ? Number(f, "Броня", i.Armor ?? 0) : null;
         var heal = i.Kind == "consumable" ? Number(f, "Лечит, ед.", i.Heal ?? 0) : null;
@@ -660,8 +707,10 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             }
             knowledgeFact = Field(qv, "Открывает факт знания при чтении/использовании (ID)", i.KnowledgeFactId);
         }
-        ItemDefinition Read() => i with
+        ItemDefinition Made() => i with
         {
+            Composition = rowsRead.Count > 0 ? new() { Parts = [.. rowsRead.Select(r => r())] } : null, Artifact = artifact.IsChecked == true ? true : null, Named = named.IsChecked == true ? true : null,
+            MassGrams = Math.Round(Clamped(grams, (i.MassGrams ?? 0) / 1000.0, 0, 1000) * 1000) is >= 1 and var weighs ? (long)weighs : null, Rarity = rarity.Value is { } rare ? long.Parse(rare) : null, PictureId = drawing.Value,
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : i.Name, Kind = kind.Value ?? i.Kind, Description = Optional(description),
             Price = (long)Clamped(price, i.Price, 0, 1000000000), Attack = attack is not null ? attack() : i.Attack ?? ((kind.Value ?? i.Kind) == "weapon" ? ContentAuthoring.NewItem(project, "weapon").Attack : null),
             Armor = armor is not null ? Clamped(armor, 0, 0, 10000) : i.Armor, Heal = heal is not null ? Clamped(heal, 0, 0, 1000000) : i.Heal, VisualModuleId = view is not null ? view.Value : i.VisualModuleId,
@@ -674,6 +723,11 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             ShowInQuestInventory = showInQuestInv is not null ? showInQuestInv.IsChecked == true : i.ShowInQuestInventory,
             KnowledgeFactId = knowledgeFact is not null ? Optional(knowledgeFact) : i.KnowledgeFactId
         };
+        ItemDefinition Read()
+        {
+            var made = Made();
+            return InventoryRules.LacksRecipe(made) ? throw new InvalidDataException($"«{made.Name}» не сохранён: без рецепта нельзя. Добавьте часть или отметьте «Артефакт».") : made;
+        }
         return (f, Read);
     }
 }

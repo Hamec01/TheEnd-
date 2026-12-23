@@ -31,12 +31,12 @@ static class ShopChecks
         };
         var current = repository.Open(project.Id).Project;
         var made = repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = current.Id, ExpectedRevision = current.Revision, Type = "editor.batch", Operations = [
-            Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Price = 30, Attack = Blade, Slot = "mainHand" } },
-            Op("item.upsert") with { Item = new() { Id = "great", Name = "Двуручный меч", Kind = "weapon", Price = 50, Attack = Blade with { Damage = 18 }, Slot = "mainHand", TwoHanded = true } },
-            Op("item.upsert") with { Item = new() { Id = "shield", Name = "Щит", Kind = "armor", Price = 20, Armor = 5, Slot = "offHand" } },
-            Op("item.upsert") with { Item = new() { Id = "mail", Name = "Кольчуга", Kind = "armor", Price = 45, Armor = 10 } },
-            Op("item.upsert") with { Item = new() { Id = "helm", Name = "Шлем", Kind = "armor", Price = 10, Armor = 3, Slot = "head" } },
-            Op("item.upsert") with { Item = new() { Id = "crown", Name = "Корона", Kind = "armor", Price = 5000, Slot = "head" } },
+            Op("item.upsert") with { Item = Made.Iron }, Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Composition = Made.OfIron, Price = 30, Attack = Blade, Slot = "mainHand" } },
+            Op("item.upsert") with { Item = new() { Id = "great", Name = "Двуручный меч", Kind = "weapon", Composition = Made.OfIron, Price = 50, Attack = Blade with { Damage = 18 }, Slot = "mainHand", TwoHanded = true } },
+            Op("item.upsert") with { Item = new() { Id = "shield", Name = "Щит", Kind = "armor", Composition = Made.OfIron, Price = 20, Armor = 5, Slot = "offHand" } },
+            Op("item.upsert") with { Item = new() { Id = "mail", Name = "Кольчуга", Kind = "armor", Composition = Made.OfIron, Price = 45, Armor = 10 } },
+            Op("item.upsert") with { Item = new() { Id = "helm", Name = "Шлем", Kind = "armor", Composition = Made.OfIron, Price = 10, Armor = 3, Slot = "head" } },
+            Op("item.upsert") with { Item = new() { Id = "crown", Name = "Корона", Kind = "armor", Composition = Made.OfIron, Price = 5000, Slot = "head" } },
             Op("character.upsert") with { Character = Person("hero", "Герой", "player") },
             Op("character.upsert") with { Character = Person("smith", "Оружейник", "neutral", ["sword", "great", "shield", "mail", "helm", "crown"]) },
             Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 150, StartingItemIds = [] } },

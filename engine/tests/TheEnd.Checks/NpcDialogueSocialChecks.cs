@@ -595,7 +595,7 @@ internal static class NpcDialogueSocialChecks
         var baseDoc = BaseWorld();
         var doc = baseDoc with
         {
-            Items = [new ItemDefinition { Id = "item_ledger", Name = "Подлинная расписка", Kind = "quest", Price = 0, KnowledgeFactId = "fact_merchant_innocent" }],
+            Items = [Made.Iron, new ItemDefinition { Id = "item_ledger", Name = "Подлинная расписка", Kind = "quest", Composition = Made.OfIron, Price = 0, KnowledgeFactId = "fact_merchant_innocent" }],
             Placements =
             [
                 Place("place_spawn", "spawn", 15, 15),

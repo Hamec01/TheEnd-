@@ -4,6 +4,7 @@ using TheEnd.Runtime;
 if (args is ["--determinism-hash"]) { Console.Write(WorldPartitionChecks.DeterminismHash()); return; }
 // Only the forests and mountains, in seconds: for work on the brushes. The whole run is still the one that counts.
 if (args is ["--shop"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ShopChecks.Run(Say); MeleeChecks.Run(Say); ArrowChecks.Run(Say); TacticsChecks.Run(Say); return; }
+if (args is ["--bag"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); InventoryWorldChecks.Run(Say); HeroChecks.Run(Say); ShopChecks.Run(Say); return; }
 if (args is ["--land"]) { void Tell(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ReliefChecks.Run(Tell); LedgeChecks.Run(Tell); TerrainChecks.Run(Tell); MotionChecks.Run(Tell); return; }
 if (args is ["--covers"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); MountainBrushChecks.Run(Say); CoverChecks.Run(Say); return; }
 var checks = 0;
@@ -69,7 +70,7 @@ Action[] suites =
     () => EquipmentChecks.Run(Check),
     () => VillageChecks.Run(Check, Reject),
     () => InventoryChecks.Run(Check, Reject),
-    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check),
+    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check), () => InventoryWorldChecks.Run(Check),
     () => MeleeChecks.Run(Check), () => ArrowChecks.Run(Check), () => TacticsChecks.Run(Check),
     () => OrderChecks.Run(Check),
     () => NpcVisualChecks.Run(Check, Reject),

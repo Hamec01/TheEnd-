@@ -64,7 +64,7 @@ static class VisualChecks
             var result = repository.Apply(new() { ProtocolVersion = 1, CommandId = "cmd-" + Guid.NewGuid().ToString("N"), ProjectId = created.Id, ExpectedRevision = current.Revision, Type = "editor.batch", Operations = [.. operations] });
             if (!result.Result.Accepted) throw new InvalidDataException(result.Result.Diagnostics[0].Message);
         }
-        Command(Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Price = 1, Attack = punch } },
+        Command(Op("item.upsert") with { Item = Made.Iron }, Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Composition = Made.OfIron, Price = 1, Attack = punch } },
             Op("skill.upsert") with { Skill = new() { Id = "bolt", Name = "Стрела", Shape = "projectile", Damage = 1, Range = 5, Radius = 1, Speed = 5, WindupMs = 0, DelayMs = 0, CooldownMs = 0 } },
             Op("character.upsert") with { Character = Hero("chibi:knight") },
             Op("gameplay.set") with { Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = ["sword"] } },
@@ -72,8 +72,8 @@ static class VisualChecks
         ProjectDocument Now() => repository.Open(created.Id).Project;
         var sessions = new PackageSessions(repository, library);
         var package = sessions.Publish(created.Id, Now().Revision);
-        check(package.Visuals.Count == ComposerPackLibrary.ChibiMotions.Length && package.Visuals.All(v => v.EntryId.StartsWith("chibi_knight_", StringComparison.Ordinal) && v.Clip is not null && sessions.VisualFile(v.Image) is not null),
-            "visuals: the package holds the character's clips and their data");
+        check(package.Visuals.Count(v => v.EntryId == ComposerPackLibrary.PouchEntry) == 1 && package.Visuals.Count == ComposerPackLibrary.ChibiMotions.Length + 1 && package.Visuals.Where(v => v.EntryId != ComposerPackLibrary.PouchEntry).All(v => v.EntryId.StartsWith("chibi_knight_", StringComparison.Ordinal) && v.Clip is not null && sessions.VisualFile(v.Image) is not null),
+            "visuals: the package holds the character's clips and their data, and the pouch for what lies on the ground");
         check(sessions.Publish(created.Id, Now().Revision).Id == package.Id, "visuals: publishing unchanged art returns the same package");
         var loaded = sessions.LoadPackage(package.Id);
         check(ContractJson.Write(loaded.Visuals) == ContractJson.Write(package.Visuals), "visuals: the list survives reload");
@@ -81,7 +81,7 @@ static class VisualChecks
         Directory.Move(packs, packs + ".away");
         var withoutFolder = new PackageSessions(repository, new ComposerPackLibrary(packs));
         var reloaded = withoutFolder.LoadPackage(package.Id);
-        check(reloaded.Visuals.All(v => withoutFolder.VisualFile(v.Image) is not null && withoutFolder.VisualFile(v.Clip!) is not null), "visuals: the published package needs no pack folder");
+        check(reloaded.Visuals.All(v => withoutFolder.VisualFile(v.Image) is not null && (v.Clip is null || withoutFolder.VisualFile(v.Clip) is not null)), "visuals: the published package needs no pack folder");
         var played = withoutFolder.Play(package.Id);
         withoutFolder.Tick();
         check(withoutFolder.Snapshot(played.Session.Id).WorldTick == 1, "visuals: Play runs without the pack folder");

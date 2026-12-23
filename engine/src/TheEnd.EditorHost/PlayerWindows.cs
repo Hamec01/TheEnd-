@@ -22,7 +22,7 @@ public sealed class PlayerWindows
     private GameWorldState? world; private ProjectDocument? project; private string shown = "";
     private readonly Border frame; private readonly ScrollViewer whole; private ScrollViewer? bagScroll;
     /// <summary>The thing looked at in the bag or on the hero, and the points put aside but not yet confirmed.</summary>
-    private string? picked; private bool pickedWorn; private StatPoints pending = HeroRules.None;
+    private string? picked; private bool pickedWorn; private int pickedAt; private StatPoints pending = HeroRules.None;
 
     public PlayerWindows(NativeViewport map, Action<PlayerInput> send)
     {
@@ -46,7 +46,7 @@ public sealed class PlayerWindows
     {
         world = now; project = of;
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
-        var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{string.Join(",", now.Bag)}|{string.Join(",", Worn(now).Select(w => w.Id))}"
+        var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
             : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
         shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
@@ -68,9 +68,15 @@ public sealed class PlayerWindows
     }
 
     private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId)];
-    private void Do(string type, string itemId) { send(new() { Type = type, ItemId = itemId }); map.FocusMap(); }
+    private void Do(string type, string itemId, int? at = null, long? quantity = null) { send(new() { Type = type, ItemId = itemId, StackIndex = at, Quantity = quantity }); map.FocusMap(); }
 
     private static CharacterDefinition HeroOf(GameWorldState now, ProjectDocument of) => of.Characters.FirstOrDefault(c => c.Id == now.Actors[0].CharacterId) ?? GameWorld.DefaultHero;
+    /// <summary>The hero as the hero runs now: slower with more on the back than these points let carry.</summary>
+    private static CharacterDefinition Laden(GameWorldState now, ProjectDocument of, StatPoints? spent)
+    {
+        var hero = HeroOf(now, of); var rules = InventoryRules.Of(of);
+        return InventoryRules.Carried(now) > rules.LimitGrams(spent) ? hero with { MoveSpeed = hero.MoveSpeed * (1 - rules.Slow) } : hero;
+    }
     /// <summary>Builds the window again after a choice made in it, and gives the keys back to the game.</summary>
     private void Again() { if (world is not null && project is not null) Update(world, project); map.FocusMap(); }
 
@@ -96,23 +102,38 @@ public sealed class PlayerWindows
         // What was looked at may have been put on, sold or used since.
         if (picked is not null)
         {
+            if (!pickedWorn && (pickedAt >= now.BagStacks.Count || now.BagStacks[pickedAt].ItemId != picked)) pickedAt = Math.Max(0, now.BagStacks.FindIndex(s => s.ItemId == picked));
             var inBag = now.Bag.Contains(picked); var on = Worn(now).Any(w => w.Id == picked);
-            if (pickedWorn ? !on : !inBag) { if (on || inBag) pickedWorn = on; else picked = null; }
+            if (pickedWorn ? !on : !inBag) { if (on || inBag) { pickedWorn = on; pickedAt = Math.Max(0, now.BagStacks.FindIndex(s => s.ItemId == picked)); } else picked = null; }
         }
         var (left, right) = Columns(5, 4);
         left.Children.Add(Note("Надето"));
         var worn = new UniformGrid { Columns = 4 };
         foreach (var (slot, id) in Worn(now)) worn.Children.Add(Cell(Item(id), id is null ? EquipmentSlots.Name(slot) : Item(id)?.Name ?? id, id, true, 1, false));
-        left.Children.Add(worn);
+        left.Children.Add(worn); left.Children.Add(Load(now, of));
         left.Children.Add(Note(now.Bag.Count == 0 ? "Сумка пуста" : "В сумке: щелчок — посмотреть и сравнить, двойной — надеть или использовать"));
-        var things = new UniformGrid { Columns = 5, VerticalAlignment = VerticalAlignment.Top };
-        foreach (var kind in now.Bag.GroupBy(id => id))
+        var things = new UniformGrid { Columns = 6, VerticalAlignment = VerticalAlignment.Top };
+        for (var at = 0; at < now.BagStacks.Count; at++)
         {
-            var item = Item(kind.Key);
-            things.Children.Add(Cell(item, item?.Name ?? kind.Key, kind.Key, false, kind.Count(), item is not null && EquipmentSlots.Of(item) is not null && HeroRules.CannotWear(item, now.SpentPoints) is not null));
+            var stack = now.BagStacks[at]; var item = Item(stack.ItemId);
+            things.Children.Add(Cell(item, item?.Name ?? stack.ItemId, stack.ItemId, false, stack.Quantity, item is not null && EquipmentSlots.Of(item) is not null && HeroRules.CannotWear(item, now.SpentPoints) is not null, at));
         }
-        left.Children.Add(bagScroll = new ScrollViewer { Content = things, MaxHeight = Math.Max(200, map.ActualHeight * .42), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        // Free places in rows of their own: a full one is taller, with its name under the picture.
+        var empty = new UniformGrid { Columns = 6, VerticalAlignment = VerticalAlignment.Top };
+        for (var free = now.BagStacks.Count; free < InventoryRules.Of(of).Places; free++) empty.Children.Add(new Border { Width = 48, Height = 48, CornerRadius = new CornerRadius(4), Background = Ui.Field, Opacity = .5, Margin = new Thickness(0, 2, 4, 2), VerticalAlignment = VerticalAlignment.Top });
+        left.Children.Add(bagScroll = new ScrollViewer { Content = new StackPanel { Children = { things, empty } }, MaxHeight = Math.Max(200, map.ActualHeight * .42), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         BuildDetails(right, now, of, Item(picked));
+    }
+    /// <summary>What the hero carries against what the hero can: kilograms and places.</summary>
+    private static FrameworkElement Load(GameWorldState now, ProjectDocument of)
+    {
+        var rules = InventoryRules.Of(of); var carried = InventoryRules.Carried(now); var limit = rules.LimitGrams(now.SpentPoints); var over = carried > limit;
+        var box = new StackPanel { Margin = new Thickness(0, 8, 0, 0) }; var row = new DockPanel(); box.Children.Add(row);
+        var places = new TextBlock { Text = $"Места: {now.BagStacks.Count} / {rules.Places}", Foreground = now.BagStacks.Count >= rules.Places ? Ui.Bad : Ui.Text }; DockPanel.SetDock(places, Dock.Right); row.Children.Add(places);
+        row.Children.Add(new TextBlock { Text = $"Вес: {InventoryRules.Kg(carried)} / {InventoryRules.Kg(limit)} кг", Foreground = over ? Ui.Bad : Ui.Text });
+        box.Children.Add(new ProgressBar { Minimum = 0, Maximum = Math.Max(1, limit), Value = Math.Min(carried, limit), Height = 6, Foreground = over ? Ui.Bad : Ui.Accent, Background = Ui.Field, Margin = new Thickness(0, 4, 0, 0) });
+        if (over) box.Children.Add(new TextBlock { Text = $"Перегруз: ходьба медленнее на {rules.Slow * 100:0}%. Больше {InventoryRules.Kg(rules.HardGrams(now.SpentPoints))} кг не поднять.", FontSize = 11, Foreground = Ui.Bad, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        return box;
     }
     private (StackPanel Left, StackPanel Right) Columns(double left, double right)
     {
@@ -121,21 +142,21 @@ public sealed class PlayerWindows
         Grid.SetColumn(edge, 1); grid.Children.Add(a); grid.Children.Add(edge); body.Children.Add(grid); return (a, b);
     }
     private static string? Act(ItemDefinition? item) => item is null ? null : EquipmentSlots.Of(item) is not null ? "equip" : item.Kind is "consumable" or "quest" ? "use" : null;
-    private FrameworkElement Cell(ItemDefinition? item, string under, string? id, bool worn, int count, bool barred)
+    private FrameworkElement Cell(ItemDefinition? item, string under, string? id, bool worn, long count, bool barred, int at = 0)
     {
-        var inside = new StackPanel { Width = 74 };
-        inside.Children.Add(item is null ? new Border { Width = 56, Height = 56, CornerRadius = new CornerRadius(4), Background = Ui.Field } : map.ItemPictures.Of(item, 56, barred));
+        var side = worn ? 56 : 48; var inside = new StackPanel { Width = worn ? 74 : 66 };
+        inside.Children.Add(item is null ? new Border { Width = side, Height = side, CornerRadius = new CornerRadius(4), Background = Ui.Field } : map.ItemPictures.Of(item, side, barred));
         inside.Children.Add(new TextBlock { Text = count > 1 ? $"{under} ×{count}" : under, FontSize = 11, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Foreground = barred ? Ui.Bad : item is null ? Ui.Muted : Ui.Text, Margin = new Thickness(0, 3, 0, 0) });
-        var button = Ui.Button("", () => { picked = id; pickedWorn = worn; Again(); }, barred ? "Не хватает характеристик" : null);
+        var button = Ui.Button("", () => { picked = id; pickedWorn = worn; pickedAt = at; Again(); }, barred ? "Не хватает характеристик" : null);
         button.Content = inside; button.Padding = new Thickness(2, 4, 2, 4); button.Margin = new Thickness(0, 0, 4, 4); button.IsEnabled = id is not null; button.VerticalContentAlignment = VerticalAlignment.Top;
-        if (id is not null && id == picked && worn == pickedWorn) { button.BorderBrush = Ui.Accent; button.Background = Ui.Selected; }
+        if (id is not null && id == picked && worn == pickedWorn && (worn || at == pickedAt)) { button.BorderBrush = Ui.Accent; button.Background = Ui.Selected; }
         // The second click of two meets a cell built anew, so the count of clicks is asked and not the button's own event.
-        button.PreviewMouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2 && id is not null && (worn ? "unequip" : Act(item)) is { } act) { e.Handled = true; Do(act, id); } };
+        button.PreviewMouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2 && id is not null && (worn ? "unequip" : Act(item)) is { } act) { e.Handled = true; Do(act, id, worn ? null : at); } };
         System.Windows.Automation.AutomationProperties.SetName(button, item is null ? under + ": пусто" : item.Name); return button;
     }
     private void BuildDetails(StackPanel to, GameWorldState now, ProjectDocument of, ItemDefinition? item)
     {
-        var hero = HeroOf(now, of); var level = HeroRules.LevelAt(now.Xp); var on = HeroRules.Worn.Of(now, of.Items); var sheet = HeroRules.Of(hero, level, now.SpentPoints, on);
+        var hero = Laden(now, of, now.SpentPoints); var level = HeroRules.LevelAt(now.Xp); var on = HeroRules.Worn.Of(now, of.Items); var sheet = HeroRules.Of(hero, level, now.SpentPoints, on);
         if (item is null)
         {
             to.Children.Add(Heading("Герой сейчас", "")); foreach (var row in HeroRules.Compare(sheet, sheet)) to.Children.Add(Line(row.Name, row.Before, "", "", 0));
@@ -146,6 +167,8 @@ public sealed class PlayerWindows
         head.Children.Add(new TextBlock { Text = item.Name, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, TextWrapping = TextWrapping.Wrap });
         head.Children.Add(Ui.Label(string.Join(" · ", new[] { slot is null ? item.Kind switch { "consumable" => "Расходник", "quest" => "Предмет задания", _ => "Материал" } : EquipmentSlots.Name(slot), item.TwoHanded == true ? "двуручное" : null, slot == EquipmentSlots.Body && item.Weight is not null ? HeroRules.WeightName(item.Weight) : null, $"цена {item.Price}" }.OfType<string>()), true, 11));
         if (item.Description is { Length: > 0 } about) to.Children.Add(Ui.Label(about, true));
+        var stack = pickedWorn ? now.WornStacks.FirstOrDefault(s => s.ItemId == item.Id) : now.BagStacks.ElementAtOrDefault(pickedAt);
+        if (stack is not null) to.Children.Add(Ui.Label("Вес: " + PouchWindow.Weighs(stack)));
         if (item.Heal is > 0 and var heal) to.Children.Add(Ui.Label($"Лечит {heal:0.#} здоровья"));
         if (item.Attacks.Count > 1) to.Children.Add(Ui.Label("Удары: " + string.Join(", ", item.Attacks.Select(a => $"{a.Name ?? (a.Type switch { "slash" => "рубящий", "thrust" => "колющий", _ => "выстрел" })} {a.Damage:0.#}")) + " (без ваших характеристик)", true, 11));
         foreach (var need in HeroRules.Needs(item, now.SpentPoints)) to.Children.Add(new TextBlock { Text = $"{(need.Met ? "✓" : "✗")} Нужно: {HeroRules.Name(need.Stat)} {need.Needed}, у вас {need.Have}", Foreground = need.Met ? Ui.Good : Ui.Bad, Margin = new Thickness(0, 2, 0, 0) });
@@ -158,10 +181,16 @@ public sealed class PlayerWindows
             if (rows.Count == 0) to.Children.Add(Ui.Label("Ничего не изменится."));
             foreach (var other in on.Things.Where(x => x != against && !then.Things.Contains(x))) to.Children.Add(new TextBlock { Text = $"Снимется: {other.Name}", Foreground = Ui.Bad, Margin = new Thickness(0, 4, 0, 0) });
         }
-        if ((pickedWorn ? "unequip" : Act(item)) is not { } act) return;
-        var barred = act == "equip" && HeroRules.CannotWear(item, now.SpentPoints) is not null;
-        var button = Ui.Button(act switch { "unequip" => "Снять", "equip" => barred ? "Не хватает характеристик" : "Надеть", _ => "Использовать" }, () => Do(act, item.Id));
-        button.IsEnabled = !barred; button.Margin = new Thickness(0, 10, 0, 0); button.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(button);
+        if ((pickedWorn ? "unequip" : Act(item)) is { } act)
+        {
+            var barred = act == "equip" && HeroRules.CannotWear(item, now.SpentPoints) is not null;
+            var button = Ui.Button(act switch { "unequip" => "Снять", "equip" => barred ? "Не хватает характеристик" : "Надеть", _ => "Использовать" }, () => Do(act, item.Id, pickedWorn ? null : pickedAt));
+            button.IsEnabled = !barred; button.Margin = new Thickness(0, 10, 0, 0); button.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(button);
+        }
+        if (pickedWorn || stack is null || !(item.CanDrop ?? (item.Kind != "quest"))) return;
+        var drop = Ui.Button("Выбросить", () => Do("dropItem", item.Id, pickedAt, 1), "Упадёт мешочком под ноги; пролежит недолго"); drop.Margin = new Thickness(0, 6, 0, 0); drop.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(drop);
+        if (stack.Quantity < 2) return;
+        var all = Ui.Button($"Выбросить все ({stack.Quantity})", () => Do("dropItem", item.Id, pickedAt, stack.Quantity)); all.Margin = new Thickness(0, 4, 0, 0); all.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(all);
     }
     private static FrameworkElement Line(string name, string before, string after, string change, int better)
     {
@@ -212,9 +241,9 @@ public sealed class PlayerWindows
             Put(4, new TextBlock { Text = Gives(stat), FontSize = 11, Foreground = Ui.Muted, Margin = new Thickness(10, 0, 0, 0), TextWrapping = TextWrapping.Wrap });
             left.Children.Add(row);
         }
-        var hero = HeroOf(now, of); var on = HeroRules.Worn.Of(now, of.Items); var chosen = HeroRules.Total(pending);
+        var on = HeroRules.Worn.Of(now, of.Items); var chosen = HeroRules.Total(pending); var after = HeroRules.Add(spent, pending);
         right.Children.Add(Heading("Герой", chosen > 0 ? "станет" : ""));
-        foreach (var row in HeroRules.Compare(HeroRules.Of(hero, level, spent, on), HeroRules.Of(hero, level, HeroRules.Add(spent, pending), on))) right.Children.Add(Line(row.Name, row.Before, row.After, row.Change, row.Better));
+        foreach (var row in HeroRules.Compare(HeroRules.Of(Laden(now, of, spent), level, spent, on), HeroRules.Of(Laden(now, of, after), level, after, on))) right.Children.Add(Line(row.Name, row.Before, row.After, row.Change, row.Better));
         var put = Ui.Button(chosen > 0 ? $"Вложить очки: {chosen}" : "Вложить очки", () => { var points = pending; pending = HeroRules.None; send(new() { Type = "spendPoints", Points = points }); map.FocusMap(); });
         put.IsEnabled = chosen > 0; put.Margin = new Thickness(0, 12, 0, 0); put.Padding = new Thickness(10, 6, 10, 6); right.Children.Add(put);
         var undo = Ui.Button("Отменить выбор", () => { pending = HeroRules.None; Again(); }); undo.IsEnabled = chosen > 0; undo.Margin = new Thickness(0, 4, 0, 0); right.Children.Add(undo);

@@ -150,7 +150,7 @@ public sealed partial class NativeViewport
             for (var i = 0; i < drawList.Sprites.Count; i++)
             {
                 var sprite = drawList.Sprites[i];
-                if (sprite.Layer < 0 || sprite.Kind == "spawn") continue;
+                if (sprite.Layer < 0 || sprite.Kind == "spawn" || IsAuthorPouch(attachment, sprite.Id)) continue;
                 var (mx, mz) = MovedBy(sprite.Id);
                 if (actorPlacements.Contains(sprite.Id) || !Visible(sprite.X + mx, sprite.Z + mz, Math.Max(sprite.Width, sprite.Height))) continue;
                 playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z + mz, sprite.Height), i, false));
@@ -160,12 +160,16 @@ public sealed partial class NativeViewport
         if (world.GatheredPlants.Count != playGathered.Count) playGathered = [.. world.GatheredPlants];
         for (var i = 0; i < trees.Count; i++) if (playGathered.Count == 0 || trees[i].Plant.Yield is not ("flowers" or "mushrooms") || !playGathered.Contains(trees[i].Id)) playDrawables.Add((trees[i].Z, ~i, false));
         for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((DepthAmong(trees, world.Actors[i].X, world.Actors[i].Z), i, true));
+        // Pouches come after the actors in the same numbering.
+        for (var i = 0; i < world.GroundPouches.Count; i++) if (Visible(world.GroundPouches[i].X, world.GroundPouches[i].Z, 1)) playDrawables.Add((DepthAmong(trees, world.GroundPouches[i].X, world.GroundPouches[i].Z), world.Actors.Count + i, true));
+        ReadPouchUnderMouse(world, camera, width, height);
         var heroDepth = DepthAmong(trees, hero.X, hero.Z);
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0; PaceEnd(3);
         foreach (var (_, index, isActor) in playDrawables)
-            if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
+            if (isActor && index >= world.Actors.Count) DrawPouch(world.GroundPouches[index - world.Actors.Count], px);
+            else if (isActor) DrawActor(world.Actors[index], attachment.Project, px, index == 0);
             else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1, WindLaw.Bends(trees[~index].Plant.LibraryId) ? WindLaw.Lean(trees[~index].X, trees[~index].Z, now, storm) : 0);
             else
             {
@@ -602,6 +606,8 @@ public sealed partial class NativeViewport
                 return true;
             }
             if (actor is not null) { Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
+            // Before the placements: the loot lies where the enemy stood, and that place still answers for the enemy.
+            if (PouchAt(world, target) is { } pouch) { Send(new() { Type = "takeAll", TargetId = pouch.Id }); return true; }
             var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
                 .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))
                 .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();

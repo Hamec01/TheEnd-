@@ -121,7 +121,7 @@ public sealed partial class GameWorld
     };
 
     private long Have(string itemId) =>
-        Bag.Count(id => id == itemId) + WornItems.Count(id => id == itemId);
+        bag.Where(s => s.ItemId == itemId).Sum(s => s.Quantity) + WornItems.Count(id => id == itemId);
 
     private bool CanStart(QuestDefinition quest)
     {
@@ -596,13 +596,10 @@ public sealed partial class GameWorld
 
     private void CleanupQuestItemsOnTerminal(string questId)
     {
-        for (var i = Bag.Count - 1; i >= 0; i--)
-        {
-            if (items.TryGetValue(Bag[i], out var item) && item.LinkedQuestId == questId && (item.RemoveOnQuestComplete ?? true))
-            {
-                Bag.RemoveAt(i);
-            }
-        }
+        bool Over(ItemStack stack) => items.TryGetValue(stack.ItemId, out var item) && item.LinkedQuestId == questId && (item.RemoveOnQuestComplete ?? true);
+        bag.RemoveAll(Over);
+        // Left on the ground such a thing would lie there for ever.
+        foreach (var pouch in pouches.Where(p => !p.Placed).ToList()) if (pouch.Stacks.RemoveAll(Over) > 0) Sweep(pouch);
     }
 
     // ---------- Story Dependency Policies (ADR-P2-01) & Hero Knowledge (ADR-P2-06) ----------
@@ -1228,7 +1225,7 @@ public sealed partial class GameWorld
                     if (!string.IsNullOrEmpty(effect.TargetId) && rewardReceipts.Add(receiptKey))
                     {
                         var count = Math.Max(1L, effect.Amount ?? 1L);
-                        for (var c = 0L; c < count; c++) AddItem(effect.TargetId);
+                        AddItem(effect.TargetId, count);
                     }
                     break;
                 case "removeItem":
@@ -1236,7 +1233,7 @@ public sealed partial class GameWorld
                     if (!string.IsNullOrEmpty(effect.TargetId))
                     {
                         var count = Math.Max(1L, effect.Amount ?? 1L);
-                        for (var c = 0L; c < count; c++) Bag.Remove(effect.TargetId);
+                        while (count-- > 0 && RemoveItem(effect.TargetId)) { }
                         RecheckQuests();
                     }
                     break;
@@ -1855,9 +1852,9 @@ public sealed partial class GameWorld
                 {
                     for (var i = 0; i < o.Count; i++)
                     {
-                        if (!Bag.Remove(o.TargetId))
+                        if (!RemoveItem(o.TargetId))
                         {
-                            if (EquipmentSlots.All.FirstOrDefault(slot => Worn(slot) == o.TargetId) is { } worn) Wear(worn, null);
+                            if (EquipmentSlots.All.FirstOrDefault(slot => Worn(slot) == o.TargetId) is { } from) worn.Remove(from);
                         }
                     }
                     state.Done.Add(o.Id); Event("quest", $"Передано: {items[o.TargetId].Name} ×{o.Count}."); said = true;

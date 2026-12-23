@@ -8,6 +8,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
 using TheEnd.Runtime.Library;
 
 namespace TheEnd.EditorHost;
@@ -441,6 +442,8 @@ public sealed class InspectorPanel : ContentControl
         shines.Children.Add(Ui.Button("Погасить", () => Shine(new() { On = false }, "Объект не светит.")));
         if (own is not null) shines.Children.Add(Ui.Button("Как на картинке", () => Shine(null, "Свет по закону мира.")));
 
+        if ((p.Kind ?? "object") == "object") stack.Children.Add(PouchBox(project, p));
+
         var interact = new GroupBox { Header = "Взаимодействие и связи" }; var it = new StackPanel(); interact.Content = it; stack.Children.Add(interact);
         var definitions = new List<(string Id, string Name)> { ("", "— нет —") };
         definitions.AddRange(project.Characters.Select(c => (c.Id, "Персонаж: " + c.Name)));
@@ -464,7 +467,7 @@ public sealed class InspectorPanel : ContentControl
                 var next = p with { Name = name.Text.Trim().Length > 0 ? name.Text.Trim() : null, Kind = (string?)kind.SelectedItem ?? "object", X = Ui.Read(x.Box, p.X), Z = Ui.Read(z.Box, p.Z),
                     Width = width, Height = height, Rotation = Math.Clamp(Ui.Read(rot.Box, p.Rotation), -360, 360), Layer = (long)Math.Round(Ui.Read(layer.Box, p.Layer ?? 0)),
                     FlipX = flip.IsChecked == true ? true : null, Visible = visible.IsChecked == true, Locked = locked.IsChecked == true,
-                    Overrides = overrides.Links is null && overrides.Interaction is null && overrides.Physics is null && overrides.Graphics is null && overrides.Audio is null && overrides.Vfx is null && overrides.Behavior is null && overrides.Light is null ? null : overrides };
+                    Overrides = overrides == new PlacementOverrides() ? null : overrides };
                 var newPhysics = solid.IsChecked == true || roof.IsChecked == true || physics is not null
                     ? new PhysicsComponent { Shape = (string?)shape.SelectedItem ?? "circle", Solid = solid.IsChecked == true, Roof = roof.IsChecked == true ? true : null,
                         Movable = (loose.IsChecked == true) == matter.Loose ? null : loose.IsChecked == true, Mass = Ui.Read(mass.Box, 100) is var kg && kg == (matter.Loose ? matter.Mass : 100) ? null : Math.Max(.1, kg), Width = Math.Max(.05, Ui.Read(pw.Box, 1)), Depth = Math.Max(.05, Ui.Read(pd.Box, 1)), Radius = Math.Max(.05, Ui.Read(pw.Box, 1) / 2),
@@ -477,6 +480,35 @@ public sealed class InspectorPanel : ContentControl
             }),
             Ui.Button("Дублировать (Ctrl+D)", session.DuplicateSelected),
             Ui.Button("Удалить (Del)", session.DeleteSelected)));
+    }
+    /// <summary>What lies in this pouch. Each change is a command of its own, so Undo gives it back.</summary>
+    private GroupBox PouchBox(ProjectDocument project, WorldPlacement p)
+    {
+        var box = new GroupBox { Header = "Мешочек с вещами" }; var s = new StackPanel(); box.Content = s; var inside = p.Overrides?.Pouch;
+        void Set(List<PouchItem>? things, string done)
+        {
+            var next = (p.Overrides ?? new PlacementOverrides()) with { Pouch = things is null ? null : new() { Items = things } };
+            session.UpdatePlacement(p with { Overrides = next == new PlacementOverrides() ? null : next }, done);
+        }
+        if (inside is null)
+        {
+            s.Children.Add(Ui.Label("Обычный объект. Мешочек герой может подобрать.", true, 11));
+            s.Children.Add(Ui.Button("Сделать мешочком", () => Set([], "Теперь это мешочек: добавьте вещи.")));
+            return box;
+        }
+        s.Children.Add(Ui.Label(inside.Items.Count == 0 ? "Пусто: в игре мешочек не появится." : "Лежит, пока герой не заберёт всё; сам не исчезает.", true, 11));
+        foreach (var (thing, at) in inside.Items.Select((thing, at) => (thing, at)))
+        {
+            var name = project.Items.FirstOrDefault(i => i.Id == thing.ItemId)?.Name ?? thing.ItemId;
+            var many = new TextBox { Text = thing.Quantity.ToString(), Width = 56 }; System.Windows.Automation.AutomationProperties.SetName(many, "Сколько: " + name);
+            void Save() { var n = (long)Math.Clamp(Math.Round(Ui.Read(many, thing.Quantity)), 1, 1000000); if (n != thing.Quantity) Set([.. inside.Items.Select((x, i) => i == at ? x with { Quantity = n } : x)], $"{name}: {n}."); }
+            many.LostKeyboardFocus += (_, _) => Save(); many.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { Save(); e.Handled = true; } };
+            s.Children.Add(Ui.Row(many, Ui.Label(" × " + name + " "), Ui.Button("×", () => Set([.. inside.Items.Where((_, i) => i != at)], $"Убрано: {name}."), "Убрать из мешочка")));
+        }
+        var add = new RefCombo(project.Items.OrderBy(i => i.Name).Select(i => (i.Id, i.Name)), null, "＋ положить вещь…"); System.Windows.Automation.AutomationProperties.SetName(add, "Положить вещь в мешочек");
+        add.SelectionChanged += (_, _) => { if (add.Value is { } id) Dispatcher.BeginInvoke(() => Set([.. inside.Items, new() { ItemId = id, Quantity = 1 }], "Положено в мешочек.")); };
+        s.Children.Add(add); s.Children.Add(Ui.Button("Убрать мешочек, оставить объект", () => Set(null, "Обычный объект.")));
+        return box;
     }
     /// <summary>Several objects: what holds for all of them. Fields of one object would be a lie here.</summary>
     private void BuildForSet(StackPanel stack)
@@ -875,6 +907,23 @@ public sealed class ProjectPanel : ContentControl
             l.Children.Add(Ui.Row(
                 Ui.Button("Проверить", () => { var plan = WorldLawCommand.Plan(p, session.Library); result.Text = Summary(plan); }),
                 Ui.Button("Привести мир к закону", () => { var plan = WorldLawCommand.Plan(p, session.Library); if (plan.Operations.Count == 0) result.Text = "Всё уже по закону."; else session.Apply(plan.Operations, "Мир приведён к закону: " + Summary(plan)); })));
+            var carry = new GroupBox { Header = "Сумка, вес и мешочки" }; var cr = new StackPanel(); carry.Content = cr; stack.Children.Add(carry); var own = InventoryRules.Of(p);
+            cr.Children.Add(Ui.Label("Предел веса = базовый + Сила + Телосложение героя.", true, 11));
+            TextBox Amount(string label, double value) { var row = Ui.Number(label, value); System.Windows.Automation.AutomationProperties.SetName(row.Box, label); cr.Children.Add(row.Element); return row.Box; }
+            var baseKg = Amount("Базовый предел, кг", own.BaseKg); var slow = Amount("Медленнее при перегрузе, %", Math.Round(own.Slow * 100, 2)); var hard = Amount("Больше не поднять, % от предела", Math.Round(own.Hard * 100, 2)); var places = Amount("Мест в сумке", own.Places);
+            var ofMaterial = Amount("Материалов на место", own.MaterialStack); var ofPotion = Amount("Зелий на место", own.ConsumableStack); var merge = Amount("Один мешочек, если ближе, м", own.Merge);
+            var life = Amount("Мешочек исчезает через, с", own.LifeSeconds); var farM = Amount("Герой ушёл дальше, м", own.FarMetres); var farS = Amount("…тогда исчезает через, с", own.FarSeconds); var rare = Amount("Не исчезает с редкости (1–6; 7 — все исчезают)", own.KeepRarity);
+            void SaveCarry(InventorySettings? value, string done)
+            {
+                if (p.Gameplay is not { } gameplay) { session.Say("Сначала назначьте героя: «Персонажи» → «Сделать героем игры»."); return; }
+                session.Apply([EditorSession.Op("gameplay.set") with { Gameplay = gameplay with { Inventory = value } }], done);
+            }
+            cr.Children.Add(Ui.Row(Ui.Button("Сохранить сумку и вес", () => SaveCarry(new()
+            {
+                BaseCarryKg = Math.Clamp(Ui.Read(baseKg, own.BaseKg), 0, 100000), OverweightSlowPercent = Math.Clamp(Ui.Read(slow, own.Slow * 100), 0, 95), HardLimitPercent = Math.Clamp(Ui.Read(hard, own.Hard * 100), 100, 10000), Places = (long)Math.Clamp(Ui.Read(places, own.Places), 1, 100),
+                MaterialStack = (long)Math.Clamp(Ui.Read(ofMaterial, own.MaterialStack), 1, 1000), ConsumableStack = (long)Math.Clamp(Ui.Read(ofPotion, own.ConsumableStack), 1, 1000), MergeMetres = Math.Clamp(Ui.Read(merge, own.Merge), 0, 100),
+                LifeSeconds = Math.Clamp(Ui.Read(life, own.LifeSeconds), 1, 1000000), FarMetres = Math.Clamp(Ui.Read(farM, own.FarMetres), 1, 100000), FarSeconds = Math.Clamp(Ui.Read(farS, own.FarSeconds), 1, 1000000), KeepRarity = (long)Math.Clamp(Ui.Read(rare, own.KeepRarity), 1, 7)
+            }, "Правила сумки сохранены.")), Ui.Button("Как задумано", () => SaveCarry(null, "Правила сумки — исходные."))));
             // Heights in chibi: what the brush and «Привести мир к закону» give each kind of asset.
             var scale = new GroupBox { Header = "Рост по чиби" }; var sc = new StackPanel(); scale.Content = sc; stack.Children.Add(scale);
             sc.Children.Add(Ui.Label($"Чиби — {WorldLaw.ChibiHeight:0.00} м: чуть ниже двери. Дерево выше одноэтажного дома. Дом с отмеченной дверью (Библиотека → дом → «Рост по двери») растёт так, чтобы дверь была ростом «Дверь». Деревья и кусты — по таблице; прочие дома — как нарисованы в Composer, пока им не выбран класс. Новые объекты кисти берут рост отсюда; уже стоящие — «Привести мир к закону».", true, 11));
@@ -936,6 +985,7 @@ public sealed class PlayPanel : ContentControl
     /// <param name="from">A place of the map to start at; without it the hero appears at the spawn point.</param>
     public async Task Start((double X, double Z)? from = null)
     {
+        if (session.PlaySessionId is null) session.CompleteRecipes();
         if (session.Project is not { } p || session.PlaySessionId is not null) return;
         start.IsEnabled = false; session.Say("Публикация мира… (первый раз большой мир копирует ассеты один раз)");
         try
@@ -970,6 +1020,7 @@ public sealed class PlayPanel : ContentControl
     {
         if (saves.SelectedItem is not ComboBoxItem { Tag: string saveId } || session.Project is not { } p) { session.Say("Сохранений этого проекта нет."); return; }
         if (session.PlaySessionId is not null) Stop();
+        session.CompleteRecipes(); p = session.Project ?? p;
         start.IsEnabled = false; session.Say("Загрузка сохранения…");
         try
         {

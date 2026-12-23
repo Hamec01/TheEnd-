@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "inventory-v1",
+  "name": "THE END · Инвентарь",
+  "assets": [
+    {
+      "id": "pouch",
+      "name": "Мешочек с добычей",
+      "group": "props",
+      "file": "pouch.png",
+      "imageWidth": 199,
+      "imageHeight": 256,
+      "sourceRect": [4, 4, 191, 248],
+      "pivot": [95.5, 248],
+      "composerHeight": 32,
+      "worldWidth": 0.246,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f939f98fabfb09c8206cac0a92f517acc2e928a4eb7563e3d48aa80ccc91e3b1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "pouch_leather",
+      "name": "Кожаный кошель",
+      "group": "props",
+      "file": "pouch_leather.png",
+      "imageWidth": 256,
+      "imageHeight": 185,
+      "sourceRect": [4, 4, 248, 177],
+      "pivot": [124, 177],
+      "composerHeight": 22,
+      "worldWidth": 0.308,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8e266ebe0954b72b89e87e8a430e8016ca557889250512be5e8af4b6c75df0c2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "pouch_teal",
+      "name": "Мешочек травника",
+      "group": "props",
+      "file": "pouch_teal.png",
+      "imageWidth": 170,
+      "imageHeight": 256,
+      "sourceRect": [4, 4, 162, 248],
+      "pivot": [81, 248],
+      "composerHeight": 36,
+      "worldWidth": 0.235,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1dbade6263aaf33d1d21288820af0ad63b3f582ceda0b25944518b9d7083801b",
+      "touchesCanvasEdge": false
+    }
+  ]
+}

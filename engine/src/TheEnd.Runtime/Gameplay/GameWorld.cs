@@ -42,6 +42,8 @@ public sealed partial class GameWorld
         /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
         public bool GuardQueued; public double GuardX, GuardZ;
         public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
+        /// <summary>Which of the things in the pouch the hero goes for; null is all of them.</summary>
+        public long? OrderStack;
         public string? ArenaRunId; public double Respawn; public bool Moving; public string? LastAttackerId;
         public Dictionary<string, double> Cooldowns = new(StringComparer.Ordinal); public string? CastSkillId; public double CastX, CastZ;
         /// <summary>The blow under way and where its blade was at the last step.</summary>
@@ -142,14 +144,6 @@ public sealed partial class GameWorld
     public long Tick { get; private set; }
     public long Gold { get; private set; }
     public long Xp { get; private set; }
-    public List<string> Bag { get; } = [];
-    /// <summary>The right hand.</summary>
-    public string? EquippedWeaponId { get; private set; }
-    /// <summary>The body.</summary>
-    public string? EquippedArmorId { get; private set; }
-    /// <summary>The left hand: empty while the right one holds a two-handed weapon.</summary>
-    public string? EquippedOffHandId { get; private set; }
-    public string? EquippedHeadId { get; private set; }
     /// <summary>The trader whose goods the hero is looking at; walking away closes the shop.</summary>
     public string? ShopNpcId { get; private set; }
     /// <summary>Farther from the trader than this the shop closes, metres.</summary>
@@ -171,7 +165,7 @@ public sealed partial class GameWorld
     {
         groundLayer = groundMap?.Over(project.Spaces[0].Width, project.Spaces[0].Depth);
         relief = new(heightMap, project.TerrainStrokes, project.Spaces[0].Width, project.Spaces[0].Depth);
-        this.project = project; this.seed = seed;
+        this.project = project; this.seed = seed; carry = InventoryRules.Of(project);
         obstacles = new(project.Spaces[0].ChunkSize);
         foreach (var item in project.Items) items[item.Id] = item;
         foreach (var character in project.Characters) characters[character.Id] = character;
@@ -187,7 +181,7 @@ public sealed partial class GameWorld
             var prefab = placement.PrefabId is null ? null : project.Prefabs.SingleOrDefault(p => p.Id == placement.PrefabId);
             var components = ProjectPresentation.ResolveComponents(placement, prefab);
             placements[placement.Id] = (placement, components);
-            if (placement.Kind != "npc" && components.Physics is { Solid: true } physics)
+            if (placement.Kind != "npc" && placement.Overrides?.Pouch is null && components.Physics is { Solid: true } physics)
             {
                 var radians = placement.Rotation * Math.PI / 180;
                 var (ox, oz) = WorldLaw.FootprintCenter(placement.Kind, placement.X, placement.Z, placement.Height, physics, placement.Rotation, placement.FlipX == true);
@@ -227,36 +221,14 @@ public sealed partial class GameWorld
         }
         SyncHero();
         Gold = project.Gameplay?.StartingGold ?? 0;
-        foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.ContainsKey(id)) Bag.Add(id);
-        EquipBest();
+        foreach (var id in project.Gameplay?.StartingItemIds ?? []) if (items.TryGetValue(id, out var thing)) InventoryRules.Put(bag, Make(thing), carry.StackOf(thing));
+        EquipBest(); PlacePouches();
         InitializeHiddenAutoQuests();
         InitializeP3Systems();
         Event("info", "Мир запущен. ПКМ — идти, атаковать или говорить; Z — достать/убрать оружие.");
     }
 
     private static string TeamOf(CharacterDefinition character) => character.Role == "player" ? "ally" : character.Role;
-    private void EquipBest()
-    {
-        foreach (var id in Bag.ToList())
-            if (EquipmentSlots.Of(items[id]) is { } slot && Worn(slot) is null && !(slot == EquipmentSlots.OffHand && TwoHanded(EquippedWeaponId)) && HeroRules.CannotWear(items[id], SpentPoints) is null) { Bag.Remove(id); Wear(slot, id); }
-    }
-    private string? Worn(string slot) => slot switch
-    {
-        EquipmentSlots.MainHand => EquippedWeaponId, EquipmentSlots.OffHand => EquippedOffHandId, EquipmentSlots.Body => EquippedArmorId, EquipmentSlots.Head => EquippedHeadId, _ => null
-    };
-    private void Wear(string slot, string? id)
-    {
-        switch (slot)
-        {
-            case EquipmentSlots.MainHand: EquippedWeaponId = id; break;
-            case EquipmentSlots.OffHand: EquippedOffHandId = id; break;
-            case EquipmentSlots.Body: EquippedArmorId = id; break;
-            case EquipmentSlots.Head: EquippedHeadId = id; break;
-        }
-    }
-    private bool TwoHanded(string? id) => id is not null && items.TryGetValue(id, out var item) && item.TwoHanded == true;
-    /// <summary>Everything the hero wears, slot by slot.</summary>
-    public IEnumerable<string> WornItems => new[] { EquippedWeaponId, EquippedOffHandId, EquippedArmorId, EquippedHeadId }.OfType<string>();
 
     // ---------- Input ----------
     public void Input(PlayerInput input)
@@ -301,11 +273,13 @@ public sealed partial class GameWorld
                 CombatMode = !CombatMode;
                 if (!CombatMode && player.Order == "attack") player.Order = "none";
                 Event("info", CombatMode ? "Оружие наготове." : "Оружие убрано."); break;
-            case "equip" when input.ItemId is { } equip: Equip(equip); break;
+            case "equip" when input.ItemId is { } equip: Equip(equip, input.StackIndex); break;
             case "unequip" when input.ItemId is { } unequip: Unequip(unequip); break;
             case "spendPoints" when input.Points is { } points: SpendPoints(points); break;
-            case "use" when input.ItemId is { } use: Use(use); break;
-            case "dropItem" when input.ItemId is { } drop: DropItem(drop); break;
+            case "use" when input.ItemId is { } use: Use(use, input.StackIndex); break;
+            case "dropItem" when input.ItemId is { } drop: DropItem(drop, input.StackIndex, input.Quantity ?? 1); break;
+            case "takeItem" when input.TargetId is { } from && input.StackIndex is { } at: OrderPickup(from, at, input.ItemId); break;
+            case "takeAll" when input.TargetId is { } pouch: OrderPickup(pouch, null, null); break;
             case "sellItem" when input.ItemId is { } sell: SellItem(sell); break;
             case "tradeItem" when input.ItemId is { } trade: TradeItem(trade); break;
             case "buyItem" when input.ItemId is { } buy: Buy(buy); break;
@@ -355,6 +329,7 @@ public sealed partial class GameWorld
         UpdateBodies(TickSeconds);
         UpdateWeather();
         UpdateArena(TickSeconds);
+        UpdatePouches();
         UpdateZones(TickSeconds);
         UpdateP2Systems();
         UpdateP3Systems(TickSeconds);
@@ -401,6 +376,7 @@ public sealed partial class GameWorld
                 if (Distance(player.X, player.Z, tx, tz) <= reach) { player.Order = "none"; Interact(id); }
                 else if (player.Action == "idle" && !MoveToward(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
                 break;
+            case "pickup": Pickup(player, dt); break;
         }
     }
     private ArenaDefinition? arenaOf((WorldPlacement Placement, PrefabComponents Components) p) =>
@@ -628,7 +604,10 @@ public sealed partial class GameWorld
         {
             Gold += character.RewardGold;
             if (character.RewardGold > 0) Event("item", $"+{character.RewardGold} золота.");
-            foreach (var loot in character.LootItemIds) AddItem(loot);
+            foreach (var loot in character.LootItemIds.Where(items.ContainsKey).GroupBy(id => id))
+            {
+                var fallen = Make(items[loot.Key], loot.Count()); Lay(fallen, actor.X, actor.Z); Event("item", $"Выпало: {Told(fallen)}.", actor.X, actor.Z);
+            }
             QuestEvent("defeat", character.Id);
             QuestEvent("kill", character.Id);
         }
@@ -756,34 +735,6 @@ public sealed partial class GameWorld
         Player.ArenaRunId = null; arena = null;
     }
 
-    // ---------- Bag ----------
-    private void AddItem(string id)
-    {
-        if (!items.TryGetValue(id, out var item)) return;
-        if (Bag.Count >= 1000) { Event("error", "Сумка переполнена."); return; }
-        Bag.Add(id); Event("item", $"Получено: {item.Name}.");
-        Triggers("itemAcquire", id);
-        RecheckQuests();
-    }
-    private void Equip(string id)
-    {
-        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || EquipmentSlots.Of(item) is not { } slot) { Event("error", "Этот предмет нельзя надеть."); return; }
-        if (HeroRules.CannotWear(item, SpentPoints) is { } missing) { Event("error", missing); return; }
-        Bag.Remove(id);
-        if (Worn(slot) is { } old) Bag.Add(old);
-        Wear(slot, id);
-        // Two hands for a two-handed weapon; something in the left hand takes it out of the right.
-        if (slot == EquipmentSlots.MainHand && item.TwoHanded == true && EquippedOffHandId is { } left) { Bag.Add(left); EquippedOffHandId = null; Event("item", $"Снято: {items[left].Name}: оружие двуручное."); }
-        if (slot == EquipmentSlots.OffHand && TwoHanded(EquippedWeaponId)) { Bag.Add(EquippedWeaponId!); Event("item", $"Снято: {items[EquippedWeaponId!].Name}: левая рука занята."); EquippedWeaponId = null; }
-        Event("item", $"Надето: {item.Name}.");
-    }
-    private void Unequip(string id)
-    {
-        if (EquipmentSlots.All.FirstOrDefault(slot => Worn(slot) == id) is not { } slot) { Event("error", "Этот предмет не надет."); return; }
-        Wear(slot, null);
-        Bag.Add(id); Event("item", $"Снято: {items[id].Name}.");
-    }
-
     // ---------- Shop ----------
     /// <summary>What the open shop sells, in the trader's order.</summary>
     public IReadOnlyList<ItemDefinition> ShopGoods() =>
@@ -800,54 +751,15 @@ public sealed partial class GameWorld
         if (ShopNpcId is not { } npc || Find(npc) is not { Alive: true } trader) { ShopNpcId = null; Event("error", "Лавка закрыта."); return; }
         if (!characters[trader.CharacterId].ShopItemIds.Contains(id) || !items.TryGetValue(id, out var item)) { Event("error", "Такого товара здесь нет."); return; }
         if (Gold < item.Price) { Event("error", $"Не хватает золота: {item.Name} стоит {item.Price}, у вас {Gold}."); return; }
-        if (Bag.Count >= 1000) { Event("error", "Сумка переполнена."); return; }
-        Gold -= item.Price;
-        Bag.Add(id); Event("item", $"Куплено: {item.Name} за {item.Price} золота.");
-        Triggers("itemAcquire", id); RecheckQuests();
+        var bought = Make(item);
+        if (Fits(bought) == 0) { Event("error", $"Не купить «{item.Name}»: {WhyNot(bought)}."); return; }
+        Gold -= item.Price; TakeIn(bought, $"Куплено за {item.Price} золота");
     }
     /// <summary>The shop stays open while the hero stands by the trader.</summary>
     private void KeepShop()
     {
         if (ShopNpcId is not { } npc) return;
         if (Find(npc) is not { Alive: true } trader || !Player.Alive || Distance(Player, trader) > ShopReach) { ShopNpcId = null; Event("info", "Лавка закрыта: вы отошли."); }
-    }
-    private void Use(string id)
-    {
-        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item) || item.Kind is not ("consumable" or "quest")) { Event("error", "Этот предмет нельзя использовать."); return; }
-        var player = Player;
-        if (!player.Alive) return;
-        if (!string.IsNullOrEmpty(item.KnowledgeFactId)) GrantKnowledge(item.KnowledgeFactId, "message");
-        QuestEvent("useItem", id);
-        TryTriggerQuestInteraction("item_use", id);
-        if (item.Kind == "quest") { Event("item", $"Использовано: {item.Name}."); return; }
-        Bag.Remove(id);
-        var healed = Math.Min(player.MaxHp - player.Hp, item.Heal ?? 0); player.Hp += healed;
-        Event("item", $"{item.Name}: +{healed:0} здоровья.");
-    }
-    private void DropItem(string id)
-    {
-        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item)) return;
-        if (!(item.CanDrop ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя выбросить."); return; }
-        Bag.Remove(id);
-        Event("item", $"Выброшено: {item.Name}.");
-        RecheckQuests();
-    }
-    private void SellItem(string id)
-    {
-        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item)) return;
-        if (!(item.CanSell ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя продать."); return; }
-        Bag.Remove(id);
-        Gold += item.Price;
-        Event("item", $"Продано: {item.Name} (+{item.Price} золота).");
-        RecheckQuests();
-    }
-    private void TradeItem(string id)
-    {
-        if (!Bag.Contains(id) || !items.TryGetValue(id, out var item)) return;
-        if (!(item.CanTrade ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя передать."); return; }
-        Bag.Remove(id);
-        Event("item", $"Передано: {item.Name}.");
-        RecheckQuests();
     }
 
     // ---------- Geometry ----------
@@ -856,7 +768,7 @@ public sealed partial class GameWorld
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
         var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
-        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * Pace(actor) * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * Pace(actor) * (actor.Id == PlayerId && Overweight ? 1 - carry.Slow : 1) * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
@@ -1008,6 +920,7 @@ public sealed partial class GameWorld
     public GameWorldState State() => new()
     {
         PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
+        BagStacks = [.. bag], WornStacks = [.. EquipmentSlots.All.Where(worn.ContainsKey).Select(slot => worn[slot])], GroundPouches = PouchStates(), EmptiedPouchIds = [.. emptiedPouches],
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds],
@@ -1042,7 +955,7 @@ public sealed partial class GameWorld
             Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
             FacingX = Math.Clamp(a.FacingX, -1, 1), FacingZ = Math.Clamp(a.FacingZ, -1, 1), Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = Math.Min(a.ActionTime, 100000),
             ActionId = a.ActionId, AttackFacingX = Math.Clamp(a.AttackFacingX, -1, 1), AttackFacingZ = Math.Clamp(a.AttackFacingZ, -1, 1), HitIds = [.. a.HitIds],
-            Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId,
+            Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId, OrderStackIndex = a.OrderStack,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
             CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
@@ -1057,8 +970,7 @@ public sealed partial class GameWorld
         foreach (var a in state.Actors)
             if (!world.characters.ContainsKey(a.CharacterId) || a.PlacementId is { } placement && !world.placements.ContainsKey(placement) || a.Hp > a.MaxHp)
                 throw new InvalidDataException($"Сохранение не подходит к пакету: персонаж {a.Id}.");
-        foreach (var id in state.Bag.Concat(new[] { state.EquippedWeaponId, state.EquippedArmorId }.OfType<string>()))
-            if (!world.items.ContainsKey(id)) throw new InvalidDataException($"Сохранение: неизвестный предмет {id}.");
+        world.RestoreBag(state); world.RestorePouches(state);
         if (state.Arena is { } run && (!world.arenas.ContainsKey(run.ArenaId) || run.Wave >= world.arenas[run.ArenaId].Waves.Count)) throw new InvalidDataException("Сохранение: неизвестная арена.");
         world.actors.Clear();
         world.actorsById.Clear();
@@ -1069,7 +981,7 @@ public sealed partial class GameWorld
                 Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, HomeX = a.HomeX, HomeZ = a.HomeZ,
                 FacingX = a.FacingX, FacingZ = a.FacingZ, Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = a.ActionTime, ActionId = a.ActionId,
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
-                OrderTargetId = a.OrderTargetId, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
+                OrderTargetId = a.OrderTargetId, OrderStack = a.OrderStackIndex, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
                 CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
@@ -1081,8 +993,8 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
             Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true }));
-        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.SyncHero(); world.Bag.Clear(); world.Bag.AddRange(state.Bag);
-        world.EquippedWeaponId = state.EquippedWeaponId; world.EquippedArmorId = state.EquippedArmorId; world.EquippedOffHandId = state.EquippedOffHandId; world.EquippedHeadId = state.EquippedHeadId; world.ShopNpcId = state.ShopNpcId;
+        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.SyncHero();
+        world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);

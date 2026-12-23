@@ -618,6 +618,9 @@
         },
         "light": {
           "$ref": "#/$defs/LightComponent"
+        },
+        "pouch": {
+          "$ref": "#/$defs/PouchComponent"
         }
       }
     },
@@ -2177,6 +2180,31 @@
             "intelligence",
             "willpower"
           ]
+        },
+        "massGrams": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "composition": {
+          "$ref": "#/$defs/ItemComposition"
+        },
+        "rarity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "named": {
+          "type": "boolean"
+        },
+        "artifact": {
+          "type": "boolean"
+        },
+        "pictureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
         }
       }
     },
@@ -2795,6 +2823,9 @@
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
           "maxItems": 200
+        },
+        "inventory": {
+          "$ref": "#/$defs/InventorySettings"
         }
       }
     },
@@ -2934,7 +2965,8 @@
             "none",
             "move",
             "attack",
-            "interact"
+            "interact",
+            "pickup"
           ]
         },
         "orderX": {
@@ -3005,6 +3037,11 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1000000
+        },
+        "orderStackIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99999
         }
       }
     },
@@ -3308,7 +3345,7 @@
             "maxLength": 100,
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
-          "maxItems": 1000
+          "maxItems": 100000
         },
         "equippedWeaponId": {
           "type": "string",
@@ -3578,6 +3615,41 @@
         },
         "spentPoints": {
           "$ref": "#/$defs/StatPoints"
+        },
+        "bagStacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemStack"
+          },
+          "maxItems": 100000,
+          "minItems": 0
+        },
+        "wornStacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemStack"
+          },
+          "maxItems": 4,
+          "minItems": 0
+        },
+        "groundPouches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GroundPouch"
+          },
+          "maxItems": 20000,
+          "minItems": 0
+        },
+        "emptiedPouchIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 20000,
+          "minItems": 0
         }
       }
     },
@@ -3627,7 +3699,9 @@
             "release",
             "guard",
             "unguard",
-            "spendPoints"
+            "spendPoints",
+            "takeItem",
+            "takeAll"
           ]
         },
         "x": {
@@ -3718,6 +3792,16 @@
         },
         "points": {
           "$ref": "#/$defs/StatPoints"
+        },
+        "stackIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
         }
       }
     },
@@ -7904,6 +7988,242 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1000
+        }
+      }
+    },
+    "ItemPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "materialId",
+        "quantity"
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "materialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      }
+    },
+    "ItemComposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parts"
+      ],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemPart"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      }
+    },
+    "ItemStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemId",
+        "quantity",
+        "massGrams",
+        "parts"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "massGrams": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemPart"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "GroundPouch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "z",
+        "ageTicks",
+        "farTicks",
+        "stacks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "ageTicks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "farTicks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "stacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemStack"
+          },
+          "maxItems": 100000,
+          "minItems": 1
+        },
+        "placed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PouchItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemId",
+        "quantity"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      }
+    },
+    "PouchComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PouchItem"
+          },
+          "maxItems": 200,
+          "minItems": 0
+        }
+      }
+    },
+    "InventorySettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "baseCarryKg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "overweightSlowPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 95
+        },
+        "hardLimitPercent": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "materialStack": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "consumableStack": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "mergeMetres": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lifeSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "farMetres": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "farSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "keepRarity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
         }
       }
     }

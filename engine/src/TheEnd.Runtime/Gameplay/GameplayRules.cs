@@ -29,6 +29,12 @@ public static class GameplayRules
         foreach (var item in p.Items)
         {
             if (item.Kind == "weapon" && item.Attack is null) Error($"items[{item.Id}].attack", $"Оружию «{item.Name}» нужны параметры удара.");
+            if (InventoryRules.LacksRecipe(item)) Error($"items[{item.Id}].composition", $"У «{item.Name}» нет рецепта: укажите, из чего вещь сделана, или отметьте её артефактом.", "item.recipe.missing");
+            foreach (var part in item.Composition?.Parts ?? [])
+            {
+                ItemRef($"items[{item.Id}].composition", part.MaterialId, "material");
+                if (items.TryGetValue(part.MaterialId, out var material) && material.MassGrams is null) Warn($"items[{part.MaterialId}].massGrams", $"У материала «{material.Name}» не указан вес.");
+            }
             if (item.Kind == "consumable" && (item.Heal ?? 0) <= 0) Warn($"items[{item.Id}].heal", $"«{item.Name}» ничего не восстанавливает.");
             if (!string.IsNullOrEmpty(item.LinkedQuestId) && !questIds.Contains(item.LinkedQuestId))
                 Error($"items[{item.Id}].linkedQuestId", $"Квестовый предмет «{item.Name}» ссылается на неизвестный квест «{item.LinkedQuestId}».");
@@ -701,6 +707,9 @@ public static class GameplayRules
                 if (p.Quests.All(x => x.Id != quest)) Error(at, $"Зона «{z.Name}»: неизвестный квест «{quest}».");
             if (z.RequiredItemId is { Length: > 0 } item && !items.ContainsKey(item)) Error(at, $"Зона «{z.Name}»: неизвестный предмет.");
         }
+        foreach (var placement in p.Placements)
+            foreach (var thing in placement.Overrides?.Pouch?.Items ?? []) ItemRef($"placements[{placement.Id}].overrides.pouch", thing.ItemId);
+        foreach (var empty in p.Placements.Where(x => x.Overrides?.Pouch is { Items.Count: 0 })) Warn($"placements[{empty.Id}].overrides.pouch", $"Мешочек «{empty.Name ?? empty.Id}» пуст: в игре его не будет.");
         if (p.Gameplay is { } g)
         {
             if (!characters.TryGetValue(g.PlayerCharacterId, out var hero)) Error("gameplay.playerCharacterId", "Персонаж игрока не выбран или удалён.");
@@ -716,7 +725,7 @@ public static class GameplayRules
     {
         var result = new List<string>();
         foreach (var i in p.Items)
-            if (i.LinkedQuestId == id) result.Add("предмет " + i.Name);
+            if (i.LinkedQuestId == id || i.Composition is { } made && made.Parts.Any(part => part.MaterialId == id)) result.Add("предмет " + i.Name);
         foreach (var c in p.Characters)
             if (c.WeaponItemId == id || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id) || c.ArchetypeId == id || c.SettlementId == id || c.DialogueIds.Contains(id)) result.Add("персонаж " + c.Name);
         foreach (var dlg in p.Dialogues)
@@ -742,6 +751,8 @@ public static class GameplayRules
         foreach (var placement in p.Placements)
             if ((placement.Overrides?.Links?.DefinitionId ?? p.Prefabs.SingleOrDefault(x => x.Id == placement.PrefabId)?.Components.Links?.DefinitionId) == id)
                 result.Add("объект на карте " + (placement.Name ?? placement.Id));
+            else if (placement.Overrides?.Pouch is { } pouch && pouch.Items.Any(thing => thing.ItemId == id))
+                result.Add("мешочек на карте " + (placement.Name ?? placement.Id));
         return result;
     }
 }

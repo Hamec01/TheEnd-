@@ -376,11 +376,40 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
             Id = "object-" + Guid.NewGuid().ToString("N"), AssetId = stamp.Item.AssetId, PrefabId = stamp.Item.PrefabId.Length > 0 ? stamp.Item.PrefabId : null, SpaceId = p.Spaces[0].Id,
             X = stamp.X, Z = stamp.Z, Width = stamp.Item.Width * stamp.Scale, Height = stamp.Item.Height * stamp.Scale, Rotation = Math.Round(stamp.Rotation, 2),
             Kind = stamp.Item.Kind, Name = stamp.Item.Name, Layer = stamp.Item.Layer, Visible = true, Locked = false, FlipX = stamp.FlipX ? true : null,
-            Overrides = stamp.Item.DefinitionId is { } definition ? new PlacementOverrides { Links = new() { DefinitionId = definition } } : null
+            Overrides = stamp.Item.DefinitionId is { } definition ? new PlacementOverrides { Links = new() { DefinitionId = definition } } : stamp.Item.Pouch is { } inside ? new PlacementOverrides { Pouch = inside } : null
         } })).ToList();
         Apply(operations, composites.Count == 1 && stamps.Count == 0 ? "Экземпляр поставлен." : stamps.Count + composites.Count == 1 ? $"Поставлено: {stamps[0].Item.Name}." : $"Нарисовано объектов: {stamps.Count + composites.Count} (одно «Отменить»).");
     }
 
+    /// <summary>Brush that puts pouches with this thing in them on the map; what is inside is changed in the inspector.</summary>
+    public async Task StartPlacingPouch(ItemDefinition item)
+    {
+        if (Project is null) return;
+        try
+        {
+            if (await LibraryBrushItem(Library.Find(ComposerPackLibrary.PouchEntry).Entry) is not { } brush) return;
+            SetBrush([brush with { Name = "Мешочек: " + (item.Name.Length > 100 ? item.Name[..100] : item.Name), Pouch = new() { Items = [new() { ItemId = item.Id, Quantity = 1 }] } }]);
+            Say($"Клик по карте кладёт мешочек с «{item.Name}». Что внутри — меняется в инспекторе. ПКМ — закончить.");
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or KeyNotFoundException) { Say(e.Message); }
+    }
+    /// <summary>
+    /// A world made before recipes gets those of the materials page, with the materials for them, as one command: without a recipe a thing does
+    /// not enter the game. The author's own things are left for the author.
+    /// </summary>
+    public void CompleteRecipes()
+    {
+        if (Project is not { } p || ItemCatalogue.Complete(p) is not { Count: > 0 } add) return;
+        Apply([.. add.Select(item => Op("item.upsert") with { Item = item })], $"Добавлены рецепты вещей ({add.Count(i => i.Kind != "material")}) и материалы ({add.Count(i => i.Kind == "material")}). Ctrl+Z отменит.");
+    }
+    /// <summary>Every material of the page the project does not have, and the missing recipes.</summary>
+    public void AddMaterials()
+    {
+        if (Project is not { } p) return;
+        var add = ItemCatalogue.MissingMaterials(p).Concat(ItemCatalogue.Complete(p)).DistinctBy(i => i.Id).ToList();
+        if (add.Count == 0) { Say("Все материалы и рецепты уже в проекте."); return; }
+        Apply([.. add.Select(item => Op("item.upsert") with { Item = item })], $"Добавлено: материалов {add.Count(i => i.Kind == "material")}, рецептов {add.Count(i => i.Kind != "material")}.");
+    }
     /// <summary>Brush that stands a character on the map: a click places it, more clicks place copies of the same definition.</summary>
     public void StartPlacing(CharacterDefinition character, bool spawnPoint)
     {

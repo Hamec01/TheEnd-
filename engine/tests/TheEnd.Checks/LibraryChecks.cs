@@ -69,7 +69,7 @@ static class LibraryChecks
     public static void Run(Action<bool, string> check)
     {
         var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
-        check(missing.Entries.Count(e => e.Pack == "nature-brush-v2") == 72 && missing.Entries.Count(e => e.Pack == "matter-fire-v1") == 55 && missing.Entries.Count(e => e.Pack == MountainKit.Pack) == 32 && missing.Entries.Count == 159 &&
+        check(missing.Entries.Count(e => e.Pack == "nature-brush-v2") == 72 && missing.Entries.Count(e => e.Pack == "matter-fire-v1") == 55 && missing.Entries.Count(e => e.Pack == MountainKit.Pack) == 32 && missing.Entries.Count(e => e.Pack == "inventory-v1") == 3 && missing.Entries.Count(e => e.Pack != "materials-page") == 162 &&
             missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "the shipped brush and matter packs are indexed without external Composer packs");
         Exports(check);
         var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());

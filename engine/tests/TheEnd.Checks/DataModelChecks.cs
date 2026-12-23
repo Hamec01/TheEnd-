@@ -41,8 +41,8 @@ static class DataModelChecks
             Overrides = definition is null ? null : new() { Links = new() { DefinitionId = definition } }
         };
         check(Edit(
-            Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Price = 10, Attack = Blow } },
-            Op("item.upsert") with { Item = new() { Id = "potion", Name = "Зелье", Kind = "consumable", Price = 5, Heal = 40 } },
+            Op("item.upsert") with { Item = Made.Iron }, Op("item.upsert") with { Item = new() { Id = "sword", Name = "Меч", Kind = "weapon", Composition = Made.OfIron, Price = 10, Attack = Blow } },
+            Op("item.upsert") with { Item = new() { Id = "potion", Name = "Зелье", Kind = "consumable", Composition = Made.OfIron, Price = 5, Heal = 40 } },
             Op("skill.upsert") with { Skill = new() { Id = "bolt", Name = "Стрела", Shape = "projectile", Damage = 30, Range = 12, Radius = .35, Speed = 18, WindupMs = 100, DelayMs = 0, CooldownMs = 4000 } },
             Op("character.upsert") with { Character = new() { Id = "hero", Name = "Герой «Ё»", Role = "player", MaxHp = 100, Armor = 0, MoveSpeed = 5, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = Blow, SkillIds = ["bolt"] } },
             Op("character.upsert") with { Character = new() { Id = "master", Name = "Мастер", Role = "neutral", MaxHp = 50, Armor = 0, MoveSpeed = 2, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = Blow, Dialogue = "Привет." } },
@@ -56,7 +56,7 @@ static class DataModelChecks
         // Round trips: every value survives write -> read -> write, including non-ASCII text.
         var current = repository.Open(project.Id).Project;
         var projectJson = ContractJson.Write(current);
-        check(current.Items.Count == 2 && current.Skills.Count == 1 && current.Zones.Count == 1 && current.Quests[0].Steps.Count == 1 && current.Placements.Count == 2
+        check(current.Items.Count == 3 && current.Skills.Count == 1 && current.Zones.Count == 1 && current.Quests[0].Steps.Count == 1 && current.Placements.Count == 2
             && ContractJson.Write(ContractJson.Read<ProjectDocument>(projectJson)) == projectJson, "data model: full project round trip is exact");
         var sessions = new PackageSessions(repository);
         var first = sessions.Publish(project.Id, current.Revision);
@@ -99,7 +99,7 @@ static class DataModelChecks
         }
         static string Set(string json, Action<JsonNode> change) { var node = JsonNode.Parse(json)!; change(node); return node.ToJsonString(); }
         void OpenFresh() => new ProjectRepository(root).Open(project.Id);
-        Refused(projectFile, json => Set(json, n => n["project"]!["items"]![1]!["id"] = "sword"), OpenFresh, "data model: repeated definition ID on disk");
+        Refused(projectFile, json => Set(json, n => n["project"]!["items"]![2]!["id"] = "sword"), OpenFresh, "data model: repeated definition ID on disk");
         Refused(projectFile, json => Set(json, n => n["project"]!["schemaVersion"] = 2), OpenFresh, "data model: unknown project schema version");
         Refused(projectFile, json => Set(json, n => n["formatVersion"] = 3), OpenFresh, "data model: unknown storage format version");
         Refused(projectFile, json => json[..(json.Length / 2)], OpenFresh, "data model: truncated project file");
@@ -122,7 +122,7 @@ static class DataModelChecks
         check(Authored() == authored, "data model: reimport does not touch items, skills, characters, quests or zones");
 
         // Rebase: a save continues on a new publication without touching the save file.
-        check(Edit(Op("item.upsert") with { Item = new() { Id = "potion", Name = "Большое зелье", Kind = "consumable", Price = 9, Heal = 60 } },
+        check(Edit(Op("item.upsert") with { Item = new() { Id = "potion", Name = "Большое зелье", Kind = "consumable", Composition = Made.OfIron, Price = 9, Heal = 60 } },
                    Op("item.upsert") with { Item = new() { Id = "gem", Name = "Камень", Kind = "material", Price = 1 } }).Result.Accepted, "data model: content edited after the save");
         var second = sessions.Publish(project.Id, repository.Open(project.Id).Project.Revision);
         var fileBefore = File.ReadAllBytes(saveFile);
