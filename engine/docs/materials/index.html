@@ -114,7 +114,7 @@ function open_(id){
 }
 
 let tab='basic',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',group:''};
-const TABS={basic:'Меч и топор',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Спрайты'};
+const TABS={basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Спрайты'};
 
 function select(key,label,opts,cur){return `<select data-f="${key}" aria-label="${label}"><option value="">${label}: все</option>${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`}
 const groupOpts=Object.entries(GROUP),biomes=[...new Set(C.materials.map(m=>m.biome))];
@@ -133,10 +133,26 @@ function matTable(){
 }
 
 const pic=(n,w=40)=>{const h=artImg(n);return h?h.replace('class="art"',`class="art" style="width:${w}px;height:${w}px;object-fit:contain"`):`<span class="mute" style="font-size:11px">нет картинки</span>`};
-function chain(id,n,depth){const m=by[id];return `<li>${link(m)} ×${n}${m.group==='metal'?` <span class="mute">(на плавку: руда ×${2*n}, уголь ×${n})</span>`:''}${m.recipe?`<ul>${m.recipe.map(([p,k])=>p[0]==='@'?`<li>${esc(CLS[p]||p)} ×${k}</li>`:(depth<3?chain(p,k,depth+1):`<li>${link(by[p])} ×${k}</li>`)).join('')}<li class="mute">из этого выходит ${m.out}</li></ul>`:''}</li>`}
+function chain(id,n){const m=by[id];if(!m.recipe)return `<li>${link(m)} ×${n}${m.group==='metal'?` <span class="mute">(на плавку: руда ×${2*n}, уголь ×${n})</span>`:''}</li>`;
+  const k=Math.ceil(n/m.out);
+  return `<li>${link(m)} ×${n} <span class="mute">(партий ${k}, выходит ${k*m.out})</span><ul>${m.recipe.map(([p,q])=>p[0]==='@'?`<li>${esc(CLS[p]||p)} ×${q*k}</li>`:chainPart(p,q*k,id)).join('')}</ul></li>`}
+const chainPart=(p,n,parent)=>parent==='leather'&&p==='oak'?`<li>кора ${link(by[p])} ×${n}</li>`:chain(p,n);
+function raw(id,n,out){const m=by[id];
+  const add=(key,q)=>out[key]=(out[key]||0)+q;
+  if(m.recipe){const k=Math.ceil(n/m.out);m.recipe.forEach(([p,q])=>{if(p[0]==='@')add(CLS[p]||p,q*k);else if(id==='leather'&&p==='oak')add('дубовая кора',q*k);else raw(p,q*k,out)})}
+  else if(m.group==='metal'){add('руда: '+m.name,2*n);add(by.coal.name,n)}
+  else add(m.name,n)}
+function totals(b){const out={},logs={};
+  b.parts.forEach(p=>{if(p.via)logs[p.m]=(logs[p.m]||0)+p.n;else raw(p.m,p.n,out)});
+  for(const [id,n] of Object.entries(logs))out['бревно: '+by[id].name]=Math.ceil(n/2);
+  return Object.entries(out).map(([k,v])=>`${esc(k)} ×${v}`).join(', ')}
+function needs(b){const set=new Set();
+  const walk=id=>{const m=by[id];if(m.group==='metal'||m.group==='alloy')set.add('горн').add('наковальня').add('молот');if(id==='leather')set.add('чан для дубления');if(id==='cloth')set.add('ткацкий станок');if(m.recipe)m.recipe.forEach(([p])=>p[0]==='@'||walk(p))};
+  b.parts.forEach(p=>{if(p.via)set.add('верстак');walk(p.m)});return [...set].join(', ')||'верстак'}
+const KIND=b=>b.id.startsWith('w_')?'Оружие':b.id.startsWith('s_')?'Щиты':'Броня';
 const VIEW={
-  basic:()=>`<p>Обычный меч и обычный топор, которые уже есть в игре. Урон и цена взяты из игры и не менялись. Состав и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p>`+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
-    return `<h2>${esc(b.name)}</h2><div class="row">${pic(b.art,128)}<p>Урон ${b.damage} · цена ${b.price} · вес ${kg.toFixed(2)} кг<br><span class="mute"><code>${b.id}</code></span></p></div><div class="scroll"><table><thead><tr><th></th><th>Часть</th><th>Из чего</th><th class="n">Шт. и вес</th></tr></thead><tbody>${b.parts.map(p=>`<tr class="click" data-id="${p.m}"><td>${pic(p.icon)}</td><td>${esc(p.part)}</td><td><a class="l">${esc(p.what)}</a></td><td class="n">×${p.n}<br><span class="mute">${p.kg} кг</span></td></tr>`).join('')}</tbody></table></div><h3>Вся цепочка от добычи</h3><ul>${b.parts.map(p=>chain(p.m,p.n,0)).join('')}</ul>`}).join(''),
+  basic:()=>`<p><b>Правило: у каждой вещи есть рецепт. Без рецепта вещь в игру не попадает. Исключение — артефакты.</b></p><p class="mute">Здесь все ${C.basic.length} вещей, которые сейчас есть в игре. Урон, защита и цена взяты из игры и не менялись. Составы и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p><p class="mute">«Добыть» считается целыми партиями: из одной плавки бронзы выходит больше накладок, чем нужно на вещь, остаток остаётся кузнецу.</p>`+['Оружие','Щиты','Броня'].map(g=>`<div class="row"><span class="mute">${g}:</span>${C.basic.filter(b=>KIND(b)===g).map(b=>`<button data-jump="r-${b.id}">${esc(b.name)}</button>`).join('')}</div>`).join('')+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
+    return `<h2 id="r-${b.id}">${esc(b.name)}</h2><div class="row">${pic(b.art,112)}<p>${b.damage!==undefined?'Урон '+b.damage:'Защита '+b.armor} · цена ${b.price} · вес ${kg.toFixed(2)} кг<br><span class="mute"><code>${b.id}</code></span></p></div><div class="scroll"><table><thead><tr><th></th><th>Часть</th><th>Из чего</th><th class="n">Шт. и вес</th></tr></thead><tbody>${b.parts.map(p=>`<tr class="click" data-id="${p.m}"><td>${pic(p.icon)}</td><td>${esc(p.part)}</td><td><a class="l">${esc(p.what)}</a></td><td class="n">×${p.n}<br><span class="mute">${p.kg} кг</span></td></tr>`).join('')}</tbody></table></div><p><b>Добыть:</b> ${totals(b)}</p><p><b>Нужно:</b> ${needs(b)}</p><details><summary>Вся цепочка от добычи</summary><ul>${b.parts.map(p=>p.via?`<li>${esc(p.what)} ×${p.n}<ul><li>бревно: ${link(by[p.m])} ×${Math.ceil(p.n/2)} <span class="mute">(из бревна выходит 2)</span></li></ul></li>`:chain(p.m,p.n)).join('')}</ul></details>`}).join(''),
   mat:()=>`<div class="row"><input type="search" id="q" placeholder="Поиск: название, место, свойство" value="${esc(f.q)}">${select('group','Группа',groupOpts,f.group)}${select('biome','Местность',biomes.map(b=>[b,b]),f.biome)}${select('rar','Редкость',[1,2,3,4,5,6].map(r=>[r,ROM[r]]),f.rar)}${select('src','Источник',Object.entries(SRC),f.src)}</div><p class="mute">Свойства по шкале 0–5: Тв твёрдость, Пр прочность, Гб гибкость, Жр жар, Хл холод, Мг магия, Дх дух. Вес предмета считается по плотности. Все числа — предложения.</p><div id="rows">${matTable()}</div>`,
   make:()=>{const cats=[...new Set(C.items.map(i=>i.cat))];
     const card=(o,sub)=>`<div class="card"><h4>${link(o)}</h4><p class="mute">${esc(sub)}</p><p>${o.parts.map(part).join(', ')}</p></div>`;
@@ -157,6 +173,7 @@ function render(){
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);btn.textContent='Скопировано'}catch(e){btn.insertAdjacentHTML('afterend',`<pre>${esc(text)}</pre>`)}}
 document.addEventListener('click',e=>{
   const t=e.target,el=s=>t.closest(s);
+  if(el('[data-jump]')){document.getElementById(el('[data-jump]').dataset.jump).scrollIntoView();return}
   if(el('[data-close]')||t.id==='dlg'){$('#dlg').classList.remove('on');return}
   if(el('[data-tab]')){tab=el('[data-tab]').dataset.tab;render();return}
   if(el('[data-copy]')){const b=el('[data-copy]');copy(prompt(sprites.find(s=>s.name===b.dataset.copy)),b);return}

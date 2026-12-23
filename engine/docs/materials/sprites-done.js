@@ -1,5 +1,10 @@
 // Нарисованные спрайты: "имя": "путь к PNG от корня репозитория". Нарисовал — добавь строку, это и есть галочка.
 window.SPRITES_DONE = {
+"b_leather": "engine/docs/materials/art/b_leather.png",
+"b_mail": "engine/docs/materials/art/b_mail.png",
+"b_quilted": "engine/docs/materials/art/b_quilted.png",
+"h_leather": "engine/docs/materials/art/h_leather.png",
+"h_steel": "engine/docs/materials/art/h_steel.png",
 "icon_ash_crystal": "Resurse/assets/upload/images/materials/ember_crystal/ember_crystal-ember_crystal-icon.png",
 "icon_basalt": "Resurse/assets/upload/images/materials/black_basalt/black_basalt-black_basalt-icon.png",
 "icon_billet": "Resurse/assets/upload/images/materials/wooden_shaft/wooden_shaft-wooden_shaft-icon.png",
@@ -57,7 +62,11 @@ window.SPRITES_DONE = {
 "ingot_vintarion": "engine/assets/matter-fire-v1/ingot_vintarion.png",
 "ingot_zeptirit": "engine/assets/matter-fire-v1/ingot_zeptirit.png",
 "item_axe": "engine/docs/materials/art/item_axe.png",
+"item_greatsword": "engine/docs/materials/art/w_greatsword.png",
+"item_mace": "engine/docs/materials/art/w_mace.png",
+"item_spear": "engine/docs/materials/art/w_spear.png",
 "item_sword": "engine/docs/materials/art/item_sword.png",
+"item_wood_shield": "engine/docs/materials/art/s_round.png",
 "log_elven_song": "Resurse/assets/upload/images/materials/elven_song_branch/elven_song_branch-elven_song_branch-icon.png",
 "log_feralas_dance": "Resurse/assets/upload/images/materials/feralas_dance_blackwood/feralas_dance_blackwood-feralas_dance_blackwood-icon.png",
 "log_flame_vortex": "Resurse/assets/upload/images/materials/flame_whirl_log/flame_whirl_log-flame_whirl_log-icon.png",
@@ -85,6 +94,7 @@ window.SPRITES_DONE = {
 "ore_verdantin": "engine/assets/matter-fire-v1/ore_verdantin.png",
 "ore_vintarion": "engine/assets/matter-fire-v1/ore_vintarion.png",
 "ore_zeptirit": "engine/assets/matter-fire-v1/ore_zeptirit.png",
+"s_round": "engine/docs/materials/art/s_round.png",
 "tree_aspen": "engine/assets/nature-expansion-v1/aspen.png",
 "tree_beech": "engine/assets/nature-brush-v2/beech_twins.png",
 "tree_birch": "engine/assets/nature-brush-v2/birch_forked.png",
@@ -105,5 +115,16 @@ window.SPRITES_DONE = {
 "vein_solarit": "engine/assets/matter-fire-v1/vein_solarit.png",
 "vein_verdantin": "engine/assets/matter-fire-v1/vein_verdantin.png",
 "vein_vintarion": "engine/assets/matter-fire-v1/vein_vintarion.png",
-"vein_zeptirit": "engine/assets/matter-fire-v1/vein_zeptirit.png"
+"vein_zeptirit": "engine/assets/matter-fire-v1/vein_zeptirit.png",
+"w_axe": "engine/docs/materials/art/w_axe.png",
+"w_danish_axe": "engine/docs/materials/art/w_danish_axe.png",
+"w_greatsword": "engine/docs/materials/art/w_greatsword.png",
+"w_halberd": "engine/docs/materials/art/w_halberd.png",
+"w_longsword": "engine/docs/materials/art/w_longsword.png",
+"w_mace": "engine/docs/materials/art/w_mace.png",
+"w_sabre": "engine/docs/materials/art/w_sabre.png",
+"w_shortsword": "engine/docs/materials/art/w_shortsword.png",
+"w_spear": "engine/docs/materials/art/w_spear.png",
+"w_sword": "engine/docs/materials/art/w_sword.png",
+"w_training_sword": "engine/docs/materials/art/w_training_sword.png"
 };
