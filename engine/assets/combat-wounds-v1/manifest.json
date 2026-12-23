@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "combat-wounds-v1",
+  "name": "THE END · Следы боя",
+  "pixelsPerMetre": 192,
+  "layout": "horizontal",
+  "cellPadding": 4,
+  "assets": [
+    {
+      "id": "wound_blood",
+      "file": "wound_blood.png",
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        48,
+        48
+      ],
+      "playback": "variants",
+      "sha256": "fc5d5bc419d2ae4a47a59cd22cbe71e6d44320bbe0f8b52577bf5511abba9907"
+    },
+    {
+      "id": "wound_pierce",
+      "file": "wound_pierce.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        32,
+        32
+      ],
+      "playback": "variants",
+      "sha256": "1d3296adcdd44989c56ced1b4798edfee3d47039bda16c206573497dc747053b"
+    },
+    {
+      "id": "wound_cut",
+      "file": "wound_cut.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        32,
+        32
+      ],
+      "playback": "variants",
+      "sha256": "f37fade20141abb3caaeef179607c9cad7384240612618c4b8c6b2f59711d60e"
+    },
+    {
+      "id": "wound_scrape",
+      "file": "wound_scrape.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "frames": 6,
+      "fps": 0,
+      "pivot": [
+        32,
+        32
+      ],
+      "playback": "variants",
+      "sha256": "968f6b895700ced7104a617133d2e6ea95af6d4c8df51433cc97277b6d9b458b"
+    }
+  ]
+}

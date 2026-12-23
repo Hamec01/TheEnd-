@@ -146,7 +146,7 @@ public sealed partial class NativeViewport
             batch!.Draw(texture, position + Turn(new XPoint((float)sprite.X, (float)sprite.Y) * unit, lean), new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation + lean,
                 XPoint.Zero, new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * unit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             if (!marked) continue;
-            if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint);
+            if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint, quads.Any(q => q.Module == ChibiRig.UnderHead));
             else if (IsChest(quad)) DrawWounds(actor.Id, quad, false, left, position, lean, tint);
         }
         if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded, blow, actor, position, tint, hands, lean);

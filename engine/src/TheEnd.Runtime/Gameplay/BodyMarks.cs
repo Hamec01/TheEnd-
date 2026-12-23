@@ -16,8 +16,10 @@ public sealed class BodyMarks
     /// <summary>Arrows stay this long after the last blow the body took: the whole fight, and a little after it. The last second they fade.</summary>
     public const double ArrowSeconds = 25, ArrowFade = 1;
     public const int MaxArrows = 6, MaxOnClothes = 5, MaxOnFace = 3;
-    /// <summary>Places on the face free of eyes, nose guard and brim whatever is worn: the cheeks and the chin.</summary>
-    private static readonly (double U, double V)[] FaceSpots = [(.475, .69), (.635, .685), (.56, .74)];
+    /// <summary>Places on the face free of eyes and brim: the cheeks and the chin.</summary>
+    private static readonly (double U, double V)[] FaceSpots = [(.475, .69), (.615, .685), (.56, .74)];
+    /// <summary>Under a helmet the far cheek is behind its nose guard: that mark is seen lower, beside the chin.</summary>
+    public static (double U, double V) UnderHelmet(Wound wound) => wound.V > .715 ? (wound.U - .055, wound.V + .005) : wound.U > .57 ? (.6, .75) : (wound.U, wound.V);
     /// <summary>The breadth of a chest picture, metres: turns the place of a blow into a share of it.</summary>
     private const double ChestWide = 1.3;
 

@@ -20,17 +20,22 @@ public sealed partial class NativeViewport
     }
 
     /// <summary>Marks of one part, drawn right after it: what lies over the part lies over its blood too.</summary>
-    private void DrawWounds(string actorId, in RigQuad quad, bool face, bool left, XPoint feet, float lean, XColor tint)
+    private void DrawWounds(string actorId, in RigQuad quad, bool face, bool left, XPoint feet, float lean, XColor tint, bool helmet = false)
     {
         var (sideX, sideY) = ChibiRig.WayOn(quad, 1, 0, left); var turned = MathF.Atan2((float)sideY, (float)sideX) + lean; if (left) turned += MathF.PI;
         // A face takes up a quarter of its cell; a child's is smaller than a grown man's, and so are its scratches.
         var size = (float)quad.Width * RigUnit * (face ? .085f : .2f);
         foreach (var wound in feel.Body.Wounds(actorId, face))
         {
-            var at = OnQuad(quad, wound.U, wound.V, left, feet, lean); var angle = turned + (float)wound.Turn * (left ? -1 : 1);
+            var (u, v) = helmet ? BodyMarks.UnderHelmet(wound) : (wound.U, wound.V); var at = OnQuad(quad, u, v, left, feet, lean); var angle = turned + (float)wound.Turn * (left ? -1 : 1);
             if (fxSheets?.GetValueOrDefault("wound_" + wound.Kind) is { } sheet)
             {
-                batch!.Draw(sheet.Texture, at, new XRectangle(wound.Look % sheet.Frames * sheet.Width, 0, sheet.Width, sheet.Height), tint, angle, sheet.Pivot, sheet.Metres * size / (face ? .238f : .26f), left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+                // Seen from the height of the game a scratch as thin as it is drawn would be lost: larger than life, and laid twice, a hair apart.
+                var scale = sheet.Metres * size / (face ? .238f : .26f) * (wound.Kind switch { "blood" => 1.25f, "pierce" => 1.45f, _ => 1.3f });
+                // Blood runs down: a drawn mark is only a little askew.
+                var askew = turned + (angle - turned) * .4f; var cell = new XRectangle(wound.Look % sheet.Frames * sheet.Width, 0, sheet.Width, sheet.Height);
+                for (var pass = 0; pass < (face ? 2 : 1); pass++)
+                    batch!.Draw(sheet.Texture, at + new XPoint(0, pass * size * .05f), cell, tint, askew, sheet.Pivot, scale, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
                 continue;
             }
             var along = new XPoint(MathF.Cos(angle), MathF.Sin(angle)); var across = new XPoint(-along.Y, along.X);
