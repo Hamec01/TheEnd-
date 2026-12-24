@@ -1,0 +1,3438 @@
+{
+  "schemaVersion": 1,
+  "id": "chibi-wolves-v1",
+  "name": "THE END · Волки чиби",
+  "status": "native-composer-review",
+  "mode": "built-in image_gen",
+  "colors": [
+    "grey",
+    "black",
+    "white"
+  ],
+  "actions": [
+    "run",
+    "sleep",
+    "attack",
+    "guard",
+    "howl",
+    "death"
+  ],
+  "directions": [
+    "right",
+    "left"
+  ],
+  "leftMethod": "mirror each complete frame once; preserve time order",
+  "frameSize": [
+    512,
+    384
+  ],
+  "pivot": [
+    256,
+    336
+  ],
+  "pixelsPerMetre": 192,
+  "animations": [
+    {
+      "id": "wolf_grey_run",
+      "color": "grey",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_grey_run-right.png",
+        "left": "wolf_grey_run-left.png"
+      },
+      "sha256": {
+        "right": "dd080d4b2e396e7e44366b210b4f1dd9bbc1c98c81b1889047d1dfa1baef8014",
+        "left": "8aa40b2b6000505787b2e7132b47438e3dfc86353898254b9037cf723a89d938"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            79,
+            143,
+            308,
+            187
+          ],
+          "scale": 0.92,
+          "offset": [
+            124,
+            164
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            533,
+            146,
+            290,
+            184
+          ],
+          "scale": 0.92,
+          "offset": [
+            134,
+            167
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            959,
+            143,
+            289,
+            189
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            162
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1405,
+            134,
+            291,
+            177
+          ],
+          "scale": 0.92,
+          "offset": [
+            121,
+            159
+          ],
+          "airbornePixels": 14
+        },
+        {
+          "sourceRect": [
+            81,
+            578,
+            299,
+            177
+          ],
+          "scale": 0.92,
+          "offset": [
+            126,
+            165
+          ],
+          "airbornePixels": 8
+        },
+        {
+          "sourceRect": [
+            514,
+            583,
+            309,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            117,
+            170
+          ],
+          "airbornePixels": 18
+        },
+        {
+          "sourceRect": [
+            952,
+            589,
+            297,
+            185
+          ],
+          "scale": 0.92,
+          "offset": [
+            112,
+            166
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1397,
+            591,
+            303,
+            181
+          ],
+          "scale": 0.92,
+          "offset": [
+            113,
+            163
+          ],
+          "airbornePixels": 6
+        }
+      ]
+    },
+    {
+      "id": "wolf_grey_sleep",
+      "color": "grey",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_grey_sleep-right.png",
+        "left": "wolf_grey_sleep-left.png"
+      },
+      "sha256": {
+        "right": "83d51deb9cd91a549314a0a663ff6fa0232341dcab481cf2333a01bf6b79a3fe",
+        "left": "7d5b5bba48b9a631490df32311268321d95fe7dbc0f5f2c93a85a6edd86d11df"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            55,
+            166,
+            351,
+            163
+          ],
+          "scale": 0.92,
+          "offset": [
+            102,
+            186
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            499,
+            166,
+            351,
+            163
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            186
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            943,
+            161,
+            350,
+            167
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            182
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1388,
+            160,
+            348,
+            168
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            181
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            56,
+            609,
+            350,
+            164
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            185
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            499,
+            610,
+            351,
+            163
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            186
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            943,
+            611,
+            350,
+            162
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            187
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1387,
+            610,
+            350,
+            163
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            186
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_grey_attack",
+      "color": "grey",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_grey_attack-right.png",
+        "left": "wolf_grey_attack-left.png"
+      },
+      "sha256": {
+        "right": "decbd509210392be28d8ebf9f2e98411a65d9575ed42cbd206b43adbcc6a6757",
+        "left": "676508b1ba50f0666b261a215fcbd5ab593da265ddf8e14426178f6978741766"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            73,
+            134,
+            321,
+            207
+          ],
+          "scale": 0.92,
+          "offset": [
+            119,
+            146
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            500,
+            157,
+            337,
+            184
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            167
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            932,
+            134,
+            358,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            94,
+            147
+          ],
+          "airbornePixels": 7
+        },
+        {
+          "sourceRect": [
+            1375,
+            110,
+            346,
+            196
+          ],
+          "scale": 0.92,
+          "offset": [
+            93,
+            132
+          ],
+          "airbornePixels": 24
+        },
+        {
+          "sourceRect": [
+            45,
+            578,
+            363,
+            201
+          ],
+          "scale": 0.92,
+          "offset": [
+            93,
+            143
+          ],
+          "airbornePixels": 8
+        },
+        {
+          "sourceRect": [
+            505,
+            595,
+            347,
+            186
+          ],
+          "scale": 0.92,
+          "offset": [
+            108,
+            165
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            932,
+            577,
+            335,
+            200
+          ],
+          "scale": 0.92,
+          "offset": [
+            94,
+            152
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1403,
+            577,
+            322,
+            207
+          ],
+          "scale": 0.92,
+          "offset": [
+            119,
+            146
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_grey_guard",
+      "color": "grey",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_grey_guard-right.png",
+        "left": "wolf_grey_guard-left.png"
+      },
+      "sha256": {
+        "right": "bd21727c92804d8a98a98ae7cd81b3f1e7d53ae13f3aec9d88ea3c63314ae8f8",
+        "left": "8f4dddeb7b009bf00400b7eb8cbc9a557832120c8242ff9467f222e0d06ca63c"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            60,
+            135,
+            330,
+            210
+          ],
+          "scale": 0.92,
+          "offset": [
+            107,
+            143
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            493,
+            145,
+            330,
+            199
+          ],
+          "scale": 0.92,
+          "offset": [
+            97,
+            153
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            930,
+            145,
+            335,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            92,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1373,
+            141,
+            341,
+            202
+          ],
+          "scale": 0.92,
+          "offset": [
+            91,
+            150
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            57,
+            590,
+            334,
+            197
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            155
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            497,
+            590,
+            347,
+            197
+          ],
+          "scale": 0.92,
+          "offset": [
+            101,
+            155
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            939,
+            589,
+            338,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            100,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1386,
+            580,
+            332,
+            207
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            146
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_grey_howl",
+      "color": "grey",
+      "action": "howl",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_grey_howl-right.png",
+        "left": "wolf_grey_howl-left.png"
+      },
+      "sha256": {
+        "right": "666cd584dde1599533300cbd53b7c85a4287f92e6df05be3cc9bff6204754629",
+        "left": "d74508738e219b3cf830aa968b17bba81320e648665e8fee6ff8789c67812fbe"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            91,
+            114,
+            316,
+            255
+          ],
+          "scale": 0.92,
+          "offset": [
+            135,
+            101
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            514,
+            118,
+            302,
+            251
+          ],
+          "scale": 0.92,
+          "offset": [
+            117,
+            105
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            942,
+            112,
+            290,
+            256
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            100
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1370,
+            94,
+            284,
+            274
+          ],
+          "scale": 0.92,
+          "offset": [
+            89,
+            84
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            80,
+            521,
+            282,
+            290
+          ],
+          "scale": 0.92,
+          "offset": [
+            125,
+            69
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            513,
+            547,
+            295,
+            264
+          ],
+          "scale": 0.92,
+          "offset": [
+            116,
+            93
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            944,
+            550,
+            300,
+            261
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            96
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1378,
+            553,
+            310,
+            258
+          ],
+          "scale": 0.92,
+          "offset": [
+            96,
+            99
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_grey_death",
+      "color": "grey",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_grey_death-right.png",
+        "left": "wolf_grey_death-left.png"
+      },
+      "sha256": {
+        "right": "090f13ee962b3b303c36db3dd2f9747c499ecffa2d572bb460d437529e95f1a4",
+        "left": "e311e059b61b079267be5730bd0aab0d2d72204684ef31033508a58507d7c6f4"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            66,
+            136,
+            329,
+            226
+          ],
+          "scale": 0.92,
+          "offset": [
+            112,
+            128
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            500,
+            151,
+            336,
+            213
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            140
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            929,
+            181,
+            353,
+            184
+          ],
+          "scale": 0.92,
+          "offset": [
+            91,
+            167
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1351,
+            213,
+            383,
+            153
+          ],
+          "scale": 0.92,
+          "offset": [
+            71,
+            195
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            30,
+            653,
+            388,
+            148
+          ],
+          "scale": 0.92,
+          "offset": [
+            79,
+            200
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            460,
+            664,
+            396,
+            138
+          ],
+          "scale": 0.92,
+          "offset": [
+            67,
+            209
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            897,
+            666,
+            405,
+            136
+          ],
+          "scale": 0.92,
+          "offset": [
+            61,
+            211
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1340,
+            666,
+            406,
+            136
+          ],
+          "scale": 0.92,
+          "offset": [
+            61,
+            211
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_black_attack",
+      "color": "black",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_black_attack-right.png",
+        "left": "wolf_black_attack-left.png"
+      },
+      "sha256": {
+        "right": "c0f2444b866e6745dfebcd15eea0879bed186e7732a798227a0b716d88816a67",
+        "left": "19174129703a75d595efab762e3fdd68b195ffa17ca6528ac39988c277025c52"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            71,
+            135,
+            324,
+            205
+          ],
+          "scale": 0.92,
+          "offset": [
+            117,
+            147
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            499,
+            158,
+            339,
+            183
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            168
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            929,
+            135,
+            360,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            91,
+            147
+          ],
+          "airbornePixels": 7
+        },
+        {
+          "sourceRect": [
+            1376,
+            111,
+            348,
+            197
+          ],
+          "scale": 0.92,
+          "offset": [
+            94,
+            131
+          ],
+          "airbornePixels": 24
+        },
+        {
+          "sourceRect": [
+            44,
+            578,
+            366,
+            201
+          ],
+          "scale": 0.92,
+          "offset": [
+            92,
+            143
+          ],
+          "airbornePixels": 8
+        },
+        {
+          "sourceRect": [
+            502,
+            596,
+            350,
+            184
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            167
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            929,
+            578,
+            340,
+            200
+          ],
+          "scale": 0.92,
+          "offset": [
+            91,
+            152
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1401,
+            579,
+            323,
+            205
+          ],
+          "scale": 0.92,
+          "offset": [
+            117,
+            147
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_black_death",
+      "color": "black",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_black_death-right.png",
+        "left": "wolf_black_death-left.png"
+      },
+      "sha256": {
+        "right": "f9518d6145a975ba6d6eab722ea9e38182c9e63d8d2e978644363c9412503cc8",
+        "left": "99aaa51ab79e4c28a4c68356323884027ea3e2e4193b589c694c573014c02640"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            66,
+            135,
+            330,
+            227
+          ],
+          "scale": 0.92,
+          "offset": [
+            112,
+            127
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            500,
+            151,
+            337,
+            213
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            140
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            929,
+            181,
+            354,
+            184
+          ],
+          "scale": 0.92,
+          "offset": [
+            91,
+            167
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1351,
+            211,
+            384,
+            154
+          ],
+          "scale": 0.92,
+          "offset": [
+            71,
+            194
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            31,
+            655,
+            387,
+            146
+          ],
+          "scale": 0.92,
+          "offset": [
+            80,
+            202
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            461,
+            664,
+            395,
+            139
+          ],
+          "scale": 0.92,
+          "offset": [
+            68,
+            208
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            899,
+            666,
+            403,
+            135
+          ],
+          "scale": 0.92,
+          "offset": [
+            63,
+            212
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1341,
+            666,
+            405,
+            135
+          ],
+          "scale": 0.92,
+          "offset": [
+            62,
+            212
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_black_guard",
+      "color": "black",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_black_guard-right.png",
+        "left": "wolf_black_guard-left.png"
+      },
+      "sha256": {
+        "right": "689db6c056000af94a997ca646343946daf028b154d5a14301026fe79df58647",
+        "left": "ddebb781ca59b5e6e0b57278451de95764dae9e3eb97178502ec32d40f0d4f94"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            59,
+            135,
+            331,
+            209
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            144
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            494,
+            145,
+            329,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            98,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            931,
+            145,
+            334,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            93,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1374,
+            142,
+            341,
+            201
+          ],
+          "scale": 0.92,
+          "offset": [
+            92,
+            151
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            56,
+            589,
+            335,
+            199
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            153
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            498,
+            592,
+            346,
+            196
+          ],
+          "scale": 0.92,
+          "offset": [
+            102,
+            156
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            939,
+            590,
+            338,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            100,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1387,
+            581,
+            333,
+            206
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            146
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_black_howl",
+      "color": "black",
+      "action": "howl",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_black_howl-right.png",
+        "left": "wolf_black_howl-left.png"
+      },
+      "sha256": {
+        "right": "acd263660085e1cbf188e334850f4f640aad086f32cf8c4d04104ac46401d268",
+        "left": "e07844dda2d7f898ff15fa17c5c2c4c194ba2cab8b42efed3e8ff32874437f75"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            91,
+            115,
+            316,
+            254
+          ],
+          "scale": 0.92,
+          "offset": [
+            135,
+            102
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            515,
+            119,
+            302,
+            250
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            106
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            943,
+            111,
+            290,
+            257
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            100
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1371,
+            94,
+            284,
+            274
+          ],
+          "scale": 0.92,
+          "offset": [
+            89,
+            84
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            82,
+            520,
+            281,
+            290
+          ],
+          "scale": 0.92,
+          "offset": [
+            127,
+            69
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            515,
+            547,
+            292,
+            263
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            94
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            947,
+            550,
+            298,
+            260
+          ],
+          "scale": 0.92,
+          "offset": [
+            107,
+            97
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1379,
+            554,
+            309,
+            257
+          ],
+          "scale": 0.92,
+          "offset": [
+            97,
+            100
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_black_run",
+      "color": "black",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_black_run-right.png",
+        "left": "wolf_black_run-left.png"
+      },
+      "sha256": {
+        "right": "38ffa486ae0d340ab9f065a718fd84acf4743bd3290198c670cd0858bdd1234f",
+        "left": "1c1333f98f16cda7c6b5b115a12c010f26d568871d8990b0558c731864545c22"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            79,
+            143,
+            308,
+            187
+          ],
+          "scale": 0.92,
+          "offset": [
+            124,
+            164
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            531,
+            144,
+            292,
+            186
+          ],
+          "scale": 0.92,
+          "offset": [
+            132,
+            165
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            958,
+            143,
+            290,
+            190
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            161
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1405,
+            133,
+            291,
+            178
+          ],
+          "scale": 0.92,
+          "offset": [
+            121,
+            158
+          ],
+          "airbornePixels": 14
+        },
+        {
+          "sourceRect": [
+            80,
+            579,
+            300,
+            176
+          ],
+          "scale": 0.92,
+          "offset": [
+            125,
+            166
+          ],
+          "airbornePixels": 8
+        },
+        {
+          "sourceRect": [
+            514,
+            584,
+            309,
+            159
+          ],
+          "scale": 0.92,
+          "offset": [
+            117,
+            172
+          ],
+          "airbornePixels": 18
+        },
+        {
+          "sourceRect": [
+            951,
+            590,
+            299,
+            184
+          ],
+          "scale": 0.92,
+          "offset": [
+            111,
+            167
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1397,
+            592,
+            304,
+            180
+          ],
+          "scale": 0.92,
+          "offset": [
+            113,
+            164
+          ],
+          "airbornePixels": 6
+        }
+      ]
+    },
+    {
+      "id": "wolf_black_sleep",
+      "color": "black",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_black_sleep-right.png",
+        "left": "wolf_black_sleep-left.png"
+      },
+      "sha256": {
+        "right": "8091ecb47c34040372d329d89b4f640491b267bd0881d6b53f25d7510638673d",
+        "left": "7fb23a706191dd80be32c7ea998d37f71eee6fec8af7b33610a421b894ebcd6e"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            58,
+            166,
+            349,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            188
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            502,
+            166,
+            349,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            188
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            946,
+            162,
+            347,
+            165
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            184
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1390,
+            160,
+            347,
+            167
+          ],
+          "scale": 0.92,
+          "offset": [
+            107,
+            182
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            58,
+            611,
+            348,
+            162
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            187
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            503,
+            612,
+            347,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            188
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            946,
+            612,
+            347,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            188
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1390,
+            611,
+            347,
+            162
+          ],
+          "scale": 0.92,
+          "offset": [
+            107,
+            187
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_white_attack",
+      "color": "white",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_white_attack-right.png",
+        "left": "wolf_white_attack-left.png"
+      },
+      "sha256": {
+        "right": "d4404b8a885b208c638deb7e7f31c8afd616ba99aec820e7e4cb5a049d830ad1",
+        "left": "55c1b4880ceea68b5770852e745219fcfbd6c314a59751d285e12a0a8a0965b9"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            74,
+            136,
+            320,
+            204
+          ],
+          "scale": 0.92,
+          "offset": [
+            120,
+            148
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            503,
+            161,
+            334,
+            179
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            171
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            934,
+            135,
+            356,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            95,
+            147
+          ],
+          "airbornePixels": 7
+        },
+        {
+          "sourceRect": [
+            1377,
+            112,
+            346,
+            193
+          ],
+          "scale": 0.92,
+          "offset": [
+            95,
+            134
+          ],
+          "airbornePixels": 24
+        },
+        {
+          "sourceRect": [
+            46,
+            581,
+            362,
+            197
+          ],
+          "scale": 0.92,
+          "offset": [
+            94,
+            147
+          ],
+          "airbornePixels": 8
+        },
+        {
+          "sourceRect": [
+            506,
+            600,
+            345,
+            180
+          ],
+          "scale": 0.92,
+          "offset": [
+            109,
+            170
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            934,
+            579,
+            333,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            95,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1406,
+            581,
+            318,
+            202
+          ],
+          "scale": 0.92,
+          "offset": [
+            122,
+            150
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_white_death",
+      "color": "white",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_white_death-right.png",
+        "left": "wolf_white_death-left.png"
+      },
+      "sha256": {
+        "right": "8e96ed1dce736cfbfa8dbccf59a0a0fa2c4fa48d8f22175a642ca5ab7ff4e371",
+        "left": "68bb486f2b884eccdfaa703ac250a21be0ec39beedd14e82cfeb11136571ca94"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            67,
+            135,
+            329,
+            226
+          ],
+          "scale": 0.92,
+          "offset": [
+            113,
+            128
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            500,
+            151,
+            337,
+            213
+          ],
+          "scale": 0.92,
+          "offset": [
+            104,
+            140
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            929,
+            182,
+            354,
+            183
+          ],
+          "scale": 0.92,
+          "offset": [
+            91,
+            168
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1352,
+            211,
+            383,
+            154
+          ],
+          "scale": 0.92,
+          "offset": [
+            72,
+            194
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            32,
+            655,
+            385,
+            144
+          ],
+          "scale": 0.92,
+          "offset": [
+            81,
+            204
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            462,
+            663,
+            393,
+            138
+          ],
+          "scale": 0.92,
+          "offset": [
+            69,
+            209
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            899,
+            665,
+            402,
+            136
+          ],
+          "scale": 0.92,
+          "offset": [
+            63,
+            211
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1341,
+            665,
+            405,
+            136
+          ],
+          "scale": 0.92,
+          "offset": [
+            62,
+            211
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_white_guard",
+      "color": "white",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_white_guard-right.png",
+        "left": "wolf_white_guard-left.png"
+      },
+      "sha256": {
+        "right": "0c2aaacbc7fbf089c78e654bcc0df96a1bcd5f966b15925705f8f063c6f16c43",
+        "left": "2ad39638c9e12db953ae001df03bb22f190251251a38f65bc26b77b93ba3245f"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            60,
+            135,
+            330,
+            209
+          ],
+          "scale": 0.92,
+          "offset": [
+            107,
+            144
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            495,
+            146,
+            328,
+            197
+          ],
+          "scale": 0.92,
+          "offset": [
+            99,
+            155
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            931,
+            146,
+            332,
+            196
+          ],
+          "scale": 0.92,
+          "offset": [
+            93,
+            156
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1375,
+            142,
+            338,
+            200
+          ],
+          "scale": 0.92,
+          "offset": [
+            93,
+            152
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            59,
+            589,
+            331,
+            198
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            154
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            499,
+            592,
+            344,
+            195
+          ],
+          "scale": 0.92,
+          "offset": [
+            103,
+            157
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            940,
+            591,
+            335,
+            196
+          ],
+          "scale": 0.92,
+          "offset": [
+            101,
+            156
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1388,
+            581,
+            329,
+            206
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            146
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_white_howl",
+      "color": "white",
+      "action": "howl",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "wolf_white_howl-right.png",
+        "left": "wolf_white_howl-left.png"
+      },
+      "sha256": {
+        "right": "ad7f463235f807ee37979ed3574f44e87822e91b8899b928ac4ac786c201d202",
+        "left": "86b598c644cb5fe999dbac393a8cc727f21023bf4766cebc37797aefbc1ecd7c"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            90,
+            114,
+            317,
+            255
+          ],
+          "scale": 0.92,
+          "offset": [
+            135,
+            101
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            515,
+            118,
+            302,
+            250
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            106
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            944,
+            113,
+            289,
+            256
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            100
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1372,
+            94,
+            281,
+            275
+          ],
+          "scale": 0.92,
+          "offset": [
+            90,
+            83
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            81,
+            521,
+            281,
+            290
+          ],
+          "scale": 0.92,
+          "offset": [
+            126,
+            69
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            515,
+            548,
+            292,
+            263
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            94
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            947,
+            550,
+            297,
+            261
+          ],
+          "scale": 0.92,
+          "offset": [
+            107,
+            96
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1380,
+            553,
+            309,
+            258
+          ],
+          "scale": 0.92,
+          "offset": [
+            98,
+            99
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    },
+    {
+      "id": "wolf_white_run",
+      "color": "white",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_white_run-right.png",
+        "left": "wolf_white_run-left.png"
+      },
+      "sha256": {
+        "right": "a0eef1caa0521bccc813449016abe0c6e76b154fe706cc7c75e804c8552dc4a5",
+        "left": "44129d7df24817470d40cf1687ce986bf9457cb642e654539e8e444e6de7e524"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            80,
+            143,
+            308,
+            188
+          ],
+          "scale": 0.92,
+          "offset": [
+            125,
+            163
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            532,
+            145,
+            292,
+            186
+          ],
+          "scale": 0.92,
+          "offset": [
+            133,
+            165
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            958,
+            144,
+            290,
+            189
+          ],
+          "scale": 0.92,
+          "offset": [
+            118,
+            162
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1405,
+            134,
+            290,
+            178
+          ],
+          "scale": 0.92,
+          "offset": [
+            121,
+            158
+          ],
+          "airbornePixels": 14
+        },
+        {
+          "sourceRect": [
+            81,
+            580,
+            299,
+            175
+          ],
+          "scale": 0.92,
+          "offset": [
+            126,
+            167
+          ],
+          "airbornePixels": 8
+        },
+        {
+          "sourceRect": [
+            514,
+            584,
+            309,
+            160
+          ],
+          "scale": 0.92,
+          "offset": [
+            117,
+            171
+          ],
+          "airbornePixels": 18
+        },
+        {
+          "sourceRect": [
+            951,
+            591,
+            299,
+            183
+          ],
+          "scale": 0.92,
+          "offset": [
+            111,
+            168
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1397,
+            592,
+            303,
+            181
+          ],
+          "scale": 0.92,
+          "offset": [
+            113,
+            163
+          ],
+          "airbornePixels": 6
+        }
+      ]
+    },
+    {
+      "id": "wolf_white_sleep",
+      "color": "white",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "wolf_white_sleep-right.png",
+        "left": "wolf_white_sleep-left.png"
+      },
+      "sha256": {
+        "right": "b9d0a729fb1c5d59f1ee36b13125eabb0bf914f617e1b79265780eb4c177469c",
+        "left": "bb14fac47410c1ef0defc78c9c675f831f45283417924b6fe565fa1bc1d35fff"
+      },
+      "registration": [
+        {
+          "sourceRect": [
+            58,
+            167,
+            349,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            105,
+            188
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            502,
+            166,
+            348,
+            161
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            188
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            946,
+            163,
+            348,
+            164
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            185
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1391,
+            161,
+            346,
+            165
+          ],
+          "scale": 0.92,
+          "offset": [
+            108,
+            184
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            59,
+            608,
+            348,
+            164
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            185
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            503,
+            613,
+            347,
+            159
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            190
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            946,
+            612,
+            348,
+            160
+          ],
+          "scale": 0.92,
+          "offset": [
+            106,
+            189
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1391,
+            613,
+            346,
+            159
+          ],
+          "scale": 0.92,
+          "offset": [
+            108,
+            190
+          ],
+          "airbornePixels": 0
+        }
+      ]
+    }
+  ]
+}

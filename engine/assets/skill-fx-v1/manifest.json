@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "skill-fx-v1",
+  "name": "THE END: эффекты умений",
+  "pixelsPerMetre": 96,
+  "layout": "horizontal",
+  "assets": [
+    {
+      "id": "ground_crack",
+      "file": "ground_crack.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 1,
+      "fps": 1,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "973a751e7734901287c8794db828c9cb939af25cc1da575e999fd604c34dc187"
+    },
+    {
+      "id": "ground_burst",
+      "file": "ground_burst.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 9,
+      "fps": 18,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "65dc538c022eaf59ae55e2fd364d0c2dcc83773e3d72515d562432959d9af024"
+    },
+    {
+      "id": "ground_crack_grass",
+      "file": "ground_crack_grass.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 1,
+      "fps": 1,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "8ddaeb8b8b4cf5655ff00b2b8e49dab6d4bff4fa13ad59a0d251f853468e0bcd"
+    },
+    {
+      "id": "ground_burst_grass",
+      "file": "ground_burst_grass.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 9,
+      "fps": 18,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "552cc7e97c27df294abfeca434e797c2c2af162a8b4172de38dd41fd088fe07a"
+    },
+    {
+      "id": "ground_crack_sand",
+      "file": "ground_crack_sand.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 1,
+      "fps": 1,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "2f4438bac50c960f5f6650fbcfa04efec7dd554e663cb63136714fac373df2ea"
+    },
+    {
+      "id": "ground_burst_sand",
+      "file": "ground_burst_sand.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 9,
+      "fps": 18,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "b5d9d4f4c19b8d70dc13e24686aa9c7ae98c7f72a3d1d96ce7f0a06219da732d"
+    },
+    {
+      "id": "ground_crack_stone",
+      "file": "ground_crack_stone.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 1,
+      "fps": 1,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "6e220bde69877437bd56906f3c39634816c75be449b14e7bda0d50113e8571cf"
+    },
+    {
+      "id": "ground_burst_stone",
+      "file": "ground_burst_stone.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 9,
+      "fps": 18,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "0cf8d58a0cc8c1bce5f630d9f715755369d5caf9ff3b93b0816d27805aebfbcf"
+    },
+    {
+      "id": "ground_crack_snow",
+      "file": "ground_crack_snow.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 1,
+      "fps": 1,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "65e8136dbc2c34929b243333d5b82a02efd3724f954fe9a280611f0741cf14f5"
+    },
+    {
+      "id": "ground_burst_snow",
+      "file": "ground_burst_snow.png",
+      "cellWidth": 448,
+      "cellHeight": 448,
+      "frames": 9,
+      "fps": 18,
+      "pivot": [
+        224,
+        252
+      ],
+      "radius": 154,
+      "playback": "once",
+      "sha256": "49fa3661fb77d184e78179f07ccb3202611a5acccbe984eacdcece1c82b3befb"
+    }
+  ]
+}
