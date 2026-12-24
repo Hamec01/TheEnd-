@@ -18,7 +18,7 @@ public sealed partial class NativeViewport
     private readonly Dictionary<string, BeastSheet> beastSheets = []; private readonly HashSet<string> beastsRead = [];
     private readonly Dictionary<string, BeastGait> gaits = [];
     /// <summary>How far one round of the gallop and of the walk carries, metres: the paws keep to the ground.</summary>
-    private const double GallopMetres = 2.4, WalkMetres = 1.1, WalksBelow = 2.2;
+    private const double GallopMetres = 2.75, WalkMetres = 1.1, WalksBelow = 2.2;
 
     private static string BeastFolder => Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.Pack);
     /// <summary>The sheets of the animals of this world, read once before the first of them is seen.</summary>
@@ -36,7 +36,7 @@ public sealed partial class NativeViewport
                 var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal)) continue;
                 using var file = File.OpenRead(Path.Combine(BeastFolder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
                 beastSheets[id] = new(Texture2D.FromStream(device, file), a.GetProperty("frameWidth").GetInt32(), a.GetProperty("frameHeight").GetInt32(), a.GetProperty("frames").GetInt32(), a.GetProperty("fps").GetDouble(),
-                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), 1 / a.GetProperty("pixelsPerMetre").GetSingle());
+                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle());
             }
         }
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without its picture a beast is a token, as anyone else is.
