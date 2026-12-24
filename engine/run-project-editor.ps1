@@ -46,9 +46,11 @@ $dotnet = Join-Path $PSScriptRoot '.tools/dotnet/dotnet.exe'
 if (-not (Test-Path $dotnet)) { $dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue).Source }
 if (-not $dotnet) { Fail 'Could not find .NET (engine/.tools/dotnet). Please reinstall engine tools.' }
 
-# Asset Composer is optional (the library reads its packs from disk): start it in the background, never wait.
-$composerRoot = $env:THEEND_ASSET_COMPOSER_ROOT
-if (-not $composerRoot) { $composerRoot = 'E:\vectoreditor\artifacts\asset-composer' }
+# Asset Composer is optional (the library reads its packs from disk): its panel is brought up to date first, a failure is only a warning.
+# In its own process: whatever happens there, the editor still starts.
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'prepare-composer.ps1')
+. (Join-Path $PSScriptRoot 'composer-root.ps1')
+$composerRoot = Get-ComposerRoot
 $composerProcess = $null
 $composerUp = $false
 try { $composerUp = (Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:5175' -TimeoutSec 1).StatusCode -eq 200 } catch { }

@@ -3,6 +3,7 @@
 param([string]$Out)
 $ErrorActionPreference = 'Stop'
 $engineRoot = $PSScriptRoot
+. (Join-Path $engineRoot 'composer-root.ps1')
 $dotnetRoot = Join-Path $engineRoot '.tools/dotnet'; $dotnet = Join-Path $dotnetRoot 'dotnet.exe'
 $webRoot = Join-Path (Split-Path $engineRoot) 'apps/frontend/dist'
 $exe = Join-Path $engineRoot 'src/TheEnd.EditorHost/bin/Debug/net10.0-windows/TheEnd.EditorHost.exe'
@@ -12,7 +13,7 @@ New-Item -ItemType Directory -Force $work | Out-Null
 & $dotnet build (Join-Path $engineRoot 'src/TheEnd.EditorHost') --nologo -v quiet
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
-$packs = if ($env:THEEND_COMPOSER_PACKS) { $env:THEEND_COMPOSER_PACKS } else { Join-Path ($(if ($env:THEEND_ASSET_COMPOSER_ROOT) { $env:THEEND_ASSET_COMPOSER_ROOT } else { 'E:\vectoreditor\artifacts\asset-composer' })) 'public\asset-packs' }
+$packs = if ($env:THEEND_COMPOSER_PACKS) { $env:THEEND_COMPOSER_PACKS } else { Join-Path (Get-ComposerRoot) 'public\asset-packs' }
 $json = & $dotnet run --project (Join-Path $engineRoot 'src/TheEnd.Tools') -c Release -- benchmark-variations $packs
 if ($LASTEXITCODE -ne 0) { throw 'Core measurement failed.' }
 [IO.File]::WriteAllText((Join-Path $work 'variations-core.json'), ($json -join "`n"), (New-Object Text.UTF8Encoding($false)))

@@ -20,8 +20,8 @@ namespace TheEnd.EditorHost;
 public sealed class ComposerPanel : Border
 {
     public const string Origin = "http://127.0.0.1:5175";
-    public static string Root => Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer";
-    /// <summary>Static build made by <c>npm run build:theend</c> in Composer.</summary>
+    public static string Root => ComposerPackLibrary.ComposerRoot();
+    /// <summary>Static build made by engine/prepare-composer.ps1, which the editor's launcher runs.</summary>
     public static string BuildFolder => Environment.GetEnvironmentVariable("THEEND_COMPOSER_BUILD") ?? Path.Combine(Root, "dist", "theend");
     public static bool BuildPresent => File.Exists(Path.Combine(BuildFolder, "index.html"));
 
@@ -54,7 +54,7 @@ public sealed class ComposerPanel : Border
         {
             var stack = new StackPanel { Margin = new Thickness(12) };
             stack.Children.Add(Ui.Label($"Сборки Asset Composer нет в {BuildFolder}. Редактор работает с уже экспортированными паками.", true));
-            stack.Children.Add(Ui.Label($"Собрать: npm run build:theend в {Root}.", true, 11));
+            stack.Children.Add(Ui.Label("Скачать и собрать: engine\\prepare-composer.ps1 -Download, затем открыть редактор заново.", true, 11));
             stack.Children.Add(Ui.Button("Открыть Composer через node (запасной путь)", fallback));
             Child = stack;
             return;

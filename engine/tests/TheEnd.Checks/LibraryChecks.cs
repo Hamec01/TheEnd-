@@ -71,6 +71,14 @@ static class LibraryChecks
         var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
         check(missing.Entries.Count(e => e.Pack == "nature-brush-v2") == 72 && missing.Entries.Count(e => e.Pack == "matter-fire-v1") == 55 && missing.Entries.Count(e => e.Pack == MountainKit.Pack) == 32 && missing.Entries.Count(e => e.Pack == "inventory-v1") == 3 && missing.Entries.Count(e => e.Pack == "interiors-v1") == 23 && missing.Entries.Count(e => e.Pack != "materials-page") == 185 &&
             missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "the shipped brush and matter packs are indexed without external Composer packs");
+        const string variable = "THEEND_ASSET_COMPOSER_ROOT"; var told = Environment.GetEnvironmentVariable(variable);
+        try
+        {
+            Environment.SetEnvironmentVariable(variable, @"X:\composer"); var set = ComposerPackLibrary.ComposerRoot();
+            Environment.SetEnvironmentVariable(variable, null); var found = ComposerPackLibrary.ComposerRoot();
+            check(set == @"X:\composer" && (found.EndsWith(Path.Combine("asset-composer", "artifacts", "asset-composer"), StringComparison.Ordinal) || found.StartsWith(@"E:\vectoreditor", StringComparison.Ordinal)), "Asset Composer is found by its variable, or beside the game without one: " + found);
+        }
+        finally { Environment.SetEnvironmentVariable(variable, told); }
         Exports(check);
         var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());
         if (!Directory.Exists(library.Root)) { Console.WriteLine("SKIP real Composer packs not found: " + library.Root); return; }

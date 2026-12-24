@@ -717,7 +717,7 @@ public sealed class EditorShell : Window
     private async Task<bool> EnsureComposer()
     {
         if (await ComposerAnswers()) return true;
-        var root = Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer";
+        var root = TheEnd.Runtime.Library.ComposerPackLibrary.ComposerRoot();
         var vite = Path.Combine(root, "node_modules", "vite", "bin", "vite.js");
         if (!File.Exists(vite)) { status.Text = $"Asset Composer не найден в {root}. Редактор работает с уже экспортированными паками; путь задаёт THEEND_ASSET_COMPOSER_ROOT."; return false; }
         try

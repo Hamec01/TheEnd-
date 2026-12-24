@@ -1,14 +1,15 @@
 # One command for everything that can be verified. Each section runs even if an earlier one failed; the summary says what passed.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File engine\verify.ps1
 #   -Live      also runs the real editor window, with and without the web panel and Composer (opens a window; close your editor first)
-#   -Composer  also runs Asset Composer types and tests from THEEND_ASSET_COMPOSER_ROOT or E:\vectoreditor\artifacts\asset-composer
+#   -Composer  also runs Asset Composer types and tests (where it is: composer-root.ps1)
 #   -Bench     also runs the benchmark scenes in Release and saves the JSON next to the log
 #   -UserWorlds lets check.ps1 read real worlds (see check.ps1)
 param([switch]$Live, [switch]$Composer, [switch]$Bench, [switch]$UserWorlds)
 $engine = $PSScriptRoot
 $repo = Split-Path $engine
 $dotnet = Join-Path $engine '.tools/dotnet/dotnet.exe'
-$composerRoot = if ($env:THEEND_ASSET_COMPOSER_ROOT) { $env:THEEND_ASSET_COMPOSER_ROOT } else { 'E:\vectoreditor\artifacts\asset-composer' }
+. (Join-Path $PSScriptRoot 'composer-root.ps1')
+$composerRoot = Get-ComposerRoot
 $out = Join-Path ([IO.Path]::GetTempPath()) ('theend-verify-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Force $out | Out-Null
 $ps = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File')

@@ -43,7 +43,20 @@ public sealed class ComposerPackLibrary(string root)
     public string ExportsFolder { get; } = Path.GetFullPath(Environment.GetEnvironmentVariable("THEEND_COMPOSER_EXPORTS") ?? Path.Combine(root, ComposerExports.PackFolder));
 
     public static string DefaultRoot() => Environment.GetEnvironmentVariable("THEEND_COMPOSER_PACKS")
-        ?? Path.Combine(Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") ?? @"E:\vectoreditor\artifacts\asset-composer", "public", "asset-packs");
+        ?? Path.Combine(ComposerRoot(), "public", "asset-packs");
+    /// <summary>Where Asset Composer is: THEEND_ASSET_COMPOSER_ROOT, then the folder beside the game's, then the old place (the same order in engine/composer-root.ps1).</summary>
+    public static string ComposerRoot()
+    {
+        const string old = @"E:\vectoreditor\artifacts\asset-composer";
+        if (Environment.GetEnvironmentVariable("THEEND_ASSET_COMPOSER_ROOT") is { Length: > 0 } told) return told;
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+            if (File.Exists(Path.Combine(folder.FullName, "engine", "TheEnd.Engine.slnx")) && folder.Parent is { } parent)
+            {
+                var beside = Path.Combine(parent.FullName, "asset-composer", "artifacts", "asset-composer");
+                return !Directory.Exists(beside) && Directory.Exists(old) ? old : beside;
+            }
+        return old;
+    }
 
     public LibraryIndex Index() { lock (gate) return Load().Index; }
     public const string BareMotionSet = "chibi-adult";
@@ -157,9 +170,10 @@ public sealed class ComposerPackLibrary(string root)
             catch (Exception error) when (error is JsonException or KeyNotFoundException or InvalidOperationException or InvalidDataException or IOException)
             { diagnostics.Add(new() { Code = "library.pack_invalid", Path = ChibiRig.PackFolder, Message = "Пак чиби не прочитан: " + error.Message }); }
         characters = exported;
+        // «theend-game-v1» is the copy of this program's own sprites that Composer edits (tools/sync-composer-sprites.py).
         if (Directory.Exists(Root))
             foreach (var folder in Directory.GetDirectories(Root).Select(Path.GetFileName).OfType<string>().Order(StringComparer.Ordinal))
-                if (folder is not ("chibi-tokens-v1" or CharactersPack or ChibiRig.PackFolder) && Readers.All(reader => reader.Pack != folder))
+                if (folder is not ("chibi-tokens-v1" or "theend-game-v1" or CharactersPack or ChibiRig.PackFolder) && Readers.All(reader => reader.Pack != folder))
                     diagnostics.Add(new() { Code = "library.pack_not_connected", Path = folder, Message = $"Пак «{folder}» не подключён к библиотеке." });
         var unique = new Dictionary<string, LibrarySource>(StringComparer.Ordinal);
         foreach (var source in sources) unique.TryAdd(source.Entry.Id, Lawful(source));
