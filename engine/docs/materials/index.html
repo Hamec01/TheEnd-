@@ -57,7 +57,20 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 </header>
 <main id="main"></main>
 <template id="task-art">
-<h2 id="t-art">Художнику: какие картинки нужны</h2>
+<h2 id="t-art">Художнику</h2>
+<h3>1. Оружие, щиты, броня, шлемы, перчатки, инструменты — только в Asset Composer</h3>
+<p><b>Плоские картинки для них не рисовать:</b> значок в сумке игра берёт из модели на персонаже. Репозиторий <code>Hamec01/asset-composer</code>, папка <code>artifacts/asset-composer</code> (у автора <code>E:\vectoreditor\artifacts\asset-composer</code>). Перед работой прочитать там <code>AGENTS.md</code>.</p>
+<p><b>У чиби нет ног:</b> сапоги, поножи и штаны не делать, шаблоны <code>legs</code> и <code>feet</code> не брать. Есть голова, цельный корпус, руки и то, что они держат.</p>
+<ol>
+<li>Сначала смотреть список ниже (в файле — блок <code>&lt;script type="text/plain" id="equipment"&gt;</code>). Где стоит <code>[x]</code>, модель уже есть.</li>
+<li>Новая модель — как готовые чиби-модули: атлас PNG с прозрачным фоном в <code>public/asset-packs/chibi-tokens-v1</code>, прямоугольник в <code>atlases.json</code>, запись в <code>src/data/chibiTokenPack.ts</code>. Слоты: <code>token_torso</code> броня, <code>token_headgear</code> шлем, <code>token_main</code> оружие и инструмент, <code>token_off</code> щит. Стиль как у готовых, плоский вектор не принимается.</li>
+<li>Проверить по <code>AGENTS.md</code>: шлем — <code>chibiHeadgearFit</code>, <code>chibiFace</code>, <code>chibiTokenPack</code>; оружие — <code>chibiWeaponOrientation</code>, <code>chibiWeaponCombat</code>. Посмотреть на персонаже вправо и влево.</li>
+<li>Обновить набор для игры, в PowerShell: <code>$env:CHIBI_RIG_EXPORT=1; npx vitest run tests/exportChibiRig.test.ts</code>. Все внешности, что были в наборе, должны остаться.</li>
+<li>Перчатки — это палитра в наборе рук <code>chibi-hands-v1</code>, кожаные и стальные уже есть.</li>
+<li>Отметить готовое: <code>[x]</code> и id модели в блоке <code>equipment</code>.</li>
+</ol>
+<!--equipment-->
+<h3>2. Материалы, мир и комнаты — картинками</h3>
 <p>Список — в этом же файле, блок <code>&lt;script type="text/plain" id="pictures"&gt;</code> (на странице — вкладка «Картинки»). Одна строка — одна картинка:</p>
 <pre>[ ] | имя файла | длинная сторона | чей материал | сумка, мир или плитка | что нарисовать</pre>
 <ol>
@@ -82,17 +95,13 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 </ul>
 <h3>Задания (числа — предложения, держать настраиваемыми)</h3>
 <ol>
-<li><b>Материалы.</b> Завести всё из <code>stock</code> как вещи: название, описание (<code>desc</code>), вес за штуку (<code>kg</code>), значок (<code>icon</code> — имя в списке картинок; пока галочки нет, ставить заглушку).</li>
-<li><b>Состав и вес вещей.</b> Дать каждой вещи из <code>basic</code> её части: <code>stock</code> и количество. Вес вещи — сумма <code>kg</code> частей.</li>
-<li><b>Без рецепта нельзя.</b> Редактор и проверки проекта не принимают вещь без состава, кроме помеченной как артефакт.</li>
-<li><b>Вес героя.</b> Предел, кг = 20 + Сила + Телосложение. Считается и сумка, и надетое. Выше предела скорость −30% и нет быстрого перемещения. Больше 130% предела взять нельзя: из стопки берётся столько, сколько влезает. В сумке видно «занято / можно».</li>
-<li><b>Сумка.</b> 24 места, надетое мест не занимает. Материалы по 20 в место, зелья по 10, оружие и броня по одному.</li>
-<li><b>Мешочек.</b> Появляется, когда герой выбросил вещь, когда добыча не влезла и когда что-то выпало из врага. Всё ближе 1 м друг к другу — в одном мешочке. По наведению окно: картинка, название, описание, количество, вес; кнопки «Взять», «Оставить», «Взять всё». Перед «Взять» герой подходит. Пустой мешочек исчезает. В редакторе должна быть возможность положить мешочек с выбранным содержимым на карту.</li>
-<li><b>Исчезновение.</b> Через 5 минут; если герой дальше 60 м — через 30 секунд. Не исчезает мешочек с квестовой вещью, вещью редкости IV и выше, именной вещью или артефактом.</li>
-<li><b>Картинки.</b> Всё, что в списке картинок отмечено <code>[x]</code>, подключить в библиотеку редактора.</li>
+<li><b>Перчатки.</b> Новое место на герое «Руки» (сейчас есть правая и левая рука, тело, голова). Надетые перчатки задают вид ладоней (<code>handsLook</code>: <code>leather</code>, <code>steel</code>) и важнее того, что задаёт броня. Значок в сумке — пара ладоней этого вида. Завести кожаные перчатки и стальные рукавицы с составом <code>g_leather</code> и <code>g_steel</code> из <code>basic</code>.</li>
+<li><b>Ног нет.</b> Мест и вещей для сапог, поножей и штанов не заводить.</li>
+<li><b>Значки оружия и брони</b> брать из модели на персонаже, как сейчас. Плоские значки для них не подключать.</li>
 </ol>
+<p><b>Уже сделано:</b> материалы, состав и вес вещей, запрет вещи без рецепта, вес героя, сумка, мешочек и его исчезновение.</p>
 <p><b>Пока не делать:</b> кузницу и ремёсла, добычу жил и деревьев, коня и осла.</p>
-<p><b>Готово, если:</b> герой с Силой 5 и Телосложением 5 на 31-м килограмме идёт на 30% медленнее, а 40-й взять не может; выброшенный меч лежит в мешочке и через 5 минут пропадает; мешочек с квестовой вещью не пропадает; состав меча нигде в сумке не виден, но сохраняется после загрузки; все проверки движка проходят.</p>
+<p><b>Готово, если:</b> перчатки надеваются и снимаются, ладони героя меняют вид, в сумке виден значок пары, состав сохраняется после загрузки; все проверки движка проходят.</p>
 <h3>Что лежит в stock</h3>
 </template>
 
@@ -117,7 +126,9 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 {"id":"b_leather","name":"Кожаная броня","price":60,"parts":[{"part":"основа","m":"leather","what":"дублёная кожа","icon":"icon_leather","n":4,"kg":2.4,"stock":"leather"},{"part":"ремни","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":3,"kg":0.15,"stock":"straps"},{"part":"пряжки и клёпки","m":"rivets","what":"заклёпки","icon":"icon_rivets","n":10,"kg":0.2,"stock":"rivets"}],"armor":6,"img":"engine/docs/materials/art/b_leather.png"},
 {"id":"b_quilted","name":"Стёганый доспех","price":80,"parts":[{"part":"стёганая основа","m":"cloth","what":"полотно","icon":"icon_cloth","n":5,"kg":2.5,"stock":"cloth"},{"part":"набивка","m":"wool","what":"шерсть","icon":"icon_wool","n":3,"kg":0.9,"stock":"wool"},{"part":"кольчужные плечи","m":"rings","what":"кольца кольчуги","icon":"icon_rings","n":20,"kg":1,"stock":"rings"},{"part":"застёжки","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":3,"kg":0.15,"stock":"straps"},{"part":"краска","m":"lorinara","what":"красная краска (Лори'нара)","icon":"icon_lorinara","n":1,"kg":0.05,"stock":"lorinara"}],"armor":8,"img":"engine/docs/materials/art/b_quilted.png"},
 {"id":"b_mail","name":"Кольчуга с синим табардом","price":150,"parts":[{"part":"кольчуга","m":"rings","what":"кольца кольчуги","icon":"icon_rings","n":80,"kg":4,"stock":"rings"},{"part":"наплечники","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":2,"kg":1,"stock":"ingot_steel"},{"part":"табард","m":"cloth","what":"полотно","icon":"icon_cloth","n":2,"kg":1,"stock":"cloth"},{"part":"краска табарда","m":"woad","what":"синяя краска (вайда)","icon":"icon_woad","n":2,"kg":0.1,"stock":"woad"},{"part":"отделка","m":"bronze_fitting","what":"бронзовые накладки","icon":"icon_bronze_fitting","n":2,"kg":0.2,"stock":"bronze_fitting"},{"part":"пояс","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":3,"kg":0.15,"stock":"straps"}],"armor":12,"img":"engine/docs/materials/art/b_mail.png"},
-{"id":"w_peasant_bow","name":"Лук крестьянина","price":25,"parts":[{"part":"дуга","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":1,"kg":0.2,"via":"billet","stock":"billet_ash"},{"part":"тетива","m":"flax","what":"льняная нить","icon":"icon_flax","n":1,"kg":0.2,"stock":"flax"}],"damage":8,"img":"engine/docs/materials/art/w_peasant_bow.png"}
+{"id":"w_peasant_bow","name":"Лук крестьянина","price":25,"parts":[{"part":"дуга","m":"ash","what":"ясеневый брус","icon":"icon_billet","n":1,"kg":0.2,"via":"billet","stock":"billet_ash"},{"part":"тетива","m":"flax","what":"льняная нить","icon":"icon_flax","n":1,"kg":0.2,"stock":"flax"}],"damage":8,"img":"engine/docs/materials/art/w_peasant_bow.png"},
+{"id":"g_leather","name":"Кожаные перчатки","price":20,"parts":[{"part":"перчатки","m":"leather","what":"дублёная кожа","icon":"icon_leather","n":1,"kg":0.6,"stock":"leather"},{"part":"завязки","m":"straps","what":"кожаный ремень","icon":"icon_straps","n":1,"kg":0.05,"stock":"straps"}],"armor":1,"img":"engine/docs/materials/art/g_leather.png"},
+{"id":"g_steel","name":"Стальные рукавицы","price":60,"parts":[{"part":"пластины","m":"steel","what":"стальной слиток","icon":"ingot_steel","n":1,"kg":0.5,"stock":"ingot_steel"},{"part":"основа","m":"leather","what":"дублёная кожа","icon":"icon_leather","n":1,"kg":0.6,"stock":"leather"},{"part":"клёпки","m":"rivets","what":"заклёпки","icon":"icon_rivets","n":4,"kg":0.08,"stock":"rivets"}],"armor":3,"img":"engine/docs/materials/art/g_steel.png"}
 ],
 "stock": [
 {"id":"coal","name":"Каменный уголь","icon":"icon_coal","kg":0.5,"desc":"Чёрные блестящие куски. Топливо для горна."},
@@ -441,19 +452,13 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 {"id":"metal_shield","name":"Железный щит","cat":"Щиты","base":"защита","matters":"прочность, плотность","parts":[["@metal",4],["straps",2]]},
 {"id":"light_cuirass","name":"Лёгкая кираса","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",4]]},
 {"id":"light_helm","name":"Лёгкий шлем","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",2]]},
-{"id":"light_legs","name":"Лёгкие поножи","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",3]]},
 {"id":"light_gloves","name":"Лёгкие перчатки","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1]]},
-{"id":"light_boots","name":"Лёгкие сапоги","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1]]},
 {"id":"medium_cuirass","name":"Средняя кираса","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",4],["rivets",10]]},
 {"id":"medium_helm","name":"Средний шлем","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",2],["rivets",5]]},
-{"id":"medium_legs","name":"Средние поножи","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",3],["rivets",8]]},
 {"id":"medium_gloves","name":"Средние перчатки","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1],["rivets",3]]},
-{"id":"medium_boots","name":"Средние сапоги","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@soft",1],["rivets",3]]},
 {"id":"heavy_cuirass","name":"Тяжёлая кираса","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",6],["straps",2]]},
 {"id":"heavy_helm","name":"Тяжёлый шлем","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",3],["straps",1]]},
-{"id":"heavy_legs","name":"Тяжёлые поножи","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",4],["straps",2]]},
 {"id":"heavy_gloves","name":"Тяжёлые перчатки","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",2],["straps",1]]},
-{"id":"heavy_boots","name":"Тяжёлые сапоги","cat":"Броня","base":"защита","matters":"прочность, жар, холод","parts":[["@metal",2],["straps",1]]},
 {"id":"ring","name":"Кольцо","cat":"Украшения","base":"без урона","matters":"магия камня","parts":[["wire",1]]},
 {"id":"amulet","name":"Амулет","cat":"Украшения","base":"без урона","matters":"магия, дух","parts":[["straps",1],["@gem",1]]},
 {"id":"pickaxe","name":"Кирка","cat":"Инструменты","base":"добыча руды","matters":"твёрдость","parts":[["@metal",2],["billet",1]]},
@@ -770,38 +775,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | icon_feralas_flake | 128 | feralas_flake | сумка | тлеющая чешуйка со знаком
 [ ] | icon_glue | 128 | glue | сумка | горшок тёмного клея
 [ ] | icon_bowstring | 128 | bowstring | сумка | свёрнутая тетива
-[ ] | item_dagger | 256 | dagger | сумка | короткий кинжал; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_short_bow | 256 | short_bow | сумка | короткий изогнутый лук; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_long_bow | 256 | long_bow | сумка | длинный лук в рост человека; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_crossbow | 256 | crossbow | сумка | арбалет; металл нейтральный серый, цвет материала игра добавит позже
 [x] | item_arrows | 256 | arrows | сумка | пучок стрел; металл нейтральный серый, цвет материала игра добавит позже | engine/assets/materials-v1/item_arrows.png
-[ ] | item_staff | 256 | staff | сумка | деревянный посох с камнем в навершии; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_wand | 256 | wand | сумка | короткий жезл с камнем; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_drum | 256 | drum | сумка | шаманский бубен; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_bound_shield | 256 | bound_shield | сумка | щит, окованный металлом; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_metal_shield | 256 | metal_shield | сумка | цельный металлический щит; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_light_cuirass | 256 | light_cuirass | сумка | нагрудник, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_light_helm | 256 | light_helm | сумка | шлем, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_light_legs | 256 | light_legs | сумка | защита ног, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_light_gloves | 256 | light_gloves | сумка | пара перчаток, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_light_boots | 256 | light_boots | сумка | пара сапог, ткань и мягкая кожа; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_medium_cuirass | 256 | medium_cuirass | сумка | нагрудник, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_medium_helm | 256 | medium_helm | сумка | шлем, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_medium_legs | 256 | medium_legs | сумка | защита ног, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_medium_gloves | 256 | medium_gloves | сумка | пара перчаток, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_medium_boots | 256 | medium_boots | сумка | пара сапог, дублёная кожа с клёпками; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_heavy_cuirass | 256 | heavy_cuirass | сумка | нагрудник, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_heavy_helm | 256 | heavy_helm | сумка | шлем, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_heavy_legs | 256 | heavy_legs | сумка | защита ног, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_heavy_gloves | 256 | heavy_gloves | сумка | пара перчаток, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_heavy_boots | 256 | heavy_boots | сумка | пара сапог, металлические пластины; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_ring | 256 | ring | сумка | простое кольцо; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_amulet | 256 | amulet | сумка | амулет на шнурке; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_pickaxe | 256 | pickaxe | сумка | кирка; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_wood_axe | 256 | wood_axe | сумка | топор лесоруба; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_hammer | 256 | hammer | сумка | кузнечный молот; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_sickle | 256 | sickle | сумка | серп; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_skinning_knife | 256 | skinning_knife | сумка | короткий нож с изогнутым лезвием; металл нейтральный серый, цвет материала игра добавит позже
 [ ] | potion_heal_small | 128 | heal_small | сумка | маленький флакон с красной жидкостью
 [ ] | potion_heal | 128 | heal | сумка | флакон с оранжево-красной жидкостью
 [ ] | potion_heal_great | 128 | heal_great | сумка | большой флакон со светящейся золотой жидкостью
@@ -884,12 +858,6 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | icon_spirit_ore | 128 | spirit_ore | сумка | руда с бледным свечением в трещинах | Resurse/assets/upload/images/materials/spirit_trace_ore/spirit_trace_ore-spirit_trace_ore-icon.png
 [x] | icon_planks | 128 | planks | сумка | стопка досок | Resurse/assets/upload/images/materials/sand_lord_plank/sand_lord_plank-sand_lord_plank-icon.png
 [x] | icon_billet | 128 | billet | сумка | ровный деревянный брус | Resurse/assets/upload/images/materials/wooden_shaft/wooden_shaft-wooden_shaft-icon.png
-[x] | item_sword | 256 | sword | сумка | прямой одноручный меч; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/item_sword.png
-[x] | item_greatsword | 256 | greatsword | сумка | длинный двуручный меч; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/w_greatsword.png
-[x] | item_axe | 256 | axe | сумка | боевой топор; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/item_axe.png
-[x] | item_mace | 256 | mace | сумка | булава с гранями; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/w_mace.png
-[x] | item_spear | 256 | spear | сумка | копьё; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/w_spear.png
-[x] | item_wood_shield | 256 | wood_shield | сумка | круглый деревянный щит с умбоном; металл нейтральный серый, цвет материала игра добавит позже | engine/docs/materials/art/s_round.png
 
 # 4. Позже: остальное в мире
 [ ] | vein_felendar | 256 | felendar | мир | выход породы высотой около метра с хорошо видной жилой: чёрно-красный, будто внутри тлеет жар
@@ -1036,6 +1004,46 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | tree_aspen | 450 | aspen | мир | дерево целиком, без корней и земли: осина | engine/assets/nature-expansion-v1/aspen.png
 [x] | tree_rowan | 450 | rowan | мир | дерево целиком, без корней и земли: рябина с ягодами | engine/assets/nature-expansion-v1/rowan.png
 </script>
+<script type="text/plain" id="equipment">
+# Вещи на персонаже. [x] — модель уже есть в Asset Composer, рисовать не надо. [ ] — нужно сделать там и вписать id модели.
+# галочка | id | название | модель | примечание
+# Оружие
+[ ] | dagger | Кинжал | | короткий клинок в одну руку
+[x] | sword | Меч | weapons_2 |
+[x] | greatsword | Двуручный меч | weapons_3 |
+[x] | axe | Топор | weapons_4 |
+[x] | mace | Булава | weapons_5 |
+[x] | spear | Копьё | weapons_1 |
+[x] | short_bow | Короткий лук | weapons_0 |
+[ ] | long_bow | Длинный лук | | в рост персонажа
+[ ] | crossbow | Арбалет | |
+[ ] | staff | Посох | | с камнем в навершии; простой деревянный уже есть: work_tools_17
+[ ] | wand | Жезл | | короткий, с камнем
+[ ] | drum | Бубен | | шаманский
+# Щиты
+[x] | wood_shield | Деревянный щит | weapons_6 |
+[ ] | bound_shield | Окованный щит | |
+[ ] | metal_shield | Железный щит | |
+# Броня, шлемы, перчатки
+[x] | light_cuirass | Лёгкая кираса | clothes_1 |
+[x] | light_helm | Лёгкий шлем | helmets_3 |
+[ ] | light_gloves | Тканевые перчатки | | новая палитра в наборе рук chibi-hands-v1
+[x] | medium_cuirass | Средняя кираса | clothes_3 |
+[x] | medium_helm | Средний шлем | helmets_2 |
+[x] | medium_gloves | Кожаные перчатки | chibi-hands-v1:leather |
+[x] | heavy_cuirass | Тяжёлая кираса | clothes_5 |
+[x] | heavy_helm | Тяжёлый шлем | helmets_0 |
+[x] | heavy_gloves | Стальные рукавицы | chibi-hands-v1:steel |
+# Инструменты
+[x] | pickaxe | Кирка | work_tools_0 |
+[x] | wood_axe | Топор лесоруба | weapons_4 | тот же, что боевой топор
+[x] | hammer | Молот | work_tools_3 |
+[ ] | sickle | Серп | | в Composer есть только коса: work_tools_6
+[x] | skinning_knife | Нож для шкур | work_tools_14 |
+# Украшения: на персонаже не видны, нужен только значок, тоже из Asset Composer
+[ ] | ring | Кольцо | |
+[ ] | amulet | Амулет | |
+</script>
 <script>
 const C=JSON.parse(document.getElementById('data').textContent),DONE={},PICS=[];
 let section='';
@@ -1046,6 +1054,14 @@ for(const l of document.getElementById('pictures').textContent.split('\n')){
   if(a[0]!=='[ ]')DONE[a[1]]=a[6]||'-';
 }
 C.basic.forEach(b=>{b.art=b.id;DONE[b.id]=b.img});
+const EQUIP=[];let kind='';
+const thumb=m=>'mod_'+m.toLowerCase().replace(/[^a-z0-9]+/g,'_');
+for(const l of document.getElementById('equipment').textContent.split('\n')){
+  if(l.startsWith('# ')){kind=l.slice(2);continue}
+  const a=l.split('|').map(x=>x.trim());if(!/^\[[ xх]\]$/i.test(a[0]))continue;
+  const e={done:a[0]!=='[ ]',id:a[1],name:a[2],module:a[3],note:a[4]||'',kind};EQUIP.push(e);
+  if(e.module)DONE[thumb(e.module)]='engine/docs/materials/art/'+thumb(e.module)+'.png';
+}
 const GROUP={metal:'Металлы',alloy:'Сплавы',wood:'Деревья',stone:'Камни',fuel:'Топливо и соли',gem:'Самоцветы',crystal:'Кристаллы и минералы',creature:'Части существ и ткани',plant:'Травы и грибы',liquid:'Жидкости',ritual:'Рунное и ритуальное',made:'Заготовки'};
 const SRC={'Л':'лор','Р':'старый редактор','М':'реальный мир','Н':'придумано'};
 const ROM=['','I','II','III','IV','V','VI'];
@@ -1101,7 +1117,9 @@ function open_(id){
     if(o.matters)h+=`<p>Важно у материала: ${esc(o.matters)}</p>`;
     h+=`<h3>Из чего делается</h3>${o.parts.map(p=>`<p>${part(p)}</p>`).join('')}`;
   }
-  h+=`<h3>Спрайты</h3>`+sprites.filter(s=>s.owner===o).map(spriteBlock).join('');
+  const e=EQUIP.find(x=>x.id===o.id),own=sprites.filter(s=>s.owner===o);
+  if(e)h+=`<h3>Модель в Asset Composer</h3>`+(e.done?`<p>${pic(thumb(e.module),96)}<code>${esc(e.module)}</code></p>`:`<p>Ещё не сделана. ${esc(e.note)}</p>`);
+  if(own.length)h+=`<h3>Картинки</h3>`+own.map(spriteBlock).join('');
   $('#side').innerHTML=h;$('#side').scrollTop=0;$('#dlg').classList.add('on');
 }
 
@@ -1141,11 +1159,12 @@ function totals(b){const out={},logs={};
 function needs(b){const set=new Set();
   const walk=id=>{const m=by[id];if(m.group==='metal'||m.group==='alloy')set.add('горн').add('наковальня').add('молот');if(id==='leather')set.add('чан для дубления');if(id==='cloth')set.add('ткацкий станок');if(m.recipe)m.recipe.forEach(([p])=>p[0]==='@'||walk(p))};
   b.parts.forEach(p=>{if(p.via)set.add('верстак');walk(p.m)});return [...set].join(', ')||'верстак'}
-const KIND=b=>b.id.startsWith('w_')?'Оружие':b.id.startsWith('s_')?'Щиты':'Броня';
+const KIND=b=>b.id.startsWith('w_')?'Оружие':b.id.startsWith('s_')?'Щиты':b.id.startsWith('g_')?'Перчатки':'Броня';
 const stockBy={};C.stock.forEach(e=>stockBy[e.id]=e);
+const equipTable=()=>`<p><b>Есть модель: ${EQUIP.filter(e=>e.done).length} из ${EQUIP.length}. Сделать: ${EQUIP.filter(e=>!e.done).map(e=>esc(e.name.toLowerCase())).join(', ')}.</b></p><div class="scroll"><table><thead><tr><th></th><th>Вещь</th><th>Модель</th><th>Примечание</th></tr></thead><tbody>${EQUIP.map((e,i)=>(i===0||EQUIP[i-1].kind!==e.kind?`<tr><td colspan="4" class="mute">${esc(e.kind)}</td></tr>`:'')+`<tr><td>${e.done?pic(thumb(e.module)):''}</td><td>${esc(e.name)}</td><td>${e.done?`<span class="done">✓</span> <code>${esc(e.module)}</code>`:'сделать'}</td><td>${esc(e.note)}</td></tr>`).join('')}</tbody></table></div>`;
 const VIEW={
-  tasks:()=>`<div class="row"><button data-jump="t-art">Художнику: картинки</button><button data-jump="t-code">Программисту: код</button></div>`+$('#task-art').innerHTML+`<p><b>Готово ${sprites.filter(s=>DONE[s.name]).length} из ${sprites.length}.</b> Из первой очереди не хватает: ${sprites.filter(s=>s.section.startsWith('1.')&&!DONE[s.name]).map(s=>`<code>${s.name}</code>`).join(', ')||'ничего'}.</p>`+$('#task-code').innerHTML+`<div class="scroll"><table><thead><tr><th></th><th>id</th><th>Название</th><th class="n">кг</th><th>Из чего (выход)</th></tr></thead><tbody>${C.stock.map(e=>`<tr><td>${pic(e.icon)}</td><td><code>${e.id}</code></td><td>${esc(e.name)}</td><td class="n">${e.kg}</td><td>${e.recipe?e.recipe.map(([i,n])=>`${esc(stockBy[i].name)} ×${n}`).join(', ')+` (${e.out})`:'<span class="mute">добывается</span>'}</td></tr>`).join('')}</tbody></table></div>`,
-  basic:()=>`<p><b>Правило: у каждой вещи есть рецепт. Без рецепта вещь в игру не попадает. Исключение — артефакты.</b></p><p class="mute">Здесь все ${C.basic.length} вещей, которые сейчас есть в игре. Урон, защита и цена взяты из игры и не менялись. Составы и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p><p class="mute">«Добыть» считается целыми партиями: из одной плавки бронзы выходит больше накладок, чем нужно на вещь, остаток остаётся кузнецу.</p>`+['Оружие','Щиты','Броня'].map(g=>`<div class="row"><span class="mute">${g}:</span>${C.basic.filter(b=>KIND(b)===g).map(b=>`<button data-jump="r-${b.id}">${esc(b.name)}</button>`).join('')}</div>`).join('')+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
+  tasks:()=>`<div class="row"><button data-jump="t-art">Художнику: картинки</button><button data-jump="t-code">Программисту: код</button></div>`+$('#task-art').innerHTML.replace('<!--equipment-->',()=>equipTable())+`<p><b>Готово ${sprites.filter(s=>DONE[s.name]).length} из ${sprites.length}.</b> Из первой очереди не хватает: ${sprites.filter(s=>s.section.startsWith('1.')&&!DONE[s.name]).map(s=>`<code>${s.name}</code>`).join(', ')||'ничего'}.</p>`+$('#task-code').innerHTML+`<div class="scroll"><table><thead><tr><th></th><th>id</th><th>Название</th><th class="n">кг</th><th>Из чего (выход)</th></tr></thead><tbody>${C.stock.map(e=>`<tr><td>${pic(e.icon)}</td><td><code>${e.id}</code></td><td>${esc(e.name)}</td><td class="n">${e.kg}</td><td>${e.recipe?e.recipe.map(([i,n])=>`${esc(stockBy[i].name)} ×${n}`).join(', ')+` (${e.out})`:'<span class="mute">добывается</span>'}</td></tr>`).join('')}</tbody></table></div>`,
+  basic:()=>`<p><b>Правило: у каждой вещи есть рецепт. Без рецепта вещь в игру не попадает. Исключение — артефакты.</b></p><p class="mute">Здесь все вещи игры и две пары перчаток, которые ещё надо добавить. Урон, защита и цена взяты из игры и не менялись. Составы и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p><p class="mute">«Добыть» считается целыми партиями: из одной плавки бронзы выходит больше накладок, чем нужно на вещь, остаток остаётся кузнецу.</p>`+['Оружие','Щиты','Броня','Перчатки'].map(g=>`<div class="row"><span class="mute">${g}:</span>${C.basic.filter(b=>KIND(b)===g).map(b=>`<button data-jump="r-${b.id}">${esc(b.name)}</button>`).join('')}</div>`).join('')+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
     return `<h2 id="r-${b.id}">${esc(b.name)}</h2><div class="row">${pic(b.art,112)}<p>${b.damage!==undefined?'Урон '+b.damage:'Защита '+b.armor} · цена ${b.price} · вес ${kg.toFixed(2)} кг<br><span class="mute"><code>${b.id}</code></span></p></div><div class="scroll"><table><thead><tr><th></th><th>Часть</th><th>Из чего</th><th class="n">Шт. и вес</th></tr></thead><tbody>${b.parts.map(p=>`<tr class="click" data-id="${p.m}"><td>${pic(p.icon)}</td><td>${esc(p.part)}</td><td><a class="l">${esc(p.what)}</a></td><td class="n">×${p.n}<br><span class="mute">${p.kg} кг</span></td></tr>`).join('')}</tbody></table></div><p><b>Добыть:</b> ${totals(b)}</p><p><b>Нужно:</b> ${needs(b)}</p><details><summary>Вся цепочка от добычи</summary><ul>${b.parts.map(p=>p.via?`<li>${esc(p.what)} ×${p.n}<ul><li>бревно: ${link(by[p.m])} ×${Math.ceil(p.n/2)} <span class="mute">(из бревна выходит 2)</span></li></ul></li>`:chain(p.m,p.n)).join('')}</ul></details>`}).join(''),
   mat:()=>`<div class="row"><input type="search" id="q" placeholder="Поиск: название, место, свойство" value="${esc(f.q)}">${select('group','Группа',groupOpts,f.group)}${select('biome','Местность',biomes.map(b=>[b,b]),f.biome)}${select('rar','Редкость',[1,2,3,4,5,6].map(r=>[r,ROM[r]]),f.rar)}${select('src','Источник',Object.entries(SRC),f.src)}</div><p class="mute">Свойства по шкале 0–5: Тв твёрдость, Пр прочность, Гб гибкость, Жр жар, Хл холод, Мг магия, Дх дух. Вес предмета считается по плотности. Все числа — предложения.</p><div id="rows">${matTable()}</div>`,
   make:()=>{const cats=[...new Set(C.items.map(i=>i.cat))];
