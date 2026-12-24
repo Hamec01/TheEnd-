@@ -1,0 +1,57 @@
+using TheEnd.Contracts.Foundation;
+
+namespace TheEnd.Runtime.Gameplay;
+
+/// <summary>What the rules, the bar at the bottom and the window of skills all ask about a skill.</summary>
+public static class SkillRules
+{
+    public const string Passive = "passive", Bash = "bash";
+    /// <summary>The places for skills and their buttons, in the order they stand on the screen.</summary>
+    public const int Slots = 8;
+    public static readonly IReadOnlyList<string> Keys = ["Q", "W", "E", "R", "A", "S", "D", "F"];
+    public static bool IsPassive(SkillDefinition skill) => skill.Shape == Passive;
+
+    /// <summary>What a passive skill counts shots for, the blow of every so many.</summary>
+    public static bool CountsShots(SkillDefinition skill) => IsPassive(skill) && skill.EveryShot is > 1;
+    public static bool IsShield(ItemDefinition? held) => held is not null && held.Kind != "weapon";
+    public static bool IsBow(ItemDefinition? held) => held is not null && MeleeTrace.Attacks(held, GameWorld.DefaultHero.Attack).All(a => a.Type == GameWorld.Shot);
+    public static bool IsMelee(ItemDefinition? held) => held is not null && MeleeTrace.Attacks(held, GameWorld.DefaultHero.Attack).Any(a => a.Type != GameWorld.Shot);
+
+    /// <summary>What must be in the hands for this skill and is not; null when all is there.</summary>
+    public static string? Lacks(SkillDefinition skill, ItemDefinition? main, ItemDefinition? off) =>
+        skill.Shape == Bash && !IsShield(off) ? "нужен щит"
+        : skill.Shape == GameWorld.Leap && !IsMelee(main) ? "нужно оружие ближнего боя"
+        : CountsShots(skill) && !IsBow(main) ? "нужен лук" : null;
+
+    public static IEnumerable<SkillDefinition> Of(ProjectDocument project, GameWorldState world)
+    {
+        var hero = project.Characters.FirstOrDefault(c => c.Id == world.Actors[0].CharacterId); if (hero is null) yield break;
+        foreach (var id in hero.SkillIds) if (project.Skills.FirstOrDefault(s => s.Id == id) is { } skill) yield return skill;
+    }
+    public static SkillDefinition? At(ProjectDocument project, GameWorldState world, int slot) =>
+        slot >= 0 && slot < world.SkillSlots.Count && world.SkillSlots[slot] is { Length: > 0 } id ? project.Skills.FirstOrDefault(s => s.Id == id) : null;
+
+    /// <summary>A passive skill does its work at this very moment: the breath of the badly hurt, the arrow about to be the strong one.</summary>
+    public static bool Works(SkillDefinition skill, GameWorldState world) => IsPassive(skill)
+        && (skill.BelowHp is { } share && world.Actors[0] is { Hp: > 0 } hero && hero.Hp < hero.MaxHp * share
+            || CountsShots(skill) && (world.ShotCount ?? 0) >= skill.EveryShot - 1 && (world.Stamina ?? HeroRules.MaxStamina(world.SpentPoints)) >= (skill.StaminaCost ?? 0));
+
+    /// <summary>The numbers of a skill in words, a line each, for its window.</summary>
+    public static IEnumerable<string> Facts(SkillDefinition s)
+    {
+        if (s.BelowHp is { } below) yield return $"Действует, пока здоровья меньше {below * 100:0}%";
+        if (s.RunSpeed is > 0 and var faster) yield return $"Бег быстрее на {faster * 100:0}%";
+        if (s.RunSaving is > 0 and var saving) yield return $"Стамина на бег тратится медленнее на {saving * 100:0}%";
+        if (CountsShots(s)) yield return $"Каждая {s.EveryShot:0}-я стрела: урон ×{s.ShotFactor ?? 1:0.##}";
+        if (s.StaminaCost is > 0 and var cost) yield return CountsShots(s) ? $"Стамина за сильную стрелу: {cost:0}" : $"Стамина: {cost:0}";
+        if (IsPassive(s)) yield break;
+        if (s.Shape == GameWorld.Leap) yield return $"Урон в центре: {s.WeaponFactor ?? GameWorld.LeapWeaponFactor:0.##} удара оружием + {s.Damage:0}"; else if (s.Damage > 0) yield return $"Урон: {s.Damage:0}";
+        if (s.WindupMs >= 300) yield return $"Подготовка: {s.WindupMs / 1000:0.#} с";
+        yield return $"Дальность: {s.Range:0.#} м";
+        if (s.Shape is "area" or GameWorld.Leap) yield return $"Радиус удара: {s.Radius:0.#} м";
+        if (s.StunMs is > 0 and var stun) yield return $"Оглушение: {stun / 1000:0.#} с";
+        if (s.Shape == Bash) yield return "Отбрасывает врагов";
+        if (s.PrepareGuard is > 0 and var guard) yield return $"При подготовке урон по вам меньше на {guard * 100:0}%";
+        if (s.CooldownMs > 0) yield return $"Перезарядка: {s.CooldownMs / 1000:0.#} с";
+    }
+}

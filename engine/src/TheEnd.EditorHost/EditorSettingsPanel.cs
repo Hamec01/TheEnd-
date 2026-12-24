@@ -21,7 +21,7 @@ public sealed class EditorSettingsPanel : ContentControl
         stack.Children.Add(Ui.Title("Раскладки"));
         stack.Children.Add(layouts);
         stack.Children.Add(Ui.Title("Клавиши"));
-        stack.Children.Add(Ui.Label("Хранятся на этом компьютере. Клавиши игры (Q W E R Z S, Esc, Tab) отдельные и с этими не спорят.", true, 11));
+        stack.Children.Add(Ui.Label("Хранятся на этом компьютере. Клавиши игры (Q W E R A S D F Z X, Esc, Tab) отдельные и с этими не спорят.", true, 11));
         var boxes = new Dictionary<string, TextBox>();
         foreach (var command in KeyMap.Commands)
         {

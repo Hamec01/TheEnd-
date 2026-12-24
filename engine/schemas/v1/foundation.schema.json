@@ -2339,7 +2339,7 @@
             "maxLength": 100,
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
-          "maxItems": 8
+          "maxItems": 64
         },
         "motionSet": {
           "type": "string",
@@ -3068,6 +3068,19 @@
           "type": "string",
           "maxLength": 100
         },
+        "mood": {
+          "type": "string",
+          "enum": [
+            "sleep",
+            "howl",
+            "snarl"
+          ]
+        },
+        "stunSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
         "heroDamage": {
           "type": "number",
           "minimum": 0,
@@ -3647,6 +3660,28 @@
           "type": "string",
           "maxLength": 100
         },
+        "stamina": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "shotCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "skillSlots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]*$"
+          },
+          "maxItems": 8
+        },
+        "sprinting": {
+          "type": "boolean"
+        },
         "shopNpcId": {
           "type": "string",
           "maxLength": 100
@@ -3749,7 +3784,10 @@
             "takeAll",
             "openDoor",
             "knockDoor",
-            "leaveRoom"
+            "leaveRoom",
+            "sprint",
+            "unsprint",
+            "assignSkill"
           ]
         },
         "x": {
@@ -3769,6 +3807,11 @@
         "itemId": {
           "type": "string",
           "maxLength": 100
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
         },
         "skillId": {
           "type": "string",
@@ -4080,7 +4123,10 @@
             "projectile",
             "area",
             "cone",
-            "dash"
+            "dash",
+            "leap",
+            "bash",
+            "passive"
           ]
         },
         "damage": {
@@ -4129,6 +4175,61 @@
         "vfxEntryId": {
           "type": "string",
           "maxLength": 100
+        },
+        "staminaCost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "stunMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60000
+        },
+        "weaponFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "edgeShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "prepareGuard": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "belowHp": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "runSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "runSaving": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "everyShot": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 100
+        },
+        "shotFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
         },
         "impactVfxEntryId": {
           "type": "string",
@@ -4247,6 +4348,9 @@
           "maximum": 1000
         },
         "heavy": {
+          "type": "boolean"
+        },
+        "strong": {
           "type": "boolean"
         },
         "traveled": {

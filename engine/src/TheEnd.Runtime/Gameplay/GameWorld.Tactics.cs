@@ -3,7 +3,7 @@ namespace TheEnd.Runtime.Gameplay;
 /// <summary>
 /// How armed enemies fight. They come in, strike, step back and look for the next moment instead of standing toe to toe: whoever misses is
 /// answered, whoever hides behind a guard is walked round or beaten through, and of several only some strike while the rest take the other
-/// side. Everything they do is seen coming: a blow still has its windup. Bare hands and beasts simply go for their enemy.
+/// side. Everything they do is seen coming: a blow still has its windup. Bare hands simply go for their enemy; how a pack of wolves meets it is in GameWorld.Beasts.
 /// </summary>
 public sealed partial class GameWorld
 {
@@ -16,8 +16,8 @@ public sealed partial class GameWorld
     public const double GuardSeen = .4, FlankSeconds = 1.6; public const int GuardBreakPercent = 60;
     private const double Sidling = .75, TurnGivenUp = 3;
 
-    /// <summary>Whether this one fights with sense: it has a weapon, and one for close fighting.</summary>
-    private bool Fences(Actor actor) => characters[actor.CharacterId].WeaponItemId is not null && !Shoots(actor);
+    /// <summary>Whether this one fights with sense: it has a weapon, and one for close fighting, or it is a wolf.</summary>
+    private bool Fences(Actor actor) => (characters[actor.CharacterId].WeaponItemId is not null || IsBeast(actor)) && !Shoots(actor);
     /// <summary>One who cannot answer now: thrown off balance, or done with a swing that met nobody.</summary>
     private static bool IsOpen(Actor target) => target.Action is "stagger" or "fumble" || target.Action == "recovery" && target.CastSkillId is null && target.HitIds.Count == 0;
     /// <summary>0..99 for a decision, the same in every replay. The bits are mixed through: blows have numbers in a row, their rolls must not.</summary>

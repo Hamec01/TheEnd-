@@ -216,6 +216,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
     {
         row.Children.Add(Ui.Button("＋ Новый персонаж", () => Create("neutral")));
         row.Children.Add(Ui.Button("＋ Новый враг", () => Create("hostile")));
+        row.Children.Add(Ui.Button("＋ Новый волк", CreateWolf, "Живёт у места, где поставлен: спит, гуляет, воет. Пока его не тронут, не нападает; тронули одного — отвечают все волки рядом. Окрас меняется в «Вид»."));
         row.Children.Add(Ui.Button("Дублировать", () =>
         {
             if (Session.Project is not { } p || Current is not { } c) return;
@@ -229,6 +230,11 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         }, "Не удалит персонажа, которого используют квест, арена или карта: скажет, кто именно."));
     }
     private void SaveIfNeeded() => SaveDraft();
+    private void CreateWolf()
+    {
+        if (Session.Project is not { } p) return; var value = ContentAuthoring.NewWolf(p, Beasts.All[0].MotionSet);
+        if (Session.Apply([.. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
+    }
     private void Create(string role)
     {
         if (Session.Project is not { } p) return;
@@ -268,12 +274,14 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var looks = new GroupBox { Header = "Внешность" }; var l = new StackPanel(); looks.Content = l; f.Children.Add(looks);
         var sets = new List<(string Id, string Name)> { (ComposerPackLibrary.BareMotionSet, "Чиби без внешности") };
         sets.AddRange(Session.Library.CharacterMotionSets().Select(s => (s.MotionSet, s.Name)));
+        sets.AddRange(Beasts.All);
         if (c.MotionSet is { } own && sets.All(s => s.Id != own)) sets.Add((own, own + " (нет в библиотеке)"));
         var look = Choice(l, "Вид", sets, c.MotionSet, "Метка без анимации");
         var picture = new ContentControl(); l.Children.Add(picture);
         void ShowLook()
         {
-            picture.Content = ChibiRig.LookOf(look.Value) is { } id && Session.Library.Rig is { } rig && rig.Looks.TryGetValue(id, out var known) && known.Heads.TryGetValue("/neutral", out var cell)
+            var beast = Beasts.BeastOf(look.Value); var painted = System.IO.Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.Pack, beast + "_howl-right.png");
+            picture.Content = beast is not null ? System.IO.File.Exists(painted) ? Preview(painted, [0, 0, 512, 384]) : null : ChibiRig.LookOf(look.Value) is { } id && Session.Library.Rig is { } rig && rig.Looks.TryGetValue(id, out var known) && known.Heads.TryGetValue("/neutral", out var cell)
                 ? Preview(Session.Library.RigFilePath(known.Sheet), cell) : null;
         }
         ShowLook(); look.SelectionChanged += (_, _) => ShowLook();
@@ -282,7 +290,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var stats = new GroupBox { Header = "Характеристики" }; var s = new StackPanel(); stats.Content = s; f.Children.Add(stats);
         var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Агрессия, м", c.AggroRadius);
         var mass = Number(s, "Вес, кг", c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass);
-        s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя.", true, 11));
+        s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя и нападает. 0 — сам не нападает, но на удар ответит.", true, 11));
         var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за всё здоровье врага (0 — по 1 за каждые 10 урона)", c.RewardXp); var level = Number(s, "Уровень", c.Level ?? 0);
         s.Children.Add(Ui.Label(c.Role == "player" ? $"Это сила героя без очков. На 1 уровне к здоровью добавляется {HeroRules.HpPerConstitution * HeroRules.StartStat:0} от Телосложения."
             : $"Опыт идёт сразу за каждый удар, по доле снятого здоровья. Уровень 0 — не задан, враг считается 1 уровня. Чем герой старше врага, тем опыта меньше: на {HeroRules.WeakGap:0} уровней — в {HeroRules.WeakTimes:0} раз. Ориентир для опыта: 10 × уровень.", true, 11));
@@ -290,7 +298,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
 
         var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);
         var weapon = Choice(g, "Оружие", project.Items.Where(i => i.Kind == "weapon").Select(i => (i.Id, i.Name)), c.WeaponItemId, "Без оружия (обычная атака)");
-        var skills = ManyField(g, c.Role == "player" ? "Умения (Q W E R по порядку)" : "Умения", project.Skills.Select(x => (x.Id, x.Name)).ToList(), c.SkillIds, 4);
+        var skills = ManyField(g, c.Role == "player" ? "Умения и навыки (что на какой кнопке, решает игрок)" : "Умения", project.Skills.Select(x => (x.Id, x.Name)).ToList(), c.SkillIds, 64);
         var loot = ManyField(g, "Добыча", project.Items.Select(i => (i.Id, i.Name)).ToList(), c.LootItemIds);
         var dialogue = Field(f, "Реплика без квеста", c.Dialogue, true);
 

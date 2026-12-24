@@ -1,0 +1,65 @@
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
+
+/// <summary>Wolves: at peace at their lair until one is struck, then all together.</summary>
+static class BeastChecks
+{
+    public static void Run(Action<bool, string> check)
+    {
+        const double Tick = GameWorld.PartSeconds;
+        var fists = new AttackProfile { Damage = 10, Range = 1.2, ArcDegrees = 100, WindupMs = 100, ActiveMs = 100, RecoveryMs = 100 };
+        ProjectDocument Wood(double aggro, params (double X, double Z)[] lairs)
+        {
+            var p = new ProjectDocument
+            {
+                SchemaVersion = 1, Id = "project-wolves", Name = "Волки", Revision = 1, Assets = [], Spaces = [new() { Id = "world-main", Width = 200, Depth = 200, ChunkSize = 64, ReferenceAssetId = null }], Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Items = [], Skills = [],
+                Placements = [new() { Id = "spawn", AssetId = "a", SpaceId = "world-main", X = 50, Z = 50, Width = 1, Height = 1, Rotation = 0, Kind = "spawn" },
+                    .. lairs.Select((l, i) => new WorldPlacement { Id = "wolf-" + i, AssetId = "a", SpaceId = "world-main", X = l.X, Z = l.Z, Width = 1, Height = 1, Rotation = 0, Kind = "npc", Overrides = new() { Links = new() { DefinitionId = "wolf" } } })],
+                Characters = [new() { Id = "hero", Name = "hero", Role = "player", MaxHp = 5000, Armor = 0, MoveSpeed = 5, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = fists }], Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 }
+            };
+            return p with { Characters = [.. p.Characters, ContentAuthoring.NewWolf(p, "beast:wolf_grey") with { Id = "wolf", AggroRadius = aggro, MaxHp = 400 }] };
+        }
+        static void For(GameWorld w, double seconds, Action<GameWorldState>? each = null) { for (var n = 0; n < Math.Round(seconds / Tick); n++) { w.StepPart(); if (each is not null && n % 12 == 0) each(w.State()); } }
+
+        var Full = new GameWorld(Wood(0)).State().Actors[0].MaxHp;
+        // A hero walks right through the lair and nobody touches it; two minutes of a wolf's life.
+        var calm = new GameWorld(Wood(0, (52, 50), (56, 53), (54, 46))); calm.Input(new() { Type = "moveTo", X = 60, Z = 50 }); var moods = new HashSet<string>(); double farthest = 0; var walked = false;
+        For(calm, 120, s => { foreach (var a in s.Actors.Skip(1)) { moods.Add(a.Mood ?? (a.Moving ? "walk" : "stand")); walked |= a.Moving; farthest = Math.Max(farthest, Math.Sqrt(Math.Pow(a.X - a.HomeX, 2) + Math.Pow(a.Z - a.HomeZ, 2))); } });
+        check(calm.State().Actors[0].Hp == Full && walked && moods.Contains("sleep") && !moods.Contains("snarl") && farthest is > 1 and < GameWorld.RoamRadius + 1.5, $"wolves: left alone they sleep and walk about their lair, no farther than {farthest:0.0} m, and touch nobody");
+
+        // One is struck: the near ones come, the far one does not hear.
+        var fight = new GameWorld(Wood(0, (51.1, 50), (58, 54), (56, 44), (90, 90))); fight.Input(new() { Type = "toggleCombat" }); if (!fight.CombatMode) fight.Input(new() { Type = "toggleCombat" });
+        fight.Input(new() { Type = "strike", X = 51.1, Z = 50 }); var sung = false; var came = new HashSet<string>(); double lost = 0; var leapt = 0.0; Dictionary<string, (double X, string Action)> last = [];
+        For(fight, 14, s =>
+        {
+            sung |= s.Actors.Any(a => a.Mood == "howl"); foreach (var a in s.Actors.Skip(1)) { if (Math.Abs(a.X - s.Actors[0].X) < 4 && Math.Abs(a.Z - s.Actors[0].Z) < 4) came.Add(a.Id); if (a.Action == "active") leapt++; } lost = Full - s.Actors[0].Hp;
+        });
+        var end = fight.State().Actors;
+        check(sung && lost > 0 && leapt > 0 && came.Count == 3 && end[4].Mood != "snarl" && Math.Abs(end[4].X - 90) < 7, $"wolves: one is struck, one howls and all three near ones come and bite ({lost:0} harm); the one far off stays");
+        check(GameWorld.Restore(Wood(0, (51.1, 50), (58, 54), (56, 44), (90, 90)), fight.State(), 0).State().Actors.Select(a => a.Mood).SequenceEqual(end.Select(a => a.Mood)), "wolves: a save keeps what they are at");
+        // Who runs away far enough is let go.
+        var state = fight.State(); var away = GameWorld.Restore(Wood(0, (51.1, 50), (58, 54), (56, 44), (90, 90)), state with { Actors = [state.Actors[0] with { X = 120, Z = 20 }, .. state.Actors.Skip(1)] }, 0); For(away, 12);
+        check(away.State().Actors.Skip(1).All(a => a.Mood != "snarl" && Math.Abs(a.X - a.HomeX) < 7), "wolves: who gets far away is left alone, and they go home");
+
+        // The leap carries, and one who steps aside is missed.
+        GameWorldState Leap(bool aside, out double went)
+        {
+            var w = new GameWorld(Wood(8, (52.4, 50))); double from = 0; went = 0;
+            for (var n = 0; n < 5 / Tick; n++)
+            {
+                w.StepPart(); var a = w.State().Actors[1];
+                if (a.Action == "windup") { from = a.X; if (aside) w.Input(new() { Type = "moveTo", X = 50, Z = 58 }); }
+                if (a.Action == "recovery") { went = Math.Abs(a.X - from); break; }
+            }
+            return w.State();
+        }
+        var bitten = Leap(false, out var carried); var missed = Leap(true, out var flew);
+        check(bitten.Actors[0].Hp < Full && missed.Actors[0].Hp == Full && flew > 1, $"wolves: the leap carries {flew:0.0} m and bites; one who steps aside is missed");
+
+        // The pictures are there for every colour.
+        var folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../assets", Beasts.Pack)); var known = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!);
+        check(Beasts.All.All(b => new[] { "run", "sleep", "attack", "guard", "howl", "death" }.All(c => known.TryGetValue(Beasts.BeastOf(b.MotionSet) + "_" + c, out var file) && File.Exists(Path.Combine(folder, file)))) && Beasts.BeastOf("look:knight") is null, "wolves: every colour has all its movements");
+    }
+}

@@ -56,11 +56,12 @@ public sealed partial class GameWorld
     {
         if (!HasAmmo(archer, attack)) { archer.Action = "idle"; archer.ActionTime = 0; archer.Attack = null; archer.Order = "none"; return; }
         if (archer.Id == PlayerId && attack.AmmoItemId is { } ammo) RemoveItem(ammo);
+        var strong = StrongShot(archer);
         effects.Add(new()
         {
             Id = "fx-" + (++serial), OwnerId = archer.Id, SkillId = attack.Id, Kind = "arrow", X = archer.X, Z = archer.Z, DirX = archer.AttackFacingX, DirZ = archer.AttackFacingZ,
-            Damage = attack.Damage * BlowPower(archer, attack) * (archer.Heavy ? HeavyDamage : 1), Push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (archer.Heavy ? HeavyPush : 1) * .5,
-            Speed = (attack.Speed ?? ArrowSpeed) * (archer.Heavy ? FullDrawSpeed : 1), Range = attack.Reach * (archer.Heavy ? FullDrawRange : 1.1), Heavy = archer.Heavy
+            Damage = attack.Damage * BlowPower(archer, attack) * (archer.Heavy ? HeavyDamage : 1) * (strong?.ShotFactor ?? 1), Push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (archer.Heavy ? HeavyPush : 1) * .5,
+            Speed = (attack.Speed ?? ArrowSpeed) * (archer.Heavy ? FullDrawSpeed : 1), Range = attack.Reach * (archer.Heavy ? FullDrawRange : 1.1), Heavy = archer.Heavy, Strong = strong is not null
         });
         archer.Action = "recovery"; archer.ActionTime = 0;
         if (archer.Id != PlayerId && Find(archer.LastTargetId ?? "") is { Alive: true } near && Distance(archer, near) < TooClose) archer.BackOff = BackOffSeconds;
@@ -102,7 +103,7 @@ public sealed partial class GameWorld
         if (guard is null)
         {
             var head = InHead(arrow.Id, target.Id, arrow.Heavy); var harm = head ? 1 + (HeadHarm - 1) * (Helmeted(target) ? HelmetLeaves : 1) : 1;
-            Damage(owner, target, arrow.Damage * harm, null, arrow.X, arrow.Z, arrow.Heavy, true, head); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
+            Damage(owner, target, arrow.Damage * harm, arrow.Strong ? Passives(owner).FirstOrDefault(SkillRules.CountsShots)?.Name : null, arrow.X, arrow.Z, arrow.Heavy, true, head); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
             return;
         }
         if (guard == "parry") target.Parried = true; else Shove(target, arrow.DirX, arrow.DirZ, arrow.Push * .5);

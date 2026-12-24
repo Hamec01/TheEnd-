@@ -8,7 +8,7 @@ const TABS: Record<Tab, string> = { characters: 'Персонажи', skills: '�
 const op = (type: EditOperation['type'], extra: Partial<EditOperation>): EditOperation => ({ type, name: null, width: null, depth: null, assetId: null, ...extra });
 const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().slice(0, 8)}`;
 const ROLE: Record<CharacterDefinition['role'], string> = { player: 'Игрок', ally: 'Союзник', neutral: 'Мирный', hostile: 'Враг' };
-const SHAPE: Record<SkillDefinition['shape'], string> = { projectile: 'Снаряд (скиллшот)', area: 'Область с задержкой', cone: 'Конус перед собой', dash: 'Рывок' };
+const SHAPE: Record<SkillDefinition['shape'], string> = { projectile: 'Снаряд (скиллшот)', area: 'Область с задержкой', cone: 'Конус перед собой', dash: 'Рывок', leap: 'Прыжок с ударом сверху', bash: 'Удар щитом', passive: 'Пассивное' };
 const OBJECTIVE: Record<QuestObjective['type'], string> = { talk: 'Поговорить', defeat: 'Победить', winArena: 'Победить на арене', collect: 'Собрать предмет',
   deliver: 'Принести предмет', useItem: 'Использовать предмет', payGold: 'Заплатить', enterZone: 'Войти в зону', inspect: 'Осмотреть объект',
   kill: 'Убить', choice: 'Сделать выбор', reachMarker: 'Дойти до точки', discoverZone: 'Открыть зону', interact: 'Взаимодействовать', escort: 'Сопроводить (пока не работает)' };

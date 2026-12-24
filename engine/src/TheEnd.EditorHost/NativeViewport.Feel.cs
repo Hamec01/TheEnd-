@@ -47,7 +47,7 @@ public sealed partial class NativeViewport
     private void PrepareFeel()
     {
         if (fxSheets is not null) return;
-        fxSheets = []; ReadSheets("combat-fx-v1"); ReadSheets("combat-wounds-v1");
+        fxSheets = []; ReadSheets("combat-fx-v1"); ReadSheets("combat-wounds-v1"); ReadSheets("skill-fx-v1");
     }
     private void ReadSheets(string pack)
     {
@@ -58,7 +58,7 @@ public sealed partial class NativeViewport
             var metres = 1f / manifest.RootElement.GetProperty("pixelsPerMetre").GetSingle();
             foreach (var a in manifest.RootElement.GetProperty("assets").EnumerateArray())
             {
-                var id = a.GetProperty("id").GetString()!; if (!FxUsed.Contains(id) && !WoundSheets.ContainsValue(id)) continue;
+                var id = a.GetProperty("id").GetString()!; if (pack != "skill-fx-v1" && !FxUsed.Contains(id) && !WoundSheets.ContainsValue(id)) continue;
                 using var file = File.OpenRead(Path.Combine(folder, Path.GetFileName(a.GetProperty("file").GetString()!)));
                 fxSheets![id] = new(Texture2D.FromStream(device, file), a.GetProperty("cellWidth").GetInt32(), a.GetProperty("cellHeight").GetInt32(), a.GetProperty("frames").GetInt32(),
                     a.GetProperty("fps").GetDouble(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), metres, a.GetProperty("playback").GetString() == "loop");
@@ -68,7 +68,7 @@ public sealed partial class NativeViewport
     }
     /// <summary>Sheets kept in video memory: those the fight shows today.</summary>
     private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break"];
-    private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; }
+    private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; ClearBeasts(); }
 
     /// <summary>One moment of a sheet standing by its pivot. The last frames thin out, so an effect goes and does not blink off.</summary>
     private void DrawFx(string id, double age, XPoint at, float angle, float size = 1, double hold = 0)

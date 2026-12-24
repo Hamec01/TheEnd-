@@ -38,7 +38,7 @@ public sealed partial class GameWorld
     private void SpendPoints(StatPoints more)
     {
         if (HeroRules.CannotSpend(Level, SpentPoints, more) is { } why) { Event("error", why); return; }
-        SpentPoints = HeroRules.Add(SpentPoints, more); SyncHero();
+        var stamina = MaxStamina; SpentPoints = HeroRules.Add(SpentPoints, more); SyncHero(); Stamina += MaxStamina - stamina;
         Event("info", $"Очки вложены: {string.Join(", ", HeroRules.All.Where(s => HeroRules.Get(more, s) > 0).Select(s => $"{HeroRules.Name(s)} +{HeroRules.Get(more, s)}"))}.");
     }
 

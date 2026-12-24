@@ -15,7 +15,7 @@ public sealed partial class NativeViewport
     private sealed record BowLook(Texture2D Limbs, XPoint Grip, float String, float Top, float Bottom);
     private sealed record BowCell(byte[] Pixels, int Width, int Height, XPoint Grip, float String, float Top, float Bottom);
     private readonly Dictionary<string, BowLook> bows = [];
-    private const float PullMetres = .36f;
+    private const float HoldMetres = .74f, PullMetres = .34f;
 
     private static bool IsBow(ProjectDocument project, string module) =>
         project.Items.Any(i => i.VisualModuleId == module && i.Attacks.Any(a => a.Type == GameWorld.Shot));
@@ -63,7 +63,7 @@ public sealed partial class NativeViewport
         var pull = drawing ? (float)Math.Clamp(actor.ActionTime / full, 0, 1) : 0;
         var ring = shot is not null && actor.Action == "recovery" ? MathF.Sin((float)actor.ActionTime * 110) * .035f * MathF.Max(0, 1 - (float)actor.ActionTime / .16f) : 0;
         var ready = drawing && actor.Heavy == true;
-        var centre = feet + facing * .6f + new XPoint(ready ? MathF.Sin((float)actor.ActionTime * 90) * .01f : 0, -HandHeight);
+        var centre = feet + facing * HoldMetres + new XPoint(ready ? MathF.Sin((float)actor.ActionTime * 90) * .01f : 0, -HandHeight);
         var scale = (float)(weapon.Size[1] / weapon.Rect[3] / WorldLaw.ComposerUnitsPerMetre);
         // The belly of the drawn bow looks away from its string: that side is turned to the target. Turned right over, it is mirrored back upright.
         var belly = bow.Grip.X < bow.String ? MathF.PI : 0; var angle = MathF.Atan2(facing.Y, facing.X) - belly;
@@ -71,7 +71,7 @@ public sealed partial class NativeViewport
         batch!.Draw(bow.Limbs, centre, null, tint, angle, new XPoint(bow.Grip.X, over ? bow.Limbs.Height - bow.Grip.Y : bow.Grip.Y), scale, over ? SpriteEffects.FlipVertically : SpriteEffects.None, 0);
         XPoint End(float y) => centre + Turn(new XPoint(bow.String - bow.Grip.X, (y - bow.Grip.Y) * side) * scale, angle);
         var nock = centre - facing * (Math.Abs(bow.String - bow.Grip.X) * scale + pull * PullMetres + ring);
-        foreach (var (thick, colour) in new[] { (.085f, new XColor(50, 35, 25)), (.045f, new XColor(225, 200, 160)) })
+        foreach (var (thick, colour) in new[] { (.036f, new XColor(50, 35, 25)), (.016f, new XColor(225, 200, 160)) })
         {
             DrawLine(End(bow.Top), nock, thick, colour); DrawLine(End(bow.Bottom), nock, thick, colour);
         }
@@ -80,7 +80,9 @@ public sealed partial class NativeViewport
             var length = ArrowPicture(attachment, loaded, nock, facing, tint, 1, true);
             if (ready) DrawFx("charge_glint", Math.Max(0, actor.ActionTime - full), nock + facing * length * .92f, 0, 1.1f, .08);
         }
-        DrawHand(hands, Grip, centre, tint, second: true); DrawHand(hands, drawing ? Pinch : Grip, nock, tint);
+        // Both arms lie along the shot, thumbs up: one fist round the grip, the other hooked on the string.
+        var aimed = hands with { Left = facing.X < 0 }; var back = -facing;
+        DrawHand(aimed, Grip, centre, tint, wrist: back); DrawHand(aimed, Grip, nock, tint, wrist: back);
     }
 
     /// <summary>The arrow of the pack, by its nock or its middle; returns its length.</summary>
@@ -110,6 +112,12 @@ public sealed partial class NativeViewport
         batch!.Draw(circle!, ground, null, new XColor(0, 0, 0, 60), 0, new XPoint(CircleSize / 2f), new XPoint(.4f / CircleSize, .14f / CircleSize), SpriteEffects.None, 0);
         var tail = Math.Min((float)arrow.Traveled, arrow.Heavy == true ? 2.4f : 1.2f);
         for (var i = 0; i < 4; i++) DrawLine(at, at - way * tail * (i + 1) / 4, arrow.Heavy == true ? .06f : .035f, Faint(arrow.Heavy == true ? new XColor(255, 235, 170) : XColor.White, .16f));
+        // The strong one burns: a wide hot trail.
+        if (arrow.Strong == true)
+        {
+            var burn = Math.Min((float)arrow.Traveled, 2.8f);
+            for (var i = 0; i < 6; i++) DrawLine(at, at - way * burn * (i + 1) / 6, .26f - i * .032f, Faint(i % 2 == 0 ? new XColor(255, 96, 20) : new XColor(255, 196, 70), .42f));
+        }
         ArrowPicture(attachment, loaded, at, way, XColor.White, 1, false);
     }
 }

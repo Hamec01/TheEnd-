@@ -136,7 +136,7 @@ public sealed class CombatFeel
         if (actor.Action == "stagger")
         {
             var back = (actor.AttackFacingX ?? actor.FacingX) >= 0 ? -1 : 1;
-            lean += back * .26 * Math.Cos(actor.ActionTime * 15) * Fade(actor.ActionTime, GameWorld.StaggerSeconds);
+            lean += back * .26 * Math.Cos(actor.ActionTime * 15) * Fade(actor.ActionTime, actor.StunSeconds ?? GameWorld.StaggerSeconds);
         }
         return new(lean, hurt, recoil);
     }
@@ -169,6 +169,8 @@ public sealed class CombatFeel
     }
 
     private Flinch Of(string id) { if (!bodies.TryGetValue(id, out var body)) bodies[id] = body = new(); return body; }
+    /// <summary>Someone heavy came down beside the hero: the picture jumps.</summary>
+    public void Stomp(double now) => Shake(now, MaxShake, 0, 1);
     private void Shake(double now, double size, double dx, double dz)
     {
         // A weaker shake never cuts off a stronger one still going.

@@ -40,6 +40,8 @@ public static class GameplayRules
             if (!string.IsNullOrEmpty(item.LinkedQuestId) && !questIds.Contains(item.LinkedQuestId))
                 Error($"items[{item.Id}].linkedQuestId", $"Квестовый предмет «{item.Name}» ссылается на неизвестный квест «{item.LinkedQuestId}».");
         }
+        foreach (var s in p.Skills.Where(s => s.Shape == GameWorld.Leap && (s.Radius <= 0 || s.Range <= 0))) Error($"skills[{s.Id}].radius", $"Прыжку «{s.Name}» нужны дальность и круг удара больше нуля.");
+        foreach (var s in p.Skills.Where(s => SkillRules.IsPassive(s) && s is not ({ RunSpeed: > 0 } or { RunSaving: > 0 } or { EveryShot: > 1, ShotFactor: > 1 }))) Warn($"skills[{s.Id}]", $"Пассивное умение «{s.Name}» ничего не меняет.");
         foreach (var c in p.Characters)
         {
             if (c.Role == "hostile" && c.RewardXp > 0 && c.Level is null) Warn($"characters[{c.Id}].level", $"У врага «{c.Name}» не задан уровень: он считается врагом 1 уровня, и опыт за него падает, как только герой вырастет.");

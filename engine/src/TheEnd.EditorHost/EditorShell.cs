@@ -504,7 +504,7 @@ public sealed class EditorShell : Window
         "", "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать · ПКМ или Esc — снять кисть",
         "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  Группа: клик берёт её целиком, второй клик — один объект",
         "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
-        "", "Игра", "  ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
+        "", "Игра", "  ПКМ — идти / атаковать / говорить · левый Shift (держать) — бежать · Q W E R A S D F — умения: зажать прицел, отпустить · K — умения и навыки · Z — оружие · X — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
 
     // ---------- Arrangements of panels ----------
     private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()

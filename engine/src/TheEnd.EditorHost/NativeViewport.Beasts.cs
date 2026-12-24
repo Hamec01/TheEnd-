@@ -1,0 +1,84 @@
+using System.IO;
+using System.Text.Json;
+using Microsoft.Xna.Framework.Graphics;
+using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
+using XColor = Microsoft.Xna.Framework.Color;
+using XPoint = Microsoft.Xna.Framework.Vector2;
+using XRectangle = Microsoft.Xna.Framework.Rectangle;
+
+namespace TheEnd.EditorHost;
+
+/// <summary>Animals: painted sheets of the wolves' pack, turned to the left by a mirror. What they do comes from the rules; here it is only shown.</summary>
+public sealed partial class NativeViewport
+{
+    private sealed record BeastSheet(Texture2D Texture, int Width, int Height, int Frames, double Fps, bool Loops, XPoint Pivot, float Metres);
+    private sealed class BeastGait { public double X, Z, At, Speed, Way; public bool Left; public string Clip = ""; public double Since; }
+    private readonly Dictionary<string, BeastSheet> beastSheets = []; private readonly HashSet<string> beastsRead = [];
+    private readonly Dictionary<string, BeastGait> gaits = [];
+    /// <summary>How far one round of the gallop and of the walk carries, metres: the paws keep to the ground.</summary>
+    private const double GallopMetres = 2.4, WalkMetres = 1.1, WalksBelow = 2.2;
+
+    private static string BeastFolder => Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.Pack);
+    /// <summary>The sheets of the animals of this world, read once before the first of them is seen.</summary>
+    private void PrepareBeasts(ProjectDocument project)
+    {
+        foreach (var beast in project.Characters.Select(c => Beasts.BeastOf(c.MotionSet)).OfType<string>()) if (beastsRead.Add(beast)) ReadBeast(beast);
+    }
+    private void ReadBeast(string beast)
+    {
+        try
+        {
+            using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(BeastFolder, "manifest.json")));
+            foreach (var a in manifest.RootElement.GetProperty("animations").EnumerateArray())
+            {
+                var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal)) continue;
+                using var file = File.OpenRead(Path.Combine(BeastFolder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
+                beastSheets[id] = new(Texture2D.FromStream(device, file), a.GetProperty("frameWidth").GetInt32(), a.GetProperty("frameHeight").GetInt32(), a.GetProperty("frames").GetInt32(), a.GetProperty("fps").GetDouble(),
+                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), 1 / a.GetProperty("pixelsPerMetre").GetSingle());
+            }
+        }
+        catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without its picture a beast is a token, as anyone else is.
+    }
+    private void ClearBeasts() { foreach (var sheet in beastSheets.Values) sheet.Texture.Dispose(); beastSheets.Clear(); beastsRead.Clear(); gaits.Clear(); }
+
+    private bool DrawBeast(string beast, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
+    {
+        if (!beastSheets.ContainsKey(beast + "_run")) return false;
+        if (!gaits.TryGetValue(actor.Id, out var gait)) gaits[actor.Id] = gait = new() { X = actor.X, Z = actor.Z, At = feelNow, Left = actor.FacingX < 0, Since = feelNow };
+        var passed = feelNow - gait.At;
+        if (passed > 0)
+        {
+            double dx = actor.X - gait.X, dz = actor.Z - gait.Z, went = Math.Sqrt(dx * dx + dz * dz); if (went > 3) went = dx = 0; // Put somewhere else.
+            gait.Speed += (went / passed - gait.Speed) * Math.Min(1, passed * 10); gait.Way += went;
+            // A runner looks where it runs, though its eyes are on the enemy; one that stands turns to him.
+            var look = actor.Moving && Math.Abs(dx) > went * .2 ? dx : actor.Moving ? 0 : actor.Action is "windup" or "active" or "recovery" ? actor.AttackFacingX ?? actor.FacingX : actor.FacingX;
+            if (Math.Abs(look) > 1e-4 && (actor.Moving || Math.Abs(look) > .15)) gait.Left = look < 0;
+            (gait.X, gait.Z, gait.At) = (actor.X, actor.Z, feelNow);
+        }
+        bool Has(string name) => beastSheets.ContainsKey(beast + "_" + name);
+        var blow = playWorld is { } fighting ? MeleeView.Current(project, fighting, actor) : null;
+        var walks = Has("walk") && gait.Speed < WalksBelow;
+        var clip = actor.Action == "dead" ? "death" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 ? walks ? "walk" : "run"
+            : actor.Mood switch { GameWorld.Sleeps => "sleep", GameWorld.Howls => "howl", GameWorld.Snarls => "guard", _ => actor.Action == "stagger" ? "guard" : Has("idle") ? "idle" : "howl:0" };
+        if (gait.Clip != clip) { gait.Clip = clip; gait.Since = feelNow; if (clip == "death") gait.Since -= Math.Min(600, actor.ActionTime); }
+        var still = clip.EndsWith(":0", StringComparison.Ordinal); if (!beastSheets.TryGetValue(beast + "_" + (still ? clip[..^2] : clip), out var sheet)) return false;
+        int frame;
+        if (still) frame = 0;
+        else if (blow is not null)
+        {
+            // Crouches while it gathers, is in the air while the teeth can meet somebody, then lands and turns back to its feet.
+            double Part(double ms) => Math.Clamp(actor.ActionTime * 1000 / Math.Max(1, ms), 0, .999);
+            frame = actor.Action switch { "windup" => (int)(Part(blow.WindupMs) * 2), "active" => 2 + (int)(Part(blow.ActiveMs) * 3), _ => 5 + (int)(Part(blow.RecoveryMs) * 3) };
+        }
+        else if (clip is "run" or "walk") frame = (int)(gait.Way / (walks ? WalkMetres : GallopMetres) * sheet.Frames);
+        else frame = (int)((feelNow - gait.Since) * sheet.Fps + (sheet.Loops ? Math.Abs(actor.HomeX * 7) % sheet.Frames : 0)); // Two asleep side by side do not breathe as one.
+        frame = sheet.Loops ? frame % sheet.Frames : Math.Clamp(frame, 0, sheet.Frames - 1);
+        var pose = feel.PoseOf(actor, feelNow); var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
+        if (actor.Action == "windup") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .3f);
+        batch!.Draw(sheet.Texture, position, new XRectangle(frame * sheet.Width, 0, sheet.Width, sheet.Height), Hurt(tint, pose), actor.Action == "dead" ? 0 : (float)pose.Lean * .5f,
+            gait.Left ? new XPoint(sheet.Width - sheet.Pivot.X, sheet.Pivot.Y) : sheet.Pivot, sheet.Metres, gait.Left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        return true;
+    }
+}

@@ -23,7 +23,7 @@ public sealed partial class NativeViewport
     private readonly Dictionary<(string Text, int Size), Texture2D> hudWords = [];
     private static readonly RasterizerState Clipped = new() { CullMode = CullMode.None, ScissorTestEnable = true };
     private double hudHp = double.NaN, hudHpAt;
-    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; }
+    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; ClearSkillIcons(); }
 
     private void DrawHud(int width, int height, PlayAttachment attachment, GameWorldState world, ActorState hero)
     {
@@ -55,6 +55,7 @@ public sealed partial class NativeViewport
             Words(button.Key, 11 * s, new XPoint((float)(button.At.X + button.At.Width - 8 * s), (float)(button.At.Y + button.At.Height - 8 * s)), XColor.White);
         }
         if (hover is not null) Words(hover.Name, 14 * s, new XPoint((float)(layout.Buttons[^1].At.X + layout.Buttons[^1].At.Width + 14 * s), Middle(hover.At).Y), XColor.White, fromLeft: true);
+        DrawSkillBar(layout, attachment.Project, world, hero);
         batch.End();
         DrawPortrait(layout.Portrait, attachment, hero);
         batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);

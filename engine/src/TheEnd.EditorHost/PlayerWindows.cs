@@ -21,6 +21,9 @@ public sealed class PlayerWindows
     private readonly Action<PlayerInput> send;
     private GameWorldState? world; private ProjectDocument? project; private string shown = "";
     private readonly Border frame; private readonly ScrollViewer whole; private ScrollViewer? bagScroll;
+    /// <summary>The skill carried from the window to its button.</summary>
+    private readonly Popup ghost = new() { Placement = PlacementMode.AbsolutePoint, AllowsTransparency = true, StaysOpen = true, IsHitTestVisible = false };
+    private Point pressedAt; private bool carries;
     /// <summary>The thing looked at in the bag or on the hero, and the points put aside but not yet confirmed.</summary>
     private string? picked; private bool pickedWorn; private int pickedAt; private StatPoints pending = HeroRules.None;
 
@@ -35,18 +38,20 @@ public sealed class PlayerWindows
     /// <summary>Opens the window, or closes it when it is the one open.</summary>
     public void Toggle(string id)
     {
-        map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = ""; pending = HeroRules.None;
+        map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = ""; map.PickedSkill = null; ghost.IsOpen = false; pending = HeroRules.None;
         if (world is not null && project is not null) Update(world, project); else if (map.PlayerWindow is null) popup.IsOpen = false;
     }
-    public void Reset() { popup.IsOpen = false; map.PlayerWindow = null; shown = ""; world = null; project = null; picked = null; pending = HeroRules.None; }
-    public void Hide() => popup.IsOpen = false;
+    public void Reset() { popup.IsOpen = false; ghost.IsOpen = false; carries = false; map.PlayerWindow = null; shown = ""; world = null; project = null; picked = null; pending = HeroRules.None; }
+    public void Hide() { popup.IsOpen = false; ghost.IsOpen = false; }
     public void Activated() { shown = ""; if (world is not null && project is not null) Update(world, project); }
 
     public void Update(GameWorldState now, ProjectDocument of)
     {
         world = now; project = of;
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
+        if (carries && popup.IsOpen) return; // The card in the hand must not be rebuilt under it.
         var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
+            : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
             : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
         shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
@@ -56,14 +61,14 @@ public sealed class PlayerWindows
         else
         {
             body.Children.Add(Tabs(id, now));
-            if (id == PlayerHud.Bag) BuildBag(now, of); else BuildHero(now, of);
+            if (id == PlayerHud.Bag) BuildBag(now, of); else if (id == PlayerHud.Skills) BuildSkills(now, of); else BuildHero(now, of);
             bagScroll?.ScrollToVerticalOffset(seen);
         }
         var close = Ui.Button("Закрыть (Esc)", () => { Toggle(""); map.FocusMap(); }); close.Margin = new Thickness(0, 10, 0, 0); body.Children.Add(close);
         // Under the hero's corner, which is measured in pixels of the screen.
         var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(map); var corner = PlayerHud.For(map.ActualWidth * dpi.DpiScaleX, map.ActualHeight * dpi.DpiScaleY); var last = corner.Buttons[0].At;
         popup.HorizontalOffset = last.X / dpi.DpiScaleX; popup.VerticalOffset = (last.Y + last.Height + 8) / dpi.DpiScaleY;
-        whole.MaxHeight = Math.Max(200, map.ActualHeight - popup.VerticalOffset - 34);
+        whole.MaxHeight = Math.Max(200, map.ActualHeight - popup.VerticalOffset - 34 - (id == PlayerHud.Skills ? (corner.Bar.Height + 70 * corner.Scale) / dpi.DpiScaleY : 0));
         popup.IsOpen = true;
     }
 
@@ -86,7 +91,7 @@ public sealed class PlayerWindows
         var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
         var side = new TextBlock { Text = $"Уровень {level} · Золото {now.Gold}", Foreground = Ui.Accent, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(side, Dock.Right); row.Children.Add(side);
         var tabs = new StackPanel { Orientation = Orientation.Horizontal }; row.Children.Add(tabs);
-        foreach (var (tab, name) in new[] { (PlayerHud.Bag, "Снаряжение (I)"), (PlayerHud.Hero, free > 0 ? $"Характеристики (C) · +{free}" : "Характеристики (C)") })
+        foreach (var (tab, name) in new[] { (PlayerHud.Bag, "Снаряжение (I)"), (PlayerHud.Hero, free > 0 ? $"Характеристики (C) · +{free}" : "Характеристики (C)"), (PlayerHud.Skills, "Умения (K)") })
         {
             var button = Ui.Button(name, () => { if (tab != id) Toggle(tab); map.FocusMap(); }); button.Margin = new Thickness(0, 0, 4, 0); button.Padding = new Thickness(12, 5, 12, 5);
             if (tab == id) { button.Background = Ui.Selected; button.BorderBrush = Ui.Accent; button.FontWeight = FontWeights.SemiBold; }
@@ -268,6 +273,57 @@ public sealed class PlayerWindows
         if (list.Children.Count == 0) list.Children.Add(new TextBlock { Text = "Пока заданий нет. Поговорите с жителями.", TextWrapping = TextWrapping.Wrap, Foreground = Ui.Muted });
         body.Children.Add(new ScrollViewer { Content = list, MaxHeight = Math.Max(160, map.ActualHeight * .5), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
     }
+    // ---------- Skills ----------
+    private void BuildSkills(GameWorldState now, ProjectDocument of)
+    {
+        var known = SkillRules.Of(of, now).ToList(); ItemDefinition? Item(string? id) => id is null ? null : of.Items.FirstOrDefault(i => i.Id == id);
+        body.Children.Add(Note("Перетащите умение на слот внизу экрана. Или щёлкните по нему и нажмите Q W E R A S D F. Убрать со слота: правый щелчок по слоту."));
+        foreach (var (title, some) in new[] { ("Умения", known.Where(s => !SkillRules.IsPassive(s))), ("Пассивные навыки: действуют сами, слот не нужен", known.Where(SkillRules.IsPassive)) })
+        {
+            body.Children.Add(Heading(title, "")); var cards = new UniformGrid { Columns = map.ActualWidth < 760 ? 1 : 2 }; body.Children.Add(cards);
+            foreach (var skill in some) cards.Children.Add(Card(skill, now, SkillRules.Lacks(skill, Item(now.EquippedWeaponId), Item(now.EquippedOffHandId))));
+            if (cards.Children.Count == 0) body.Children.Add(Note("Пока ничего не изучено."));
+        }
+    }
+    private static FrameworkElement Face(SkillDefinition skill, double size)
+    {
+        var box = new Border { Width = size, Height = size, CornerRadius = new CornerRadius(4), Background = Ui.Field, BorderBrush = Ui.Accent, BorderThickness = new Thickness(1) };
+        if (NativeViewport.SkillIconFile(skill) is { } file) box.Child = new Image { Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(file)), Stretch = Stretch.Uniform };
+        else box.Child = new TextBlock { Text = NativeViewport.SkillLetters(skill), FontSize = size * .42, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        return box;
+    }
+    private FrameworkElement Card(SkillDefinition skill, GameWorldState now, string? lacks)
+    {
+        var passive = SkillRules.IsPassive(skill); var at = now.SkillSlots.IndexOf(skill.Id); var chosen = map.PickedSkill == skill.Id;
+        var row = new DockPanel(); var face = Face(skill, 52); face.Margin = new Thickness(0, 0, 10, 0); face.VerticalAlignment = VerticalAlignment.Top; DockPanel.SetDock(face, Dock.Left); row.Children.Add(face);
+        var text = new StackPanel(); row.Children.Add(text);
+        text.Children.Add(new TextBlock { Text = skill.Name + (at >= 0 ? $"  [{SkillRules.Keys[at]}]" : ""), FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, TextWrapping = TextWrapping.Wrap });
+        if (skill.Description is { Length: > 0 } about) text.Children.Add(new TextBlock { Text = about, Foreground = Ui.Text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 2) });
+        text.Children.Add(new TextBlock { Text = string.Join(" · ", SkillRules.Facts(skill)), FontSize = 11, Foreground = Ui.Muted, TextWrapping = TextWrapping.Wrap });
+        if (lacks is not null) text.Children.Add(new TextBlock { Text = "Сейчас не сработает: " + lacks, FontSize = 11, Foreground = Ui.Bad, TextWrapping = TextWrapping.Wrap });
+        var card = new Border { Child = row, Padding = new Thickness(8), Margin = new Thickness(0, 0, 8, 8), CornerRadius = new CornerRadius(4), Background = chosen ? Ui.Selected : Brushes.Transparent, BorderBrush = chosen ? Ui.Accent : Ui.Border, BorderThickness = new Thickness(1), Cursor = passive ? null : Cursors.Hand };
+        System.Windows.Automation.AutomationProperties.SetName(card, skill.Name);
+        if (passive) return card;
+        // Carried by hand and not by the system's drag and drop: the bar is drawn by the game itself and is no window that could take a drop.
+        card.MouseLeftButtonDown += (_, e) => { pressedAt = e.GetPosition(card); carries = false; card.CaptureMouse(); e.Handled = true; };
+        card.MouseMove += (_, e) =>
+        {
+            if (!card.IsMouseCaptured || PresentationSource.FromVisual(card) is null) return; var here = e.GetPosition(card);
+            if (!carries && Math.Abs(here.X - pressedAt.X) + Math.Abs(here.Y - pressedAt.Y) < 6) return;
+            if (!carries) { carries = true; map.PickedSkill = skill.Id; ghost.Child = Face(skill, 46); ghost.IsOpen = true; }
+            var screen = card.PointToScreen(here); var dpi = VisualTreeHelper.GetDpi(map); ghost.HorizontalOffset = screen.X / dpi.DpiScaleX - 23; ghost.VerticalOffset = screen.Y / dpi.DpiScaleY - 23; map.Hover(screen);
+        };
+        card.LostMouseCapture += (_, _) => { ghost.IsOpen = false; if (carries) { carries = false; map.PickedSkill = null; } };
+        card.MouseLeftButtonUp += (_, e) =>
+        {
+            if (!card.IsMouseCaptured) return; var dropped = carries; var slot = dropped && PresentationSource.FromVisual(card) is not null ? map.SlotUnder(card.PointToScreen(e.GetPosition(card))) : null; card.ReleaseMouseCapture();
+            if (dropped) { if (slot is { } to) send(new() { Type = "assignSkill", SkillId = skill.Id, Slot = to }); }
+            else map.PickedSkill = map.PickedSkill == skill.Id ? null : skill.Id;
+            Again(); e.Handled = true;
+        };
+        return card;
+    }
+
     private static FrameworkElement Heading(string text, string right)
     {
         var row = new DockPanel(); var side = new TextBlock { Text = right, Foreground = Ui.Accent, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(side, Dock.Right);

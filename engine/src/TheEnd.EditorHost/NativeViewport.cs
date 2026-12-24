@@ -701,6 +701,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     }
     protected override IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        if (msg == 0x0020 && cursorHidden) { SetCursor(IntPtr.Zero); handled = true; return new IntPtr(1); } // WM_SETCURSOR: the circle of the leap stands for it.
         if (msg == 0x0084) { handled = true; return new IntPtr(1); } // HTCLIENT: static HWND must receive viewport input.
         // The system "static" class would paint itself white over the frame, and the map draws only on change, so it stayed white
         // until the next zoom. Any request to repaint means: draw the frame again.

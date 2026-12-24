@@ -77,7 +77,7 @@ public sealed class ComposerPackLibrary(string root)
     public string RigFilePath(string path) => Path.Combine(Root, path.Replace('/', Path.DirectorySeparatorChar));
     /// <summary>What a published project needs on screen: its motion sets and skill effects. Rules never read these.</summary>
     public static IEnumerable<string> VisualEntryIds(ProjectDocument project) =>
-        project.Characters.Where(c => c.MotionSet is not null).SelectMany(c => ChibiMotions.Select(clip => MotionEntryId(c.MotionSet!, clip)))
+        project.Characters.Where(c => c.MotionSet is not null && Beasts.BeastOf(c.MotionSet) is null).SelectMany(c => ChibiMotions.Select(clip => MotionEntryId(c.MotionSet!, clip)))
             .Concat(project.Items.Select(i => i.PictureId).OfType<string>()).Append(PouchEntry)
             .Concat(project.Skills.SelectMany(s => new[] { s.VfxEntryId, s.ImpactVfxEntryId }).OfType<string>().Where(id => id.Length > 0))
             .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);

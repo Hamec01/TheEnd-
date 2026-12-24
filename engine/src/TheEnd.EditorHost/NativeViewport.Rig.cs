@@ -96,7 +96,7 @@ public sealed partial class NativeViewport
         }
         var blow = playWorld is { } fighting ? TheEnd.Runtime.Gameplay.MeleeView.Current(project, fighting, actor) : null;
         RigModule? wielded = null;
-        var raised = actor.Action == "guard";
+        var bash = BashOf(actor, project); var raised = actor.Action == "guard" || bash is not null;
         // A guard with a shield puts the shield forward, towards the blow; the weapon stays where it is held.
         var off = overrides is not null && overrides.TryGetValue("token_off", out var carried) ? carried : look.Slots.GetValueOrDefault("token_off");
         if (raised && off is not null && loaded.Modules.TryGetValue(off, out var shieldModule) && shieldModule.Category == "shield")
@@ -110,6 +110,12 @@ public sealed partial class NativeViewport
             wielded = weaponModule;
             overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null };
             wornKey += ";blow";
+        }
+        // A leap swings the weapon its own way, not along the blade of a blow.
+        RigModule? leapt = null; var leap = LeapOf(actor, project);
+        if (leap is not null && main is not null && loaded.Modules.TryGetValue(main, out var swung) && swung.Local is not null)
+        {
+            leapt = swung; overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null }; wornKey += ";blow";
         }
         var now = DateTime.UtcNow;
         var (name, started) = ChooseClip(actor, character, project, now, loaded.AttackClip(look.Age, main, "sword_attack"));
@@ -127,6 +133,8 @@ public sealed partial class NativeViewport
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         if (actor.Action == "dead") tint = XColor.Lerp(tint, new XColor(120, 120, 120), .35f);
         var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean;
+        // A shield thrown forward: drawn back first, then out at full arm and back, the body a little after it.
+        var recoil = (float)pose.Recoil; if (bash is not null) { var thrust = Thrust(actor, bash); recoil -= thrust * .62f; position += new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)) * thrust * .22f; }
         // Nothing until the head is ready: the stand-in token is better than a headless body.
         var ready = quads.All(q => q.Module != "head" || RigTexture(attachment, q.Texture) is not null);
         if (!ready) return false;
@@ -136,7 +144,7 @@ public sealed partial class NativeViewport
         var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && (blow.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot ? (actor.AttackFacingZ ?? actor.FacingZ) < -.6 : WieldedHandZ(actor, blow) < actor.Z));
         var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId) : null;
         var hands = HandsOf(look.Skin, glove, position, left);
-        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, (float)pose.Recoil, hands);
+        if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, recoil, hands);
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.
         RigModule? InHand(string? id) => id is not null && loaded.Modules.TryGetValue(id, out var known) && known.Local is not null ? known : null;
         var inMain = InHand(main); var inOff = inMain?.TwoHanded == true ? null : InHand(off);
@@ -152,12 +160,13 @@ public sealed partial class NativeViewport
             if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint, quads.Any(q => q.Module == ChibiRig.UnderHead));
             else if (IsChest(quad)) DrawWounds(actor.Id, quad, false, left, position, lean, tint);
         }
-        if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded, blow, actor, position, tint, hands, lean);
+        if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt, blow, actor, position, tint, hands, lean);
+        if (leapt is not null) DrawLeapBlade(attachment, loaded, leapt, actor, leap!, position, tint, hands);
         // Over the hands and what they hold: a hero must see how many arrows stand in whom.
         if (marked) foreach (var quad in quads)
             if (IsChest(quad) || quad.Module == "head" || quad.Module == inOff?.Id && inOff!.Category == "shield") DrawArrowsIn(attachment, loaded, actor.Id, quad, !IsChest(quad) && quad.Module != "head", quad.Module == "head", left, position, lean, tint);
         if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
-        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil, hands));
+        if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, recoil, hands));
         return true;
     }
 

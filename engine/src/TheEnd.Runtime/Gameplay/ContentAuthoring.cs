@@ -35,6 +35,16 @@ public static class ContentAuthoring
         Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(c => c.Name), role switch { "player" => "Герой", "hostile" => "Новый враг", _ => "Новый персонаж" }), Role = role,
         MaxHp = role == "player" ? 100 : 50, Armor = 0, MoveSpeed = role == "player" ? 5 : 3, AggroRadius = role == "hostile" ? 8 : 0, Level = role == "hostile" ? 1 : null, RewardGold = 0, RewardXp = role == "hostile" ? 10 : 0, Attack = Fists
     };
+    /// <summary>A wolf ready to be let into the wood: grey, black (stronger) or white (the strongest).</summary>
+    public static CharacterDefinition NewWolf(ProjectDocument p, string look)
+    {
+        var (hp, bite, level, xp) = look switch { "beast:wolf_black" => (60, 12, 2, 45), "beast:wolf_white" => (75, 14, 3, 60), _ => (45, 9, 1, 30) };
+        return NewCharacter(p, "hostile", look) with
+        {
+            Name = FreeName(p.Characters.Select(c => c.Name), TheEnd.Runtime.Library.Beasts.All.FirstOrDefault(b => b.MotionSet == look).Name ?? "Волк"), MaxHp = hp, MoveSpeed = 5.5, AggroRadius = 0, Level = level, RewardXp = xp, Mass = 45, SocialRole = "wildlife",
+            Attack = new() { Damage = bite, Range = 1, ArcDegrees = 80, WindupMs = 420, ActiveMs = 220, RecoveryMs = 450 }
+        };
+    }
     public static ItemDefinition NewItem(ProjectDocument p, string kind) => new()
     {
         Id = NewId(p, kind == "weapon" ? "weapon" : kind == "armor" ? "armor" : "item"),

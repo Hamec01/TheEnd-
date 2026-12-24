@@ -15,7 +15,7 @@ namespace TheEnd.EditorHost;
 /// <summary>
 /// Play mode: draws the live C# world and turns mouse/keyboard into player commands.
 /// The viewport never decides a hit; it only shows what <see cref="PackageSessions"/> reports.
-/// Controls (LoL-like): RMB move/attack/talk, hold Q/W/E/R to aim and release to cast, Z weapon, S stop.
+/// Controls (LoL-like): RMB move/attack/talk, hold a skill's button (Q W E R A S D F) to aim and release to cast, Z weapon, X stop.
 /// </summary>
 public sealed partial class NativeViewport
 {
@@ -52,7 +52,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); feel.Clear(); playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); sprinting = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -102,9 +102,22 @@ public sealed partial class NativeViewport
         return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)(width * .5 - hero.X * scale), (float)(height * .5 - hero.Z * scale), 0);
     }
 
+    private const int LeftShift = 0xA0;
+    private bool sprinting;
+    /// <summary>The hero runs while the left Shift is down and the map has the keyboard. Asked every frame: a key let go in another window sends nothing here.</summary>
+    private void AskSprint(PlayAttachment attachment)
+    {
+        var down = GetFocus() == Handle && (GetAsyncKeyState(LeftShift) & 0x8000) != 0; if (down == sprinting) return;
+        sprinting = down;
+        try { attachment.Sessions.Order(attachment.SessionId, new() { Type = down ? "sprint" : "unsprint" }); }
+        catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { }
+    }
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetFocus();
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
+
     private void RenderPlay(int width, int height)
     {
-        var attachment = play!;
+        var attachment = play!; AskSprint(attachment); AskLeap(attachment);
         GameWorldState? world;
         PaceBegin();
         try { world = attachment.Sessions.FrameAt(attachment.SessionId) is { } frame ? motion.Show(frame.World, frame.Due, TheEnd.EditorBridge.FoundationClock.Now, frame.Late) : null; }
@@ -118,7 +131,7 @@ public sealed partial class NativeViewport
         var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PassageCamera(PlayCamera(width, height, hero), width, height); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
-        UploadRigBands(); PrepareFeel(); PrepareHands();
+        UploadRigBands(); PrepareFeel(); PrepareHands(); PrepareBeasts(attachment.Project);
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         var lit = room is not null ? Rooms.Box(room) : (Left: hero.X - viewWidth, Top: hero.Z - viewHeight, Right: hero.X + viewWidth, Bottom: hero.Z + viewHeight);
         ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, lit.Left, lit.Top, lit.Right, lit.Bottom, room);
@@ -142,12 +155,12 @@ public sealed partial class NativeViewport
             DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, false);
         }
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
-        DrawSpots(); foreach (var fallen in world.Effects) if (OnGround(fallen)) DrawArrow(fallen);
+        playMatrix = camera; DrawSpots(); DrawCraters(world, attachment.Project); foreach (var fallen in world.Effects) if (OnGround(fallen)) DrawArrow(fallen);
         // Telegraphs under the actors: the player must see enemy attacks coming.
         foreach (var actor in world.Actors.Where(a => a.Action == "windup")) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
         foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
         if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(new((float)ox, (float)oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
-        if (aimingSlot is { } slot && SkillFor(attachment.Project, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
+        if (aimingSlot is { } slot && SkillFor(attachment.Project, world, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
         DrawTargets(world, ScreenToWorld(mouse, camera), px);
         DrawQuestMarkers(world, px);
         // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses. Only what the camera can see:
@@ -275,11 +288,7 @@ public sealed partial class NativeViewport
         batch.End();
     }
 
-    private static SkillDefinition? SkillFor(ProjectDocument project, int slot)
-    {
-        var hero = project.Gameplay is { } g ? project.Characters.FirstOrDefault(c => c.Id == g.PlayerCharacterId) : null;
-        return hero is not null && slot < hero.SkillIds.Count ? project.Skills.FirstOrDefault(s => s.Id == hero.SkillIds[slot]) : null;
-    }
+    private static SkillDefinition? SkillFor(ProjectDocument project, GameWorldState world, int slot) => SkillRules.At(project, world, slot);
     private static XPoint ScreenToWorld(XPoint screen, Matrix camera) => XPoint.Transform(screen, Matrix.Invert(camera));
 
     private void DrawActor(ActorState actor, ProjectDocument project, float px, bool isHero)
@@ -292,7 +301,8 @@ public sealed partial class NativeViewport
         var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
         var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
         var character = actor.CharacterId is { } known && ReferenceEquals(playCharactersOf, project) ? playCharacters.GetValueOrDefault(known) : project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
-        if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && DrawRig(lookId, actor, character, project, position)) height = 2.3f;
+        if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = 1.05f;
+        else if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
         {
@@ -327,9 +337,9 @@ public sealed partial class NativeViewport
         var hitAt = actor.Hp < previous.Hp - .01 ? now : previous.HitAt;
         var skillShape = actor.CastSkillId is { } skill ? project.Skills.FirstOrDefault(x => x.Id == skill)?.Shape : null;
         var clip = actor.Action == "dead" ? "death"
-            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { "area" => "rally_shout", "cone" or "dash" => "slash_combo", _ => attackClip }
+            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { GameWorld.Leap or SkillRules.Bash => "idle", "area" => "rally_shout", "cone" or "dash" => "slash_combo", _ => attackClip }
             : (now - hitAt).TotalSeconds < .35 ? "hit"
-            : actor.Moving ? character.MoveSpeed >= 4.5 ? "run" : "walk" : "idle";
+            : !actor.Moving ? "idle" : (actor.Id == GameWorld.PlayerId ? playWorld?.Sprinting == true : character.MoveSpeed >= 4.5) ? "run" : "walk";
         // Attacks restart with every new action ID so each swing plays from its first frame.
         var key = clip + (actor.Action is "windup" or "active" or "recovery" ? ":" + actor.ActionId : "");
         // A body seen for the first time has been dead for its ActionTime already: a corpse left at a respawn lies still instead of falling again.
@@ -374,8 +384,9 @@ public sealed partial class NativeViewport
         {
             switch (skill.Shape)
             {
+                case GameWorld.Leap: DrawLeapAim(actor, skill, isHero); break;
                 case "projectile" or "dash": DrawBeam(origin, facing, (float)skill.Range, (float)skill.Radius * 2, color); break;
-                case "cone": DrawFan(origin, facing, (float)skill.Range, (float)(skill.ArcDegrees ?? 90), color); break;
+                case "cone" or SkillRules.Bash: DrawFan(origin, facing, (float)skill.Range, (float)(skill.ArcDegrees ?? 90), color); break;
                 case "area":
                     var target = new XPoint((float)(actor.CastX ?? actor.X), (float)(actor.CastZ ?? actor.Z));
                     var delta = target - origin; if (delta.Length() > skill.Range) target = origin + Vector2.Normalize(delta) * (float)skill.Range;
@@ -384,6 +395,8 @@ public sealed partial class NativeViewport
             return;
         }
         if (playWorld is null || TheEnd.Runtime.Gameplay.MeleeView.Current(project, playWorld, actor) is not { } attack) return;
+        // A wolf leaps farther than its teeth reach: the whole strip it may land in.
+        if (Beasts.BeastOf(project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId)?.MotionSet) is not null) { DrawBeam(origin, facing, (float)(attack.Reach + GameWorld.PounceDistance), .9f, color); return; }
         // The ground the blade will sweep: a fan for a slash, a narrow line for a thrust.
         if (attack.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot) { DrawBeam(origin, facing, (float)attack.Reach, .1f, new XColor(color.R, color.G, color.B, (byte)(color.A * .6f))); return; }
         if (attack.Type == "thrust") { DrawBeam(origin, facing, (float)attack.Reach + .4f, .5f, color); return; }
@@ -411,14 +424,15 @@ public sealed partial class NativeViewport
                 var point = delta.Length() > skill.Range ? origin + facing * (float)skill.Range : target;
                 DrawRing(origin, (float)skill.Range, .05f, new XColor(120, 200, 255, 90));
                 batch!.Draw(circle!, point, null, color, 0, new XPoint(CircleSize / 2f), new XPoint((float)skill.Radius * 2 / CircleSize), SpriteEffects.None, 0); break;
-            case "cone": DrawFan(origin, facing, (float)skill.Range, (float)(skill.ArcDegrees ?? 90), color); break;
+            case "cone" or SkillRules.Bash: DrawFan(origin, facing, (float)skill.Range, (float)(skill.ArcDegrees ?? 90), color); break;
             default: DrawBeam(origin, facing, (float)skill.Range, (float)skill.Radius * 2, color); break;
         }
     }
     private void DrawEffect(EffectState effect, ProjectDocument project)
     {
         if (effect.Kind is "arrow" or "stuck") { if (!OnGround(effect)) DrawArrow(effect); return; }
-        if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill) return;
+        if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill || skill.Shape == GameWorld.Leap) return;
+        if (skill.Shape == SkillRules.Bash) { DrawBash(effect, skill); return; }
         var entryId = effect.Kind == "impact" ? skill.ImpactVfxEntryId ?? skill.VfxEntryId : skill.VfxEntryId;
         var center = new XPoint((float)effect.X, (float)effect.Z);
         var angle = MathF.Atan2((float)effect.DirZ, (float)effect.DirX);
@@ -541,7 +555,7 @@ public sealed partial class NativeViewport
         var attachment = play!;
         const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, MK_LBUTTON = 1, WM_RBUTTONUP = 0x0205, MK_RBUTTON = 2;
         if (msg == WM_RBUTTONUP && !charging) return false;
-        if (msg == WM_MOUSEMOVE && !guarding && !charging) { mouse = point; return false; }
+        if (msg == WM_MOUSEMOVE && !guarding && !charging && leapKey is null) { mouse = point; return false; }
         if (msg is not (WM_MOUSEMOVE or WM_LBUTTONDOWN or WM_LBUTTONUP or WM_RBUTTONDOWN or WM_RBUTTONUP or WM_KEYDOWN or WM_KEYUP)) return false;
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
@@ -563,6 +577,7 @@ public sealed partial class NativeViewport
         {
             mouse = point;
             var at = Clamp(ScreenToWorld(point, camera));
+            if (leapKey is not null) { Send(new() { Type = "aim", X = at.X, Z = at.Y }); return false; }
             if (charging && (wParam.ToInt64() & MK_RBUTTON) == 0) { charging = false; Send(new() { Type = "release" }); }
             if (!guarding) return false;
             if ((wParam.ToInt64() & MK_LBUTTON) == 0) { guarding = false; Send(new() { Type = "unguard" }); }
@@ -578,6 +593,14 @@ public sealed partial class NativeViewport
         }
         if (msg == WM_LBUTTONUP)
         {
+            if (barDrag is { } moved)
+            {
+                // Carried to another place it goes there, carried off the bar it leaves its button.
+                barDrag = null; ReleaseCapture(); var bar = PlayerHud.For(rect.Right, rect.Bottom);
+                if (PlayerHud.SlotAt(bar, point.X, point.Y) is { } there) { if (there != moved && SkillFor(attachment.Project, world, moved) is { } carried) Send(new() { Type = "assignSkill", SkillId = carried.Id, Slot = there }); }
+                else if (!bar.Bar.Has(point.X, point.Y)) Send(new() { Type = "assignSkill", SkillId = "", Slot = moved });
+                return true;
+            }
             if (guarding) { guarding = false; if (!charging) ReleaseCapture(); Send(new() { Type = "unguard" }); }
             return true;
         }
@@ -593,6 +616,15 @@ public sealed partial class NativeViewport
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && PlayerHud.For(rect.Right, rect.Bottom) is var corner && PlayerHud.Covers(corner, point.X, point.Y))
         {
             SetFocus(hwnd); mouse = point;
+            if (PlayerHud.SlotAt(corner, point.X, point.Y) is { } place)
+            {
+                // The bar is arranged with its window open; in the fight a stray click changes nothing.
+                if (PlayerWindow != PlayerHud.Skills) return true;
+                if (msg == WM_RBUTTONDOWN) Send(new() { Type = "assignSkill", SkillId = "", Slot = place });
+                else if (PickedSkill is { } given) { Send(new() { Type = "assignSkill", SkillId = given, Slot = place }); PickedSkill = null; }
+                else if (SkillFor(attachment.Project, world, place) is not null) { barDrag = place; SetCapture(hwnd); }
+                return true;
+            }
             if (msg == WM_LBUTTONDOWN && PlayerHud.ButtonAt(corner, point.X, point.Y) is { } button) { if (button.Id == PlayerHud.Weapon) Send(new() { Type = "toggleCombat" }); else PlayerWindowRequested?.Invoke(button.Id); }
             return true;
         }
@@ -642,18 +674,29 @@ public sealed partial class NativeViewport
             return true;
         }
         var key = (int)wParam.ToInt64();
-        var slot = key switch { 0x51 => 0, 0x57 => 1, 0x45 => 2, 0x52 => 3, _ => -1 }; // Q W E R
+        var slot = key switch { 0x51 => 0, 0x57 => 1, 0x45 => 2, 0x52 => 3, 0x41 => 4, 0x53 => 5, 0x44 => 6, 0x46 => 7, _ => -1 }; // Q W E R A S D F
         if (msg == WM_KEYDOWN)
         {
-            if (slot >= 0) { if (SkillFor(attachment.Project, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("В этой ячейке нет умения."); return true; }
+            if (slot >= 0 && (GetKeyState(0x11) & 0x8000) != 0) return true; // Ctrl+S out of the editor's habit is not a blow.
+            if (slot >= 0 && PlayerWindow == PlayerHud.Skills && PickedSkill is { } chosen) { Send(new() { Type = "assignSkill", SkillId = chosen, Slot = slot }); PickedSkill = null; return true; }
+            if (slot >= 0 && SkillFor(attachment.Project, world, slot) is { Shape: GameWorld.Leap } leap)
+            {
+                // Held, not pressed: the crouch begins at once and lasts while the button is down. Its repeats are not new presses.
+                if (leapKey is not null) return true;
+                var there = Clamp(ScreenToWorld(mouse, camera)); (leapKey, leapSkill, aimingSlot) = (key, leap.Id, null);
+                Send(new() { Type = "cast", SkillId = leap.Id, X = there.X, Z = there.Y, Held = true });
+                return true;
+            }
+            if (slot >= 0) { if (SkillFor(attachment.Project, world, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("Слот пуст: умения — K."); return true; }
             if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
-            if (key is 0x49 or 0x4A or 0x43) { PlayerWindowRequested?.Invoke(key switch { 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, _ => PlayerHud.Quests }); return true; }   // I, J, C
-            if (key == 0x53) { Send(new() { Type = "stop" }); return true; }           // S
+            if (key is 0x49 or 0x4A or 0x43 or 0x4B) { PlayerWindowRequested?.Invoke(key switch { 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K
+            if (key == 0x58) { Send(new() { Type = "stop" }); return true; }           // X
             if (key == 0x72) { ToggleCombatDebug(); return true; }                     // F3: combat debug picture
             if (key == 0x1B)   // Esc: first closes a conversation or event, only then leaves the game
             {
                 if (doorMenu is not null) doorMenu = null;
                 else if (aimingSlot is not null) aimingSlot = null;
+                else if (world.Actors[0].Action == "windup" && LeapOf(world.Actors[0], attachment.Project) is not null) Send(new() { Type = "stop" });
                 else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
                 else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });
                 else if (world.ShopNpcId is not null) Send(new() { Type = "closeShop" });
@@ -671,7 +714,8 @@ public sealed partial class NativeViewport
             if (key == 0x09) { PlayPanelRequested?.Invoke(); return true; }             // Tab
             return false;
         }
-        if (slot >= 0 && aimingSlot == slot && SkillFor(attachment.Project, slot) is { } skill)
+        if (leapKey == key) { LetGoLeap(attachment); return true; }
+        if (slot >= 0 && aimingSlot == slot && SkillFor(attachment.Project, world, slot) is { } skill)
         {
             aimingSlot = null;
             var aim = Clamp(ScreenToWorld(mouse, camera));

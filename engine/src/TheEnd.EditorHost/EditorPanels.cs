@@ -978,7 +978,7 @@ public sealed class PlayPanel : ContentControl
         stack.Children.Add(saves);
         FillSaves();
         session.ProjectChanged += () => { if (session.Project?.Id != savesOf) FillSaves(); };
-        stack.Children.Add(Ui.Label("ПКМ — идти / атаковать / говорить · Q W E R — зажать прицел, отпустить · Z — оружие · S — стоп · колесо — масштаб", true, 11));
+        stack.Children.Add(Ui.Label("ПКМ — идти / атаковать / говорить · Q W E R A S D F — умения: зажать, отпустить · K — навыки · Z — оружие · X — стоп · колесо — масштаб", true, 11));
         stack.Children.Add(hud);
         Content = Ui.Scroll(stack);
         timer.Tick += (_, _) => Refresh();
@@ -1097,13 +1097,12 @@ public sealed class PlayPanel : ContentControl
         }
         var heroDef = package.Characters.FirstOrDefault(c => c.Id == hero.CharacterId);
         var skills = new UniformGrid { Columns = 4, Margin = new Thickness(0, 4, 0, 4) };
-        string[] keys = ["Q", "W", "E", "R"];
-        for (var i = 0; i < 4; i++)
+        for (var i = 0; i < SkillRules.Slots; i++)
         {
-            var skill = heroDef is not null && i < heroDef.SkillIds.Count ? package.Skills.FirstOrDefault(s => s.Id == heroDef.SkillIds[i]) : null;
+            var skill = SkillRules.At(package, world, i);
             var cd = skill is null ? 0 : hero.Cooldowns.FirstOrDefault(c => c.SkillId == skill.Id)?.Remaining ?? 0;
             skills.Children.Add(new Border { Margin = new Thickness(2), Padding = new Thickness(4), BorderBrush = Ui.Border, BorderThickness = new Thickness(1), Background = cd > 0 ? Ui.Field : Ui.Selected,
-                Child = new TextBlock { Text = $"{keys[i]}\n{skill?.Name ?? "—"}\n{(cd > 0 ? $"{cd:0.0} с" : skill is null ? "" : "готово")}", TextAlignment = TextAlignment.Center, Foreground = Ui.Text, FontSize = 11, TextWrapping = TextWrapping.Wrap } });
+                Child = new TextBlock { Text = $"{SkillRules.Keys[i]}\n{skill?.Name ?? "—"}\n{(cd > 0 ? $"{cd:0.0} с" : skill is null ? "" : "готово")}", TextAlignment = TextAlignment.Center, Foreground = Ui.Text, FontSize = 11, TextWrapping = TextWrapping.Wrap } });
         }
         hud.Children.Add(skills);
         if (world.ActiveInteraction is { } activeInter)

@@ -126,7 +126,7 @@ public sealed partial class GameWorld
                 return true;
             case "stagger" or "fumble":
                 actor.ActionTime += dt;
-                if (actor.ActionTime >= (actor.Action == "stagger" ? StaggerSeconds : FumbleSeconds)) { actor.Action = "idle"; actor.ActionTime = 0; }
+                if (actor.ActionTime >= (actor.Action != "stagger" ? FumbleSeconds : actor.StunFor > 0 ? actor.StunFor : StaggerSeconds)) { actor.Action = "idle"; actor.ActionTime = 0; }
                 return true;
         }
         return false;
@@ -160,7 +160,7 @@ public sealed partial class GameWorld
     /// <summary>The parried striker is thrown off balance: its blow ends and it cannot act for a moment.</summary>
     private static void Stagger(Actor actor)
     {
-        actor.Action = "stagger"; actor.ActionTime = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = actor.Heavy = false; actor.CastSkillId = null;
+        actor.Action = "stagger"; actor.ActionTime = actor.StunFor = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = actor.Heavy = false; actor.CastSkillId = null;
     }
     /// <summary>An armed NPC sometimes raises its guard against a blow it sees coming: decided once per blow, the same in every replay.</summary>
     private bool MaybeBlock(Actor actor, CharacterDefinition character, Actor target)
@@ -180,6 +180,7 @@ public sealed partial class GameWorld
     /// <summary>While the weapon is still raised the blow turns after the cursor: it goes where the player points when it is let go.</summary>
     private void Aim(Actor player, double x, double z)
     {
+        if (player is { Alive: true, Action: "windup", CastSkillId: { } prepared } && skills[prepared].Shape == Leap) { player.CastX = x; player.CastZ = z; return; }
         if (!player.Alive || player.Action is not ("windup" or "guard") || player.CastSkillId is not null) return;
         double dx = x - player.X, dz = z - player.Z, length = Math.Sqrt(dx * dx + dz * dz);
         if (length < .05) return;
