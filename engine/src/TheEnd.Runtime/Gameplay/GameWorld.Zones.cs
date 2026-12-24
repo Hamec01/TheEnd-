@@ -104,6 +104,7 @@ public sealed partial class GameWorld
 
     public double ZoneSpeed(double x, double z)
     {
+        if (x < 0) return 1; // a floor
         var matching = ActiveZonesAt(x, z);
         foreach (var zone in matching)
         {

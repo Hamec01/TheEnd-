@@ -88,7 +88,7 @@ public sealed partial class GameWorld
     {
         foreach (var obstacle in obstacles.Near(x, z, radius)) yield return obstacle;
         foreach (var body in BodiesNear(x, z, radius)) yield return body.Shape;
-        if (covers.Empty) yield break;
+        if (covers.Empty || x < 0) yield break; // no forest grows in a room
         const double side = 16;
         for (var cz = (int)Math.Floor((z - radius) / side); cz * side <= z + radius; cz++)
             for (var cx = (int)Math.Floor((x - radius) / side); cx * side <= x + radius; cx++)
@@ -236,7 +236,8 @@ public sealed partial class GameWorld
     public void Input(PlayerInput input)
     {
         var player = Player;
-        if (input.X is { } x && (!double.IsFinite(x) || x < 0 || x > Width) || input.Z is { } z && (!double.IsFinite(z) || z < 0 || z > Depth))
+        if ((input.X is { } x && (!double.IsFinite(x) || x < 0 || x > Width) || input.Z is { } z && (!double.IsFinite(z) || z < 0 || z > Depth))
+            && !(input.X is { } rx && input.Z is { } rz && RoomAt(rx, rz) is not null))
             throw new InvalidDataException("Точка вне карты.");
         switch (input.Type)
         {
@@ -262,6 +263,9 @@ public sealed partial class GameWorld
                 if (!player.Alive) return;
                 if (Find(other) is null && !placements.ContainsKey(other) && !zones.ContainsKey(other)) { Event("error", "Объект не найден."); return; }
                 player.Order = "interact"; player.OrderTargetId = other; CancelWindup(player); break;
+            case "openDoor": OrderDoor(player, input.TargetId, "door"); break;
+            case "knockDoor": OrderDoor(player, input.TargetId, "knock"); break;
+            case "leaveRoom": OrderDoor(player, null, "leave"); break;
             case "cast" when input.SkillId is { } skillId && input.X is { } cx && input.Z is { } cz:
                 if (!player.Alive) return;
                 if (!characters[player.CharacterId].SkillIds.Contains(skillId) || !skills.ContainsKey(skillId)) { Event("error", "Это умение не изучено."); return; }
@@ -379,6 +383,7 @@ public sealed partial class GameWorld
                 else if (player.Action == "idle" && !GoTo(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
                 break;
             case "pickup": Pickup(player, dt); break;
+            case "door" or "knock" or "leave": DoorOrders(player, dt); break;
         }
     }
     private ArenaDefinition? arenaOf((WorldPlacement Placement, PrefabComponents Components) p) =>
@@ -428,7 +433,8 @@ public sealed partial class GameWorld
         if (!fences && actor.BackOff > 0)
         {
             actor.BackOff -= dt; var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z);
-            if (MoveToward(actor, Math.Clamp(actor.X + ax * 2, 0, Width), Math.Clamp(actor.Z + az * 2, 0, Depth), dt)) { Face(actor, target.X, target.Z); return; }
+            var (bx, bz) = KeepIn(actor.X, actor.Z, actor.X + ax * 2, actor.Z + az * 2);
+            if (MoveToward(actor, bx, bz, dt)) { Face(actor, target.X, target.Z); return; }
             actor.BackOff = 0; // Its back is against something: it stands and shoots.
         }
         if (MaybeBlock(actor, character, target)) return;
@@ -521,8 +527,9 @@ public sealed partial class GameWorld
                 break;
             case "area":
                 var distance = Math.Min(skill.Range, Distance(caster.X, caster.Z, caster.CastX, caster.CastZ));
+                var (areaX, areaZ) = KeepIn(caster.X, caster.Z, caster.X + dx * distance, caster.Z + dz * distance);
                 effects.Add(new() { Id = "fx-" + (++serial), OwnerId = caster.Id, SkillId = skill.Id, Kind = "area",
-                    X = Math.Clamp(caster.X + dx * distance, 0, Width), Z = Math.Clamp(caster.Z + dz * distance, 0, Depth), DirX = dx, DirZ = dz });
+                    X = areaX, Z = areaZ, DirX = dx, DirZ = dz });
                 break;
             case "cone":
                 var cosHalf = Math.Cos(Math.Min(360, skill.ArcDegrees ?? 90) * Math.PI / 360);
@@ -580,7 +587,7 @@ public sealed partial class GameWorld
             for (var i = 0; i < parts && !done; i++)
             {
                 effect.X += effect.DirX * travel / parts; effect.Z += effect.DirZ * travel / parts; effect.Traveled += travel / parts;
-                if (effect.X < 0 || effect.Z < 0 || effect.X > Width || effect.Z > Depth || covers.Mountain(effect.X, effect.Z) || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0)))
+                if (effect.X < 0 && RoomAt(effect.X, effect.Z) is null || effect.Z < 0 || effect.X > Width || effect.Z > Depth || MountainAt(effect.X, effect.Z) || ObstaclesNear(effect.X, effect.Z, 0).Any(o => Inside(o, effect.X, effect.Z, 0)))
                 {
                     foreach (var body in BodiesNear(effect.X, effect.Z, 0).ToList()) if (Inside(body.Shape, effect.X, effect.Z, 0)) Shove(body, effect.DirX, effect.DirZ, PushOf(skill));
                     done = true; break;
@@ -821,7 +828,14 @@ public sealed partial class GameWorld
     public bool CanStand(string actorId, double x, double z) => Find(actorId) is { } a ? CanStand(a, x, z) : CanStand(x, z);
     private bool CanStand(Actor actor, double x, double z)
     {
-        if (x < 0 || z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
+        if (x < 0)
+        {
+            // A room: its walls and its furniture, no land.
+            if (RoomAt(x, z) is null || !Within(Edges(x, z), x, z)) return false;
+            foreach (var thing in ObstaclesNear(x, z, ActorRadius)) if (Inside(thing, x, z, ActorRadius)) return false;
+            return true;
+        }
+        if (z < 0 || x > Width || z > Depth || !ZonesAllow(actor, x, z)) return false;
         if (IsBlockedTerrain(x, z) && !ZoneOverridesWalkable(x, z)) return false;
         // A ledge: whoever stands at one already (a save from before it rose) may still step away.
         if (ledges is { Empty: false } && ledges.Blocks(x, z, LedgeReach) && !ledges.Blocks(actor.X, actor.Z, LedgeReach) && !ZoneOverridesWalkable(x, z)) return false;
@@ -832,7 +846,7 @@ public sealed partial class GameWorld
         return true;
     }
     /// <summary>A person is as wide as their shoulders: the side of a slope stops them before it hides them.</summary>
-    private bool InRock(double x, double z) => !covers.Empty && (covers.Mountain(x, z) || covers.Mountain(x - ActorRadius, z) || covers.Mountain(x + ActorRadius, z));
+    private bool InRock(double x, double z) => x >= 0 && !covers.Empty && (covers.Mountain(x, z) || covers.Mountain(x - ActorRadius, z) || covers.Mountain(x + ActorRadius, z));
     private static bool Inside(Obstacle o, double x, double z, double inflate)
     {
         if (o.Outline is { } outline)
@@ -859,6 +873,7 @@ public sealed partial class GameWorld
     public bool IsWater(double x, double z) => IsBlockedTerrain(x, z);
     public bool IsBlockedTerrain(double x, double z)
     {
+        if (x < 0 && RoomAt(x, z) is not null) return false;
         // The latest stroke covering the point wins, so grass or walkable painted over a river restores passage.
         // 'erase' brings back the ground of the whole map.
         for (var i = strokes.Count - 1; i >= 0; i--)
@@ -905,7 +920,7 @@ public sealed partial class GameWorld
         for (var i = 1; i < steps; i++)
         {
             double x = ax + (bx - ax) * i / steps, z = az + (bz - az) * i / steps;
-            if (covers.Mountain(x, z)) return false;
+            if (MountainAt(x, z)) return false;
             foreach (var obstacle in ObstaclesNear(x, z, 0)) if (Inside(obstacle, x, z, 0)) return false;
         }
         return true;
@@ -928,7 +943,7 @@ public sealed partial class GameWorld
     public GameWorldState State() => new()
     {
         PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
-        BagStacks = [.. bag], WornStacks = [.. EquipmentSlots.All.Where(worn.ContainsKey).Select(slot => worn[slot])], GroundPouches = PouchStates(), EmptiedPouchIds = [.. emptiedPouches],
+        BagStacks = [.. bag], WornStacks = [.. EquipmentSlots.All.Where(worn.ContainsKey).Select(slot => worn[slot])], GroundPouches = PouchStates(), EmptiedPouchIds = [.. emptiedPouches], EnteredDoorId = enteredDoorId,
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = Math.Clamp(e.DirX, -1, 1), DirZ = Math.Clamp(e.DirZ, -1, 1), Traveled = e.Traveled, Time = Math.Min(e.Time, 100000), HitIds = [.. e.HitIds],
@@ -1013,6 +1028,7 @@ public sealed partial class GameWorld
         world.flags.Clear(); world.flags.UnionWith(state.Flags);
         world.currentZones.Clear(); world.currentZones.UnionWith(state.ZoneIds.Where(id => world.zones.ContainsKey(id)));
         world.zoneCooldowns.Clear(); foreach (var c in state.ZoneCooldowns) world.zoneCooldowns[c.ZoneId] = c.Remaining;
+        world.RestoreDoors(state);
         return world;
     }
 }

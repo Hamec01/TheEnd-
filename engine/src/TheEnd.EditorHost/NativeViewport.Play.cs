@@ -52,7 +52,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); feel.Clear(); playWorld = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -82,7 +82,7 @@ public sealed partial class NativeViewport
     {
         var log = world.Log;
         var start = lastEvent is null ? log.Count : log.FindLastIndex(e => e == lastEvent) + 1;
-        for (var i = start; i < log.Count; i++) if (log[i].Kind != "hit") PlayEvent?.Invoke(log[i].Kind, log[i].Text);
+        for (var i = start; i < log.Count; i++) if (log[i].Kind is "knock" or "locked") { PlaySound(log[i].Kind); doorReply = (log[i].Text, TheEnd.EditorBridge.FoundationClock.Now); } for (var i = start; i < log.Count; i++) if (log[i].Kind != "hit" && log[i].Text.Length > 0) PlayEvent?.Invoke(log[i].Kind, log[i].Text);
         if (log.Count > 0) lastEvent = log[^1];
         if (play is { } attachment) PlayState?.Invoke(world, attachment.Project);
     }
@@ -92,6 +92,13 @@ public sealed partial class NativeViewport
     private Matrix PlayCamera(int width, int height, ActorState hero)
     {
         var scale = (float)(height / playViewMeters);
+        if (play is { } running && Rooms.Around(running.Project, hero.X, hero.Z) is { } room)
+        {
+            // A room that fits is shown whole and still, a little closer than the world; in a larger one the camera goes along as far as the walls.
+            var (left, top, right, bottom) = Rooms.Box(room); scale = (float)Math.Clamp(Math.Min(width / (right - left), height / (bottom - top)), scale, scale * 1.6);
+            double Centre(double at, double from, double to, double pixels) => to - from <= pixels / scale + .01 ? (from + to) / 2 : Math.Clamp(at, from + pixels / scale / 2, to - pixels / scale / 2);
+            return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)(width * .5 - Centre(hero.X, left, right, width) * scale), (float)(height * .5 - Centre(hero.Z, top, bottom, height) * scale), 0);
+        }
         return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)(width * .5 - hero.X * scale), (float)(height * .5 - hero.Z * scale), 0);
     }
 
@@ -103,21 +110,24 @@ public sealed partial class NativeViewport
         try { world = attachment.Sessions.FrameAt(attachment.SessionId) is { } frame ? motion.Show(frame.World, frame.Due, TheEnd.EditorBridge.FoundationClock.Now, frame.Late) : null; }
         catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
         if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
-        playWorld = world;
         ReportEvents(world); feelNow = TheEnd.EditorBridge.FoundationClock.Now; feel.Read(world, feelNow);
-        var hero = world.Actors[0];
+        playWorld = world = ThroughDoors(world, attachment.Project, feelNow);
+        var hero = world.Actors[0]; var room = Rooms.Around(attachment.Project, hero.X, hero.Z);
         var (shakenX, shakenZ) = feel.ShakeAt(feelNow);
         // Clicks go by the still camera (PlayCamera); only the picture shakes.
-        var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PlayCamera(width, height, hero); paceHero = (hero.X, hero.Z); PaceEnd(0);
+        var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PassageCamera(PlayCamera(width, height, hero), width, height); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
         UploadRigBands(); PrepareFeel(); PrepareHands();
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
-        ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
+        var lit = room is not null ? Rooms.Box(room) : (Left: hero.X - viewWidth, Top: hero.Z - viewHeight, Right: hero.X + viewWidth, Bottom: hero.Z + viewHeight);
+        ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, lit.Left, lit.Top, lit.Right, lit.Bottom, room);
+        if (room is not null) device!.Clear(new XColor(14, 11, 10));
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
         var space = attachment.Project.Spaces[0];
-        batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero, new XPoint((float)space.Width, (float)space.Depth), SpriteEffects.None, 0);
-        if (drawList is not null)
+        if (room is not null) { DrawRoom(room); DrawSprites(belowTerrain.Concat(ground).Where(s => Rooms.Holds(room, s.X, s.Z))); }
+        else batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero, new XPoint((float)space.Width, (float)space.Depth), SpriteEffects.None, 0);
+        if (drawList is not null && room is null)
         {
             DrawSprites(belowTerrain);
             DrawTerrain(false, camera, width, height);
@@ -125,7 +135,7 @@ public sealed partial class NativeViewport
             batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
             DrawSprites(ground);
         }
-        if (world.Rain > 0 || world.Wetness > 0)
+        if (room is null && (world.Rain > 0 || world.Wetness > 0))
         {
             PrepareRain(attachment.Project);
             DrawPuddles(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
@@ -143,7 +153,7 @@ public sealed partial class NativeViewport
         // Static scenery and actors sorted by depth (Z) so characters pass behind trees and houses. Only what the camera can see:
         // a village of thousands of objects costs what is on screen, not what is in the world.
         var halfWidth = width * .5 / camera.M11 + PlayMargin; var halfHeight = height * .5 / camera.M11 + PlayMargin;
-        bool Visible(double x, double z, double size) => Math.Abs(x - hero.X) <= halfWidth + size && Math.Abs(z - hero.Z) <= halfHeight + size;
+        bool Visible(double x, double z, double size) => room is not null ? Rooms.Holds(room, x, z) : Math.Abs(x - hero.X) <= halfWidth + size && Math.Abs(z - hero.Z) <= halfHeight + size;
         var actorPlacements = world.Actors.Select(a => a.PlacementId).OfType<string>().ToHashSet(StringComparer.Ordinal);
         playDrawables.Clear();
         if (drawList is not null)
@@ -153,13 +163,13 @@ public sealed partial class NativeViewport
                 if (sprite.Layer < 0 || sprite.Kind == "spawn" || IsAuthorPouch(attachment, sprite.Id)) continue;
                 var (mx, mz) = MovedBy(sprite.Id);
                 if (actorPlacements.Contains(sprite.Id) || !Visible(sprite.X + mx, sprite.Z + mz, Math.Max(sprite.Width, sprite.Height))) continue;
-                playDrawables.Add((TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z + mz, sprite.Height), i, false));
+                playDrawables.Add((restingOn.TryGetValue(sprite.Id, out var under) ? under : TheEnd.Runtime.Library.WorldLaw.SortZ(sprite.Kind, sprite.Z + mz, sprite.Height), i, false));
             }
-        var trees = VisibleCovers(camera, width, height); var seen = Seen(camera, width, height);
+        var trees = room is null ? VisibleCovers(camera, width, height) : []; var seen = Seen(camera, width, height);
         // A gathered flower or mushroom is gone; a bush stays, only its berries are.
         if (world.GatheredPlants.Count != playGathered.Count) playGathered = [.. world.GatheredPlants];
         for (var i = 0; i < trees.Count; i++) if (playGathered.Count == 0 || trees[i].Plant.Yield is not ("flowers" or "mushrooms") || !playGathered.Contains(trees[i].Id)) playDrawables.Add((trees[i].Z, ~i, false));
-        for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((DepthAmong(trees, world.Actors[i].X, world.Actors[i].Z), i, true));
+        for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((i == 0 && passage is { In: true } going && going.Behind(feelNow) ? double.MaxValue : DepthAmong(trees, world.Actors[i].X, world.Actors[i].Z), i, true)); // in the doorway the hero is before the house
         // Pouches come after the actors in the same numbering.
         for (var i = 0; i < world.GroundPouches.Count; i++) if (Visible(world.GroundPouches[i].X, world.GroundPouches[i].Z, 1)) playDrawables.Add((DepthAmong(trees, world.GroundPouches[i].X, world.GroundPouches[i].Z), world.Actors.Count + i, true));
         ReadPouchUnderMouse(world, camera, width, height);
@@ -175,17 +185,18 @@ public sealed partial class NativeViewport
             else
             {
                 var sprite = drawList!.Sprites[index]; var (mx, mz) = MovedBy(sprite.Id);
-                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; bending = InWind(sprite, attachment.Project, now, storm); spriteAlpha = Veil(oneSprite[0], world); DrawSprites(oneSprite); spriteAlpha = 1; bending = null;
+                oneSprite[0] = mx == 0 && mz == 0 ? sprite : sprite with { X = sprite.X + mx, Z = sprite.Z + mz }; bending = InWind(sprite, attachment.Project, now, storm); spriteAlpha = Veil(oneSprite[0], world); lastDrawn = null; DrawSprites(oneSprite); DrawDoor(sprite.Id, sprite.TextureId, attachment.Project, spriteAlpha); spriteAlpha = 1; bending = null;
                 DrawFlame(sprite.Id);
             }
         foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();
-        DrawFeel();
+        DrawFeel(); DrawDoorHover(attachment.Project, room, ScreenToWorld(mouse, camera), px);
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
-        if (world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
+        if (room is null && world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
         batch.End(); PaceEnd(4);
         DrawLight(camera, width, height);
-        DrawMinimapOverlay(width, height, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); PaceEnd(5);
+        DrawPassage(width, height, HourOf(world)); DrawDoorWords(width, height, attachment.Project, room, ScreenToWorld(mouse, camera));
+        if (room is null) DrawMinimapOverlay(width, height, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); PaceEnd(5);
     }
 
     /// <summary>Metres beyond the screen edge still drawn: tall trees and houses whose foot is off screen still show their top.</summary>
@@ -544,7 +555,9 @@ public sealed partial class NativeViewport
             catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { PlayMessage?.Invoke(error.Message); }
         }
         var space = attachment.Project.Spaces[0];
-        XPoint Clamp(XPoint p) => new(Math.Clamp(p.X, 0, (float)space.Width), Math.Clamp(p.Y, 0, (float)space.Depth));
+        var room = Rooms.At(attachment.Project, world.Actors[0].X, world.Actors[0].Z);
+        XPoint Clamp(XPoint p) => room is not null ? new(Math.Clamp(p.X, (float)room.X + .01f, (float)(room.X + room.Width) - .01f), Math.Clamp(p.Y, (float)room.Z + .01f, (float)(room.Z + room.Depth) - .01f))
+            : new(Math.Clamp(p.X, 0, (float)space.Width), Math.Clamp(p.Y, 0, (float)space.Depth));
         // The guard follows the cursor while the left button is down; let go (here or outside the window) and it ends.
         if (msg == WM_MOUSEMOVE)
         {
@@ -568,6 +581,14 @@ public sealed partial class NativeViewport
             if (guarding) { guarding = false; if (!charging) ReleaseCapture(); Send(new() { Type = "unguard" }); }
             return true;
         }
+        // While the hero goes through a door the picture is not the place they are in.
+        if (passage is not null && msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN) { SetFocus(hwnd); mouse = point; return true; }
+        if (doorMenu is { } asked && msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN)
+        {
+            SetFocus(hwnd); mouse = point; var row = DoorMenuRows(rect.Right, rect.Bottom).Find(r => point.X >= r.Box.X && point.X <= r.Box.X + r.Box.Width && point.Y >= r.Box.Y && point.Y < r.Box.Y + r.Box.Height);
+            doorMenu = null; if (row.Order is not null) Send(new() { Type = row.Order, TargetId = asked.DoorId });
+            return true; // a click beside the choices only puts them away
+        }
         // The hero's corner takes its clicks: the map under it does not hear them.
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && PlayerHud.For(rect.Right, rect.Bottom) is var corner && PlayerHud.Covers(corner, point.X, point.Y))
         {
@@ -582,6 +603,7 @@ public sealed partial class NativeViewport
             SetFocus(hwnd); mouse = point;
             if (aimingSlot is not null) return true;
             var at = Clamp(ScreenToWorld(point, camera));
+            if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
             var picked = FigureAt(world, at, hostileOnly: true);
             chosenTargetId = picked?.Id;
             if (world.CombatMode)
@@ -609,6 +631,7 @@ public sealed partial class NativeViewport
             if (actor is not null) { Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
             // Before the placements: the loot lies where the enemy stood, and that place still answers for the enemy.
             if (PouchAt(world, target) is { } pouch) { Send(new() { Type = "takeAll", TargetId = pouch.Id }); return true; }
+            if (DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
             var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
                 .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))
                 .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();
@@ -629,7 +652,8 @@ public sealed partial class NativeViewport
             if (key == 0x72) { ToggleCombatDebug(); return true; }                     // F3: combat debug picture
             if (key == 0x1B)   // Esc: first closes a conversation or event, only then leaves the game
             {
-                if (aimingSlot is not null) aimingSlot = null;
+                if (doorMenu is not null) doorMenu = null;
+                else if (aimingSlot is not null) aimingSlot = null;
                 else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
                 else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });
                 else if (world.ShopNpcId is not null) Send(new() { Type = "closeShop" });

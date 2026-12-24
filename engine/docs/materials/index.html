@@ -59,13 +59,14 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <template id="task-art">
 <h2 id="t-art">Художнику: какие картинки нужны</h2>
 <p>Список — в этом же файле, блок <code>&lt;script type="text/plain" id="pictures"&gt;</code> (на странице — вкладка «Картинки»). Одна строка — одна картинка:</p>
-<pre>[ ] | имя файла | длинная сторона | чей материал | сумка или мир | что нарисовать</pre>
+<pre>[ ] | имя файла | длинная сторона | чей материал | сумка, мир или плитка | что нарисовать</pre>
 <ol>
-<li>Брать строки с пустой галочкой <code>[ ]</code> по порядку разделов. Сначала раздел 1.</li>
+<li>Брать строки с пустой галочкой <code>[ ]</code> по порядку разделов. Сначала раздел 1, потом срочные 1.1 и 1.2.</li>
 <li>PNG с прозрачным фоном. Свет сверху слева. Одна вещь — один файл, поле вокруг 4 точки, низ вещи на нижнем краю рамки. Без тени на земле и без куска земли. Светящееся — без ореола.</li>
 <li>Значки для сумки — в стиле уже готовых слитков из <code>engine/assets/matter-fire-v1</code>, картинки для мира — в стиле <code>nature-brush-v2</code> и <code>fantasy-village-v1</code>.</li>
-<li>Класть в <code>engine/assets/materials-v1/имя.png</code>, рядом вести <code>manifest.json</code> того же вида, что у <code>matter-fire-v1</code>.</li>
-<li>Отметить готовое: в этом файле заменить <code>[ ]</code> на <code>[x]</code> и дописать в конец строки <code>| engine/assets/materials-v1/имя.png</code>. Больше в файле ничего не менять.</li>
+<li>Класть в <code>engine/assets/materials-v1/имя.png</code>, рядом вести <code>manifest.json</code> того же вида, что у <code>matter-fire-v1</code>. Картинки разделов 1.1 и 1.2 — в <code>engine/assets/interiors-v1</code>, со своим <code>manifest.json</code>.</li>
+<li>Вид <code>плитка</code> — пол или стена, которые игра кладёт подряд: без прозрачности и без поля, рисунок до самых краёв, края сходятся без шва, свет ровный. Комнату видно спереди и немного сверху, передней стены нет.</li>
+<li>Отметить готовое: в этом файле заменить <code>[ ]</code> на <code>[x]</code> и дописать в конец строки <code>| engine/assets/materials-v1/имя.png</code> (или свою папку, если класть велено в другую). Больше в файле ничего не менять.</li>
 </ol>
 </template>
 <template id="task-code">
@@ -543,6 +544,33 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | icon_rings | 128 | rings | сумка | горсть колец | Resurse/assets/upload/images/materials/chain_links/chain_links-chain_links-icon.png
 [x] | icon_wire | 128 | wire | сумка | моток проволоки | Resurse/assets/upload/images/materials/silver_wire/silver_wire-silver_wire-icon.png
 
+# 1.1 Срочно: комнаты внутри домов. Класть в engine/assets/interiors-v1
+[x] | floor_wood | 1024 | Пол из досок | плитка | дощатый пол, вид сверху: тёплое дерево, доски лежат слева направо, стыкуется со всех четырёх сторон, квадрат 1024×1024 | engine/assets/interiors-v1/floor_wood.png
+[x] | floor_stone | 1024 | Пол из каменных плит | плитка | пол из серых тёсаных плит, вид сверху: для кузницы и подвала, стыкуется со всех четырёх сторон, квадрат 1024×1024 | engine/assets/interiors-v1/floor_stone.png
+[x] | wall_in_plaster | 1024 | Задняя стена, штукатурка | плитка | стена комнаты спереди: светлая штукатурка, тёмные балки сверху, деревянный плинтус снизу; стыкуется слева и справа, 1024×768, это 4 метра в ширину и 3 в высоту | engine/assets/interiors-v1/wall_in_plaster.png
+[x] | wall_in_stone | 1024 | Задняя стена, камень | плитка | стена комнаты спереди: каменная кладка, балка сверху; стыкуется слева и справа, 1024×768, это 4 метра в ширину и 3 в высоту | engine/assets/interiors-v1/wall_in_stone.png
+[x] | wall_in_side | 1024 | Боковая стена сверху | плитка | верх стены, если смотреть сверху: узкая полоса тёмного дерева со светлой гранью справа; стыкуется сверху и снизу, 128×1024. Правую стену игра получит отражением | engine/assets/interiors-v1/wall_in_side.png
+[x] | window_in | 256 | Окно изнутри | мир | арочное окно с деревянной рамой и подоконником, вешается на заднюю стену, вид спереди; за стеклом ровный бледно-голубой цвет | engine/assets/interiors-v1/window_in.png
+[x] | door_in | 512 | Дверь изнутри | мир | закрытая арочная деревянная дверь с железными петлями и кольцом, как у tea_house, вместе с косяком, вид спереди | engine/assets/interiors-v1/door_in.png
+[x] | bed | 256 | Кровать | мир | простая деревянная кровать изголовьем к задней стене, подушка, шерстяное одеяло; вид спереди и чуть сверху | engine/assets/interiors-v1/bed.png
+[x] | table | 256 | Стол | мир | крепкий деревянный стол, пустой; вид спереди и чуть сверху | engine/assets/interiors-v1/table.png
+[x] | chair | 256 | Стул | мир | деревянный стул со спинкой, стоит лицом к нам | engine/assets/interiors-v1/chair.png
+[x] | hearth | 450 | Очаг | мир | каменный очаг с трубой у задней стены, внутри поленья, БЕЗ огня: пламя добавит игра | engine/assets/interiors-v1/hearth.png
+[x] | shelf | 256 | Полка | мир | высокий деревянный стеллаж с горшками, книгами и свёртками, вид спереди | engine/assets/interiors-v1/shelf.png
+[x] | chest | 256 | Сундук закрытый | мир | деревянный сундук с железными полосами и замком, крышка закрыта | engine/assets/interiors-v1/chest.png
+[x] | chest_open | 256 | Сундук открытый | мир | тот же сундук с откинутой крышкой, внутри пусто; низ и ширина точно как у chest | engine/assets/interiors-v1/chest_open.png
+[x] | rug | 256 | Ковёр | мир | тканый овальный ковёр, лежит на полу, красно-охристый узор | engine/assets/interiors-v1/rug.png
+[x] | candle | 128 | Свеча | мир | свеча в глиняном подсвечнике, БЕЗ огня: пламя добавит игра | engine/assets/interiors-v1/candle.png
+
+# 1.2 Срочно: вход в пещеру и пещера внутри. Класть в engine/assets/interiors-v1
+[x] | cave_entrance | 450 | Вход в пещеру | мир | скальный выступ с тёмным арочным проёмом выше человека, вид спереди; внутри проёма ровная чернота | engine/assets/interiors-v1/cave_entrance.png
+[x] | ground_cave | 1024 | Земля в пещере | плитка | каменистая земля пещеры, вид сверху: серо-бурая, мелкие камни, без крупных приметных пятен; стыкуется со всех четырёх сторон, квадрат 1024×1024 | engine/assets/interiors-v1/ground_cave.png
+[x] | wall_cave | 1024 | Задняя стена пещеры | плитка | неровная скальная стена спереди, верх уходит в темноту; стыкуется слева и справа, 1024×768 | engine/assets/interiors-v1/wall_cave.png
+[x] | wall_cave_side | 1024 | Боковая стена пещеры сверху | плитка | верх скалы, если смотреть сверху: неровная тёмная полоса; стыкуется сверху и снизу, 256×1024. Правую стену игра получит отражением | engine/assets/interiors-v1/wall_cave_side.png
+[x] | stalagmite_big | 256 | Большой сталагмит | мир | высокий каменный сталагмит, рядом пара низких | engine/assets/interiors-v1/stalagmite_big.png
+[x] | stalagmite_small | 128 | Малый сталагмит | мир | группа из трёх низких сталагмитов | engine/assets/interiors-v1/stalagmite_small.png
+[x] | crystal_cluster | 256 | Кристаллы | мир | гроздь голубоватых кристаллов на куске скалы, без ореола | engine/assets/interiors-v1/crystal_cluster.png
+
 # 2. Следом: откуда это добывают (жилы, деревья, кусты)
 [x] | vein_tin | 256 | tin | мир | выход породы высотой около метра с хорошо видной жилой: тусклый серо-белый | engine/assets/materials-v1/vein_tin.png
 [x] | tree_ash | 450 | ash | мир | дерево целиком, без корней и земли: высокий ясень с перистыми листьями | engine/assets/materials-v1/tree_ash.png
@@ -602,120 +630,120 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | log_terragon | 128 | terragon | сумка | короткое полено с корой и видимым срезом: огромные каменные корни, древо бога земли | engine/assets/materials-v1/log_terragon.png
 [x] | log_ivandres | 128 | ivandres | сумка | короткое полено с корой и видимым срезом: обломок светлого дерева с внутренним светом | engine/assets/materials-v1/log_ivandres.png
 [x] | log_aurelia | 128 | aurelia | сумка | короткое полено с корой и видимым срезом: стройное дерево с янтарной смолой | engine/assets/materials-v1/log_aurelia.png
-[ ] | log_yew | 128 | yew | сумка | короткое полено с корой и видимым срезом: тёмная хвоя, красные ягоды
-[ ] | log_maple | 128 | maple | сумка | короткое полено с корой и видимым срезом: клён
-[ ] | log_elm | 128 | elm | сумка | короткое полено с корой и видимым срезом: вяз
-[ ] | log_beech | 128 | beech | сумка | короткое полено с корой и видимым срезом: бук
-[ ] | log_birch | 128 | birch | сумка | короткое полено с корой и видимым срезом: берёза
-[ ] | log_pine | 128 | pine | сумка | короткое полено с корой и видимым срезом: сосна
-[ ] | log_spruce | 128 | spruce | сумка | короткое полено с корой и видимым срезом: ель
-[ ] | log_cedar | 128 | cedar | сумка | короткое полено с корой и видимым срезом: кедр
-[ ] | log_larch | 128 | larch | сумка | короткое полено с корой и видимым срезом: лиственница
-[ ] | log_willow | 128 | willow | сумка | короткое полено с корой и видимым срезом: плакучая ива
-[ ] | log_aspen | 128 | aspen | сумка | короткое полено с корой и видимым срезом: осина
-[ ] | log_rowan | 128 | rowan | сумка | короткое полено с корой и видимым срезом: рябина с ягодами
-[ ] | log_ebony | 128 | ebony | сумка | короткое полено с корой и видимым срезом: тонкий чёрный ствол
-[ ] | log_bamboo | 128 | bamboo | сумка | короткое полено с корой и видимым срезом: пучок стеблей
-[ ] | log_iron_boxwood | 128 | iron_boxwood | сумка | короткое полено с корой и видимым срезом: низкий плотный куст-дерево, мелкие листья
-[ ] | log_weeper | 128 | weeper | сумка | короткое полено с корой и видимым срезом: повислые бледные ветви
-[ ] | log_mushroom_trunk | 128 | mushroom_trunk | сумка | короткое полено с корой и видимым срезом: толстый ствол-гриб с плоской шляпкой
-[ ] | log_dead_oak | 128 | dead_oak | сумка | короткое полено с корой и видимым срезом: обугленный расколотый дуб
-[ ] | icon_marble | 128 | marble | сумка | кусок: белый с прожилками
-[ ] | icon_sandstone | 128 | sandstone | сумка | кусок: жёлтый слоистый
-[ ] | icon_limestone | 128 | limestone | сумка | кусок: светло-серый
-[ ] | icon_clay | 128 | clay | сумка | кусок: ком рыжей глины
-[ ] | icon_charcoal | 128 | charcoal | сумка | лёгкие чёрные куски с рисунком дерева
-[ ] | icon_morgul_salt | 128 | morgul_salt | сумка | серая соль с чёрными зёрнами
-[ ] | icon_ruby | 128 | ruby | сумка | красный гранёный
-[ ] | icon_diamond | 128 | diamond | сумка | бесцветный яркий
-[ ] | icon_amethyst | 128 | amethyst | сумка | фиолетовая друза
-[ ] | icon_amber | 128 | amber | сумка | тёплый оранжевый с мошкой
-[ ] | icon_pearl | 128 | pearl | сумка | перламутровый шарик
-[ ] | icon_jade | 128 | jade | сумка | зелёный матовый
-[ ] | icon_inseralite | 128 | inseralite | сумка | кусок: серебристый кристалл с холодным сиянием
-[ ] | icon_pirraxite | 128 | pirraxite | сумка | кусок: тёмно-красный камень, искрит как лава
-[ ] | icon_glass_spar | 128 | glass_spar | сумка | кусок: прозрачные осколки с радугой
-[ ] | icon_aurishel | 128 | aurishel | сумка | кусок: золотисто-белые кристаллы, как соль
-[ ] | icon_dust_onyx | 128 | dust_onyx | сумка | кусок: матовый чёрный камень
-[ ] | icon_kvarrilite | 128 | kvarrilite | сумка | кусок: кварц с золотистым песком внутри
-[ ] | icon_gravity_tear | 128 | gravity_tear | сумка | кусок: тяжёлая тёмная капля с искрами
-[ ] | icon_mist_stone | 128 | mist_stone | сумка | кусок: серо-синий валун с трещинами-рунами
-[ ] | icon_fur | 128 | fur | сумка | пушистая шкурка
-[ ] | icon_bone | 128 | bone | сумка | белая кость
-[ ] | icon_horn | 128 | horn | сумка | изогнутый рог
-[ ] | icon_fang | 128 | fang | сумка | крупный клык
-[ ] | icon_sinew | 128 | sinew | сумка | пучок сухих жил
-[ ] | icon_feathers | 128 | feathers | сумка | пучок перьев
-[ ] | icon_dragon_scale | 128 | dragon_scale | сумка | крупная красно-чёрная чешуя
-[ ] | icon_steel_hide | 128 | steel_hide | сумка | серая шкура с металлическим отливом
-[ ] | icon_stone_skin | 128 | stone_skin | сумка | пласт серой каменной кожи
-[ ] | icon_phoenix_feather | 128 | phoenix_feather | сумка | золотое перо с огненным кончиком
-[ ] | icon_crab_shell | 128 | crab_shell | сумка | кристальный обломок панциря
-[ ] | icon_ice_wool | 128 | ice_wool | сумка | белая шерсть с инеем
-[ ] | icon_glow_hide | 128 | glow_hide | сумка | серебристая шкура с мягким светом
-[ ] | icon_crystal_antler | 128 | crystal_antler | сумка | прозрачный ветвистый рог
-[ ] | icon_seer_eye | 128 | seer_eye | сумка | светящийся глаз в смоле
-[ ] | icon_kraken_ink | 128 | kraken_ink | сумка | склянка тёмно-синих чернил
-[ ] | icon_water_scale | 128 | water_scale | сумка | сине-зелёная чешуя
-[ ] | icon_fire_fang | 128 | fire_fang | сумка | клык с оранжевой каплей
-[ ] | icon_guard_bone | 128 | guard_bone | сумка | почерневшая кость с резьбой
-[ ] | icon_boulder_eye | 128 | boulder_eye | сумка | синий круглый камень-глаз
-[ ] | icon_uzh_scale | 128 | uzh_scale | сумка | золотисто-бежевая чешуя
-[ ] | icon_walker_hide | 128 | walker_hide | сумка | тёмная шкура в песке
-[ ] | icon_scorpion_shell | 128 | scorpion_shell | сумка | полупрозрачный панцирь
-[ ] | icon_drakolisk_scale | 128 | drakolisk_scale | сумка | стеклянная переливчатая чешуя
-[ ] | icon_worm_plate | 128 | worm_plate | сумка | огромная каменная пластина
-[ ] | icon_zharokryl_feather | 128 | zharokryl_feather | сумка | красно-золото-чёрное горящее перо
-[ ] | icon_spider_silk | 128 | spider_silk | сумка | моток радужной стеклянной нити
-[ ] | icon_manta_bone | 128 | manta_bone | сумка | плоская лёгкая кость
-[ ] | icon_dust_goat_wool | 128 | dust_goat_wool | сумка | рыжеватая жёсткая шерсть
-[ ] | icon_silk | 128 | silk | сумка | блестящий моток
-[ ] | icon_albos | 128 | albos | сумка | сорванный пучок или плод: шесть синих лепестков, белые мясистые листья
-[ ] | icon_kalendra | 128 | kalendra | сумка | сорванный пучок или плод: оранжевые лепестки, тёмные глянцевые листья
-[ ] | icon_feinora | 128 | feinora | сумка | сорванный пучок или плод: светло-голубые цветы
-[ ] | icon_artanvaar | 128 | artanvaar | сумка | сорванный пучок или плод: пурпурные лепестки, золотая середина
-[ ] | icon_lorfennis | 128 | lorfennis | сумка | сорванный пучок или плод: зелёная лиана с мелкими листьями
-[ ] | icon_nargullis | 128 | nargullis | сумка | сорванный пучок или плод: болотный куст с ягодами
-[ ] | icon_morduun | 128 | morduun | сумка | сорванный пучок или плод: восковые листья
-[ ] | icon_fialaran | 128 | fialaran | сумка | сорванный пучок или плод: винные ягоды
-[ ] | icon_galindras | 128 | galindras | сумка | сорванный пучок или плод: пурпурные цветы
-[ ] | icon_aelinsur | 128 | aelinsur | сумка | сорванный пучок или плод: белые лепестки
-[ ] | icon_silidora | 128 | silidora | сумка | сорванный пучок или плод: сухие пряные стебли (вид предложен)
-[ ] | icon_arfellan | 128 | arfellan | сумка | сорванный пучок или плод: светло-розовый цветок
-[ ] | icon_dunagalad | 128 | dunagalad | сумка | сорванный пучок или плод: ягоды, светящиеся в темноте
-[ ] | icon_firkales | 128 | firkales | сумка | сорванный пучок или плод: кристаллические листья
-[ ] | icon_lamiannor | 128 | lamiannor | сумка | сорванный пучок или плод: пушистый цветок в снегу (вид предложен)
-[ ] | icon_aiefellon | 128 | aiefellon | сумка | сорванный пучок или плод: бледный цветок с дымкой (вид предложен)
-[ ] | icon_selinar | 128 | selinar | сумка | сорванный пучок или плод: серебристые цветы
-[ ] | icon_galtana | 128 | galtana | сумка | сорванный пучок или плод: сухой куст с тёмными семенами
-[ ] | icon_braigol_whisper | 128 | braigol_whisper | сумка | сорванный пучок или плод: тонкие полые стебли
-[ ] | icon_lumeari_light | 128 | lumeari_light | сумка | сорванный пучок или плод: крупный светящийся цветок
-[ ] | icon_mordakar_shade | 128 | mordakar_shade | сумка | сорванный пучок или плод: чёрные матовые листья
-[ ] | icon_leortar_flower | 128 | leortar_flower | сумка | сорванный пучок или плод: цветок из каменных лепестков
-[ ] | icon_pozhen_cactus | 128 | pozhen_cactus | сумка | сорванный пучок или плод: приземистый красноватый кактус
-[ ] | icon_mirakar_drops | 128 | mirakar_drops | сумка | сорванный пучок или плод: капли-бусины на стеклянном стебле
-[ ] | icon_brogaar | 128 | brogaar | сумка | сорванный пучок или плод: тёплый рыжий мох на камне
-[ ] | icon_silamar | 128 | silamar | сумка | сорванный пучок или плод: светящийся мох
-[ ] | icon_belgalad | 128 | belgalad | сумка | сорванный пучок или плод: бледный лесной гриб
-[ ] | icon_fainkad | 128 | fainkad | сумка | сорванный пучок или плод: коренастый бурый гриб
-[ ] | icon_stoneleaf | 128 | stoneleaf | сумка | сорванный пучок или плод: твёрдые серые листья
-[ ] | icon_flameseed | 128 | flameseed | сумка | сорванный пучок или плод: серые ветви, огненно-красные семена
-[ ] | icon_moon_cactus | 128 | moon_cactus | сумка | сорванный пучок или плод: серебристый, белые цветы, прозрачные ягоды
-[ ] | icon_chamomile | 128 | chamomile | сумка | сорванный пучок или плод: белые лепестки, жёлтая середина
-[ ] | icon_stjohnswort | 128 | stjohnswort | сумка | сорванный пучок или плод: жёлтые цветы
-[ ] | icon_plantain | 128 | plantain | сумка | сорванный пучок или плод: широкие листья розеткой
-[ ] | icon_thyme | 128 | thyme | сумка | сорванный пучок или плод: низкий кустик с лиловыми цветами
-[ ] | icon_wormwood | 128 | wormwood | сумка | сорванный пучок или плод: серебристые стебли
-[ ] | icon_aconite | 128 | aconite | сумка | сорванный пучок или плод: синие цветы-шлемы
-[ ] | icon_garlic | 128 | garlic | сумка | сорванный пучок или плод: головка чеснока
-[ ] | icon_belladonna | 128 | belladonna | сумка | сорванный пучок или плод: чёрные блестящие ягоды
-[ ] | icon_hemlock | 128 | hemlock | сумка | сорванный пучок или плод: белые зонтики, пятнистый стебель
-[ ] | icon_mandrake | 128 | mandrake | сумка | сорванный пучок или плод: корень, похожий на человечка
-[ ] | icon_poppy | 128 | poppy | сумка | сорванный пучок или плод: красный цветок
-[ ] | icon_nettle | 128 | nettle | сумка | сорванный пучок или плод: зубчатые листья
-[ ] | icon_hemp | 128 | hemp | сумка | сорванный пучок или плод: высокие стебли, волокно
-[ ] | icon_valerian | 128 | valerian | сумка | сорванный пучок или плод: розовые мелкие соцветия
-[ ] | icon_fly_agaric | 128 | fly_agaric | сумка | сорванный пучок или плод: красная шляпка в белых точках
+[x] | log_yew | 128 | yew | сумка | короткое полено с корой и видимым срезом: тёмная хвоя, красные ягоды | engine/assets/materials-v1/log_yew.png
+[x] | log_maple | 128 | maple | сумка | короткое полено с корой и видимым срезом: клён | engine/assets/materials-v1/log_maple.png
+[x] | log_elm | 128 | elm | сумка | короткое полено с корой и видимым срезом: вяз | engine/assets/materials-v1/log_elm.png
+[x] | log_beech | 128 | beech | сумка | короткое полено с корой и видимым срезом: бук | engine/assets/materials-v1/log_beech.png
+[x] | log_birch | 128 | birch | сумка | короткое полено с корой и видимым срезом: берёза | engine/assets/materials-v1/log_birch.png
+[x] | log_pine | 128 | pine | сумка | короткое полено с корой и видимым срезом: сосна | engine/assets/materials-v1/log_pine.png
+[x] | log_spruce | 128 | spruce | сумка | короткое полено с корой и видимым срезом: ель | engine/assets/materials-v1/log_spruce.png
+[x] | log_cedar | 128 | cedar | сумка | короткое полено с корой и видимым срезом: кедр | engine/assets/materials-v1/log_cedar.png
+[x] | log_larch | 128 | larch | сумка | короткое полено с корой и видимым срезом: лиственница | engine/assets/materials-v1/log_larch.png
+[x] | log_willow | 128 | willow | сумка | короткое полено с корой и видимым срезом: плакучая ива | engine/assets/materials-v1/log_willow.png
+[x] | log_aspen | 128 | aspen | сумка | короткое полено с корой и видимым срезом: осина | engine/assets/materials-v1/log_aspen.png
+[x] | log_rowan | 128 | rowan | сумка | короткое полено с корой и видимым срезом: рябина с ягодами | engine/assets/materials-v1/log_rowan.png
+[x] | log_ebony | 128 | ebony | сумка | короткое полено с корой и видимым срезом: тонкий чёрный ствол | engine/assets/materials-v1/log_ebony.png
+[x] | log_bamboo | 128 | bamboo | сумка | короткое полено с корой и видимым срезом: пучок стеблей | engine/assets/materials-v1/log_bamboo.png
+[x] | log_iron_boxwood | 128 | iron_boxwood | сумка | короткое полено с корой и видимым срезом: низкий плотный куст-дерево, мелкие листья | engine/assets/materials-v1/log_iron_boxwood.png
+[x] | log_weeper | 128 | weeper | сумка | короткое полено с корой и видимым срезом: повислые бледные ветви | engine/assets/materials-v1/log_weeper.png
+[x] | log_mushroom_trunk | 128 | mushroom_trunk | сумка | короткое полено с корой и видимым срезом: толстый ствол-гриб с плоской шляпкой | engine/assets/materials-v1/log_mushroom_trunk.png
+[x] | log_dead_oak | 128 | dead_oak | сумка | короткое полено с корой и видимым срезом: обугленный расколотый дуб | engine/assets/materials-v1/log_dead_oak.png
+[x] | icon_marble | 128 | marble | сумка | кусок: белый с прожилками | engine/assets/materials-v1/icon_marble.png
+[x] | icon_sandstone | 128 | sandstone | сумка | кусок: жёлтый слоистый | engine/assets/materials-v1/icon_sandstone.png
+[x] | icon_limestone | 128 | limestone | сумка | кусок: светло-серый | engine/assets/materials-v1/icon_limestone.png
+[x] | icon_clay | 128 | clay | сумка | кусок: ком рыжей глины | engine/assets/materials-v1/icon_clay.png
+[x] | icon_charcoal | 128 | charcoal | сумка | лёгкие чёрные куски с рисунком дерева | engine/assets/materials-v1/icon_charcoal.png
+[x] | icon_morgul_salt | 128 | morgul_salt | сумка | серая соль с чёрными зёрнами | engine/assets/materials-v1/icon_morgul_salt.png
+[x] | icon_ruby | 128 | ruby | сумка | красный гранёный | engine/assets/materials-v1/icon_ruby.png
+[x] | icon_diamond | 128 | diamond | сумка | бесцветный яркий | engine/assets/materials-v1/icon_diamond.png
+[x] | icon_amethyst | 128 | amethyst | сумка | фиолетовая друза | engine/assets/materials-v1/icon_amethyst.png
+[x] | icon_amber | 128 | amber | сумка | тёплый оранжевый с мошкой | engine/assets/materials-v1/icon_amber.png
+[x] | icon_pearl | 128 | pearl | сумка | перламутровый шарик | engine/assets/materials-v1/icon_pearl.png
+[x] | icon_jade | 128 | jade | сумка | зелёный матовый | engine/assets/materials-v1/icon_jade.png
+[x] | icon_inseralite | 128 | inseralite | сумка | кусок: серебристый кристалл с холодным сиянием | engine/assets/materials-v1/icon_inseralite.png
+[x] | icon_pirraxite | 128 | pirraxite | сумка | кусок: тёмно-красный камень, искрит как лава | engine/assets/materials-v1/icon_pirraxite.png
+[x] | icon_glass_spar | 128 | glass_spar | сумка | кусок: прозрачные осколки с радугой | engine/assets/materials-v1/icon_glass_spar.png
+[x] | icon_aurishel | 128 | aurishel | сумка | кусок: золотисто-белые кристаллы, как соль | engine/assets/materials-v1/icon_aurishel.png
+[x] | icon_dust_onyx | 128 | dust_onyx | сумка | кусок: матовый чёрный камень | engine/assets/materials-v1/icon_dust_onyx.png
+[x] | icon_kvarrilite | 128 | kvarrilite | сумка | кусок: кварц с золотистым песком внутри | engine/assets/materials-v1/icon_kvarrilite.png
+[x] | icon_gravity_tear | 128 | gravity_tear | сумка | кусок: тяжёлая тёмная капля с искрами | engine/assets/materials-v1/icon_gravity_tear.png
+[x] | icon_mist_stone | 128 | mist_stone | сумка | кусок: серо-синий валун с трещинами-рунами | engine/assets/materials-v1/icon_mist_stone.png
+[x] | icon_fur | 128 | fur | сумка | пушистая шкурка | engine/assets/materials-v1/icon_fur.png
+[x] | icon_bone | 128 | bone | сумка | белая кость | engine/assets/materials-v1/icon_bone.png
+[x] | icon_horn | 128 | horn | сумка | изогнутый рог | engine/assets/materials-v1/icon_horn.png
+[x] | icon_fang | 128 | fang | сумка | крупный клык | engine/assets/materials-v1/icon_fang.png
+[x] | icon_sinew | 128 | sinew | сумка | пучок сухих жил | engine/assets/materials-v1/icon_sinew.png
+[x] | icon_feathers | 128 | feathers | сумка | пучок перьев | engine/assets/materials-v1/icon_feathers.png
+[x] | icon_dragon_scale | 128 | dragon_scale | сумка | крупная красно-чёрная чешуя | engine/assets/materials-v1/icon_dragon_scale.png
+[x] | icon_steel_hide | 128 | steel_hide | сумка | серая шкура с металлическим отливом | engine/assets/materials-v1/icon_steel_hide.png
+[x] | icon_stone_skin | 128 | stone_skin | сумка | пласт серой каменной кожи | engine/assets/materials-v1/icon_stone_skin.png
+[x] | icon_phoenix_feather | 128 | phoenix_feather | сумка | золотое перо с огненным кончиком | engine/assets/materials-v1/icon_phoenix_feather.png
+[x] | icon_crab_shell | 128 | crab_shell | сумка | кристальный обломок панциря | engine/assets/materials-v1/icon_crab_shell.png
+[x] | icon_ice_wool | 128 | ice_wool | сумка | белая шерсть с инеем | engine/assets/materials-v1/icon_ice_wool.png
+[x] | icon_glow_hide | 128 | glow_hide | сумка | серебристая шкура с мягким светом | engine/assets/materials-v1/icon_glow_hide.png
+[x] | icon_crystal_antler | 128 | crystal_antler | сумка | прозрачный ветвистый рог | engine/assets/materials-v1/icon_crystal_antler.png
+[x] | icon_seer_eye | 128 | seer_eye | сумка | светящийся глаз в смоле | engine/assets/materials-v1/icon_seer_eye.png
+[x] | icon_kraken_ink | 128 | kraken_ink | сумка | склянка тёмно-синих чернил | engine/assets/materials-v1/icon_kraken_ink.png
+[x] | icon_water_scale | 128 | water_scale | сумка | сине-зелёная чешуя | engine/assets/materials-v1/icon_water_scale.png
+[x] | icon_fire_fang | 128 | fire_fang | сумка | клык с оранжевой каплей | engine/assets/materials-v1/icon_fire_fang.png
+[x] | icon_guard_bone | 128 | guard_bone | сумка | почерневшая кость с резьбой | engine/assets/materials-v1/icon_guard_bone.png
+[x] | icon_boulder_eye | 128 | boulder_eye | сумка | синий круглый камень-глаз | engine/assets/materials-v1/icon_boulder_eye.png
+[x] | icon_uzh_scale | 128 | uzh_scale | сумка | золотисто-бежевая чешуя | engine/assets/materials-v1/icon_uzh_scale.png
+[x] | icon_walker_hide | 128 | walker_hide | сумка | тёмная шкура в песке | engine/assets/materials-v1/icon_walker_hide.png
+[x] | icon_scorpion_shell | 128 | scorpion_shell | сумка | полупрозрачный панцирь | engine/assets/materials-v1/icon_scorpion_shell.png
+[x] | icon_drakolisk_scale | 128 | drakolisk_scale | сумка | стеклянная переливчатая чешуя | engine/assets/materials-v1/icon_drakolisk_scale.png
+[x] | icon_worm_plate | 128 | worm_plate | сумка | огромная каменная пластина | engine/assets/materials-v1/icon_worm_plate.png
+[x] | icon_zharokryl_feather | 128 | zharokryl_feather | сумка | красно-золото-чёрное горящее перо | engine/assets/materials-v1/icon_zharokryl_feather.png
+[x] | icon_spider_silk | 128 | spider_silk | сумка | моток радужной стеклянной нити | engine/assets/materials-v1/icon_spider_silk.png
+[x] | icon_manta_bone | 128 | manta_bone | сумка | плоская лёгкая кость | engine/assets/materials-v1/icon_manta_bone.png
+[x] | icon_dust_goat_wool | 128 | dust_goat_wool | сумка | рыжеватая жёсткая шерсть | engine/assets/materials-v1/icon_dust_goat_wool.png
+[x] | icon_silk | 128 | silk | сумка | блестящий моток | engine/assets/materials-v1/icon_silk.png
+[x] | icon_albos | 128 | albos | сумка | сорванный пучок или плод: шесть синих лепестков, белые мясистые листья | engine/assets/materials-v1/icon_albos.png
+[x] | icon_kalendra | 128 | kalendra | сумка | сорванный пучок или плод: оранжевые лепестки, тёмные глянцевые листья | engine/assets/materials-v1/icon_kalendra.png
+[x] | icon_feinora | 128 | feinora | сумка | сорванный пучок или плод: светло-голубые цветы | engine/assets/materials-v1/icon_feinora.png
+[x] | icon_artanvaar | 128 | artanvaar | сумка | сорванный пучок или плод: пурпурные лепестки, золотая середина | engine/assets/materials-v1/icon_artanvaar.png
+[x] | icon_lorfennis | 128 | lorfennis | сумка | сорванный пучок или плод: зелёная лиана с мелкими листьями | engine/assets/materials-v1/icon_lorfennis.png
+[x] | icon_nargullis | 128 | nargullis | сумка | сорванный пучок или плод: болотный куст с ягодами | engine/assets/materials-v1/icon_nargullis.png
+[x] | icon_morduun | 128 | morduun | сумка | сорванный пучок или плод: восковые листья | engine/assets/materials-v1/icon_morduun.png
+[x] | icon_fialaran | 128 | fialaran | сумка | сорванный пучок или плод: винные ягоды | engine/assets/materials-v1/icon_fialaran.png
+[x] | icon_galindras | 128 | galindras | сумка | сорванный пучок или плод: пурпурные цветы | engine/assets/materials-v1/icon_galindras.png
+[x] | icon_aelinsur | 128 | aelinsur | сумка | сорванный пучок или плод: белые лепестки | engine/assets/materials-v1/icon_aelinsur.png
+[x] | icon_silidora | 128 | silidora | сумка | сорванный пучок или плод: сухие пряные стебли (вид предложен) | engine/assets/materials-v1/icon_silidora.png
+[x] | icon_arfellan | 128 | arfellan | сумка | сорванный пучок или плод: светло-розовый цветок | engine/assets/materials-v1/icon_arfellan.png
+[x] | icon_dunagalad | 128 | dunagalad | сумка | сорванный пучок или плод: ягоды, светящиеся в темноте | engine/assets/materials-v1/icon_dunagalad.png
+[x] | icon_firkales | 128 | firkales | сумка | сорванный пучок или плод: кристаллические листья | engine/assets/materials-v1/icon_firkales.png
+[x] | icon_lamiannor | 128 | lamiannor | сумка | сорванный пучок или плод: пушистый цветок в снегу (вид предложен) | engine/assets/materials-v1/icon_lamiannor.png
+[x] | icon_aiefellon | 128 | aiefellon | сумка | сорванный пучок или плод: бледный цветок с дымкой (вид предложен) | engine/assets/materials-v1/icon_aiefellon.png
+[x] | icon_selinar | 128 | selinar | сумка | сорванный пучок или плод: серебристые цветы | engine/assets/materials-v1/icon_selinar.png
+[x] | icon_galtana | 128 | galtana | сумка | сорванный пучок или плод: сухой куст с тёмными семенами | engine/assets/materials-v1/icon_galtana.png
+[x] | icon_braigol_whisper | 128 | braigol_whisper | сумка | сорванный пучок или плод: тонкие полые стебли | engine/assets/materials-v1/icon_braigol_whisper.png
+[x] | icon_lumeari_light | 128 | lumeari_light | сумка | сорванный пучок или плод: крупный светящийся цветок | engine/assets/materials-v1/icon_lumeari_light.png
+[x] | icon_mordakar_shade | 128 | mordakar_shade | сумка | сорванный пучок или плод: чёрные матовые листья | engine/assets/materials-v1/icon_mordakar_shade.png
+[x] | icon_leortar_flower | 128 | leortar_flower | сумка | сорванный пучок или плод: цветок из каменных лепестков | engine/assets/materials-v1/icon_leortar_flower.png
+[x] | icon_pozhen_cactus | 128 | pozhen_cactus | сумка | сорванный пучок или плод: приземистый красноватый кактус | engine/assets/materials-v1/icon_pozhen_cactus.png
+[x] | icon_mirakar_drops | 128 | mirakar_drops | сумка | сорванный пучок или плод: капли-бусины на стеклянном стебле | engine/assets/materials-v1/icon_mirakar_drops.png
+[x] | icon_brogaar | 128 | brogaar | сумка | сорванный пучок или плод: тёплый рыжий мох на камне | engine/assets/materials-v1/icon_brogaar.png
+[x] | icon_silamar | 128 | silamar | сумка | сорванный пучок или плод: светящийся мох | engine/assets/materials-v1/icon_silamar.png
+[x] | icon_belgalad | 128 | belgalad | сумка | сорванный пучок или плод: бледный лесной гриб | engine/assets/materials-v1/icon_belgalad.png
+[x] | icon_fainkad | 128 | fainkad | сумка | сорванный пучок или плод: коренастый бурый гриб | engine/assets/materials-v1/icon_fainkad.png
+[x] | icon_stoneleaf | 128 | stoneleaf | сумка | сорванный пучок или плод: твёрдые серые листья | engine/assets/materials-v1/icon_stoneleaf.png
+[x] | icon_flameseed | 128 | flameseed | сумка | сорванный пучок или плод: серые ветви, огненно-красные семена | engine/assets/materials-v1/icon_flameseed.png
+[x] | icon_moon_cactus | 128 | moon_cactus | сумка | сорванный пучок или плод: серебристый, белые цветы, прозрачные ягоды | engine/assets/materials-v1/icon_moon_cactus.png
+[x] | icon_chamomile | 128 | chamomile | сумка | сорванный пучок или плод: белые лепестки, жёлтая середина | engine/assets/materials-v1/icon_chamomile.png
+[x] | icon_stjohnswort | 128 | stjohnswort | сумка | сорванный пучок или плод: жёлтые цветы | engine/assets/materials-v1/icon_stjohnswort.png
+[x] | icon_plantain | 128 | plantain | сумка | сорванный пучок или плод: широкие листья розеткой | engine/assets/materials-v1/icon_plantain.png
+[x] | icon_thyme | 128 | thyme | сумка | сорванный пучок или плод: низкий кустик с лиловыми цветами | engine/assets/materials-v1/icon_thyme.png
+[x] | icon_wormwood | 128 | wormwood | сумка | сорванный пучок или плод: серебристые стебли | engine/assets/materials-v1/icon_wormwood.png
+[x] | icon_aconite | 128 | aconite | сумка | сорванный пучок или плод: синие цветы-шлемы | engine/assets/materials-v1/icon_aconite.png
+[x] | icon_garlic | 128 | garlic | сумка | сорванный пучок или плод: головка чеснока | engine/assets/materials-v1/icon_garlic.png
+[x] | icon_belladonna | 128 | belladonna | сумка | сорванный пучок или плод: чёрные блестящие ягоды | engine/assets/materials-v1/icon_belladonna.png
+[x] | icon_hemlock | 128 | hemlock | сумка | сорванный пучок или плод: белые зонтики, пятнистый стебель | engine/assets/materials-v1/icon_hemlock.png
+[x] | icon_mandrake | 128 | mandrake | сумка | сорванный пучок или плод: корень, похожий на человечка | engine/assets/materials-v1/icon_mandrake.png
+[x] | icon_poppy | 128 | poppy | сумка | сорванный пучок или плод: красный цветок | engine/assets/materials-v1/icon_poppy.png
+[x] | icon_nettle | 128 | nettle | сумка | сорванный пучок или плод: зубчатые листья | engine/assets/materials-v1/icon_nettle.png
+[x] | icon_hemp | 128 | hemp | сумка | сорванный пучок или плод: высокие стебли, волокно | engine/assets/materials-v1/icon_hemp.png
+[x] | icon_valerian | 128 | valerian | сумка | сорванный пучок или плод: розовые мелкие соцветия | engine/assets/materials-v1/icon_valerian.png
+[x] | icon_fly_agaric | 128 | fly_agaric | сумка | сорванный пучок или плод: красная шляпка в белых точках | engine/assets/materials-v1/icon_fly_agaric.png
 [ ] | icon_cinderwort | 128 | cinderwort | сумка | сорванный пучок или плод: серый пушистый стебель
 [ ] | icon_forge_fern | 128 | forge_fern | сумка | сорванный пучок или плод: папоротник с ржавым краем листьев
 [ ] | icon_weep_grass | 128 | weep_grass | сумка | сорванный пучок или плод: тонкая трава с каплями
@@ -746,7 +774,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | item_short_bow | 256 | short_bow | сумка | короткий изогнутый лук; металл нейтральный серый, цвет материала игра добавит позже
 [ ] | item_long_bow | 256 | long_bow | сумка | длинный лук в рост человека; металл нейтральный серый, цвет материала игра добавит позже
 [ ] | item_crossbow | 256 | crossbow | сумка | арбалет; металл нейтральный серый, цвет материала игра добавит позже
-[ ] | item_arrows | 256 | arrows | сумка | пучок стрел; металл нейтральный серый, цвет материала игра добавит позже
+[x] | item_arrows | 256 | arrows | сумка | пучок стрел; металл нейтральный серый, цвет материала игра добавит позже | engine/assets/materials-v1/item_arrows.png
 [ ] | item_staff | 256 | staff | сумка | деревянный посох с камнем в навершии; металл нейтральный серый, цвет материала игра добавит позже
 [ ] | item_wand | 256 | wand | сумка | короткий жезл с камнем; металл нейтральный серый, цвет материала игра добавит позже
 [ ] | item_drum | 256 | drum | сумка | шаманский бубен; металл нейтральный серый, цвет материала игра добавит позже
@@ -1014,7 +1042,7 @@ let section='';
 for(const l of document.getElementById('pictures').textContent.split('\n')){
   if(l.startsWith('# ')){section=l.slice(2);continue}
   const a=l.split('|').map(x=>x.trim());if(!/^\[[ xх]\]$/i.test(a[0]))continue;
-  PICS.push({name:a[1],size:+a[2],ownerId:a[3],kind:a[4]==='мир'?'world':'bag',look:a[5],section});
+  PICS.push({name:a[1],size:+a[2],ownerId:a[3],kind:a[4]==='мир'?'world':a[4]==='плитка'?'tile':'bag',look:a[5],section});
   if(a[0]!=='[ ]')DONE[a[1]]=a[6]||'-';
 }
 C.basic.forEach(b=>{b.art=b.id;DONE[b.id]=b.img});
@@ -1034,7 +1062,9 @@ const link=o=>`<a class="l" data-id="${o.id}">${esc(o.name)}</a>`;
 const part=([p,n])=>`${p[0]==='@'?esc(CLS[p]||p):link(by[p])} ×${n}`;
 
 const STYLE='PNG с прозрачным фоном, стиль и ракурс как у паков nature-brush-v2 и fantasy-village-v1. Свет сверху слева. Одна вещь — один файл. Поле вокруг 4 точки, низ вещи на нижнем краю рамки. Без тени на земле и без куска земли. Светящееся рисовать без ореола, пламя отдельной полоской кадров.';
-const prompt=s=>`Файл: ${s.name}.png\nЧто: ${s.owner.name} (${s.kind==='world'?'в мире':'в сумке'})\nВид: ${s.look}\nРазмер: длинная сторона ${s.size} точек\nСтиль: ${STYLE}`;
+const TILE='PNG без прозрачности и без поля, рисунок до самых краёв, края сходятся без шва. Ровный свет, без крупных теней. Манера рисования как у пака fantasy-village-v1.';
+const PLACE={world:'в мире',bag:'в сумке',tile:'плитка'};
+const prompt=s=>`Файл: ${s.name}.png\nЧто: ${s.owner.name} (${PLACE[s.kind]})\nВид: ${s.look}\nРазмер: длинная сторона ${s.size} точек\nСтиль: ${s.kind==='tile'?TILE:STYLE}`;
 
 function usedIn(m){
   const cls=[];
@@ -1048,7 +1078,7 @@ function usedIn(m){
 
 function artImg(name){const p=DONE[name]==='-'?'':DONE[name],d=p&&window.IMG&&window.IMG[p];if(d)return `<img class="art" alt="${esc(name)}" src="${d}">`;return p?`<img class="art" alt="${esc(name)}" src="../../../${p}" data-alt="${p}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}
 function spriteBlock(s){
-  return `<div class="card"><h4>${s.name}.png ${DONE[s.name]?'<span class="done">✓ готово</span>':''}</h4>${artImg(s.name)}<p class="mute">${s.kind==='world'?'в мире':'в сумке'}: ${esc(s.look)}</p>${DONE[s.name]?'':`<pre>${esc(prompt(s))}</pre><button data-copy="${s.name}">Копировать промпт</button>`}</div>`;
+  return `<div class="card"><h4>${s.name}.png ${DONE[s.name]?'<span class="done">✓ готово</span>':''}</h4>${artImg(s.name)}<p class="mute">${PLACE[s.kind]}: ${esc(s.look)}</p>${DONE[s.name]?'':`<pre>${esc(prompt(s))}</pre><button data-copy="${s.name}">Копировать промпт</button>`}</div>`;
 }
 
 function open_(id){
@@ -1126,7 +1156,7 @@ const VIEW={
     const list=sprites.filter(s=>(!sq.kind||s.kind===sq.kind)&&(!sq.section||s.section===sq.section)&&(sq.state==='all'||!!DONE[s.name]===(sq.state==='done')));
     return `<p><b>Готово ${n} из ${sprites.length}</b></p><progress max="${sprites.length}" value="${n}"></progress>
 <p class="mute">Как отмечать — на вкладке «Задания».</p>
-<div class="row"><select data-s="state" aria-label="Состояние">${[['todo','Ещё рисовать'],['done','Готовые'],['all','Все']].map(([v,t])=>`<option value="${v}"${sq.state===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="kind" aria-label="Вид">${[['','В сумке и в мире'],['bag','Только в сумке'],['world','Только в мире']].map(([v,t])=>`<option value="${v}"${sq.kind===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="section" aria-label="Очередь"><option value="">Все очереди</option>${[...new Set(sprites.map(s=>s.section))].map(v=>`<option${sq.section===v?' selected':''}>${esc(v)}</option>`).join('')}</select><button data-copyall>Копировать промпты из списка (первые 20)</button></div>
+<div class="row"><select data-s="state" aria-label="Состояние">${[['todo','Ещё рисовать'],['done','Готовые'],['all','Все']].map(([v,t])=>`<option value="${v}"${sq.state===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="kind" aria-label="Вид">${[['','В сумке и в мире'],['bag','Только в сумке'],['world','Только в мире'],['tile','Полы и стены']].map(([v,t])=>`<option value="${v}"${sq.kind===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="section" aria-label="Очередь"><option value="">Все очереди</option>${[...new Set(sprites.map(s=>s.section))].map(v=>`<option${sq.section===v?' selected':''}>${esc(v)}</option>`).join('')}</select><button data-copyall>Копировать промпты из списка (первые 20)</button></div>
 <div class="scroll"><table><thead><tr><th>Файл</th><th>Что</th><th>Вид</th><th>Статус</th></tr></thead><tbody>${list.map(s=>`<tr class="click" data-id="${s.owner.id}"><td><code>${s.name}</code></td><td>${esc(s.owner.name)}</td><td>${esc(s.look)}</td><td>${DONE[s.name]?'<span class="done">✓</span>':''}</td></tr>`).join('')}</tbody></table></div>`;}
 };
 let shown=[];

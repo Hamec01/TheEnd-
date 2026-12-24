@@ -53,6 +53,8 @@ public static class NightLights
         "matter_v1_torch_post" => new(31 / 63.0, 16 / 248.0, 1.5, true),
         "matter_v1_torch_wall" => new(146 / 176.0, 16 / 248.0, 1.1, true),
         "matter_v1_brazier" => new(126 / 248.0, 68 / 244.0, .95, true),
+        "interiors_v1_hearth" => new(.5, .885, .3, true),
+        "interiors_v1_candle" => new(.42, .1, .3, true),
         "matter_v1_campfire_unlit" => new(129 / 248.0, 104 / 185.0, 1.15, false),
         "matter_v1_campfire_coals" => new(124 / 248.0, 84 / 167.0, 0, false),
         _ => null

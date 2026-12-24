@@ -50,8 +50,8 @@ public sealed partial class GameWorld
     private bool Fits(Body body, double x, double z, string? pusher, out Body? other)
     {
         other = null; double r = body.Round, ox = body.Shape.X, oz = body.Shape.Z;
-        if (x < r || z < r || x > Width - r || z > Depth - r) return false;
-        if (IsBlockedTerrain(x, z) && !IsBlockedTerrain(ox, oz) || covers.Mountain(x, z) && !covers.Mountain(ox, oz) && !OpenedByHand(x, z)) return false;
+        if (!Within(RoomAt(ox, oz) is { } room ? (room.X, room.Z, room.X + room.Width, room.Z + room.Depth) : (0, 0, Width, Depth), x, z, r)) return false;
+        if (IsBlockedTerrain(x, z) && !IsBlockedTerrain(ox, oz) || MountainAt(x, z) && !MountainAt(ox, oz) && !OpenedByHand(x, z)) return false;
         foreach (var o in ObstaclesNear(x, z, r))
         {
             if (o.PlacementId == body.Id || !Inside(o, x, z, r)) continue;
@@ -147,7 +147,7 @@ public sealed partial class GameWorld
         foreach (var thing in state.MovedThings)
         {
             if (!bodies.TryGetValue(thing.Id, out var body)) continue; // the author rooted or removed it since
-            Place(body, Math.Clamp(body.HomeX + thing.Dx, 0, Width), Math.Clamp(body.HomeZ + thing.Dz, 0, Depth));
+            var (bx, bz) = KeepIn(body.HomeX, body.HomeZ, body.HomeX + thing.Dx, body.HomeZ + thing.Dz); Place(body, bx, bz);
             if (thing.Vx is { } vx && thing.Vz is { } vz) { body.VX = vx; body.VZ = vz; body.Awake = true; awake.Add(body); }
         }
     }

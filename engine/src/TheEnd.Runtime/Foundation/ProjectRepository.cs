@@ -316,6 +316,9 @@ public sealed class ProjectRepository(string root)
                             "folder.remove" => SceneStructure.RemoveFolder(next, op.DefinitionId!),
                             "group.upsert" => next with { SceneGroups = [.. next.SceneGroups.Where(x => x.Id != op.Group!.Id), op.Group!] },
                             "group.remove" => SceneStructure.RemoveGroup(next, op.DefinitionId!),
+                            "room.upsert" => Rooms.Upsert(next, op.Room!), "room.remove" => Rooms.Remove(next, op.DefinitionId!),
+                            "doorShape.upsert" => next with { DoorShapes = [.. next.DoorShapes.Where(x => x.PictureId != op.DoorShape!.PictureId), op.DoorShape!] },
+                            "doorShape.remove" => next with { DoorShapes = [.. next.DoorShapes.Where(x => x.PictureId != op.PictureId)] },
                             "brush.upsert" => next with { BrushPresets = [.. next.BrushPresets.Where(x => x.Id != op.Brush!.Id), op.Brush!] },
                             "brush.remove" => next.BrushPresets.Any(x => x.Id == op.DefinitionId) ? next with { BrushPresets = [.. next.BrushPresets.Where(x => x.Id != op.DefinitionId)] } : throw new InvalidDataException("Набор кисти не найден."),
                             "composite.upsert" => CompositePrefabs.Upsert(next, op.Composite!).Project,
@@ -380,12 +383,13 @@ public sealed class ProjectRepository(string root)
         ["composite.upsert"] = ["composite"], ["composite.remove"] = ["definitionId"], ["composite.place"] = ["compositeInstance"], ["composite.instance.set"] = ["compositeInstance"], ["composite.detach"] = ["definitionId"],
         ["variation.upsert"] = ["variationTemplate"], ["variation.remove"] = ["definitionId"], ["variation.place"] = ["variationInstance"], ["variation.instance.set"] = ["variationInstance"], ["variation.detach"] = ["definitionId"],
         ["scale.set"] = ["worldScale"],
+        ["room.upsert"] = ["room"], ["room.remove"] = ["definitionId"], ["doorShape.upsert"] = ["doorShape"], ["doorShape.remove"] = ["pictureId"],
     };
     /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
     private static void CheckOperationFields(EditOperation op)
     {
         if (!OperationFields.TryGetValue(op.Type, out var allowed)) throw new InvalidDataException("Неподдерживаемая операция.");
-        var present = new (string Name, bool Set)[] { ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
+        var present = new (string Name, bool Set)[] { ("room", op.Room is not null), ("doorShape", op.DoorShape is not null), ("pictureId", op.PictureId is not null), ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
             ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
@@ -767,6 +771,7 @@ public sealed class ProjectRepository(string root)
             ValidateGraphics(placement.Overrides?.Graphics, p, "Instance override");
             ValidateLinks(placement.Overrides?.Links, p);
         }
+        Rooms.Validate(p);
         SceneStructure.Validate(p);
         CompositePrefabs.Validate(p);
         Variations.Validate(p);

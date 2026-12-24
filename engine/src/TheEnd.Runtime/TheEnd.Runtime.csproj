@@ -9,6 +9,7 @@
     <!-- Pictures of the materials page. Which of them are ready is said by the page; flat names, because Windows does not like long paths. -->
     <Content Include="../../assets/materials-v1/*.png;../../docs/materials/art/*.png;../../../Resurse/assets/upload/images/materials/**/*.png;../../assets/nature-expansion-v1/maple.png;../../assets/nature-expansion-v1/elm.png;../../assets/nature-expansion-v1/spruce.png;../../assets/nature-expansion-v1/cedar.png;../../assets/nature-expansion-v1/larch.png;../../assets/nature-expansion-v1/willow.png;../../assets/nature-expansion-v1/aspen.png;../../assets/nature-expansion-v1/rowan.png"
              Link="asset-packs/materials-page/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/interiors-v1/*.png;../../assets/interiors-v1/manifest.json" Link="asset-packs/interiors-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/inventory-v1/*.png;../../assets/inventory-v1/manifest.json" Link="asset-packs/inventory-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/nature-brush-v2/*.png;../../assets/nature-brush-v2/manifest.json"
              Link="asset-packs/nature-brush-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"

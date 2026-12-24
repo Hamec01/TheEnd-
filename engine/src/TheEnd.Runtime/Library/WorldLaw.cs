@@ -55,6 +55,8 @@ public static class WorldLaw
             (_, "bushes") => Circle(width * .3),
             (_, "mountains") => Box(width * .8, width * .25),
             (_, "props") => Circle(width * .3),
+            (_, "furniture") => Box(width * .9, width * .35),
+            (_, "beds") => Box(width * .9, width * 1.1),
             (_, "fire") => Circle(Math.Clamp(width * .25, .15, .6)),
             (_, "veins") => Circle(width * .38),
             ("building", _) or (_, "buildings" or "shops" or "civic" or "settlement" or "metallurgy") => Box(width * .78, width * .35),
@@ -97,5 +99,5 @@ public static class WorldLaw
     public static bool Walkable(string id) =>
         !id.Contains("planter", StringComparison.OrdinalIgnoreCase) && WalkableParts.Any(part => id.Contains(part, StringComparison.OrdinalIgnoreCase));
     private static readonly string[] WalkableParts = ["flower", "daisies", "poppies", "cornflowers", "fern", "heather", "reeds", "pebbles", "mushroom", "fly_agaric", "branches", "grass", "pine_needles", "sedge_marsh",
-        "matter_v1_ore_", "matter_v1_ingot_", "matter_v1_icon_", "matter_v1_campfire_", "matter_v1_torch_wall", "_broken"];
+        "matter_v1_ore_", "matter_v1_ingot_", "matter_v1_icon_", "matter_v1_campfire_", "matter_v1_torch_wall", "_broken", "interiors_v1_window_in", "interiors_v1_door_in", "interiors_v1_candle"];
 }

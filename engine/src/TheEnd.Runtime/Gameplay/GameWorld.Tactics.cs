@@ -57,7 +57,7 @@ public sealed partial class GameWorld
         if (actor.BackOff > 0)
         {
             actor.BackOff -= dt; var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z);
-            var went = MoveToward(actor, Math.Clamp(actor.X + ax * 2, 0, Width), Math.Clamp(actor.Z + az * 2, 0, Depth), dt); Face(actor, target.X, target.Z);
+            var went = KeepIn(actor.X, actor.Z, actor.X + ax * 2, actor.Z + az * 2) is var (bx, bz) && MoveToward(actor, bx, bz, dt); Face(actor, target.X, target.Z);
             if (went) return true;
             actor.BackOff = 0; // Its back is against something.
         }
@@ -103,7 +103,7 @@ public sealed partial class GameWorld
             if (ux * cx + uz * cz > -.3) actor.Side = ux * cz - uz * cx > 0 ? -1 : 1;
         }
         var (sin, cos) = Math.SinCos(.5 * actor.Side);
-        var tx = Math.Clamp(target.X + (ux * cos - uz * sin) * radius, 0, Width); var tz = Math.Clamp(target.Z + (ux * sin + uz * cos) * radius, 0, Depth);
+        var (tx, tz) = KeepIn(target.X, target.Z, target.X + (ux * cos - uz * sin) * radius, target.Z + (ux * sin + uz * cos) * radius);
         if (!(Distance(actor, target) > radius + 2 ? GoTo(actor, tx, tz, dt) : MoveToward(actor, tx, tz, dt * Sidling))) actor.Side = -actor.Side;
         Face(actor, target.X, target.Z);
     }

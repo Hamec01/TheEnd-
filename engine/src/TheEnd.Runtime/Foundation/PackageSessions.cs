@@ -140,6 +140,8 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.SpawnSources.Count == 0) node.Remove("spawnSources");
         if (project.VariationTemplates.Count == 0) node.Remove("variationTemplates");
         if (project.VariationInstances.Count == 0) node.Remove("variationInstances");
+        if (project.Rooms.Count == 0) node.Remove("rooms");
+        if (project.DoorShapes.Count == 0) node.Remove("doorShapes");
         if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)
             foreach (var ch in chars.OfType<System.Text.Json.Nodes.JsonObject>())
                 foreach (var chField in new[] { "dialogueIds", "schedule" })
@@ -172,7 +174,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             if (gameplay.Errors.Count > 0)
                 throw new InvalidDataException("Публикация остановлена, черновик сохранён:" + Environment.NewLine + string.Join(Environment.NewLine, gameplay.Errors.Take(20).Select(e => $"• {e.Message} ({e.Path})")));
             foreach (var placement in p.Placements)
-                if (placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth)
+                if ((placement.X < 0 || placement.Z < 0 || placement.X > p.Spaces[0].Width || placement.Z > p.Spaces[0].Depth) && Rooms.Around(p, placement.X, placement.Z) is null)
                     throw new InvalidDataException($"placements[{placement.Id}]: объект за границами карты. Draft сохранён; переместите объект перед публикацией.");
             // The game reads a character's look from its fields: what its shared instance gives is written in once, here.
             p = Variations.Bake(p);

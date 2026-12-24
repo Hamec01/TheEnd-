@@ -53,7 +53,7 @@ public sealed partial class GameWorld
         for (var i = 0; i < parts; i++)
         {
             arrow.X += arrow.DirX * travel / parts; arrow.Z += arrow.DirZ * travel / parts; arrow.Traveled += travel / parts;
-            if (arrow.X < 0 || arrow.Z < 0 || arrow.X > Width || arrow.Z > Depth) { effects.Remove(arrow); return; }
+            if (arrow.X < 0 && RoomAt(arrow.X, arrow.Z) is null || arrow.Z < 0 || arrow.X > Width || arrow.Z > Depth) { effects.Remove(arrow); return; }
             Actor? met = null; var nearest = double.MaxValue;
             ActorsNear(arrow.X, arrow.Z, ActorRadius + ArrowRadius, nearBuffer);
             foreach (var target in nearBuffer)
@@ -63,7 +63,7 @@ public sealed partial class GameWorld
                 if (far <= ActorRadius + ArrowRadius && far < nearest) (met, nearest) = (target, far);
             }
             if (met is not null) { Strikes(arrow, owner, met); effects.Remove(arrow); return; }
-            if (covers.Mountain(arrow.X, arrow.Z) || ObstaclesNear(arrow.X, arrow.Z, 0).Any(o => Inside(o, arrow.X, arrow.Z, 0)))
+            if (MountainAt(arrow.X, arrow.Z) || ObstaclesNear(arrow.X, arrow.Z, 0).Any(o => Inside(o, arrow.X, arrow.Z, 0)))
             {
                 foreach (var body in BodiesNear(arrow.X, arrow.Z, 0).ToList()) if (Inside(body.Shape, arrow.X, arrow.Z, 0)) Shove(body, arrow.DirX, arrow.DirZ, arrow.Push);
                 Stick(arrow); return;

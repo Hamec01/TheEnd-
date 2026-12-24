@@ -28,6 +28,11 @@ public sealed class ComposerPackLibrary(string root)
     /// <summary>Pouches for what lies on the ground, and the pictures ticked on the materials page.</summary>
     internal const string InventoryPack = "inventory-v1", PagePack = "materials-page";
     private static readonly string BundledInventory = Path.Combine(AppContext.BaseDirectory, "asset-packs", InventoryPack), BundledPage = Path.Combine(AppContext.BaseDirectory, "asset-packs", PagePack);
+    /// <summary>Furniture, floors and walls of rooms, and what is in caves.</summary>
+    internal const string InteriorsPack = "interiors-v1";
+    private static readonly string BundledInteriors = Path.Combine(AppContext.BaseDirectory, "asset-packs", InteriorsPack);
+    /// <summary>Drawn in real metres as the matter pack is; a bed must hold a chibi, but a table no taller than a chest.</summary>
+    private const double InteriorScale = 1.35;
     /// <summary>The picture of a pouch on the ground.</summary>
     public const string PouchEntry = "inventory_v1_pouch";
     /// <summary>The kit the mountains are put together from; it always ships with the program.</summary>
@@ -85,6 +90,7 @@ public sealed class ComposerPackLibrary(string root)
             var dir = pack == ComposerExports.PackFolder ? ExportsFolder : Path.Combine(Root, pack);
             if (pack == NatureBrushPack && File.Exists(bundledManifest)) dir = BundledNatureBrush;
             if (pack == InventoryPack && File.Exists(Path.Combine(BundledInventory, "manifest.json"))) dir = BundledInventory;
+            if (pack == InteriorsPack && File.Exists(Path.Combine(BundledInteriors, "manifest.json"))) dir = BundledInteriors;
             if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
             if (pack == MountainKit.Pack && File.Exists(Path.Combine(BundledMountains, "manifest.json"))) dir = BundledMountains;
             var manifest = Path.Combine(dir, "manifest.json");
@@ -174,6 +180,13 @@ public sealed class ComposerPackLibrary(string root)
         (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal))),
         (InventoryPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a => Rect(dir, InventoryPack, "inventory_v1_" + a.GetProperty("id").GetString(), a.GetProperty("name").GetString()!, "environment", "items",
             a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble() * MatterScale, 0, a.GetProperty("composerHeight").GetDouble() * MatterScale))),
+        (InteriorsPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            var name = a.GetProperty("id").GetString()!; var tile = a.GetProperty("group").GetString() == "tiles"; var scale = tile ? 1 : InteriorScale;
+            var group = tile ? "tiles" : name is "cave_entrance" ? "mountains" : name is "bed" ? "beds" : a.GetProperty("group").GetString() == "cave" ? "rocks" : "furniture";
+            return Rect(dir, InteriorsPack, "interiors_v1_" + name, a.GetProperty("name").GetString()!, tile || name == "rug" ? "surface" : "environment", group, a.GetProperty("file").GetString()!,
+                a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble() * scale, 0, a.GetProperty("composerHeight").GetDouble() * scale);
+        })),
         (MatterPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
         {
             var id = "matter_v1_" + a.GetProperty("id").GetString(); var name = a.GetProperty("name").GetString()!; var group = a.GetProperty("group").GetString()!; var file = a.GetProperty("file").GetString()!;

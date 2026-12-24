@@ -359,7 +359,7 @@ public sealed class InspectorPanel : ContentControl
     public InspectorPanel(EditorSession session)
     {
         this.session = session;
-        session.SelectionChanged += Build; session.ProjectChanged += Build;
+        session.SelectionChanged += Build; session.ProjectChanged += Build; session.PlaceChanged += Build;
         Build();
     }
     private void Build()
@@ -368,6 +368,7 @@ public sealed class InspectorPanel : ContentControl
         Content = Ui.Scroll(stack);
         if (session.Project is not { } project || session.Selected is not { } p)
         {
+            if (session.Project is { } open && session.Room is { } room) { stack.Children.Add(DoorForms.Room(session, open, room)); return; }
             stack.Children.Add(Ui.Title("Инспектор"));
             stack.Children.Add(Ui.Label("Кликните объект на карте или в панели «Сцена».", true));
             return;
@@ -382,6 +383,7 @@ public sealed class InspectorPanel : ContentControl
             stack.Children.Add(Ui.Label($"Источник: {source.Pack} / {source.Id}", true, 11));
             stack.Children.Add(Ui.Button("Показать в библиотеке", () => session.Reveal(source.Id)));
         }
+        if ((p.Kind ?? "object") == "object" && (p.Height >= 2 || p.Overrides?.Door is not null)) stack.Children.Add(DoorForms.Door(session, project, p)); // first: with a house one mostly comes for its door
         var name = new TextBox { Text = p.Name ?? "" };
         System.Windows.Automation.AutomationProperties.SetName(name, "Подпись объекта");
         stack.Children.Add(Ui.Label("Имя")); stack.Children.Add(name);
@@ -573,7 +575,7 @@ public sealed class ScenePanel : DockPanel
         System.Windows.Automation.AutomationProperties.SetName(list, "Сцена: список");
         System.Windows.Automation.AutomationProperties.SetName(search, "Сцена: поиск");
         System.Windows.Automation.AutomationProperties.SetName(kindFilter, "Сцена: тип");
-        var top = new StackPanel(); top.Children.Add(search); top.Children.Add(kindFilter);
+        var top = new StackPanel(); top.Children.Add(DoorForms.Places(session)); top.Children.Add(search); top.Children.Add(kindFilter);
         top.Children.Add(Ui.Row(Ui.Button("＋ Папка", () => { if (session.CreateFolder($"Папка {(session.Project?.SceneFolders.Count ?? 0) + 1}", activeFolder) is { } made) { activeFolder = made; Fill(); } }, "Новая папка. Папка только упорядочивает список"),
             Ui.Button("Группа", session.GroupSelection, "Ctrl+G"), Ui.Button("Разгруппировать", session.UngroupSelection, "Ctrl+Shift+G")));
         top.Children.Add(folderBar);
@@ -581,7 +583,7 @@ public sealed class ScenePanel : DockPanel
         SetDock(top, Dock.Top); Children.Add(top); Children.Add(list);
         search.TextChanged += (_, _) => Fill();
         kindFilter.SelectionChanged += (_, _) => Fill();
-        session.ProjectChanged += Fill;
+        session.ProjectChanged += Fill; session.PlaceChanged += Fill;
         session.SelectionChanged += ShowSelection;
         IsVisibleChanged += (_, e) => { if ((bool)e.NewValue) { Fill(); ShowSelection(); } };
         // The keys that act on the selection work from this list too, not only from the map.
@@ -647,7 +649,7 @@ public sealed class ScenePanel : DockPanel
     {
         if (!IsVisible && list.Items.Count > 0) return; // Nobody is looking: it catches up when shown.
         var project = session.Project;
-        var placements = project?.Placements ?? [];
+        var placements = project is null || project.Rooms.Count == 0 ? project?.Placements ?? [] : project.Placements.Where(session.InPlace).ToList(); // the open place only
         var needle = search.Text.Trim().ToLowerInvariant();
         var kind = kindFilter.SelectedIndex switch { 1 => "object", 2 => "npc", 3 => "spawn", _ => null };
         var filtering = needle.Length > 0 || kind is not null;

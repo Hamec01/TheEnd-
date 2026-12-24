@@ -13,7 +13,7 @@ namespace TheEnd.EditorHost;
 /// <summary>Grid and angle steps, in metres and degrees; remembered between sessions as the author's preference, not part of the project.</summary>
 public sealed record SnapSettings(bool On, double Step, double Angle);
 
-public sealed class EditorSession(ProjectRepository repository, PackageSessions sessions, ComposerPackLibrary library, SpriteStills stills)
+public sealed partial class EditorSession(ProjectRepository repository, PackageSessions sessions, ComposerPackLibrary library, SpriteStills stills)
 {
     public ProjectRepository Repository { get; } = repository;
     public PackageSessions Sessions { get; } = sessions;
@@ -117,8 +117,9 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         var changedProject = Snapshot?.Project.Id != snapshot.Project.Id;
         Snapshot = snapshot;
         if (changedProject) { WriteSettings(); SetBrush(null); }
+        var left = roomId is not null && Room is null; if (left) roomId = null; // the room is gone: undone, removed, or another project
         Selection.Retain(snapshot.Project.Placements.Select(p => p.Id).ToHashSet(StringComparer.Ordinal));
-        ProjectChanged?.Invoke();
+        ProjectChanged?.Invoke(); if (left) PlaceChanged?.Invoke();
     }
 
     /// <summary>While the game runs the author's project is not to be changed from anywhere in the editor; the game plays its own copy.</summary>
@@ -453,7 +454,8 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
         // The map computes in single precision; the edge of the world is checked again on the exact coordinates.
         if (change.Mode == "move" && Project is { } world)
         {
-            var (dx, dz) = GroupEdits.ClampMove([.. editable.Select(p => (p.X, p.Z))], world.Spaces[0].Width, world.Spaces[0].Depth, change.Dx, change.Dz);
+            var edge = Rooms.Around(world, editable[0].X, editable[0].Z) is { } room ? Rooms.Box(room) : (Left: 0, Top: 0, Right: world.Spaces[0].Width, Bottom: world.Spaces[0].Depth);
+            var (dx, dz) = GroupEdits.ClampMove([.. editable.Select(p => (p.X - edge.Left, p.Z - edge.Top))], edge.Right - edge.Left, edge.Bottom - edge.Top, change.Dx, change.Dz);
             change = change with { Dx = dx, Dz = dz };
         }
         var label = change.Mode switch { "scale" => "Масштаб", "rotate" => "Поворот", _ => "Перемещено" };
@@ -612,6 +614,7 @@ public sealed class EditorSession(ProjectRepository repository, PackageSessions 
     public void Paste((double X, double Z)? at = null)
     {
         if (clipboard is null || Project is not { } project) { Say("Буфер пуст."); return; }
+        if (at is null && Room is { } room) at = (room.X + room.Width / 2, room.Z + room.Depth / 2); // copied in the world, pasted by the menu: into the room that is open
         var (placed, skipped) = GroupEdits.Paste(clipboard, project, at, () => "object-" + Guid.NewGuid().ToString("N"));
         var note = skipped > 0 ? $" Пропущено: {skipped}, нет такой картинки в этом проекте." : "";
         if (placed.Count == 0) { Say("Вставить нечего." + note); return; }

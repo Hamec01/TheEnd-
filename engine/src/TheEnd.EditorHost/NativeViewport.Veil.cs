@@ -19,6 +19,7 @@ public sealed partial class NativeViewport
     /// <summary>How solid the thing is drawn now: it changes over a moment, not at once.</summary>
     private float Veil(DrawSprite sprite, GameWorldState world)
     {
+        if (passage?.Door?.PlacementId == sprite.Id) return 1; // the hero is walking into it, not behind it
         if (sprite.Height < VeilTall || sprite.Kind is "npc" or "spawn") return 1;
         var shown = veils.GetValueOrDefault(sprite.Id, 1); var wanted = HidesSomebody(sprite, world) ? VeilAlpha : 1;
         if (shown == wanted) { if (wanted == 1) veils.Remove(sprite.Id); return (float)shown; }

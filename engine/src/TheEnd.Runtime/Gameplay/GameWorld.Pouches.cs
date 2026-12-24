@@ -29,7 +29,7 @@ public sealed partial class GameWorld
     /// <summary>Puts things on the ground: into the pouch lying near, or into a new one.</summary>
     private void Lay(ItemStack stack, double x, double z)
     {
-        x = Math.Clamp(x, 0, Width); z = Math.Clamp(z, 0, Depth);
+        (x, z) = KeepIn(x, z, x, z);
         var pouch = pouches.Where(p => !p.Placed && Distance(p.X, p.Z, x, z) < carry.Merge).MinBy(p => Distance(p.X, p.Z, x, z));
         if (pouch is null) pouches.Add(pouch = new() { Id = "pouch-" + ++serial, X = x, Z = z });
         InventoryRules.Put(pouch.Stacks, stack); pouch.Age = pouch.Far = 0;

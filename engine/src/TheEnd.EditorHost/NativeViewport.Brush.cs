@@ -84,7 +84,7 @@ public sealed partial class NativeViewport
         var camera = Camera(width, height); var perMetre = Math.Abs(camera.M11);
         if (objectSnap * perMetre < 10) return; // Denser than this is noise.
         var inverse = Matrix.Invert(camera); var topLeft = XPoint.Transform(XPoint.Zero, inverse); var bottomRight = XPoint.Transform(new XPoint(width, height), inverse);
-        var (left, right) = (Math.Max(0, topLeft.X), Math.Min((float)drawList.Width, bottomRight.X)); var (top, bottom) = (Math.Max(0, topLeft.Y), Math.Min((float)drawList.Depth, bottomRight.Y));
+        var (left, right) = ((float)Math.Max(Place.X, topLeft.X), (float)Math.Min(Place.X + Place.Width, bottomRight.X)); var (top, bottom) = ((float)Math.Max(Place.Z, topLeft.Y), (float)Math.Min(Place.Z + Place.Depth, bottomRight.Y));
         var thickness = 1 / perMetre; var color = new XColor(255, 255, 255, 28);
         for (var x = Math.Ceiling(left / objectSnap) * objectSnap; x <= right; x += objectSnap) DrawLine(new((float)x, top), new((float)x, bottom), thickness, color);
         for (var z = Math.Ceiling(top / objectSnap) * objectSnap; z <= bottom; z += objectSnap) DrawLine(new(left, (float)z), new(right, (float)z), thickness, color);
@@ -107,7 +107,8 @@ public sealed partial class NativeViewport
                 renderDirty = true; return false;
             case WM_LBUTTONDOWN:
                 SetFocus(hwnd);
-                if ((GetKeyState(0x12) & 0x8000) != 0 || AltHeldForChecks)
+                if (!InPlace(world)) return true;
+                if (editRoom is null && ((GetKeyState(0x12) & 0x8000) != 0 || AltHeldForChecks))
                 {
                     scattering = true; strokePath.Clear(); strokePath.Add((world.X, world.Y));
                     strokeSeed = brushSettings.FixedSeed ? (ulong)brushSettings.Seed : (ulong)Environment.TickCount64;

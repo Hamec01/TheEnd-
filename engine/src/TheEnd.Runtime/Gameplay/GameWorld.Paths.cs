@@ -75,7 +75,7 @@ public sealed partial class GameWorld
         var hush = blockedMessageCooldown; blockedMessageCooldown = 1; // Looking at a closed zone is not walking into it.
         try
         {
-            var way = Search(actor, Math.Clamp(tx, 0, Width), Math.Clamp(tz, 0, Depth));
+            var (gx, gz) = KeepIn(actor.X, actor.Z, tx, tz); var way = Search(actor, gx, gz);
             actor.NextWay = Tick + (way is null ? PathGivenUp : PathAgain); return way;
         }
         finally { blockedMessageCooldown = hush; }

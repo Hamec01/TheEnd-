@@ -621,6 +621,9 @@
         },
         "pouch": {
           "$ref": "#/$defs/PouchComponent"
+        },
+        "door": {
+          "$ref": "#/$defs/DoorComponent"
         }
       }
     },
@@ -1012,6 +1015,20 @@
         },
         "worldScale": {
           "$ref": "#/$defs/WorldScale"
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RoomDefinition"
+          },
+          "maxItems": 2000
+        },
+        "doorShapes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DoorShape"
+          },
+          "maxItems": 2000
         }
       }
     },
@@ -1110,7 +1127,11 @@
             "world.ground",
             "world.groundMap",
             "world.coverMap",
-            "world.heightMap"
+            "world.heightMap",
+            "room.upsert",
+            "room.remove",
+            "doorShape.upsert",
+            "doorShape.remove"
           ]
         },
         "name": {
@@ -1257,6 +1278,17 @@
             "water",
             "deepwater"
           ]
+        },
+        "room": {
+          "$ref": "#/$defs/RoomDefinition"
+        },
+        "doorShape": {
+          "$ref": "#/$defs/DoorShape"
+        },
+        "pictureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         }
       }
     },
@@ -2966,7 +2998,10 @@
             "move",
             "attack",
             "interact",
-            "pickup"
+            "pickup",
+            "door",
+            "knock",
+            "leave"
           ]
         },
         "orderX": {
@@ -3252,7 +3287,10 @@
             "parry",
             "block",
             "break",
-            "level"
+            "level",
+            "door",
+            "knock",
+            "locked"
           ]
         },
         "text": {
@@ -3650,6 +3688,10 @@
           },
           "maxItems": 20000,
           "minItems": 0
+        },
+        "enteredDoorId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3701,7 +3743,10 @@
             "unguard",
             "spendPoints",
             "takeItem",
-            "takeAll"
+            "takeAll",
+            "openDoor",
+            "knockDoor",
+            "leaveRoom"
           ]
         },
         "x": {
@@ -8230,6 +8275,136 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 7
+        }
+      }
+    },
+    "RoomDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "x",
+        "z",
+        "width",
+        "depth"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "house",
+            "forge",
+            "cave"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": -1
+        },
+        "z": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "width": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 60
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 60
+        }
+      }
+    },
+    "DoorShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pictureId",
+        "x",
+        "y",
+        "width",
+        "height",
+        "arch",
+        "hinge"
+      ],
+      "properties": {
+        "pictureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 1
+        },
+        "arch": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "round",
+            "pointed",
+            "circle"
+          ]
+        },
+        "hinge": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "both",
+            "none"
+          ]
+        }
+      }
+    },
+    "DoorComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "locked"
+      ],
+      "properties": {
+        "locked": {
+          "type": "boolean"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
         }
       }
     }

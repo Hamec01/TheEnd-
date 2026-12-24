@@ -103,6 +103,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
         activeTool = tool; terrainMaterial = material; terrainRadius = radius; terrainDrag = null; objectTransform = null; renderDirty = true;
     }
+    private readonly Dictionary<string, double> restingOn = new(StringComparer.Ordinal);
     private volatile int forcedFrames;
     /// <summary>Diagnostics: the map draws only on change, so measurements ask for frames.</summary>
     public void RequestFrames(int frames) => forcedFrames = Math.Clamp(frames, 0, 5000);
@@ -110,14 +111,15 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     /// <summary>Frames the placed objects (a big empty world must not shrink them to a dot).</summary>
     public void FrameContent()
     {
-        var sprites = drawList?.Sprites.Where(s => s.Id != "reference").ToList();
+        if (editRoom is not null) { ResetCamera(); return; }
+        var sprites = drawList is null ? null : ShownSprites.Where(s => s.Id != "reference").ToList();
         if (sprites is not { Count: > 0 } || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) { pendingFrame = sprites is { Count: > 0 }; ResetCamera(); return; }
         pendingFrame = false;
         double minX = sprites.Min(s => s.X - s.Width), maxX = sprites.Max(s => s.X + s.Width), minZ = sprites.Min(s => s.Z - s.Height), maxZ = sprites.Max(s => s.Z + s.Height);
-        var fit = Math.Min(rect.Right / drawList!.Width, rect.Bottom / drawList.Depth) * .94;
+        var fit = Fit(rect.Right, rect.Bottom);
         zoom = Math.Clamp(Math.Min(rect.Right / Math.Max(4, maxX - minX), rect.Bottom / Math.Max(4, maxZ - minZ)) * .9 / fit, .1, 4096);
         var scale = fit * zoom;
-        var baseX = (rect.Right - drawList.Width * scale) * .5; var baseY = (rect.Bottom - drawList.Depth * scale) * .5;
+        var (baseX, baseY) = Origin(rect.Right, rect.Bottom, scale);
         pan = new((float)(rect.Right * .5 - baseX - (minX + maxX) / 2 * scale), (float)(rect.Bottom * .5 - baseY - (minZ + maxZ) / 2 * scale));
         renderDirty = true;
     }
@@ -134,13 +136,13 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     }
     private void DrawMinimap(int width, int height)
     {
-        if (!showMinimap || drawList is null || width < MinimapSize * 2 || height < MinimapSize * 2) return;
+        if (!showMinimap || editRoom is not null || drawList is null || width < MinimapSize * 2 || height < MinimapSize * 2) return;
         var (left, top, scale, w, h) = MinimapBox(width, height);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied);
         batch.Draw(whitePixel!, new XPoint(left - 1, top - 1), null, new XColor(0, 0, 0, 200), 0, XPoint.Zero, new XPoint(w + 2, h + 2), SpriteEffects.None, 0);
         batch.Draw(whitePixel!, new XPoint(left, top), null, new XColor(47, 66, 59, 235), 0, XPoint.Zero, new XPoint(w, h), SpriteEffects.None, 0);
         DrawTerrainSmall(left, top, scale);
-        foreach (var sprite in drawList.Sprites)
+        foreach (var sprite in ShownSprites)
         {
             if (sprite.Id == "reference" || hiddenInEditor.Contains(sprite.Id)) continue;
             var color = GroupEdits.IsGround(sprite) ? new XColor(120, 110, 90, 140) : selection.Contains(sprite.Id) ? new XColor(96, 165, 250) : sprite.Kind == "npc" ? new XColor(103, 232, 148) : sprite.Kind == "spawn" ? new XColor(251, 191, 36) : new XColor(225, 225, 225);
@@ -156,7 +158,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     /// <summary>A click in the corner moves the camera there. It selects nothing and changes nothing in the project.</summary>
     private bool MinimapClick(IntPtr hwnd, XPoint point)
     {
-        if (!showMinimap || drawList is null || !GetClientRect(hwnd, out var rect) || rect.Right < MinimapSize * 2 || rect.Bottom < MinimapSize * 2) return false;
+        if (!showMinimap || editRoom is not null || drawList is null || !GetClientRect(hwnd, out var rect) || rect.Right < MinimapSize * 2 || rect.Bottom < MinimapSize * 2) return false;
         var (left, top, scale, w, h) = MinimapBox(rect.Right, rect.Bottom);
         if (point.X < left || point.Y < top || point.X > left + w || point.Y > top + h) return false;
         SetFocus(hwnd);
@@ -169,12 +171,11 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     public void FocusObject(string id)
     {
         if (drawList?.Sprites.SingleOrDefault(sprite => sprite.Id == id) is not { } sprite || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
-        var fit = Math.Min(rect.Right / drawList.Width, rect.Bottom / drawList.Depth) * .94;
+        var fit = Fit(rect.Right, rect.Bottom);
         var size = Math.Max(.01, Math.Max(sprite.Width, sprite.Height));
         zoom = Math.Clamp(180 / (fit * size), .1, 4096);
         var scale = fit * zoom;
-        var baseX = (rect.Right - drawList.Width * scale) * .5;
-        var baseY = (rect.Bottom - drawList.Depth * scale) * .5;
+        var (baseX, baseY) = Origin(rect.Right, rect.Bottom, scale);
         pan = new((float)(rect.Right * .5 - baseX - sprite.X * scale), (float)(rect.Bottom * .5 - baseY - sprite.Z * scale));
         renderDirty = true;
     }
@@ -193,7 +194,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (textureSignatures.TryGetValue(spec.Id, out var previous) && previous != signature) InvalidateTexture(spec.Id);
             textureSignatures[spec.Id] = signature;
         }
-        drawList = list; renderDirty = true; terrainDirty = true;
+        drawList = list; renderDirty = true; terrainDirty = true; shownSprites = null;
         spriteById = list.Sprites.ToDictionary(s => s.Id, StringComparer.Ordinal);
         textureSpecs = list.Textures.ToDictionary(t => t.Id, StringComparer.Ordinal);
         // An actor without its own placement (the hero) looks like the first object that names its definition: found once, not per frame.
@@ -201,6 +202,11 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         foreach (var placement in list.Placements)
             if (placement.Components.Links?.DefinitionId is { } definition && !definitionSprite.ContainsKey(definition) && spriteById.TryGetValue(placement.Id, out var linked)) definitionSprite[definition] = linked;
         actorTextureOf = list.ActorTextures.GroupBy(t => t.CharacterId, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().TextureId, StringComparer.Ordinal);
+        // What the author raised a layer up lies on the thing under it: a candle on a table is drawn right after the table, behind whoever stands before it.
+        restingOn.Clear();
+        foreach (var top in list.Sprites.Where(s => s.Layer > 0))
+            if (list.Sprites.Where(s => s.Layer == 0 && s.Kind is not ("npc" or "spawn") && Math.Abs(s.X - top.X) <= s.Width / 2 && Math.Abs(s.Z - top.Z - top.Height / 2) <= s.Height / 2)
+                .Select(s => (double?)TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height)).Max() is { } under) restingOn[top.Id] = under + .001 * top.Layer;
         belowTerrain = [.. list.Sprites.Where(s => s.Layer < TheEnd.Runtime.Library.WorldLaw.GroundLayer)];
         ground = [.. list.Sprites.Where(s => s.Layer >= TheEnd.Runtime.Library.WorldLaw.GroundLayer && s.Layer < 0).OrderBy(s => TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height))];
         if (projectChanged) FrameContent();
@@ -216,7 +222,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
         CompositionTarget.Rendering -= Render; StopBeat();
-        ClearTerrain(); ClearCovers(); ClearWater(); ClearRain(); ClearFeel(); ClearHud(); ClearBows(); ClearHands(); ClearLight(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        ClearTerrain(); ClearCovers(); ClearWater(); ClearRain(); ClearFeel(); ClearHud(); ClearBows(); ClearHands(); ClearLight(); ClearDoors(); ClearRooms(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
 
@@ -267,11 +273,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     }
     private Matrix Camera(int width, int height)
     {
-        var fit = drawList is null ? 1 : Math.Min(width / drawList.Width, height / drawList.Depth) * .94;
-        var scale = (float)(fit * zoom);
-        var x = (width - (drawList?.Width ?? 0) * scale) * .5 + pan.X;
-        var y = (height - (drawList?.Depth ?? 0) * scale) * .5 + pan.Y;
-        return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)x, (float)y, 0);
+        var scale = (float)((drawList is null ? 1 : Fit(width, height)) * zoom); var (x, y) = Origin(width, height, scale);
+        return Matrix.CreateScale(scale, scale, 1) * Matrix.CreateTranslation((float)x + pan.X, (float)y + pan.Y, 0);
     }
     private void Render(object? sender, EventArgs e) { if (!beating) DrawFrame(); }
     private void DrawFrame()
@@ -311,13 +314,18 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 EnsureTextures();
                 batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone,
                     transformMatrix: Camera(rect.Right, rect.Bottom));
-                batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero,
-                    new XPoint((float)drawList.Width, (float)drawList.Depth), SpriteEffects.None, 0);
-                DrawSprites(belowTerrain);
-                DrawTerrain(true, Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
+                if (editRoom is { } open) DrawRoom(open);
+                else
+                {
+                    batch.Draw(whitePixel!, XPoint.Zero, null, new XColor(47, 66, 59), 0, XPoint.Zero,
+                        new XPoint((float)drawList.Width, (float)drawList.Depth), SpriteEffects.None, 0);
+                    DrawSprites(belowTerrain.Where(InOpenPlace));
+                    DrawTerrain(true, Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
+                }
                 if (terrainDrag is { Count: > 0 }) DrawStroke(terrainDrag, terrainRadius, TerrainColor(terrainMaterial) * .65f);
-                DrawSprites(ground);
+                DrawSprites((editRoom is null ? ground : belowTerrain.Concat(ground)).Where(InOpenPlace));
                 DrawSpritesAndCovers(Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
+                DrawEditorDoors((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawSnapGrid(rect.Right, rect.Bottom);
                 DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
@@ -393,6 +401,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 cropped = CropFrame(new(source, new((float)pivotX, (float)pivotY)), FindOpaqueBounds(texture, source));
                 croppedFrames[key] = cropped;
             }
+            lastDrawn = (texture, cropped.Source);
             sourceX = cropped.Source.X; sourceY = cropped.Source.Y; w = cropped.Source.Width; h = cropped.Source.Height;
             pivotX = cropped.Pivot.X; pivotY = cropped.Pivot.Y;
             var (position, width, height, rotation) = Live(sprite);
@@ -534,7 +543,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             }
             return;
         }
-        var taken = GroupEdits.InRectangle(drawList!.Sprites.Where(s => !hiddenInEditor.Contains(s.Id)), start.X, start.Y, world.X, world.Y) is var inside && GroupsOf is { } expand ? [.. expand(inside)] : GroupEdits.InRectangle(drawList.Sprites, start.X, start.Y, world.X, world.Y);
+        var taken = GroupEdits.InRectangle(ShownSprites.Where(s => !hiddenInEditor.Contains(s.Id)), start.X, start.Y, world.X, world.Y) is var inside && GroupsOf is { } expand ? [.. expand(inside)] : GroupEdits.InRectangle(ShownSprites, start.X, start.Y, world.X, world.Y);
         if (add) selection.Add(taken); else selection.Replace(taken);
     }
     private void DrawStroke(IReadOnlyList<XPoint> points, double radius, XColor color)
@@ -686,10 +695,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (drawList is null) return;
         var world = XPoint.Transform(screenPoint, Matrix.Invert(Camera(width, height)));
         zoom = Math.Clamp(zoom * factor, .1, 4096);
-        var fit = Math.Min(width / drawList.Width, height / drawList.Depth) * .94;
-        var scale = fit * zoom;
-        var baseX = (width - drawList.Width * scale) * .5;
-        var baseY = (height - drawList.Depth * scale) * .5;
+        var scale = Fit(width, height) * zoom; var (baseX, baseY) = Origin(width, height, scale);
         pan = new((float)(screenPoint.X - baseX - world.X * scale), (float)(screenPoint.Y - baseY - world.Y * scale));
         renderDirty = true;
     }
@@ -717,6 +723,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             var key = (int)wParam.ToInt64();
             if (key == 0x20) spaceHeld = true;
             else if (ZoneKey(key)) { }
+            else if (key == 0x1B && markDoorId is not null) MarkDoor(null);
             else if (key == 0x1B && brush is not null) { SetBrush(null); BrushCancelled?.Invoke(); }
             else if (key != 0x12) KeyPressed?.Invoke(key, (GetKeyState(0x11) & 0x8000) != 0, (GetKeyState(0x10) & 0x8000) != 0);
             handled = true; return IntPtr.Zero;
@@ -725,6 +732,11 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (msg == 0x0201 && play is null && MinimapClick(hwnd, point)) { handled = true; return IntPtr.Zero; }
         if (msg == 0x0201 && spaceHeld) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; return IntPtr.Zero; }
         if (msg == 0x0202 && drag is not null) { drag = null; ReleaseCapture(); handled = true; return IntPtr.Zero; }
+        if (play is null && drawList is not null && drag is null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && (markDoorId is not null || msg == 0x0203 && brush is null && !zoneMode && !colliderMode && activeTool == "select") && GetClientRect(hwnd, out var doorRect))
+        {
+            var at = XPoint.Transform(point, Matrix.Invert(Camera(doorRect.Right, doorRect.Bottom)));
+            if (MarkInput(hwnd, msg, at) || msg == 0x0203 && DoubleClick(at)) { handled = true; return IntPtr.Zero; }
+        }
         if (brush is not null && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0204 && drag is null && GetClientRect(hwnd, out var brushRect))
         {
             if (BrushInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(Camera(brushRect.Right, brushRect.Bottom))))) { handled = true; return IntPtr.Zero; }
@@ -747,10 +759,10 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (msg == 0x0205 && menuPressed is { } pressed) // WM_RBUTTONUP: a plain right click, nothing was being placed or drawn.
         {
             menuPressed = null; handled = true;
-            if (Math.Abs(pressed.X - point.X) + Math.Abs(pressed.Y - point.Y) < 8 && drawList is { } map && GetClientRect(hwnd, out var menuRect))
+            if (Math.Abs(pressed.X - point.X) + Math.Abs(pressed.Y - point.Y) < 8 && drawList is not null && GetClientRect(hwnd, out var menuRect))
             {
                 var world = XPoint.Transform(point, Matrix.Invert(Camera(menuRect.Right, menuRect.Bottom)));
-                if (world.X >= 0 && world.Y >= 0 && world.X <= map.Width && world.Y <= map.Depth) MenuRequested?.Invoke(world, point);
+                if (InPlace(world)) MenuRequested?.Invoke(world, point);
             }
             return IntPtr.Zero;
         }
@@ -766,8 +778,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (drawList is not null && GetClientRect(hwnd, out var rect))
             {
                 var world = XPoint.Transform(point, Matrix.Invert(Camera(rect.Right, rect.Bottom)));
-                var inside = world.X >= 0 && world.Y >= 0 && world.X <= drawList.Width && world.Y <= drawList.Depth;
-                if (activeTool == "terrain") { if (inside) { terrainDrag = [world]; SetCapture(hwnd); renderDirty = true; } }
+                var inside = InPlace(world);
+                if (activeTool == "terrain") { if (inside && editRoom is null) { terrainDrag = [world]; SetCapture(hwnd); renderDirty = true; } }
                 else if (activeTool == "place") { if (inside) Picked?.Invoke(world); }
                 else
                 {
@@ -789,7 +801,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                             SetCapture(hwnd); renderDirty = true; handled = true; return IntPtr.Zero;
                         }
                     }
-                    var hit = inside ? drawList.Sprites.Where(s => s.Id != "reference" && !hiddenInEditor.Contains(s.Id)).Reverse().FirstOrDefault(s => Hit(s, world)) : null;
+                    var hit = inside ? ShownSprites.Where(s => s.Id != "reference" && !hiddenInEditor.Contains(s.Id)).Reverse().FirstOrDefault(s => Hit(s, world)) : null;
                     if (hit is not null && ctrl)
                     {
                         var together = Together(hit.Id);
@@ -844,7 +856,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 if (objectSnap > 0) { world.X = (float)(Math.Round(world.X / objectSnap) * objectSnap); world.Y = (float)(Math.Round(world.Y / objectSnap) * objectSnap); }
                 // The set stops at the edge as a whole, so the distances inside it stay exact.
                 var points = changing.Group.Select(id => spriteById.TryGetValue(id, out var s) ? (s.X, s.Z) : (changing.StartPosition.X, changing.StartPosition.Y)).ToList();
-                var (dx, dz) = GroupEdits.ClampMove(points, drawList.Width, drawList.Depth, world.X - changing.StartPosition.X, world.Y - changing.StartPosition.Y);
+                var (dx, dz) = GroupEdits.ClampMove([.. points.Select(p => (p.Item1 - Place.X, p.Item2 - Place.Z))], Place.Width, Place.Depth, world.X - changing.StartPosition.X, world.Y - changing.StartPosition.Y);
                 objectTransform = changing with { Position = changing.StartPosition + new XPoint((float)dx, (float)dz) };
             }
             else if (changing.Mode == "scale")

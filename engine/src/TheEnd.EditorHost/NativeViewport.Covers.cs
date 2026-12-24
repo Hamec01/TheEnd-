@@ -140,7 +140,8 @@ public sealed partial class NativeViewport
     /// <summary>Editor: the objects of the map with the forests between them by depth.</summary>
     private void DrawSpritesAndCovers(Microsoft.Xna.Framework.Matrix camera, int width, int height)
     {
-        var standing = drawList!.Sprites.Where(s => s.Layer >= 0); var trees = VisibleCovers(camera, width, height);
+        var standing = ShownSprites.Where(s => s.Layer >= 0); if (editRoom is not null) { DrawSprites(standing); return; }
+        var trees = VisibleCovers(camera, width, height);
         if (trees.Count == 0) { DrawSprites(standing); return; }
         var seen = Seen(camera, width, height); var next = 0;
         foreach (var sprite in standing)

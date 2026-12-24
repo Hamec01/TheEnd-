@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "id": "interiors-v1",
+  "name": "THE END · Комнаты и пещеры",
+  "assets": [
+    {
+      "id": "floor_wood",
+      "name": "Пол из досок",
+      "group": "tiles",
+      "file": "floor_wood.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512.0,
+        1024
+      ],
+      "composerHeight": 400,
+      "worldWidth": 4.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "852e6a9bf99107dca83674dd84191bc2a99939bfe92fe53e8bcbf5322d5da115",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "floor_stone",
+      "name": "Пол из каменных плит",
+      "group": "tiles",
+      "file": "floor_stone.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512.0,
+        1024
+      ],
+      "composerHeight": 400,
+      "worldWidth": 4.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1443527daf7b9f7abdd504f91a758d4cd5bb63e1183995d72986668193e50fdf",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "wall_in_plaster",
+      "name": "Задняя стена, штукатурка",
+      "group": "tiles",
+      "file": "wall_in_plaster.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        768
+      ],
+      "composerHeight": 300,
+      "worldWidth": 4.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5754a66ffe4391af3d06b9701d4c487f565abcc3de1ec836931dc5ae288549db",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "wall_in_stone",
+      "name": "Задняя стена, камень",
+      "group": "tiles",
+      "file": "wall_in_stone.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        768
+      ],
+      "composerHeight": 300,
+      "worldWidth": 4.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "31ee78b8355c36530d694549b602f3ee0aff47a5f1a77acd59f30561401a3eb6",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "wall_in_side",
+      "name": "Боковая стена сверху",
+      "group": "tiles",
+      "file": "wall_in_side.png",
+      "imageWidth": 128,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        128,
+        1024
+      ],
+      "pivot": [
+        64.0,
+        1024
+      ],
+      "composerHeight": 400,
+      "worldWidth": 0.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "897d6450dc81d91d36b709014f19f96edf755490dd45b0281a1e86ff72d7dfd7",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "window_in",
+      "name": "Окно изнутри",
+      "group": "props",
+      "file": "window_in.png",
+      "imageWidth": 176,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        168,
+        248
+      ],
+      "pivot": [
+        84.0,
+        248
+      ],
+      "composerHeight": 125,
+      "worldWidth": 0.847,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "430b7f70ba6f7ccf64cc50ee0a205e34674b6c221ff009b76bb6c190a5ca705e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "door_in",
+      "name": "Дверь изнутри",
+      "group": "props",
+      "file": "door_in.png",
+      "imageWidth": 225,
+      "imageHeight": 512,
+      "sourceRect": [
+        4,
+        4,
+        217,
+        504
+      ],
+      "pivot": [
+        108.5,
+        504
+      ],
+      "composerHeight": 225,
+      "worldWidth": 0.969,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f8c51db06b9eddf3545a892c937c3cd926a75b599d8a2e962981471f2544c3e7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bed",
+      "name": "Кровать",
+      "group": "props",
+      "file": "bed.png",
+      "imageWidth": 176,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        168,
+        248
+      ],
+      "pivot": [
+        84.0,
+        248
+      ],
+      "composerHeight": 190,
+      "worldWidth": 1.287,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5f951d895cf7d0b5c70345527a7961e663aaae4ab41121752a0c42eee88ad3fc",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "table",
+      "name": "Стол",
+      "group": "props",
+      "file": "table.png",
+      "imageWidth": 256,
+      "imageHeight": 124,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        116
+      ],
+      "pivot": [
+        124.0,
+        116
+      ],
+      "composerHeight": 87,
+      "worldWidth": 1.86,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7da0d21fcb5a247197fc08aee3efa23d0ef6247c516e5832de3333bcd29c40e7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "chair",
+      "name": "Стул",
+      "group": "props",
+      "file": "chair.png",
+      "imageWidth": 146,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        138,
+        248
+      ],
+      "pivot": [
+        69.0,
+        248
+      ],
+      "composerHeight": 103,
+      "worldWidth": 0.573,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a6aa33606128eb32650df6835fe2d4d99b4caad112786069d8c948222c2c5173",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "hearth",
+      "name": "Очаг",
+      "group": "props",
+      "file": "hearth.png",
+      "imageWidth": 247,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        239,
+        442
+      ],
+      "pivot": [
+        119.5,
+        442
+      ],
+      "composerHeight": 285,
+      "worldWidth": 1.541,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "44c5745e630d72f375fa94038fc0249000e74a5277789f16ca57aefed4044150",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "shelf",
+      "name": "Полка",
+      "group": "props",
+      "file": "shelf.png",
+      "imageWidth": 165,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        157,
+        248
+      ],
+      "pivot": [
+        78.5,
+        248
+      ],
+      "composerHeight": 195,
+      "worldWidth": 1.234,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7ac132dbf7102d371a1cf5d2243610647ba5d6acf0dbb17e65b19a663105db73",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "chest",
+      "name": "Сундук закрытый",
+      "group": "props",
+      "file": "chest.png",
+      "imageWidth": 256,
+      "imageHeight": 108,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        100
+      ],
+      "pivot": [
+        124.0,
+        100
+      ],
+      "composerHeight": 48,
+      "worldWidth": 1.2,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3e60ca2203590dacdcc92daa90934d1cb345261bb1468c293aeae36e86069ddf",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "chest_open",
+      "name": "Сундук открытый",
+      "group": "props",
+      "file": "chest_open.png",
+      "imageWidth": 256,
+      "imageHeight": 170,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        162
+      ],
+      "pivot": [
+        124.0,
+        162
+      ],
+      "composerHeight": 78,
+      "worldWidth": 1.2,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a45ee565ee109016a354d18ffcf4ae26368c05b4d445504908225c6395735d5d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "rug",
+      "name": "Ковёр",
+      "group": "props",
+      "file": "rug.png",
+      "imageWidth": 256,
+      "imageHeight": 120,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        112
+      ],
+      "pivot": [
+        124.0,
+        112
+      ],
+      "composerHeight": 112,
+      "worldWidth": 2.48,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3ccead1bff5f769888a654bea40e3100da90077f7d1158d8e1bba1e3578df37a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "candle",
+      "name": "Свеча",
+      "group": "props",
+      "file": "candle.png",
+      "imageWidth": 128,
+      "imageHeight": 97,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        89
+      ],
+      "pivot": [
+        60.0,
+        89
+      ],
+      "composerHeight": 24,
+      "worldWidth": 0.324,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "093abdb82da829f52817ed9a643253eaa5f4c9d054b42b5ac869846db56dce9e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "cave_entrance",
+      "name": "Вход в пещеру",
+      "group": "cave",
+      "file": "cave_entrance.png",
+      "imageWidth": 450,
+      "imageHeight": 341,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        333
+      ],
+      "pivot": [
+        221.0,
+        333
+      ],
+      "composerHeight": 330,
+      "worldWidth": 4.38,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "479d31bb7c046871446115660890e96da63e1e60dc78e14c10039e81ee2c2514",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "ground_cave",
+      "name": "Земля в пещере",
+      "group": "tiles",
+      "file": "ground_cave.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512.0,
+        1024
+      ],
+      "composerHeight": 400,
+      "worldWidth": 4.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8ebad188cd997574e89cbd2c51734eead6480361a6ee03ada7d1fe42458b850d",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "wall_cave",
+      "name": "Задняя стена пещеры",
+      "group": "tiles",
+      "file": "wall_cave.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512.0,
+        768
+      ],
+      "composerHeight": 300,
+      "worldWidth": 4.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "2bcff5011567e015c3ccc6ec5491b6930a49c68d77550389c745f384eda80c00",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "wall_cave_side",
+      "name": "Боковая стена пещеры сверху",
+      "group": "tiles",
+      "file": "wall_cave_side.png",
+      "imageWidth": 256,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        1024
+      ],
+      "pivot": [
+        128.0,
+        1024
+      ],
+      "composerHeight": 400,
+      "worldWidth": 1.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c530c06c2e5765451d0a2446be2b1cd393a46d8337021ae08798d85d945f6b03",
+      "touchesCanvasEdge": true
+    },
+    {
+      "id": "stalagmite_big",
+      "name": "Большой сталагмит",
+      "group": "cave",
+      "file": "stalagmite_big.png",
+      "imageWidth": 123,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        115,
+        248
+      ],
+      "pivot": [
+        57.5,
+        248
+      ],
+      "composerHeight": 170,
+      "worldWidth": 0.788,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ebb0b9349166c2d28f6307e5d44bf847e58866c1f60f73fe11cbd6b4f2d07c44",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "stalagmite_small",
+      "name": "Малый сталагмит",
+      "group": "cave",
+      "file": "stalagmite_small.png",
+      "imageWidth": 128,
+      "imageHeight": 97,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        89
+      ],
+      "pivot": [
+        60.0,
+        89
+      ],
+      "composerHeight": 57,
+      "worldWidth": 0.769,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "cfb3abfb01e9d9f90340e8055baf74b1e5fc40a5dcddd5984bca1e108bbfd697",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "crystal_cluster",
+      "name": "Кристаллы",
+      "group": "cave",
+      "file": "crystal_cluster.png",
+      "imageWidth": 219,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        211,
+        248
+      ],
+      "pivot": [
+        105.5,
+        248
+      ],
+      "composerHeight": 68,
+      "worldWidth": 0.579,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "370f3fcb38a1bf478df693171b4e18e118b27476bd3d9f3ced5b1fff74bdbcb9",
+      "touchesCanvasEdge": false
+    }
+  ]
+}

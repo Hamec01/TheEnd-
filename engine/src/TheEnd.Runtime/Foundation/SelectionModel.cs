@@ -85,10 +85,10 @@ public static class GroupEdits
     }
     /// <summary>Copies with new IDs, one offset for all. The hero has one starting point, so it is not copied; a copy of a locked object would start unlocked, so those stay out too.</summary>
     public static List<WorldPlacement> Duplicates(IEnumerable<WorldPlacement> selected, double offsetX, double offsetZ, Func<string> newId) =>
-        [.. Editable(selected).Where(p => p.Kind != "spawn").Select(p => p with { Id = newId(), X = p.X + offsetX, Z = p.Z + offsetZ })];
+        [.. Editable(selected).Where(p => p.Kind != "spawn").Select(p => Rooms.WithoutRoom(p) with { Id = newId(), X = p.X + offsetX, Z = p.Z + offsetZ })];
 
     /// <summary>The clipboard is plain text in the project's own format: no references into running code, so it can outlive the project it came from.</summary>
-    public static string Copy(IEnumerable<WorldPlacement> selected) => ContractJson.Write(Editable(selected).Where(p => p.Kind != "spawn").ToList());
+    public static string Copy(IEnumerable<WorldPlacement> selected) => ContractJson.Write(Editable(selected).Where(p => p.Kind != "spawn").Select(Rooms.WithoutRoom).ToList());
 
     /// <summary>
     /// New objects from the clipboard, one offset for all so the geometry inside stays exact. With a target the middle of the set lands on it,

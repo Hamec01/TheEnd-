@@ -60,10 +60,12 @@ public enum Shelter { Open, Roof, Inside }
 public sealed class ShelterMap
 {
     private sealed record Roof(bool Round, double X, double Z, double Radius, double HalfWidth, double HalfDepth, double Cos, double Sin);
+    private readonly ProjectDocument project;
     private readonly ChunkGrid<Roof> roofs = new(32); private readonly ChunkGrid<ZoneDefinition> inside = new(64); private readonly bool any;
 
     public ShelterMap(ProjectDocument project)
     {
+        this.project = project;
         var prefabs = project.Prefabs.ToDictionary(p => p.Id, StringComparer.Ordinal);
         foreach (var p in project.Placements)
         {
@@ -83,6 +85,7 @@ public sealed class ShelterMap
     }
     public Shelter At(double x, double z)
     {
+        if (x < 0 && Rooms.Around(project, x, z) is not null) return Shelter.Inside;
         if (!any) return Shelter.Open;
         foreach (var zone in inside.Near(x, z, 0)) if (GameWorld.Contains(zone, x, z)) return Shelter.Inside;
         foreach (var r in roofs.Near(x, z, 0))

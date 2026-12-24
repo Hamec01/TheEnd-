@@ -1663,6 +1663,2766 @@
       "collisionRadius": 0,
       "sha256": "ad14820ffedc792f8e4605314f909104a8cf9be866d64794b5336c9a1e37eed6",
       "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_yew",
+      "name": "Бревно · Тис",
+      "group": "logs",
+      "file": "log_yew.png",
+      "imageWidth": 128,
+      "imageHeight": 125,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        117
+      ],
+      "pivot": [
+        60.0,
+        117
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.123,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "755dec09ea3fd26c2d78d36edece171a943c1c2bfc0f326eb08a52e03ca514f0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_maple",
+      "name": "Бревно · Клён",
+      "group": "logs",
+      "file": "log_maple.png",
+      "imageWidth": 128,
+      "imageHeight": 121,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        113
+      ],
+      "pivot": [
+        60.0,
+        113
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "47c7fc40281e011db38b6739a6587307b83e0950f69e63037b777a747cb00abf",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_elm",
+      "name": "Бревно · Вяз",
+      "group": "logs",
+      "file": "log_elm.png",
+      "imageWidth": 128,
+      "imageHeight": 117,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        109
+      ],
+      "pivot": [
+        60.0,
+        109
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.121,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "450669b9bdcb4e33de4368ee1abc772357506ec4f0a29649a06ac70e5f098bf4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_beech",
+      "name": "Бревно · Бук",
+      "group": "logs",
+      "file": "log_beech.png",
+      "imageWidth": 128,
+      "imageHeight": 123,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        115
+      ],
+      "pivot": [
+        60.0,
+        115
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "04579def37b7a0348f5a859c71107909c6616132baf576f2234d106e76507722",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_birch",
+      "name": "Бревно · Берёза",
+      "group": "logs",
+      "file": "log_birch.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "389fcb3c1649ac4f93664891d4f69f8d291f6728e556520bfbcbbd1bad7636fc",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_pine",
+      "name": "Бревно · Сосна",
+      "group": "logs",
+      "file": "log_pine.png",
+      "imageWidth": 125,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        117,
+        120
+      ],
+      "pivot": [
+        58.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a45d7ad9b67f7b3a13ac1f6551198f787f1cfa62681dab16e887dab7e1b0ea30",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_spruce",
+      "name": "Бревно · Ель",
+      "group": "logs",
+      "file": "log_spruce.png",
+      "imageWidth": 128,
+      "imageHeight": 119,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        111
+      ],
+      "pivot": [
+        60.0,
+        111
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5ab60fc898ef005f7e3e31bf939d21e0ecbb06528b0c140a0e25a950dbdaeb37",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_cedar",
+      "name": "Бревно · Кедр",
+      "group": "logs",
+      "file": "log_cedar.png",
+      "imageWidth": 128,
+      "imageHeight": 123,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        115
+      ],
+      "pivot": [
+        60.0,
+        115
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d24b82aba81d67b6568ad82cac716338860cd87edebc21ac8da84798e9a01d76",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_larch",
+      "name": "Бревно · Лиственница",
+      "group": "logs",
+      "file": "log_larch.png",
+      "imageWidth": 128,
+      "imageHeight": 120,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        112
+      ],
+      "pivot": [
+        60.0,
+        112
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8070554562a5114944749f8dd7b2b3690cb481cb1b93d95ba2dc0737bcbddd1f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_willow",
+      "name": "Бревно · Ива",
+      "group": "logs",
+      "file": "log_willow.png",
+      "imageWidth": 128,
+      "imageHeight": 119,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        111
+      ],
+      "pivot": [
+        60.0,
+        111
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0308e48aba3ee030fe38e9203d7952dbe8bfc5148b3a83bed84658129a4c1c3f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_aspen",
+      "name": "Бревно · Осина",
+      "group": "logs",
+      "file": "log_aspen.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "pivot": [
+        60.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "465f1e55e45488661b6c015bb48fed346133298d69b84229dda09f55abcd9400",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_rowan",
+      "name": "Бревно · Рябина",
+      "group": "logs",
+      "file": "log_rowan.png",
+      "imageWidth": 128,
+      "imageHeight": 123,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        115
+      ],
+      "pivot": [
+        60.0,
+        115
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "568c30c70a85cafa2bd7fd40506ac60067f0447f2b944143746c03bdcf903a9e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_ebony",
+      "name": "Бревно · Чёрное дерево",
+      "group": "logs",
+      "file": "log_ebony.png",
+      "imageWidth": 128,
+      "imageHeight": 120,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        112
+      ],
+      "pivot": [
+        60.0,
+        112
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "125078fac58eeaf4852ca7f24f5eb03292d821c42f2f3bf0964c88bb0a210f36",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_bamboo",
+      "name": "Бревно · Бамбук",
+      "group": "logs",
+      "file": "log_bamboo.png",
+      "imageWidth": 128,
+      "imageHeight": 116,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        108
+      ],
+      "pivot": [
+        60.0,
+        108
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3ea8bf9bad9eb195e56e137cae6a95bcd8572df61e149d8cf2aaab9747219ac2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_iron_boxwood",
+      "name": "Бревно · Железный самшит",
+      "group": "logs",
+      "file": "log_iron_boxwood.png",
+      "imageWidth": 128,
+      "imageHeight": 116,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        108
+      ],
+      "pivot": [
+        60.0,
+        108
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ed3970747f5f3023c06921020fe3c924356334b8eedf5b6311e6c95c90eb0ddd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_weeper",
+      "name": "Бревно · Дерево-плакальщик",
+      "group": "logs",
+      "file": "log_weeper.png",
+      "imageWidth": 128,
+      "imageHeight": 121,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        113
+      ],
+      "pivot": [
+        60.0,
+        113
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "460f4b5f1d75a93d490db7c09fce3f894f488d22755afee69cafc42b3e338648",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_mushroom_trunk",
+      "name": "Бревно · Грибной ствол Терамора",
+      "group": "logs",
+      "file": "log_mushroom_trunk.png",
+      "imageWidth": 128,
+      "imageHeight": 119,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        111
+      ],
+      "pivot": [
+        60.0,
+        111
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a4f4a3b1d00ca403ff6ed295c80a2226bea45e652f773b4d8f00c4ace15d7072",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "log_dead_oak",
+      "name": "Бревно · Мёртвый дуб",
+      "group": "logs",
+      "file": "log_dead_oak.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ee304e5467e764649884881c1b38e8542aaddbb012e08a62bebea43f0bd5d7b1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "item_arrows",
+      "name": "Стрелы (20)",
+      "group": "items",
+      "file": "item_arrows.png",
+      "imageWidth": 256,
+      "imageHeight": 255,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        247
+      ],
+      "pivot": [
+        124.0,
+        247
+      ],
+      "composerHeight": 55,
+      "worldWidth": 0.552,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "512c639696454739ae01df8e9f898b475375eff20326f4aa18573a5e5e07d4c4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_marble",
+      "name": "Мрамор",
+      "group": "materials",
+      "file": "icon_marble.png",
+      "imageWidth": 128,
+      "imageHeight": 98,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        90
+      ],
+      "pivot": [
+        60.0,
+        90
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d20068ad274a91e2e5fe3b4d9ec72e21faf16a47b1d7fa37d23b45b56dbd3f94",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_sandstone",
+      "name": "Песчаник",
+      "group": "materials",
+      "file": "icon_sandstone.png",
+      "imageWidth": 128,
+      "imageHeight": 89,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        81
+      ],
+      "pivot": [
+        60.0,
+        81
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4a95b20ebace817462bed42e80540e0425a337259500ec66dc8451c1e3e53daa",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_limestone",
+      "name": "Известняк",
+      "group": "materials",
+      "file": "icon_limestone.png",
+      "imageWidth": 128,
+      "imageHeight": 116,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        108
+      ],
+      "pivot": [
+        60.0,
+        108
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "319f407753440820d592b8e419bcbccefb07a7d318d930f8fcfbd9e38c387a6c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_clay",
+      "name": "Глина",
+      "group": "materials",
+      "file": "icon_clay.png",
+      "imageWidth": 128,
+      "imageHeight": 114,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        106
+      ],
+      "pivot": [
+        60.0,
+        106
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "988edb93ceeb80eb8ac103ed16179488b8d5c89723c10e4d8ec47888c83e8168",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_charcoal",
+      "name": "Древесный уголь",
+      "group": "materials",
+      "file": "icon_charcoal.png",
+      "imageWidth": 128,
+      "imageHeight": 115,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        107
+      ],
+      "pivot": [
+        60.0,
+        107
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.123,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "07737c586f7578abae8ec9e03b3e84c8136535b582db6b762f22360b9753f32f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_morgul_salt",
+      "name": "Соль Мор'гул",
+      "group": "materials",
+      "file": "icon_morgul_salt.png",
+      "imageWidth": 128,
+      "imageHeight": 110,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        102
+      ],
+      "pivot": [
+        60.0,
+        102
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "08823f699f0f91f1c7380ea87f766c99f5f39fe1289bb1dfcce8bea8d756eb26",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_ruby",
+      "name": "Рубин",
+      "group": "materials",
+      "file": "icon_ruby.png",
+      "imageWidth": 128,
+      "imageHeight": 107,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        99
+      ],
+      "pivot": [
+        60.0,
+        99
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.121,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3d88c662eaffb01706e34873724cdab86e72daccd0c9f8593e4a9a01c91c1270",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_diamond",
+      "name": "Алмаз",
+      "group": "materials",
+      "file": "icon_diamond.png",
+      "imageWidth": 128,
+      "imageHeight": 99,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        91
+      ],
+      "pivot": [
+        60.0,
+        91
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ae66a2023e16c4de601d4eb72a62c7f118a4c49d90c1d61617fd60ff65215b7b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_amethyst",
+      "name": "Аметист",
+      "group": "materials",
+      "file": "icon_amethyst.png",
+      "imageWidth": 110,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        102,
+        120
+      ],
+      "pivot": [
+        51.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.102,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7e9bae4159fb2ce252bf7ab46288169feee3835532f576068a4bbadffc307343",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_amber",
+      "name": "Янтарь",
+      "group": "materials",
+      "file": "icon_amber.png",
+      "imageWidth": 125,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        117,
+        120
+      ],
+      "pivot": [
+        58.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7057898c81f08a9ff6b84b20316ff39c0e2c43987daaf97069a4718b54ee05ca",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_pearl",
+      "name": "Жемчуг",
+      "group": "materials",
+      "file": "icon_pearl.png",
+      "imageWidth": 123,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        115,
+        120
+      ],
+      "pivot": [
+        57.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "eb34094fd2485d8818928c2da40a9cb64ed60ed7ab7ab275e7232931b1fe390c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_jade",
+      "name": "Нефрит",
+      "group": "materials",
+      "file": "icon_jade.png",
+      "imageWidth": 128,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        104
+      ],
+      "pivot": [
+        60.0,
+        104
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "53a25e29a5e8b7fa2f37c67e0eb25f80d2a2208523e0331daa98af6b89177860",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_inseralite",
+      "name": "Инсералит",
+      "group": "materials",
+      "file": "icon_inseralite.png",
+      "imageWidth": 128,
+      "imageHeight": 92,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        84
+      ],
+      "pivot": [
+        60.0,
+        84
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.114,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "95ff0aafa8a1ec1d3250282b871f25465212be278158b3560103f7b1e58cc7e0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_pirraxite",
+      "name": "Пирраксит",
+      "group": "materials",
+      "file": "icon_pirraxite.png",
+      "imageWidth": 128,
+      "imageHeight": 106,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        98
+      ],
+      "pivot": [
+        60.0,
+        98
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1cc86834fb57d140f26cb734d5f2ff3acbd3eddfdf179a1b224f96a28162b2bd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_glass_spar",
+      "name": "Стеклошпат",
+      "group": "materials",
+      "file": "icon_glass_spar.png",
+      "imageWidth": 128,
+      "imageHeight": 116,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        108
+      ],
+      "pivot": [
+        60.0,
+        108
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3179063b84fb09a216cf017a06629ec07ddca0b43a831a5e73aa74a3564032ae",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_aurishel",
+      "name": "Аури'шель",
+      "group": "materials",
+      "file": "icon_aurishel.png",
+      "imageWidth": 128,
+      "imageHeight": 123,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        115
+      ],
+      "pivot": [
+        60.0,
+        115
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "231548156e1fdd4ffe149db88c27074bbd0fa879a78d0f2cbec7570a63f6af39",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_dust_onyx",
+      "name": "Пыльный Оникс",
+      "group": "materials",
+      "file": "icon_dust_onyx.png",
+      "imageWidth": 128,
+      "imageHeight": 98,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        90
+      ],
+      "pivot": [
+        60.0,
+        90
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a943c6bbae886a4c77c2d084713414c128a4c82ce1770d29be4aa14c9c18aee2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_kvarrilite",
+      "name": "Кваррилит",
+      "group": "materials",
+      "file": "icon_kvarrilite.png",
+      "imageWidth": 128,
+      "imageHeight": 99,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        91
+      ],
+      "pivot": [
+        60.0,
+        91
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "10cab2a9d8286ed63b597233ec9d26a43a1e811ab6d22ebd8de1ecf708081837",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_gravity_tear",
+      "name": "Кристалл гравитационной слезы",
+      "group": "materials",
+      "file": "icon_gravity_tear.png",
+      "imageWidth": 89,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        81,
+        120
+      ],
+      "pivot": [
+        40.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.081,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b28f2b6d7f05870fb54b645e1af88897b148249836ae2edc28dda7e579da19ca",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_mist_stone",
+      "name": "Камень тумана",
+      "group": "materials",
+      "file": "icon_mist_stone.png",
+      "imageWidth": 125,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        117,
+        120
+      ],
+      "pivot": [
+        58.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "430ce0d2a7c5ea7eb9e1977d45d7ca9a7734e8deaae01bc98db1b45eac51b27e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_fur",
+      "name": "Мех",
+      "group": "materials",
+      "file": "icon_fur.png",
+      "imageWidth": 128,
+      "imageHeight": 95,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "pivot": [
+        60.0,
+        87
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.124,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "94cf7412a23c6f8ea9d20c1e38c62ebdb01e0c02c900b35b74c0e5eef6931b48",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_bone",
+      "name": "Кость",
+      "group": "materials",
+      "file": "icon_bone.png",
+      "imageWidth": 128,
+      "imageHeight": 101,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        93
+      ],
+      "pivot": [
+        60.0,
+        93
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "20f6c677ad086c38b890f938c4c204ee15f26e87ee359cb8265e47329a9fa5f5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_horn",
+      "name": "Рог",
+      "group": "materials",
+      "file": "icon_horn.png",
+      "imageWidth": 128,
+      "imageHeight": 117,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        109
+      ],
+      "pivot": [
+        60.0,
+        109
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.121,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a1563453beb333800fe22e54dc4d24246cb3c9af6ec4c720ace858c2731b3a20",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_fang",
+      "name": "Клык",
+      "group": "materials",
+      "file": "icon_fang.png",
+      "imageWidth": 120,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        112,
+        120
+      ],
+      "pivot": [
+        56.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.112,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1d6a34f0eeaa934ecf5eaa12ca9f065faadd8bc5682f25e53e5701458114c7b8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_sinew",
+      "name": "Жилы",
+      "group": "materials",
+      "file": "icon_sinew.png",
+      "imageWidth": 128,
+      "imageHeight": 93,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        85
+      ],
+      "pivot": [
+        60.0,
+        85
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.113,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f7bc579309050102f3f149191515abf22f1f73a7d1350054f5369106f0a5ff04",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_feathers",
+      "name": "Перья",
+      "group": "materials",
+      "file": "icon_feathers.png",
+      "imageWidth": 123,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        115,
+        120
+      ],
+      "pivot": [
+        57.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0023a195d9872c416b2af30464d606a378c8f81cceb3d7651956364bf20c175b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_dragon_scale",
+      "name": "Чешуя дракона",
+      "group": "materials",
+      "file": "icon_dragon_scale.png",
+      "imageWidth": 128,
+      "imageHeight": 125,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        117
+      ],
+      "pivot": [
+        60.0,
+        117
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.123,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b4c13162caf4c6b74caf15ac0c8b8f9aeea4ce8e37411135af0ada2529d5e258",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_steel_hide",
+      "name": "Стальная шкура",
+      "group": "materials",
+      "file": "icon_steel_hide.png",
+      "imageWidth": 128,
+      "imageHeight": 111,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        103
+      ],
+      "pivot": [
+        60.0,
+        103
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "24529854215a114dca94e95bd0123936f5dcb032c321e1dd5ab67106ed83cc4e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_stone_skin",
+      "name": "Каменная кожа",
+      "group": "materials",
+      "file": "icon_stone_skin.png",
+      "imageWidth": 128,
+      "imageHeight": 93,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        85
+      ],
+      "pivot": [
+        60.0,
+        85
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.113,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "00d7e57ebe3019dde6c87a59f4f7fff6cacb05e0eee3495d4b47a73ccb9a38b7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_phoenix_feather",
+      "name": "Перо феникса",
+      "group": "materials",
+      "file": "icon_phoenix_feather.png",
+      "imageWidth": 128,
+      "imageHeight": 102,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        94
+      ],
+      "pivot": [
+        60.0,
+        94
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5d1e5fc95762a1ecb6287384e662585c7f82ac2110d0afade5022e409de8f537",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_crab_shell",
+      "name": "Панцирь-кристалл",
+      "group": "materials",
+      "file": "icon_crab_shell.png",
+      "imageWidth": 128,
+      "imageHeight": 110,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        102
+      ],
+      "pivot": [
+        60.0,
+        102
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7d827bcd35d07d1a98bcf46e86905715d99f042edf8f43749ade862996d5fde4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_ice_wool",
+      "name": "Ледяная шерсть",
+      "group": "materials",
+      "file": "icon_ice_wool.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "28b740097d4798b1e59e778a9ff9b4c322fbcb41c6cbe77cd5c579bd531b8397",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_glow_hide",
+      "name": "Светящаяся шкура",
+      "group": "materials",
+      "file": "icon_glow_hide.png",
+      "imageWidth": 128,
+      "imageHeight": 98,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        90
+      ],
+      "pivot": [
+        60.0,
+        90
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "13f28aae2a8e9f581fb8935f72d494c74ba49bd3bd5935f4c53915ff57730288",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_crystal_antler",
+      "name": "Хрустальный рог",
+      "group": "materials",
+      "file": "icon_crystal_antler.png",
+      "imageWidth": 128,
+      "imageHeight": 104,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        96
+      ],
+      "pivot": [
+        60.0,
+        96
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "aab31e567ff10f162e6b41af3de73204d855305c19af582c89fc94a74a2de90e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_seer_eye",
+      "name": "Глаз провидца",
+      "group": "materials",
+      "file": "icon_seer_eye.png",
+      "imageWidth": 128,
+      "imageHeight": 114,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        106
+      ],
+      "pivot": [
+        60.0,
+        106
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b4f5770d79d773811a6f361736528c333ffac34006c53b01b4ea5f38ef84e4a4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_kraken_ink",
+      "name": "Чернила кракена",
+      "group": "materials",
+      "file": "icon_kraken_ink.png",
+      "imageWidth": 112,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        104,
+        120
+      ],
+      "pivot": [
+        52.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.104,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "9b428855d50f6bee863beb8af7d41782e8726416ad111463b9678239ce3a8548",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_water_scale",
+      "name": "Чешуя Раджари",
+      "group": "materials",
+      "file": "icon_water_scale.png",
+      "imageWidth": 128,
+      "imageHeight": 108,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        100
+      ],
+      "pivot": [
+        60.0,
+        100
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6da69ec131042701f86bc4a9830215a609f3c53d323e436a53b3e1af89572924",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_fire_fang",
+      "name": "Клык Огненной Змеи",
+      "group": "materials",
+      "file": "icon_fire_fang.png",
+      "imageWidth": 128,
+      "imageHeight": 119,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        111
+      ],
+      "pivot": [
+        60.0,
+        111
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3aacf790f78533c098b96af52832597296c9abe35e79779e39fbde8a423b993e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_guard_bone",
+      "name": "Кости стража",
+      "group": "materials",
+      "file": "icon_guard_bone.png",
+      "imageWidth": 128,
+      "imageHeight": 94,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        86
+      ],
+      "pivot": [
+        60.0,
+        86
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.126,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "afe69f0e87200841804ea55b0bd1320840a489ef2cbcb51ca662d196330a8555",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_boulder_eye",
+      "name": "Глаз-камень Глыбоглаза",
+      "group": "materials",
+      "file": "icon_boulder_eye.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "pivot": [
+        60.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c7974b1b2b1879bb0e1e519b458a8a794cede71a9439658013e27d70f120526b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_uzh_scale",
+      "name": "Чешуя Песчаного Ужа",
+      "group": "materials",
+      "file": "icon_uzh_scale.png",
+      "imageWidth": 128,
+      "imageHeight": 89,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        81
+      ],
+      "pivot": [
+        60.0,
+        81
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d63c5d5d2f4e3d5baaf969e0d02cf39d182f108e65b786e4f80405a9254bb5e6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_walker_hide",
+      "name": "Кожа Ходока Теней",
+      "group": "materials",
+      "file": "icon_walker_hide.png",
+      "imageWidth": 128,
+      "imageHeight": 99,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        91
+      ],
+      "pivot": [
+        60.0,
+        91
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "275c124b0b66858db2aaaa145e1a64f7ac10c7ddd488bf095020111952f2af22",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_scorpion_shell",
+      "name": "Панцирь Скара'гула",
+      "group": "materials",
+      "file": "icon_scorpion_shell.png",
+      "imageWidth": 128,
+      "imageHeight": 84,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        76
+      ],
+      "pivot": [
+        60.0,
+        76
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.126,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "bbd86bc5dd4a584a8b8f89ff1234985ce992066b2beaaad557f81645cc00af71",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_drakolisk_scale",
+      "name": "Чешуя Стеклянного Драколиска",
+      "group": "materials",
+      "file": "icon_drakolisk_scale.png",
+      "imageWidth": 128,
+      "imageHeight": 93,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        85
+      ],
+      "pivot": [
+        60.0,
+        85
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.113,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "563471a52b74fe11422208cd4e0c2e38ed5d65a6c09741566d7c273e883e4409",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_worm_plate",
+      "name": "Панцирь Ксар'тула",
+      "group": "materials",
+      "file": "icon_worm_plate.png",
+      "imageWidth": 128,
+      "imageHeight": 102,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        94
+      ],
+      "pivot": [
+        60.0,
+        94
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "32cbe406352b81d7da6760fac75ff69bc48e42cce654148cc0859421c5f56d66",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_zharokryl_feather",
+      "name": "Перо Жарокрыла",
+      "group": "materials",
+      "file": "icon_zharokryl_feather.png",
+      "imageWidth": 128,
+      "imageHeight": 93,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        85
+      ],
+      "pivot": [
+        60.0,
+        85
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.113,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "57e1883a9168fc429c6adabaf6fdc2abd028abce7aaa01f07c449f71b8b1055f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_spider_silk",
+      "name": "Паутина Хрустального Паука",
+      "group": "materials",
+      "file": "icon_spider_silk.png",
+      "imageWidth": 128,
+      "imageHeight": 104,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        96
+      ],
+      "pivot": [
+        60.0,
+        96
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.125,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6165ed4119420c445a8fb2940e3a3f764c8e6c8573dda6b5a2e26a7272ae64e0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_manta_bone",
+      "name": "Кость Песчаной Манты",
+      "group": "materials",
+      "file": "icon_manta_bone.png",
+      "imageWidth": 128,
+      "imageHeight": 90,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        82
+      ],
+      "pivot": [
+        60.0,
+        82
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1d575ab97014b969d6af8c5904a79cbf0a786621e3e78a27534ade38840cc028",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_dust_goat_wool",
+      "name": "Шерсть Пылевого Козла",
+      "group": "materials",
+      "file": "icon_dust_goat_wool.png",
+      "imageWidth": 128,
+      "imageHeight": 102,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        94
+      ],
+      "pivot": [
+        60.0,
+        94
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "38562d1e4e1beb7d6069e1ebdd9215b7d4046a31e89d7827080090e76710dbc7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_silk",
+      "name": "Шёлк",
+      "group": "materials",
+      "file": "icon_silk.png",
+      "imageWidth": 128,
+      "imageHeight": 94,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        86
+      ],
+      "pivot": [
+        60.0,
+        86
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.126,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "012f19a48773444f88d942872639b22a6b322f27132e60869f308b697311d6b8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_albos",
+      "name": "Мертвящий Альбос",
+      "group": "materials",
+      "file": "icon_albos.png",
+      "imageWidth": 128,
+      "imageHeight": 127,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        119
+      ],
+      "pivot": [
+        60.0,
+        119
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.121,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "eb3330a81b55b4bd34a2d5826abab178733468fdb8a2cd60e9c2692540da76c5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_kalendra",
+      "name": "Календра",
+      "group": "materials",
+      "file": "icon_kalendra.png",
+      "imageWidth": 128,
+      "imageHeight": 120,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        112
+      ],
+      "pivot": [
+        60.0,
+        112
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1f6a0715e66a2fa95ea9657e7eb52e12292e3b53a05545a3d68e509ee837519b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_feinora",
+      "name": "Феин'ора",
+      "group": "materials",
+      "file": "icon_feinora.png",
+      "imageWidth": 128,
+      "imageHeight": 124,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        116
+      ],
+      "pivot": [
+        60.0,
+        116
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.124,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c3a3b6cfe496f3a8b8e1da25bd5da8ffaee15a260993158cb11e2533fb7df837",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_artanvaar",
+      "name": "Артан'ваар",
+      "group": "materials",
+      "file": "icon_artanvaar.png",
+      "imageWidth": 128,
+      "imageHeight": 111,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        103
+      ],
+      "pivot": [
+        60.0,
+        103
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d6b55c70f15e1c92d5e4ec3c33f39c4d576370643cee2605b8d36f83d46a4e24",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_lorfennis",
+      "name": "Лор'феннис",
+      "group": "materials",
+      "file": "icon_lorfennis.png",
+      "imageWidth": 128,
+      "imageHeight": 115,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        107
+      ],
+      "pivot": [
+        60.0,
+        107
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.123,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a41ec3d94f988ebae673212ae459149935119bf27d01984f4aa2b012b54e1ce1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_nargullis",
+      "name": "Нар'гуллис",
+      "group": "materials",
+      "file": "icon_nargullis.png",
+      "imageWidth": 128,
+      "imageHeight": 113,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        105
+      ],
+      "pivot": [
+        60.0,
+        105
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.114,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0376626c48faa3db17c4a4fda08238cf45e0fc276b3e17ab3f89439e5e180672",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_morduun",
+      "name": "Мор'дуун",
+      "group": "materials",
+      "file": "icon_morduun.png",
+      "imageWidth": 128,
+      "imageHeight": 109,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        101
+      ],
+      "pivot": [
+        60.0,
+        101
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "40549e93f50e12f499c0ee7715a60ebc8f5c000d1815d336e58a4882f767f216",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_fialaran",
+      "name": "Фиал'аран",
+      "group": "materials",
+      "file": "icon_fialaran.png",
+      "imageWidth": 128,
+      "imageHeight": 118,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        110
+      ],
+      "pivot": [
+        60.0,
+        110
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7991f43e063168b3b965419e4fd9fb9b1fc202d5ee29e93b2b79eefd339db7a2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_galindras",
+      "name": "Галин'драс",
+      "group": "materials",
+      "file": "icon_galindras.png",
+      "imageWidth": 128,
+      "imageHeight": 118,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        110
+      ],
+      "pivot": [
+        60.0,
+        110
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "29c03ce7b894ed9e4ba065453e086763310f0d494d88ac60e327212111d8e28f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_aelinsur",
+      "name": "Аэлин'сур",
+      "group": "materials",
+      "file": "icon_aelinsur.png",
+      "imageWidth": 125,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        117,
+        120
+      ],
+      "pivot": [
+        58.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e72f9dafd9073a83c95483c630783f1fd6a6b4a6325a974d554f2967388d0ef7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_silidora",
+      "name": "Сили'дора",
+      "group": "materials",
+      "file": "icon_silidora.png",
+      "imageWidth": 128,
+      "imageHeight": 110,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        102
+      ],
+      "pivot": [
+        60.0,
+        102
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a06a186176b324fc5806cdb078e92fdc4ce8188474dd134949c19311d7d0a60c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_arfellan",
+      "name": "Ар'феллан",
+      "group": "materials",
+      "file": "icon_arfellan.png",
+      "imageWidth": 128,
+      "imageHeight": 119,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        111
+      ],
+      "pivot": [
+        60.0,
+        111
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c28a3a97fd9af3e0ba490a005428a8e9fc367615a9118f642a57787f80fcc30e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_dunagalad",
+      "name": "Дуна'галад",
+      "group": "materials",
+      "file": "icon_dunagalad.png",
+      "imageWidth": 128,
+      "imageHeight": 110,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        102
+      ],
+      "pivot": [
+        60.0,
+        102
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "73c5ddeb2ee7f0e670b744752b6baf30b10cc0beb799341eba7d9277d5c5d294",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_firkales",
+      "name": "Фир'калес",
+      "group": "materials",
+      "file": "icon_firkales.png",
+      "imageWidth": 128,
+      "imageHeight": 117,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        109
+      ],
+      "pivot": [
+        60.0,
+        109
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.121,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "39fa83e5a49b7cb27adbbfb4195a31b87617c76080bdc737623ad681b9809a22",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_lamiannor",
+      "name": "Лам'ианнор",
+      "group": "materials",
+      "file": "icon_lamiannor.png",
+      "imageWidth": 128,
+      "imageHeight": 124,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        116
+      ],
+      "pivot": [
+        60.0,
+        116
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.124,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6568d17e930a85b408862d26191687d7effd1f06c5698587412611e7d24bfb25",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_aiefellon",
+      "name": "Айэ'феллон",
+      "group": "materials",
+      "file": "icon_aiefellon.png",
+      "imageWidth": 128,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        104
+      ],
+      "pivot": [
+        60.0,
+        104
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0fbdcf08c5b8036d57b22fc030e0b28de6fb2c86935666524e9b650c50e8b6f2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_selinar",
+      "name": "Сели'нар",
+      "group": "materials",
+      "file": "icon_selinar.png",
+      "imageWidth": 128,
+      "imageHeight": 109,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        101
+      ],
+      "pivot": [
+        60.0,
+        101
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3aba12522cc29655538ba6d2c3bab64ec67051cf09a1a047e7e09764dedc9423",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_galtana",
+      "name": "Гал'тана",
+      "group": "materials",
+      "file": "icon_galtana.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "pivot": [
+        60.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "cff5d43ed730c82afe770fec69ab52dcfad0be27b91b4b99b9ce1e3c5001ab7e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_braigol_whisper",
+      "name": "Шепот Брай'гола",
+      "group": "materials",
+      "file": "icon_braigol_whisper.png",
+      "imageWidth": 128,
+      "imageHeight": 111,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        103
+      ],
+      "pivot": [
+        60.0,
+        103
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b646c64f526a43a50e5c1012874204f6a5b2cfcce8aeee98f204dcfb3d5292fe",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_lumeari_light",
+      "name": "Свет Люмиари",
+      "group": "materials",
+      "file": "icon_lumeari_light.png",
+      "imageWidth": 128,
+      "imageHeight": 120,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        112
+      ],
+      "pivot": [
+        60.0,
+        112
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "251249f1e79e9c5224b1c44adda9b640b779f5f3a2fed1e7652aee1ba6cd147f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_mordakar_shade",
+      "name": "Тени Мор'дакара",
+      "group": "materials",
+      "file": "icon_mordakar_shade.png",
+      "imageWidth": 128,
+      "imageHeight": 117,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        109
+      ],
+      "pivot": [
+        60.0,
+        109
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.121,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b7f07a94280c6976859140c6ed883ab32f532af22c203b50da8efc092ff67a71",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_leortar_flower",
+      "name": "Каменный Цветок Леор'тара",
+      "group": "materials",
+      "file": "icon_leortar_flower.png",
+      "imageWidth": 128,
+      "imageHeight": 111,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        103
+      ],
+      "pivot": [
+        60.0,
+        103
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8d8ee661964335bac842a6c381f0e221f7ded63f28dc528948e496ddf1472e82",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_pozhen_cactus",
+      "name": "Пожень-Кактус",
+      "group": "materials",
+      "file": "icon_pozhen_cactus.png",
+      "imageWidth": 128,
+      "imageHeight": 110,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        102
+      ],
+      "pivot": [
+        60.0,
+        102
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.118,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c60f92cb1a2418de3263b95569768b81f3bbe86c2db7368c936177955d0f3100",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_mirakar_drops",
+      "name": "Капли Мир'акара",
+      "group": "materials",
+      "file": "icon_mirakar_drops.png",
+      "imageWidth": 128,
+      "imageHeight": 115,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        107
+      ],
+      "pivot": [
+        60.0,
+        107
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.123,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ca3a3db3cc99793a92082bfed40e8fdb0e74feacd89f4bc78785043b5bd803ba",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_brogaar",
+      "name": "Брог'аар",
+      "group": "materials",
+      "file": "icon_brogaar.png",
+      "imageWidth": 128,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        104
+      ],
+      "pivot": [
+        60.0,
+        104
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d0bf181a7a986053812038b5ba97327243f872373f4a076ab5dafe33efc1b69d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_belgalad",
+      "name": "Бел'галад",
+      "group": "materials",
+      "file": "icon_belgalad.png",
+      "imageWidth": 128,
+      "imageHeight": 116,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        108
+      ],
+      "pivot": [
+        60.0,
+        108
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "566bb4022d1e4e76a6c74740943a14f876bf1b85437178ccba7c9581870173f7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_fainkad",
+      "name": "Фаин'кад",
+      "group": "materials",
+      "file": "icon_fainkad.png",
+      "imageWidth": 122,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        114,
+        120
+      ],
+      "pivot": [
+        57.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.114,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0e789c2dbabfa64b071e1504d16838c6d0fcfbc0d637741aee5562b525d6ba7c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_silamar",
+      "name": "Силь'амар",
+      "group": "materials",
+      "file": "icon_silamar.png",
+      "imageWidth": 128,
+      "imageHeight": 103,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        95
+      ],
+      "pivot": [
+        60.0,
+        95
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.126,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "37fa9525a23f9cecdabb68ba420528c2c9245711736c546b3f6480f30f698eb8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_stoneleaf",
+      "name": "Камнелист",
+      "group": "materials",
+      "file": "icon_stoneleaf.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "pivot": [
+        60.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b4d5a07e288eda11b371629e106c32d4c272386029275a2c94af59b65df320ff",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_flameseed",
+      "name": "Пламесемя",
+      "group": "materials",
+      "file": "icon_flameseed.png",
+      "imageWidth": 125,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        117,
+        120
+      ],
+      "pivot": [
+        58.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3ec6ed1a06f8ca6e81ba5e9f7c863c141fbc3a6a297c3ca914fa68df0c9fa6dd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_moon_cactus",
+      "name": "Лунный Кактус",
+      "group": "materials",
+      "file": "icon_moon_cactus.png",
+      "imageWidth": 128,
+      "imageHeight": 125,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        117
+      ],
+      "pivot": [
+        60.0,
+        117
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.123,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a04415d2e39d7c6b594f9a47eadaffdac5c25cfe3885a4ce595fe928a8a3c0b0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_chamomile",
+      "name": "Ромашка",
+      "group": "materials",
+      "file": "icon_chamomile.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d2f1f39ffaa31a1ea89c89bc9e51faf638a76447312648eb38de5089dca253b9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_stjohnswort",
+      "name": "Зверобой",
+      "group": "materials",
+      "file": "icon_stjohnswort.png",
+      "imageWidth": 128,
+      "imageHeight": 109,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        101
+      ],
+      "pivot": [
+        60.0,
+        101
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1c445f3413641b6d9d34431f54b28a9aed7e964dbc8c3f2daf43129138594fe5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_plantain",
+      "name": "Подорожник",
+      "group": "materials",
+      "file": "icon_plantain.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f229076dffa61aa03ace65e9d3d303cc35f3c0de27655bbc0fda41dd57cfd0d2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_thyme",
+      "name": "Чабрец",
+      "group": "materials",
+      "file": "icon_thyme.png",
+      "imageWidth": 128,
+      "imageHeight": 100,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        92
+      ],
+      "pivot": [
+        60.0,
+        92
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "81eba6a6a30094b932b646f0d803186d4a5e9d45902d8b329a05d9ccd4df39b8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_wormwood",
+      "name": "Полынь",
+      "group": "materials",
+      "file": "icon_wormwood.png",
+      "imageWidth": 128,
+      "imageHeight": 112,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        104
+      ],
+      "pivot": [
+        60.0,
+        104
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3a8b98945c6261ec7ec114bac1ca2226da9324c7d63db44c5a935bc5665d5bd4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_aconite",
+      "name": "Аконит",
+      "group": "materials",
+      "file": "icon_aconite.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d03e2bde74234146aa79ef370f8c8b8bd0f7e4c9a6779a6569e8fa5d7dc78287",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_garlic",
+      "name": "Чеснок",
+      "group": "materials",
+      "file": "icon_garlic.png",
+      "imageWidth": 125,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        117,
+        120
+      ],
+      "pivot": [
+        58.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.117,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3be17f47150454c868e0fea709d7ddf5066ab8ac7f4ef4e18f30c6ee15b079e0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_belladonna",
+      "name": "Белладонна",
+      "group": "materials",
+      "file": "icon_belladonna.png",
+      "imageWidth": 128,
+      "imageHeight": 102,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        94
+      ],
+      "pivot": [
+        60.0,
+        94
+      ],
+      "composerHeight": 9,
+      "worldWidth": 0.115,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "326146c510b611921bfb8e569afa246bb3d0133a8abbe668c5b112b67701ad52",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_hemlock",
+      "name": "Болиголов",
+      "group": "materials",
+      "file": "icon_hemlock.png",
+      "imageWidth": 128,
+      "imageHeight": 126,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        118
+      ],
+      "pivot": [
+        60.0,
+        118
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.122,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0c3faf0cae8c0253aa0a1a9a5ee6886bcba5b6f4164688a1bcf940bb556c282a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_mandrake",
+      "name": "Мандрагора",
+      "group": "materials",
+      "file": "icon_mandrake.png",
+      "imageWidth": 99,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        91,
+        120
+      ],
+      "pivot": [
+        45.5,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.091,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "919884023400bb9d5cc52a36c160fb6ca9c1c96b0de4fef7e2000ed24c374f73",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_poppy",
+      "name": "Мак",
+      "group": "materials",
+      "file": "icon_poppy.png",
+      "imageWidth": 128,
+      "imageHeight": 122,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        114
+      ],
+      "pivot": [
+        60.0,
+        114
+      ],
+      "composerHeight": 11,
+      "worldWidth": 0.116,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a777ff900ec6be560cd3acb5f53c857105266165971d61840f5c0795c5ffc240",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_nettle",
+      "name": "Крапива",
+      "group": "materials",
+      "file": "icon_nettle.png",
+      "imageWidth": 128,
+      "imageHeight": 105,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        97
+      ],
+      "pivot": [
+        60.0,
+        97
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.124,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e3510ffc5cf36eb21a9b073d99ce1deb3130ce79a9680c22895e1ed07187e558",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_hemp",
+      "name": "Конопля",
+      "group": "materials",
+      "file": "icon_hemp.png",
+      "imageWidth": 128,
+      "imageHeight": 93,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        85
+      ],
+      "pivot": [
+        60.0,
+        85
+      ],
+      "composerHeight": 8,
+      "worldWidth": 0.113,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "dfedb17ab58893bd5723ffcc9a36d0d7d74981a7bcfa8608fe5750fc172ed6d7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_valerian",
+      "name": "Валериана",
+      "group": "materials",
+      "file": "icon_valerian.png",
+      "imageWidth": 128,
+      "imageHeight": 109,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        101
+      ],
+      "pivot": [
+        60.0,
+        101
+      ],
+      "composerHeight": 10,
+      "worldWidth": 0.119,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a3f1993b7508d145226536edbfdfd97a51468e5c7f529ec576edaccf9dfcdf03",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "icon_fly_agaric",
+      "name": "Мухомор",
+      "group": "materials",
+      "file": "icon_fly_agaric.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "pivot": [
+        60.0,
+        120
+      ],
+      "composerHeight": 12,
+      "worldWidth": 0.12,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "87c6e1721f002a3346f9044311a21d4222ea6747d93b1f68a14abf801e5cb19e",
+      "touchesCanvasEdge": false
     }
   ]
 }

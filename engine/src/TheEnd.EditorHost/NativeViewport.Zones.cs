@@ -36,10 +36,10 @@ public sealed partial class NativeViewport
     public void FocusPoint(double x, double z, double size)
     {
         if (drawList is null || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2) return;
-        var fit = Math.Min(rect.Right / drawList.Width, rect.Bottom / drawList.Depth) * .94;
+        var fit = Fit(rect.Right, rect.Bottom);
         zoom = Math.Clamp(Math.Min(rect.Right, rect.Bottom) * .6 / (fit * Math.Max(2, size)), .1, 4096);
         var scale = fit * zoom;
-        pan = new((float)(rect.Right * .5 - (rect.Right - drawList.Width * scale) * .5 - x * scale), (float)(rect.Bottom * .5 - (rect.Bottom - drawList.Depth * scale) * .5 - z * scale));
+        var (baseX, baseY) = Origin(rect.Right, rect.Bottom, scale); pan = new((float)(rect.Right * .5 - baseX - x * scale), (float)(rect.Bottom * .5 - baseY - z * scale));
         renderDirty = true;
     }
 

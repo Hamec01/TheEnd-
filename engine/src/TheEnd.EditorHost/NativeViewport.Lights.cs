@@ -22,23 +22,31 @@ public sealed partial class NativeViewport
     private static double HourOf(GameWorldState world) => world.WorldClockTicks is { } clock ? clock / (double)GameWorld.TicksPerHour % 24 : world.WorldHour ?? 12;
 
     /// <summary>Done before anything is drawn on the screen: a second picture cannot be painted in the middle of the first.</summary>
-    private void PrepareLight(GameWorldState world, ProjectDocument project, Matrix camera, int width, int height, double left, double top, double right, double bottom)
+    private void PrepareLight(GameWorldState world, ProjectDocument project, Matrix camera, int width, int height, double left, double top, double right, double bottom, RoomDefinition? room = null)
     {
-        var hour = HourOf(world); var (r, g, b) = DayLight.At(hour, world.Rain ?? 0); litNow.Clear(); flames.Clear(); lightReady = false;
+        // A room has its own light at any hour: a dusk of candles, a cave almost none.
+        var hour = room is null ? HourOf(world) : 21; var rain = room is null ? world.Rain ?? 0 : 0;
+        var (r, g, b) = room is null ? DayLight.At(hour, rain) : room.Kind switch { "cave" => (.26, .28, .38), "forge" => (.60, .50, .43), _ => (.74, .64, .55) }; litNow.Clear(); flames.Clear(); lightReady = false;
         if (r > .995 && g > .995 && b > .995) return;
-        if (NightLights.Dusk(hour, world.Rain ?? 0) > 0)
+        if (room is not null || NightLights.Dusk(hour, rain) > 0)
         {
             if (!ReferenceEquals(lightsOf, project)) { lights = new(project); lightsOf = project; }
             var time = (DateTime.UtcNow - playStarted).TotalSeconds;
             foreach (var light in lights!.In(left, top, right, bottom))
             {
-                var strength = NightLights.Strength(light.Kind, light.Seed, hour, world.Rain ?? 0); if (strength <= .01) continue;
+                var strength = NightLights.Strength(light.Kind, light.Seed, hour, rain); if (room is not null) strength = 1; if (strength <= .01) continue;
                 var phase = light.Seed % 628 / 100.0;
                 if (light.Kind == LightKind.Fire) strength *= .86 + .09 * Math.Sin(time * 9 + phase) + .05 * Math.Sin(time * 23 + phase * 3);
                 else if (light.Kind == LightKind.Lamp) strength *= .97 + .03 * Math.Sin(time * 5 + phase);
                 if (light.Flame > 0) flames[light.PlacementId] = light;
                 var (dx, dz) = MovedBy(light.PlacementId); litNow.Add((light, light.X + dx, light.Z + dz, (float)strength));
             }
+            // Light falls out of an open door.
+            var evening = room is null ? NightLights.Dusk(hour, rain) : 0;
+            if (evening > 0)
+                foreach (var door in PlayDoors(project).Values)
+                    if (door.Open && door.Right > left && door.Left < right && door.Bottom > top && door.Top < bottom)
+                        litNow.Add((new(door.PlacementId, door.Foot.X, door.Top + door.Height * .6, 0, 2.4, LightKind.Window, 1, NightLights.ColorOf(LightKind.Window)), door.Foot.X, door.Top + door.Height * .6, (float)evening));
         }
         int w = Math.Max(1, width / 2), h = Math.Max(1, height / 2);
         if (lightMap is null || lightMap.Width != w || lightMap.Height != h) { lightMap?.Dispose(); lightMap = new(device, w, h); }

@@ -76,6 +76,7 @@ public static class Program
         server.MapGet("/api/host/play-session", () => new { sessionId = session.PlaySessionId });
         server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapPost("/api/host/panel-hide", (string id) => { window.Dispatcher.Invoke(() => window.HidePanel(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });
+        server.MapGet("/api/host/panel-picture", (string id) => window.Dispatcher.Invoke(() => window.PanelPicture(id)) is { Length: > 0 } png ? Microsoft.AspNetCore.Http.Results.File(png, "image/png") : Microsoft.AspNetCore.Http.Results.NotFound());
         server.MapGet("/api/host/selection", () => window.Dispatcher.Invoke(() => window.SelectionState));
         // For checks: the selection a frame drag would make, without the mouse. Only IDs of objects in the open project.
         server.MapPost("/api/host/select", (string ids) => window.Dispatcher.Invoke(() => window.SelectForChecks(ids.Split(',', StringSplitOptions.RemoveEmptyEntries))) ? Microsoft.AspNetCore.Http.Results.Ok() : Microsoft.AspNetCore.Http.Results.NotFound());

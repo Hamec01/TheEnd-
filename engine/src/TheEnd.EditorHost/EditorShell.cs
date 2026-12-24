@@ -67,7 +67,7 @@ public sealed class EditorShell : Window
         InspectorPanel.LawLookup = LawEntry;
 
         var scene = new ScenePanel(session); Scene = scene;
-        scene.FocusRequested += id => Viewport.FocusObject(id);
+        scene.FocusRequested += id => { session.OpenPlaceOf(id); Viewport.FocusObject(id); };
         playPanel = new PlayPanel(session, Viewport);
         Register("library", "Библиотека", new LibraryPanel(session));
         Register("brush", "Кисть", new BrushPanel(session));
@@ -97,8 +97,9 @@ public sealed class EditorShell : Window
         var root = new DockPanel();
         var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
         var tools = BuildToolbar(); DockPanel.SetDock(tools, Dock.Top); root.Children.Add(tools);
+        var trail = new Border { Child = DoorForms.Trail(session) }; DockPanel.SetDock(trail, Dock.Top); root.Children.Add(trail);
         var bar = new StatusBar(); bar.Items.Add(status); DockPanel.SetDock(bar, Dock.Bottom); root.Children.Add(bar);
-        chrome = [menu, tools, bar]; root.ClipToBounds = true;
+        chrome = [menu, tools, trail, bar]; root.ClipToBounds = true;
         root.Children.Add(dock);
         Content = root;
         if (!LoadLayout()) DefaultLayout();
@@ -110,11 +111,15 @@ public sealed class EditorShell : Window
         session.ProjectChanged += () => Viewport.SetSpawnSources(session.Project?.SpawnSources ?? []);
         session.SpawnSourceSelectionChanged += () => Viewport.SelectSpawnSource(session.SelectedSpawnSourceId);
         session.FocusRequested += FocusTarget;
+        session.PlaceChanged += () => Viewport.SetPlace(session.Project, session.Room);
+        session.DoorMarkRequested += id => { session.SetBrush(null); Viewport.MarkDoor(id); };
+        Viewport.DoorMarked += (id, from, to) => session.DoorDrawn(id, from.X, from.Y, to.X, to.Y);
+        Viewport.DoorOpened += id => session.OpenPlace(id);
         Viewport.Selection = session.Selection;
         Viewport.GroupOf = session.GroupOf;
         Viewport.GroupsOf = session.GroupsOf;
         session.RevealInLibrary += _ => Show("library", activate: false);
-        session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush?.Any(item => item.DefinitionId is null && item.Kind != "spawn") == true) Show("brush", activate: false); }; // Placing a character keeps its form in view.
+        session.BrushChanged += brush => { Viewport.SetBrush(brush, session.BrushSettings); if (brush?.Any(item => item.DefinitionId is null && item.Kind != "spawn") == true) { Show("brush", activate: false); brushRaised = true; } else if (brush is null && brushRaised) { brushRaised = false; Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => { if (session.Brush is null && Anchorable("inspector").Parent is not null) { Show("inspector"); Viewport.FocusMap(); } }); } }; // The brush put away, the properties come back to the front. Placing a character keeps its form in view.
         WireViewport();
         KeyDown += WindowKeyDown;
         external.Tick += (_, _) => WatchExternalEdits(); external.Start();
@@ -212,6 +217,15 @@ public sealed class EditorShell : Window
     }
     /// <summary>Hides a panel, as its × does; the Windows menu brings it back.</summary>
     public void HidePanel(string id) { if (anchorables.TryGetValue(id, out var anchorable) && !anchorable.IsHidden) anchorable.Hide(); }
+    /// <summary>What a panel looks like now, for checks: the window need not be on the screen.</summary>
+    public byte[] PanelPicture(string id)
+    {
+        if (Anchorable(id).Content is not FrameworkElement { ActualWidth: >= 1, ActualHeight: >= 1 } panel) return [];
+        var picture = new System.Windows.Media.Imaging.RenderTargetBitmap((int)panel.ActualWidth, (int)panel.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32); picture.Render(panel);
+        var png = new System.Windows.Media.Imaging.PngBitmapEncoder(); png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(picture)); using var bytes = new MemoryStream(); png.Save(bytes); return bytes.ToArray();
+    }
+    /// <summary>The brush panel came up by itself with a brush, so it goes back by itself too.</summary>
+    private bool brushRaised;
     /// <summary>Shows a panel: restores it if hidden, docks it on the right if it was never placed.</summary>
     public void Show(string id, bool activate = true)
     {
@@ -241,7 +255,7 @@ public sealed class EditorShell : Window
             }
         }
         if (anchorable.IsHidden) anchorable.Show();
-        if (activate) anchorable.IsActive = true; else anchorable.IsSelected = true;
+        anchorable.IsSelected = true; if (activate) anchorable.IsActive = true;
     }
 
     // ---------- Menu and toolbar ----------
@@ -424,7 +438,7 @@ public sealed class EditorShell : Window
         var placement = type == "inspect" ? p.Placements.FirstOrDefault(x => x.Id == id)
             : p.Placements.FirstOrDefault(x => (x.Overrides?.Links?.DefinitionId ?? p.Prefabs.FirstOrDefault(f => f.Id == x.PrefabId)?.Components.Links?.DefinitionId) == id);
         if (placement is null) { status.Text = type is "collect" or "deliver" or "useItem" ? "Это предмет — его нет на карте как объекта." : "Цель не поставлена на карту."; return; }
-        session.Select(placement.Id); Viewport.FocusObject(placement.Id);
+        session.OpenPlaceOf(placement.Id); session.Select(placement.Id); Viewport.FocusObject(placement.Id);
     }
     private void Run(string command)
     {
@@ -643,6 +657,7 @@ public sealed class EditorShell : Window
         if (session.Project is not { } p) return;
         try { var view = SceneStructure.View(p); Viewport.SetClearings(TheEnd.Runtime.Library.CoverField.Clearings(p)); Viewport.SetDrawList(SceneStructure.Apply(TheEnd.Runtime.Library.WorldLawCommand.LayGround(session.Repository.BuildPresentation(p.Id, 0), p, session.Library), view), session.Repository.DirectoryFor(p.Id), view.Hidden); Title = $"THE END · {p.Name} · r{p.Revision}"; }
         catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Карта не построена: " + e.Message; }
+        Viewport.SetPlace(p, session.Room);
         if (contentWeb?.CoreWebView2 is { } web) web.PostWebMessageAsJson(ContractJson.Write(new { type = "project.changed", projectId = p.Id, revision = p.Revision }));
     }
     private DateTime projectWrite;
