@@ -73,7 +73,27 @@ static class InventoryWorldChecks
         check(gone.State().GroundPouches.Count == 0 && gone.Bag.Count == 3 && waiting.State().GroundPouches.Count == 1 && Again(light, field).State().GroundPouches.Single().Id == "found", "pouch: the author's one waits for ever, an emptied one does not fill again, an older save gets a new one");
         var hunt = project with { Placements = [.. project.Placements, new() { Id = "foe-1", AssetId = "a", SpaceId = "world-main", X = 11.2, Z = 30, Width = 1, Height = 1, Rotation = 0, Kind = "npc", Overrides = new() { Links = new() { DefinitionId = "foe" } } }] };
         var hunter = new GameWorld(hunt); hunter.Input(new() { Type = "attack", TargetId = "foe-1" }); Steps(hunter, 2);
-        check(hunter.Bag.Count == 0 && hunter.State().GroundPouches.Single().Stacks.Select(s => (s.ItemId, s.Quantity)).SequenceEqual([("kilo", 2L), ("letter", 1L)]), "pouch: what falls from an enemy lies in a pouch where it fell");
+        check(hunter.Bag.Count == 0 && hunter.State().GroundPouches.Single().Stacks.Select(s => (s.ItemId, s.Quantity)).SequenceEqual([("kilo", 2L), ("letter", 1L)]), "pouch: what an enemy had is on its body");
+        // On the body: it waits longer than a pouch, goes over to the body left at a respawn and through a save, and is taken from there.
+        var again = hunt with { Characters = [.. hunt.Characters.Select(c => c.Id == "foe" ? c with { RespawnSeconds = 3 } : c)] };
+        var search = new GameWorld(again); search.Input(new() { Type = "attack", TargetId = "foe-1" }); Steps(search, 2); var first = search.State().GroundPouches.Single();
+        Steps(search, 4); var lain = search.State(); var second = lain.GroundPouches.Single(); search = Again(search, again);
+        check(first.BodyId == "foe-1" && second.Id == first.Id && second.BodyId!.StartsWith("foe-1-corpse-", StringComparison.Ordinal) && lain.Actors.Single(a => a.Id == second.BodyId).Action == "dead" && lain.Actors.Single(a => a.Id == "foe-1").Action != "dead" && search.State().GroundPouches.Single().BodyId == second.BodyId,
+            "loot: it stays on the body, also when its owner comes back to life elsewhere, and is in the save");
+        Steps(search, 301); check(search.State().GroundPouches.Count == 1, "loot: on a body it does not vanish with time");
+        search.Input(new() { Type = "takeAll", TargetId = second.Id }); Steps(search, 4);
+        check(search.State().GroundPouches.Count == 0 && search.Bag.Contains("kilo") && search.Bag.Contains("letter") && search.State().Actors.Any(a => a.Id == second.BodyId), "loot: all is taken from the body, the body itself stays");
+        var lone = new GameWorld(hunt); var begun = lone.State(); var orphan = GameWorld.Restore(hunt, begun with { GroundPouches = [first with { BodyId = "nobody" }] }, 0); Steps(orphan, 1);
+        check(orphan.State().GroundPouches.Single().BodyId is null, "loot: when the body is gone its things lie on the ground");
+        // Rot: by the hero slowly, unseen faster; bones, then nothing but a pouch.
+        var still = hunt with { Characters = [.. hunt.Characters.Select(c => c.Id == "foe" ? c with { RespawnSeconds = 0, MortalityPolicy = "permanent_death" } : c)] };
+        GameWorldState Rotting(double decay, bool away) { var had = hunter.State(); had = had with { Actors = [away ? had.Actors[0] with { X = 80, Z = 80 } : had.Actors[0], had.Actors[1] with { Decay = decay }] }; var w = GameWorld.Restore(still, had, 0); Steps(w, 60); return w.State(); }
+        double By(bool away) => Rotting(.2, away).Actors[1].Decay!.Value - .2; var hour = 1 / GameWorld.DecayHours; // Sixty seconds are two hours of the game.
+        check(Math.Abs(By(false) - 2 * hour) < hour * .05 && Math.Abs(By(true) - 2 * hour * GameWorld.UnseenDecay) < hour * .2, "decay: two days of the game from a body to bones by the hero, four times faster out of sight");
+        var bony = Rotting(.99, false); var over = Rotting(1.99, false);
+        check(bony.Actors[1].Decay > 1 && bony.GroundPouches.Single().BodyId == "foe-1" && over.Actors[1].Decay == 2 && over.GroundPouches.Single() is { BodyId: null, Stacks.Count: 2 }, "decay: the bones keep what was on the body, and leave a pouch when they are gone");
+        var left = lain with { Actors = [.. lain.Actors.Select(a => a.Id == second.BodyId ? a with { Decay = 1.99 } : a)] }; var cleared = GameWorld.Restore(again, left, 0); Steps(cleared, 60);
+        check(!cleared.State().Actors.Any(a => a.Id == second.BodyId) && cleared.State().GroundPouches.Single().BodyId is null, "decay: a body left at a respawn goes out of the world, its things stay");
 
         // No recipe, no game.
         bool Refused(ProjectDocument p, string id) => GameplayRules.Diagnose(p).Errors.Any(e => e.Path == $"items[{id}].composition");
@@ -86,7 +106,7 @@ static class InventoryWorldChecks
         check(materials.Count >= 39 && ItemCatalogue.Recipes.Count >= 17 && materials.Values.All(m => m is { Kind: "material", MassGrams: > 0, Description.Length: > 0, PictureId: not null }) && ItemCatalogue.Recipes.Values.All(r => r.Parts.Count > 0 && r.Parts.All(p => materials.ContainsKey(p.MaterialId))) && ItemCatalogue.Recipes.Keys.All(id => Weight(id) is > 300 and < 20000),
             $"page: {materials.Count} materials and {ItemCatalogue.Recipes.Count} recipes are read, every part is a known material");
         var library = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index().Entries.Select(e => e.Id).ToHashSet();
-        var lost = ItemCatalogue.Pictures.Where(p => p.Folder is not ("skill-fx-v1" or "skill-icons-v1" or "chibi-wolves-v1")).Where(p => p.Folder == "interiors-v1" ? !library.Contains("interiors_v1_" + p.Name) : !p.World && !library.Contains(ItemCatalogue.PicturePrefix + p.Name) || p.World && p.Folder is not ("matter-fire-v1" or "nature-brush-v2" or "inventory-v1") && !library.Contains(ItemCatalogue.PicturePrefix + p.Name)).Select(p => p.Name).ToList();
+        var lost = ItemCatalogue.Pictures.Where(p => p.Folder is not ("skill-fx-v1" or "skill-icons-v1" or "chibi-wolves-v1" or "remains-v1")).Where(p => p.Folder == "interiors-v1" ? !library.Contains("interiors_v1_" + p.Name) : !p.World && !library.Contains(ItemCatalogue.PicturePrefix + p.Name) || p.World && p.Folder is not ("matter-fire-v1" or "nature-brush-v2" or "inventory-v1") && !library.Contains(ItemCatalogue.PicturePrefix + p.Name)).Select(p => p.Name).ToList();
         check(ItemCatalogue.Pictures.Count >= 100 && lost.Count == 0, $"page: all {ItemCatalogue.Pictures.Count} ticked pictures are in the library {string.Join(", ", lost)}");
         var materik = project with { Items = [Thing("w_sword", "weapon"), Thing("own", "weapon")] }; var completed = ItemCatalogue.Complete(materik); var after = materik with { Items = [.. completed, materik.Items[1]] };
         check(completed.Count == materials.Count + 1 && completed[^1].Composition!.Parts.Count > 0 && ItemCatalogue.Complete(after).Count == 0 && ItemCatalogue.MissingMaterials(after).Count == 0, "page: a world made before recipes gets them with their materials, once; the author's own things are not touched");

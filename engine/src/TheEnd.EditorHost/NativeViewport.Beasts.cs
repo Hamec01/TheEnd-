@@ -77,6 +77,7 @@ public sealed partial class NativeViewport
         frame = sheet.Loops ? frame % sheet.Frames : Math.Clamp(frame, 0, sheet.Frames - 1);
         var pose = feel.PoseOf(actor, feelNow); var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .3f);
+        tint = Rotten(tint, actor);
         batch!.Draw(sheet.Texture, position, new XRectangle(frame * sheet.Width, 0, sheet.Width, sheet.Height), Hurt(tint, pose), actor.Action == "dead" ? 0 : (float)pose.Lean * .5f,
             gait.Left ? new XPoint(sheet.Width - sheet.Pivot.X, sheet.Pivot.Y) : sheet.Pivot, sheet.Metres, gait.Left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         return true;

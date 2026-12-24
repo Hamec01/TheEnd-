@@ -45,6 +45,8 @@ public sealed partial class GameWorld
         public bool Thrown;
         /// <summary>A beast: what it is at (asleep, howling, snarling) and for how long yet; it has seen its enemy; another has called it.</summary>
         public string? Mood; public double MoodFor; public bool Met, Roused, Calls;
+        /// <summary>How far a dead body has rotted (GameWorld.Decay).</summary>
+        public double Decay;
         /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
         public bool GuardQueued; public double GuardX, GuardZ;
         public HashSet<string> HitIds = []; public string Order = "none"; public double OrderX, OrderZ; public string? OrderTargetId;
@@ -351,6 +353,7 @@ public sealed partial class GameWorld
         UpdateBodies(TickSeconds);
         UpdateWeather();
         UpdateArena(TickSeconds);
+        UpdateDecay();
         UpdatePouches();
         UpdateZones(TickSeconds);
         UpdateP2Systems();
@@ -639,14 +642,11 @@ public sealed partial class GameWorld
         if (actor.Id == PlayerId) { PlayerDefeated(); return; }
         var character = characters[actor.CharacterId];
         Event("death", $"{character.Name} повержен.", actor.X, actor.Z);
+        LeaveOnBody(actor, character);
         if (actor.LastAttackerId == PlayerId)
         {
-            Gold += character.RewardGold;
-            if (character.RewardGold > 0) Event("item", $"+{character.RewardGold} золота.");
-            foreach (var loot in character.LootItemIds.Where(items.ContainsKey).GroupBy(id => id))
-            {
-                var fallen = Make(items[loot.Key], loot.Count()); Lay(fallen, actor.X, actor.Z); Event("item", $"Выпало: {Told(fallen)}.", actor.X, actor.Z);
-            }
+            var gold = IsBeast(actor) ? 0 : character.RewardGold; Gold += gold; // Only people carry gold.
+            if (gold > 0) Event("item", $"+{gold} золота.");
             QuestEvent("defeat", character.Id);
             QuestEvent("kill", character.Id);
         }
@@ -658,14 +658,16 @@ public sealed partial class GameWorld
     public const double CorpseLying = 60;
     private void LeaveCorpse(Actor actor)
     {
-        AddActor(new Actor { Id = $"{actor.Id}-corpse-{++serial}", CharacterId = actor.CharacterId, PlacementId = actor.PlacementId, Team = actor.Team,
-            X = actor.X, Z = actor.Z, HomeX = actor.X, HomeZ = actor.Z, FacingX = actor.FacingX, FacingZ = actor.FacingZ, Hp = 0, MaxHp = actor.MaxHp, Action = "dead", ActionTime = CorpseLying });
-        var corpses = actors.Where(a => a.Id.Contains("-corpse-", StringComparison.Ordinal)).ToList();
+        if (actor.Decay >= Gone) return;
+        var left = $"{actor.Id}-corpse-{++serial}"; foreach (var pouch in pouches) if (pouch.BodyId == actor.Id) pouch.BodyId = left;
+        AddActor(new Actor { Id = left, CharacterId = actor.CharacterId, PlacementId = actor.PlacementId, Team = actor.Team,
+            X = actor.X, Z = actor.Z, HomeX = actor.X, HomeZ = actor.Z, FacingX = actor.FacingX, FacingZ = actor.FacingZ, Hp = 0, MaxHp = actor.MaxHp, Action = "dead", ActionTime = CorpseLying, Decay = actor.Decay });
+        var corpses = actors.Where(IsCorpse).ToList();
         foreach (var old in corpses.Take(Math.Max(0, corpses.Count - MaxCorpses))) RemoveActor(old);
     }
     private void Revive(Actor actor)
     {
-        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Mood = null; actor.Met = actor.Roused = false; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0; actor.Way = null;
+        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Mood = null; actor.Met = actor.Roused = false; actor.Decay = 0; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0; actor.Way = null;
         if (actor.Id == PlayerId) { Stamina = MaxStamina; winded = false; }
     }
     private void PlayerDefeated()
@@ -1009,7 +1011,7 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId, OrderStackIndex = a.OrderStack,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
         Melee = MeleeCounters
     };
@@ -1034,7 +1036,7 @@ public sealed partial class GameWorld
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
                 OrderTargetId = a.OrderTargetId, OrderStack = a.OrderStackIndex, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, Met = a.Mood == Snarls, HeroDamage = a.HeroDamage ?? 0
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, Met = a.Mood == Snarls, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
         }
         foreach (var a in state.Actors)

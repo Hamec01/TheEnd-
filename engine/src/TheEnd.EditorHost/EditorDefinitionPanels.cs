@@ -232,8 +232,11 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
     private void SaveIfNeeded() => SaveDraft();
     private void CreateWolf()
     {
-        if (Session.Project is not { } p) return; var value = ContentAuthoring.NewWolf(p, Beasts.All[0].MotionSet);
-        if (Session.Apply([.. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
+        if (Session.Project is not { } p) return;
+        // What is taken from it comes with it, when the project does not know these things yet.
+        var things = ItemCatalogue.Materials.Where(m => ContentAuthoring.WolfLoot.Contains(m.Id) && p.Items.All(i => i.Id != m.Id)).ToList();
+        var value = ContentAuthoring.NewWolf(p with { Items = [.. p.Items, .. things] }, Beasts.All[0].MotionSet);
+        if (Session.Apply([.. things.Select(t => EditorSession.Op("item.upsert") with { Item = t }), .. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
     }
     private void Create(string role)
     {
@@ -299,7 +302,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);
         var weapon = Choice(g, "Оружие", project.Items.Where(i => i.Kind == "weapon").Select(i => (i.Id, i.Name)), c.WeaponItemId, "Без оружия (обычная атака)");
         var skills = ManyField(g, c.Role == "player" ? "Умения и навыки (что на какой кнопке, решает игрок)" : "Умения", project.Skills.Select(x => (x.Id, x.Name)).ToList(), c.SkillIds, 64);
-        var loot = ManyField(g, "Добыча", project.Items.Select(i => (i.Id, i.Name)).ToList(), c.LootItemIds);
+        var loot = ManyField(g, "Добыча (лежит на теле)", project.Items.Select(i => (i.Id, i.Name)).ToList(), c.LootItemIds);
         var dialogue = Field(f, "Реплика без квеста", c.Dialogue, true);
 
         var socialBox = new GroupBox { Header = "Жизнь NPC, расписание, диалоги и смертность (P3)" };

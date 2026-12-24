@@ -1,0 +1,24 @@
+{
+  "id": "remains-v1",
+  "version": 1,
+  "note": "Bones left of the dead. Temporary: piles made of materials-v1/icon_bone.png, to be replaced by painted skeletons under the same names.",
+  "frameSize": [
+    320,
+    192
+  ],
+  "pivot": [
+    160,
+    152
+  ],
+  "pixelsPerMetre": 192,
+  "assets": [
+    {
+      "id": "bones_human",
+      "file": "bones_human.png"
+    },
+    {
+      "id": "bones_wolf",
+      "file": "bones_wolf.png"
+    }
+  ]
+}

@@ -52,7 +52,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); feel.Clear(); sprinting = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); sprinting = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); SearchedBody = null; playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -184,7 +184,7 @@ public sealed partial class NativeViewport
         for (var i = 0; i < trees.Count; i++) if (playGathered.Count == 0 || trees[i].Plant.Yield is not ("flowers" or "mushrooms") || !playGathered.Contains(trees[i].Id)) playDrawables.Add((trees[i].Z, ~i, false));
         for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((i == 0 && passage is { In: true } going && going.Behind(feelNow) ? double.MaxValue : DepthAmong(trees, world.Actors[i].X, world.Actors[i].Z), i, true)); // in the doorway the hero is before the house
         // Pouches come after the actors in the same numbering.
-        for (var i = 0; i < world.GroundPouches.Count; i++) if (Visible(world.GroundPouches[i].X, world.GroundPouches[i].Z, 1)) playDrawables.Add((DepthAmong(trees, world.GroundPouches[i].X, world.GroundPouches[i].Z), world.Actors.Count + i, true));
+        for (var i = 0; i < world.GroundPouches.Count; i++) if (Visible(world.GroundPouches[i].X, world.GroundPouches[i].Z, 1)) playDrawables.Add((DepthAmong(trees, world.GroundPouches[i].X, world.GroundPouches[i].Z + (world.GroundPouches[i].BodyId is null ? 0 : .05)), world.Actors.Count + i, true));
         ReadPouchUnderMouse(world, camera, width, height);
         var heroDepth = DepthAmong(trees, hero.X, hero.Z);
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
@@ -301,6 +301,8 @@ public sealed partial class NativeViewport
         var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
         var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
         var character = actor.CharacterId is { } known && ReferenceEquals(playCharactersOf, project) ? playCharacters.GetValueOrDefault(known) : project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
+        if (DrawRemains(actor, character, position)) return;
+        if (dead) tint = Rotten(tint, actor);
         if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = 1.05f;
         else if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
@@ -315,7 +317,7 @@ public sealed partial class NativeViewport
         {
             // Token until the character has Composer art: team colour, facing wedge.
             var color = actor.Team switch { "player" => new XColor(80, 160, 255), "hostile" => new XColor(220, 70, 70), "ally" => new XColor(90, 200, 120), _ => new XColor(220, 200, 120) };
-            if (dead) color = new XColor(90, 90, 90, 160);
+            if (dead) color = Rotten(new XColor(90, 90, 90, 160), actor);
             batch!.Draw(circle!, position, null, color, 0, new XPoint(CircleSize / 2f), new XPoint(.9f / CircleSize), SpriteEffects.None, 0);
             DrawLine(position, position + new XPoint((float)actor.FacingX, (float)actor.FacingZ) * .7f, Math.Max(px * 3, .08f), XColor.White);
             height = 1.2f;
@@ -636,6 +638,7 @@ public sealed partial class NativeViewport
             if (aimingSlot is not null) return true;
             var at = Clamp(ScreenToWorld(point, camera));
             if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
+            if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && BodyAt(world, at) is { } lying) { SearchedBody = lying.Id; Send(new() { Type = "interact", TargetId = lying.Id }); return true; }
             var picked = FigureAt(world, at, hostileOnly: true);
             chosenTargetId = picked?.Id;
             if (world.CombatMode)
@@ -647,7 +650,7 @@ public sealed partial class NativeViewport
         }
         if (msg == WM_RBUTTONDOWN)
         {
-            SetFocus(hwnd); mouse = point; aimingSlot = null;
+            SetFocus(hwnd); mouse = point; aimingSlot = null; SearchedBody = null;
             var target = Clamp(ScreenToWorld(point, camera));
             var hero = world.Actors[0];
             // The click area is the drawn figure: from above the head to just below the feet.
@@ -662,6 +665,7 @@ public sealed partial class NativeViewport
             }
             if (actor is not null) { Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
             // Before the placements: the loot lies where the enemy stood, and that place still answers for the enemy.
+            if (BodyAt(world, target) is { } body) { SearchedBody = body.Id; Send(new() { Type = "interact", TargetId = body.Id }); return true; }
             if (PouchAt(world, target) is { } pouch) { Send(new() { Type = "takeAll", TargetId = pouch.Id }); return true; }
             if (DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
             var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
@@ -696,6 +700,7 @@ public sealed partial class NativeViewport
             {
                 if (doorMenu is not null) doorMenu = null;
                 else if (aimingSlot is not null) aimingSlot = null;
+                else if (SearchedBody is not null) SearchedBody = null;
                 else if (world.Actors[0].Action == "windup" && LeapOf(world.Actors[0], attachment.Project) is not null) Send(new() { Type = "stop" });
                 else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
                 else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });

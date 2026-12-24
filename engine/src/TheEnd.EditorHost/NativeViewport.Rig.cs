@@ -132,6 +132,7 @@ public sealed partial class NativeViewport
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         if (actor.Action == "dead") tint = XColor.Lerp(tint, new XColor(120, 120, 120), .35f);
+        tint = Rotten(tint, actor);
         var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean;
         // A shield thrown forward: drawn back first, then out at full arm and back, the body a little after it.
         var recoil = (float)pose.Recoil; if (bash is not null) { var thrust = Thrust(actor, bash); recoil -= thrust * .62f; position += new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)) * thrust * .22f; }

@@ -58,6 +58,8 @@ static class BeastChecks
         var bitten = Leap(false, out var carried); var missed = Leap(true, out var flew);
         check(bitten.Actors[0].Hp < Full && missed.Actors[0].Hp == Full && flew > 1, $"wolves: the leap carries {flew:0.0} m and bites; one who steps aside is missed");
 
+        var stocked = Wood(0) with { Items = [.. ItemCatalogue.Materials] };
+        check(ContentAuthoring.NewWolf(stocked, "beast:wolf_grey").LootItemIds.SequenceEqual(ContentAuthoring.WolfLoot) && ContentAuthoring.NewWolf(Wood(0), "beast:wolf_grey").LootItemIds.Count == 0, "wolves: fat, a hide and fangs are on them when the world knows these things");
         // The pictures are there for every colour.
         var folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../assets", Beasts.Pack)); var known = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!);
         check(Beasts.All.All(b => new[] { "run", "sleep", "attack", "guard", "howl", "death" }.All(c => known.TryGetValue(Beasts.BeastOf(b.MotionSet) + "_" + c, out var file) && File.Exists(Path.Combine(folder, file)))) && Beasts.BeastOf("look:knight") is null, "wolves: every colour has all its movements");

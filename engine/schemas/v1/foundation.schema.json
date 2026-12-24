@@ -3081,6 +3081,11 @@
           "minimum": 0,
           "maximum": 60
         },
+        "decay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
         "heroDamage": {
           "type": "number",
           "minimum": 0,
@@ -8282,6 +8287,12 @@
         },
         "placed": {
           "type": "boolean"
+        },
+        "bodyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[a-zA-Z0-9_-]+$"
         }
       }
     },
