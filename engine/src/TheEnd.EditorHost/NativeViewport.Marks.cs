@@ -61,12 +61,12 @@ public sealed partial class NativeViewport
     }
     private static XColor Times(XColor a, XColor b) => new((byte)(a.R * b.R / 255), (byte)(a.G * b.G / 255), (byte)(a.B * b.B / 255), (byte)255);
 
-    /// <summary>Arrows standing in the chest, or in the shield where it hangs; they are over the figure, so it is seen what has hit it.</summary>
-    private void DrawArrowsIn(PlayAttachment attachment, ChibiRig loaded, string actorId, in RigQuad quad, bool shield, bool left, XPoint feet, float lean, XColor tint)
+    /// <summary>Arrows standing in the chest, in the head, or in the shield where it hangs; they are over the figure, so it is seen what has hit it.</summary>
+    private void DrawArrowsIn(PlayAttachment attachment, ChibiRig loaded, string actorId, in RigQuad quad, bool shield, bool head, bool left, XPoint feet, float lean, XColor tint)
     {
         foreach (var arrow in feel.Body.Arrows(actorId, feelNow))
         {
-            if (arrow.InShield != shield) continue;
+            if (arrow.InShield != shield || arrow.InHead != head) continue;
             var (x, y) = ChibiRig.WayOn(quad, arrow.DirX, arrow.DirY, left);
             DrawStuck(attachment, loaded, OnQuad(quad, arrow.U, arrow.V, left, feet, lean), Turn(new XPoint((float)x, (float)y), lean), tint, (float)arrow.Shown);
         }

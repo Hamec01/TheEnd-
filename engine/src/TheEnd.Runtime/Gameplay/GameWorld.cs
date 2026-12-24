@@ -488,7 +488,7 @@ public sealed partial class GameWorld
     /// <summary>Strikes with fists: a person (a chibi has hands, a beast has teeth) with no weapon.</summary>
     private bool BareHands(Actor actor) => (actor.Id == PlayerId ? EquippedWeaponId : characters[actor.CharacterId].WeaponItemId) is null
         && TheEnd.Runtime.Library.ChibiRig.LookOf(characters[actor.CharacterId].MotionSet) is not null;
-    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false, bool shot = false)
+    private void Damage(Actor attacker, Actor target, double amount, string? skillName, double? atX = null, double? atZ = null, bool heavy = false, bool shot = false, bool head = false)
     {
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)) * (target.Id == PlayerId ? 1 - HeroRules.Weight(BodyWeight).Absorb : 1));
@@ -502,7 +502,7 @@ public sealed partial class GameWorld
             return;
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
-        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, Blunt = skillName is null && !shot && BareHands(attacker) ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}{(head ? ", в голову" : "")}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, Headshot = head ? true : null, Blunt = skillName is null && !shot && BareHands(attacker) ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
         if (attacker.Id == PlayerId) LearnFrom(target, harmBefore);
         if (target.Hp <= 0) Die(target);
     }

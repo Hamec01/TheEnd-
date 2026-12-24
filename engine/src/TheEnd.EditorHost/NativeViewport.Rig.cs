@@ -155,7 +155,7 @@ public sealed partial class NativeViewport
         if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded, blow, actor, position, tint, hands, lean);
         // Over the hands and what they hold: a hero must see how many arrows stand in whom.
         if (marked) foreach (var quad in quads)
-            if (IsChest(quad) || quad.Module == inOff?.Id && inOff!.Category == "shield") DrawArrowsIn(attachment, loaded, actor.Id, quad, !IsChest(quad), left, position, lean, tint);
+            if (IsChest(quad) || quad.Module == "head" || quad.Module == inOff?.Id && inOff!.Category == "shield") DrawArrowsIn(attachment, loaded, actor.Id, quad, !IsChest(quad) && quad.Module != "head", quad.Module == "head", left, position, lean, tint);
         if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
         if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, (float)pose.Recoil, hands));
         return true;

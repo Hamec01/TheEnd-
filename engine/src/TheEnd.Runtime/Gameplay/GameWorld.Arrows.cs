@@ -1,4 +1,5 @@
 using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Foundation;
 using TheEnd.Runtime.Library;
 
 namespace TheEnd.Runtime.Gameplay;
@@ -17,6 +18,26 @@ public sealed partial class GameWorld
     public const double StuckSeconds = 6;
     /// <summary>An archer whose enemy is this near steps back after a shot, for this long: a chance to catch it, not an endless chase.</summary>
     public const double TooClose = 4, BackOffSeconds = .7;
+
+    /// <summary>How often an arrow that hits a body hits the head, percent: loosed at once, and from a fully drawn bow. How much more it harms there.</summary>
+    public const int HeadPercent = 10, HeadFullPercent = 20;
+    public const double HeadHarm = 1.75;
+    /// <summary>What a helmet leaves of the added harm.</summary>
+    public const double HelmetLeaves = .25;
+    /// <summary>Ready-made looks drawn with an iron helmet on: who is seen in one has it (Composer's chibi pack; a check compares them).</summary>
+    public static readonly IReadOnlySet<string> HelmetLooks = new HashSet<string>(StringComparer.Ordinal) { "knight", "viking", "paladin" };
+
+    /// <summary>Whether the arrow goes into the head: the same in every replay, and the same for the hero and for everybody else.</summary>
+    public static bool InHead(string arrowId, string targetId, bool fullyDrawn) => Chance(StableHash(arrowId), StableHash(targetId), 11) < (fullyDrawn ? HeadFullPercent : HeadPercent);
+    /// <summary>A helmet is head armour that protects: a circlet or a hat without armour does not count.</summary>
+    private bool Helmeted(Actor actor)
+    {
+        bool Protects(ItemDefinition item) => item.Kind == "armor" && item.Slot == EquipmentSlots.Head && item.Armor is > 0;
+        if (actor.Id == PlayerId && EquippedHeadId is { } worn && items.TryGetValue(worn, out var own)) return Protects(own);
+        var character = characters[actor.CharacterId]; var look = Variations.LookOf(project, character);
+        return TheEnd.Runtime.Library.ChibiRig.LookOf(look?.MotionSet ?? character.MotionSet) is { } known && HelmetLooks.Contains(known)
+            || look is not null && look.Modules.Values.Any(m => items.Values.Any(i => i.VisualModuleId == m && Protects(i)));
+    }
 
     private static bool IsShot(AttackDefinition? attack) => attack?.Type == Shot;
     private bool Shoots(Actor actor) => IsShot(AttacksOf(actor)[0]);
@@ -80,7 +101,8 @@ public sealed partial class GameWorld
         if (guard == "block" && !HasShield(target)) guard = null;
         if (guard is null)
         {
-            Damage(owner, target, arrow.Damage, null, arrow.X, arrow.Z, arrow.Heavy, true); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
+            var head = InHead(arrow.Id, target.Id, arrow.Heavy); var harm = head ? 1 + (HeadHarm - 1) * (Helmeted(target) ? HelmetLeaves : 1) : 1;
+            Damage(owner, target, arrow.Damage * harm, null, arrow.X, arrow.Z, arrow.Heavy, true, head); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
             return;
         }
         if (guard == "parry") target.Parried = true; else Shove(target, arrow.DirX, arrow.DirZ, arrow.Push * .5);

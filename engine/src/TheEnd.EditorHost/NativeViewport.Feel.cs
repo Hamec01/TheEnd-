@@ -114,6 +114,20 @@ public sealed partial class NativeViewport
         }
     }
 
+    /// <summary>Words over the fighters: they rise and fade. Drawn on the screen, so the letters stay sharp at any distance.</summary>
+    private void DrawCalls(Microsoft.Xna.Framework.Matrix camera, GameWorldState world)
+    {
+        if (!feel.Calls(feelNow).Any()) return;
+        batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
+        foreach (var call in feel.Calls(feelNow))
+        {
+            var over = world.Actors.Find(a => a.Id == call.TargetId);
+            var at = XPoint.Transform(new XPoint((float)(over?.X ?? call.X), (float)((over?.Z ?? call.Z) - 2.5 - call.Age * .45)), camera); var shown = (byte)(255 * Math.Clamp((CombatFeel.CallSeconds - call.Age) / .4, 0, 1));
+            Words("В голову!", 20, at, call.OnHero ? new XColor((byte)255, (byte)105, (byte)90, shown) : new XColor((byte)255, (byte)214, (byte)92, shown));
+        }
+        batch.End();
+    }
+
     /// <summary>A colour seen through by this much: only its opacity goes down, it does not darken.</summary>
     private static XColor Faint(XColor colour, float shown) => new(colour.R, colour.G, colour.B, (byte)Math.Clamp(shown * 255, 0, 255));
     /// <summary>The flush of a fresh wound.</summary>

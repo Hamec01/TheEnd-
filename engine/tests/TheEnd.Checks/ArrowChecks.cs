@@ -45,6 +45,27 @@ static class ArrowChecks
         var click = Ready(); click.Input(new() { Type = "attack", TargetId = "d1" }); var leaves = Until(click, Flying); var early = Who(click, "d1").Hp; var lands = Until(click, s => s.Log.Any(e => e.Kind == "hit"));
         check(Math.Abs((leaves - 1) * GameWorld.PartSeconds - .3) < .02 && early == 1000 && lands * GameWorld.PartSeconds is > .25 and < .4 && Same(Who(click, "d1").Hp, 1000 - 10 * might) && Who(click, "player").X == 10,
             $"bow: a click draws, looses in {(leaves - 1) * GameWorld.PartSeconds * 1000:0} ms and the arrow hits when it gets there, {lands * GameWorld.PartSeconds * 1000:0} ms later, from where the hero stands");
+        // The head: seldom, oftener from a fully drawn bow, by the same rule for everybody; a helmet takes most of what it adds.
+        double Often(bool full) => Enumerable.Range(1, 4000).Count(i => GameWorld.InHead("fx-" + i, "d" + i % 7, full)) / 40.0; double quick = Often(false), drawnFull = Often(true);
+        check(Math.Abs(quick - GameWorld.HeadPercent) < 2 && Math.Abs(drawnFull - GameWorld.HeadFullPercent) < 2.5, $"head: of a hundred arrows that hit, {quick:0.0} go into the head, {drawnFull:0.0} from a fully drawn bow");
+        (GameEvent Hit, GameWorldState After) IntoHead(ProjectDocument range, string target, Func<GameWorldState, GameWorldState>? dress = null)
+        {
+            var w = new GameWorld(range); w.Input(new() { Type = "toggleCombat" }); var s = w.State(); var serial = Enumerable.Range(500, 5000).First(i => GameWorld.InHead("fx-" + i, target, false));
+            var them = target == "player" ? s.Actors[0] : s.Actors.Single(a => a.Id == target); var by = target == "player" ? "d1" : "player";
+            s.Effects.Add(new() { Id = "fx-" + serial, OwnerId = by, SkillId = "shot", Kind = "arrow", X = them.X - 2, Z = them.Z, DirX = 1, DirZ = 0, Time = 0, Traveled = 0, Damage = 100, Push = 0, Speed = 20, Range = 10 });
+            var at = GameWorld.Restore(range, dress?.Invoke(s) ?? s, s.Actors.Count); Until(at, x => x.Log.Any(e => e.Kind == "hit")); var end = at.State(); return (end.Log.First(e => e.Kind == "hit"), end);
+        }
+        ItemDefinition Hat(string id, double armor) => new() { Id = id, Name = id, Kind = "armor", Price = 1, Slot = "head", Armor = armor, VisualModuleId = "helmets_0" };
+        var hatted = project with { Items = [.. project.Items, Hat("helm", 4), Hat("circlet", 0)] };
+        var knights = project with { Characters = [.. project.Characters.Select(c => c.Id == "dummy" ? c with { MotionSet = "look:knight" } : c)] };
+        var bald = IntoHead(project, "d1"); var knight = IntoHead(knights, "d1"); double hero0 = IntoHead(hatted, "player").Hit.Amount!.Value, circlet = IntoHead(hatted, "player", s => s with { EquippedHeadId = "circlet" }).Hit.Amount!.Value,
+            helm = IntoHead(hatted, "player", s => s with { EquippedHeadId = "helm" }).Hit.Amount!.Value;
+        check(bald.Hit is { Headshot: true, Shot: true } && bald.Hit.Text.Contains("в голову") && Same(bald.Hit.Amount!.Value, 100 * GameWorld.HeadHarm) && Same(knight.Hit.Amount!.Value, 100 * (1 + (GameWorld.HeadHarm - 1) * GameWorld.HelmetLeaves)),
+            $"head: an arrow in a bare head does {bald.Hit.Amount:0} for 100, in the helmet of a knight {knight.Hit.Amount:0}");
+        check(hero0 > 165 && Same(hero0, circlet) && helm < 118, $"head: the hero is hit by the same rule ({hero0:0}), a helmet saves the head ({helm:0}), a circlet does not ({circlet:0})");
+        var pierced = new CombatFeel(); pierced.Read(bald.After with { Log = [] }, 10); pierced.Read(bald.After, 10); var inHead = pierced.Body.Arrows("d1", 10).Single();
+        check(inHead is { InHead: true, InShield: false, U: > .27 and < .7, V: > .4 and < .53 } && !pierced.Body.Wounds("d1", false).Any() && pierced.Body.Wounds("d1", true).Count() == 1 && pierced.Calls(10).Single() is { OnHero: false } && !pierced.Calls(12).Any(),
+            "head: the arrow stands in the head, blood is on the face, and a word says so for a moment");
         var hold = Ready(); hold.Input(new() { Type = "attack", TargetId = "d1", Held = true }); for (var i = 0; i < 60; i++) hold.StepPart(); var full = Who(hold, "player"); hold.Input(new() { Type = "release" });
         Until(hold, Flying); var fast = hold.State().Effects.Single(); Until(hold, s => s.Log.Any(e => e.Kind == "hit"));
         check(full.Heavy == true && fast.Speed > 20 && Same(Who(hold, "d1").Hp, 1000 - 20 * might), "bow: kept down, the string is drawn full: a faster arrow, twice the harm");

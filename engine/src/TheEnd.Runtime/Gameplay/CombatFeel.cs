@@ -19,6 +19,10 @@ public sealed class CombatFeel
     /// <summary>How a body is shown now: lean about the feet (radians, right is positive), flush of a wound 0–1, and how far the guard is knocked back, metres (negative: thrust out).</summary>
     public readonly record struct Pose(double Lean, double Hurt, double Recoil);
 
+    /// <summary>A word over a fighter: an arrow in the head. It goes with the fighter; X, Z is where the arrow met it, for one who is gone. OnHero: it is the hero who was hit.</summary>
+    public readonly record struct Call(string TargetId, double X, double Z, double Age, bool OnHero);
+
+    public const double CallSeconds = 1.3;
     public const double MarkSeconds = .36, HurtSeconds = .24, LeanSeconds = .28, RecoilSeconds = .2, ShakeSeconds = .18, SpotSeconds = 7;
     /// <summary>The picture never shakes further than this, metres: the player must go on seeing where to click.</summary>
     public const double MaxShake = .07;
@@ -39,10 +43,11 @@ public sealed class CombatFeel
     private readonly Dictionary<string, Flinch> bodies = [];
     private readonly List<(string Kind, double Born, double X, double Z, double DirX, double DirZ, int Seed)> marks = [];
     private readonly List<Flying> drops = [];
+    private readonly List<(double Born, string TargetId, double X, double Z, bool OnHero)> calls = [];
     private GameEvent? last; private bool started; private int seed;
     private double shakeAt = Never, shakeSize, shakeX, shakeZ;
 
-    public void Clear() { bodies.Clear(); marks.Clear(); drops.Clear(); last = null; started = false; seed = 0; shakeAt = Never; Body.Clear(); }
+    public void Clear() { bodies.Clear(); marks.Clear(); drops.Clear(); calls.Clear(); last = null; started = false; seed = 0; shakeAt = Never; Body.Clear(); }
 
     /// <summary>Takes in the events new since the last frame. What was in the log when the game was opened is past and is not shown.</summary>
     public void Read(GameWorldState world, double now)
@@ -54,6 +59,7 @@ public sealed class CombatFeel
             if (log[i].Kind is "hit" or "block" or "parry" or "break") Take(world, log, i, now);
         last = log.Count > 0 ? log[^1] : null;
         Body.Follow(world, now);
+        calls.RemoveAll(c => now - c.Born > CallSeconds);
         marks.RemoveAll(m => now - m.Born > MarkSeconds);
         drops.RemoveAll(d => now - d.Born > d.Lands + SpotSeconds);
     }
@@ -95,6 +101,7 @@ public sealed class CombatFeel
             return;
         }
         (body.HurtAt, body.HurtSize) = (now, .35);
+        if (e.Headshot == true && ofHero) calls.Add((now, targetId, target.X, target.Z, targetId == world.PlayerId));
         // What still came through a block is a bruise: the block has already answered, no blood.
         var bruise = index > 0 && log[index - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.SourceId == e.SourceId && met.Tick == e.Tick;
         Body.Struck(e, target, DrawnLeft(target), dx, dz, bruise, seed, now); if (bruise) return;
@@ -142,6 +149,7 @@ public sealed class CombatFeel
         return (shakeX * move, shakeZ * move);
     }
 
+    public IEnumerable<Call> Calls(double now) => calls.Where(c => now - c.Born <= CallSeconds).Select(c => new Call(c.TargetId, c.X, c.Z, Math.Max(0, now - c.Born), c.OnHero));
     public IEnumerable<Mark> Marks(double now) => marks.Where(m => now - m.Born <= MarkSeconds).Select(m => new Mark(m.Kind, m.X, m.Z, m.DirX, m.DirZ, Math.Max(0, now - m.Born), m.Seed));
     public IEnumerable<Drop> Drops(double now)
     {

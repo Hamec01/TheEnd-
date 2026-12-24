@@ -3318,6 +3318,9 @@
         "shot": {
           "type": "boolean"
         },
+        "headshot": {
+          "type": "boolean"
+        },
         "blunt": {
           "type": "boolean"
         },

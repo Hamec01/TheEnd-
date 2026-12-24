@@ -8,8 +8,8 @@ namespace TheEnd.Runtime.Gameplay;
 /// </summary>
 public sealed class BodyMarks
 {
-    /// <summary>An arrow in the chest or in the shield: where it went in, and which way it flew, for the figure looking right.</summary>
-    public readonly record struct Arrow(bool InShield, double U, double V, double DirX, double DirY, double Shown);
+    /// <summary>An arrow in the chest, in the head or in the shield: where it went in, and which way it flew, for the figure looking right.</summary>
+    public readonly record struct Arrow(bool InShield, double U, double V, double DirX, double DirY, double Shown, bool InHead = false);
     /// <summary>Kind, on the body: "blood", "smear", "chop" of a heavy blade, "pierce" under an arrow, "bruise"; on the face: "cut", "scrape", "face-splash", "face-chop", "face-bruise".</summary>
     public readonly record struct Wound(string Kind, bool Face, double U, double V, double Turn, int Look);
 
@@ -25,7 +25,7 @@ public sealed class BodyMarks
 
     private sealed class Body
     {
-        public readonly List<(bool InShield, double U, double V, double DirX, double DirY)> Arrows = [];
+        public readonly List<(bool InShield, bool InHead, double U, double V, double DirX, double DirY)> Arrows = [];
         public readonly List<(Wound Mark, double Healed)> Wounds = [];
         public double StruckAt = double.NegativeInfinity; public bool Dead; public int Faces;
     }
@@ -42,10 +42,13 @@ public sealed class BodyMarks
             // Flown straight down or up the picture an arrow would hide behind the head or be seen end-on: it is shown standing out to a side.
             var y = Math.Clamp(dz, -.6, .6); var x = (Math.Abs(dx) > .05 ? Math.Sign(dx) : Roll(0) < .5 ? -1 : 1) * side * Math.Sqrt(1 - y * y);
             var shield = e.Kind == "block";
-            var (u, v) = shield ? (.35 + Roll(1) * .3, .35 + Roll(2) * .3) : Place();
+            // In the head it stands over the brow, or at the back of the skull when it came from behind: never in the eyes.
+            var head = !shield && e.Headshot == true;
+            var (u, v) = shield ? (.35 + Roll(1) * .3, .35 + Roll(2) * .3) : head ? ((x > 0 ? .33 : .64) + (Roll(1) - .5) * .06, .42 + Roll(2) * .09) : Place();
             if (body.Arrows.Count >= MaxArrows) body.Arrows.RemoveAt(0);
-            body.Arrows.Add((shield, u, v, x, y));
-            if (!shield) { Add(new("pierce", false, u, v, 0, seed), MaxOnClothes); if (Marked()) Face("cut"); }
+            body.Arrows.Add((shield, head, u, v, x, y));
+            if (head) Face("cut");
+            else if (!shield) { Add(new("pierce", false, u, v, 0, seed), MaxOnClothes); if (Marked()) Face("cut"); }
             return;
         }
         if (e.Kind == "block") return;
@@ -99,6 +102,6 @@ public sealed class BodyMarks
 
     public bool Any(string id) => bodies.ContainsKey(id);
     public IEnumerable<Arrow> Arrows(string id, double now) => bodies.TryGetValue(id, out var body)
-        ? body.Arrows.Select(a => new Arrow(a.InShield, a.U, a.V, a.DirX, a.DirY, Math.Clamp((ArrowSeconds - (now - body.StruckAt)) / ArrowFade, 0, 1))) : [];
+        ? body.Arrows.Select(a => new Arrow(a.InShield, a.U, a.V, a.DirX, a.DirY, Math.Clamp((ArrowSeconds - (now - body.StruckAt)) / ArrowFade, 0, 1), a.InHead)) : [];
     public IEnumerable<Wound> Wounds(string id, bool face) => bodies.TryGetValue(id, out var body) ? body.Wounds.Where(w => w.Mark.Face == face).Select(w => w.Mark) : [];
 }

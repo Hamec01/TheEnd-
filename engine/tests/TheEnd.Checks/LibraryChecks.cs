@@ -79,6 +79,12 @@ static class LibraryChecks
         check(timer.ElapsedMilliseconds < 2000, $"Composer packs indexed from disk in {timer.ElapsedMilliseconds} ms");
         var problems = index.Diagnostics.Where(d => d.Code != "library.pack_not_connected").ToList();
         check(problems.Count == 0, "all known Composer pack manifests read: " + string.Join("; ", problems.Select(d => d.Path + ": " + d.Message)));
+        // A hat with a feather (helmets_7) is no helmet; every other head cover of a ready-made look is one for the rules too.
+        if (library.Rig is { } people)
+        {
+            var covered = people.Looks.Values.Where(l => l.Slots.TryGetValue("token_headgear", out var cover) && cover != "helmets_7").Select(l => l.Id).Order(StringComparer.Ordinal).ToList();
+            check(covered.SequenceEqual(TheEnd.Runtime.Gameplay.GameWorld.HelmetLooks.Order(StringComparer.Ordinal)), "who is drawn in a helmet has one for the rules too: " + string.Join(", ", covered));
+        }
         check(index.Entries.Count >= 100, $"library lists {index.Entries.Count} ready sprites without Composer running");
         check(index.Entries.Select(e => e.Id).Distinct().Count() == index.Entries.Count, "library IDs unique");
         check(index.Entries.All(e => library.Find(e.Id) is { Width: > 0, Height: > 0 } s && File.Exists(s.File)), "every library entry points to an existing PNG rectangle");
