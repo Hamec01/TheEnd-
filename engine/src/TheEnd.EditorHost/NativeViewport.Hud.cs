@@ -23,7 +23,7 @@ public sealed partial class NativeViewport
     private readonly Dictionary<(string Text, int Size), Texture2D> hudWords = [];
     private static readonly RasterizerState Clipped = new() { CullMode = CullMode.None, ScissorTestEnable = true };
     private double hudHp = double.NaN, hudHpAt;
-    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; ClearSkillIcons(); }
+    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; ClearSkillIcons(); ClearPortraits(); }
 
     private void DrawHud(int width, int height, PlayAttachment attachment, GameWorldState world, ActorState hero)
     {
@@ -66,28 +66,30 @@ public sealed partial class NativeViewport
     }
 
     /// <summary>The hero as it is now: its helmet, its clothes, its wounds; head and shoulders, cut by the frame.</summary>
-    private void DrawPortrait(PlayerHud.Box at, PlayAttachment attachment, ActorState hero)
+    private bool DrawPortrait(PlayerHud.Box at, PlayAttachment attachment, ActorState hero)
     {
-        if (!playCharacters.TryGetValue(hero.CharacterId, out var character) || ChibiRig.LookOf(character.MotionSet) is not { } lookId || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return;
-        if (loaded.Clip(look.Age, "idle") is not { } clip) return;
+        if (!playCharacters.TryGetValue(hero.CharacterId, out var character) || ChibiRig.LookOf(character.MotionSet) is not { } lookId || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
+        if (loaded.Clip(look.Age, "idle") is not { } clip) return false;
         var (overrides, key) = RigOverrides(loaded, hero, character, attachment.Project); var quads = loaded.ComposeCached(lookId, overrides, clip, 0, key);
         bool Shown(in RigQuad quad) => quad.Module is "head" or "body" or ChibiRig.UnderHead || loaded.Modules.TryGetValue(quad.Module, out var part) && part.Slot is "token_torso" or "token_headgear";
-        var head = quads.FirstOrDefault(q => q.Module == "head"); if (head.Module is null) return;
+        var head = quads.FirstOrDefault(q => q.Module == "head"); if (head.Module is null) return false;
         // The head fills most of the frame: of its cell it takes the middle half.
         var (x, y) = ChibiRig.PointOn(head, .5, .6, false); var zoom = (float)(at.Width / (head.Width * RigUnit * .6));
         var view = Matrix.CreateTranslation(-(float)x * RigUnit, -(float)y * RigUnit, 0) * Matrix.CreateScale(zoom, zoom, 1) * Matrix.CreateTranslation(Middle(at).X, Middle(at).Y, 0);
         var before = device!.ScissorRectangle; device.ScissorRectangle = Whole(at);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, Clipped, transformMatrix: view);
         var tint = hero.Action == "dead" ? new XColor(120, 120, 120) : Hurt(XColor.White, feel.PoseOf(hero, feelNow));
+        var whole = true; // False while a picture of it is still being read.
         foreach (var quad in quads)
         {
-            if (!Shown(quad) || RigTexture(attachment, quad.Texture) is not { } texture) continue;
+            if (!Shown(quad)) continue;
+            if (RigTexture(attachment, quad.Texture) is not { } texture) { whole = false; continue; }
             var sprite = ChibiRig.ToSprite(quad, false);
             batch.Draw(texture, new XPoint((float)sprite.X, (float)sprite.Y) * RigUnit, new XRectangle(quad.SourceX, quad.SourceY, quad.SourceWidth, quad.SourceHeight), tint, (float)sprite.Rotation, XPoint.Zero,
                 new XPoint((float)sprite.ScaleX, (float)sprite.ScaleY) * RigUnit, sprite.FlipHorizontally ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             if (feel.Body.Any(hero.Id) && quad.Module != ChibiRig.UnderHead) DrawWounds(hero.Id, quad, quad.Module == "head", false, XPoint.Zero, 0, tint, quads.Any(q => q.Module == ChibiRig.UnderHead));
         }
-        batch.End(); device.ScissorRectangle = before;
+        batch.End(); device.ScissorRectangle = before; return whole;
     }
 
     private static XPoint Middle(PlayerHud.Box at) => new((float)(at.X + at.Width / 2), (float)(at.Y + at.Height / 2));

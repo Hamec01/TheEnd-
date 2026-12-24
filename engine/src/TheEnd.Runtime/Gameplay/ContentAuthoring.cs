@@ -67,6 +67,28 @@ public static class ContentAuthoring
     }
     public static ItemDefinition Copy(ProjectDocument p, ItemDefinition i) => i with { Id = NewId(p, i.Kind == "weapon" ? "weapon" : i.Kind == "armor" ? "armor" : "item"), Name = FreeName(p.Items.Select(x => x.Name), i.Name) };
 
+    /// <summary>What a trader says until the author writes better: the goods, the news, work, and a way out.</summary>
+    public static DialogueDefinition NewTraderDialogue(ProjectDocument p, CharacterDefinition trader)
+    {
+        List<DialogueChoice> asks =
+        [
+            new() { Id = "goods", Text = "Да, покажи товары.", ActionType = "open_shop" },
+            new() { Id = "news", Text = "Что интересного тут происходит?", NextNodeId = "news" },
+            new() { Id = "work", Text = "Есть вариант заработать?", NextNodeId = "work" },
+            new() { Id = "leave", Text = "Прости, я просто проходил мимо.", ActionType = "close" }
+        ];
+        return new()
+        {
+            Id = NewId(p, "dlg"), Name = FreeName(p.Dialogues.Select(d => d.Name), "Разговор: " + trader.Name), NpcCharacterId = trader.Id, StartNodeId = "start",
+            Nodes =
+            [
+                new() { Id = "start", Speaker = "npc", Text = "Привет. Ты что-то купить хочешь или так, языком потрепать?", Choices = asks },
+                new() { Id = "news", Speaker = "npc", Text = "Да всё тихо пока. Что ещё?", Choices = [.. asks.Where(a => a.Id != "news")] },
+                new() { Id = "work", Speaker = "npc", Text = "Сейчас ничего нет. Загляни позже. Что ещё?", Choices = [.. asks.Where(a => a.Id != "work")] }
+            ]
+        };
+    }
+
     public static DialogueDefinition NewDialogue(ProjectDocument p, string? npcId = null) => new()
     {
         Id = NewId(p, "dlg"),

@@ -115,6 +115,7 @@ public sealed class DialogueGraphEditor : ContentControl
         };
 
         leftBar.Children.Add(Ui.Button("＋ Новый", CreateNewDialogue, "Создать новый диалог"));
+        leftBar.Children.Add(Ui.Button("＋ Для торговца", CreateTraderDialogue, "Готовый разговор для торговца, у которого его ещё нет: товары, новости, работа, прощание"));
         leftBar.Children.Add(Ui.Button("📋 Копия", DuplicateDialogue, "Дублировать текущий диалог"));
         leftBar.Children.Add(Ui.Button("🗑 Удалить", DeleteDialogue, "Удалить текущий диалог"));
         DockPanel.SetDock(leftBar, Dock.Left);
@@ -214,6 +215,17 @@ public sealed class DialogueGraphEditor : ContentControl
             selectedDialogueId = dlg.Id;
             selectedNodeId = dlg.StartNodeId;
             RebuildAll();
+        }
+    }
+
+    private void CreateTraderDialogue()
+    {
+        if (session.Project is not { } p) return;
+        if (p.Characters.FirstOrDefault(c => c.ShopItemIds.Count > 0 && c.DialogueIds.Count == 0 && p.Dialogues.All(d => d.NpcCharacterId != c.Id)) is not { } trader) { session.Say("Нет торговцев без разговора."); return; }
+        var dlg = ContentAuthoring.NewTraderDialogue(p, trader);
+        if (session.Apply([EditorSession.Op("dialogue.upsert") with { Dialogue = dlg }], $"Создан диалог «{dlg.Name}»."))
+        {
+            selectedDialogueId = dlg.Id; selectedNodeId = dlg.StartNodeId; RebuildAll();
         }
     }
 
@@ -474,12 +486,16 @@ public sealed class DialogueGraphEditor : ContentControl
 
         // Speaker & Terminal
         var speakerCombo = new ComboBox { Margin = new Thickness(0, 2, 0, 4) };
-        speakerCombo.Items.Add(new ComboBoxItem { Content = "NPC", Tag = "npc", IsSelected = node.Speaker != "player" });
+        speakerCombo.Items.Add(new ComboBoxItem { Content = "NPC", Tag = "npc", IsSelected = node.Speaker is not ("player" or "narrator") && string.IsNullOrEmpty(node.SpeakerCharacterId) });
         speakerCombo.Items.Add(new ComboBoxItem { Content = "Игрок (Player)", Tag = "player", IsSelected = node.Speaker == "player" });
+        speakerCombo.Items.Add(new ComboBoxItem { Content = "Рассказчик (без портрета)", Tag = "narrator", IsSelected = node.Speaker == "narrator" });
+        // Anyone else may put in a word: their portrait then joins the talk.
+        foreach (var other in p.Characters.Where(c => c.Role != "player" && c.Id != cur.NpcCharacterId))
+            speakerCombo.Items.Add(new ComboBoxItem { Content = $"Вмешивается: {other.Name}", Tag = "@" + other.Id, IsSelected = node.Speaker == "npc" && node.SpeakerCharacterId == other.Id });
         speakerCombo.SelectionChanged += (_, _) =>
         {
             if (speakerCombo.SelectedItem is ComboBoxItem { Tag: string spk })
-                UpdateCurrentNode(cur, node with { Speaker = spk });
+                UpdateCurrentNode(cur, spk[0] == '@' ? node with { Speaker = "npc", SpeakerCharacterId = spk[1..] } : node with { Speaker = spk, SpeakerCharacterId = null });
         };
 
         var terminalCheck = new CheckBox { Content = "Конечный узел (завершает разговор)", IsChecked = node.IsTerminal == true, Margin = new Thickness(0, 4, 0, 4) };

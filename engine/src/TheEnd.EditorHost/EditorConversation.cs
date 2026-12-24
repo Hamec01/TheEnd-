@@ -18,21 +18,24 @@ public sealed class ConversationOverlay
     private readonly Action<PlayerInput> send;
     private readonly Action returnFocus;
     private readonly ItemPictures pictures;
+    private readonly Func<string, System.Windows.Media.ImageSource> faces;
+    /// <summary>The box for events, offers and the shop; a talk takes the whole width instead (<see cref="TalkView"/>).</summary>
+    private readonly Border box;
     private GameWorldState? last;
     private ProjectDocument? lastProject;
     /// <summary>The same words and answers as before: nothing to rebuild, and the buttons under the mouse stay put.</summary>
     private string signature = "";
 
-    public ConversationOverlay(FrameworkElement target, Action<PlayerInput> send, Action returnFocus, ItemPictures pictures)
+    public ConversationOverlay(FrameworkElement target, Action<PlayerInput> send, Action returnFocus, ItemPictures pictures, Func<string, System.Windows.Media.ImageSource> faces)
     {
-        this.target = target; this.send = send; this.returnFocus = returnFocus; this.pictures = pictures;
+        this.target = target; this.send = send; this.returnFocus = returnFocus; this.pictures = pictures; this.faces = faces;
         popup.PlacementTarget = target;
-        popup.Child = new Border
+        popup.Child = box = new Border
         {
             Background = Ui.Panel, BorderBrush = Ui.Accent, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6),
             Padding = new Thickness(14, 10, 14, 10), Child = body
         };
-        System.Windows.Automation.AutomationProperties.SetName(popup.Child, "Разговор");
+        System.Windows.Automation.AutomationProperties.SetName(box, "Разговор");
     }
 
     public bool IsOpen => popup.IsOpen;
@@ -53,14 +56,23 @@ public sealed class ConversationOverlay
         var dialogue = world.ActiveDialogue; var interaction = world.ActiveInteraction; var offers = Offers(world, project).ToList();
         var shop = dialogue is null && interaction is null && world.ShopNpcId is { } shopId ? Shop(world, project, shopId) : null;
         var sig = shop is not null ? "s|" + shop.Value.Signature : dialogue is not null
-            ? $"d|{dialogue.DialogueId}|{dialogue.NodeId}|{dialogue.Text}|{string.Join(",", dialogue.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
+            ? $"d|{target.ActualWidth:0}x{target.ActualHeight:0}|{dialogue.SpeakerId}|{string.Join(",", dialogue.Participants)}|{dialogue.DialogueId}|{dialogue.NodeId}|{dialogue.Text}|{string.Join(",", dialogue.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
             : interaction is not null
                 ? $"i|{interaction.InteractionId}|{string.Join(",", interaction.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
                 : offers.Count > 0 ? "q|" + string.Join(",", offers.Select(o => o.Id)) : "";
         if (sig == signature && (sig == "" || popup.IsOpen)) return;
         signature = sig;
         if (sig == "") { popup.IsOpen = false; return; }
-        if (shop is not null) BuildShop(world, project, shop.Value.Seller, shop.Value.Goods); else Build(dialogue, interaction, offers);
+        if (dialogue is not null && shop is null)
+        {
+            popup.Child = TalkView.Build(dialogue, project, target.ActualWidth, target.ActualHeight, faces,
+                id => { send(new PlayerInput { Type = "chooseDialogue", DialogueId = dialogue.DialogueId, ChoiceId = id }); returnFocus(); }, () => { send(new PlayerInput { Type = "closeDialogue" }); returnFocus(); });
+            // Kept open from line to line: only the words change.
+            popup.HorizontalOffset = 0; popup.VerticalOffset = target.ActualHeight - ((FrameworkElement)popup.Child).Height; popup.IsOpen = true;
+            return;
+        }
+        if (!ReferenceEquals(popup.Child, box)) { popup.IsOpen = false; popup.Child = box; }
+        if (shop is not null) BuildShop(world, project, shop.Value.Seller, shop.Value.Goods); else Build(interaction, offers);
         Place();
     }
 
@@ -69,23 +81,10 @@ public sealed class ConversationOverlay
     public void Hide() { popup.IsOpen = false; }
     public void Reset() { popup.IsOpen = false; signature = ""; last = null; lastProject = null; }
 
-    private void Build(ActiveDialogueState? dialogue, PendingInteractionState? interaction, List<(string Id, string Name, string Text)> offers)
+    private void Build(PendingInteractionState? interaction, List<(string Id, string Name, string Text)> offers)
     {
         body.Children.Clear();
-        if (dialogue is not null)
-        {
-            Title($"💬 {dialogue.SpeakerName}");
-            Words(dialogue.Text);
-            var n = 0;
-            foreach (var c in dialogue.Choices)
-            {
-                var id = c.Id;
-                n++;
-                Answer($"{n}. {c.Text}", c.Available, c.LockedReason, () => send(new PlayerInput { Type = "chooseDialogue", DialogueId = dialogue.DialogueId, ChoiceId = id }));
-            }
-            Answer("Завершить разговор (Esc)", true, null, () => send(new PlayerInput { Type = "closeDialogue" }));
-        }
-        else if (interaction is not null)
+        if (interaction is not null)
         {
             Title($"✦ {interaction.Title}");
             Words(interaction.Description);
@@ -169,7 +168,7 @@ public sealed class ConversationOverlay
     /// <summary>Bottom centre of the map, as wide as a line of text reads well.</summary>
     private void Place()
     {
-        var border = (Border)popup.Child;
+        var border = box;
         border.Width = Math.Clamp(target.ActualWidth - 40, 260, 680);
         popup.IsOpen = false;
         border.Measure(new Size(border.Width, double.PositiveInfinity));

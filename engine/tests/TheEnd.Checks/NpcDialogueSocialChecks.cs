@@ -2,6 +2,7 @@ using System.Diagnostics;
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Foundation;
 using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
 
 internal static class NpcDialogueSocialChecks
 {
@@ -227,6 +228,34 @@ internal static class NpcDialogueSocialChecks
         var unlockedChoice = activeUnlocked?.Choices.FirstOrDefault(c => c.Id == "c_secret");
         check(unlockedChoice is not null && unlockedChoice.Available,
             "P3-005 preview: increasing trust to 35 unlocks the secret choice");
+
+        // Lines come one after another, others join with their first word, and walking away ends it.
+        var trader = new CharacterDefinition { Id = "seller", Name = "Борис", Role = "neutral", MaxHp = 50, Armor = 0, MoveSpeed = 2, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = GameWorld.DefaultHero.Attack, ShopItemIds = [ItemCatalogue.Materials[0].Id] };
+        var crowd = new DialogueDefinition
+        {
+            Id = "crowd", Name = "Втроём", NpcCharacterId = "seller", StartNodeId = "a",
+            Nodes =
+            [
+                new() { Id = "a", Speaker = "npc", Text = "Смотри, какой товар.", NextNodeId = "b" },
+                new() { Id = "b", Speaker = "npc", SpeakerCharacterId = "talker", Text = "Не верь ему!", NextNodeId = "c" },
+                new() { Id = "c", Speaker = "player", Text = "Разберусь сам.", NextNodeId = "d" },
+                new() { Id = "d", Speaker = "npc", Text = "Ну?", Choices = [new() { Id = "buy", Text = "Покажи.", ActionType = "open_shop" }] }
+            ]
+        };
+        var market = testWorldDoc with { Items = [.. testWorldDoc.Items, ItemCatalogue.Materials[0]], Characters = [.. testWorldDoc.Characters, trader], Placements = [.. testWorldDoc.Placements, Place("place_spawn", "spawn", 18, 20), Place("place_seller", "npc", 21, 20, "Борис", "seller")], Dialogues = [.. testWorldDoc.Dialogues, crowd] };
+        check(GameplayRules.Diagnose(market).Errors.Count == 0 && GameplayRules.Diagnose(market with { Dialogues = [crowd with { Nodes = [crowd.Nodes[0], crowd.Nodes[1] with { SpeakerCharacterId = "nobody" }, .. crowd.Nodes.Skip(2)] }] }).Errors.Any(e => e.Code == "dialogue.npc.missing")
+            && GameplayRules.Usages(market with { Dialogues = [crowd with { NpcCharacterId = "seller" }] }, "talker").Any(u => u.StartsWith("диалог")), "talk: whoever puts in a word must exist and is not removed while they speak");
+        var talk = new GameWorld(market); void Say(string id) => talk.Input(new() { Type = "chooseDialogue", ChoiceId = id }); ActiveDialogueState? Now() => talk.State().ActiveDialogue;
+        talk.StartDialogue("seller"); var first = Now(); Say(GameWorld.NextLine); var second = Now(); Say(GameWorld.NextLine); var third = Now();
+        check(first is { SpeakerId: "seller", Text: "Смотри, какой товар.", Participants: ["seller"], Choices: [{ Id: GameWorld.NextLine }] } && second is { SpeakerId: "talker", NpcId: "seller", Participants: ["seller", "talker"] } && third is { SpeakerId: GameWorld.PlayerId, Participants.Count: 2 },
+            "talk: every line is heard in its turn, and who puts in a word joins the talk");
+        var saved = GameWorld.Restore(market, talk.State(), 0); check(saved.State().ActiveDialogue is { NodeId: "c", Participants.Count: 2 }, "talk: goes on from a save");
+        Say(GameWorld.NextLine); Say("buy"); check(Now() is null && talk.State().ShopNpcId is not null, "talk: an answer opens the goods of the one the hero came to");
+        var walk = new GameWorld(market); walk.Input(new() { Type = "interact", TargetId = "place_seller" }); for (var i = 0; i < 300 && walk.State().ActiveDialogue is null; i++) walk.Step();
+        var began = walk.State().ActiveDialogue is not null; walk.Input(new() { Type = "moveTo", X = 30, Z = 20 }); for (var i = 0; i < 300; i++) walk.Step();
+        check(began && walk.State().ActiveDialogue is null, "talk: walking away ends it");
+        var ready = market with { Dialogues = [.. testWorldDoc.Dialogues, ContentAuthoring.NewTraderDialogue(market, trader)] };
+        check(GameplayRules.Diagnose(ready).Errors.Count == 0 && ready.Dialogues[^1].Nodes[0].Choices is [{ ActionType: "open_shop" }, _, _, { ActionType: "close" }], "talk: a trader's ready talk is whole");
 
         // 5. Repository Undo/Redo round-trip
         EditOperation Op(string type) => new() { Type = type, Name = null, Width = null, Depth = null, AssetId = null };

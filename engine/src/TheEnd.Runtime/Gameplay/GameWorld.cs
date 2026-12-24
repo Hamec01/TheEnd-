@@ -344,7 +344,7 @@ public sealed partial class GameWorld
     /// <summary>One part of a tick: everyone walks and fights. The last part also does the rest of the world. True when the tick is over.</summary>
     public bool StepPart()
     {
-        if (part == 0) { Tick++; KeepShop(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
+        if (part == 0) { Tick++; KeepShop(); KeepTalk(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
         StepActors(PartSeconds);
         UpdateEffects(PartSeconds);
         if (++part < PartsPerTick) return false;

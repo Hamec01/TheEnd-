@@ -387,7 +387,7 @@ public sealed class EditorShell : Window
     private ConversationOverlay? conversation;
     private ConversationOverlay Conversation() => conversation ??= new ConversationOverlay(Viewport,
         input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } },
-        Viewport.FocusMap, Viewport.ItemPictures);
+        Viewport.FocusMap, Viewport.ItemPictures, Viewport.PortraitOf);
     private PlayerWindows? playerWindows;
     private PlayerWindows PlayerWindows() => playerWindows ??= new PlayerWindows(Viewport,
         input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } });

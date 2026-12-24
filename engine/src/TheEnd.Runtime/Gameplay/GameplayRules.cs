@@ -547,6 +547,8 @@ public static class GameplayRules
             {
                 var nPath = $"{dPath}.nodes[{n.Id}]";
                 CheckDialogueTemplate(n.Text, nPath + ".text", dlg.Name);
+                if (!string.IsNullOrEmpty(n.SpeakerCharacterId) && !characters.ContainsKey(n.SpeakerCharacterId))
+                    Error(nPath + ".speakerCharacterId", $"Диалог «{dlg.Name}»: в узле «{n.Id}» говорит неизвестный персонаж «{n.SpeakerCharacterId}».", "dialogue.npc.missing");
                 if (!string.IsNullOrEmpty(n.NextNodeId) && !nodeIds.Contains(n.NextNodeId))
                     Error(nPath + ".nextNodeId", $"Диалог «{dlg.Name}»: узел «{n.Id}» ведёт на несуществующий узел «{n.NextNodeId}».", "dialogue.node.missing");
                 foreach (var cond in n.Conditions)
@@ -732,7 +734,7 @@ public static class GameplayRules
         foreach (var c in p.Characters)
             if (c.WeaponItemId == id || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id) || c.ArchetypeId == id || c.SettlementId == id || c.DialogueIds.Contains(id)) result.Add("персонаж " + c.Name);
         foreach (var dlg in p.Dialogues)
-            if (dlg.NpcCharacterId == id) result.Add("диалог " + dlg.Name);
+            if (dlg.NpcCharacterId == id || dlg.Nodes.Any(n => n.SpeakerCharacterId == id)) result.Add("диалог " + dlg.Name);
         foreach (var st in p.Settlements)
             if (st.ZoneId == id || st.LeaderCharacterId == id || st.Vacancies.Any(v => v.HolderCharacterId == id || v.ReplacementArchetypeId == id)) result.Add("поселение " + st.Name);
         foreach (var sp in p.SpawnSources)

@@ -131,7 +131,7 @@ public sealed partial class NativeViewport
         var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PassageCamera(PlayCamera(width, height, hero), width, height); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
-        UploadRigBands(); PrepareFeel(); PrepareHands(); PrepareBeasts(attachment.Project);
+        UploadRigBands(); PrepareFeel(); PrepareHands(); PrepareBeasts(attachment.Project); PreparePortraits(attachment, world);
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         var lit = room is not null ? Rooms.Box(room) : (Left: hero.X - viewWidth, Top: hero.Z - viewHeight, Right: hero.X + viewWidth, Bottom: hero.Z + viewHeight);
         ReadMoved(world); PrepareLight(world, attachment.Project, camera, width, height, lit.Left, lit.Top, lit.Right, lit.Bottom, room);
@@ -709,6 +709,14 @@ public sealed partial class NativeViewport
                 else PlayExitRequested?.Invoke();
                 return true;
             }
+            // A line with one way on: space or Enter is enough.
+            if (key is 0x20 or 0x0D && world.ActiveDialogue is { Choices.Count: <= 1 } line)
+            {
+                if (line.Choices.Count == 0) Send(new() { Type = "closeDialogue" });
+                else if (line.Choices[0].Available) Send(new() { Type = "chooseDialogue", DialogueId = line.DialogueId, ChoiceId = line.Choices[0].Id });
+                return true;
+            }
+            if (key == 0x31 && world.ActiveDialogue is { Choices.Count: 0 }) { Send(new() { Type = "closeDialogue" }); return true; }
             if (key is >= 0x31 and <= 0x39 && (world.ActiveDialogue is not null || world.ActiveInteraction is not null))   // 1..9 choose the answer
             {
                 var index = key - 0x31;

@@ -1441,8 +1441,23 @@ public sealed partial class GameWorld
             return false;
         }
 
+        activeDialogue = null; talkNear = false;
         EnterDialogueNode(dlg, startNode, speakerId, speakerName, cDef?.AssetId);
+        // Whoever is spoken to turns to the hero. A talk begun from afar by an event does not end because the hero is far.
+        if (Talker(speakerId) is { } near && Distance(Player, near) <= ShopReach) { talkNear = true; Face(near, Player.X, Player.Z); Face(Player, near.X, near.Z); }
         return true;
+    }
+
+    /// <summary>The one answer to a line that only leads to the next one.</summary>
+    public const string NextLine = "next_line";
+    private bool talkNear;
+    private Actor? Talker(string speakerId) => actors.FirstOrDefault(a => a.Id != PlayerId && a.Alive && (a.Id == speakerId || a.CharacterId == (ResolveNpcState(speakerId)?.CharacterId ?? speakerId)));
+    /// <summary>A talk goes on while the hero stands by the one spoken to.</summary>
+    private void KeepTalk()
+    {
+        if (activeDialogue is not { } talk || !talkNear) return;
+        if (Player.Alive && Talker(talk.NpcId) is { } npc && Distance(Player, npc) <= ShopReach) return;
+        activeDialogue = null; talkNear = false; Event("info", "Разговор прерван.");
     }
 
     private DialogueNode? ResolveDialogueNode(DialogueDefinition dlg, string nodeId, string speakerId)
@@ -1461,7 +1476,7 @@ public sealed partial class GameWorld
     {
         // Follow automatic chain transitions if node has no choices, is not terminal, and has a valid NextNodeId
         var current = node;
-        var guard = 0;
+        var guard = 0; var leads = false;
         while (guard++ < 16)
         {
             ApplyEffects(current.OnEnterEffects, dlg.Id, $"node-{current.Id}");
@@ -1470,6 +1485,8 @@ public sealed partial class GameWorld
                 var next = dlg.Nodes.FirstOrDefault(n => n.Id == current.NextNodeId);
                 if (next is not null && EvaluateDialogueConditions(next.Conditions, speakerId))
                 {
+                    // Words are heard one line after another; only a silent node is passed by.
+                    if (!string.IsNullOrWhiteSpace(current.Text)) { leads = true; break; }
                     current = next;
                     continue;
                 }
@@ -1499,18 +1516,29 @@ public sealed partial class GameWorld
             });
         }
 
+        if (leads) choicesView.Add(new ActiveDialogueChoiceView { Id = NextLine, Text = "Дальше", Available = true });
+
+        // Who says it: the one spoken to, the hero, the author's voice, or someone else who joins the talk with their first line.
+        var npcCharacter = ResolveNpcState(speakerId)?.CharacterId ?? speakerId;
+        var says = current.Speaker switch { "player" => PlayerId, "npc" => string.IsNullOrEmpty(current.SpeakerCharacterId) ? npcCharacter : current.SpeakerCharacterId!, _ => null };
+        var saysName = says is null ? "" : says == PlayerId ? characters[Player.CharacterId].Name : says == npcCharacter ? speakerName : characters.TryGetValue(says, out var other) ? other.Name : says;
+        List<string> present = activeDialogue is { } before && before.DialogueId == dlg.Id && before.NpcId == speakerId && before.Participants.Count > 0 ? [.. before.Participants] : [npcCharacter];
+        if (says is not null && says != PlayerId && !present.Contains(says)) present.Add(says);
+
         activeDialogue = new ActiveDialogueState
         {
             DialogueId = dlg.Id,
             NodeId = current.Id,
             NpcId = speakerId,
-            SpeakerName = speakerName,
+            SpeakerId = says,
+            SpeakerName = saysName,
+            Participants = present,
             PortraitAssetId = portraitAssetId,
             Text = renderedText,
             Choices = choicesView
         };
 
-        Event("dialogue", $"{speakerName}: {renderedText}");
+        Event("dialogue", saysName.Length > 0 ? $"{saysName}: {renderedText}" : renderedText);
     }
 
     public void ChooseDialogue(string? dialogueId, string? choiceId)
@@ -1519,11 +1547,18 @@ public sealed partial class GameWorld
         if (!string.IsNullOrEmpty(dialogueId) && activeDialogue.DialogueId != dialogueId) return;
         if (!dialogues.TryGetValue(activeDialogue.DialogueId, out var dlg)) { activeDialogue = null; return; }
         var node = dlg.Nodes.FirstOrDefault(n => n.Id == activeDialogue.NodeId);
+        if (choiceId == NextLine && node is { Choices.Count: 0 })
+        {
+            var npcId = activeDialogue.NpcId;
+            if (dlg.Nodes.FirstOrDefault(n => n.Id == node.NextNodeId) is { } following && EvaluateDialogueConditions(following.Conditions, npcId)) EnterDialogueNode(dlg, following, npcId, TalkerName(npcId), activeDialogue.PortraitAssetId);
+            else activeDialogue = null;
+            return;
+        }
         var choice = node?.Choices.FirstOrDefault(c => c.Id == choiceId);
         if (node is null || choice is null) return;
 
         var speakerId = activeDialogue.NpcId;
-        var speakerName = activeDialogue.SpeakerName;
+        var speakerName = TalkerName(speakerId);
         var portraitId = activeDialogue.PortraitAssetId;
 
         if (!EvaluateDialogueConditions(choice.Conditions, speakerId))
@@ -1597,6 +1632,8 @@ public sealed partial class GameWorld
 
         EnterDialogueNode(dlg, nextNode, speakerId, speakerName, portraitId);
     }
+
+    private string TalkerName(string npcId) => ResolveNpcState(npcId)?.Name ?? (characters.TryGetValue(npcId, out var known) ? known.Name : npcId);
 
     private void ShareRumorInDialogue(string speakerId)
     {
@@ -2354,7 +2391,7 @@ public sealed partial class GameWorld
             : (state.WorldDay is > 0 and var d ? (d - 1) * 24 * TicksPerHour : 0)
                 + (state.WorldHour ?? 8) * TicksPerHour
                 - Tick;
-        activeDialogue = state.ActiveDialogue;
+        activeDialogue = state.ActiveDialogue; talkNear = activeDialogue is { } talk && Talker(talk.NpcId) is { } npc && Distance(Player, npc) <= ShopReach;
 
         if (state.NpcSocialStates.Count > 0)
         {
