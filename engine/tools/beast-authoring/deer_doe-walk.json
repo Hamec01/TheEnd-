@@ -1,0 +1,11 @@
+{
+  "beast": "deer_doe",
+  "label": "Олениха",
+  "action": "walk",
+  "fps": 8,
+  "loop": true,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-935443b9-83ce-4fd7-90b5-fe31e4aa57a3.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED DEER DOE animation sheet. Edit reference into a new action. Preserve EXACT SAME female deer, slender tan-brown body, pale throat and underside, narrow deer muzzle, large oval ears, dark watchful eyes, FOUR long slender legs with CLOVEN HOOVES, and short tail. NO ANTLERS, horns, mane or spots. Preserve physical head, neck, rib cage and limb lengths, painted texture and upper-left light. Exactly8 sequential frames arranged SAME4 columns by2 rows. Fixed camera, cell centers and body root; immutable physical scale, no per-frame/per-action zoom, especially sleep and death. RIGHT side view, never rear. Action: Slow graceful WALK IN PLACE on FOUR long cloven-hoofed legs. Distinct alternating four-beat stepping, deer head held alert, little tail balances. Fixed body center; loop endpoints meet smoothly. Mature wild deer, no smiling or toy proportions. Whole ears/tail/hooves safely inside every cell with large transparent margins. No blood/gore, scenery, ground, shadows, text, frame or watermark. True RGBA transparency outside the animal.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-bb1217a4-b18b-4efc-bb53-f323bdae129c.png"
+}

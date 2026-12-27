@@ -1,0 +1,11 @@
+{
+  "beast": "deer_stag",
+  "label": "Олень с рогами",
+  "action": "run",
+  "fps": 12,
+  "loop": true,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-786b4f3b-4eca-4e30-9a3d-5c02c420505f.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED DEER STAG animation sheet. Edit reference into a new action. Preserve EXACT SAME male deer, dark warm-brown body, shaggy neck MANE, serious deer muzzle, large ears, FOUR long slender legs with CLOVEN HOOVES, short tail, and both large BRANCHED ANTLERS with identical tine geometry. Preserve physical head, neck, rib cage, antler and limb lengths, painted texture and upper-left light. Exactly8 sequential frames arranged SAME4 columns by2 rows. Fixed camera, cell centers and body root; immutable physical scale, no per-frame/per-action zoom, especially sleep and death. RIGHT side view, never rear. Action: Escaping RUN IN PLACE with clear deer BOUNDING strides: gather legs, hind hooves push, body extends airborne, front hooves land, compress, second bound, land, gather. Four slender legs with hooves, not canine paws. Same neck, skull and antlers, no zoom. Mature wild deer, no smiling or toy proportions. Full antlers, ears, tail and hooves safely inside every cell with large transparent margins. No blood/gore, scenery, ground, SHADOW OVALS, haze, text, frame or watermark. True RGBA zero alpha outside the actual animal.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-8643ffaf-7520-4035-8782-072dbee98317.png"
+}

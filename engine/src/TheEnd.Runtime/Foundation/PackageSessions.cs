@@ -140,6 +140,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.SpawnSources.Count == 0) node.Remove("spawnSources");
         if (project.VariationTemplates.Count == 0) node.Remove("variationTemplates");
         if (project.VariationInstances.Count == 0) node.Remove("variationInstances");
+        if (project.Habitats.Count == 0) node.Remove("habitats");
         if (project.Rooms.Count == 0) node.Remove("rooms");
         if (project.DoorShapes.Count == 0) node.Remove("doorShapes");
         if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)

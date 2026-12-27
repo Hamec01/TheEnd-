@@ -1,0 +1,11 @@
+{
+  "beast": "bear_brown",
+  "label": "Бурый медведь",
+  "action": "hurt",
+  "fps": 16,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7a15a53d-0186-4b41-86bf-47f61d8435fc.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI BROWN BEAR animation sheet. Edit reference to NEW ACTION while preserving EXACT SAME individual bear, massive torso, shoulder hump, short broad heavy head, small round ears, darknose, four plantigrade legs, big paws/longclaws, tiny tail, brownfur texture and upper-left painted lighting. Exactly8 sequential frames SAME4columns by2rows; all cells equal, same camera/bodyroot position and immutable physical head/rib/limb size. No per-action zoom, especially sleep/death/upright roar. RIGHT facing side view, never rear. Action: HURT from one hit to side:1normalstance,2flinch earsback,3sideways recoil,4maximum recoil headjerks and one frontpaw lifted,5body settlesdown,6pawsreturn,7recover,8normalstance. No blood, attacker, symbols or attack animation. No blood/gore, scenery, ground, shadows, text, frame or watermark. Generous transparent margins, no body part crosses cell border or touches canvas edge. TRUE RGBA transparent outside all silhouettes. Mature wild animal, not cute teddy, no smiling.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a9fd43bf-bfaf-495c-8a16-a163ac8b8f9d.png"
+}

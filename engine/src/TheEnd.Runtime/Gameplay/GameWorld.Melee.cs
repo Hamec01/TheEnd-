@@ -197,13 +197,13 @@ public sealed partial class GameWorld
         var thickness = attack.TraceRadius ?? MeleeTrace.DefaultTraceRadius; var limit = attack.MaxTargets ?? (attack.Type == "thrust" ? 1 : 3);
         if (attacker.HitIds.Count >= limit) return;
         meleeQueries++;
-        ActorsNear(attacker.X, attacker.Z, Math.Max(before.Length, now.Length) + ActorRadius + thickness, nearBuffer);
+        ActorsNear(attacker.X, attacker.Z, Math.Max(before.Length, now.Length) + ActorRadius * Beasts.MostGirth + thickness, nearBuffer);
         contactBuffer.Clear();
         foreach (var target in nearBuffer)
         {
             if (target == attacker || !target.Alive || !Hostile(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
             meleeCandidates++;
-            if (MeleeTrace.Sweep(before, now, target.X, target.Z, ActorRadius + thickness) is not { } contact) continue;
+            if (MeleeTrace.Sweep(before, now, target.X, target.Z, BodyRadius(target) + thickness) is not { } contact) continue;
             if (!ClearLine(attacker.X, attacker.Z, contact.X, contact.Z)) continue;
             contactBuffer.Add((target, contact.X, contact.Z, Distance(attacker.X, attacker.Z, contact.X, contact.Z)));
         }

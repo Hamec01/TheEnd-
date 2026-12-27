@@ -1029,6 +1029,13 @@
             "$ref": "#/$defs/DoorShape"
           },
           "maxItems": 2000
+        },
+        "habitats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HabitatDefinition"
+          },
+          "maxItems": 2000
         }
       }
     },
@@ -1131,7 +1138,9 @@
             "room.upsert",
             "room.remove",
             "doorShape.upsert",
-            "doorShape.remove"
+            "doorShape.remove",
+            "habitat.upsert",
+            "habitat.remove"
           ]
         },
         "name": {
@@ -1289,6 +1298,9 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200
+        },
+        "habitat": {
+          "$ref": "#/$defs/HabitatDefinition"
         }
       }
     },
@@ -2489,6 +2501,12 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 99
+        },
+        "stats": {
+          "$ref": "#/$defs/StatPoints"
+        },
+        "nature": {
+          "$ref": "#/$defs/BeastNature"
         }
       }
     },
@@ -3073,7 +3091,9 @@
           "enum": [
             "sleep",
             "howl",
-            "snarl"
+            "snarl",
+            "eat",
+            "alert"
           ]
         },
         "stunSeconds": {
@@ -3095,6 +3115,27 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 99999
+        },
+        "habitatId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "growth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hunger": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "leader": {
+          "type": "boolean"
+        },
+        "quarryId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3735,6 +3776,13 @@
         "enteredDoorId": {
           "type": "string",
           "maxLength": 100
+        },
+        "habitats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HabitatState"
+          },
+          "maxItems": 2000
         }
       }
     },
@@ -8539,6 +8587,169 @@
           "minLength": 1,
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      }
+    },
+    "BeastNature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "aggression": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "appetite": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      }
+    },
+    "CellRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "z",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "z": {
+          "type": "integer",
+          "minimum": -5000000,
+          "maximum": 5000000
+        },
+        "from": {
+          "type": "integer",
+          "minimum": -5000000,
+          "maximum": 5000000
+        },
+        "to": {
+          "type": "integer",
+          "minimum": -5000000,
+          "maximum": 5000000
+        }
+      }
+    },
+    "HabitatMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characterId",
+        "count"
+      ],
+      "properties": {
+        "characterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "young": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        }
+      }
+    },
+    "HabitatDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "range",
+        "den",
+        "members"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "range": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CellRun"
+          },
+          "maxItems": 40000
+        },
+        "den": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CellRun"
+          },
+          "maxItems": 40000
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HabitatMember"
+          },
+          "maxItems": 20
+        },
+        "breeds": {
+          "type": "boolean"
+        }
+      }
+    },
+    "HabitatLife": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characterId"
+      ],
+      "properties": {
+        "characterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "nextBirthTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "HabitatState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "habitatId"
+      ],
+      "properties": {
+        "habitatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "lives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HabitatLife"
+          },
+          "maxItems": 20
         }
       }
     }

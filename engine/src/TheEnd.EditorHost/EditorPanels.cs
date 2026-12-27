@@ -713,6 +713,9 @@ public sealed class TerrainPanel : ContentControl
     private string mountainSize = "mount", mountainForm = "peaks"; private long mountainSeed = 1;
     /// <summary>What the mountain brush makes of the next stroke; null for a kind whose parts are not drawn yet: it keeps its whole pictures.</summary>
     public MountainBrush? MountainFor(string material) => MountainKit.Kinds.Contains(material) ? new() { Size = mountainSize, Form = mountainForm, Seed = mountainSeed } : null;
+    /// <summary>The ground brush is taken up: other modes of the map end.</summary>
+    public event Action? BrushOn; private Action stopBrush = () => { };
+    public void StopBrush() => stopBrush();
     public TerrainPanel(NativeViewport viewport, EditorSession session)
     {
         var stack = new StackPanel();
@@ -723,7 +726,8 @@ public sealed class TerrainPanel : ContentControl
         void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {NameOf(material)}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
         var toggle = new ToggleButton { Content = "Кисть земли", Margin = new Thickness(2), Padding = new Thickness(8, 4, 8, 4), Foreground = Ui.Text, Background = Ui.Field };
         // Checked/Unchecked, not Click: switching it from the keyboard or by UI Automation must turn the brush on too.
-        toggle.Checked += (_, _) => { active = true; Push(); }; toggle.Unchecked += (_, _) => { active = false; Push(); };
+        stopBrush = () => toggle.IsChecked = false;
+        toggle.Checked += (_, _) => { active = true; Push(); BrushOn?.Invoke(); }; toggle.Unchecked += (_, _) => { active = false; Push(); };
         stack.Children.Add(toggle);
         // The ground under the whole map: for a continent the sea. Land is painted over it, the eraser brings it back.
         var grounds = TerrainMaterials.All.Where(m => m.Kind == "paint").ToList();

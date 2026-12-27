@@ -1,0 +1,14 @@
+{
+  "color": "grey",
+  "action": "idle",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-17c0ea0e-ab85-4a6e-9a52-c4d112f1e7f2.png",
+  "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. CALM IDLE on all FOUR paws. NOT defending: muzzle CLOSED, teeth invisible, fur lies naturally, ears alert but relaxed, no snarl or crouch. Only subtle BREATHING and occasional ear and low-tail motion:1quiet standing,2small inhale,3chest expands,4ear twitches while torso holds,5gentle exhale,6tail makes a tiny low movement,7chest returns,8veryclose to1. Paws remain on EXACT same ground positions throughout, no walking, jumping, howling or zooming. Keep all limbs legible and same body size; loop8to1 smoothly.",
+  "reference": "sources/grey-guard.png"
+}

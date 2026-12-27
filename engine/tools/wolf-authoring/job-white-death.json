@@ -1,0 +1,15 @@
+{
+  "color": "white",
+  "action": "death",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 8,
+  "loop": false,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-8759622f-f329-43f3-8146-e5dc733112f9.png",
+  "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. This is a NON-GRAPHIC collapse game sequence: keep EXACTLY the standing,buckling,side-fall and final closed-eye motionless side-lying poses. No injury marks, blood or recovery. Opaque white wolf, perfectly transparent outside.",
+  "cleanupPrompt": "Precise background extraction edit of this eight-cel grey wolf collapse animation. Preserve every wolf, pose, fur texture, facial detail, leg, paw and tail EXACTLY as drawn; preserve4columns by2rows and frame alignment. Remove ONLY the white/grey backdrop, ground shadows, cloudy smears, gray haze and noise outside the animal silhouettes, including the broad strip BETWEEN the two rows. All pixels outside the8wolf silhouettes must be genuinely fully alpha-transparent; clean soft fur-edge antialiasing only, no semitransparent background fog. Inside the wolves remain fully opaque with natural fur detail. The last three cels retain closed eyes and side-lying pose. No additional content, no floor, no checkerboard, no fill background, no labels. Return the same eight-frame sheet as a clean transparent PNG.",
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-death.png"
+}

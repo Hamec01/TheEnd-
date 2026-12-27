@@ -1,0 +1,11 @@
+{
+  "beast": "bear_brown",
+  "label": "Бурый медведь",
+  "action": "howl",
+  "fps": 8,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7a15a53d-0186-4b41-86bf-47f61d8435fc.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI BROWN BEAR animation sheet. Edit reference to NEW ACTION while preserving EXACT SAME individual bear, massive torso, shoulder hump, short broad heavy head, small round ears, darknose, four plantigrade legs, big paws/longclaws, tiny tail, brownfur texture and upper-left painted lighting. Exactly8 sequential frames SAME4columns by2rows; all cells equal, same camera/bodyroot position and immutable physical head/rib/limb size. No per-action zoom, especially sleep/death/upright roar. RIGHT facing side view, never rear. Action: Bear REARS UP AND ROARS, standing on TWO HIND LEGS. Frames1-2rise from quadruped,3-5fully upright on hindlegs with frontpaws raised bent atchest, muzzle lifts and mouth WIDE roaring,6-8return tofourpaws. Same physical bear skull/rib/limb lengths; upright silhouette becomes taller, not uniformly scaled up. Upright bear is2.5m vs1.5m normally. Keep full paws and head safelyinside cells, generousmargin. No blood/gore, scenery, ground, shadows, text, frame or watermark. Generous transparent margins, no body part crosses cell border or touches canvas edge. TRUE RGBA transparent outside all silhouettes. Mature wild animal, not cute teddy, no smiling.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-92f74bca-ea40-4b47-a4bd-a0100768516e.png"
+}

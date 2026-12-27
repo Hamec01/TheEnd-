@@ -1,0 +1,12 @@
+{
+  "beast": "deer_doe",
+  "label": "Олениха",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "pixelsPerMetre": 128,
+  "description": "Adult female RED DEER DOE in painted chibi proportions, compact graceful body, FOUR LONG SLENDER LEGS with cloven HOOVES, lighter reddish-tan-brown coat, pale cream throat/belly, narrow deer muzzle, large oval alert ears, dark watchful eyes and nose, SHORT tail. Female has ABSOLUTELY NO ANTLERS, no horns or neck mane. Thinner and smaller than male stag. Serious calm closed mouth, not smiling, no fawn spots.",
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-guard.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy animal animation sprite sheet. Reference is approved WOLF ONLY FOR PAINTING STYLE, contour, fur texture and lighting. Create a different animal: Adult female RED DEER DOE in painted chibi proportions, compact graceful body, FOUR LONG SLENDER LEGS with cloven HOOVES, lighter reddish-tan-brown coat, pale cream throat/belly, narrow deer muzzle, large oval alert ears, dark watchful eyes and nose, SHORT tail. Female has ABSOLUTELY NO ANTLERS, no horns or neck mane. Thinner and smaller than male stag. Serious calm closed mouth, not smiling, no fawn spots. Upper-left light, hand-painted layered texture, muted natural colors, fine uneven dark edges like reference. Adult WILD CHIBI with large head and compact strong body, real species anatomy, no toys, clothes or accessories. Produce exactly EIGHT sequential IDLE frames arranged 4columns by2rows, reading order left-right then nextrow. Same animal size, camera, fixed support baseline and body position in every cell. Calm standing on4legs, subtle flank breathing and small ear/tail shifts; frames1and8 meet smoothly. Each entire animal incl tail/antlers/ears fits within central65% of its square cell with generous transparent margins; all cells equal. Keep physical body/head/limb lengths identical across8frames; do not zoom any frame. RIGHT facing clean side view, slightly visible front of muzzle, never rear view. No ground, shadow, scenery, text, frame, watermark or guide lines. True RGBA transparent outside the animal. This idle sheet establishes immutable scale and identity for all later action sheets.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-935443b9-83ce-4fd7-90b5-fe31e4aa57a3.png"
+}

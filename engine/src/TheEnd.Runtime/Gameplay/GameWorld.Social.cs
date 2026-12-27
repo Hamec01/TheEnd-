@@ -487,7 +487,7 @@ public sealed partial class GameWorld
             var effectiveDt = isDistant ? dt * 3.0 : dt;
 
             var actor = ResolveNpcActor(state);
-            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle") continue;
+            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null) continue;
             var dist = Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ);
             if (dist > 0.35)
             {
@@ -1844,7 +1844,7 @@ public sealed partial class GameWorld
     // ---------- Mortality, Permanent Resident Death, Replacement & Spawn Sources (P3-013, P3-014) ----------
     private void HandleActorMortalityAndRespawn(Actor actor, CharacterDefinition character)
     {
-        if (actor.ArenaRunId is not null)
+        if (actor.ArenaRunId is not null || actor.HabitatId is not null)
         {
             actor.Respawn = 0;
             return;
@@ -1986,8 +1986,8 @@ public sealed partial class GameWorld
             Z = spawnPos.Z,
             HomeX = spawnPos.X,
             HomeZ = spawnPos.Z,
-            Hp = baseChar.MaxHp,
-            MaxHp = baseChar.MaxHp
+            Hp = MaxHpOf(baseChar),
+            MaxHp = MaxHpOf(baseChar)
         };
         AddActor(newActor);
 
@@ -2131,8 +2131,8 @@ public sealed partial class GameWorld
                     Z = sz,
                     HomeX = sx,
                     HomeZ = sz,
-                    Hp = cDef.MaxHp,
-                    MaxHp = cDef.MaxHp
+                    Hp = MaxHpOf(cDef),
+                    MaxHp = MaxHpOf(cDef)
                 };
                 AddActor(newActor);
                 activeIds.Add(actorId);
@@ -2201,7 +2201,7 @@ public sealed partial class GameWorld
 
     private bool TryFindSpawnPosition(SpawnSourceDefinition sp, CharacterDefinition cDef, long genIndex, bool ignorePlayerRadius, out double x, out double z)
     {
-        var probe = new Actor { Id = "_probe", CharacterId = cDef.Id, Team = TeamOf(cDef), Hp = cDef.MaxHp, MaxHp = cDef.MaxHp };
+        var probe = new Actor { Id = "_probe", CharacterId = cDef.Id, Team = TeamOf(cDef), Hp = MaxHpOf(cDef), MaxHp = MaxHpOf(cDef) };
         var safeRad = ignorePlayerRadius ? 0.0 : (sp.SafeRadiusFromPlayer ?? 0.0);
 
         for (var attempt = 0; attempt < 12; attempt++)
@@ -2311,8 +2311,8 @@ public sealed partial class GameWorld
                 Z = gz,
                 HomeX = gx,
                 HomeZ = gz,
-                Hp = baseChar.MaxHp,
-                MaxHp = baseChar.MaxHp
+                Hp = MaxHpOf(baseChar),
+                MaxHp = MaxHpOf(baseChar)
             };
             // Keep actors on map for active/nearby/distant tier transitions
             AddActor(actor);

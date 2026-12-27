@@ -19,7 +19,7 @@ static class BeastChecks
                     .. lairs.Select((l, i) => new WorldPlacement { Id = "wolf-" + i, AssetId = "a", SpaceId = "world-main", X = l.X, Z = l.Z, Width = 1, Height = 1, Rotation = 0, Kind = "npc", Overrides = new() { Links = new() { DefinitionId = "wolf" } } })],
                 Characters = [new() { Id = "hero", Name = "hero", Role = "player", MaxHp = 5000, Armor = 0, MoveSpeed = 5, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = fists }], Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 }
             };
-            return p with { Characters = [.. p.Characters, ContentAuthoring.NewWolf(p, "beast:wolf_grey") with { Id = "wolf", AggroRadius = aggro, MaxHp = 400 }] };
+            return p with { Characters = [.. p.Characters, ContentAuthoring.NewWolf(p, "beast:wolf_grey") with { Id = "wolf", AggroRadius = aggro, MaxHp = 400, Stats = null, Nature = new() { Aggression = 0 } }] };
         }
         static void For(GameWorld w, double seconds, Action<GameWorldState>? each = null) { for (var n = 0; n < Math.Round(seconds / Tick); n++) { w.StepPart(); if (each is not null && n % 12 == 0) each(w.State()); } }
 
@@ -61,8 +61,10 @@ static class BeastChecks
         var stocked = Wood(0) with { Items = [.. ItemCatalogue.Materials] };
         check(ContentAuthoring.NewWolf(stocked, "beast:wolf_grey").LootItemIds.SequenceEqual(ContentAuthoring.WolfLoot) && ContentAuthoring.NewWolf(Wood(0), "beast:wolf_grey").LootItemIds.Count == 0, "wolves: fat, a hide and fangs are on them when the world knows these things");
         // The pictures are there for every colour.
-        var folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../assets", Beasts.Pack)); var known = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!);
-        check(Beasts.All.All(b => new[] { "run", "sleep", "attack", "guard", "howl", "death" }.All(c => known.TryGetValue(Beasts.BeastOf(b.MotionSet) + "_" + c, out var file) && File.Exists(Path.Combine(folder, file)))) && Beasts.BeastOf("look:knight") is null, "wolves: every colour has all its movements");
+        var folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../assets"));
+        check(Beasts.All.Take(4).All(b => Beasts.BeastOf(b.MotionSet)! is var beast && System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, Beasts.PackOf(beast), "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!) is var known
+            && (Beasts.KindOf(beast) == "hare" ? new[] { "run", "walk", "idle", "sleep", "eat", "alert", "hurt", "death" } : ["run", "walk", "idle", "sleep", "eat", "attack", "guard", "howl", "hurt", "death"]).All(c => known.TryGetValue(beast + "_" + c, out var file) && File.Exists(Path.Combine(folder, Beasts.PackOf(beast), file)))) && Beasts.BeastOf("look:knight") is null, "beasts: wolves of every colour and the hare have all their movements");
+        WildChecks.Run(check);
         Blood(new GameWorld(Wood(0, (30, 30))).State(), check);
     }
 

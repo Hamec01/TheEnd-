@@ -1,0 +1,10 @@
+{
+  "beast": "hare_grey",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 384,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a3c1394d-b2e0-4447-8a29-ff1831efecd2.png",
+  "prompt": "Precise action correction. This is a DEATH animation, not sleep. Keep the same8-frame4columns-by2rows hare sheet, identity, grey-brown coat, white tail, black ear tips, same head/body sizes and scale, camera, fixed cell layout, true transparent background. Change frames3-8: show an actual sideways COLLAPSE. Frame3knees give way and torso starts rotating toward viewer, frame4rolls onto its NEAR SIDE with both forepaws and bent hindlegs extending visibly in front of abdomen, frame5settles, frames6-8identical motionless side-lying corpse. Final hare rests on its flank, not belly: near cheek touching floor, closed eye, long ears lying flat backwards, four limbs visible together to side, pale underside partly visible, head atRIGHT, white tailLEFT. Do not retain tucked sleeping crouch pose. Frames1-2remain start stance and collapse initiation. No blood/gore, no bones, no symbols, no ground or shadows. All limbs/ears/tail fullyinside each cell. Do not enlarge final corpse.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6e2d0735-d1db-4961-a816-42a7a0c61b6f.png"
+}

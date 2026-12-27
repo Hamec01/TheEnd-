@@ -1,0 +1,11 @@
+{
+  "beast": "fox_red",
+  "label": "Рыжая лиса",
+  "action": "run",
+  "fps": 12,
+  "loop": true,
+  "pixelsPerMetre": 256,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b24805b8-449a-4e27-9ed1-351ea0848a9e.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED FOX animation sheet. Edit reference into NEW ACTION, preserve EXACT SAME slender fox identity, thin pointed muzzle, largepointedears, warmrussetfur, WHITE CHEST, BLACK LOWER LEGS and long full WHITE-TIPPED TAIL, fourcanine paws. Preserve head/body/limb/tail lengths, rich painted fur, upper-left lighting. Exactly8sequential frames arranged SAME4columns by2rows, fixed camera/cellcenters/bodyroot, same immutable character scale. No per-action zoom or per-frame resizing, especially sleep/death. RIGHTsideview neverrear. Action: Quick light FOX GALLOP IN PLACE:1gathered,2hindlegs push,3body extended airborne forelegs forward hindlegsback,4frontpaw touchdown,5compress,6second airborne push,7land,8gather returns. Slender fox, no heavy wolf proportions. Mature watchful wildfox, no smiling or toy proportions. Entire animal incltail andears safelyinside eachcell withlarge transparentmargins. No blood/gore, scenery, ground, shadows,text,frame,watermark. TRUE RGBA transparent outside all silhouettes.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-18606b61-5ace-42c3-aa4e-a4176de5deb3.png"
+}

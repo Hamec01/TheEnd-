@@ -1,0 +1,14 @@
+{
+  "color": "grey",
+  "action": "eat",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 6,
+  "loop": true,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6545ad52-a2e0-4a7b-a6dd-d357a3233190.png",
+  "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. EATING loop with head DOWN AT GROUND throughout all8 cels. No prey or food is drawn. Adult wolf stands onfour paws, forelegs slightly spread, hind legs planted, torso same size asguard. Neck bends down and nose/muzzle reaches between/just infront of the forepaws at ground level.1head low withjawclosed,2jawopens slightly to takebite,3head tugs back/up a LITTLE while stilllow,4jawcloses and neck tenses,5chews withsmalllowerjawmotion,6swallows withslightthroatmotion,7lowersmuzzleagain,8returns smoothly toward1. Tiny ear/tail changes, paws stay onground, body never liesdown, head NEVER lifts into upright guard stance. No visible food,bones,carcass,blood,props or effects.",
+  "reference": "sources/grey-guard.png"
+}

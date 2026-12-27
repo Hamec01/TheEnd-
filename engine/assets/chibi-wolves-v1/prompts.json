@@ -1,0 +1,421 @@
+[
+  {
+    "color": "grey",
+    "action": "run",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": true,
+    "source": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-run.png",
+    "prompt": "Use case: stylized-concept. Production sprite animation for a painted fantasy RPG. Exactly EIGHT animation cels in a precisely aligned FOUR COLUMNS by TWO ROWS grid, left-to-right then next row. Wide landscape canvas, each of the eight cells has the SAME empty canvas, camera, scale and foot baseline. ONE ADULT GREY WOLF, running in place toward screen RIGHT. Side profile/slightly front three-quarter muzzle so fierce amber eye and teeth read, ALWAYS facing right, never rear view. Chibi proportions with a big broad head, short powerful compact torso, thick ruff, bushy LOW wolf tail, four fully formed muscular canine legs with bent hocks and distinct clawed paws. Clearly a fierce WOLF: wedge-shaped long enough snout, black nose, upright pointed ears, strong cheek fur, narrowed serious amber eyes, subtly visible ivory canines. Not a puppy, plush toy, corgi, fox, husky mascot, anthropomorphic or human. Hand-painted textured medium charcoal/ash grey fur, darker saddle and ear tips, lighter cold-grey underside and cheek ruff, sophisticated dark contour with broken painterly fur edges, upper-left lighting, sober high-quality game art matching painted chibi characters. No cute smile. GENUINE 8-PHASE GALLOPING CYCLE: 1 rear push-off/front reach;2 forepaw contact with hind legs gathering;3 hindquarters compress under body;4 airborne tucked contraction;5 rear drive and forelegs extend;6 extended airborne stretch with all four distinct paws;7 forepaw landing and rear legs swing;8 gather toward next push-off. Fore/hind legs must move differently across cells, near/far legs clearly distinct, correct wolf joint anatomy and four legs total, no extra paws, phase8 connects to1. Run IN PLACE, no ground movement or speed streaks. Same wolf identity, head/body size and fur markings in every cel. Every wolf is wholly inside its own cell with at least10% transparent safety margin, paws near85% down in grounded phases and slightly higher in airborne phases; body centered horizontally in each cell. Transparent background and transparent gaps between all cells, no backdrop, floor, grass, contact shadow, labels, cell borders, letters, watermark or accessories. Full animal including all paws, ears and tail in every frame. Create a 4x2 eight-frame sprite sheet, NOT a character lineup with the same pose repeated.",
+    "editPrompt": "Edit target: the attached eight-frame grey wolf running sprite sheet. Keep this exact wolf design, grey fur markings, fierce amber eye, large chibi head, four canine legs, and ALL EIGHT different galloping poses. Keep the 4 columns by2 rows grid and right-facing camera. Correct ONLY framing: reduce each animal to about75% of its current size, centered inside its own grid cell, restoring complete natural tail tips wherever they previously touched the cell edge. Leave generous genuine TRANSPARENT padding on every side of each individual wolf, including between adjacent cels. No part of a tail, ear, muzzle or paw may touch a cell boundary. Exactly8 cels, same proportional body size and common baseline in both rows; airborne paws can rise naturally. Do not put an opaque background, checkerboard, floor, shadow, labels or border. Maintain high-detail painted fur and dark grim expression. All8 wolves should be equally crisp and on true alpha transparency; do not make a lineup of identical standing poses."
+  },
+  {
+    "color": "grey",
+    "action": "sleep",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 4,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f5075870-b85f-419d-9494-d8497051b58b.png",
+    "prompt": "Edit the attached grey-wolf sprite sheet into a NEW 8-frame animation of THE SAME wolf. Preserve exact identity: big chibi wolf head, serious amber eyes, long enough wolf muzzle, black nose, grey fur markings and thick ruff, compact powerful body, four jointed canine legs and paws, low bushy tail, textured hand-painted dark-fantasy game style and upper-left light. All wolves face screen RIGHT in profile/slightly front three-quarter muzzle, never rear. EXACTLY8 cels in4columns by2rows, in chronological order left-to-right then next row, with the same canvas size and fixed camera. Each wolf must fit INSIDE its own cell with generous15% transparent margins, identical scale across all8 cels and consistent ground baseline near80% of cell height. Nothing cropped or touching cell borders. Background and gaps truly alpha-transparent. No floor, shadow, symbols, letters, labels, accessory or watermark. This is a new action sheet, so replace the running poses rather than retaining them. SLEEP animation. The wolf is already fully lying down throughout all8 frames, curled three-quarter SIDE VIEW facing right, head resting on its FRONT PAWS at the right side, bent rear legs tucked naturally, bushy tail curled beside the body. Closed eyes and relaxed ears but recognizable adult wolf.8 breathing phases:1resting low chest,2slight inhale,3rising chest,4full inhale,5soft exhale begins,6chest lowers,7almost resting,8returns toward1. Very subtle ear/tail changes; body and paws remain grounded, head stays on paws. NOT standing, not running, no waking up in this loop. Distinct but small changes in chest breathing, no stretchy whole-body zoom."
+  },
+  {
+    "color": "grey",
+    "action": "attack",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-bef8cb0d-125f-4e51-a5d1-e7c39cd5d4ea.png",
+    "prompt": "Edit the attached grey-wolf sprite sheet into a NEW 8-frame animation of THE SAME wolf. Preserve exact identity: big chibi wolf head, serious amber eyes, long enough wolf muzzle, black nose, grey fur markings and thick ruff, compact powerful body, four jointed canine legs and paws, low bushy tail, textured hand-painted dark-fantasy game style and upper-left light. All wolves face screen RIGHT in profile/slightly front three-quarter muzzle, never rear. EXACTLY8 cels in4columns by2rows, in chronological order left-to-right then next row, with the same canvas size and fixed camera. Each wolf must fit INSIDE its own cell with generous15% transparent margins, identical scale across all8 cels and consistent ground baseline near80% of cell height. Nothing cropped or touching cell borders. Background and gaps truly alpha-transparent. No floor, shadow, symbols, letters, labels, accessory or watermark. This is a new action sheet, so replace the running poses rather than retaining them. ATTACK LUNGE AND JAW SNAP animation, one complete action:1alert neutral four-paw stance,2lowered anticipatory crouch with forepaws braced,3hind legs drive the wolf forward,4short forward airborne lunge with head extended and open jaws/ivory canines,5jaw snap with front paws reaching/planting,6follow-through low front stance,7recoil and hind paws step back under body,8return to alert four-paw stance resembling1. Fierce amber eyes and clear wolf snarl. Real leg and head pose changes, controlled short action in place, constant body size. No target, opponent, injury, blood or effects; only the wolf performing a game attack animation."
+  },
+  {
+    "color": "grey",
+    "action": "guard",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-347d79a3-79f1-401e-9ffc-dc4e860bbe28.png",
+    "prompt": "Edit the attached grey-wolf sprite sheet into a NEW 8-frame animation of THE SAME wolf. Preserve exact identity: big chibi wolf head, serious amber eyes, long enough wolf muzzle, black nose, grey fur markings and thick ruff, compact powerful body, four jointed canine legs and paws, low bushy tail, textured hand-painted dark-fantasy game style and upper-left light. All wolves face screen RIGHT in profile/slightly front three-quarter muzzle, never rear. EXACTLY8 cels in4columns by2rows, in chronological order left-to-right then next row, with the same canvas size and fixed camera. Each wolf must fit INSIDE its own cell with generous15% transparent margins, identical scale across all8 cels and consistent ground baseline near80% of cell height. Nothing cropped or touching cell borders. Background and gaps truly alpha-transparent. No floor, shadow, symbols, letters, labels, accessory or watermark. This is a new action sheet, so replace the running poses rather than retaining them. DEFENSIVE GUARD animation loop. The adult wolf remains facing RIGHT and holds its ground. 1guard stance with4paws planted and head low,2forelegs bend and shoulders hunch,3ruff bristles/ears flatten and muzzle wrinkles,4bares ivory canines in a low warning snarl,5weight shifts backward onto bent hind legs while front paws stay braced,6leans forward protectively without lunging,7closes jaw a little and shifts weight towardcenter,8return toward1. Threatening wolf expression, head protects the neck, believable paw contact and short controlled body motion. No running or jumping, no shields, no targets, no magic, no effect marks. Never becomes a friendly smiling puppy."
+  },
+  {
+    "color": "grey",
+    "action": "howl",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-500331f1-20a6-4480-970a-ff89c5cd4d5f.png",
+    "prompt": "Edit the attached grey-wolf sprite sheet into a NEW 8-frame animation of THE SAME wolf. Preserve exact identity: big chibi wolf head, serious amber eyes, long enough wolf muzzle, black nose, grey fur markings and thick ruff, compact powerful body, four jointed canine legs and paws, low bushy tail, textured hand-painted dark-fantasy game style and upper-left light. All wolves face screen RIGHT in profile/slightly front three-quarter muzzle, never rear. EXACTLY8 cels in4columns by2rows, in chronological order left-to-right then next row, with the same canvas size and fixed camera. Each wolf must fit INSIDE its own cell with generous15% transparent margins, identical scale across all8 cels and consistent ground baseline near80% of cell height. Nothing cropped or touching cell borders. Background and gaps truly alpha-transparent. No floor, shadow, symbols, letters, labels, accessory or watermark. This is a new action sheet, so replace the running poses rather than retaining them. HOWLING animation with a complete head lift, howl and return.1standing/sitting SIDE-ON profile facingright in alert pose,2settles on haunches with forepaws planted,3lifts muzzle diagonally upward,4stretches neck and opens muzzle to howl upward-right,5held howl with slightly different jaw and chest expansion,6head beginslowering/jaw starts closing,7returns muzzle towardforward-right,8returns toward1. Body remains at identical ground point, forepaws always visible, tail relaxed low along the ground. Keep wolf facial anatomy and four leg construction, muzzle truly points UP duringmiddle phases. No sound-wave icons, moon, scenery or text."
+  },
+  {
+    "color": "grey",
+    "action": "death",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fb650849-ba4c-46e0-82a5-b8fafd4ebc50.png",
+    "prompt": "Edit the attached grey-wolf sprite sheet into a NEW 8-frame animation of THE SAME wolf. Preserve exact identity: big chibi wolf head, serious amber eyes, long enough wolf muzzle, black nose, grey fur markings and thick ruff, compact powerful body, four jointed canine legs and paws, low bushy tail, textured hand-painted dark-fantasy game style and upper-left light. All wolves face screen RIGHT in profile/slightly front three-quarter muzzle, never rear. EXACTLY8 cels in4columns by2rows, in chronological order left-to-right then next row, with the same canvas size and fixed camera. Each wolf must fit INSIDE its own cell with generous15% transparent margins, identical scale across all8 cels and consistent ground baseline near80% of cell height. Nothing cropped or touching cell borders. Background and gaps truly alpha-transparent. No floor, shadow, symbols, letters, labels, accessory or watermark. This is a new action sheet, so replace the running poses rather than retaining them. DEATH / COLLAPSE game animation, non-graphic and without any wounds. ONE-WAY eight-phase sequence:1same alert adult wolf on four paws facingRIGHT,2forelegs lose strength and bend,3front shoulders and head sink towardground with hind legs still supporting,4body tips onto its visible side with legs folding naturally,5side of torso contacts ground and head lies sideways towardRIGHT,6hind legs settle and tail goes limp,7eyes fully closed and all four paws relaxed,8FINAL MOTIONLESS SIDE-LYING pose, muzzle rests on ground atRIGHT and relaxed legs visible. The final body is extended on its SIDE, NOT curled in a sleeping ball, and it MUST NOT stand back up or recover in frames6-8. Same wolf identity, body mass and fur markings in every frame; preserve 15%clear margins and ground contactline. No blood, injury marks, exposed tissue, enemies or effects. Keep full paws and tail inside every cell; eight distinct clear poses in chronological4x2grid. Frame8 remains still for game hold-last playback."
+  },
+  {
+    "color": "black",
+    "action": "attack",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ee092993-d988-4caa-8e76-7752823c1b80.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, deep charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest rather than a pale patch. Preserve the crouch, lunge, open jaws, ivory teeth and recovery EXACTLY; eight-frame action unchanged.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-attack.png"
+  },
+  {
+    "color": "black",
+    "action": "death",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-07ca7b96-8a30-40ca-87c4-75b1305b66d6.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, deep charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest rather than a pale patch. This is a NON-GRAPHIC collapse game sequence: keep EXACTLY the standing,buckling,side-fall and final closed-eye motionless side-lying poses. No injury marks, blood or recovery.",
+    "cleanupPrompt": "Precise background extraction edit of this eight-cel grey wolf collapse animation. Preserve every wolf, pose, fur texture, facial detail, leg, paw and tail EXACTLY as drawn; preserve4columns by2rows and frame alignment. Remove ONLY the white/grey backdrop, ground shadows, cloudy smears, gray haze and noise outside the animal silhouettes, including the broad strip BETWEEN the two rows. All pixels outside the8wolf silhouettes must be genuinely fully alpha-transparent; clean soft fur-edge antialiasing only, no semitransparent background fog. Inside the wolves remain fully opaque with natural fur detail. The last three cels retain closed eyes and side-lying pose. No additional content, no floor, no checkerboard, no fill background, no labels. Return the same eight-frame sheet as a clean transparent PNG.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-death.png"
+  },
+  {
+    "color": "black",
+    "action": "eat",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b108b29b-671a-4beb-85ef-5c52a06d87cb.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest. Preserve all8EATING poses EXACTLY: four paws supportstandingbody, head down atground, muzzle biting,tugging andchewing. Do not lifthead upright, lie down, add prey,food,bones,blood orprops.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-eat.png"
+  },
+  {
+    "color": "black",
+    "action": "guard",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6ae90c6e-547c-49b1-8154-7c671aea8aaa.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, deep charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest rather than a pale patch. Preserve all braced paws, defensive low weight shifts, flattened ears and warning snarls EXACTLY.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-guard.png"
+  },
+  {
+    "color": "black",
+    "action": "howl",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b2b5167b-a211-4071-b8b7-867a3104cb20.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, deep charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest rather than a pale patch. Preserve the sit, raised muzzle, open howling jaw and lowered muzzle poses EXACTLY.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-howl.png"
+  },
+  {
+    "color": "black",
+    "action": "hurt",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 16,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-9e436ebd-1258-4b20-a1bc-30ea828558b1.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest. Preserve all8NON-GRAPHIC hurt-recoil-and-recovery poses EXACTLY: recoilhead, earsback, brief offbalance then neutral stance. No wounds,blood,effects ordeath.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-hurt.png"
+  },
+  {
+    "color": "black",
+    "action": "idle",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a8e9ec3a-5281-4892-84a8-1ea73be7ad8b.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest. All8poses remain CALM IDLE: closed mouth, no visible teeth, paws fixed and subtle breathing/ear motion.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-idle.png"
+  },
+  {
+    "color": "black",
+    "action": "run",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7dfbfcbb-9c42-4832-aab9-18b20a0448d6.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, deep charcoal-black and cool blue-black fur, low-contrast slate grey highlights on individual fur tufts so the silhouette reads on dark terrain. No pale grey saddle or white chest; retain black richness without a solid flat silhouette.",
+    "editPrompt": "Edit target: the attached eight-frame grey wolf running sprite sheet. Keep this exact wolf design, grey fur markings, fierce amber eye, large chibi head, four canine legs, and ALL EIGHT different galloping poses. Keep the 4 columns by2 rows grid and right-facing camera. Correct ONLY framing: reduce each animal to about75% of its current size, centered inside its own grid cell, restoring complete natural tail tips wherever they previously touched the cell edge. Leave generous genuine TRANSPARENT padding on every side of each individual wolf, including between adjacent cels. No part of a tail, ear, muzzle or paw may touch a cell boundary. Exactly8 cels, same proportional body size and common baseline in both rows; airborne paws can rise naturally. Do not put an opaque background, checkerboard, floor, shadow, labels or border. Maintain high-detail painted fur and dark grim expression. All8 wolves should be equally crisp and on true alpha transparency; do not make a lineup of identical standing poses.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-run.png"
+  },
+  {
+    "color": "black",
+    "action": "sleep",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 4,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-155535ce-c27e-455f-8985-a063ce5c9e34.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, deep charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest rather than a pale patch. Preserve all closed-eyed sleeping poses and tiny breathing changes.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-sleep.png"
+  },
+  {
+    "color": "black",
+    "action": "walk",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-1af6e925-5b4e-4e40-b52a-4338aa452c88.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: BLACK WOLF, charcoal-black and cool blue-black textured fur, restrained slate-grey highlights, black chest. Preserve the SLOW FOUR-BEAT WALK EXACTLY, all8one-paw-at-a-time stepping poses, head low, mouth closed, grounded supporting paws. Never substitute run or airborne poses.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-walk.png"
+  },
+  {
+    "color": "grey",
+    "action": "eat",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6545ad52-a2e0-4a7b-a6dd-d357a3233190.png",
+    "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. EATING loop with head DOWN AT GROUND throughout all8 cels. No prey or food is drawn. Adult wolf stands onfour paws, forelegs slightly spread, hind legs planted, torso same size asguard. Neck bends down and nose/muzzle reaches between/just infront of the forepaws at ground level.1head low withjawclosed,2jawopens slightly to takebite,3head tugs back/up a LITTLE while stilllow,4jawcloses and neck tenses,5chews withsmalllowerjawmotion,6swallows withslightthroatmotion,7lowersmuzzleagain,8returns smoothly toward1. Tiny ear/tail changes, paws stay onground, body never liesdown, head NEVER lifts into upright guard stance. No visible food,bones,carcass,blood,props or effects.",
+    "reference": "sources/grey-guard.png"
+  },
+  {
+    "color": "grey",
+    "action": "hurt",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 16,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-4440778b-3280-40a2-bc52-3127407537f9.png",
+    "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. HURT / HIT REACTION, NON-GRAPHIC one-shot with recovery.1neutral closed-mouth stance onfour paws;2torso jerks sideways/back as if startled from the side;3head recoils and forepaw lifts slightly, ears pinned;4strongest recoil with mouth slightly open, body twisted but still recognizably side-on facingRIGHT;5regains balance and plants liftedpaw;6head returns, ears still back;7almost neutral;8same standing pose as1. No wounds, blood, projectiles, opponent, hit flash, falling over or death. Actual short recoil motion of torso and head, brief grounded weight shifts, not eight copies ofstanding. Stable camera, same body mass as guard.8tofinalhold, not looping.",
+    "reference": "sources/grey-guard.png"
+  },
+  {
+    "color": "grey",
+    "action": "idle",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-17c0ea0e-ab85-4a6e-9a52-c4d112f1e7f2.png",
+    "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. CALM IDLE on all FOUR paws. NOT defending: muzzle CLOSED, teeth invisible, fur lies naturally, ears alert but relaxed, no snarl or crouch. Only subtle BREATHING and occasional ear and low-tail motion:1quiet standing,2small inhale,3chest expands,4ear twitches while torso holds,5gentle exhale,6tail makes a tiny low movement,7chest returns,8veryclose to1. Paws remain on EXACT same ground positions throughout, no walking, jumping, howling or zooming. Keep all limbs legible and same body size; loop8to1 smoothly.",
+    "reference": "sources/grey-guard.png"
+  },
+  {
+    "color": "grey",
+    "action": "walk",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-e62efb51-49ee-4aad-a3dc-57e68874c317.png",
+    "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. SLOW STALKING WALK IN PLACE, head held low, mouth closed, no teeth. A true FOUR-BEAT WALK with one paw stepping at a time and at least2-3paws supporting at every phase, never galloping or airborne.8phases:1left hind beginsforward,2left hind lands,3left fore lifts and reaches,4left fore lands,5right hind beginsforward,6right hind lands,7right fore lifts and reaches,8right fore lands and returns smoothly toward1. Near/far paws distinct, joints bend like a real canine, body shifts gently above feet, no paw duplication or sliding. SAME torso/head size as guard reference. Fixed center, subtle verticalmotion only, no travel acrosscell.",
+    "reference": "sources/grey-guard.png"
+  },
+  {
+    "color": "white",
+    "action": "attack",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ac9b3bb9-fd63-4ac6-92b3-45c329fe97bc.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve the crouch, lunge, open jaws, ivory teeth and recovery EXACTLY; eight-frame action unchanged. Opaque white fur inside the silhouette, genuine transparency outside.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-attack.png"
+  },
+  {
+    "color": "white",
+    "action": "death",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-8759622f-f329-43f3-8146-e5dc733112f9.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. This is a NON-GRAPHIC collapse game sequence: keep EXACTLY the standing,buckling,side-fall and final closed-eye motionless side-lying poses. No injury marks, blood or recovery. Opaque white wolf, perfectly transparent outside.",
+    "cleanupPrompt": "Precise background extraction edit of this eight-cel grey wolf collapse animation. Preserve every wolf, pose, fur texture, facial detail, leg, paw and tail EXACTLY as drawn; preserve4columns by2rows and frame alignment. Remove ONLY the white/grey backdrop, ground shadows, cloudy smears, gray haze and noise outside the animal silhouettes, including the broad strip BETWEEN the two rows. All pixels outside the8wolf silhouettes must be genuinely fully alpha-transparent; clean soft fur-edge antialiasing only, no semitransparent background fog. Inside the wolves remain fully opaque with natural fur detail. The last three cels retain closed eyes and side-lying pose. No additional content, no floor, no checkerboard, no fill background, no labels. Return the same eight-frame sheet as a clean transparent PNG.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-death.png"
+  },
+  {
+    "color": "white",
+    "action": "eat",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-5d8b6b51-4b37-42b8-89b1-cbfa31cfceab.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve all8EATING poses EXACTLY: four paws supportstandingbody, head down atground, muzzle biting,tugging andchewing. Do not lifthead upright, lie down, add prey,food,bones,blood orprops. Opaque white animal, fully transparentoutside.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-eat.png"
+  },
+  {
+    "color": "white",
+    "action": "guard",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-08c29a95-e809-4055-81e7-d040a4d607ec.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve all braced paws, defensive low weight shifts, flattened ears and warning snarls EXACTLY. White fur opaque, background fully clear.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-guard.png"
+  },
+  {
+    "color": "white",
+    "action": "howl",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ae72d16b-648a-46c7-a246-72f624fba868.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve the sit, raised muzzle, open howling jaw and lowered muzzle poses EXACTLY. The white wolf itself remains fully opaque; everything outside it is clear.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-howl.png"
+  },
+  {
+    "color": "white",
+    "action": "hurt",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 16,
+    "loop": false,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-196c05e0-9a1d-476d-afef-35938a0e2df7.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve all8NON-GRAPHIC hurt-recoil-and-recovery poses EXACTLY: recoilhead, earsback, brief offbalance then neutral stance. No wounds,blood,effects ordeath. White animal opaque, outside transparent.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-hurt.png"
+  },
+  {
+    "color": "white",
+    "action": "idle",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ab437402-3447-4fb9-834a-94b2207f579f.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. All8poses remain CALM IDLE: closed mouth, no visible teeth, paws fixed and subtle breathing/ear motion. Opaque white wolf, fully clear outside.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-idle.png"
+  },
+  {
+    "color": "white",
+    "action": "run",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7634a8ba-5e8f-4490-847c-4e2c399644db.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, luminous natural ivory-white and cold silver-white fur, subtle blue-grey fur shadows, small cream highlights, dark charcoal outlines at overlaps. Predominantly WHITE coat rather than grey, but retain detailed textured fur, black nose and fierce amber eyes.",
+    "editPrompt": "Edit target: the attached eight-frame grey wolf running sprite sheet. Keep this exact wolf design, grey fur markings, fierce amber eye, large chibi head, four canine legs, and ALL EIGHT different galloping poses. Keep the 4 columns by2 rows grid and right-facing camera. Correct ONLY framing: reduce each animal to about75% of its current size, centered inside its own grid cell, restoring complete natural tail tips wherever they previously touched the cell edge. Leave generous genuine TRANSPARENT padding on every side of each individual wolf, including between adjacent cels. No part of a tail, ear, muzzle or paw may touch a cell boundary. Exactly8 cels, same proportional body size and common baseline in both rows; airborne paws can rise naturally. Do not put an opaque background, checkerboard, floor, shadow, labels or border. Maintain high-detail painted fur and dark grim expression. All8 wolves should be equally crisp and on true alpha transparency; do not make a lineup of identical standing poses.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-run.png"
+  },
+  {
+    "color": "white",
+    "action": "sleep",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 4,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-07560d9e-a6bb-4922-808a-d7d2a53398c1.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve all closed-eyed sleeping poses and tiny breathing changes. The white fur INSIDE the wolf is fully opaque, only the outside is transparent.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-sleep.png"
+  },
+  {
+    "color": "white",
+    "action": "walk",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fa2aca00-f117-44f7-9a6d-bf7b28b94eba.png",
+    "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve the SLOW FOUR-BEAT WALK EXACTLY, all8one-paw-at-a-time stepping poses, head low, mouth closed, grounded supporting paws. Never substitute run or airborne poses. Opaque white wolf, fully clear outside.",
+    "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-walk.png"
+  }
+]

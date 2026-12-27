@@ -1,0 +1,11 @@
+{
+  "beast": "hare_grey",
+  "label": "Серый заяц",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "pixelsPerMetre": 384,
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-guard.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy animal animation sprite sheet. Reference is approved WOLF ONLY FOR PAINTING STYLE, contour, lighting; create a different animal: adult wild GREY-BROWN HARE, NOT A WOLF or pet rabbit. Short compact strong body, large but realistic alert chibi head, narrow hare muzzle, long ears with BLACK TIPS, dark watchful eyes, large powerful hind legs, small forepaws, short WHITE tail. Serious wild animal, no smile, no clothes. Upper-left light, painterly layered fur, muted natural brown-grey, fine uneven dark edges like reference. Produce exactly EIGHT sequential IDLE frames arranged 4columns by2rows, reading order left-right then nextrow. Same animal size, camera, fixed support baseline and same body position in every cell. Calm standing crouch on four paws, subtle breathing in flank, small ear twitch and tiny nose movements; frames1and8 meet smoothly. Each entire hare incl ears tail fits within central65% of its square cell with generous transparent margins; all cells equal. Absolute character scale must remain fixed; do NOT enlarge later frames. Right facing clean side view, slightly visible front of muzzle, never rear view. No ground, shadow, scenery, text, frame, watermark or guide lines. True RGBA transparent outside the animal. This idle sheet establishes scale and identity for all later action sheets; keep head/body/ear lengths consistent in all8frames.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-35400d82-d49e-471f-be53-fb8227830792.png"
+}

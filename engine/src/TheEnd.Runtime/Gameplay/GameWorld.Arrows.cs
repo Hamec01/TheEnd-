@@ -42,7 +42,7 @@ public sealed partial class GameWorld
     private static bool IsShot(AttackDefinition? attack) => attack?.Type == Shot;
     private bool Shoots(Actor actor) => IsShot(AttacksOf(actor)[0]);
     /// <summary>Whether the fighter can strike at the target from here: near enough, and for a shot with nothing in the way.</summary>
-    private bool InReach(Actor actor, Actor target) => Distance(actor, target) <= Reach(actor) + ActorRadius * .5
+    private bool InReach(Actor actor, Actor target) => Distance(actor, target) <= Reach(actor) + BodyRadius(target) - ActorRadius * .5
         && (!Shoots(actor) || ClearLine(actor.X, actor.Z, target.X, target.Z));
 
     /// <summary>Whether the hero has what the weapon shoots. Others always do: nobody counts the arrows of an NPC.</summary>
@@ -77,12 +77,12 @@ public sealed partial class GameWorld
             arrow.X += arrow.DirX * travel / parts; arrow.Z += arrow.DirZ * travel / parts; arrow.Traveled += travel / parts;
             if (arrow.X < 0 && RoomAt(arrow.X, arrow.Z) is null || arrow.Z < 0 || arrow.X > Width || arrow.Z > Depth) { effects.Remove(arrow); return; }
             Actor? met = null; var nearest = double.MaxValue;
-            ActorsNear(arrow.X, arrow.Z, ActorRadius + ArrowRadius, nearBuffer);
+            ActorsNear(arrow.X, arrow.Z, ActorRadius * Beasts.MostGirth + ArrowRadius, nearBuffer);
             foreach (var target in nearBuffer)
             {
                 if (target == owner || !target.Alive || !Hostile(owner, target)) continue;
                 var far = Distance(arrow.X, arrow.Z, target.X, target.Z);
-                if (far <= ActorRadius + ArrowRadius && far < nearest) (met, nearest) = (target, far);
+                if (far <= BodyRadius(target) + ArrowRadius && far < nearest) (met, nearest) = (target, far);
             }
             if (met is not null) { Strikes(arrow, owner, met); effects.Remove(arrow); return; }
             if (MountainAt(arrow.X, arrow.Z) || ObstaclesNear(arrow.X, arrow.Z, 0).Any(o => Inside(o, arrow.X, arrow.Z, 0)))

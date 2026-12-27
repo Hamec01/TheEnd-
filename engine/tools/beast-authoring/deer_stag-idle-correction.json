@@ -1,0 +1,11 @@
+{
+  "beast": "deer_stag",
+  "label": "Олень с рогами",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7e9c85dd-233b-4dfb-aa00-c3d09f29fa1a.png",
+  "prompt": "Precise transparent cutout cleanup of this8-frame painted deer stag sprite sheet. REMOVE every grey OVAL GROUND SHADOW under the hooves, every detached stray patch and haze outside the animal. True zero alpha outside the actual deer fur, antlers and hooves. Do not retain a grey floor, oval, white or colored halo. Preserve ALL EIGHT STAGS EXACTLY: original body/head/antler geometry, four long hoofed legs, mane, texture, colors, poses, fixed body scale, camera and4columns by2rows grid. Do not crop or cut off any antler tine or hoof. Keep transparent margins in all cells. No other changes, no text or guides.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-786b4f3b-4eca-4e30-9a3d-5c02c420505f.png"
+}

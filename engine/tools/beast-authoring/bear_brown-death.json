@@ -1,0 +1,11 @@
+{
+  "beast": "bear_brown",
+  "label": "Бурый медведь",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7a15a53d-0186-4b41-86bf-47f61d8435fc.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI BROWN BEAR animation sheet. Edit reference to NEW ACTION while preserving EXACT SAME individual bear, massive torso, shoulder hump, short broad heavy head, small round ears, darknose, four plantigrade legs, big paws/longclaws, tiny tail, brownfur texture and upper-left painted lighting. Exactly8 sequential frames SAME4columns by2rows; all cells equal, same camera/bodyroot position and immutable physical head/rib/limb size. No per-action zoom, especially sleep/death/upright roar. RIGHT facing side view, never rear. Action: DEATH, body genuinely collapses onto NEAR SIDE.1normal stance,2knees buckle,3shoulder drops,4roll onto flank,5settles,6-8IDENTICAL motionless bear lies on its SIDE, head atRIGHT, cheek rests onground, bent paws visible together in front of pale underside, eyesclosed. NOT belly-down sleeping crouch. No blood/gore or bones; no zoom, same body length. No blood/gore, scenery, ground, shadows, text, frame or watermark. Generous transparent margins, no body part crosses cell border or touches canvas edge. TRUE RGBA transparent outside all silhouettes. Mature wild animal, not cute teddy, no smiling.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7961c6c1-1f7b-4449-bac9-adcb8440d49e.png"
+}

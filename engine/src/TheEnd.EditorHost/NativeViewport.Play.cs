@@ -303,7 +303,7 @@ public sealed partial class NativeViewport
         var character = actor.CharacterId is { } known && ReferenceEquals(playCharactersOf, project) ? playCharacters.GetValueOrDefault(known) : project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
         if (DrawRemains(actor, character, position)) return;
         if (dead) tint = Rotten(tint, actor);
-        if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = 1.05f;
+        if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = (float)(Beasts.Horned(beast) ? 2.2 : Beasts.LifeOf(Beasts.KindOf(beast)).Size is > 1 and var large ? 1.35 * large : 1.05) * (actor.Growth is { } grown && grown < 1 ? BeastSize(actor) : 1);
         else if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))

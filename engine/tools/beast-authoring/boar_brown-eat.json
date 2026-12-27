@@ -1,0 +1,11 @@
+{
+  "beast": "boar_brown",
+  "label": "Бурый вепрь",
+  "action": "eat",
+  "fps": 6,
+  "loop": true,
+  "pixelsPerMetre": 192,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-eeed4d79-a47a-45fb-8acc-0c14c40f2e34.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI BROWN BOAR animation sheet. Edit reference into NEW ACTION, preserve EXACT SAME massivebristlyboar, heavyhead, broadPIG SNOUT androundnostrils, tinyserious eyes, pairedcurvedupIVORY TUSKS, mohawkridgeback, fourshortstronglegswithCLOVEN HOOVES, tinythin tail. Preserve skull/rib/limb/tusklengths, paintedbrownbristlesandupper-leftlight. Exactly8sequentialframes arranged SAME4columns by2rows; fixedcamera/cellcenters/bodyroot, immutablecharacterscale. Nozoom/resizeanyaction, especiallysleep/death. RIGHTsideviewneverrear. Action: Boar EATS/ROOTS using PIG SNOUT: ALL8frames standingonfourhooves withheavyheadDOWN ATGROUND, snoutpressesand nudgesearthleft-right, smalljawchewing, tusksremainattached. Draw NOground, soil, plants, food orprey; onlyanimals'posessuggestrooting. Not sleeping. Maturewildanimal,notcartoonpig,nosmiling. Fullbodyinclearcellmargins,nothingclipped. No blood/gore, scenery, ground, shadows,text,frame,watermark. TRUE RGBA transparent outside all silhouettes.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ed60d36a-10dd-4a7c-81d5-22a4e3fa789c.png"
+}

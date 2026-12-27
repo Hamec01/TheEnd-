@@ -1,0 +1,14 @@
+{
+  "color": "grey",
+  "action": "walk",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 8,
+  "loop": true,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-e62efb51-49ee-4aad-a3dc-57e68874c317.png",
+  "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. SLOW STALKING WALK IN PLACE, head held low, mouth closed, no teeth. A true FOUR-BEAT WALK with one paw stepping at a time and at least2-3paws supporting at every phase, never galloping or airborne.8phases:1left hind beginsforward,2left hind lands,3left fore lifts and reaches,4left fore lands,5right hind beginsforward,6right hind lands,7right fore lifts and reaches,8right fore lands and returns smoothly toward1. Near/far paws distinct, joints bend like a real canine, body shifts gently above feet, no paw duplication or sliding. SAME torso/head size as guard reference. Fixed center, subtle verticalmotion only, no travel acrosscell.",
+  "reference": "sources/grey-guard.png"
+}

@@ -1,0 +1,14 @@
+{
+  "color": "grey",
+  "action": "hurt",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 16,
+  "loop": false,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-4440778b-3280-40a2-bc52-3127407537f9.png",
+  "prompt": "Edit the attached GREY WOLF guard sheet into a NEW 8-frame animation of THE SAME adult chibi wolf. Use the existing guard as the scale and anatomy reference: same large head, muzzle length, ruff, grey fur markings, body mass, canine joints, four full paws, low bushy wolf tail, amber eyes, painterly dark-fantasy game style and light from upper left. Keep exact4columns by2rows layout and canvas size. Each cell has the SAME fixed side camera facingRIGHT, same wolf size as the reference guard, stable ground baseline, and15%transparent margins. Full ears, paws and tail inside every cell. Genuine clean transparent PNG, no background, floor, shadow, writing, borders or accessories. Eight distinct consecutive cels readleft-to-right then nextrow. Preserve wolf anatomy; not a puppy or plush toy. HURT / HIT REACTION, NON-GRAPHIC one-shot with recovery.1neutral closed-mouth stance onfour paws;2torso jerks sideways/back as if startled from the side;3head recoils and forepaw lifts slightly, ears pinned;4strongest recoil with mouth slightly open, body twisted but still recognizably side-on facingRIGHT;5regains balance and plants liftedpaw;6head returns, ears still back;7almost neutral;8same standing pose as1. No wounds, blood, projectiles, opponent, hit flash, falling over or death. Actual short recoil motion of torso and head, brief grounded weight shifts, not eight copies ofstanding. Stable camera, same body mass as guard.8tofinalhold, not looping.",
+  "reference": "sources/grey-guard.png"
+}

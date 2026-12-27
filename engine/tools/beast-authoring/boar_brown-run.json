@@ -1,0 +1,11 @@
+{
+  "beast": "boar_brown",
+  "label": "Бурый вепрь",
+  "action": "run",
+  "fps": 12,
+  "loop": true,
+  "pixelsPerMetre": 192,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-eeed4d79-a47a-45fb-8acc-0c14c40f2e34.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI BROWN BOAR animation sheet. Edit reference into NEW ACTION, preserve EXACT SAME massivebristlyboar, heavyhead, broadPIG SNOUT androundnostrils, tinyserious eyes, pairedcurvedupIVORY TUSKS, mohawkridgeback, fourshortstronglegswithCLOVEN HOOVES, tinythin tail. Preserve skull/rib/limb/tusklengths, paintedbrownbristlesandupper-leftlight. Exactly8sequentialframes arranged SAME4columns by2rows; fixedcamera/cellcenters/bodyroot, immutablecharacterscale. Nozoom/resizeanyaction, especiallysleep/death. RIGHTsideviewneverrear. Action: Powerful heavy CHARGING RUN IN PLACE:1gathered,2hindhooves push,3bodyextends forward,4fronthoof contact,5compresses weight,6secondpush,7land,8gather returns. Head low like batteringram, snout/TUSKS forward. No long canine paws. Maturewildanimal,notcartoonpig,nosmiling. Fullbodyinclearcellmargins,nothingclipped. No blood/gore, scenery, ground, shadows,text,frame,watermark. TRUE RGBA transparent outside all silhouettes.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-62ca3e88-63d4-4dba-97f5-65b6624bc2be.png"
+}

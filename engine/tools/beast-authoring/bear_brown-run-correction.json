@@ -1,0 +1,11 @@
+{
+  "beast": "bear_brown",
+  "label": "Бурый медведь",
+  "action": "run",
+  "fps": 12,
+  "loop": true,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a23be54d-40a1-4e88-84e6-37047ba0a13b.png",
+  "prompt": "Precise sprite-cell framing repair. This8-frame RUN sheet has parts touching/cut by some cell boundaries. Repaint the eight RUN poses safely inside their OWN cells, SAME4columns by2rows layout. Preserve EXACT SAME character identity, fur colors, physical SKULL, RIB CAGE and LIMB SIZE and overall body proportions as the input. DO NOT uniformly shrink the animal or zoom the action out. Instead make the running STRIDE MORE COMPACT and CENTER each animal more accurately in its cell; bend the tail naturally if needed. Reconstruct any missing clipped paw/toe/tail tip. Each complete silhouette including every paw and tail must have at least7% of a cell's width of TRANSPARENT MARGIN on left/right, and generous top/bottom margin. Nothing may enter another cell. Keep a coherent eight-phase running cycle with airborne extension and grounded contact, right facing, fixed body root at cell center, same animal scale across all frames. Keep massive brown bear torso/shoulder hump, short round ears, broad bear muzzle, FOUR heavy paws with claws, tiny tail. Mature painted dark-fantasy texture, upper-left lighting. No background, shadows, text, guides, borders or symbols. True RGBA zero alpha outside the animal.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f5fee43f-8ec3-4671-b961-4687db84d9fb.png"
+}

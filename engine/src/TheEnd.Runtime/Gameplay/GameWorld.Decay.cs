@@ -20,7 +20,7 @@ public sealed partial class GameWorld
         {
             if (body.Alive || body.Id == PlayerId || body.Decay >= Gone) continue;
             body.Decay = Math.Min(Gone, body.Decay + DecayPerTick * (Distance(body, player) > SeenMetres ? UnseenDecay : 1));
-            if (body.Decay >= Gone && IsCorpse(body)) (gone ??= []).Add(body);
+            if (body.Decay >= Gone && (IsCorpse(body) || body.HabitatId is not null)) (gone ??= []).Add(body);
         }
         // One who may yet come back stays in the world, only without a body.
         if (gone is not null) foreach (var body in gone) RemoveActor(body);

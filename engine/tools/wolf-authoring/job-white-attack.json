@@ -1,0 +1,14 @@
+{
+  "color": "white",
+  "action": "attack",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 12,
+  "loop": false,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ac9b3bb9-fd63-4ac6-92b3-45c329fe97bc.png",
+  "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve the crouch, lunge, open jaws, ivory teeth and recovery EXACTLY; eight-frame action unchanged. Opaque white fur inside the silhouette, genuine transparency outside.",
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-attack.png"
+}

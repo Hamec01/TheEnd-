@@ -668,6 +668,16 @@ public static class GameplayRules
                 Warn($"npcArchetypes[{arch.Id}].autonomyMode", $"Шаблон NPC «{arch.Name}»: режим автономности 'ambient' пока не имеет отдельного ИИ толпы и работает как декоративный сценарный режим.", "archetype.autonomy.ambient_unsupported");
         }
 
+        foreach (var habitat in p.Habitats)
+        {
+            var at = $"habitats[{habitat.Id}]";
+            if (habitat.Range.Count == 0 && habitat.Den.Count == 0) Warn(at + ".range", $"Ареал «{habitat.Name}» ещё не нарисован: в нём никто не появится.");
+            if (habitat.Members.Sum(m => m.Count + (m.Young ?? 0)) == 0) Warn(at + ".members", $"В ареале «{habitat.Name}» никто не живёт: добавьте животных.");
+            if (habitat.Members.GroupBy(m => m.CharacterId).Any(g => g.Count() > 1)) Error(at + ".members", $"Ареал «{habitat.Name}»: одно животное указано дважды.", "habitat.member.twice");
+            foreach (var member in habitat.Members)
+                if (!characters.TryGetValue(member.CharacterId, out var lives)) Error(at + ".members", $"Ареал «{habitat.Name}»: персонаж «{member.CharacterId}» не существует.", "habitat.member.missing");
+                else if (lives.Role == "player") Error(at + ".members", $"Ареал «{habitat.Name}»: герой не может жить в ареале.", "habitat.member.hero");
+        }
         foreach (var sp in p.SpawnSources)
         {
             var spPath = $"spawnSources[{sp.Id}]";
@@ -739,6 +749,8 @@ public static class GameplayRules
             if (st.ZoneId == id || st.LeaderCharacterId == id || st.Vacancies.Any(v => v.HolderCharacterId == id || v.ReplacementArchetypeId == id)) result.Add("поселение " + st.Name);
         foreach (var sp in p.SpawnSources)
             if (sp.ZoneId == id || sp.Entries.Any(e => e.CharacterId == id || e.ArchetypeId == id)) result.Add("спавнер " + sp.Name);
+        foreach (var h in p.Habitats)
+            if (h.Members.Any(m => m.CharacterId == id)) result.Add("ареал " + h.Name);
         foreach (var a in p.Arenas)
             if (a.Waves.Any(w => w.CharacterId == id) || a.RewardItemIds.Contains(id)) result.Add("арена " + a.Name);
         foreach (var q in p.Quests)

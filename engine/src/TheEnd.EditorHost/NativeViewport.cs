@@ -329,6 +329,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 DrawSnapGrid(rect.Right, rect.Bottom);
                 DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                DrawHabitats((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawSpawnSources((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawColliders((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawBrush((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
@@ -723,6 +724,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         {
             var key = (int)wParam.ToInt64();
             if (key == 0x20) spaceHeld = true;
+            else if (habitatMode && key == 0x1B) HabitatLeft?.Invoke();
             else if (ZoneKey(key)) { }
             else if (key == 0x1B && markDoorId is not null) MarkDoor(null);
             else if (key == 0x1B && brush is not null) { SetBrush(null); BrushCancelled?.Invoke(); }
@@ -733,7 +735,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (msg == 0x0201 && play is null && MinimapClick(hwnd, point)) { handled = true; return IntPtr.Zero; }
         if (msg == 0x0201 && spaceHeld) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; return IntPtr.Zero; }
         if (msg == 0x0202 && drag is not null) { drag = null; ReleaseCapture(); handled = true; return IntPtr.Zero; }
-        if (play is null && drawList is not null && drag is null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && (markDoorId is not null || msg == 0x0203 && brush is null && !zoneMode && !colliderMode && activeTool == "select") && GetClientRect(hwnd, out var doorRect))
+        if (play is null && drawList is not null && drag is null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && (markDoorId is not null || msg == 0x0203 && brush is null && !zoneMode && !habitatMode && !colliderMode && activeTool == "select") && GetClientRect(hwnd, out var doorRect))
         {
             var at = XPoint.Transform(point, Matrix.Invert(Camera(doorRect.Right, doorRect.Bottom)));
             if (MarkInput(hwnd, msg, at) || msg == 0x0203 && DoubleClick(at)) { handled = true; return IntPtr.Zero; }
@@ -742,6 +744,8 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         {
             if (BrushInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(Camera(brushRect.Right, brushRect.Bottom))))) { handled = true; return IntPtr.Zero; }
         }
+        if (habitatMode && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0204 or 0x0205 && drag is null && GetClientRect(hwnd, out var landRect)
+            && HabitatInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(Camera(landRect.Right, landRect.Bottom))))) { handled = true; return IntPtr.Zero; }
         if (zoneMode && drawList is not null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && drag is null && GetClientRect(hwnd, out var zoneRect))
         {
             var camera = Camera(zoneRect.Right, zoneRect.Bottom);

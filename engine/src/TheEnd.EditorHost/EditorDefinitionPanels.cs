@@ -216,7 +216,9 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
     {
         row.Children.Add(Ui.Button("＋ Новый персонаж", () => Create("neutral")));
         row.Children.Add(Ui.Button("＋ Новый враг", () => Create("hostile")));
-        row.Children.Add(Ui.Button("＋ Новый волк", CreateWolf, "Живёт у места, где поставлен: спит, гуляет, воет. Пока его не тронут, не нападает; тронули одного — отвечают все волки рядом. Окрас меняется в «Вид»."));
+        row.Children.Add(Ui.Button("＋ Новый волк", () => CreateBeast("beast:wolf_grey"), "Живёт стаей: в ареале (панель «Ареалы») или у места, где поставлен. Чужих на своей земле то пропустит, то прогонит, то нападёт. Окрас меняется в «Вид»."));
+        var animals = new ContextMenu(); foreach (var (look, name) in Beasts.All) { var item = new MenuItem { Header = name }; item.Click += (_, _) => CreateBeast(look); animals.Items.Add(item); }
+        var another = Ui.Button("＋ Животное ▾", () => animals.IsOpen = true, "Заяц, олень, вепрь, лиса, медведь, волк. Характеристики и нрав уже заданы, их можно изменить."); animals.PlacementTarget = another; row.Children.Add(another);
         row.Children.Add(Ui.Button("Дублировать", () =>
         {
             if (Session.Project is not { } p || Current is not { } c) return;
@@ -230,13 +232,18 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         }, "Не удалит персонажа, которого используют квест, арена или карта: скажет, кто именно."));
     }
     private void SaveIfNeeded() => SaveDraft();
-    private void CreateWolf()
+    private void CreateBeast(string look)
     {
         if (Session.Project is not { } p) return;
-        // What is taken from it comes with it, when the project does not know these things yet.
-        var things = ItemCatalogue.Materials.Where(m => ContentAuthoring.WolfLoot.Contains(m.Id) && p.Items.All(i => i.Id != m.Id)).ToList();
-        var value = ContentAuthoring.NewWolf(p with { Items = [.. p.Items, .. things] }, Beasts.All[0].MotionSet);
-        if (Session.Apply([.. things.Select(t => EditorSession.Op("item.upsert") with { Item = t }), .. SaveOperations(value)], $"Создан: {value.Name}.")) Select(value.Id);
+        var (operations, value) = NewBeast(p, look); if (Session.Apply(operations, $"Создан: {value.Name}.")) Select(value.Id);
+    }
+    /// <summary>A new animal, and with it what can be taken from it when the project does not know these things yet.</summary>
+    public static (List<EditOperation> Operations, CharacterDefinition Beast) NewBeast(ProjectDocument p, string look)
+    {
+        var loot = ContentAuthoring.LootOf(look);
+        var things = ItemCatalogue.Materials.Where(m => loot.Contains(m.Id) && p.Items.All(i => i.Id != m.Id)).ToList();
+        var value = ContentAuthoring.NewBeast(p with { Items = [.. p.Items, .. things] }, look);
+        return ([.. things.Select(t => EditorSession.Op("item.upsert") with { Item = t }), EditorSession.Op("character.upsert") with { Character = value }], value);
     }
     private void Create(string role)
     {
@@ -283,7 +290,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var picture = new ContentControl(); l.Children.Add(picture);
         void ShowLook()
         {
-            var beast = Beasts.BeastOf(look.Value); var painted = System.IO.Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.Pack, beast + "_howl-right.png");
+            var beast = Beasts.BeastOf(look.Value); var painted = System.IO.Path.Combine(AppContext.BaseDirectory, "asset-packs", beast is null ? Beasts.Pack : Beasts.PackOf(beast), beast + "_idle-right.png");
             picture.Content = beast is not null ? System.IO.File.Exists(painted) ? Preview(painted, [0, 0, 512, 384]) : null : ChibiRig.LookOf(look.Value) is { } id && Session.Library.Rig is { } rig && rig.Looks.TryGetValue(id, out var known) && known.Heads.TryGetValue("/neutral", out var cell)
                 ? Preview(Session.Library.RigFilePath(known.Sheet), cell) : null;
         }
@@ -291,12 +298,24 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var tint = Field(l, "Оттенок (#rrggbb)", c.Tint);
 
         var stats = new GroupBox { Header = "Характеристики" }; var s = new StackPanel(); stats.Content = s; f.Children.Add(stats);
-        var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Агрессия, м", c.AggroRadius);
+        var hp = Number(s, "Здоровье", c.MaxHp); var armor = Number(s, "Броня", c.Armor); var speed = Number(s, "Скорость, м/с", c.MoveSpeed); var aggro = Number(s, "Нападает с, м", c.AggroRadius);
         var mass = Number(s, "Вес, кг", c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass);
-        s.Children.Add(Ui.Label("Агрессия — с какого расстояния враг замечает героя и нападает. 0 — сам не нападает, но на удар ответит.", true, 11));
+        s.Children.Add(Ui.Label("«Нападает с» — с какого расстояния враг замечает героя и бросается всегда. 0 — сам не нападает, но на удар ответит. Животным оставьте 0: они решают сами.", true, 11));
         var gold = Number(s, "Золото за победу", c.RewardGold); var xp = Number(s, "Опыт за всё здоровье врага (0 — по 1 за каждые 10 урона)", c.RewardXp); var level = Number(s, "Уровень", c.Level ?? 0);
         s.Children.Add(Ui.Label(c.Role == "player" ? $"Это сила героя без очков. На 1 уровне к здоровью добавляется {HeroRules.HpPerConstitution * HeroRules.StartStat:0} от Телосложения."
             : $"Опыт идёт сразу за каждый удар, по доле снятого здоровья. Уровень 0 — не задан, враг считается 1 уровня. Чем герой старше врага, тем опыта меньше: на {HeroRules.WeakGap:0} уровней — в {HeroRules.WeakTimes:0} раз. Ориентир для опыта: 10 × уровень.", true, 11));
+        // The same stats the hero has. Unset means ordinary: five.
+        var ownStats = new List<(string Stat, TextBox Box)>(); TextBox? aggression = null, appetite = null;
+        if (c.Role != "player")
+        {
+            s.Children.Add(Ui.Label("Сила прибавляет урон, Телосложение — здоровье и долгую погоню, Ловкость — скорость, Восприятие — как далеко видит. 5 — обычный, 0 — не задано.", true, 11));
+            foreach (var stat in HeroRules.Stats) ownStats.Add((stat, Number(s, HeroRules.Name(stat), HeroRules.Get(c.Stats, stat))));
+            if (Beasts.BeastOf(c.MotionSet) is not null)
+            {
+                aggression = Number(s, "Агрессия, 0–100", Beasts.AggressionOf(c)); appetite = Number(s, "Голод: как быстро растёт, %", c.Nature?.Appetite ?? 100);
+                s.Children.Add(Ui.Label("Агрессия — как часто нападает на чужих на своей земле. Голод, детёныши и ночь её поднимают, одиночество опускает.", true, 11));
+            }
+        }
         var attack = AttackFields(f, "Обычная атака", c.Attack);
 
         var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);
@@ -557,6 +576,8 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
             MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
             MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000), Mass = Clamped(mass, c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass, .1, 1000000) is var kg && kg == TheEnd.Runtime.Library.MatterLaw.ManMass ? null : kg,
             RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Level = (long)Clamped(level, c.Level ?? 0, 0, HeroRules.MaxLevel) is > 0 and var lvl ? lvl : null, Attack = attack(), WeaponItemId = weapon.Value,
+            Stats = ownStats.Count == 0 ? c.Stats : ownStats.Aggregate(c.Stats ?? HeroRules.None, (sum, own) => HeroRules.With(sum, own.Stat, (long)Clamped(own.Box, HeroRules.Get(c.Stats, own.Stat), 0, 1000))) is var made && HeroRules.Total(made) > 0 ? made : null,
+            Nature = aggression is null || appetite is null ? c.Nature : new() { Aggression = (long)Clamped(aggression, Beasts.AggressionOf(c), 0, 100), Appetite = (long)Clamped(appetite, c.Nature?.Appetite ?? 100, 0, 1000) },
             SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue),
             SocialRole = socialRole.Value, AutonomyMode = autonomy.Value, MortalityPolicy = mortality.Value,
             SettlementId = settlement.Value, WorkplacePlacementId = workplace.Value, HomePlacementId = homePlace.Value,

@@ -1,0 +1,15 @@
+{
+  "color": "white",
+  "action": "run",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 12,
+  "loop": true,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7634a8ba-5e8f-4490-847c-4e2c399644db.png",
+  "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory teeth/claws recognizable. Do not redraw the action, substitute standing poses, add extra wolves or crop any body part. Keep all existing generous transparent margins between cells. Absolutely clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, luminous natural ivory-white and cold silver-white fur, subtle blue-grey fur shadows, small cream highlights, dark charcoal outlines at overlaps. Predominantly WHITE coat rather than grey, but retain detailed textured fur, black nose and fierce amber eyes.",
+  "editPrompt": "Edit target: the attached eight-frame grey wolf running sprite sheet. Keep this exact wolf design, grey fur markings, fierce amber eye, large chibi head, four canine legs, and ALL EIGHT different galloping poses. Keep the 4 columns by2 rows grid and right-facing camera. Correct ONLY framing: reduce each animal to about75% of its current size, centered inside its own grid cell, restoring complete natural tail tips wherever they previously touched the cell edge. Leave generous genuine TRANSPARENT padding on every side of each individual wolf, including between adjacent cels. No part of a tail, ear, muzzle or paw may touch a cell boundary. Exactly8 cels, same proportional body size and common baseline in both rows; airborne paws can rise naturally. Do not put an opaque background, checkerboard, floor, shadow, labels or border. Maintain high-detail painted fur and dark grim expression. All8 wolves should be equally crisp and on true alpha transparency; do not make a lineup of identical standing poses.",
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-run.png"
+}

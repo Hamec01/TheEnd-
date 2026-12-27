@@ -1,0 +1,14 @@
+{
+  "color": "white",
+  "action": "walk",
+  "grid": [
+    4,
+    2
+  ],
+  "frames": 8,
+  "fps": 8,
+  "loop": true,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fa2aca00-f117-44f7-9a6d-bf7b28b94eba.png",
+  "prompt": "Precise colorway edit. Change ONLY fur color of every wolf in this existing8-frame sprite sheet. Preserve exactly the same eight poses, canine anatomy, four legs and paw positions, facial expressions, full ears and tails, body/head size, frame positions, camera, scale, ground baseline, and 4columns by2rows layout. Same chibi adult fierce wolf identity, hand-painted fur texture, upper-left lighting and crisp fine painterly contour. Keep black nose, amber eyes and ivory claws recognizable. Do not redraw the action, substitute other poses, add extra wolves or crop any body part. Keep transparent margins between cells. Clean true transparent alpha outside each wolf silhouette, no grey or white background, no ground shadow, smoke, checkerboard, scenery, text or watermark. Coat: WHITE ARCTIC WOLF, predominantly ivory-white textured fur with soft cold silver-blue-grey shadows. Preserve the SLOW FOUR-BEAT WALK EXACTLY, all8one-paw-at-a-time stepping poses, head low, mouth closed, grounded supporting paws. Never substitute run or airborne poses. Opaque white wolf, fully clear outside.",
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/sources/grey-walk.png"
+}

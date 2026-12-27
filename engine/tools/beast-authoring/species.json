@@ -1,0 +1,8 @@
+[
+ {"id":"hare_grey","name":"Серый заяц","pixelsPerMetre":384,"lengthMetres":0.65,"heightMetres":0.5,"actions":["idle","walk","run","death","hurt","alert","eat","sleep"],"bones":"bones_hare"},
+ {"id":"bear_brown","name":"Бурый медведь","pixelsPerMetre":128,"lengthMetres":2.5,"heightMetres":1.5,"actions":["idle","walk","run","attack","guard","howl","death","hurt","eat","sleep"],"bones":"bones_bear"},
+ {"id":"fox_red","name":"Рыжая лиса","pixelsPerMetre":256,"lengthMetres":1.35,"heightMetres":0.75,"actions":["idle","walk","run","attack","guard","death","hurt","eat","sleep"],"bones":"bones_fox"},
+ {"id":"deer_stag","name":"Олень с рогами","pixelsPerMetre":128,"lengthMetres":1.8,"heightMetres":2.3,"actions":["idle","walk","run","attack","guard","death","hurt","eat","sleep"],"bones":"bones_deer"},
+ {"id":"deer_doe","name":"Олениха","pixelsPerMetre":128,"lengthMetres":1.6,"heightMetres":1.3,"actions":["idle","walk","run","death","hurt","alert","eat","sleep"],"bones":"bones_deer"},
+ {"id":"boar_brown","name":"Бурый вепрь","pixelsPerMetre":192,"lengthMetres":1.7,"heightMetres":1.1,"actions":["idle","walk","run","attack","guard","death","hurt","eat","sleep"],"bones":"bones_boar"}
+]

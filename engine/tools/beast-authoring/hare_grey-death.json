@@ -1,0 +1,11 @@
+{
+  "beast": "hare_grey",
+  "label": "Серый заяц",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 384,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-35400d82-d49e-471f-be53-fb8227830792.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild chibi HARE sprite animation. Edit reference sheet to a NEW ACTION. Preserve its exact grey-brown coat, black ear tips, white short tail, serious hare face, four hare limbs, head/body/ear sizes, painterly fur texture, upper-left lighting and transparent alpha. Do not turn into wolf, toy or smiling pet. Exactly8sequential frames arranged SAME4columns by2rows. Fixed cell centers, body position and camera; use SAME CHARACTER SCALE as reference. No per-frame or per-action enlargement; long ears and entire tail safely inside each cell. Only limb/neck/torso pose changes with motion. RIGHT facing side view, never rear view. Action: DEATH without blood, continuous fall.1standing start matching reference,2kneesfold,3body drops,4roll onto near side,5settles,6-8same dead hare lies fully on its side motionless,eyes closed,ears fallen,legs bent. Skull/head at RIGHT, tail LEFT. No gore, no bones, no disappearance, final body same length as living body, no zoom. Loop endpoints should meet smoothly for looping actions. Generous transparent margins; no overlap between cells. No shadows, ground, scenery, text, frame or watermark. True RGBA outside painted animal.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a3c1394d-b2e0-4447-8a29-ff1831efecd2.png"
+}

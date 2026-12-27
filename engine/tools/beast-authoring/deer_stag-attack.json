@@ -1,0 +1,11 @@
+{
+  "beast": "deer_stag",
+  "label": "Олень с рогами",
+  "action": "attack",
+  "fps": 12,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-786b4f3b-4eca-4e30-9a3d-5c02c420505f.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED DEER STAG animation sheet. Edit reference into a new action. Preserve EXACT SAME male deer, dark warm-brown body, shaggy neck MANE, serious deer muzzle, large ears, FOUR long slender legs with CLOVEN HOOVES, short tail, and both large BRANCHED ANTLERS with identical tine geometry. Preserve physical head, neck, rib cage, antler and limb lengths, painted texture and upper-left light. Exactly8 sequential frames arranged SAME4 columns by2 rows. Fixed camera, cell centers and body root; immutable physical scale, no per-frame/per-action zoom, especially sleep and death. RIGHT side view, never rear. Action: STAG ANTLER THRUST attack. Frames1-2 lower head and antlers forward as windup;3-5 forceful forward lunge RIGHT driving the ANTLER TINES into target zone in front of head;6-8 pull head back and recover four-hoofed stance. Antlers remain attached to skull and maintain same branch geometry. No paw swipe, kick or bite. No victim, blood or slash graphics. No antler clipping at cell borders. Mature wild deer, no smiling or toy proportions. Full antlers, ears, tail and hooves safely inside every cell with large transparent margins. No blood/gore, scenery, ground, SHADOW OVALS, haze, text, frame or watermark. True RGBA zero alpha outside the actual animal.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-8db2c4e3-e68b-4f78-b07e-fc4327cd2665.png"
+}

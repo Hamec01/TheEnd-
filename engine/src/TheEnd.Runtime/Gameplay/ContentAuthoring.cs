@@ -1,4 +1,5 @@
 using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Library;
 
 namespace TheEnd.Runtime.Gameplay;
 
@@ -10,7 +11,7 @@ public static class ContentAuthoring
 
     /// <summary>All definitions share one ID space.</summary>
     public static HashSet<string> AllIds(ProjectDocument p) =>
-        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id), .. p.Dialogues.Select(x => x.Id), .. p.NpcArchetypes.Select(x => x.Id), .. p.Settlements.Select(x => x.Id), .. p.SpawnSources.Select(x => x.Id)];
+        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id), .. p.Dialogues.Select(x => x.Id), .. p.NpcArchetypes.Select(x => x.Id), .. p.Settlements.Select(x => x.Id), .. p.SpawnSources.Select(x => x.Id), .. p.Habitats.Select(x => x.Id)];
 
     public static string NewId(ProjectDocument p, string prefix)
     {
@@ -44,9 +45,46 @@ public static class ContentAuthoring
         return NewCharacter(p, "hostile", look) with
         {
             Name = FreeName(p.Characters.Select(c => c.Name), TheEnd.Runtime.Library.Beasts.All.FirstOrDefault(b => b.MotionSet == look).Name ?? "Волк"), MaxHp = hp, MoveSpeed = 5.5, AggroRadius = 0, Level = level, RewardXp = xp, Mass = 45, SocialRole = "wildlife", LootItemIds = [.. WolfLoot.Where(id => p.Items.Any(i => i.Id == id))],
+            Stats = new() { Strength = level + 5, Dexterity = 9, Constitution = level + 5, Perception = 9, Intelligence = 3, Willpower = 5, Luck = 5 }, Nature = new() { Aggression = 30 + level * 5, Appetite = 100 },
             Attack = new() { Damage = bite, Range = 1, ArcDegrees = 80, WindupMs = 420, ActiveMs = 220, RecoveryMs = 450 }
         };
     }
+    public static readonly string[] HareLoot = ["m_hide"];
+    /// <summary>A hare: quick, weak and afraid of everybody; the food of wolves.</summary>
+    public static CharacterDefinition NewHare(ProjectDocument p) => NewCharacter(p, "hostile", "beast:hare_grey") with
+    {
+        Name = FreeName(p.Characters.Select(c => c.Name), "Серый заяц"), MaxHp = 12, MoveSpeed = 6.2, AggroRadius = 0, Level = 1, RewardXp = 3, Mass = 4, SocialRole = "wildlife", LootItemIds = [.. HareLoot.Where(id => p.Items.Any(i => i.Id == id))],
+        Stats = new() { Strength = 1, Dexterity = 5, Constitution = 5, Perception = 12, Intelligence = 2, Willpower = 1, Luck = 8 }, Nature = new() { Aggression = 0, Appetite = 100 },
+        Attack = new() { Damage = 1, Range = .5, ArcDegrees = 60, WindupMs = 300, ActiveMs = 100, RecoveryMs = 400 }
+    };
+    /// <summary>What can be taken from an animal of this look.</summary>
+    public static string[] LootOf(string look) => Beasts.KindOf(Beasts.BeastOf(look) ?? "") switch { "hare" or "fox" => HareLoot, "deer" => ["m_hide", "m_hide"], "boar" => ["m_fat", "m_hide", "m_fang", "m_fang"], "bear" => ["m_fat", "m_fat", "m_hide", "m_hide", "m_fang", "m_fang"], _ => WolfLoot };
+    /// <summary>An animal ready to be let out: its strength, speed and temper are like its kind's.</summary>
+    public static CharacterDefinition NewBeast(ProjectDocument p, string look)
+    {
+        CharacterDefinition Of(double hp, double speed, double mass, long level, long xp, long[] stats, double bite, double range, long windup) => NewCharacter(p, "hostile", look) with
+        {
+            Name = FreeName(p.Characters.Select(c => c.Name), Beasts.All.FirstOrDefault(b => b.MotionSet == look).Name ?? "Зверь"), MaxHp = hp, MoveSpeed = speed, AggroRadius = 0, Level = level, RewardXp = xp, Mass = mass, SocialRole = "wildlife", LootItemIds = [.. LootOf(look).Where(id => p.Items.Any(i => i.Id == id))],
+            Stats = new() { Strength = stats[0], Dexterity = stats[1], Constitution = stats[2], Perception = stats[3], Intelligence = 2, Willpower = stats[4], Luck = 5 }, Nature = new() { Aggression = Beasts.LifeOf(Beasts.KindOf(Beasts.BeastOf(look)!)).Aggression, Appetite = 100 },
+            Attack = new() { Damage = bite, Range = range, ArcDegrees = 80, WindupMs = windup, ActiveMs = 220, RecoveryMs = 550 }
+        };
+        return look switch
+        {
+            "beast:hare_grey" => NewHare(p),
+            "beast:deer_stag" => Of(75, 6.4, 180, 2, 25, [8, 7, 7, 11, 5], 13, 1.2, 420),
+            "beast:deer_doe" => Of(45, 6.6, 90, 1, 12, [4, 8, 5, 12, 2], 3, .8, 400),
+            "beast:boar_brown" => Of(110, 5.2, 110, 3, 55, [9, 5, 10, 6, 9], 15, 1.1, 520),
+            "beast:fox_red" => Of(25, 5.9, 8, 1, 10, [3, 10, 4, 11, 3], 5, .8, 350),
+            "beast:bear_brown" => Of(240, 5, 300, 6, 160, [14, 5, 14, 7, 12], 26, 2, 620),
+            _ => NewWolf(p, look)
+        };
+    }
+    public static readonly string[] HabitatColors = ["#e0a04a", "#6fc3df", "#9ad06a", "#d07ac0", "#e06a5a", "#b8a0ff"];
+    /// <summary>Land for animals, still to be painted; the animals that live in it are chosen in its panel.</summary>
+    public static HabitatDefinition NewHabitat(ProjectDocument p) => new()
+    {
+        Id = NewId(p, "habitat"), Name = FreeName(p.Habitats.Select(h => h.Name), "Ареал"), Color = HabitatColors[p.Habitats.Count % HabitatColors.Length], Range = [], Den = [], Members = [], Breeds = true
+    };
     public static ItemDefinition NewItem(ProjectDocument p, string kind) => new()
     {
         Id = NewId(p, kind == "weapon" ? "weapon" : kind == "armor" ? "armor" : "item"),

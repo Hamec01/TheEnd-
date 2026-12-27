@@ -1,0 +1,11 @@
+{
+  "beast": "hare_grey",
+  "label": "Серый заяц",
+  "action": "eat",
+  "fps": 6,
+  "loop": true,
+  "pixelsPerMetre": 384,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-35400d82-d49e-471f-be53-fb8227830792.png",
+  "prompt": "Use case: identity-preserve. Asset type: THE END adult wild chibi HARE sprite animation. Edit reference sheet to a NEW ACTION. Preserve its exact grey-brown coat, black ear tips, white short tail, serious hare face, four hare limbs, head/body/ear sizes, painterly fur texture, upper-left lighting and transparent alpha. Do not turn into wolf, toy or smiling pet. Exactly8sequential frames arranged SAME4columns by2rows. Fixed cell centers, body position and camera; use SAME CHARACTER SCALE as reference. No per-frame or per-action enlargement; long ears and entire tail safely inside each cell. Only limb/neck/torso pose changes with motion. RIGHT facing side view, never rear view. Action: EAT cycle: all8frames standing crouched with HEAD DOWN AT GROUND, nose at forepaws; nibble then chew, tiny jaw/nose movement and neck pull. Draw no actual grass, plants, food or prey. Not sleeping, eyes open or halfclosed attentive. Loop endpoints should meet smoothly for looping actions. Generous transparent margins; no overlap between cells. No shadows, ground, scenery, text, frame or watermark. True RGBA outside painted animal.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-30e04c0e-a858-44ae-a70a-70ff664efdc6.png"
+}

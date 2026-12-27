@@ -14,13 +14,11 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     private sealed record BeastSheet(Texture2D Texture, int Width, int Height, int Frames, double Fps, bool Loops, XPoint Pivot, float Metres, BeastShape Shape);
-    private sealed class BeastGait { public double X, Z, At, Speed, Way; public bool Left; public string Clip = ""; public double Since; }
+    private sealed class BeastGait { public double X, Z, At, Speed, Way; public bool Left; public string Clip = ""; public double Since, Hp = -1, HurtAt = -9; }
     private readonly Dictionary<string, BeastSheet> beastSheets = []; private readonly HashSet<string> beastsRead = [];
     private readonly Dictionary<string, BeastGait> gaits = [];
-    /// <summary>How far one round of the gallop and of the walk carries, metres: the paws keep to the ground.</summary>
-    private const double GallopMetres = 2.75, WalkMetres = 1.1, WalksBelow = 2.2;
+    private const double WalksBelow = 2.2;
 
-    private static string BeastFolder => Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.Pack);
     /// <summary>The sheets of the animals of this world, read once before the first of them is seen.</summary>
     private void PrepareBeasts(ProjectDocument project)
     {
@@ -30,26 +28,28 @@ public sealed partial class NativeViewport
     {
         try
         {
-            XColor[] pixels = [];
-            using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(BeastFolder, "manifest.json")));
+            XColor[] pixels = []; var folder = Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.PackOf(beast));
+            using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json")));
             foreach (var a in manifest.RootElement.GetProperty("animations").EnumerateArray())
             {
                 var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal)) continue;
-                using var file = File.OpenRead(Path.Combine(BeastFolder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
+                using var file = File.OpenRead(Path.Combine(folder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
                 var picture = Texture2D.FromStream(device, file); int wide = a.GetProperty("frameWidth").GetInt32(), high = a.GetProperty("frameHeight").GetInt32(), frames = a.GetProperty("frames").GetInt32();
                 if (pixels.Length < picture.Width * picture.Height) pixels = new XColor[picture.Width * picture.Height]; picture.GetData(pixels, 0, picture.Width * picture.Height); var row = picture.Width; var seen = pixels;
                 beastSheets[id] = new(picture, wide, high, frames, a.GetProperty("fps").GetDouble(),
-                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle(), BeastShape.Read((x, y) => seen[y * row + x].A > 128, wide, high, frames));
+                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(beast, a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle(), BeastShape.Read((x, y) => seen[y * row + x].A > 128, wide, high, frames));
             }
         }
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without its picture a beast is a token, as anyone else is.
     }
     private void ClearBeasts() { foreach (var sheet in beastSheets.Values) sheet.Texture.Dispose(); beastSheets.Clear(); beastsRead.Clear(); gaits.Clear(); }
 
+    private static float BeastSize(ActorState actor) => (float)Beasts.SizeOf(actor.Growth ?? 1, actor.Leader == true);
     private bool DrawBeast(string beast, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
     {
         if (!beastSheets.ContainsKey(beast + "_run")) return false;
         if (!gaits.TryGetValue(actor.Id, out var gait)) gaits[actor.Id] = gait = new() { X = actor.X, Z = actor.Z, At = feelNow, Left = actor.FacingX < 0, Since = feelNow };
+        if (actor.Hp < gait.Hp - .5) gait.HurtAt = feelNow; gait.Hp = actor.Hp;
         var passed = feelNow - gait.At;
         if (passed > 0)
         {
@@ -63,8 +63,10 @@ public sealed partial class NativeViewport
         bool Has(string name) => beastSheets.ContainsKey(beast + "_" + name);
         var blow = playWorld is { } fighting ? MeleeView.Current(project, fighting, actor) : null;
         var walks = Has("walk") && gait.Speed < WalksBelow;
-        var clip = actor.Action == "dead" ? "death" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 ? walks ? "walk" : "run"
-            : actor.Mood switch { GameWorld.Sleeps => "sleep", GameWorld.Howls => "howl", GameWorld.Snarls => "guard", _ => actor.Action == "stagger" ? "guard" : Has("idle") ? "idle" : "howl:0" };
+        var life = Beasts.LifeOf(Beasts.KindOf(beast)); // One round of its gait carries so far: the paws keep to the ground.
+        var size = BeastSize(actor); var hurt = Has("hurt") && actor.Action is "idle" or "stagger" && blow is null && feelNow - gait.HurtAt < .45;
+        var clip = actor.Action == "dead" ? "death" : hurt ? "hurt" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 ? walks ? "walk" : "run"
+            : actor.Mood switch { GameWorld.Sleeps => "sleep", GameWorld.Howls when Has("howl") => "howl", GameWorld.Howls when Has("guard") => "guard", GameWorld.Snarls when Has("guard") => "guard", GameWorld.Eats when Has("eat") => "eat", GameWorld.Alert when Has("alert") => "alert", _ => Has("idle") ? "idle" : "howl:0" };
         if (gait.Clip != clip) { gait.Clip = clip; gait.Since = feelNow; if (clip == "death") gait.Since -= Math.Min(600, actor.ActionTime); }
         var still = clip.EndsWith(":0", StringComparison.Ordinal); if (!beastSheets.TryGetValue(beast + "_" + (still ? clip[..^2] : clip), out var sheet)) return false;
         int frame;
@@ -75,15 +77,15 @@ public sealed partial class NativeViewport
             double Part(double ms) => Math.Clamp(actor.ActionTime * 1000 / Math.Max(1, ms), 0, .999);
             frame = actor.Action switch { "windup" => (int)(Part(blow.WindupMs) * 2), "active" => 2 + (int)(Part(blow.ActiveMs) * 3), _ => 5 + (int)(Part(blow.RecoveryMs) * 3) };
         }
-        else if (clip is "run" or "walk") frame = (int)(gait.Way / (walks ? WalkMetres : GallopMetres) * sheet.Frames);
+        else if (clip is "run" or "walk") frame = (int)(gait.Way / ((walks ? life.WalkMetres : life.RunMetres) * size) * sheet.Frames);
         else frame = (int)((feelNow - gait.Since) * sheet.Fps + (sheet.Loops ? Math.Abs(actor.HomeX * 7) % sheet.Frames : 0)); // Two asleep side by side do not breathe as one.
         frame = sheet.Loops ? frame % sheet.Frames : Math.Clamp(frame, 0, sheet.Frames - 1);
         var pose = feel.PoseOf(actor, feelNow); var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
         if (actor.Action == "windup") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .3f);
         tint = Rotten(tint, actor);
         batch!.Draw(sheet.Texture, position, new XRectangle(frame * sheet.Width, 0, sheet.Width, sheet.Height), Hurt(tint, pose), actor.Action == "dead" ? 0 : (float)pose.Lean * .5f,
-            gait.Left ? new XPoint(sheet.Width - sheet.Pivot.X, sheet.Pivot.Y) : sheet.Pivot, sheet.Metres, gait.Left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-        if (feel.Body.Any(actor.Id)) DrawBeastMarks(actor, sheet, frame, position, actor.Action == "dead" ? 0 : (float)pose.Lean * .5f, gait.Left, Rotten(XColor.White, actor));
+            gait.Left ? new XPoint(sheet.Width - sheet.Pivot.X, sheet.Pivot.Y) : sheet.Pivot, sheet.Metres * size, gait.Left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        if (feel.Body.Any(actor.Id)) DrawBeastMarks(actor, sheet with { Metres = sheet.Metres * size }, frame, position, actor.Action == "dead" ? 0 : (float)pose.Lean * .5f, gait.Left, Rotten(XColor.White, actor));
         return true;
     }
     /// <summary>Blood, cuts and arrows on an animal: they keep to its side and its head in every movement, and lie on the body after its death.</summary>
