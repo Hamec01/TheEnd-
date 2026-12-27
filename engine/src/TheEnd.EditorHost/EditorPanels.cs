@@ -979,6 +979,7 @@ public sealed class PlayPanel : ContentControl
         FillSaves();
         session.ProjectChanged += () => { if (session.Project?.Id != savesOf) FillSaves(); };
         stack.Children.Add(Ui.Label("ПКМ — идти / атаковать / говорить · Q W E R A S D F — умения: зажать, отпустить · K — навыки · Z — оружие · X — стоп · колесо — масштаб", true, 11));
+        stack.Children.Add(EditorSettingsPanel.Volumes(session));
         stack.Children.Add(hud);
         Content = Ui.Scroll(stack);
         timer.Tick += (_, _) => Refresh();

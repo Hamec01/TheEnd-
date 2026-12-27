@@ -20,6 +20,8 @@ public sealed class EditorSettingsPanel : ContentControl
         var stack = new StackPanel();
         stack.Children.Add(Ui.Title("Раскладки"));
         stack.Children.Add(layouts);
+        stack.Children.Add(Ui.Title("Звук"));
+        stack.Children.Add(Volumes(session));
         stack.Children.Add(Ui.Title("Клавиши"));
         stack.Children.Add(Ui.Label("Хранятся на этом компьютере. Клавиши игры (Q W E R A S D F Z X, Esc, Tab) отдельные и с этими не спорят.", true, 11));
         var boxes = new Dictionary<string, TextBox>();
@@ -47,6 +49,14 @@ public sealed class EditorSettingsPanel : ContentControl
             })));
         Content = Ui.Scroll(stack);
         BuildLayouts();
+    }
+    /// <summary>The two volumes. Shown here and in the game panel; both follow each other.</summary>
+    public static FrameworkElement Volumes(EditorSession session)
+    {
+        var (sounds, soundSlider) = Ui.SliderRow("Звуки игры", 0, 100, session.SoundVolume * 100, "{0:0} %", v => session.SetVolumes(v / 100, session.MusicVolume));
+        var (music, musicSlider) = Ui.SliderRow("Музыка", 0, 100, session.MusicVolume * 100, "{0:0} %", v => session.SetVolumes(session.SoundVolume, v / 100));
+        session.VolumesChanged += () => { soundSlider.Value = session.SoundVolume * 100; musicSlider.Value = session.MusicVolume * 100; };
+        return new StackPanel { Children = { sounds, music } };
     }
     private void BuildLayouts()
     {

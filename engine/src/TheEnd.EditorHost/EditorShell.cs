@@ -586,6 +586,10 @@ public sealed class EditorShell : Window
         // Never from inside the map's frame callback: opening a window there stops the frames.
         Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));
         playPanel.Started += EnterPlayView;
+        void Loudness() => (Viewport.SoundVolume, Viewport.MusicVolume) = (session.SoundVolume, session.MusicVolume);
+        Loudness(); session.VolumesChanged += Loudness;
+        // Buttons of the game's own windows click; those of the editor stay quiet. The game's windows are popups, not windows.
+        EventManager.RegisterClassHandler(typeof(System.Windows.Controls.Primitives.ButtonBase), System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler((sender, _) => { if (Viewport.Playing && PresentationSource.FromVisual((Visual)sender) is { RootVisual: not Window }) Viewport.PlaySound("click"); }));
         Viewport.PlayDetached += () => Dispatcher.BeginInvoke(() => { conversation?.Reset(); playerWindows?.Reset(); pouchWindow?.Reset(); LeavePlayView(); });
         // Never from inside the map's frame: the state is only handed over, the window is built by the interface thread.
         Viewport.PlayState += (world, project) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => { if (!Viewport.Playing) return; Conversation().Update(world, project); PlayerWindows().Update(world, project); PouchWindow().Update(world, project); });

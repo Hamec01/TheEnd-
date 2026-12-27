@@ -72,6 +72,7 @@ public static class Program
         var window = new EditorShell(session, stills, webRoot, Value(args, "--report"));
         server.MapGet("/api/host/metrics", () => window.Viewport.Metrics);
         server.MapGet("/api/host/pace", () => new { parts = NativeViewport.PaceParts, frames = window.Dispatcher.Invoke(window.Viewport.Pace) });
+        server.MapGet("/api/host/sounds", () => window.Dispatcher.Invoke(window.Viewport.SoundState));
         server.MapGet("/api/host/startup", () => window.StartupStatus);
         server.MapGet("/api/host/play-session", () => new { sessionId = session.PlaySessionId });
         server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });

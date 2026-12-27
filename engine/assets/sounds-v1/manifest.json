@@ -1,0 +1,203 @@
+{
+  "id": "sounds-v1",
+  "version": 1,
+  "note": "Recordings of the old game (apps/frontend/public), made by tools/sound-authoring/make_sounds.py.",
+  "sounds": [
+    {
+      "id": "click",
+      "file": "click.wav",
+      "seconds": 0.18,
+      "source": "audio/sfx/ui/click_primary.ogg",
+      "loudness": -22.0
+    },
+    {
+      "id": "open",
+      "file": "open.wav",
+      "seconds": 0.56,
+      "source": "audio/sfx/ui/open_menu.ogg",
+      "loudness": -21.0
+    },
+    {
+      "id": "close",
+      "file": "close.wav",
+      "seconds": 0.18,
+      "source": "audio/sfx/ui/close_menu.ogg",
+      "loudness": -21.0
+    },
+    {
+      "id": "tab",
+      "file": "tab.wav",
+      "seconds": 0.11,
+      "source": "audio/sfx/ui/tab_switch.ogg",
+      "loudness": -22.1
+    },
+    {
+      "id": "confirm",
+      "file": "confirm.wav",
+      "seconds": 0.9,
+      "source": "audio/sfx/ui/confirm.ogg",
+      "loudness": -20.0
+    },
+    {
+      "id": "error",
+      "file": "error.wav",
+      "seconds": 0.52,
+      "source": "audio/sfx/ui/error.ogg",
+      "loudness": -22.0
+    },
+    {
+      "id": "notice",
+      "file": "notice.wav",
+      "seconds": 1.26,
+      "source": "audio/sfx/ui/notification.ogg",
+      "loudness": -18.0
+    },
+    {
+      "id": "buy",
+      "file": "buy.wav",
+      "seconds": 0.51,
+      "source": "audio/sfx/ui/purchase.ogg",
+      "loudness": -17.0
+    },
+    {
+      "id": "pickup",
+      "file": "pickup.wav",
+      "seconds": 0.61,
+      "source": "audio/sfx/inventory/pickup_item.ogg",
+      "loudness": -20.0
+    },
+    {
+      "id": "drop",
+      "file": "drop.wav",
+      "seconds": 0.71,
+      "source": "audio/sfx/inventory/drop_item.ogg",
+      "loudness": -19.0
+    },
+    {
+      "id": "wear",
+      "file": "wear.wav",
+      "seconds": 0.25,
+      "source": "audio/sfx/inventory/equip_armor.ogg",
+      "loudness": -18.0
+    },
+    {
+      "id": "wield",
+      "file": "wield.wav",
+      "seconds": 0.48,
+      "source": "audio/sfx/inventory/equip_weapon.ogg",
+      "loudness": -20.4
+    },
+    {
+      "id": "takeoff",
+      "file": "takeoff.wav",
+      "seconds": 0.16,
+      "source": "audio/sfx/inventory/unequip.ogg",
+      "loudness": -19.0
+    },
+    {
+      "id": "gold",
+      "file": "gold.wav",
+      "seconds": 0.45,
+      "source": "audio/sfx/inventory/gold_pickup.ogg",
+      "loudness": -19.0
+    },
+    {
+      "id": "potion",
+      "file": "potion.wav",
+      "seconds": 0.52,
+      "source": "audio/sfx/inventory/use_potion.ogg",
+      "loudness": -18.8
+    },
+    {
+      "id": "fight",
+      "file": "fight.wav",
+      "seconds": 6.44,
+      "source": "audio/sfx/combat/battle_start.ogg",
+      "loudness": -15.0
+    },
+    {
+      "id": "death",
+      "file": "death.wav",
+      "seconds": 1.7,
+      "source": "audio/sfx/combat/death_enemy.ogg",
+      "loudness": -16.0
+    },
+    {
+      "id": "fallen",
+      "file": "fallen.wav",
+      "seconds": 5.43,
+      "source": "audio/sfx/combat/death_player.ogg",
+      "loudness": -14.0
+    },
+    {
+      "id": "victory",
+      "file": "victory.wav",
+      "seconds": 2.28,
+      "source": "audio/sfx/combat/victory.ogg",
+      "loudness": -15.0
+    },
+    {
+      "id": "step_grass_1",
+      "file": "step_grass_1.wav",
+      "seconds": 0.32,
+      "source": "audio/sfx/footsteps/step_grass.ogg",
+      "loudness": -24.0
+    },
+    {
+      "id": "step_grass_2",
+      "file": "step_grass_2.wav",
+      "seconds": 0.34,
+      "source": "audio/sfx/footsteps/step_grass.ogg",
+      "loudness": -24.0
+    },
+    {
+      "id": "step_sand_1",
+      "file": "step_sand_1.wav",
+      "seconds": 0.5,
+      "source": "audio/sfx/footsteps/step_sand.ogg",
+      "loudness": -25.0
+    },
+    {
+      "id": "step_sand_2",
+      "file": "step_sand_2.wav",
+      "seconds": 0.45,
+      "source": "audio/sfx/footsteps/step_sand.ogg",
+      "loudness": -25.0
+    },
+    {
+      "id": "step_sand_3",
+      "file": "step_sand_3.wav",
+      "seconds": 0.4,
+      "source": "audio/sfx/footsteps/step_sand.ogg",
+      "loudness": -25.0
+    },
+    {
+      "id": "step_stone_1",
+      "file": "step_stone_1.wav",
+      "seconds": 0.3,
+      "source": "audio/sfx/footsteps/step_stone.ogg",
+      "loudness": -23.0
+    },
+    {
+      "id": "step_stone_2",
+      "file": "step_stone_2.wav",
+      "seconds": 0.33,
+      "source": "audio/sfx/footsteps/step_stone.ogg",
+      "loudness": -23.0
+    },
+    {
+      "id": "step_dirt_1",
+      "file": "step_dirt_1.wav",
+      "seconds": 0.33,
+      "source": "assets/audio/footsteps/field/step_1.ogg",
+      "loudness": -24.0
+    },
+    {
+      "id": "step_dirt_2",
+      "file": "step_dirt_2.wav",
+      "seconds": 0.11,
+      "source": "assets/audio/footsteps/field/step_2.wav",
+      "loudness": -24.0
+    }
+  ]
+}

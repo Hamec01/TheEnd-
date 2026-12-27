@@ -49,7 +49,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
     public IReadOnlyList<BrushItem>? Brush { get; private set; }
 
     private static readonly string SettingsPath = Path.Combine(Environment.GetEnvironmentVariable("THEEND_SETTINGS_ROOT") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd"), "editor-settings.json");
-    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null, List<string>? Favorites = null, List<string>? Recent = null, Dictionary<string, string>? Keys = null, bool? Minimap = null);
+    private sealed record Settings(string? LastProject, BrushSettings Brush, SnapSettings? Snap = null, List<string>? Favorites = null, List<string>? Recent = null, Dictionary<string, string>? Keys = null, bool? Minimap = null, double? Sounds = null, double? Music = null);
     private static Settings ReadSettings()
     {
         try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(SettingsPath)) ?? new(null, new(0, 0, .15, true, 0)); }
@@ -58,7 +58,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
     private static BrushSettings LoadBrushSettings() => ReadSettings().Brush;
     private void WriteSettings()
     {
-        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap, Favorites, Recent, Keys.Overrides.ToDictionary(), Minimap))); }
+        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(Project?.Id, BrushSettings, Snap, Favorites, Recent, Keys.Overrides.ToDictionary(), Minimap, SoundVolume, MusicVolume))); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
@@ -79,6 +79,11 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
     }
     public bool Minimap { get; private set; } = ReadSettings().Minimap ?? true;
     public void SetMinimap(bool on) { Minimap = on; WriteSettings(); }
+    /// <summary>How loud the game is, from 0 to 1.</summary>
+    public double SoundVolume { get; private set; } = Math.Clamp(ReadSettings().Sounds ?? .8, 0, 1);
+    public double MusicVolume { get; private set; } = Math.Clamp(ReadSettings().Music ?? .6, 0, 1);
+    public event Action? VolumesChanged;
+    public void SetVolumes(double sounds, double music) { if ((sounds, music) == (SoundVolume, MusicVolume)) return; (SoundVolume, MusicVolume) = (sounds, music); WriteSettings(); VolumesChanged?.Invoke(); }
     public static string SettingsFolder => Path.GetDirectoryName(SettingsPath)!;
     public void ToggleFavorite(string id) { Favorites = LibraryBrowser.Toggle(Favorites, id); WriteSettings(); }
     public void TouchRecent(string id) { Recent = LibraryBrowser.Touch(Recent, id); WriteSettings(); }

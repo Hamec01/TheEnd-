@@ -52,7 +52,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); feel.Clear(); sprinting = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); SearchedBody = null; playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); cues.Clear(); openBefore = null; sprinting = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); SearchedBody = null; playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -66,7 +66,7 @@ public sealed partial class NativeViewport
         catch (System.ComponentModel.Win32Exception) { } // Not allowed on this machine: the game goes on as an ordinary program.
         System.Runtime.GCSettings.LatencyMode = on ? System.Runtime.GCLatencyMode.SustainedLowLatency : System.Runtime.GCLatencyMode.Interactive;
     }
-    public void DetachPlay() { if (play is not null) PlayFirst(false); StopBeat(); play = null; aimingSlot = null; renderDirty = true; PlayDetached?.Invoke(); }
+    public void DetachPlay() { if (play is not null) PlayFirst(false); StopBeat(); play = null; SilenceGame(); aimingSlot = null; renderDirty = true; PlayDetached?.Invoke(); }
     /// <summary>The game ended, for whatever reason. May come from inside a frame.</summary>
     public event Action? PlayDetached;
     /// <summary>Esc outside aiming: the player wants out.</summary>
@@ -82,7 +82,7 @@ public sealed partial class NativeViewport
     {
         var log = world.Log;
         var start = lastEvent is null ? log.Count : log.FindLastIndex(e => e == lastEvent) + 1;
-        for (var i = start; i < log.Count; i++) if (log[i].Kind is "knock" or "locked") { PlaySound(log[i].Kind); doorReply = (log[i].Text, TheEnd.EditorBridge.FoundationClock.Now); } for (var i = start; i < log.Count; i++) if (log[i].Kind != "hit" && log[i].Text.Length > 0) PlayEvent?.Invoke(log[i].Kind, log[i].Text);
+        for (var i = start; i < log.Count; i++) if (log[i].Kind is "knock" or "locked") { PlaySound(log[i].Kind, .75); doorReply = (log[i].Text, TheEnd.EditorBridge.FoundationClock.Now); } for (var i = start; i < log.Count; i++) if (log[i].Kind != "hit" && log[i].Text.Length > 0) PlayEvent?.Invoke(log[i].Kind, log[i].Text);
         if (log.Count > 0) lastEvent = log[^1];
         if (play is { } attachment) PlayState?.Invoke(world, attachment.Project);
     }
@@ -123,7 +123,7 @@ public sealed partial class NativeViewport
         try { world = attachment.Sessions.FrameAt(attachment.SessionId) is { } frame ? motion.Show(frame.World, frame.Due, TheEnd.EditorBridge.FoundationClock.Now, frame.Late) : null; }
         catch (Exception error) when (error is KeyNotFoundException or InvalidDataException) { world = null; }
         if (world is null) { DetachPlay(); PlayMessage?.Invoke("Сессия Play завершена."); return; }
-        ReportEvents(world); feelNow = TheEnd.EditorBridge.FoundationClock.Now; feel.Read(world, feelNow);
+        ReportEvents(world); feelNow = TheEnd.EditorBridge.FoundationClock.Now; feel.Read(world, feelNow); ReadSounds(world, attachment.Project);
         playWorld = world = ThroughDoors(world, attachment.Project, feelNow);
         var hero = world.Actors[0]; var room = Rooms.Around(attachment.Project, hero.X, hero.Z);
         var (shakenX, shakenZ) = feel.ShakeAt(feelNow);

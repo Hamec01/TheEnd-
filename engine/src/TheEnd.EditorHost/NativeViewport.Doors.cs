@@ -117,12 +117,12 @@ public sealed partial class NativeViewport
                 var through = world.EnteredDoorId is { } id ? PlayDoors(project).GetValueOrDefault(id) : null;
                 var goingIn = to is not null && through?.RoomId == to.Id && Rooms.Around(project, through.Foot.X, through.Foot.Z)?.Id == from?.Id;
                 var door = goingIn ? through : before.EnteredDoorId is { } left ? PlayDoors(project).GetValueOrDefault(left) : null;
-                passage = new(now, passage?.Before ?? before, door, from, goingIn, (goingIn ? to : from)?.Kind == "cave"); PlaySound("creak");
+                passage = new(now, passage?.Before ?? before, door, from, goingIn, (goingIn ? to : from)?.Kind == "cave"); PlaySound("creak", .75);
             }
         }
         if (passage is not { } p) return world;
         if (p.Over(now)) { passage = null; return world; }
-        if (!p.Behind(now)) { if (!passageSlam) { passageSlam = true; PlaySound("slam"); } return world; }
+        if (!p.Behind(now)) { if (!passageSlam) { passageSlam = true; PlaySound("slam", .75); } return world; }
         passageSlam = false;
         // The hero of the old picture goes on into the doorway.
         var walker = p.Before.Actors[0]; var goal = p.In ? p.Door?.Foot : p.From is { } room ? Rooms.Exit(room) : null;
@@ -251,19 +251,6 @@ public sealed partial class NativeViewport
             if (text is not null) Words(text, 15, mouse + new XPoint(0, -22), XColor.White);
         }
         batch.End();
-    }
-
-    // ---------- Sounds ----------
-    private readonly Dictionary<string, Microsoft.Xna.Framework.Audio.SoundEffect?> sounds = [];
-    /// <summary>Short sounds made here, until there are recorded ones. A computer without sound stays silent.</summary>
-    private void PlaySound(string name)
-    {
-        try
-        {
-            if (!sounds.TryGetValue(name, out var sound)) sounds[name] = sound = new(DoorSounds.Make(name), DoorSounds.Rate, Microsoft.Xna.Framework.Audio.AudioChannels.Mono);
-            sound?.Play(.6f, 0, 0);
-        }
-        catch (Exception error) when (error is Microsoft.Xna.Framework.Audio.NoAudioHardwareException or InvalidOperationException or DllNotFoundException or TypeInitializationException or SharpDX.SharpDXException) { sounds[name] = null; }
     }
 
     // ---------- Marking a door in the editor ----------
