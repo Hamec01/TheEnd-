@@ -1,0 +1,1882 @@
+{
+  "id": "chibi-mouths-v1",
+  "mode": "built-in image_gen + native Composer",
+  "styles": [
+    {
+      "id": "mouth_male_thin",
+      "name": "Мужской · тонкие губы",
+      "atlas": "mouth_male_thin",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_male_wide",
+      "name": "Мужской · широкий рот",
+      "atlas": "mouth_male_wide",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_female_thin",
+      "name": "Женский · тонкие губы",
+      "atlas": "mouth_female_thin",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_female_bow",
+      "name": "Женский · мягкий изгиб",
+      "atlas": "mouth_female_bow",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_full_soft",
+      "name": "Женский · полные мягкие губы",
+      "atlas": "mouth_full_soft",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_full_rose",
+      "name": "Женский · полные розовые губы",
+      "atlas": "mouth_full_rose",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_scar",
+      "name": "Рот со шрамом",
+      "atlas": "mouth_scar",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_peasant",
+      "name": "Крестьянский · неровные зубы",
+      "atlas": "mouth_peasant",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    }
+  ],
+  "poses": [
+    "rest",
+    "m",
+    "a",
+    "e",
+    "o",
+    "f",
+    "clench",
+    "shout",
+    "surprise",
+    "gasp",
+    "pain",
+    "disgust"
+  ],
+  "frames": [
+    {
+      "style": "mouth_male_thin",
+      "pose": "rest",
+      "sourceRect": [
+        75,
+        180,
+        247,
+        29
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "m",
+      "sourceRect": [
+        460,
+        182,
+        244,
+        26
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "a",
+      "sourceRect": [
+        851,
+        140,
+        203,
+        114
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "e",
+      "sourceRect": [
+        1220,
+        151,
+        232,
+        99
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "o",
+      "sourceRect": [
+        146,
+        466,
+        118,
+        99
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "f",
+      "sourceRect": [
+        474,
+        486,
+        216,
+        54
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "clench",
+      "sourceRect": [
+        841,
+        476,
+        240,
+        70
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "shout",
+      "sourceRect": [
+        1224,
+        439,
+        226,
+        138
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "surprise",
+      "sourceRect": [
+        156,
+        782,
+        95,
+        104
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "gasp",
+      "sourceRect": [
+        496,
+        740,
+        159,
+        173
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "pain",
+      "sourceRect": [
+        846,
+        782,
+        215,
+        86
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_thin",
+      "pose": "disgust",
+      "sourceRect": [
+        1233,
+        790,
+        205,
+        78
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "rest",
+      "sourceRect": [
+        49,
+        160,
+        316,
+        49
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "m",
+      "sourceRect": [
+        434,
+        159,
+        308,
+        51
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "a",
+      "sourceRect": [
+        822,
+        122,
+        278,
+        138
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "e",
+      "sourceRect": [
+        1195,
+        125,
+        294,
+        131
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "o",
+      "sourceRect": [
+        108,
+        452,
+        195,
+        127
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "f",
+      "sourceRect": [
+        437,
+        467,
+        293,
+        66
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "clench",
+      "sourceRect": [
+        813,
+        446,
+        286,
+        106
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "shout",
+      "sourceRect": [
+        1196,
+        416,
+        288,
+        172
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "surprise",
+      "sourceRect": [
+        125,
+        795,
+        155,
+        113
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "gasp",
+      "sourceRect": [
+        466,
+        753,
+        222,
+        178
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "pain",
+      "sourceRect": [
+        817,
+        787,
+        273,
+        102
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_male_wide",
+      "pose": "disgust",
+      "sourceRect": [
+        1209,
+        777,
+        252,
+        119
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "rest",
+      "sourceRect": [
+        77,
+        169,
+        233,
+        64
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "m",
+      "sourceRect": [
+        459,
+        170,
+        235,
+        53
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "a",
+      "sourceRect": [
+        862,
+        142,
+        195,
+        124
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "e",
+      "sourceRect": [
+        1224,
+        148,
+        237,
+        112
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "o",
+      "sourceRect": [
+        121,
+        470,
+        143,
+        109
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "f",
+      "sourceRect": [
+        466,
+        489,
+        222,
+        67
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "clench",
+      "sourceRect": [
+        849,
+        478,
+        219,
+        83
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "shout",
+      "sourceRect": [
+        1253,
+        448,
+        185,
+        143
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "surprise",
+      "sourceRect": [
+        139,
+        810,
+        106,
+        115
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "gasp",
+      "sourceRect": [
+        500,
+        785,
+        155,
+        154
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "pain",
+      "sourceRect": [
+        861,
+        820,
+        198,
+        82
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_thin",
+      "pose": "disgust",
+      "sourceRect": [
+        1244,
+        811,
+        194,
+        95
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "rest",
+      "sourceRect": [
+        111,
+        128,
+        231,
+        90
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "m",
+      "sourceRect": [
+        554,
+        130,
+        237,
+        86
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "a",
+      "sourceRect": [
+        1002,
+        97,
+        214,
+        152
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "e",
+      "sourceRect": [
+        1440,
+        107,
+        226,
+        131
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "o",
+      "sourceRect": [
+        149,
+        393,
+        160,
+        125
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "f",
+      "sourceRect": [
+        560,
+        411,
+        225,
+        93
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "clench",
+      "sourceRect": [
+        997,
+        392,
+        226,
+        113
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "shout",
+      "sourceRect": [
+        1445,
+        368,
+        218,
+        166
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "surprise",
+      "sourceRect": [
+        157,
+        689,
+        141,
+        124
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "gasp",
+      "sourceRect": [
+        574,
+        662,
+        187,
+        171
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "pain",
+      "sourceRect": [
+        1002,
+        693,
+        208,
+        103
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_female_bow",
+      "pose": "disgust",
+      "sourceRect": [
+        1452,
+        692,
+        203,
+        102
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "rest",
+      "sourceRect": [
+        38,
+        93,
+        328,
+        165
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "m",
+      "sourceRect": [
+        412,
+        108,
+        327,
+        146
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "a",
+      "sourceRect": [
+        796,
+        73,
+        323,
+        234
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "e",
+      "sourceRect": [
+        1170,
+        82,
+        335,
+        214
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "o",
+      "sourceRect": [
+        60,
+        412,
+        294,
+        204
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "f",
+      "sourceRect": [
+        423,
+        413,
+        312,
+        185
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "clench",
+      "sourceRect": [
+        807,
+        405,
+        312,
+        204
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "shout",
+      "sourceRect": [
+        1185,
+        380,
+        321,
+        262
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "surprise",
+      "sourceRect": [
+        76,
+        755,
+        247,
+        190
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "gasp",
+      "sourceRect": [
+        435,
+        724,
+        286,
+        250
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "pain",
+      "sourceRect": [
+        804,
+        745,
+        309,
+        184
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_soft",
+      "pose": "disgust",
+      "sourceRect": [
+        1192,
+        734,
+        303,
+        206
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "rest",
+      "sourceRect": [
+        36,
+        112,
+        310,
+        146
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "m",
+      "sourceRect": [
+        416,
+        114,
+        319,
+        138
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "a",
+      "sourceRect": [
+        807,
+        66,
+        319,
+        237
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "e",
+      "sourceRect": [
+        1184,
+        84,
+        324,
+        216
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "o",
+      "sourceRect": [
+        50,
+        422,
+        294,
+        204
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "f",
+      "sourceRect": [
+        419,
+        435,
+        322,
+        165
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "clench",
+      "sourceRect": [
+        808,
+        432,
+        310,
+        172
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "shout",
+      "sourceRect": [
+        1192,
+        398,
+        313,
+        244
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "surprise",
+      "sourceRect": [
+        69,
+        766,
+        249,
+        195
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "gasp",
+      "sourceRect": [
+        439,
+        724,
+        282,
+        264
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "pain",
+      "sourceRect": [
+        819,
+        778,
+        290,
+        163
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_full_rose",
+      "pose": "disgust",
+      "sourceRect": [
+        1195,
+        759,
+        296,
+        183
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "rest",
+      "sourceRect": [
+        66,
+        135,
+        311,
+        60
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "m",
+      "sourceRect": [
+        511,
+        136,
+        309,
+        65
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "a",
+      "sourceRect": [
+        976,
+        104,
+        267,
+        141
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "e",
+      "sourceRect": [
+        1415,
+        112,
+        283,
+        127
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "o",
+      "sourceRect": [
+        129,
+        401,
+        186,
+        119
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "f",
+      "sourceRect": [
+        527,
+        416,
+        278,
+        71
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "clench",
+      "sourceRect": [
+        961,
+        405,
+        294,
+        93
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "shout",
+      "sourceRect": [
+        1430,
+        364,
+        252,
+        171
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "surprise",
+      "sourceRect": [
+        148,
+        694,
+        144,
+        120
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "gasp",
+      "sourceRect": [
+        568,
+        659,
+        192,
+        180
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "pain",
+      "sourceRect": [
+        973,
+        697,
+        265,
+        93
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_scar",
+      "pose": "disgust",
+      "sourceRect": [
+        1417,
+        686,
+        269,
+        105
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "rest",
+      "sourceRect": [
+        61,
+        120,
+        317,
+        66
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "m",
+      "sourceRect": [
+        515,
+        112,
+        309,
+        88
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "a",
+      "sourceRect": [
+        972,
+        70,
+        270,
+        178
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "e",
+      "sourceRect": [
+        1404,
+        85,
+        297,
+        140
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "o",
+      "sourceRect": [
+        122,
+        375,
+        193,
+        152
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "f",
+      "sourceRect": [
+        517,
+        400,
+        297,
+        91
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "clench",
+      "sourceRect": [
+        973,
+        372,
+        270,
+        133
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "shout",
+      "sourceRect": [
+        1439,
+        350,
+        227,
+        191
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "surprise",
+      "sourceRect": [
+        142,
+        673,
+        161,
+        143
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "gasp",
+      "sourceRect": [
+        558,
+        639,
+        217,
+        204
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "pain",
+      "sourceRect": [
+        965,
+        684,
+        278,
+        125
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    },
+    {
+      "style": "mouth_peasant",
+      "pose": "disgust",
+      "sourceRect": [
+        1410,
+        666,
+        284,
+        144
+      ],
+      "size": [
+        192,
+        128
+      ],
+      "anchor": [
+        96,
+        44
+      ]
+    }
+  ],
+  "animationProject": "review/asset-composer-project.json",
+  "preview": "review/preview.webp",
+  "fps": 24,
+  "cellSize": [
+    192,
+    128
+  ],
+  "atlasSize": [
+    768,
+    384
+  ],
+  "clips": [
+    "face_talk",
+    "face_angry",
+    "face_surprised",
+    "face_pain",
+    "face_disgust"
+  ],
+  "sha256": {
+    "mouth_male_thin.png": "28e416a8f62c1be1095680cce55c6a9c81ff9d800883b715ed0491ae18713e9d",
+    "mouth_male_wide.png": "bc40450af8ff489bfe061ff3ac27c86083961e058bee7d9a4ca089728efb3792",
+    "mouth_female_thin.png": "f3cd1d3c3e51dc6cd8442421974bdc0d908ed10159b23bf93a380a3dc92a7c1d",
+    "mouth_female_bow.png": "7f6cd38eafc9bd1e38c3fd07fcf6275fc3463ca9ba26f749ec832ed97bafa37e",
+    "mouth_full_soft.png": "b937a8701be42c122eed5d1cd9f7776339c0b9e246be6d41ac40b96bd55878cc",
+    "mouth_full_rose.png": "bcfc7ecd4b5977f1c3d1966ab5e9e3bdc29e7d5c8e1c852021489d58c4a97434",
+    "mouth_scar.png": "69c98f0742d7673fbbf2b697b145c46dfa5d80aea619b318769c68b291514a64",
+    "mouth_peasant.png": "cc578bebc8190d29065033f3ea0404bd23b8ea92e676916f11503e40aa400d00"
+  }
+}

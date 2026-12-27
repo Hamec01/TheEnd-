@@ -1,7 +1,7 @@
 {
   "id": "remains-v1",
   "version": 1,
-  "note": "Bones left of the dead. Temporary: piles made of materials-v1/icon_bone.png, to be replaced by painted skeletons under the same names.",
+  "note": "Painted old skeletons, transparent background, soft ground shadow. No blood. LEFT mirrors RIGHT.",
   "frameSize": [
     320,
     192
@@ -14,11 +14,101 @@
   "assets": [
     {
       "id": "bones_human",
-      "file": "bones_human.png"
+      "file": "bones_human.png",
+      "pixelsPerMetre": 192,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "7337ee1b8d8f37b9902a9df2af0506338652067b135fbb4becb1392f72f3241f"
     },
     {
       "id": "bones_wolf",
-      "file": "bones_wolf.png"
+      "file": "bones_wolf.png",
+      "pixelsPerMetre": 192,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "47b186ebbdeb6a893795e95381b995efa28ff1b3457cc67d7e14c446e55c03d5"
+    },
+    {
+      "id": "bones_hare",
+      "file": "bones_hare.png",
+      "pixelsPerMetre": 384,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "7a6a3426ad82fdb9eb465e730d5304150ef06f3dcfa647982e458df517909092"
+    },
+    {
+      "id": "bones_bear",
+      "file": "bones_bear.png",
+      "pixelsPerMetre": 128,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "76627b362b249d1ea8813f3f4f573f27685a43c0ddb5480557ffbe195f41a679"
+    },
+    {
+      "id": "bones_fox",
+      "file": "bones_fox.png",
+      "pixelsPerMetre": 256,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "0cccc881543e1ea76071c40515fce86f215372130d3e5ae3e15bcfa23174d375"
+    },
+    {
+      "id": "bones_deer",
+      "file": "bones_deer.png",
+      "pixelsPerMetre": 128,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "b20c39fd5a9c8d104637f1583cd951f7e7af806fd215e3bd7c60c31f808ce52b"
+    },
+    {
+      "id": "bones_boar",
+      "file": "bones_boar.png",
+      "pixelsPerMetre": 192,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "1c84aebf2f2df1de1c31fd3cf6d725ff2e0de7a6050bc2ed09d4b9d840fc5c2e"
     }
   ]
 }

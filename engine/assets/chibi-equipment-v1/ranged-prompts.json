@@ -1,0 +1,22 @@
+{
+  "mode": "built-in image_gen for bolt; native Asset Composer for assembly and animation",
+  "assets": [
+    {
+      "id": "item_crossbow_bolt",
+      "reference": "crossbow-user-source.png",
+      "prompt": "Нарисуй один отдельный арбалетный болт как игровой модуль для прилагаемого рисованного арбалета. Референс нужен для манеры рисования, толщины контура и оттенков дерева и серого металла. Единственный болт строго горизонтально, остриё направлено вправо, короткое оперение и плоский хвостовик слева. Короткое прямое деревянное древко, компактный ромбовидный наконечник нейтрального стального серого цвета, два коротких кремово-серых пера у хвостовика. Чёткий тёмно-коричневый контур, крупные живописные мазки, ясные плоскости блика и тени, читаемый силуэт в миниатюре. Только отдельный болт, целиком, с прозрачным полем вокруг краёв. PNG с честной прозрачностью. Без арбалета, без персонажей, без рук, без земли, падающей тени, фона, ореола, текста и рамки. Свет сверху слева. Игровая длина около 96 пикселей."
+    },
+    {
+      "id": "item_crossbow",
+      "source": "User upload Gemini_Generated_Image.png",
+      "edits": "Native editable SVG masks separate stock and limbs, transparent holes, existing receiver texture patch removes baked string, three stroke editable string, generated separate bolt, native grip and support hands. No replacement artwork generation."
+    }
+  ],
+  "clips": [
+    "crossbow_shoot_reload",
+    "longbow_shoot",
+    "bow_attack",
+    "drum_play",
+    "wand_cast"
+  ]
+}

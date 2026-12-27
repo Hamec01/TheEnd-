@@ -1,16 +1,49 @@
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Gameplay;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using TheEnd.Runtime.Library;
 
 /// <summary>Chibi assembly against what Composer itself draws: the fixture holds its matrices and order for sampled frames (ADR-010).</summary>
 static class RigChecks
 {
+    private static void Mouths(Func<string, string?> read, Action<bool, string> check)
+    {
+        // The old fixture intentionally has baked mouths and no overlay. Add a tiny
+        // new-format mouth sheet to verify the loader, frame selection and draw order.
+        var document = JsonNode.Parse(read("manifest.json")!)!;
+        var look = document["looks"]!.AsArray().Single(l => l!["id"]!.GetValue<string>() == "ranger")!;
+        look["mouthSheet"] = "looks/ranger-mouths.png";
+        look["mouths"] = new JsonObject
+        {
+            ["/neutral:m"] = JsonSerializer.SerializeToNode(new { rect = new[] { 0, 0, 128, 96 }, local = new double[] { 1, 0, 0, 1, -6, -36 }, size = new double[] { 36, 24 } }),
+            ["/neutral:a"] = JsonSerializer.SerializeToNode(new { rect = new[] { 128, 0, 128, 96 }, local = new double[] { 1, 0, 0, 1, -6, -36 }, size = new double[] { 36, 24 } })
+        };
+        var rig = ChibiRig.Load(name => name == "manifest.json" ? document.ToJsonString() : read(name), "");
+        var walk = rig.Clip("adult", "walk")!;
+        var talk = walk with { Faces = Enumerable.Range(0, walk.Frames.Count).Select(i => i == 0 ? "neutral:m" : "neutral:a").ToArray() };
+        var bare = new Dictionary<string, string?> { ["token_headgear"] = null };
+        var closed = rig.Compose("ranger", bare, talk, 0);
+        var opened = rig.ComposeCached("ranger", bare, talk, 1);
+        var m = closed.Single(q => q.Module == "mouth");
+        var a = opened.Single(q => q.Module == "mouth");
+        check(m.SourceX == 0 && a.SourceX == 128 && a.Texture == "looks/ranger-mouths.png", "rig mouth: talk frames choose their own painted cells");
+        check(closed.FindIndex(q => q.Module == "mouth") > closed.FindIndex(q => q.Module == "head"), "rig mouth: the mouth is drawn over its mouthless head");
+        var head = walk.Frames[0]["head"];
+        check(Math.Abs(m.E - (head[0] * -6 + head[2] * -36 + head[4])) < .00001 && Math.Abs(m.F - (head[1] * -6 + head[3] * -36 + head[5])) < .00001,
+            "rig mouth: its placement follows the head bone exactly");
+        check(ChibiRig.ToSprite(m, false).FlipHorizontally != ChibiRig.ToSprite(m, true).FlipHorizontally, "rig mouth: LEFT mirrors the painted cell once");
+        check(rig.FilesFor(["ranger"], []).Contains("looks/ranger-mouths.png"), "rig mouth: packages include the mouth atlas");
+        var hat = rig.Looks["ranger"].Heads.Keys.First(k => !k.StartsWith('/') && k.EndsWith("/neutral", StringComparison.Ordinal)).Split('/')[0];
+        check(!rig.Compose("ranger", new Dictionary<string, string?> { ["token_headgear"] = hat }, talk, 0).Any(q => q.Module == "mouth"), "rig mouth: a baked helmet without an exposed mouth cell hides the mouth");
+    }
+
     public static void Run(Action<bool, string> check, Action<Action, string> reject)
     {
         var root = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "chibi-rig");
         string? Read(string name) { var file = Path.Combine(root, name); return File.Exists(file) ? File.ReadAllText(file) : null; }
         var rig = ChibiRig.Load(Read, "");
+        Mouths(Read, check);
         check(rig.Looks.ContainsKey("knight") && rig.Looks.ContainsKey("ranger") && rig.Modules.Count > 300, "rig: pack loads with looks and modules");
         check(rig.FilesFor(["knight"], []).Contains(rig.Looks["knight"].Sheet) && rig.FilesFor(["knight"], ["axes_fantasy_0"]).Any(f => f.EndsWith("axes_fantasy.png", StringComparison.Ordinal)), "rig: a package takes the look's files and the items' atlases");
         Wearing(rig, check);

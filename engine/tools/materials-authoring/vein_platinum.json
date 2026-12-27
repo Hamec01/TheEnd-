@@ -1,0 +1,10 @@
+{
+  "size": 256,
+  "kind": "мир",
+  "description": "выход породы высотой около метра с хорошо видной жилой: плотный белый, холодный блеск",
+  "id": "vein_platinum",
+  "reference": "D:/TheEnd/engine/assets/materials-v1/vein_tin.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy world sprite PNG, intended long side256px. Reference image is ONLY for painting style, material texture, upper-left lighting and restrained natural palette. Ignore its framing/background; do NOT copy the reference subject. Draw exactly this requested object, description in Russian: «выход породы высотой около метра с хорошо видной жилой: плотный белый, холодный блеск». ONE complete world resource outcrop or deposit about1metre tall, visibly an in-world source of material rather than a loose inventory nugget. Metal/mineral veins run naturally through host rock. Side/front view slightly from above, matching existing nature-brush-v2 and fantasy-village assets. Rich hand-painted bark/foliage/rock/material texture as appropriate, crisp fine irregular contour, mature fantasy, not cute cartoon, photo, flat vector or plastic3D. Honor the exact requested colors, leaf/flower shapes, mineral structure and special features. A single coherent object, not multiple variants or a collage. Entire silhouette including all tips/branches fits inside canvas with generous fully transparent outer margin. Strong readable form at final game size. NO terrain tile, grass patch, horizon, cast ground shadow, background, checkerboard, glow halo, text, label, border or watermark. Any magical light stays INSIDE the object. TRUE RGBA zero alpha outside the painted object.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-5e0affe7-c7af-49c9-aadb-e1ca7767877a.png",
+  "mode": "built-in image_gen"
+}

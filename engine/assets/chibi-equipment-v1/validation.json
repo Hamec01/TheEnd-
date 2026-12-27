@@ -1,0 +1,34 @@
+{
+  "equipmentReady": 30,
+  "equipmentTotal": 31,
+  "pending": [
+    "crossbow"
+  ],
+  "existingReadyModelsPreserved": 19,
+  "newModels": 10,
+  "newHandSprites": 16,
+  "palette": "cloth",
+  "checks": {
+    "composerRegressionTestsPassed": 24,
+    "weaponOrientationAndPackageTestsPassed": 7,
+    "portableProjectReviewPassed": true,
+    "rigExportPassed": true,
+    "retainedLooks": 8,
+    "typecheckPassed": true,
+    "buildPassed": true,
+    "engineSpriteTestsPassed": 11,
+    "sharedAnimationReviewPassed": true
+  },
+  "liveGameChecked": false,
+  "longBow": {
+    "model": "materials_long_bow",
+    "composerPreviewChecked": true,
+    "bothFacingsChecked": true,
+    "weaponChecksPassed": 7,
+    "rigExportPassed": true,
+    "typecheckPassed": true,
+    "buildPassed": true,
+    "liveShootingChecked": false
+  },
+  "previewIssue": "Hair module hair_fantasy_0 reveals scalp through its ear aperture above the actual ear. Existing hair and global head fits were not modified."
+}

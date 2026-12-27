@@ -1,0 +1,236 @@
+{
+  "materials_dagger": {
+    "file": "materials_dagger.png",
+    "width": 70,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        62,
+        248
+      ]
+    ]
+  },
+  "materials_staff": {
+    "file": "materials_staff.png",
+    "width": 47,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        39,
+        248
+      ]
+    ]
+  },
+  "materials_wand": {
+    "file": "materials_wand.png",
+    "width": 62,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        54,
+        248
+      ]
+    ]
+  },
+  "materials_drum": {
+    "file": "materials_drum.png",
+    "width": 215,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        207,
+        248
+      ]
+    ]
+  },
+  "materials_bound_shield": {
+    "file": "materials_bound_shield.png",
+    "width": 163,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        155,
+        248
+      ]
+    ]
+  },
+  "materials_metal_shield": {
+    "file": "materials_metal_shield.png",
+    "width": 188,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        180,
+        248
+      ]
+    ]
+  },
+  "materials_sickle": {
+    "file": "materials_sickle.png",
+    "width": 159,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        151,
+        248
+      ]
+    ]
+  },
+  "materials_ring": {
+    "file": "materials_ring.png",
+    "width": 256,
+    "height": 202,
+    "rects": [
+      [
+        4,
+        4,
+        248,
+        194
+      ]
+    ]
+  },
+  "materials_amulet": {
+    "file": "materials_amulet.png",
+    "width": 123,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        115,
+        248
+      ]
+    ]
+  },
+  "materials_long_bow": {
+    "file": "materials_long_bow.png",
+    "width": 48,
+    "height": 256,
+    "rects": [
+      [
+        4,
+        4,
+        40,
+        248
+      ]
+    ]
+  },
+  "ranged_crossbow_source": {
+    "file": "ranged_crossbow_source.png",
+    "width": 768,
+    "height": 576,
+    "rects": [
+      [
+        0,
+        0,
+        768,
+        576
+      ]
+    ]
+  },
+  "ranged_bolt": {
+    "file": "ranged_bolt.png",
+    "width": 256,
+    "height": 56,
+    "rects": [
+      [
+        0,
+        0,
+        256,
+        56
+      ]
+    ]
+  },
+  "ranged_shortbow_source": {
+    "file": "ranged_shortbow_source.png",
+    "width": 150,
+    "height": 450,
+    "rects": [
+      [
+        0,
+        0,
+        150,
+        450
+      ]
+    ]
+  },
+  "ranged_arrow": {
+    "file": "ranged_arrow.png",
+    "width": 87,
+    "height": 393,
+    "rects": [
+      [
+        0,
+        0,
+        87,
+        393
+      ]
+    ]
+  },
+  "ranged_hand_grip": {
+    "file": "ranged_hand_grip.png",
+    "width": 128,
+    "height": 128,
+    "rects": [
+      [
+        0,
+        0,
+        128,
+        128
+      ]
+    ]
+  },
+  "ranged_hand_pinch": {
+    "file": "ranged_hand_pinch.png",
+    "width": 128,
+    "height": 128,
+    "rects": [
+      [
+        0,
+        0,
+        128,
+        128
+      ]
+    ]
+  },
+  "ranged_hand_open": {
+    "file": "ranged_hand_open.png",
+    "width": 128,
+    "height": 128,
+    "rects": [
+      [
+        0,
+        0,
+        128,
+        128
+      ]
+    ]
+  },
+  "materials_crossbow": {
+    "file": "materials_crossbow.png",
+    "width": 544,
+    "height": 276,
+    "rects": [
+      [
+        8,
+        8,
+        528,
+        260
+      ]
+    ]
+  }
+}

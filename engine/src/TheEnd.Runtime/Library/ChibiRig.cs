@@ -4,7 +4,8 @@ namespace TheEnd.Runtime.Library;
 
 public sealed record RigModule(string Id, string Atlas, int[] Rect, bool Mirror, string Slot, string Bone, string Name, string Category, string? WeaponClip, bool TwoHanded, bool Head, double[]? Local, double[] Size);
 public sealed record RigBody(string Atlas, int[] Rect, string Bone, double[] Local, double[] Size);
-public sealed record RigLook(string Id, string Name, string Age, int Skin, IReadOnlyDictionary<string, string> Slots, string Sheet, IReadOnlyDictionary<string, int[]> Heads);
+public sealed record RigMouth(int[] Rect, double[] Local, double[] Size);
+public sealed record RigLook(string Id, string Name, string Age, int Skin, IReadOnlyDictionary<string, string> Slots, string Sheet, IReadOnlyDictionary<string, int[]> Heads, string? MouthSheet = null, IReadOnlyDictionary<string, RigMouth>? Mouths = null);
 public sealed record RigClip(string Name, string Label, double Fps, double DurationMs, bool Loops, IReadOnlyList<IReadOnlyDictionary<string, double[]>> Frames, IReadOnlyList<string> Faces, IReadOnlyDictionary<string, IReadOnlyList<(double TimeMs, string Slot)>> Depth);
 /// <summary>A quad in Composer units, feet at the origin: a..f map its local (0..Width, 0..Height) to the character's space.</summary>
 public readonly record struct RigQuad(string Module, string Texture, int SourceX, int SourceY, int SourceWidth, int SourceHeight, bool Mirror, double A, double B, double C, double D, double E, double F, double Width, double Height);
@@ -67,7 +68,9 @@ public sealed class ChibiRig
             var id = look.GetProperty("id").GetString()!;
             looks[id] = new(id, look.GetProperty("name").GetString()!, look.GetProperty("age").GetString()!, look.GetProperty("skin").GetInt32(),
                 look.GetProperty("slots").EnumerateObject().ToDictionary(s => s.Name, s => s.Value.GetString()!, StringComparer.Ordinal),
-                Normalize(look.GetProperty("sheet").GetString()!), look.GetProperty("heads").EnumerateObject().ToDictionary(h => h.Name, h => Ints(h.Value), StringComparer.Ordinal));
+                Normalize(look.GetProperty("sheet").GetString()!), look.GetProperty("heads").EnumerateObject().ToDictionary(h => h.Name, h => Ints(h.Value), StringComparer.Ordinal),
+                look.TryGetProperty("mouthSheet", out var mouthSheet) ? Normalize(mouthSheet.GetString()!) : null,
+                look.TryGetProperty("mouths", out var mouths) ? mouths.EnumerateObject().ToDictionary(m => m.Name, m => new RigMouth(Ints(m.Value.GetProperty("rect")), Numbers(m.Value.GetProperty("local")), Numbers(m.Value.GetProperty("size"))), StringComparer.Ordinal) : null);
         }
         Looks = looks;
     }
@@ -95,6 +98,7 @@ public sealed class ChibiRig
         {
             if (!Looks.TryGetValue(id, out var look)) continue;
             files.Add(look.Sheet);
+            if (look.MouthSheet is not null) files.Add(look.MouthSheet);
             files.Add(Join(folder, ageFiles[look.Age]));
             files.Add(atlases[bodies[look.Skin].Atlas].File);
             foreach (var moduleId in look.Slots.Values) if (Modules.TryGetValue(moduleId, out var module) && !module.Head) files.Add(atlases[module.Atlas].File);
@@ -176,11 +180,12 @@ public sealed class ChibiRig
             Add("", DepthSlots["BODY"], Placed("body", body.Bone, body.Local, atlases[body.Atlas].File, body.Rect, false, body.Size[0], body.Size[1]), BodyOrder);
         }
         var face = frame < clip.Faces.Count ? clip.Faces[frame] : "neutral";
-        var baked = look.Heads.TryGetValue((hat ?? "") + "/" + face, out var cell);
-        if (!baked) cell = look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral");
+        var headFace = face.Split(':')[0];
+        var baked = look.Heads.TryGetValue((hat ?? "") + "/" + headFace, out var cell);
+        if (!baked) cell = look.Heads.GetValueOrDefault("/" + headFace) ?? look.Heads.GetValueOrDefault("/neutral");
         // A head baked with a hat can have holes where the bake cut the face away under the helmet: the bare face goes underneath, so no
         // ground shows through the eyes. It is the same cell size and place, one more quad per helmeted figure.
-        if (baked && hat is not null && (look.Heads.GetValueOrDefault("/" + face) ?? look.Heads.GetValueOrDefault("/neutral")) is { } bare)
+        if (baked && hat is not null && (look.Heads.GetValueOrDefault("/" + headFace) ?? look.Heads.GetValueOrDefault("/neutral")) is { } bare)
         {
             int down = (int)(bare[3] * FaceTop), from = (int)(bare[2] * FaceLeft), wide = (int)(bare[2] * FaceRight) - from;
             Add("", DepthSlots["BODY_FRONT"], Placed(UnderHead, "head", [1, 0, 0, 1, headRect[0] + headRect[2] * from / bare[2], headRect[1] + headRect[3] * down / bare[3]], look.Sheet,
@@ -188,6 +193,13 @@ public sealed class ChibiRig
         }
         if (cell is not null)
             Add("", DepthSlots["BODY_FRONT"], Placed("head", "head", [1, 0, 0, 1, headRect[0], headRect[1]], look.Sheet, cell, false, headRect[2], headRect[3]), HeadOrder);
+        if (look.Mouths is not null && look.MouthSheet is not null)
+        {
+            // A known closed helmet has no mouth cell. Unknown loose hats cover the bare mouth as they cover the bare head.
+            var mouthHat = look.Heads.ContainsKey((hat ?? "") + "/neutral") ? hat ?? "" : "";
+            var mouth = look.Mouths.GetValueOrDefault(mouthHat + "/" + face) ?? look.Mouths.GetValueOrDefault(mouthHat + "/" + headFace);
+            if (mouth is not null) Add("", DepthSlots["BODY_FRONT"], Placed("mouth", "head", mouth.Local, look.MouthSheet, mouth.Rect, false, mouth.Size[0], mouth.Size[1]), HeadOrder + .25);
+        }
         if (!baked && hat is not null && Modules.TryGetValue(hat, out var loose) && loose.Local is not null)
             Add("", DepthSlots["BODY_FRONT"], Placed(hat, loose.Bone, loose.Local, atlases[loose.Atlas].File, loose.Rect, loose.Mirror, loose.Size[0], loose.Size[1]), slotOrder["token_headgear"]);
         return rows.OrderBy(r => r.Depth).ThenBy(r => r.Segment).ThenBy(r => r.Order).Select(r => r.Quad).ToList();

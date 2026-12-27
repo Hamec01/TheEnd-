@@ -1,0 +1,10 @@
+{
+  "size": 128,
+  "kind": "сумка",
+  "description": "флакон с тёмно-синей жидкостью",
+  "id": "potion_berserk",
+  "reference": "D:/TheEnd/engine/assets/matter-fire-v1/ingot_copper.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy inventory PNG icon, final long side128px. Style reference is the existing copper ingot ONLY for fine painted material texture, clear contour, upper-left lighting and restrained fantasy palette; DO NOT draw metal ingot. Draw exactly ONE item described in Russian: «флакон с тёмно-синей жидкостью». One clearly recognizable container with its specified contents. Glass bottles have a simple dark cork stopper, readable rim and restrained glass reflections; preserve exact requested liquid color and small/large/flat vessel distinction. For the clay pot draw an unlit short wick and no glass bottle. For glowing contents light stays INSIDE the vessel, NO exterior halo. Center a single complete object, large enough to read as128px inventory art, generous transparent margin on every side. No ground or cast shadow, no plate, hand, character, scenery, background, checkerboard, lettering, label, frame or watermark. Rich hand-painted dark-fantasy style, not photo or flat vector. True RGBA transparency outside the object.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a2c01106-5f12-4e9e-a193-9aa6725803ad.png",
+  "mode": "built-in image_gen"
+}

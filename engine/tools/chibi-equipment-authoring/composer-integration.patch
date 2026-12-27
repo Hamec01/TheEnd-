@@ -1,0 +1,444 @@
+diff --git a/artifacts/asset-composer/src/data/chibiTokenAnimations.ts b/artifacts/asset-composer/src/data/chibiTokenAnimations.ts
+index 53cf524..b731497 100644
+--- a/artifacts/asset-composer/src/data/chibiTokenAnimations.ts
++++ b/artifacts/asset-composer/src/data/chibiTokenAnimations.ts
+@@ -1,3 +1,6 @@
++import { TOKEN_RANGED_ANIMATIONS, bowHand } from "./tokenRangedAnimations";
++import { TOKEN_FACE_ANIMATIONS } from './tokenFaceAnimations';
++import { RANGED_HAND_REST } from "../lib/rangedAttachment";
+ import type { AnimationClip, BoneTransform } from "@/domain/types";
+ import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
+ import { deduplicateAnimations } from "../lib/animationDuplicates";
+@@ -117,8 +120,8 @@ for (const running of [false, true]) generatedAnimations.push(clip(`axe_chop${ru
+ }));
+ generatedAnimations.push(clip("bow_attack", "Лук · выстрел", 1400, false, {
+   chest: [{}, { rotation: -3 }, { rotation: -5 }, { rotation: -6 }, { rotation: 3 }, {}],
+-  token_weapon: [{}, { tx: 8, ty: -35, rotation: 0, scaleX: .92 }, { tx: 12, ty: -35, scaleX: .85 }, { tx: 12, ty: -35, scaleX: .82 }, { tx: 5, ty: -35, scaleX: 1.08 }, {}],
+-  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:8,ty:-35,scaleX:.92}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.85}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.82}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -63 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -63 }],
++  token_weapon: [{}, { tx: 18, ty: -12 }, { tx: 18, ty: -12 }, { tx: 18, ty: -12 }, { tx: 16, ty: -12 }, {}],
++  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -40 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -40 }],
+ }));
+ 
+ // Repeated spring steps continue underneath each running weapon action.
+@@ -134,6 +137,15 @@ for (const c of generatedAnimations.filter(c => c.name.endsWith("_run"))) {
+ 
+ generatedAnimations.push(...createTokenWorkAnimations(clip, generatedAnimations));
+ generatedAnimations.push(...createTokenWeaponCombat(clip));
++generatedAnimations.push(...TOKEN_RANGED_ANIMATIONS);
++generatedAnimations.push(...TOKEN_FACE_ANIMATIONS);
++const staffWalk=structuredClone(generatedAnimations.find(c=>c.name==='walk_with_staff')!);
++Object.assign(staffWalk,{id:'token__staff_walk',name:'staff_walk',label:'Посох · ходьба с опорой'});
++for(const track of staffWalk.layers.flatMap(l=>l.tracks).filter(t=>t.boneId==='token_weapon'))for(const k of track.keyframes)k.transform.tx+=35;
++generatedAnimations.push(staffWalk);
++for(const c of generatedAnimations.filter(c=>['bow_attack','bow_aim_shoot','full_draw_shot'].includes(c.name))){
++  c.layers[0].tracks.push({boneId:'token_draw',keyframes:bowHand(-17.16,-28,RANGED_HAND_REST.shortbow).map(([f,p])=>({timeMs:f*c.durationMs,easing:'linear',transform:{...neutral,...p}}))});
++}
+ 
+ /** Legacy definitions only recognize saved projects and document removed aliases. */
+ export const TOKEN_LEGACY_ANIMATIONS = generatedAnimations;
+@@ -151,13 +163,18 @@ export const TOKEN_ANIMATIONS = deduplicated.unique.map(c=>({...c,label:sharedLa
+ export const TOKEN_ANIMATION_ALIASES: Record<string, string> = { ...deduplicated.aliases, forge_work: "anvil_hammer", forge_craft: "anvil_hammer" };
+ export const canonicalTokenAnimationName = (name: string) => TOKEN_ANIMATION_ALIASES[name] ?? name;
+ export function tokenWeaponAnimationName(itemId: string): string | null {
+-  const name = TOKEN_WEAPON_ANIMATIONS[itemId.replace(/^token_item_/, "")];
++  const key=itemId.replace(/^token_item_/, "");
++  const tool=({work_tools_0:'mine',work_tools_3:'hammer_strike',work_tools_14:'scrape_hide',weapons_6:'shield_block'} as Record<string,string>)[key];
++  if(tool)return canonicalTokenAnimationName(tool);
++  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key];
+   return name ? canonicalTokenAnimationName(name) : null;
+ }
+ export const tokenAnimationTaskMatches = (name: string, task: string) =>
+   [name, ...Object.keys(TOKEN_ANIMATION_ALIASES).filter(alias => TOKEN_ANIMATION_ALIASES[alias] === name)].some(n => tokenTaskMatches(n, task));
+ 
+ export function tokenRecommendedItem(name: string): string | null {
++  const equipment=({crossbow_shoot_reload:'materials_crossbow',longbow_shoot:'materials_long_bow',drum_play:'materials_drum',wand_cast:'materials_wand',sickle_harvest:'materials_sickle',staff_walk:'materials_staff'} as Record<string,string>)[name];
++  if(equipment)return equipment;
+   const combat = TOKEN_WEAPON_COMBAT.find(c => c.name === name);
+   if (combat) return combat.recommended;
+   const action = tokenAction(name);
+diff --git a/artifacts/asset-composer/src/data/chibiTokenPack.ts b/artifacts/asset-composer/src/data/chibiTokenPack.ts
+index 0a6c2a2..934a58d 100644
+--- a/artifacts/asset-composer/src/data/chibiTokenPack.ts
++++ b/artifacts/asset-composer/src/data/chibiTokenPack.ts
+@@ -1,3 +1,6 @@
++import { rangedParts } from "./tokenRangedEquipment";
++import paintedMouths from '../../public/asset-packs/chibi-tokens-v1/mouths-v1.json';
++import materialsEquipment from "../../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
+ import atlasData from "../../public/asset-packs/chibi-tokens-v1/atlases.json";
+ import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategory, LicenseMeta, Project, Template, VisualAsset, VisualContent } from "@/domain/types";
+ import { enforceTokenEquipment } from "@/lib/chibiEquipment";
+@@ -59,6 +62,8 @@ export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((nam
+   id: `${g.atlas}_${index}`, name, atlas: g.atlas, index, slot: g.slot, bone: g.bone, category: g.category,
+   width: g.width, height: g.height, x: g.x ?? 0, y: g.y ?? 0,
+ })));
++TOKEN_MODULES.push(...materialsEquipment as TokenModule[]);
++TOKEN_MODULES.push(...paintedMouths as TokenModule[]);
+ // Each arsenal sprite has its own atlas and motion. Keep painted proportions.
+ for (const [atlas, name, height] of [
+   ["arsenal_halberd", "Алебарда", 190],
+@@ -232,7 +237,7 @@ export function tokenTemplate(skin = 0): Template {
+     id, name: `Чиби-токен · ${TOKEN_SKINS[skin]}`, description: "Рисованный чиби без рук и ног. Модульное лицо, одежда и плавающее оружие.",
+     skeletonFamily: "chibi_token_v1", rigFamilyId: "chibi_token_v1", viewProfile: "side_view", defaultFacing: "east", entityTypes: ["character"],
+     bones: [bone("root", "Весь персонаж", null, 0, 0), bone("chest", "Корпус", "root", 0, -42), bone("head", "Голова", "chest", 0, -30),
+-      bone("token_weapon", "Предмет справа", "root", 85, -63), bone("token_offhand", "Щит у корпуса", "chest", -54, -16),
++      bone("token_weapon", "Предмет справа", "root", 85, -63), bone("token_draw", "Кисть натяжения / перезарядки", "token_weapon",0,0), bone("token_offhand", "Щит у корпуса", "chest", -54, -16),
+       bone("token_arrow", "Стрела", "root", 85, -63), bone("token_cover", "Укрытие", "root", 0, 0), bone("token_hook", "Крючок", "root", 105, -153), bone("token_base", "Подставка", "root", 0, 0), bone("token_support", "Второй рабочий предмет", "root", -75, -70), bone("token_station", "Рабочее место", "root", 140, 0)],
+     slots: Object.entries(slotLabels).map(([slot, name]) => {
+       const modules = TOKEN_MODULES.filter(m => m.slot === slot);
+@@ -245,7 +250,7 @@ export function tokenTemplate(skin = 0): Template {
+   };
+ }
+ export function tokenItems(): Item[] {
+-  return TOKEN_MODULES.map(m => ({
++  const items:Item[] = TOKEN_MODULES.map(m => ({
+     id: `token_item_${m.id}`, name: m.name, description: "Чиби-токены v1 · отдельный модуль рисованного атласа", category: m.category,
+     compatibility: { skeletonFamilies: ["chibi_token_v1"], species: [], viewProfiles: ["side_view"] }, allowedSlots: [m.slot], fitProfile: "standard",
+     paletteChannels: [], hasOwnAnimation: false, animationClipId: null, anchorRules: {}, svgLayers: [], coordinateMode: "bone_local",
+@@ -256,6 +261,11 @@ export function tokenItems(): Item[] {
+       ...(tokenWeaponAnimationName(m.id) ? [`token-weapon-animation:${tokenWeaponAnimationName(m.id)}`] : []),
+       ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
+   }));
++  for(const item of items){
++    const m=TOKEN_MODULES.find(m=>item.id===`token_item_${m.id}`)!;item.parts=rangedParts(item,m)??item.parts;
++    if(m.id==='materials_drum')item.parts!.push({id:'drum-striking-hand',boneId:'token_draw',content:{kind:'raster',assetId:'token_atlas_ranged_hand_open'},metrics:{viewBoxX:0,viewBoxY:0,viewBoxWidth:128,viewBoxHeight:128,visualMinX:0,visualMinY:0,visualWidth:128,visualHeight:128},pivot:{x:0,y:0,preset:'custom'},localTransform:{x:-14.49,y:-16.1,rotation:0,scaleX:.23,scaleY:.23},coordinateMode:'bone_local',zOffset:10,visibleInClips:['drum_play']});
++  }
++  return items;
+ }
+ export function tokenClips(templateId: string, includeLegacyAliases = false): AnimationClip[] {
+   return (includeLegacyAliases ? TOKEN_LEGACY_ANIMATIONS : TOKEN_ANIMATIONS).map(c => ({ ...structuredClone(c), id: `${templateId}__${c.name}`, templateId }));
+diff --git a/artifacts/asset-composer/src/data/chibiWeaponArt.ts b/artifacts/asset-composer/src/data/chibiWeaponArt.ts
+index 9d62d39..b06e138 100644
+--- a/artifacts/asset-composer/src/data/chibiWeaponArt.ts
++++ b/artifacts/asset-composer/src/data/chibiWeaponArt.ts
+@@ -7,15 +7,22 @@ export interface TokenWeaponArt {
+   grip: readonly [number, number];
+   edge?: readonly [number, number];
+   string?: readonly [number, number];
++  nock?: readonly [number, number];
+ }
+ export const TOKEN_WEAPON_ART: Record<string, TokenWeaponArt> = {
++  materials_crossbow: { kind:"point", grip:[50/132,49/65], nock:[62.075/132,24.375/65] },
++  materials_long_bow: { kind:"bow", grip:[.93,.5], string:[.025,.5],nock:[.025,.5] },
++  materials_sickle: { kind:"blade", grip:[.4,.82], edge:[.9,.08] },
++  materials_dagger: { kind:"point", grip:[.5,.81] },
++  materials_staff: { kind:"point", grip:[.5,.80] },
++  materials_wand: { kind:"point", grip:[.5,.80] },
+   arsenal_halberd_0: { kind:"axe", grip:[.4003,.78], edge:[.9,.22] },
+   arsenal_morningstar_0: { kind:"balanced", grip:[.5,.82] },
+   arsenal_zweihander_0: { kind:"balanced", grip:[.5,.85] },
+   arsenal_estoc_0: { kind:"point", grip:[.5,.85] },
+   arsenal_yatagan_0: { kind:"blade", grip:[.338,.85], edge:[.8,.3] },
+   arsenal_flamberge_0: { kind:"balanced", grip:[.5,.85] },
+-  weapons_0: { kind:"bow", grip:[.15,.5], string:[.94,.5] },
++  weapons_0: { kind:"bow", grip:[.15,.5], string:[.94,.5],nock:[.94,.5] },
+   weapons_1: { kind:"point", grip:[.5,.8] },
+   weapons_2: { kind:"balanced", grip:[.5,.82] },
+   weapons_3: { kind:"balanced", grip:[.5,.85] },
+diff --git a/artifacts/asset-composer/src/domain/schema.ts b/artifacts/asset-composer/src/domain/schema.ts
+index 23b1051..a905b85 100644
+--- a/artifacts/asset-composer/src/domain/schema.ts
++++ b/artifacts/asset-composer/src/domain/schema.ts
+@@ -138,6 +138,8 @@ const SkinMeshSchema = z.object({
+ const DepthSlotSchema = z.enum(["FAR_BACK","FAR_LIMB","BODY_BACK","BODY","CROSS_BODY","BODY_FRONT","NEAR_LIMB","HAND_FRONT","EQUIPMENT_FRONT"]);
+ 
+ const ItemPartSchema = z.object({
++  rangedMotion:z.object({kind:z.enum(["crossbow","longbow","shortbow"]),role:z.enum(["body","string","projectile","support"]),width:z.number().positive(),height:z.number().positive(),clips:z.array(z.string())}).optional(),
++  visibleInClips:z.array(z.string()).optional(),
+   occludedByBones: z.array(z.string().min(1)).optional(),
+   depthBinding: z.object({boneId:z.string(),nearSlot:DepthSlotSchema,farSlot:DepthSlotSchema}).optional(),
+   mesh: SkinMeshSchema.optional(),
+@@ -371,7 +373,7 @@ export const EntitySchema = z.object({
+   bodyMorphPresetId: z.string().nullable().optional(),
+   appearance: z.object({
+     tokenAge: z.enum(["child", "teen", "adult", "elder"]).optional(),
+-    tokenFace: z.object({ emotion: z.enum(["auto", "neutral", "happy", "angry", "sad", "surprised"]), blink: z.boolean(), mouthMotion: z.boolean() }).optional(),
++    tokenFace: z.object({ emotion: z.enum(["auto", "neutral", "happy", "angry", "sad", "surprised","pain","disgust"]), blink: z.boolean(), mouthMotion: z.boolean(),showMouth:z.boolean().optional(),mouthPose:z.enum(['auto','rest','m','a','e','o','f','clench','shout','surprise','gasp','pain','disgust']).optional() }).optional(),
+     view: z.enum(["front", "right", "left"]).optional(),
+     projection: z.enum(["profile", "authored"]).optional(),
+     sex: z.enum(["male", "female"]),
+diff --git a/artifacts/asset-composer/src/domain/types.ts b/artifacts/asset-composer/src/domain/types.ts
+index bdb6301..e32fd5b 100644
+--- a/artifacts/asset-composer/src/domain/types.ts
++++ b/artifacts/asset-composer/src/domain/types.ts
+@@ -189,6 +189,8 @@ export interface EntityVisual {
+  * legacy_full_frame: the part uses a viewBox-sized full-frame overlay (v1.x compat).
+  */
+ export interface ItemPart {
++  rangedMotion?: import("@/lib/rangedAttachment").RangedMotion;
++  visibleInClips?: string[];
+   /** Body silhouettes that cover this rigid part even when it is in front of the head. */
+   occludedByBones?: string[];
+   /** Depth owner can differ from the bone that physically carries the attachment. */
+@@ -254,7 +256,7 @@ export type FaceFeatureKey = "eyes" | "mouth" | "brows" | "beard" | "hair";
+ 
+ export interface CharacterAppearance {
+   tokenAge?: "child" | "teen" | "adult" | "elder";
+-  tokenFace?: { emotion: "auto" | "neutral" | "happy" | "angry" | "sad" | "surprised"; blink: boolean; mouthMotion: boolean };
++  tokenFace?: { emotion: "auto" | "neutral" | "happy" | "angry" | "sad" | "surprised" | "pain" | "disgust"; blink: boolean; mouthMotion: boolean; showMouth?:boolean; mouthPose?:import('@/data/chibiMouths').MouthPose|'auto' };
+   view?: "front" | "right" | "left";
+   projection?: "profile" | "authored";
+   sex: "male" | "female";
+diff --git a/artifacts/asset-composer/src/lib/chibiEquipment.ts b/artifacts/asset-composer/src/lib/chibiEquipment.ts
+index ade785d..2857b79 100644
+--- a/artifacts/asset-composer/src/lib/chibiEquipment.ts
++++ b/artifacts/asset-composer/src/lib/chibiEquipment.ts
+@@ -2,7 +2,7 @@ import type { Entity, SlotAssignment } from "@/domain/types";
+ import { tokenModuleAllowed } from "./chibiGender";
+ import { tokenAgeAllowsBeard } from "./chibiAge";
+ 
+-const twoHanded = new Set(["token_item_weapons_0", "token_item_weapons_1", "token_item_weapons_3", "token_item_props_3", "token_item_swords_fantasy_2", "token_item_swords_fantasy_6", ...[0, 1, 6, 8, 16, 17, 19, 23].map(i => `token_item_work_tools_${i}`)]);
++const twoHanded = new Set(["token_item_materials_crossbow", "token_item_materials_long_bow","token_item_weapons_0", "token_item_weapons_1", "token_item_weapons_3", "token_item_props_3", "token_item_swords_fantasy_2", "token_item_swords_fantasy_6", ...[0, 1, 6, 8, 16, 17, 19, 23].map(i => `token_item_work_tools_${i}`)]);
+ for (const id of ["arsenal_halberd_0", "arsenal_zweihander_0", "arsenal_flamberge_0", "axes_fantasy_3", "axes_fantasy_5", "axes_fantasy_7", "axes_more_fantasy_0", "axes_more_fantasy_1", "axes_more_fantasy_4", "axes_more_fantasy_7"]) twoHanded.add(`token_item_${id}`);
+ export function isTokenTwoHanded(id?: string | null) { return !!id && twoHanded.has(id); }
+ 
+@@ -18,6 +18,7 @@ export function enforceTokenEquipment(slots: SlotAssignment[], changedSlot: stri
+ export function tokenSlotVisible(entity: Entity, slot: string): boolean {
+   if (!entity.templateId.startsWith("chibi_token_skin_")) return true;
+   const equipped = (id: string) => entity.slots.find(s => s.slotId === id)?.itemId;
++  if(slot==='token_mouth'&&entity.appearance?.tokenFace?.showMouth===false)return false;
+   const hat = equipped("token_headgear");
+   if (slot === "token_beard" && !tokenAgeAllowsBeard(entity.appearance?.tokenAge)) return false;
+   if (!tokenModuleAllowed(slot, equipped(slot)?.replace("token_item_", "") ?? "", entity.appearance?.sex ?? "male")) return false;
+@@ -25,6 +26,7 @@ export function tokenSlotVisible(entity: Entity, slot: string): boolean {
+   if (slot === "token_brows" && ["token_item_face_5", "token_item_face_7", "token_item_face_plus_12"].includes(equipped("token_eyes") ?? "")) return false;
+   if (slot === "token_off" && isTokenTwoHanded(equipped("token_main"))) return false;
+   if (slot === "token_projectile" && equipped("token_main") !== "token_item_weapons_0") return false;
++  if(slot === "token_projectile" && equipped("token_main")==="token_item_weapons_0" && /__(bow_attack|bow_aim_shoot|full_draw_shot)$/.test(entity.activeAnimationClipId??"")) return false;
+   if (["token_item_helmets_1", "token_item_helmets_5"].includes(hat ?? "")) {
+     return !["token_eyes", "token_nose", "token_mouth", "token_scar", "token_freckles", "token_mole", "token_brows", "token_beard", "token_patch", "token_circlet", "token_headshape"].includes(slot);
+   }
+diff --git a/artifacts/asset-composer/src/lib/evaluationPipeline.ts b/artifacts/asset-composer/src/lib/evaluationPipeline.ts
+index 337a423..731c18b 100644
+--- a/artifacts/asset-composer/src/lib/evaluationPipeline.ts
++++ b/artifacts/asset-composer/src/lib/evaluationPipeline.ts
+@@ -1,6 +1,8 @@
++import { rangedAttachmentSvg, rangedAttachmentBounds } from "./rangedAttachment";
+ import { contentOf, getVisualResources, type VisualResources } from "./visualContent";
+ import { tokenSlotVisible } from "./chibiEquipment";
+ import { applyTokenFace } from "./chibiFace";
++import {defaultMouthId} from '@/data/chibiMouths';
+ import { automaticTokenBeardOverride } from "@/data/chibiBeardFits";
+ import { evaluateArtDocument } from "./artDocument";
+ import { vectorSource } from "@/lib/visualContent";
+@@ -933,7 +935,10 @@ export function evaluateScene(
+     visuals.push(faceVisual);
+   }
+ 
+-  for (const originalSlotAssign of entity.slots) {
++  const defaultMouth=effectiveItems.find(i=>i.id==='token_item_'+defaultMouthId(entity.appearance?.sex))??effectiveItems.find(i=>i.id==='token_item_face_plus_16');
++  const missingMouth=template.skeletonFamily==='chibi_token_v1'&&entity.appearance?.tokenFace?.showMouth!==false&&!entity.slots.some(s=>s.slotId==='token_mouth'&&s.itemId)&&defaultMouth;
++  const assignments=missingMouth?[...entity.slots,{slotId:'token_mouth',itemId:defaultMouth!.id,paletteOverride:{},attachmentOverride:{}}]:entity.slots;
++  for (const originalSlotAssign of assignments) {
+     let slotAssign = originalSlotAssign;
+     if (!slotAssign.itemId) continue;
+     if (!tokenSlotVisible(entity, slotAssign.slotId) && !(options.includeCoveredBody && slotAssign.slotId === "token_headshape")) continue;
+@@ -948,6 +953,7 @@ export function evaluateScene(
+     if (item.parts && item.parts.length > 0) {
+       // v2.0: multi-bone item parts
+       for (const part of item.parts) {
++        if(part.visibleInClips&&!part.visibleInClips.includes(getAnimationContext(skeleton)?.clip.name??''))continue;
+         const continuousShirt = item.tags.includes("rig-depth") && item.category === "torso"
+           && !item.parts.some(piece => piece.editorDocumentId || piece.source)
+           && !Object.keys(slotAssign.attachmentOverride ?? {}).length
+@@ -1051,7 +1057,13 @@ export function evaluateScene(
+           const stringPalm = stringHand?.gripSocket ?? stringHand?.grip;
+           const stringTarget = stringBone ? transformPoint(worldBoneToMatrix(stringBone), stringPalm?.x ?? 0, stringPalm?.y ?? 0) : undefined;
+           svgData = deformAttachmentLine(svgData,part,worldM,stringTarget,getAnimationContext(skeleton));
+-          const localBounds = makeMetricBounds(part.metrics, piv.x, piv.y);
++          svgData = rangedAttachmentSvg(svgData,part,getAnimationContext(skeleton),(options.resources??getVisualResources()).assets);
++          const localBounds = part.rangedMotion ? rangedAttachmentBounds(part,getAnimationContext(skeleton)) : makeMetricBounds(part.metrics, piv.x, piv.y);
++          if(!localBounds)continue;
++          if(part.rangedMotion){
++            const {minX,minY,maxX,maxY}=localBounds;
++            svgData=svgData.replace(/<svg\b[^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" width="${maxX-minX}" height="${maxY-minY}" viewBox="${minX} ${minY} ${maxX-minX} ${maxY-minY}">`);
++          }
+           const worldBounds = transformAABB(worldM, localBounds);
+           const partWidth = part.metrics.visualWidth;
+           const partHeight = part.metrics.visualHeight;
+diff --git a/artifacts/asset-composer/src/lib/theEndRigPack.ts b/artifacts/asset-composer/src/lib/theEndRigPack.ts
+index 0dcc761..536cf92 100644
+--- a/artifacts/asset-composer/src/lib/theEndRigPack.ts
++++ b/artifacts/asset-composer/src/lib/theEndRigPack.ts
+@@ -40,6 +40,8 @@ function moduleLocals(template: Template, items: Item[], resources: VisualResour
+   const headSlots = new Set(template.slots.filter(s => s.boneId === "head").map(s => s.id));
+   const modules: Record<string, unknown> = {};
+   for (const m of TOKEN_MODULES) {
++    // Inventory-only jewellery has its own Composer template, outside the character rig.
++    if (!template.slots.some(slot => slot.id === m.slot)) continue;
+     // A closed helmet and two-handed rules are read by the engine; here each module stands alone.
+     const entity = tokenEntity("rest", 0, { [m.slot]: m.id }, "idle");
+     const scene = evaluateExportScene(entity, template, clips, items, [], spec, undefined, resources);
+diff --git a/artifacts/asset-composer/src/lib/visualRenderer.ts b/artifacts/asset-composer/src/lib/visualRenderer.ts
+index 249ada6..bbb7623 100644
+--- a/artifacts/asset-composer/src/lib/visualRenderer.ts
++++ b/artifacts/asset-composer/src/lib/visualRenderer.ts
+@@ -348,6 +348,24 @@ export function contentSvg(
+   assets = getVisualResources().assets,
+   registry?: SvgAssetRegistry,
+ ): string {
++  if(registry && content.kind==='vector' && /<image\b/.test(content.svgData)){
++    let svg=scaleSvgToFit(content.svgData,width,height,'v2_vector');
++    const ids=new Map<string,string>();
++    svg=svg.replace(/\bid="([^"]+)"/g,(_,id)=>{const unique=registry.uniqueId(id);ids.set(id,unique);return `id="${unique}"`;});
++    svg=svg.replace(/url\(#([^\)]+)\)/g,(_,id)=>`url(#${ids.get(id)??id})`);
++    svg=svg.replace(/href="#([^"]+)"/g,(_,id)=>`href="#${ids.get(id)??id}"`);
++    // Keep uploaded painted artwork shared across phases instead of embedding it in every SVG data URL.
++    svg=svg.replace(/<image\b([^>]*?)\/?\s*>/g,(_,attrs:string)=>{
++      const get=(name:string)=>attrs.match(new RegExp('(?:^|\\s)'+name+'="([^"]*)"'))?.[1];
++      const href=get('href');if(!href)return `<image${attrs}/>`;
++      const uri=href.replaceAll('&amp;','&'),asset=Object.values(assets).find(a=>a.dataUri===uri);
++      if(!asset)return `<image${attrs}/>`;
++      const x=get('x')??'0',y=get('y')??'0',w=get('width')??'1',h=get('height')??'1';
++      const rest=attrs.replace(/(?:^|\s)(?:href|x|y|width|height|preserveAspectRatio)="[^"]*"/g,'').replace(/\/$/,'');
++      return `<g ${rest}><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${asset.width} ${asset.height}" preserveAspectRatio="${get('preserveAspectRatio')??'xMidYMid meet'}"><use href="#${registry.reference(uri)}" transform="scale(${asset.width} ${asset.height})"/></svg></g>`;
++    });
++    return svg;
++  }
+   // Collapse an axis-aligned crop + placement into ONE SVG viewport. Nested
+   // viewport clips can incorrectly cut the translated tail of a wide atlas in
+   // resvg. The outer clip is redundant only when the whole window fits inside.
+diff --git a/artifacts/asset-composer/tests/chibiTokenPack.test.ts b/artifacts/asset-composer/tests/chibiTokenPack.test.ts
+index 7e28c8d..9624126 100644
+--- a/artifacts/asset-composer/tests/chibiTokenPack.test.ts
++++ b/artifacts/asset-composer/tests/chibiTokenPack.test.ts
+@@ -1,3 +1,4 @@
++import materialsEquipment from "../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
+ // @vitest-environment jsdom
+ import { afterAll, describe, expect, it } from "vitest";
+ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+@@ -38,7 +39,7 @@ function subject(name = "idle", skin = 0) {
+ }
+ describe("modular chibi token pack", () => {
+   it("keeps all modules, four bases and requested clips portable through project validation", () => {
+-    expect(TOKEN_MODULES).toHaveLength(367); expect(TOKEN_ANIMATIONS).toHaveLength(110);
++    expect(TOKEN_MODULES).toHaveLength(367 + materialsEquipment.length); expect(TOKEN_ANIMATIONS).toHaveLength(116);
+     expect(new Set(TOKEN_MODULES.map(m => m.id)).size).toBe(TOKEN_MODULES.length);
+     const project = structuredClone(useStore.getState().project);
+     for (let skin = 0; skin < 4; skin++) addTokenToProject(project, subject("idle", skin), assets);
+diff --git a/artifacts/asset-composer/tests/chibiWeaponOrientation.test.ts b/artifacts/asset-composer/tests/chibiWeaponOrientation.test.ts
+index c9b9d4b..999991d 100644
+--- a/artifacts/asset-composer/tests/chibiWeaponOrientation.test.ts
++++ b/artifacts/asset-composer/tests/chibiWeaponOrientation.test.ts
+@@ -11,6 +11,7 @@ import { createSvgAssetRegistry, contentSvg } from "../src/lib/visualRenderer";
+ import atlases from "../public/asset-packs/chibi-tokens-v1/atlases.json";
+ 
+ const folder = resolve("public/asset-packs/chibi-tokens-v1");
++const reviewIds = new Set((process.env.CHIBI_ORIENTATION_IDS ?? "").split(",").filter(Boolean));
+ // Also audit old saved-project bow tempo variants during migration.
+ const template = tokenTemplate(), clips = tokenClips(template.id, true), items = tokenItems();
+ const assets = tokenPreviewAssets(), resources = { assets, documents: [] };
+@@ -55,7 +56,7 @@ it("upgrades bundled legacy arrows while preserving authored arrow tracks",()=>{
+ it.skipIf(!process.env.CHIBI_VALIDATE_PACKAGE)("matches portable PNG/SVG artwork to the editor after packaging",()=>{
+   embedAssets();
+   const metadata=JSON.parse(readFileSync(resolve(folder,"modules.json"),"utf8"));
+-  for(const id of Object.keys(TOKEN_WEAPON_ART)) {
++  for(const id of Object.keys(TOKEN_WEAPON_ART).filter(id=>!reviewIds.size||reviewIds.has(id))) {
+     const m=TOKEN_MODULES.find(m=>m.id===id)!, atlas=atlases[m.atlas], [,,w,h]=atlas.rects[m.index];
+     expect(metadata.find((v:{id:string})=>v.id===id).mirror).toBe(!!m.mirror);
+     const png=readFileSync(resolve(folder,`modules/${id}.png`)).toString("base64");
+@@ -116,38 +117,60 @@ it("audits every weapon crop and points primary blades away from the face in bot
+   }
+ });
+ 
+-it("keeps arrow nocks on the actual string throughout the draw and sends the tip forward in both profiles",()=>{
+-  for(const name of animations) for(const facing of ["right","left"] as const) {
+-    const start = name==="draw_quiver"?.72:.2, end=name==="draw_quiver"?1:.52;
+-    for(let f=start;f<=end+.00001;f+=.02) {
+-      const scene=sceneAt("weapons_0",facing,name,f);
+-      const bow=scene.visuals.find(v=>v.slotId==="token_main")!;
+-      const arrow=scene.visuals.find(v=>v.slotId==="token_projectile")!;
+-      expect(arrow,`${name}/${f}`).toBeDefined();
+-      const string=point(bow.worldMatrix,39,130,tokenWeaponArtPoint("weapons_0",TOKEN_WEAPON_ART.weapons_0.string!));
+-      const nock=point(arrow.worldMatrix,12,80,TOKEN_BOW_METRICS.nock);
+-      expect(Math.hypot(string.x-nock.x,string.y-nock.y),`${name}/${facing}/${f}`).toBeLessThan(.15);
+-      const tip=point(arrow.worldMatrix,12,80,TOKEN_BOW_METRICS.tip);
+-      expect((tip.x-nock.x)*(facing==="right"?1:-1)).toBeGreaterThan(50);
+-    }
+-    if(name!=="draw_quiver") {
+-      const flight=[.56,.6,.64,.68,.72].map(f=>sceneAt("weapons_0",facing,name,f).visuals.find(v=>v.slotId==="token_projectile")!);
+-      for(let i=1;i<flight.length;i++) expect((flight[i].worldMatrix[4]-flight[i-1].worldMatrix[4])*(facing==="right"?1:-1)).toBeGreaterThan(0);
++it("keeps projectile nocks on the deforming string and sends the tip forward in both profiles",()=>{
++  const at=(v:{worldMatrix:number[]},x:number,y:number)=>point(v.worldMatrix,1,1,[x,y]);
++  const projectile=(scene:ReturnType<typeof sceneAt>)=>{
++    const v=scene.visuals.find(v=>v.partId==='ranged-projectile')!;
++    expect(v).toBeDefined();
++    const xy=v.svgData!.match(/id="ranged-projectile" transform="translate\(([-.0-9e]+) ([-.0-9e]+)\)/)!;
++    return {v,x:Number(xy[1]),y:Number(xy[2])};
++  };
++  for(const [id,names] of [['weapons_0',['bow_attack','bow_aim_shoot','full_draw_shot']],['materials_long_bow',['longbow_shoot']],['materials_crossbow',['crossbow_shoot_reload']]] as const)for(const name of names)for(const facing of ['right','left'] as const){
++    const fire=id==='materials_crossbow'?.30:.62;
++    for(let f=.2;f<fire;f+=.03){
++      const scene=sceneAt(id,facing,name,f),q=projectile(scene);
++      expect(scene.visuals.some(v=>v.slotId==='token_projectile')).toBe(false);
++      const rope=scene.visuals.find(v=>v.partId==='ranged-string')!;
++      const xy=rope.svgData!.match(/id="ranged-string-rope" d="M[^L]+L([-.0-9e]+) ([-.0-9e]+)/)!;
++      const nock=at(q.v,q.x,q.y),string=at(rope,Number(xy[1]),Number(xy[2]));
++      expect(Math.hypot(nock.x-string.x,nock.y-string.y),id+'/'+name+'/'+facing+'/'+f).toBeLessThan(.01);
++      const tip=at(q.v,q.x+(id==='materials_crossbow'?40:75.2),q.y);
++      expect((tip.x-nock.x)*(facing==='right'?1:-1)).toBeGreaterThan(30);
++      expect(scene.visuals.some(v=>v.partId==='ranged-grip-hand')).toBe(true);
++      if(id!=='materials_crossbow'){
++        const hand=scene.skeleton.bones.get('token_draw')!;
++        expect(Math.hypot(hand.x-nock.x,hand.y-nock.y),id+'/draw hand/'+f).toBeLessThan(.02);
++      }
+     }
++    const flight=[fire+.02,fire+.04,fire+.06,fire+.08].map(f=>{const q=projectile(sceneAt(id,facing,name,f));return at(q.v,q.x,q.y);});
++    for(let i=1;i<flight.length;i++)expect((flight[i].x-flight[i-1].x)*(facing==='right'?1:-1)).toBeGreaterThan(0);
++  }
++  // The separate quiver arrow remains compatible with existing saved draw-quiver clips.
++  for(const facing of ['right','left'] as const)for(let f=.72;f<=1;f+=.04){
++    const scene=sceneAt('weapons_0',facing,'draw_quiver',f),bow=scene.visuals.find(v=>v.partId==='ranged-body')!,arrow=scene.visuals.find(v=>v.slotId==='token_projectile')!;
++    const string=point(bow.worldMatrix,39,130,tokenWeaponArtPoint('weapons_0',TOKEN_WEAPON_ART.weapons_0.string!)),nock=point(arrow.worldMatrix,12,80,TOKEN_BOW_METRICS.nock);
++    expect(Math.hypot(string.x-nock.x,string.y-nock.y)).toBeLessThan(.15);
+   }
+ });
+ 
+ it.skipIf(!process.env.CHIBI_ORIENTATION_REVIEW)("exports the complete weapon orientation audit and bow animation reviews",()=>{
+   const out=resolve(folder,"orientation-review");mkdirSync(out,{recursive:true});
+   embedAssets();
+-  const ids=Object.keys(TOKEN_WEAPON_ART), registry=createSvgAssetRegistry("orientation");
++  for (const id of reviewIds) {
++    const clip=clips.find(c=>c.name==='idle')!;
++    const entity=tokenEntity(id,0,{...face,token_main:id},'idle');
++    const review=buildAnimationReview({entity,template,clips,clip,items,markers:[{label:'Rest',timeMs:0},{label:'Mid',timeMs:clip.durationMs/2},{label:'End',timeMs:clip.durationMs}],options:{mode:'rig',showEquipment:true,markers:true,depthShading:true}});
++    for (const sheet of review.sheets) writeFileSync(resolve(out,id+'-'+sheet.facing+'-review.png'),new Resvg(sheet.svg,{fitTo:{mode:'width',value:960}}).render().asPng());
++    writeFileSync(resolve(out,id+'-review.json'),JSON.stringify(review.report,null,2));
++  }
++  const ids=Object.keys(TOKEN_WEAPON_ART).filter(id=>!reviewIds.size||reviewIds.has(id)), registry=createSvgAssetRegistry("orientation");
+   const cells=ids.flatMap((id,i)=>(["right","left"] as const).map((view,j)=>{
+     const scene=sceneAt(id,view),camera={x:-220,y:-280,size:440};
+     return `<g transform="translate(${(i%4*2+j)*180} ${Math.floor(i/4)*205})">${composeFrameSvg(scene,camera,180,registry)}<text x="5" y="196" fill="#eee" font-size="10">${id} / ${view}</text></g>`;
+   })).join("");
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="${Math.ceil(ids.length/4)*205}"><rect width="100%" height="100%" fill="#252729"/>${registry.definitions()}${cells}</svg>`;
+   writeFileSync(resolve(out,"weapons-both-profiles.png"),new Resvg(svg).render().asPng());
+-  for(const name of animations) {
++  for(const name of (reviewIds.size ? [] : animations)) {
+     const clip=clips.find(c=>c.name===name)!;
+     const entity=tokenEntity(name,0,{...face,token_main:"weapons_0",token_projectile:"weapons_7"},name);
+     const review=buildAnimationReview({entity,template,clips,clip,items,options:{mode:"rig",showEquipment:true,markers:true,depthShading:true}});
+diff --git a/artifacts/asset-composer/tests/visualRenderer.test.ts b/artifacts/asset-composer/tests/visualRenderer.test.ts
+index 0ab91aa..8a41ca1 100644
+--- a/artifacts/asset-composer/tests/visualRenderer.test.ts
++++ b/artifacts/asset-composer/tests/visualRenderer.test.ts
+@@ -6,6 +6,21 @@ import type { EvaluatedVisual } from "../src/domain/types";
+ 
+ afterEach(() => vi.restoreAllMocks());
+ 
++it('preserves painted SVG masks, transforms and image aspect when sharing repeated source art',()=>{
++ const png=new Resvg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"><path d="M0 0H10V10H0Z" fill="#df9244"/><path d="M10 0H20V10H10Z" fill="#556677"/></svg>').render().asPng();
++ const uri='data:image/png;base64,'+png.toString('base64'),assets={paint:{id:'paint',name:'paint',width:20,height:10,mimeType:'image/png' as const,dataUri:uri}};
++ const content={kind:'vector' as const,svgData:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><defs><clipPath id="limb"><path d="M3 2H30V46H3Z"/></clipPath></defs><g transform="translate(7 5) rotate(9)"><image href="${uri}" x="0" y="0" width="36" height="50" clip-path="url(#limb)"/><image href="${uri}" x="10" y="25" width="25" height="12" opacity=".5" preserveAspectRatio="none"/></g></svg>`};
++ const registry=createSvgAssetRegistry('paint');
++ const shared=contentSvg(content,60,60,assets,registry);
++ contentSvg(content,60,60,assets,registry);
++ expect(registry.definitions().match(/data:image\/png;base64/g)).toHaveLength(1);
++ const render=(body:string)=>new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60">${body}</svg>`).render().pixels;
++ // Compare directly with the editable source. resvg intentionally strips raster images from nested SVG image URLs.
++ const a=render(registry.definitions()+shared),b=render(content.svgData);
++ // Extra SVG viewport sampling may change antialiased edge pixels by less than one channel level on average.
++ let diff=0;for(let i=0;i<a.length;i++)diff+=Math.abs(a[i]-b[i]);expect(diff/a.length).toBeLessThan(.25);
++});
++
+ it("isolates image and mask IDs across simultaneous inline previews", () => {
+   const main = createSvgAssetRegistry(), dialog = createSvgAssetRegistry();
+   expect(main.reference("forestry.png")).not.toBe(dialog.reference("anatomy.png"));

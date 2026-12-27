@@ -1,0 +1,8 @@
+{
+  "id": "icon_tusk",
+  "name": "Клык вепря",
+  "subject": "one large upward-CURVED BOAR TUSK, THICK and YELLOWISH ivory, chunky rough dark root and smoothly worn sharply tapering tip, thicker and yellower than a slim wolf fang. No skull, blood or skin",
+  "prompt": "Use case: stylized-concept. Asset type: THE END128px inventory loot PNG icon. Style reference is existing copper ingot: match its richly painted texture, fine dark outline, upper-left lighting and restrained fantasy material palette. Draw one large upward-CURVED BOAR TUSK, THICK and YELLOWISH ivory, chunky rough dark root and smoothly worn sharply tapering tip, thicker and yellower than a slim wolf fang. No skull, blood or skin. One object only, strong readable silhouette at small size, centered with generous fully transparent margin around entire object. A game sprite, not a photograph, not flat vector, not a UI card. No ground or cast shadow, no glow halo, text, frame, background, checkerboard or watermark. True RGBA transparency outside the object. Final intended long side128px with4px transparent margin, detailed but clear.",
+  "reference": "D:/TheEnd/engine/assets/matter-fire-v1/ingot_copper.png",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-07e3c504-eb1c-4ca7-9f35-d7c131afa1cc.png"
+}

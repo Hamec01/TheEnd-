@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "id": "chibi-equipment-v1",
+  "name": "THE END · Снаряжение на чиби",
+  "status": "composer-animated-and-reviewed",
+  "assets": [
+    {
+      "id": "item_dagger",
+      "name": "Кинжал",
+      "group": "equipment",
+      "file": "item_dagger.png",
+      "imageWidth": 70,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        62,
+        248
+      ],
+      "pivot": [
+        31.0,
+        248
+      ],
+      "composerHeight": 72,
+      "worldWidth": 0.18,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "81c6f870cdf4d371a7b6e63211150b46774ae20bed812a28ba5fba4590213550",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_dagger",
+      "composerSlot": "token_main",
+      "review": "review-current/materials_dagger-right.png"
+    },
+    {
+      "id": "item_staff",
+      "name": "Посох",
+      "group": "equipment",
+      "file": "item_staff.png",
+      "imageWidth": 47,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        39,
+        248
+      ],
+      "pivot": [
+        19.5,
+        248
+      ],
+      "composerHeight": 165,
+      "worldWidth": 0.2595,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "933db50970c993d4e79100701337e778e3592e1dc7512cddb35e964b05d1d952",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_staff",
+      "composerSlot": "token_main",
+      "review": "review-current/materials_staff-right.png"
+    },
+    {
+      "id": "item_wand",
+      "name": "Жезл",
+      "group": "equipment",
+      "file": "item_wand.png",
+      "imageWidth": 62,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        54,
+        248
+      ],
+      "pivot": [
+        27.0,
+        248
+      ],
+      "composerHeight": 70,
+      "worldWidth": 0.1524,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "936dada37a50546892ec97f20fd131e502c48e88ac8c9b43aaa6b1d32f363b77",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_wand",
+      "composerSlot": "token_main",
+      "review": "review-current/materials_wand-right.png"
+    },
+    {
+      "id": "item_drum",
+      "name": "Шаманский бубен",
+      "group": "equipment",
+      "file": "item_drum.png",
+      "imageWidth": 215,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        207,
+        248
+      ],
+      "pivot": [
+        103.5,
+        248
+      ],
+      "composerHeight": 75,
+      "worldWidth": 0.626,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0320613d9c1a63fb680501c507cc5a74bff4780e0e71a28a656da6efb579f145",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_drum",
+      "composerSlot": "token_off",
+      "review": "review-current/materials_drum-right.png"
+    },
+    {
+      "id": "item_bound_shield",
+      "name": "Окованный щит",
+      "group": "equipment",
+      "file": "item_bound_shield.png",
+      "imageWidth": 163,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        155,
+        248
+      ],
+      "pivot": [
+        77.5,
+        248
+      ],
+      "composerHeight": 90,
+      "worldWidth": 0.5625,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "abfe3ffe0b8369a9c370b034a5cad6a755629a42587f415375ada47ce9ba3f2f",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_bound_shield",
+      "composerSlot": "token_off",
+      "review": "review-current/materials_bound_shield-right.png"
+    },
+    {
+      "id": "item_metal_shield",
+      "name": "Металлический щит",
+      "group": "equipment",
+      "file": "item_metal_shield.png",
+      "imageWidth": 188,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        180,
+        248
+      ],
+      "pivot": [
+        90.0,
+        248
+      ],
+      "composerHeight": 90,
+      "worldWidth": 0.6532,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "12909c905e8dc858117286b9b08c4b908793e1a751fae8ab5a52b0022a007cb9",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_metal_shield",
+      "composerSlot": "token_off",
+      "review": "review-current/materials_metal_shield-right.png"
+    },
+    {
+      "id": "item_sickle",
+      "name": "Серп",
+      "group": "equipment",
+      "file": "item_sickle.png",
+      "imageWidth": 159,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        151,
+        248
+      ],
+      "pivot": [
+        75.5,
+        248
+      ],
+      "composerHeight": 78,
+      "worldWidth": 0.4749,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "142bb41907241f94a52b4f61d4b43bc9eebc2cb488d472324c6fb1d7a1af58f0",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_sickle",
+      "composerSlot": "token_main",
+      "review": "review-current/materials_sickle-right.png"
+    },
+    {
+      "id": "item_ring",
+      "name": "Кольцо",
+      "group": "equipment",
+      "file": "item_ring.png",
+      "imageWidth": 256,
+      "imageHeight": 202,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        194
+      ],
+      "pivot": [
+        124.0,
+        194
+      ],
+      "composerHeight": 42,
+      "worldWidth": 0.5369,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1a6889117db27a0a7eb79d56bfbe99b2c3d89d30074758cd3817ee7d6f6dd53f",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_ring",
+      "composerSlot": "token_icon",
+      "review": "review-current/materials_ring-right.png"
+    },
+    {
+      "id": "item_amulet",
+      "name": "Амулет",
+      "group": "equipment",
+      "file": "item_amulet.png",
+      "imageWidth": 123,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        115,
+        248
+      ],
+      "pivot": [
+        57.5,
+        248
+      ],
+      "composerHeight": 55,
+      "worldWidth": 0.255,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1812135d03398d09dba7a17ad8ceb871f173b357e2a9d83f6acfe5271d2fc428",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_amulet",
+      "composerSlot": "token_icon",
+      "review": "review-current/materials_amulet-right.png"
+    },
+    {
+      "id": "item_long_bow",
+      "name": "Длинный лук",
+      "group": "equipment",
+      "file": "item_long_bow.png",
+      "imageWidth": 48,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        40,
+        248
+      ],
+      "pivot": [
+        20.0,
+        248
+      ],
+      "composerHeight": 210,
+      "worldWidth": 0.3387,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ed72e4d518275e21e0105513e2edc51a2cd1c23afaa2b21302e4b08612dee31f",
+      "touchesCanvasEdge": false,
+      "visualModuleId": "materials_long_bow",
+      "composerSlot": "token_main",
+      "review": "review-current/materials_long_bow-right.png"
+    },
+    {
+      "id": "item_crossbow",
+      "name": "Арбалет",
+      "file": "item_crossbow.png",
+      "sourceRect": [
+        8,
+        8,
+        528,
+        260
+      ],
+      "pivot": [
+        200,
+        196
+      ],
+      "composerHeight": 65,
+      "worldWidth": 1.32,
+      "visualModuleId": "materials_crossbow",
+      "composerSlot": "token_main",
+      "review": "animation-review/materials_crossbow-right-review.png",
+      "group": "equipment",
+      "imageWidth": 544,
+      "imageHeight": 276,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "966a513172b87bb054d89d9651eaf601b51c63a445728607c84d3b1fc7ab9bd9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "item_crossbow_bolt",
+      "name": "Арбалетный болт",
+      "file": "item_crossbow_bolt.png",
+      "sourceRect": [
+        4,
+        4,
+        248,
+        48
+      ],
+      "pivot": [
+        4,
+        24
+      ],
+      "composerHeight": 9.625,
+      "worldWidth": 0.44,
+      "composerAtlas": "ranged_bolt",
+      "composerPartId": "ranged-projectile",
+      "review": "animation-review/materials_crossbow-right-review.png",
+      "group": "equipment",
+      "imageWidth": 256,
+      "imageHeight": 56,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "08c16dd4268aa7f3d4fa972df5d76638d3ad16002fa6b20e23c2fd446268e783",
+      "touchesCanvasEdge": false
+    }
+  ],
+  "blocked": [],
+  "handsPalette": "chibi-hands-v1:cloth",
+  "retainedLooks": [
+    "ranger",
+    "knight",
+    "viking",
+    "citizen",
+    "mage",
+    "paladin",
+    "scout",
+    "trader"
+  ],
+  "animationProject": "animation-review/asset-composer-project.json",
+  "animationReview": "animation-review/module-motions.json"
+}

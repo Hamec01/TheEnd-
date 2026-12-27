@@ -1,0 +1,490 @@
+diff --git a/artifacts/asset-composer/src/components/workbench/ChibiPackDialog.tsx b/artifacts/asset-composer/src/components/workbench/ChibiPackDialog.tsx
+index ecd0ae6..f659160 100644
+--- a/artifacts/asset-composer/src/components/workbench/ChibiPackDialog.tsx
++++ b/artifacts/asset-composer/src/components/workbench/ChibiPackDialog.tsx
+@@ -9,6 +9,7 @@ import { isTokenTwoHanded } from "@/lib/chibiEquipment";
+ import { randomTokenAppearance } from "@/lib/chibiAppearance";
+ import { tokenModuleAllowed, tokenSelectionForSex, type TokenSex } from "@/lib/chibiGender";
+ import { DEFAULT_TOKEN_FACE, TOKEN_EMOTIONS } from "@/lib/chibiFace";
++import {MOUTH_POSES,MOUTH_POSE_LABELS} from '@/data/chibiMouths';
+ import { tokenDefaultBeardFit, isAutomaticTokenBeardFit } from "@/data/chibiBeardFits";
+ import { evaluateExportScene, composeFrameSvg } from "@/lib/exportFrames";
+ import { studioCommit } from "@/lib/studioActions";
+@@ -176,7 +177,9 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: ()
+       <button type="button" className="action-secondary" onClick={undress}>Снять одежду и предметы</button>
+       <label className="field-label">Эмоция<select value={face.emotion} onChange={e => setFace(old => ({ ...old, emotion: e.target.value as typeof face.emotion }))}>{TOKEN_EMOTIONS.map(e => <option key={e.value} value={e.value}>{e.label}</option>)}</select></label>
+       <div className="dialog-actions"><label><input type="checkbox" checked={face.blink} onChange={e => setFace(old => ({ ...old, blink: e.target.checked }))} /> Моргание</label><label><input type="checkbox" checked={face.mouthMotion} onChange={e => setFace(old => ({ ...old, mouthMotion: e.target.checked }))} /> Движение рта</label></div>
+-      <p className="context-note">«По анимации»: танец — радость, возмущение — злость, падение — удивление, торговля — разговор. Двигаются только выбранные глаза, брови и рот. Настройки сохраняются вместе с персонажем и работают при экспорте.</p>
++      <label className="field-label"><span><input type="checkbox" checked={face.showMouth!==false} onChange={e=>setFace(old=>({...old,showMouth:e.target.checked}))}/> Показывать рот</span></label>
++      <label className="field-label">Форма рта<select value={face.mouthPose??'auto'} onChange={e=>setFace(old=>({...old,mouthPose:e.target.value as typeof face.mouthPose}))}><option value="auto">По анимации</option>{MOUTH_POSES.map(p=><option key={p} value={p}>{MOUTH_POSE_LABELS[p]}</option>)}</select></label>
++      <p className="context-note">Речь, злость, удивление, боль и неприязнь используют нарисованные кадры выбранного рта. Без выбранного модуля появляется естественный рот по умолчанию. «Показывать рот» позволяет явно скрыть его. Настройки сохраняются вместе с персонажем и работают при экспорте.</p>
+       <div className="dialog-actions"><button className="action-secondary" onClick={() => setPlaying(p => !p)}>{playing ? "Пауза" : "Сначала / воспроизвести"}</button><button className="action-secondary" onClick={() => setLeft(v => !v)}>{left ? "← Влево" : "Вправо →"}</button><button className="action-secondary" onClick={() => { setTime(0); setPlaying(false); }}>Исходная поза</button></div>
+       <input aria-label="Время анимации" type="range" min={0} max={clip.durationMs} value={time} onChange={e => { setPlaying(false); setTime(Number(e.target.value)); }} />
+       <p className="context-note">Анимация двигает только выбранные детали. Оружие, стрелу, переносимый предмет и укрытие выбирайте справа. Движение — на месте; перекат содержит смещение.</p>
+diff --git a/artifacts/asset-composer/src/data/chibiTokenAnimations.ts b/artifacts/asset-composer/src/data/chibiTokenAnimations.ts
+index 53cf524..b731497 100644
+--- a/artifacts/asset-composer/src/data/chibiTokenAnimations.ts
++++ b/artifacts/asset-composer/src/data/chibiTokenAnimations.ts
+@@ -1,3 +1,6 @@
++import { TOKEN_RANGED_ANIMATIONS, bowHand } from "./tokenRangedAnimations";
++import { TOKEN_FACE_ANIMATIONS } from './tokenFaceAnimations';
++import { RANGED_HAND_REST } from "../lib/rangedAttachment";
+ import type { AnimationClip, BoneTransform } from "@/domain/types";
+ import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
+ import { deduplicateAnimations } from "../lib/animationDuplicates";
+@@ -117,8 +120,8 @@ for (const running of [false, true]) generatedAnimations.push(clip(`axe_chop${ru
+ }));
+ generatedAnimations.push(clip("bow_attack", "Лук · выстрел", 1400, false, {
+   chest: [{}, { rotation: -3 }, { rotation: -5 }, { rotation: -6 }, { rotation: 3 }, {}],
+-  token_weapon: [{}, { tx: 8, ty: -35, rotation: 0, scaleX: .92 }, { tx: 12, ty: -35, scaleX: .85 }, { tx: 12, ty: -35, scaleX: .82 }, { tx: 5, ty: -35, scaleX: 1.08 }, {}],
+-  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:8,ty:-35,scaleX:.92}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.85}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.82}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -63 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -63 }],
++  token_weapon: [{}, { tx: 18, ty: -12 }, { tx: 18, ty: -12 }, { tx: 18, ty: -12 }, { tx: 16, ty: -12 }, {}],
++  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -40 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -40 }],
+ }));
+ 
+ // Repeated spring steps continue underneath each running weapon action.
+@@ -134,6 +137,15 @@ for (const c of generatedAnimations.filter(c => c.name.endsWith("_run"))) {
+ 
+ generatedAnimations.push(...createTokenWorkAnimations(clip, generatedAnimations));
+ generatedAnimations.push(...createTokenWeaponCombat(clip));
++generatedAnimations.push(...TOKEN_RANGED_ANIMATIONS);
++generatedAnimations.push(...TOKEN_FACE_ANIMATIONS);
++const staffWalk=structuredClone(generatedAnimations.find(c=>c.name==='walk_with_staff')!);
++Object.assign(staffWalk,{id:'token__staff_walk',name:'staff_walk',label:'Посох · ходьба с опорой'});
++for(const track of staffWalk.layers.flatMap(l=>l.tracks).filter(t=>t.boneId==='token_weapon'))for(const k of track.keyframes)k.transform.tx+=35;
++generatedAnimations.push(staffWalk);
++for(const c of generatedAnimations.filter(c=>['bow_attack','bow_aim_shoot','full_draw_shot'].includes(c.name))){
++  c.layers[0].tracks.push({boneId:'token_draw',keyframes:bowHand(-17.16,-28,RANGED_HAND_REST.shortbow).map(([f,p])=>({timeMs:f*c.durationMs,easing:'linear',transform:{...neutral,...p}}))});
++}
+ 
+ /** Legacy definitions only recognize saved projects and document removed aliases. */
+ export const TOKEN_LEGACY_ANIMATIONS = generatedAnimations;
+@@ -151,13 +163,18 @@ export const TOKEN_ANIMATIONS = deduplicated.unique.map(c=>({...c,label:sharedLa
+ export const TOKEN_ANIMATION_ALIASES: Record<string, string> = { ...deduplicated.aliases, forge_work: "anvil_hammer", forge_craft: "anvil_hammer" };
+ export const canonicalTokenAnimationName = (name: string) => TOKEN_ANIMATION_ALIASES[name] ?? name;
+ export function tokenWeaponAnimationName(itemId: string): string | null {
+-  const name = TOKEN_WEAPON_ANIMATIONS[itemId.replace(/^token_item_/, "")];
++  const key=itemId.replace(/^token_item_/, "");
++  const tool=({work_tools_0:'mine',work_tools_3:'hammer_strike',work_tools_14:'scrape_hide',weapons_6:'shield_block'} as Record<string,string>)[key];
++  if(tool)return canonicalTokenAnimationName(tool);
++  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key];
+   return name ? canonicalTokenAnimationName(name) : null;
+ }
+ export const tokenAnimationTaskMatches = (name: string, task: string) =>
+   [name, ...Object.keys(TOKEN_ANIMATION_ALIASES).filter(alias => TOKEN_ANIMATION_ALIASES[alias] === name)].some(n => tokenTaskMatches(n, task));
+ 
+ export function tokenRecommendedItem(name: string): string | null {
++  const equipment=({crossbow_shoot_reload:'materials_crossbow',longbow_shoot:'materials_long_bow',drum_play:'materials_drum',wand_cast:'materials_wand',sickle_harvest:'materials_sickle',staff_walk:'materials_staff'} as Record<string,string>)[name];
++  if(equipment)return equipment;
+   const combat = TOKEN_WEAPON_COMBAT.find(c => c.name === name);
+   if (combat) return combat.recommended;
+   const action = tokenAction(name);
+diff --git a/artifacts/asset-composer/src/data/chibiTokenPack.ts b/artifacts/asset-composer/src/data/chibiTokenPack.ts
+index 0a6c2a2..934a58d 100644
+--- a/artifacts/asset-composer/src/data/chibiTokenPack.ts
++++ b/artifacts/asset-composer/src/data/chibiTokenPack.ts
+@@ -1,3 +1,6 @@
++import { rangedParts } from "./tokenRangedEquipment";
++import paintedMouths from '../../public/asset-packs/chibi-tokens-v1/mouths-v1.json';
++import materialsEquipment from "../../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
+ import atlasData from "../../public/asset-packs/chibi-tokens-v1/atlases.json";
+ import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategory, LicenseMeta, Project, Template, VisualAsset, VisualContent } from "@/domain/types";
+ import { enforceTokenEquipment } from "@/lib/chibiEquipment";
+@@ -59,6 +62,8 @@ export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((nam
+   id: `${g.atlas}_${index}`, name, atlas: g.atlas, index, slot: g.slot, bone: g.bone, category: g.category,
+   width: g.width, height: g.height, x: g.x ?? 0, y: g.y ?? 0,
+ })));
++TOKEN_MODULES.push(...materialsEquipment as TokenModule[]);
++TOKEN_MODULES.push(...paintedMouths as TokenModule[]);
+ // Each arsenal sprite has its own atlas and motion. Keep painted proportions.
+ for (const [atlas, name, height] of [
+   ["arsenal_halberd", "Алебарда", 190],
+@@ -232,7 +237,7 @@ export function tokenTemplate(skin = 0): Template {
+     id, name: `Чиби-токен · ${TOKEN_SKINS[skin]}`, description: "Рисованный чиби без рук и ног. Модульное лицо, одежда и плавающее оружие.",
+     skeletonFamily: "chibi_token_v1", rigFamilyId: "chibi_token_v1", viewProfile: "side_view", defaultFacing: "east", entityTypes: ["character"],
+     bones: [bone("root", "Весь персонаж", null, 0, 0), bone("chest", "Корпус", "root", 0, -42), bone("head", "Голова", "chest", 0, -30),
+-      bone("token_weapon", "Предмет справа", "root", 85, -63), bone("token_offhand", "Щит у корпуса", "chest", -54, -16),
++      bone("token_weapon", "Предмет справа", "root", 85, -63), bone("token_draw", "Кисть натяжения / перезарядки", "token_weapon",0,0), bone("token_offhand", "Щит у корпуса", "chest", -54, -16),
+       bone("token_arrow", "Стрела", "root", 85, -63), bone("token_cover", "Укрытие", "root", 0, 0), bone("token_hook", "Крючок", "root", 105, -153), bone("token_base", "Подставка", "root", 0, 0), bone("token_support", "Второй рабочий предмет", "root", -75, -70), bone("token_station", "Рабочее место", "root", 140, 0)],
+     slots: Object.entries(slotLabels).map(([slot, name]) => {
+       const modules = TOKEN_MODULES.filter(m => m.slot === slot);
+@@ -245,7 +250,7 @@ export function tokenTemplate(skin = 0): Template {
+   };
+ }
+ export function tokenItems(): Item[] {
+-  return TOKEN_MODULES.map(m => ({
++  const items:Item[] = TOKEN_MODULES.map(m => ({
+     id: `token_item_${m.id}`, name: m.name, description: "Чиби-токены v1 · отдельный модуль рисованного атласа", category: m.category,
+     compatibility: { skeletonFamilies: ["chibi_token_v1"], species: [], viewProfiles: ["side_view"] }, allowedSlots: [m.slot], fitProfile: "standard",
+     paletteChannels: [], hasOwnAnimation: false, animationClipId: null, anchorRules: {}, svgLayers: [], coordinateMode: "bone_local",
+@@ -256,6 +261,11 @@ export function tokenItems(): Item[] {
+       ...(tokenWeaponAnimationName(m.id) ? [`token-weapon-animation:${tokenWeaponAnimationName(m.id)}`] : []),
+       ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
+   }));
++  for(const item of items){
++    const m=TOKEN_MODULES.find(m=>item.id===`token_item_${m.id}`)!;item.parts=rangedParts(item,m)??item.parts;
++    if(m.id==='materials_drum')item.parts!.push({id:'drum-striking-hand',boneId:'token_draw',content:{kind:'raster',assetId:'token_atlas_ranged_hand_open'},metrics:{viewBoxX:0,viewBoxY:0,viewBoxWidth:128,viewBoxHeight:128,visualMinX:0,visualMinY:0,visualWidth:128,visualHeight:128},pivot:{x:0,y:0,preset:'custom'},localTransform:{x:-14.49,y:-16.1,rotation:0,scaleX:.23,scaleY:.23},coordinateMode:'bone_local',zOffset:10,visibleInClips:['drum_play']});
++  }
++  return items;
+ }
+ export function tokenClips(templateId: string, includeLegacyAliases = false): AnimationClip[] {
+   return (includeLegacyAliases ? TOKEN_LEGACY_ANIMATIONS : TOKEN_ANIMATIONS).map(c => ({ ...structuredClone(c), id: `${templateId}__${c.name}`, templateId }));
+diff --git a/artifacts/asset-composer/src/domain/schema.ts b/artifacts/asset-composer/src/domain/schema.ts
+index 23b1051..a905b85 100644
+--- a/artifacts/asset-composer/src/domain/schema.ts
++++ b/artifacts/asset-composer/src/domain/schema.ts
+@@ -138,6 +138,8 @@ const SkinMeshSchema = z.object({
+ const DepthSlotSchema = z.enum(["FAR_BACK","FAR_LIMB","BODY_BACK","BODY","CROSS_BODY","BODY_FRONT","NEAR_LIMB","HAND_FRONT","EQUIPMENT_FRONT"]);
+ 
+ const ItemPartSchema = z.object({
++  rangedMotion:z.object({kind:z.enum(["crossbow","longbow","shortbow"]),role:z.enum(["body","string","projectile","support"]),width:z.number().positive(),height:z.number().positive(),clips:z.array(z.string())}).optional(),
++  visibleInClips:z.array(z.string()).optional(),
+   occludedByBones: z.array(z.string().min(1)).optional(),
+   depthBinding: z.object({boneId:z.string(),nearSlot:DepthSlotSchema,farSlot:DepthSlotSchema}).optional(),
+   mesh: SkinMeshSchema.optional(),
+@@ -371,7 +373,7 @@ export const EntitySchema = z.object({
+   bodyMorphPresetId: z.string().nullable().optional(),
+   appearance: z.object({
+     tokenAge: z.enum(["child", "teen", "adult", "elder"]).optional(),
+-    tokenFace: z.object({ emotion: z.enum(["auto", "neutral", "happy", "angry", "sad", "surprised"]), blink: z.boolean(), mouthMotion: z.boolean() }).optional(),
++    tokenFace: z.object({ emotion: z.enum(["auto", "neutral", "happy", "angry", "sad", "surprised","pain","disgust"]), blink: z.boolean(), mouthMotion: z.boolean(),showMouth:z.boolean().optional(),mouthPose:z.enum(['auto','rest','m','a','e','o','f','clench','shout','surprise','gasp','pain','disgust']).optional() }).optional(),
+     view: z.enum(["front", "right", "left"]).optional(),
+     projection: z.enum(["profile", "authored"]).optional(),
+     sex: z.enum(["male", "female"]),
+diff --git a/artifacts/asset-composer/src/domain/types.ts b/artifacts/asset-composer/src/domain/types.ts
+index bdb6301..e32fd5b 100644
+--- a/artifacts/asset-composer/src/domain/types.ts
++++ b/artifacts/asset-composer/src/domain/types.ts
+@@ -189,6 +189,8 @@ export interface EntityVisual {
+  * legacy_full_frame: the part uses a viewBox-sized full-frame overlay (v1.x compat).
+  */
+ export interface ItemPart {
++  rangedMotion?: import("@/lib/rangedAttachment").RangedMotion;
++  visibleInClips?: string[];
+   /** Body silhouettes that cover this rigid part even when it is in front of the head. */
+   occludedByBones?: string[];
+   /** Depth owner can differ from the bone that physically carries the attachment. */
+@@ -254,7 +256,7 @@ export type FaceFeatureKey = "eyes" | "mouth" | "brows" | "beard" | "hair";
+ 
+ export interface CharacterAppearance {
+   tokenAge?: "child" | "teen" | "adult" | "elder";
+-  tokenFace?: { emotion: "auto" | "neutral" | "happy" | "angry" | "sad" | "surprised"; blink: boolean; mouthMotion: boolean };
++  tokenFace?: { emotion: "auto" | "neutral" | "happy" | "angry" | "sad" | "surprised" | "pain" | "disgust"; blink: boolean; mouthMotion: boolean; showMouth?:boolean; mouthPose?:import('@/data/chibiMouths').MouthPose|'auto' };
+   view?: "front" | "right" | "left";
+   projection?: "profile" | "authored";
+   sex: "male" | "female";
+diff --git a/artifacts/asset-composer/src/lib/chibiEquipment.ts b/artifacts/asset-composer/src/lib/chibiEquipment.ts
+index ade785d..2857b79 100644
+--- a/artifacts/asset-composer/src/lib/chibiEquipment.ts
++++ b/artifacts/asset-composer/src/lib/chibiEquipment.ts
+@@ -2,7 +2,7 @@ import type { Entity, SlotAssignment } from "@/domain/types";
+ import { tokenModuleAllowed } from "./chibiGender";
+ import { tokenAgeAllowsBeard } from "./chibiAge";
+ 
+-const twoHanded = new Set(["token_item_weapons_0", "token_item_weapons_1", "token_item_weapons_3", "token_item_props_3", "token_item_swords_fantasy_2", "token_item_swords_fantasy_6", ...[0, 1, 6, 8, 16, 17, 19, 23].map(i => `token_item_work_tools_${i}`)]);
++const twoHanded = new Set(["token_item_materials_crossbow", "token_item_materials_long_bow","token_item_weapons_0", "token_item_weapons_1", "token_item_weapons_3", "token_item_props_3", "token_item_swords_fantasy_2", "token_item_swords_fantasy_6", ...[0, 1, 6, 8, 16, 17, 19, 23].map(i => `token_item_work_tools_${i}`)]);
+ for (const id of ["arsenal_halberd_0", "arsenal_zweihander_0", "arsenal_flamberge_0", "axes_fantasy_3", "axes_fantasy_5", "axes_fantasy_7", "axes_more_fantasy_0", "axes_more_fantasy_1", "axes_more_fantasy_4", "axes_more_fantasy_7"]) twoHanded.add(`token_item_${id}`);
+ export function isTokenTwoHanded(id?: string | null) { return !!id && twoHanded.has(id); }
+ 
+@@ -18,6 +18,7 @@ export function enforceTokenEquipment(slots: SlotAssignment[], changedSlot: stri
+ export function tokenSlotVisible(entity: Entity, slot: string): boolean {
+   if (!entity.templateId.startsWith("chibi_token_skin_")) return true;
+   const equipped = (id: string) => entity.slots.find(s => s.slotId === id)?.itemId;
++  if(slot==='token_mouth'&&entity.appearance?.tokenFace?.showMouth===false)return false;
+   const hat = equipped("token_headgear");
+   if (slot === "token_beard" && !tokenAgeAllowsBeard(entity.appearance?.tokenAge)) return false;
+   if (!tokenModuleAllowed(slot, equipped(slot)?.replace("token_item_", "") ?? "", entity.appearance?.sex ?? "male")) return false;
+@@ -25,6 +26,7 @@ export function tokenSlotVisible(entity: Entity, slot: string): boolean {
+   if (slot === "token_brows" && ["token_item_face_5", "token_item_face_7", "token_item_face_plus_12"].includes(equipped("token_eyes") ?? "")) return false;
+   if (slot === "token_off" && isTokenTwoHanded(equipped("token_main"))) return false;
+   if (slot === "token_projectile" && equipped("token_main") !== "token_item_weapons_0") return false;
++  if(slot === "token_projectile" && equipped("token_main")==="token_item_weapons_0" && /__(bow_attack|bow_aim_shoot|full_draw_shot)$/.test(entity.activeAnimationClipId??"")) return false;
+   if (["token_item_helmets_1", "token_item_helmets_5"].includes(hat ?? "")) {
+     return !["token_eyes", "token_nose", "token_mouth", "token_scar", "token_freckles", "token_mole", "token_brows", "token_beard", "token_patch", "token_circlet", "token_headshape"].includes(slot);
+   }
+diff --git a/artifacts/asset-composer/src/lib/chibiFace.ts b/artifacts/asset-composer/src/lib/chibiFace.ts
+index a4d2131..0d8526a 100644
+--- a/artifacts/asset-composer/src/lib/chibiFace.ts
++++ b/artifacts/asset-composer/src/lib/chibiFace.ts
+@@ -2,9 +2,10 @@ import type { CharacterAppearance, Entity, EvaluatedVisual, Item, Matrix2D } fro
+ import type { AnimationContext } from "./animationContext";
+ import { identity, inverse, multiply, translation, transformAABB, transformPoint } from "./matrixUtils";
+ import { eyeOpennessAt } from "./faceAnimation";
++import {animatedMouthPose,paintedMouthContent} from '@/data/chibiMouths';
+ 
+-export const DEFAULT_TOKEN_FACE: NonNullable<CharacterAppearance["tokenFace"]> = { emotion: "auto", blink: true, mouthMotion: true };
+-export const TOKEN_EMOTIONS = [{ value: "auto", label: "По анимации" }, { value: "neutral", label: "Спокойствие" }, { value: "happy", label: "Радость" }, { value: "angry", label: "Злость" }, { value: "sad", label: "Грусть" }, { value: "surprised", label: "Удивление" }] as const;
++export const DEFAULT_TOKEN_FACE: NonNullable<CharacterAppearance["tokenFace"]> = { emotion: "auto", blink: true, mouthMotion: true,showMouth:true,mouthPose:'auto' };
++export const TOKEN_EMOTIONS = [{ value: "auto", label: "По анимации" }, { value: "neutral", label: "Спокойствие" }, { value: "happy", label: "Радость" }, { value: "angry", label: "Злость" }, { value: "sad", label: "Грусть" }, { value: "surprised", label: "Удивление" },{value:'pain',label:'Боль'},{value:'disgust',label:'Неприязнь'}] as const;
+ 
+ /** Mouth sockets measured inside the transparent opening of each original atlas crop. */
+ export const TOKEN_BEARD_MOUTHS: Record<string, { x: number; y: number; w: number; h: number }> = {
+@@ -23,16 +24,18 @@ export function tokenExpressionAt(entity: Entity, context?: AnimationContext) {
+   const name = context?.clip.name ?? "";
+   const speaking = /trade|talk|teach|stories|shout|dispute|care_gathering|alarm_horn/.test(name);
+   const emotion = config.emotion !== "auto" ? config.emotion : !context ? "neutral"
+-    : /dance|child_run_play|rock_baby/.test(name) ? "happy" : /indignation|attack|chop|block|slash_combo|spear_thrust|spear_throw|punch/.test(name) ? "angry"
+-    : /fall|jump/.test(name) ? "surprised" : /death|hide|cower|mourn/.test(name) ? "sad" : "neutral";
++    : /pain|hurt|^hit$/.test(name)?'pain':/disgust|dislike|aversion/.test(name)?'disgust'
++    : /dance|child_run_play|rock_baby/.test(name) ? "happy" : /angry|indignation|attack|chop|block|slash_combo|spear_thrust|spear_throw|punch/.test(name) ? "angry"
++    : /surprised|fall|jump/.test(name) ? "surprised" : /death|hide|cower|mourn/.test(name) ? "sad" : "neutral";
+   const time = context?.timeMs ?? 0;
+   const pulse = context && config.mouthMotion ? Math.sin(Math.PI * time / (speaking ? 420 : 650)) ** 2 : 0;
+   const dead = name === "death" && !!context && time > context.clip.durationMs * .3;
+   const blink = config.blink && !!context && context.clip.durationMs >= 1200 && !dead
+     ? eyeOpennessAt({ blink: { enabled: true, intervalMs: 2600, durationMs: 180 } }, context) : dead ? 0 : 1;
+   const mouth = dead ? 0 : config.mouthMotion && context && (emotion === "happy" || emotion === "angry" || emotion === "surprised" || speaking || /^(eat|drink)/.test(name)) ? pulse : 0;
+-  const brow = emotion === "happy" ? -2 - pulse * 1.5 : emotion === "angry" ? 2 + pulse : emotion === "surprised" ? -5 - pulse : emotion === "sad" ? -1 : 0;
+-  return { emotion, blink, mouth, brow, dead };
++  const brow = emotion === "happy" ? -2 - pulse * 1.5 : emotion === "angry" || emotion==='pain' ? 2 + pulse : emotion === "surprised" ? -5 - pulse : emotion === "sad" || emotion==='disgust' ? -1 : 0;
++  const mouthPose=config.mouthPose&&config.mouthPose!=='auto'?config.mouthPose:animatedMouthPose(emotion,speaking,config.mouthMotion,time,dead);
++  return { emotion, blink, mouth, brow, dead,mouthPose };
+ }
+ 
+ function around(v: EvaluatedVisual, sx: number, sy: number, dy = 0, rotation = 0) {
+@@ -54,18 +57,22 @@ export function applyTokenFace(visuals: EvaluatedVisual[], entity: Entity, items
+   const expression = tokenExpressionAt(entity, context);
+   if (brows) around(brows, 1, expression.emotion === "angry" ? 1.12 : 1, expression.brow);
+   if (mouth) {
++    const painted=paintedMouthContent(mouth.itemId?.replace('token_item_','')??'',expression.mouthPose);
+     const poseMouth = expression.emotion === "happy" ? "face_extra_16" : expression.emotion === "angry" ? "face_plus_19" : expression.emotion === "sad" ? "face_plus_20" : expression.emotion === "surprised" ? "face_plus_21" : null;
+     const mouthId = expression.mouth > .25 ? expression.emotion === "happy" ? "face_plus_18" : expression.emotion === "angry" ? "face_extra_21" : "face_plus_21" : poseMouth;
+     const replacement = mouthId ? items.find(i => i.id === `token_item_${mouthId}`)?.parts?.[0] : undefined;
+-    if (replacement?.content) mouth.content = replacement.content;
+-    around(mouth, 1, 1 + expression.mouth * .9);
++    if(painted)mouth.content=painted;
++    else {
++      if (replacement?.content) mouth.content = replacement.content;
++      around(mouth, 1, 1 + expression.mouth * .9);
++    }
+     const socket = beard && TOKEN_BEARD_MOUTHS[beard.itemId?.replace("token_item_", "") ?? ""];
+     if (beard && socket) {
+       const b = beard.localBounds, mb = mouth.localBounds;
+       const w = b.maxX - b.minX, h = b.maxY - b.minY;
+       const point = transformPoint(beard.worldMatrix, b.minX + w * socket.x, b.minY + h * socket.y);
+       const current = transformPoint(mouth.worldMatrix, (mb.minX + mb.maxX) / 2, (mb.minY + mb.maxY) / 2);
+-      const origin = transformPoint(headMatrix, 12, -29);
++      const origin = transformPoint(headMatrix, 12, painted ? -24 : -29);
+       const manual = entity.slots.find(s => s.slotId === "token_mouth")?.attachmentOverride;
+       // Keep the user's mouth adjustment as a delta from the automatic mouth socket.
+       const mouthDefault = items.find(i => i.id === mouth.itemId)?.parts?.[0];
+diff --git a/artifacts/asset-composer/src/lib/evaluationPipeline.ts b/artifacts/asset-composer/src/lib/evaluationPipeline.ts
+index 337a423..731c18b 100644
+--- a/artifacts/asset-composer/src/lib/evaluationPipeline.ts
++++ b/artifacts/asset-composer/src/lib/evaluationPipeline.ts
+@@ -1,6 +1,8 @@
++import { rangedAttachmentSvg, rangedAttachmentBounds } from "./rangedAttachment";
+ import { contentOf, getVisualResources, type VisualResources } from "./visualContent";
+ import { tokenSlotVisible } from "./chibiEquipment";
+ import { applyTokenFace } from "./chibiFace";
++import {defaultMouthId} from '@/data/chibiMouths';
+ import { automaticTokenBeardOverride } from "@/data/chibiBeardFits";
+ import { evaluateArtDocument } from "./artDocument";
+ import { vectorSource } from "@/lib/visualContent";
+@@ -933,7 +935,10 @@ export function evaluateScene(
+     visuals.push(faceVisual);
+   }
+ 
+-  for (const originalSlotAssign of entity.slots) {
++  const defaultMouth=effectiveItems.find(i=>i.id==='token_item_'+defaultMouthId(entity.appearance?.sex))??effectiveItems.find(i=>i.id==='token_item_face_plus_16');
++  const missingMouth=template.skeletonFamily==='chibi_token_v1'&&entity.appearance?.tokenFace?.showMouth!==false&&!entity.slots.some(s=>s.slotId==='token_mouth'&&s.itemId)&&defaultMouth;
++  const assignments=missingMouth?[...entity.slots,{slotId:'token_mouth',itemId:defaultMouth!.id,paletteOverride:{},attachmentOverride:{}}]:entity.slots;
++  for (const originalSlotAssign of assignments) {
+     let slotAssign = originalSlotAssign;
+     if (!slotAssign.itemId) continue;
+     if (!tokenSlotVisible(entity, slotAssign.slotId) && !(options.includeCoveredBody && slotAssign.slotId === "token_headshape")) continue;
+@@ -948,6 +953,7 @@ export function evaluateScene(
+     if (item.parts && item.parts.length > 0) {
+       // v2.0: multi-bone item parts
+       for (const part of item.parts) {
++        if(part.visibleInClips&&!part.visibleInClips.includes(getAnimationContext(skeleton)?.clip.name??''))continue;
+         const continuousShirt = item.tags.includes("rig-depth") && item.category === "torso"
+           && !item.parts.some(piece => piece.editorDocumentId || piece.source)
+           && !Object.keys(slotAssign.attachmentOverride ?? {}).length
+@@ -1051,7 +1057,13 @@ export function evaluateScene(
+           const stringPalm = stringHand?.gripSocket ?? stringHand?.grip;
+           const stringTarget = stringBone ? transformPoint(worldBoneToMatrix(stringBone), stringPalm?.x ?? 0, stringPalm?.y ?? 0) : undefined;
+           svgData = deformAttachmentLine(svgData,part,worldM,stringTarget,getAnimationContext(skeleton));
+-          const localBounds = makeMetricBounds(part.metrics, piv.x, piv.y);
++          svgData = rangedAttachmentSvg(svgData,part,getAnimationContext(skeleton),(options.resources??getVisualResources()).assets);
++          const localBounds = part.rangedMotion ? rangedAttachmentBounds(part,getAnimationContext(skeleton)) : makeMetricBounds(part.metrics, piv.x, piv.y);
++          if(!localBounds)continue;
++          if(part.rangedMotion){
++            const {minX,minY,maxX,maxY}=localBounds;
++            svgData=svgData.replace(/<svg\b[^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" width="${maxX-minX}" height="${maxY-minY}" viewBox="${minX} ${minY} ${maxX-minX} ${maxY-minY}">`);
++          }
+           const worldBounds = transformAABB(worldM, localBounds);
+           const partWidth = part.metrics.visualWidth;
+           const partHeight = part.metrics.visualHeight;
+diff --git a/artifacts/asset-composer/src/lib/theEndRigPack.ts b/artifacts/asset-composer/src/lib/theEndRigPack.ts
+index 0dcc761..883032d 100644
+--- a/artifacts/asset-composer/src/lib/theEndRigPack.ts
++++ b/artifacts/asset-composer/src/lib/theEndRigPack.ts
+@@ -10,6 +10,7 @@ import { tokenExpressionAt } from "./chibiFace";
+ import { isTokenTwoHanded } from "./chibiEquipment";
+ import { createSvgAssetRegistry, visualSvg } from "./visualRenderer";
+ import type { VisualResources } from "./visualContent";
++import {buildRigMouthSheet,rigFaceFrameKey} from './theEndRigMouths';
+ 
+ /**
+  * Pack for the THE END engine: everything except the head is assembled at runtime from the shared atlases and
+@@ -17,7 +18,7 @@ import type { VisualResources } from "./visualContent";
+  * The head (face, hair, hat, masks) is rendered here per look, hat and expression, exactly as the editor draws it.
+  */
+ export const RIG_AGES = ["child", "teen", "adult", "elder"] as const;
+-export const RIG_EXPRESSIONS = ["neutral", "happy", "angry", "sad", "surprised", "blink"] as const;
++export const RIG_EXPRESSIONS = ["neutral", "happy", "angry", "sad", "surprised", "pain", "disgust", "blink"] as const;
+ /** Head cell in head-bone units. Wide enough for plumes and long hair. */
+ export const RIG_HEAD_RECT = [-140, -260, 280, 320] as const;
+ const HEAD_CELL = { width: 560, height: 640 };
+@@ -40,6 +41,8 @@ function moduleLocals(template: Template, items: Item[], resources: VisualResour
+   const headSlots = new Set(template.slots.filter(s => s.boneId === "head").map(s => s.id));
+   const modules: Record<string, unknown> = {};
+   for (const m of TOKEN_MODULES) {
++    // Inventory-only jewellery has its own Composer template, outside the character rig.
++    if (!template.slots.some(slot => slot.id === m.slot)) continue;
+     // A closed helmet and two-handed rules are read by the engine; here each module stands alone.
+     const entity = tokenEntity("rest", 0, { [m.slot]: m.id }, "idle");
+     const scene = evaluateExportScene(entity, template, clips, items, [], spec, undefined, resources);
+@@ -79,7 +82,7 @@ export function buildRigAnimations(age: typeof RIG_AGES[number], onlyClips?: str
+       const timeMs = frame * 1000 / clip.fps;
+       const skeleton = evaluateSkeleton(template.bones, resolveClipPose(clip, timeMs), entity.bodyMorphs, entity.appearance);
+       const expression = tokenExpressionAt(entity, { clip, timeMs } as never);
+-      faces.push(expression.dead || expression.blink < .5 ? "blink" : expression.emotion);
++      faces.push(rigFaceFrameKey(expression));
+       return Object.fromEntries([...skeleton.bones].map(([id, bone]) => [id, round(worldBoneToMatrix(bone))]));
+     });
+     result[clip.name] = { label: clip.label, fps: clip.fps, durationMs: clip.durationMs, loops: clip.loops, frames, faces,
+@@ -100,7 +103,7 @@ export function buildRigLookSheet(request: RigLookRequest, items: Item[], resour
+   let index = 0;
+   for (const hat of hats) for (const expression of RIG_EXPRESSIONS) {
+     const entity: Entity = structuredClone(original);
+-    entity.appearance = { ...entity.appearance!, tokenFace: { emotion: expression === "blink" ? "neutral" : expression, blink: expression === "blink", mouthMotion: true } as never };
++    entity.appearance = { ...entity.appearance!,view:'right', tokenFace: { emotion: expression === "blink" ? "neutral" : expression, blink: expression === "blink", mouthMotion: true,showMouth:false } as never };
+     entity.slots = entity.slots.map(s => s.slotId === "token_headgear" ? { ...s, itemId: hat ? `token_item_${hat}` : null } : s);
+     const timeMs = expression === "blink" ? Math.min(1100, idle.durationMs * .6) : 325;
+     const scene = evaluateExportScene(entity, template, [idle], items, [], { key: "head", clip: idle, frame: 0, timeMs }, undefined, resources);
+@@ -113,10 +116,12 @@ export function buildRigLookSheet(request: RigLookRequest, items: Item[], resour
+   const width = columns * HEAD_CELL.width, height = Math.ceil(cells.length / columns) * HEAD_CELL.height;
+   const [hx, hy, hw, hh] = RIG_HEAD_RECT;
+   const body = cells.map(c => `<svg x="${c.x}" y="${c.y}" width="${HEAD_CELL.width}" height="${HEAD_CELL.height}" viewBox="${hx} ${hy} ${hw} ${hh}">${c.svg}</svg>`).join("");
++  const mouths=buildRigMouthSheet(original,hats,items,resources);
+   return {
+     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${registry.definitions()}${body}</svg>`,
+     heads: Object.fromEntries(cells.map(c => [c.key, [c.x, c.y, HEAD_CELL.width, HEAD_CELL.height]])),
+     width, height,
++    mouthSvg:mouths.svg,mouthWidth:mouths.width,mouthHeight:mouths.height,mouths:mouths.frames,
+     slots: Object.fromEntries(original.slots.filter(s => s.itemId).map(s => [s.slotId, s.itemId!.replace("token_item_", "")])),
+     skin, sex: original.appearance?.sex ?? "male", age: original.appearance?.tokenAge ?? "adult", name: original.name, id: request.id,
+   };
+@@ -133,7 +138,7 @@ export function buildRigManifest(items: Item[], resources: VisualResources, look
+     modules: Object.fromEntries(Object.entries(allModules).filter(([, m]) => atlases.includes(m.atlas))),
+     bodies: bodies(items, resources),
+     ages: Object.fromEntries(RIG_AGES.map(age => [age, `animations-${age}.json`])),
+-    looks: looks.map(l => ({ id: l.id, name: l.name, age: l.age, sex: l.sex, skin: l.skin, slots: l.slots, sheet: `looks/${l.id}.png`, sheetSize: [l.width, l.height], heads: l.heads })),
++    looks: looks.map(l => ({ id: l.id, name: l.name, age: l.age, sex: l.sex, skin: l.skin, slots: l.slots, sheet: `looks/${l.id}.png`, sheetSize: [l.width, l.height], heads: l.heads,mouthSheet:`looks/${l.id}-mouths.png`,mouthSheetSize:[l.mouthWidth,l.mouthHeight],mouths:l.mouths })),
+   };
+ }
+ 
+diff --git a/artifacts/asset-composer/tests/chibiAnimationDuplicates.test.ts b/artifacts/asset-composer/tests/chibiAnimationDuplicates.test.ts
+index e7ed169..16daadc 100644
+--- a/artifacts/asset-composer/tests/chibiAnimationDuplicates.test.ts
++++ b/artifacts/asset-composer/tests/chibiAnimationDuplicates.test.ts
+@@ -7,10 +7,14 @@ import { tokenClips, tokenEntity, deduplicateTokenProjectAnimations } from "../s
+ import { animationMotionSignature, deduplicateAnimations } from "../src/lib/animationDuplicates";
+ import { resolveClipPose } from "../src/lib/animationRuntime";
+ import type { Project } from "../src/domain/types";
++import {TOKEN_RANGED_ANIMATIONS} from '../src/data/tokenRangedAnimations';
++import {TOKEN_FACE_ANIMATIONS} from '../src/data/tokenFaceAnimations';
++
++const addedClips=TOKEN_RANGED_ANIMATIONS.length+TOKEN_FACE_ANIMATIONS.length+1; // New equipment, faces and the distinct staff walk.
+ 
+ it("removes 84 repeated motions, including tempo copies, but retains meaningful controls",()=>{
+-  expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(194);
+-  expect(TOKEN_ANIMATIONS).toHaveLength(110);
++  expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(194+addedClips);
++  expect(TOKEN_ANIMATIONS).toHaveLength(110+addedClips);
+   expect(Object.keys(TOKEN_ANIMATION_ALIASES)).toHaveLength(86); // 84 removed clips + two forge bindings
+   expect(new Set(TOKEN_ANIMATIONS.map(animationMotionSignature)).size).toBe(TOKEN_ANIMATIONS.length);
+   expect(canonicalTokenAnimationName("full_draw_shot")).toBe("bow_attack");
+@@ -54,7 +58,7 @@ it("migrates saved references, preserves authored aliases and canonical override
+   const project={animationClips:raw.map(c=>c.id===custom.id?custom:c),entities:[{activeAnimationClipId:oldId}],items:[{animationClipId:oldId}],stateMachines:[{states:[{clipId:oldId}]}],editorMeta:{bindings:[{clipId:oldId}],selectedClipIds:[oldId],activeClipId:oldId,note:oldId}} as unknown as Project;
+   const remapped=deduplicateTokenProjectAnimations(project);
+   expect(remapped[oldId]).toBe(newId);
+-  expect(project.animationClips).toHaveLength(111);
++  expect(project.animationClips).toHaveLength(TOKEN_ANIMATIONS.length+1);
+   expect(project.animationClips.find(c=>c.id===custom.id)).toEqual(custom);
+   expect(project.entities[0].activeAnimationClipId).toBe(newId);
+   expect(project.items[0].animationClipId).toBe(newId);
+@@ -88,7 +92,7 @@ it.skipIf(!process.env.CHIBI_VALIDATE_PACKAGE)("ships only canonical clips and v
+   expect(JSON.parse(readFileSync(resolve(folder,"animation-aliases.json"),"utf8"))).toEqual(TOKEN_ANIMATION_ALIASES);
+   const project=JSON.parse(readFileSync(resolve(folder,"asset-composer-project.json"),"utf8")) as Project;
+   const chibi=project.animationClips.filter(c=>c.skeletonFamily==="chibi_token_v1");
+-  expect(chibi).toHaveLength(110*4);
++  expect(chibi).toHaveLength(TOKEN_ANIMATIONS.length*4);
+   expect(chibi.every(c=>!TOKEN_ANIMATION_ALIASES[c.name])).toBe(true);
+   const ids=new Set(project.animationClips.map(c=>c.id));
+   for(const e of project.entities) if(e.activeAnimationClipId) expect(ids.has(e.activeAnimationClipId),e.name).toBe(true);
+diff --git a/artifacts/asset-composer/tests/chibiFace.test.ts b/artifacts/asset-composer/tests/chibiFace.test.ts
+index af4171e..6714156 100644
+--- a/artifacts/asset-composer/tests/chibiFace.test.ts
++++ b/artifacts/asset-composer/tests/chibiFace.test.ts
+@@ -61,7 +61,7 @@ describe("chibi facial fitting and animation", () => {
+     const head = render(e).visuals.find(v => v.anatomicalBody && v.boneId === "head")!;
+     expect(head.occlusionMasks?.some(m => m.id.includes("hat-aperture"))).toBe(true);
+   });
+-  it("animates the chosen brows, mouth and eyelids deterministically and never invents missing parts", () => {
++  it("animates the chosen brows, mouth and eyelids deterministically and supplies only a default mouth on bare faces", () => {
+     const e = subject(); e.slots.find(s => s.slotId === "token_beard")!.itemId = null;
+     const start = render(e, "dance", 0), happy = render(e, "dance", 325);
+     expect(happy.visuals.find(v => v.slotId === "token_mouth")!.content).not.toEqual(start.visuals.find(v => v.slotId === "token_mouth")!.content);
+@@ -69,6 +69,8 @@ describe("chibi facial fitting and animation", () => {
+     expect(render(e, "idle", 1100).visuals.find(v => v.slotId === "token_eyes")!.content?.kind).toBe("vector");
+     expect(render(e, "dance", 325).visuals).toEqual(happy.visuals);
+     const bare = tokenEntity("Без лица", 0, {});
++    expect(render(bare, "dance", 325).visuals.filter(v => v.slotId).map(v=>v.slotId)).toEqual(['token_mouth']);
++    bare.appearance!.tokenFace={emotion:'neutral',blink:false,mouthMotion:true,showMouth:false};
+     expect(render(bare, "dance", 325).visuals.some(v => v.slotId)).toBe(false);
+     e.appearance!.tokenFace = { emotion: "neutral", blink: false, mouthMotion: false };
+     expect(render(e, "idle", 1100).visuals.find(v => v.slotId === "token_eyes")!.content?.kind).toBe("composite");
+diff --git a/artifacts/asset-composer/tests/chibiTokenPack.test.ts b/artifacts/asset-composer/tests/chibiTokenPack.test.ts
+index 7e28c8d..53e12b4 100644
+--- a/artifacts/asset-composer/tests/chibiTokenPack.test.ts
++++ b/artifacts/asset-composer/tests/chibiTokenPack.test.ts
+@@ -1,3 +1,6 @@
++import materialsEquipment from "../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
++import {PAINTED_MOUTHS} from '../src/data/chibiMouths';
++import {TOKEN_FACE_ANIMATIONS} from '../src/data/tokenFaceAnimations';
+ // @vitest-environment jsdom
+ import { afterAll, describe, expect, it } from "vitest";
+ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+@@ -38,7 +41,7 @@ function subject(name = "idle", skin = 0) {
+ }
+ describe("modular chibi token pack", () => {
+   it("keeps all modules, four bases and requested clips portable through project validation", () => {
+-    expect(TOKEN_MODULES).toHaveLength(367); expect(TOKEN_ANIMATIONS).toHaveLength(110);
++    expect(TOKEN_MODULES).toHaveLength(367 + materialsEquipment.length + PAINTED_MOUTHS.length); expect(TOKEN_ANIMATIONS).toHaveLength(116 + TOKEN_FACE_ANIMATIONS.length);
+     expect(new Set(TOKEN_MODULES.map(m => m.id)).size).toBe(TOKEN_MODULES.length);
+     const project = structuredClone(useStore.getState().project);
+     for (let skin = 0; skin < 4; skin++) addTokenToProject(project, subject("idle", skin), assets);
+@@ -59,7 +62,7 @@ describe("modular chibi token pack", () => {
+     }
+     for (const clip of clips) {
+       const bare = tokenEntity("Без предметов", 0, {}, clip.name);
+-      expect(evaluateExportScene(bare, template, clips, items, [], { key: "no-props", clip, frame: 0, timeMs: clip.durationMs / 2 }, undefined, resources).visuals.some(v => v.itemId)).toBe(false);
++      expect(evaluateExportScene(bare, template, clips, items, [], { key: "no-props", clip, frame: 0, timeMs: clip.durationMs / 2 }, undefined, resources).visuals.some(v => v.itemId && v.slotId !== 'token_mouth')).toBe(false);
+       expect(exportFramePlan(entity, template, clips, [clip.id]).length).toBe(Math.ceil(clip.durationMs * clip.fps / 1000));
+       for (const track of clip.layers.flatMap(l => l.tracks)) {
+         expect(template.bones.some(b => b.id === track.boneId)).toBe(true);
+diff --git a/artifacts/asset-composer/tests/exportChibiRig.test.ts b/artifacts/asset-composer/tests/exportChibiRig.test.ts
+index 11acf93..19045b7 100644
+--- a/artifacts/asset-composer/tests/exportChibiRig.test.ts
++++ b/artifacts/asset-composer/tests/exportChibiRig.test.ts
+@@ -33,6 +33,7 @@ describe("chibi rig export", () => {
+     const looks = requests.map(request => {
+       const sheet = buildRigLookSheet(request, items, resources);
+       writeFileSync(resolve(output, `looks/${request.id}.png`), new Resvg(sheet.svg).render().asPng());
++      writeFileSync(resolve(output, `looks/${request.id}-mouths.png`), new Resvg(sheet.mouthSvg).render().asPng());
+       return sheet;
+     });
+     writeFileSync(resolve(output, "manifest.json"), JSON.stringify(buildRigManifest(items, resources, looks)));

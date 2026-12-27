@@ -1,0 +1,7 @@
+{
+  "id": "bones_wolf",
+  "reference": "D:/TheEnd/engine/assets/chibi-wolves-v1/frames/wolf_grey_death-right-7.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy game remains PNG sprite. Edit the supplied dead wolf reference into its OLD BONE SKELETON ONLY. Preserve exactly the side-lying pose, head at RIGHT, tail and rump at LEFT, same chibi canine proportions and ground support. Elongated wolf skull and visible canines, rib cage, spine, FOUR bent canine leg skeletons ending in small paw bones, vertebral tail. No fur, eyes, skin, flesh, blood or gore. Weathered yellowish-grey bone, fine painted texture, crisp uneven painterly contour, upper-left lighting matching original. Very soft subtle translucent shadow directly below bones, otherwise fully transparent RGBA. No background, grass, terrain tile, text, border, watermark or extra bones outside the body. Entire body and tail fit safely in wide5:3 layout; final intent320x192, support point centerbody(160,152). Do not enlarge skull into human skull.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-0a67de2e-27ef-4df6-88b1-daf18c595b5d.png",
+  "pixelsPerMetre": 192
+}

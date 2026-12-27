@@ -1,0 +1,7 @@
+{
+  "id": "bones_human",
+  "reference": "D:/TheEnd/engine/art-reviews/wolves/scale-comparison.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy game remains PNG sprite. Create one painted old skeleton REMAINS sprite for the chibi human in the bottom left of the reference. This game human is a HEAD-AND-TORSO TOKEN with NO LEGS. Skeleton lies on its side on the ground, large chibi human skull at RIGHT, short rib cage and spine extending LEFT, scattered recognizable upper arm/forearm/hand bones. NO pelvis, femurs, tibias, feet, legs, clothes, armor or weapons. All bones from ONE body only. Skull is round HUMAN not canine, empty sockets and small human teeth. Old yellowed grey bone, weathered fine cracks, no blood, no flesh, no gore. Match the reference's hand-painted dark-fantasy game style and upper-left light. A very soft subtle translucent ground shadow directly under bones is allowed. Side view slightly from above, wide low layout, compact body. Final intent320x192 RGBA, body centered atx50%, ground contact aty79.167%; use same composition aspect5:3 with ample fully transparent outer margin. No scenery, tile, text, frame or watermark. Draw only the human skeleton, do not reproduce the wolves, chibi or grass from the style reference.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c252ab21-5b34-4083-9523-4d0eb03dca48.png",
+  "pixelsPerMetre": 192
+}
