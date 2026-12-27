@@ -11,12 +11,13 @@ static class PathChecks
         CharacterDefinition Person(string id, string role, double aggro) => new() { Id = id, Name = id, Role = role, MaxHp = 1000, Armor = 0, MoveSpeed = 4, AggroRadius = aggro, RewardGold = 0, RewardXp = 0, Attack = fists };
         WorldPlacement Place(string id, string kind, double x, double z, string? who = null) => new() { Id = id, AssetId = "a", SpaceId = "world-main", X = x, Z = z, Width = 2, Height = 2, Rotation = 0, Kind = kind, Overrides = who is null ? null : new() { Links = new() { DefinitionId = who } } };
         WorldPlacement Wall(string id, double x, double z, double width, double depth) => Place(id, "object", x, z) with { Overrides = new() { Physics = new() { Solid = true, Shape = "box", Width = width, Depth = depth, Radius = width / 2 } } };
-        GameWorld World(double foeX, double foeZ, params WorldPlacement[] walls) => new(new ProjectDocument
+        GameWorld World(double foeX, double foeZ, params WorldPlacement[] walls) { var made = Map(foeX, foeZ, walls); return new GameWorld(made).Alerted(made); }
+        ProjectDocument Map(double foeX, double foeZ, WorldPlacement[] walls) => new()
         {
             SchemaVersion = 1, Id = "project-paths", Name = "Paths", Revision = 1, Spaces = [new() { Id = "world-main", Width = 80, Depth = 60, ChunkSize = 64, ReferenceAssetId = null }], Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [],
             Characters = [Person("hero", "player", 0), Person("foe", "hostile", 40)], Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0, StartingItemIds = [] },
             Placements = [Place("spawn", "spawn", 30, 30), Place("foe-1", "npc", foeX, foeZ, "foe"), .. walls]
-        });
+        };
         ActorState Who(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id);
         double Gap(GameWorld w) { var h = Who(w, "player"); var f = Who(w, "foe-1"); return Math.Sqrt(Math.Pow(h.X - f.X, 2) + Math.Pow(h.Z - f.Z, 2)); }
         int Until(GameWorld w, Func<bool> done, int most) { var i = 0; for (; i < most && !done(); i++) w.Step(); return i; }

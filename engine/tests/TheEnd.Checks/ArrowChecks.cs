@@ -34,7 +34,7 @@ static class ArrowChecks
         {
             var world = new GameWorld(project); var state = world.State(); state.Actors[0] = state.Actors[0] with { X = x, HomeX = x };
             if (shield) state = state with { EquippedWeaponId = null, EquippedOffHandId = "shield" };
-            return GameWorld.Restore(project, state, 0);
+            return GameWorld.Restore(project, state.Alerted(), 0);
         }
         static ActorState Who(GameWorld w, string id) => w.State().Actors.Single(a => a.Id == id);
         double might = HeroRules.WeaponPower(null, null, null, true); static bool Same(double a, double b) => Math.Abs(a - b) < 1e-6;
@@ -106,7 +106,7 @@ static class ArrowChecks
         var fell = new CombatFeel(); fell.Read(struck with { Log = [] }, 10); fell.Read(struck, 10); fell.Read(With(a => a with { Action = "dead", Hp = 0 }), 11);
         var risen = click.State(); risen.Actors.Add(dummy with { Id = "d1-corpse-9", Action = "dead", Hp = 0 }); fell.Read(risen, 12);
         check(fell.Body.Arrows("d1-corpse-9", 12).Any() && !fell.Body.Any("d1"), "marks: the fallen body keeps its arrows, who comes back to life has none");
-        HudChecks.Run(click.State(), check); SprintChecks.Run(project, check); LeapChecks.Run(check); SkillBarChecks.Run(check); BeastChecks.Run(check);
+        HudChecks.Run(click.State(), check); SprintChecks.Run(project, check); StepsChecks.Run(check); SensesChecks.Run(check); LeapChecks.Run(check); SkillBarChecks.Run(check); BeastChecks.Run(check);
         // Who steps aside is missed, and the arrow ends in the ground.
         var miss = Ready(); miss.Input(new() { Type = "attack", TargetId = "d1" }); Until(miss, Flying); miss.Input(new() { Type = "stop" }); var moved = miss.State(); var k = moved.Actors.FindIndex(a => a.Id == "d1"); moved.Actors[k] = moved.Actors[k] with { Z = 33 };
         var flown = GameWorld.Restore(project, moved, moved.Actors.Count); Until(flown, s => s.Effects.Any(e => e.Kind == "stuck")); var stuck = flown.State().Effects.Single(); Until(flown, s => s.Effects.Count == 0, 800);

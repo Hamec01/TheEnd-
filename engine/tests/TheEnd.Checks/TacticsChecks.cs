@@ -34,7 +34,7 @@ static class TacticsChecks
         GameWorld World(double x)
         {
             var world = new GameWorld(project); var state = world.State(); state.Actors[0] = state.Actors[0] with { X = x, HomeX = x };
-            var made = GameWorld.Restore(project, state, 0); made.Input(new() { Type = "toggleCombat" }); return made;
+            var made = GameWorld.Restore(project, state.Alerted(), 0); made.Input(new() { Type = "toggleCombat" }); return made;
         }
         static double Far(ActorState a, ActorState b) => Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Z - b.Z) * (a.Z - b.Z));
 

@@ -83,13 +83,13 @@ static class WildChecks
 
     static void Territory(Action<bool, string> check)
     {
-        // The hero stands on their land; many packs, each decides for itself.
+        // The hero walks on their land; many packs, each decides for itself.
         (int Attacked, int Warned) Try(BeastNature nature, long count, long young, double hunger, int times)
         {
             int attacked = 0, warned = 0;
             Parallel.For(0, times, i =>
             {
-                var p = World([Land("land", "wolf", count, 100, 100, 30, young)], 108, 100, nature); var w = With(p, a => a.CharacterId == "wolf" ? a with { Hunger = hunger } : a, tick: 4 * GameWorld.TicksPerHour + i * 977); double low = Full; var snarl = false;
+                var p = World([Land("land", "wolf", count, 100, 100, 30, young)], 108, 100, nature); var w = With(p, a => a.CharacterId == "wolf" ? a with { Hunger = hunger } : a, tick: 4 * GameWorld.TicksPerHour + i * 977); w.Input(new() { Type = "moveTo", X = 108, Z = 108 }); double low = Full; var snarl = false;
                 For(w, 9, s => { low = Math.Min(low, s.Actors[0].Hp); snarl |= s.Actors.Any(a => a.Mood == "snarl"); return low < Full; });
                 if (low < Full) Interlocked.Increment(ref attacked); else if (snarl) Interlocked.Increment(ref warned);
             });

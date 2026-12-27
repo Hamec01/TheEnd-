@@ -66,7 +66,8 @@ public sealed class SoundCues
     {
         var hero = now.Actors[0]; var way = Math.Sqrt((hero.X - was.X) * (hero.X - was.X) + (hero.Z - was.Z) * (hero.Z - was.Z));
         // Carried to another place, in a leap or standing: no feet are heard, and the next step begins soon after the hero starts.
-        if (way > 3 || hero.Action == "dead" || hero.CastSkillId is not null || !hero.Moving) { walked = Stride * .7; return; }
+        if (way > 3 || hero.Action == "dead" || hero.CastSkillId is not null || !hero.Moving || now.Hop is not null) { walked = Stride * .7; return; }
+        if (now.Sneaking == true) { walked += way; if (walked >= Stride) { walked %= Stride; once("step", .25, 0); } return; }
         walked += way; var stride = now.Sprinting == true ? RunningStride : Stride;
         if (walked < stride) return;
         walked %= stride; once("step", now.Sprinting == true ? 1 : .7, 0);

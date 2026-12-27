@@ -51,6 +51,8 @@ public sealed partial class GameWorld
         public double Dodge, DodgeX, DodgeZ, Feint, Patience; public bool Pretended; public long SeenId;
         /// <summary>Running away: how long yet and from where; how much of its breath it has spent. A person runs from beasts.</summary>
         public double Fright, FrightX, FrightZ, Breath; public bool Scared;
+        /// <summary>How sure it is that the hero is near, 0..1, whether it knows it, and where they were last sensed (GameWorld.Senses).</summary>
+        public double Notice, SenseX, SenseZ; public bool Aware;
         /// <summary>How far a dead body has rotted (GameWorld.Decay).</summary>
         public double Decay;
         /// <summary>The guard was asked for while a swing was moving: it goes up the moment the swing is done.</summary>
@@ -73,6 +75,8 @@ public sealed partial class GameWorld
         /// <summary>A mountain stops by its drawing: then X, Z and the halves are those of the picture.</summary>
         public MountainShape? Outline { get; init; }
         public bool Mirrored { get; init; }
+        /// <summary>Low enough to be jumped over with an ordinary hop.</summary>
+        public bool Low { get; init; }
     }
     private sealed class Effect
     {
@@ -118,7 +122,7 @@ public sealed partial class GameWorld
             }
     }
     private static Obstacle? CoverObstacle(CoverItem item) => item.Footprint is not { } physics ? null
-        : new("cover", physics.Shape, item.X, item.Z - (physics.Shape == "circle" ? physics.Radius : physics.Depth / 2), physics.Radius, physics.Width / 2, physics.Depth / 2, 1, 0);
+        : new("cover", physics.Shape, item.X, item.Z - (physics.Shape == "circle" ? physics.Radius : physics.Depth / 2), physics.Radius, physics.Width / 2, physics.Depth / 2, 1, 0) { Low = item.Height <= HopClears };
     // What the player took from the painted forests. The oldest grow back when there are very many.
     private readonly List<string> gathered = []; private readonly HashSet<string> gatheredIds = new(StringComparer.Ordinal);
     private const int GatheredKept = 20000;
@@ -203,7 +207,7 @@ public sealed partial class GameWorld
                 var radians = placement.Rotation * Math.PI / 180;
                 var (ox, oz) = WorldLaw.FootprintCenter(placement.Kind, placement.X, placement.Z, placement.Height, physics, placement.Rotation, placement.FlipX == true);
                 var reach = physics.Shape == "circle" ? physics.Radius : Math.Sqrt(physics.Width * physics.Width + physics.Depth * physics.Depth) / 2;
-                var shape = new Obstacle(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians));
+                var shape = new Obstacle(placement.Id, physics.Shape, ox, oz, physics.Radius, physics.Width / 2, physics.Depth / 2, Math.Cos(radians), Math.Sin(radians)) { Low = placement.Height <= HopClears };
                 var matter = MatterLaw.Of(NightLights.LibraryId(project, placement, components));
                 if (physics.Movable ?? matter.Loose) AddBody(shape, physics.Mass ?? (matter.Loose ? matter.Mass : 100), matter.Loose ? matter.Grip : MatterLaw.Grip);
                 else if (placement.Rotation == 0 && placement.Overrides?.Physics is null && MountainShape.Of(NightLights.LibraryId(project, placement, components)) is { } outline)
@@ -243,7 +247,7 @@ public sealed partial class GameWorld
         InitializeHiddenAutoQuests();
         InitializeP3Systems();
         SettleLands(); foreach (var land in lands.Values) Populate(land); GatherBands();
-        Event("info", "Мир запущен. ПКМ — идти, атаковать или говорить; левый Shift — бежать; Z — достать/убрать оружие.");
+        Event("info", "Мир запущен. ПКМ — идти, атаковать или говорить; левый Shift — бежать; левый Ctrl — красться; пробел — прыжок; Z — достать/убрать оружие.");
     }
 
     private static string TeamOf(CharacterDefinition character) => character.Role == "player" ? "ally" : character.Role;
@@ -255,6 +259,7 @@ public sealed partial class GameWorld
         if ((input.X is { } x && (!double.IsFinite(x) || x < 0 || x > Width) || input.Z is { } z && (!double.IsFinite(z) || z < 0 || z > Depth))
             && !(input.X is { } rx && input.Z is { } rz && RoomAt(rx, rz) is not null))
             throw new InvalidDataException("Точка вне карты.");
+        if (hop is not null && input.Type is "strike" or "charge" or "cast") return; // Nothing is swung in the air.
         switch (input.Type)
         {
             case "moveTo" when input.X is { } mx && input.Z is { } mz:
@@ -276,6 +281,15 @@ public sealed partial class GameWorld
             case "assignSkill" when input.Slot is { } slot: AssignSkill(input.SkillId ?? "", (int)slot); break;
             case "sprint": sprintAsked = true; break;
             case "unsprint": sprintAsked = false; break;
+            case "sneak": sneakAsked = true; break;
+            case "unsneak": sneakAsked = false; break;
+            case "jump": Hop(player); break;
+            case "approach" when input.TargetId is { } near:
+                if (!player.Alive) return;
+                if (near == PlayerId || Find(near) is not { Alive: true }) { Event("error", "К этой цели не подойти."); return; }
+                player.Order = "approach"; player.OrderTargetId = near; CancelWindup(player);
+                if (player.Action == "recovery") { player.Action = "idle"; player.ActionTime = 0; player.Attack = null; player.CastSkillId = null; }
+                break;
             case "attack" when input.TargetId is { } target:
                 if (!player.Alive) return;
                 if (Find(target) is not { } enemy || !Hostile(player, enemy) || !enemy.Alive) { Event("error", "Эту цель нельзя атаковать."); return; }
@@ -370,21 +384,23 @@ public sealed partial class GameWorld
     }
     private void StepActors(double dt)
     {
-        BuildCells();
+        BuildCells(); if (landingFor > 0) landingFor -= dt;
         foreach (var actor in actors.ToList())
         {
             if (!actor.Alive)
             {
+                if (actor.Id == PlayerId) hop = null;
                 if (actor.Respawn > 0 && (actor.Respawn -= dt) <= 0) { LeaveCorpse(actor); Revive(actor); }
                 continue;
             }
             actor.Moving = false;
             foreach (var key in actor.Cooldowns.Keys.ToList()) if ((actor.Cooldowns[key] -= dt) <= 0) actor.Cooldowns.Remove(key);
             AdvanceAction(actor, dt);
+            if (actor.Id == PlayerId && Hopping(actor, dt)) { SpendSprint(actor, false, dt); continue; }
             if (actor.GuardQueued && actor.Action == "idle") { actor.GuardQueued = false; Guard(actor, actor.GuardX, actor.GuardZ); }
             if (actor.Thrown && (actor.Thrown = actor.PushX != 0 || actor.PushZ != 0)) continue;
             if (Leaps(actor)) continue; // In a crouch or in the air: no steps.
-            if (actor.Id == PlayerId) { var runs = MayRun(actor); PlayerOrders(actor, dt); SpendSprint(actor, runs, dt); } else Brain(actor, dt);
+            if (actor.Id == PlayerId) { var runs = MayRun(actor); PlayerOrders(actor, dt); SpendSprint(actor, runs, dt); } else { if (actor.Team == "hostile" || IsBeast(actor)) Sense(actor, dt); Brain(actor, dt); }
         }
     }
 
@@ -411,6 +427,7 @@ public sealed partial class GameWorld
                 if (Distance(player.X, player.Z, tx, tz) <= reach) { player.Order = "none"; Interact(id); }
                 else if (player.Action == "idle" && !GoTo(player, tx, tz, dt)) { player.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
                 break;
+            case "approach": Approach(player, dt); break;
             case "pickup": Pickup(player, dt); break;
             case "door" or "knock" or "leave": DoorOrders(player, dt); break;
         }
@@ -433,7 +450,7 @@ public sealed partial class GameWorld
         var player = Player;
         Actor? target = null;
         if (player.Alive && !InSafeZone(player) && (actor.ArenaRunId is not null ? actor.ArenaRunId == player.ArenaRunId
-            : player.ArenaRunId is null && Distance(actor, player) <= character.AggroRadius))
+            : player.ArenaRunId is null && Distance(actor, player) <= character.AggroRadius && actor.Aware))
         {
             target = player;
         }
@@ -453,6 +470,7 @@ public sealed partial class GameWorld
         if (target is null)
         {
             actor.Engaged = false; actor.LastTargetId = null; actor.BackOff = actor.Wait = 0;
+            if (character.AggroRadius > 0 && !InSafeZone(player) && Wonders(actor, dt, goes: true)) return;
             if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .3) GoTo(actor, actor.HomeX, actor.HomeZ, dt);
             return;
         }
@@ -545,7 +563,7 @@ public sealed partial class GameWorld
         }
         target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
         log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}{(head ? ", в голову" : "")}: −{damage:0.#}", X = target.X, Z = target.Z, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, Headshot = head ? true : null, Blunt = blunt || skillName is null && !shot && BareHands(attacker) ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
-        if (attacker.Id == PlayerId) LearnFrom(target, harmBefore);
+        if (attacker.Id == PlayerId) { LearnFrom(target, harmBefore); Realize(target); }
         if (target.Hp <= 0) Die(target);
         if (IsBeast(target)) Struck(target, attacker);
     }
@@ -827,7 +845,7 @@ public sealed partial class GameWorld
         var distance = Distance(actor.X, actor.Z, tx, tz);
         if (distance < 1e-6) return true;
         var (dx, dz) = ((tx - actor.X) / distance, (tz - actor.Z) / distance);
-        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * Pace(actor) * (MayRun(actor) ? SprintFactor * RunNow(actor).Speed : 1) * (actor.Id == PlayerId && Overweight ? 1 - carry.Slow : 1) * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
+        var step = Math.Min(distance, characters[actor.CharacterId].MoveSpeed * Pace(actor) * (MayRun(actor) ? SprintFactor * RunNow(actor).Speed : actor.Id == PlayerId && Sneaking ? SneakPace : 1) * (actor.Id == PlayerId && Overweight ? 1 - carry.Slow : 1) * dt * GuardMoveFactor(actor) * (actor.Attack is { } blow && actor.CastSkillId is null ? MeleeTrace.MoveFactor(blow, actor.Action) : 1) * ZoneSpeed(actor.X, actor.Z) * (relief.Flat ? 1 : relief.Pace(actor.X, actor.Z, dx, dz)));
         actor.FacingX = dx; actor.FacingZ = dz;
         double nx = actor.X + dx * step, nz = actor.Z + dz * step;
         if (CanStand(actor, nx, nz)) { actor.X = nx; actor.Z = nz; actor.Moving = true; return true; }
@@ -987,7 +1005,7 @@ public sealed partial class GameWorld
     // ---------- State transport and saves ----------
     public GameWorldState State() => new()
     {
-        PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, Stamina = Stamina < MaxStamina ? Stamina : null, Sprinting = Sprinting ? true : null, SkillSlots = slots.Any(s => s.Length > 0) ? [.. slots] : [], ShotCount = shots > 0 ? shots : null, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
+        PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, Stamina = Stamina < MaxStamina ? Stamina : null, Sprinting = Sprinting ? true : null, Sneaking = Sneaking ? true : null, Hop = hop, SkillSlots = slots.Any(s => s.Length > 0) ? [.. slots] : [], ShotCount = shots > 0 ? shots : null, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
         BagStacks = [.. bag], WornStacks = [.. EquipmentSlots.All.Where(worn.ContainsKey).Select(slot => worn[slot])], GroundPouches = PouchStates(), EmptiedPouchIds = [.. emptiedPouches], EnteredDoorId = enteredDoorId,
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
@@ -1026,7 +1044,7 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId, OrderStackIndex = a.OrderStack,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, HabitatId = a.HabitatId, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
         Melee = MeleeCounters
     };
@@ -1051,7 +1069,7 @@ public sealed partial class GameWorld
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
                 OrderTargetId = a.OrderTargetId, OrderStack = a.OrderStackIndex, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
         }
         foreach (var a in state.Actors)
@@ -1061,7 +1079,7 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
             Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true, Strong = e.Strong == true }));
-        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreSkills(state);
+        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.SyncHero(); world.RestoreSprint(state.Stamina); world.hop = state.Hop; world.RestoreSkills(state);
         world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;

@@ -3019,7 +3019,8 @@
             "pickup",
             "door",
             "knock",
-            "leave"
+            "leave",
+            "approach"
           ]
         },
         "orderX": {
@@ -3119,6 +3120,24 @@
         "habitatId": {
           "type": "string",
           "maxLength": 100
+        },
+        "notice": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "aware": {
+          "type": "boolean"
+        },
+        "senseX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "senseZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
         },
         "growth": {
           "type": "number",
@@ -3728,6 +3747,12 @@
         "sprinting": {
           "type": "boolean"
         },
+        "sneaking": {
+          "type": "boolean"
+        },
+        "hop": {
+          "$ref": "#/$defs/HopState"
+        },
         "shopNpcId": {
           "type": "string",
           "maxLength": 100
@@ -3840,7 +3865,11 @@
             "leaveRoom",
             "sprint",
             "unsprint",
-            "assignSkill"
+            "assignSkill",
+            "approach",
+            "jump",
+            "sneak",
+            "unsneak"
           ]
         },
         "x": {
@@ -4292,6 +4321,32 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000
+        }
+      }
+    },
+    "HopState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "x",
+        "z"
+      ],
+      "properties": {
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
         }
       }
     },

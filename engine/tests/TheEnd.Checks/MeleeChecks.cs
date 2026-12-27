@@ -76,7 +76,7 @@ static class MeleeChecks
         {
             var world = new GameWorld(project); var state = world.State(); if (serial > 0) state = state with { NextSerial = serial };
             state.Actors[0] = state.Actors[0] with { X = heroX, Z = heroZ, HomeX = heroX, HomeZ = heroZ };
-            return GameWorld.Restore(project, state, world.Tick);
+            return GameWorld.Restore(project, state.Alerted(), world.Tick);
         }
         // The hero starts with stats of five: its blows and its pace are the rules' own, an NPC's are its data's.
         double might = HeroRules.WeaponPower(null, null, null, false), pace = HeroRules.Speed(null, null, null); static bool Same(double a, double b) => Math.Abs(a - b) < 1e-6;

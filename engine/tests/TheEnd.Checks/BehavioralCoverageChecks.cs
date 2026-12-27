@@ -334,7 +334,7 @@ static class BehavioralCoverageChecks
                 Gameplay = new() { PlayerCharacterId = "hero", StartingGold = 0 },
                 Placements = [Place("spawn", "spawn", 10, 10), Place("elder-1", "npc", 11, 10, "elder"), Place("boss-1", "npc", 11, 11, "boss")]
             };
-            var w = new GameWorld(proj);
+            var w = new GameWorld(proj).Alerted(proj);
             // Boss attacks and defeats hero
             Tick(w, 40);
             check(w.State().Quests.Single().StepId == "s_failed_step",

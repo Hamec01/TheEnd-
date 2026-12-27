@@ -4,6 +4,7 @@ using TheEnd.Runtime;
 if (args is ["--determinism-hash"]) { Console.Write(WorldPartitionChecks.DeterminismHash()); return; }
 // Only the forests and mountains, in seconds: for work on the brushes. The whole run is still the one that counts.
 if (args is ["--shop"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ShopChecks.Run(Say); MeleeChecks.Run(Say); ArrowChecks.Run(Say); TacticsChecks.Run(Say); return; }
+if (args is ["--steps"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); StepsChecks.Run(Say); SensesChecks.Run(Say); return; }
 if (args is ["--beasts"]) { BeastChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--doors"]) { DoorChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), (_, _) => { }); return; }
 if (args is ["--paths"]) { PathChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }

@@ -60,7 +60,7 @@ static class LeapChecks
         double Taken(bool prepares)
         {
             var arena = Arena("sword", ("near", 21, 20)); arena = arena with { Characters = [arena.Characters[0], arena.Characters[1] with { AggroRadius = 10, Attack = punch with { Damage = 50 } }] };
-            var w = new GameWorld(arena); if (prepares) w.Input(new() { Type = "cast", SkillId = "leap", X = 24, Z = 20, Held = true });
+            var w = new GameWorld(arena).Alerted(arena); if (prepares) w.Input(new() { Type = "cast", SkillId = "leap", X = 24, Z = 20, Held = true });
             for (var n = 0; n < 6 / Tick && Hero(w).Hp >= Hero(w).MaxHp; n++) w.StepPart(); return Hero(w).MaxHp - Hero(w).Hp;
         }
         double open = Taken(false), guarded = Taken(true); check(open > 0 && Math.Abs(guarded / open - .8) < .01, $"leap: while preparing, a blow of {open:0.0} takes {guarded:0.0}, a fifth less");

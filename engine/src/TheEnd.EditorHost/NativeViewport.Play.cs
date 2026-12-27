@@ -52,7 +52,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
-        motion.Clear(); feel.Clear(); cues.Clear(); openBefore = null; sprinting = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); SearchedBody = null; playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
+        motion.Clear(); feel.Clear(); cues.Clear(); openBefore = null; sprinting = sneaking = hopHeld = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); SearchedBody = null; playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
     /// <summary>What is shown between the steps of the rules.</summary>
@@ -103,14 +103,16 @@ public sealed partial class NativeViewport
     }
 
     private const int LeftShift = 0xA0;
-    private bool sprinting;
-    /// <summary>The hero runs while the left Shift is down and the map has the keyboard. Asked every frame: a key let go in another window sends nothing here.</summary>
+    private const int LeftCtrl = 0xA2, Space = 0x20;
+    private bool sprinting, sneaking, hopHeld;
+    /// <summary>The hero runs while the left Shift is down, sneaks while the left Ctrl is, and the map has the keyboard. Asked every frame: a key let go in another window sends nothing here.</summary>
     private void AskSprint(PlayAttachment attachment)
     {
-        var down = GetFocus() == Handle && (GetAsyncKeyState(LeftShift) & 0x8000) != 0; if (down == sprinting) return;
-        sprinting = down;
-        try { attachment.Sessions.Order(attachment.SessionId, new() { Type = down ? "sprint" : "unsprint" }); }
-        catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { }
+        bool Down(int key) => GetFocus() == Handle && (GetAsyncKeyState(key) & 0x8000) != 0;
+        void Say(string order) { try { attachment.Sessions.Order(attachment.SessionId, new() { Type = order }); } catch (Exception error) when (error is InvalidDataException or KeyNotFoundException) { } }
+        if (Down(LeftShift) != sprinting) Say((sprinting = !sprinting) ? "sprint" : "unsprint");
+        if (Down(LeftCtrl) != sneaking) Say((sneaking = !sneaking) ? "sneak" : "unsneak");
+        if (hopHeld && !Down(Space)) hopHeld = false;
     }
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetFocus();
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
@@ -209,7 +211,7 @@ public sealed partial class NativeViewport
         batch.End(); PaceEnd(4);
         DrawLight(camera, width, height);
         DrawCalls(camera, world); DrawPassage(width, height, HourOf(world)); DrawDoorWords(width, height, attachment.Project, room, ScreenToWorld(mouse, camera));
-        if (room is null) DrawMinimapOverlay(width, height, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); PaceEnd(5);
+        if (room is null) DrawMinimapOverlay(width, height, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); DrawTargetCard(width, height, attachment, world, room is null); PaceEnd(5);
     }
 
     /// <summary>Metres beyond the screen edge still drawn: tall trees and houses whose foot is off screen still show their top.</summary>
@@ -304,7 +306,7 @@ public sealed partial class NativeViewport
         if (DrawRemains(actor, character, position)) return;
         if (dead) tint = Rotten(tint, actor);
         if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = (float)(Beasts.Horned(beast) ? 2.2 : Beasts.LifeOf(Beasts.KindOf(beast)).Size is > 1 and var large ? 1.35 * large : 1.05) * (actor.Growth is { } grown && grown < 1 ? BeastSize(actor) : 1);
-        else if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
+        else if (character is not null && ChibiRig.LookOf(character.MotionSet) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : isHero && BendOf(actor) is { } bend ? DrawBent(actor, bend, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
         {
@@ -535,17 +537,21 @@ public sealed partial class NativeViewport
         world.Actors.Skip(1).Where(a => a.Action != "dead" && (!hostileOnly || a.Team == "hostile") && Math.Abs(a.X - at.X) < 1.2 && at.Y > a.Z - 2.6 && at.Y < a.Z + .5)
             .OrderBy(a => XPoint.Distance(new((float)a.X, (float)a.Z), at)).FirstOrDefault();
 
-    /// <summary>The picked enemy gets a red double ring under its feet; with the weapon out, the enemy under the cursor a thin one.</summary>
+    private const double TargetKept = 45;
+    /// <summary>The picked one gets a double ring under its feet; with the weapon out, the enemy under the cursor a thin one.</summary>
     private void DrawTargets(GameWorldState world, XPoint cursor, float px)
     {
         var line = Math.Max(px * 2, .03f);
-        var chosen = chosenTargetId is null ? null : world.Actors.FirstOrDefault(a => a.Id == chosenTargetId && a.Action != "dead");
+        var chosen = chosenTargetId is null ? null : world.Actors.FirstOrDefault(a => a.Id == chosenTargetId && a.Action != "dead" && Math.Abs(a.X - world.Actors[0].X) < TargetKept && Math.Abs(a.Z - world.Actors[0].Z) < TargetKept);
         if (chosen is null) chosenTargetId = null;
         else
         {
             var at = new XPoint((float)chosen.X, (float)chosen.Z); var beat = .5f + .5f * MathF.Sin((float)(DateTime.UtcNow - playStarted).TotalSeconds * 6);
-            DrawRing(at, .62f, line * 2.2f, new XColor(235, 45, 40, 235));
-            DrawRing(at, .78f + beat * .06f, line, new XColor(255, 120, 90, (int)(120 + beat * 100)));
+            // Red for one to be fought, amber for a beast or an enemy looked at in peace, green for people.
+            var (strong, pale) = chosen.Team != "hostile" ? (new XColor(90, 200, 105, 235), new XColor(160, 235, 160)) : world.CombatMode ? (new XColor(235, 45, 40, 235), new XColor(255, 120, 90)) : (new XColor(236, 170, 60, 235), new XColor(255, 215, 130));
+            var wide = playCharacters.GetValueOrDefault(chosen.CharacterId) is { } shown && Beasts.BeastOf(shown.MotionSet) is { } beast ? (float)Math.Max(1, Beasts.LifeOf(Beasts.KindOf(beast)).Size * (chosen.Growth ?? 1)) : 1;
+            DrawRing(at, .62f * wide, line * 2.2f, strong);
+            DrawRing(at, .78f * wide + beat * .06f, line, pale * ((120 + beat * 100) / 255));
         }
         if (world.CombatMode && aimingSlot is null && FigureAt(world, cursor, hostileOnly: true) is { } hover && hover.Id != chosenTargetId)
             DrawRing(new((float)hover.X, (float)hover.Z), .62f, line, new XColor(255, 150, 120, 170));
@@ -555,6 +561,7 @@ public sealed partial class NativeViewport
     private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point)
     {
         var attachment = play!;
+        msg = msg switch { 0x0203 => 0x0201, 0x0206 => 0x0204, _ => msg }; // A quick second press comes as a double click; for the game it is a press.
         const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, MK_LBUTTON = 1, WM_RBUTTONUP = 0x0205, MK_RBUTTON = 2;
         if (msg == WM_RBUTTONUP && !charging) return false;
         if (msg == WM_MOUSEMOVE && !guarding && !charging && leapKey is null) { mouse = point; return false; }
@@ -630,6 +637,7 @@ public sealed partial class NativeViewport
             if (msg == WM_LBUTTONDOWN && PlayerHud.ButtonAt(corner, point.X, point.Y) is { } button) { if (button.Id == PlayerHud.Weapon) Send(new() { Type = "toggleCombat" }); else PlayerWindowRequested?.Invoke(button.Id); }
             return true;
         }
+        if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && CardAt(world, rect.Right, rect.Bottom, room is null) is { } card && card.Panel.Has(point.X, point.Y)) { SetFocus(hwnd); mouse = point; return true; }
         if (msg == WM_LBUTTONDOWN)
         {
             // The left button never strikes (the fight is on the right, as in LoL). It picks an enemy, and with the weapon out it raises the guard
@@ -637,6 +645,8 @@ public sealed partial class NativeViewport
             SetFocus(hwnd); mouse = point;
             if (aimingSlot is not null) return true;
             var at = Clamp(ScreenToWorld(point, camera));
+            // At peace it only looks at whoever stands there; past them the look is dropped.
+            if (!world.CombatMode && (chosenTargetId = FigureAt(world, at, hostileOnly: false)?.Id) is not null) return true;
             if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
             if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && BodyAt(world, at) is { } lying) { SearchedBody = lying.Id; Send(new() { Type = "interact", TargetId = lying.Id }); return true; }
             var picked = FigureAt(world, at, hostileOnly: true);
@@ -655,15 +665,20 @@ public sealed partial class NativeViewport
             var hero = world.Actors[0];
             // The click area is the drawn figure: from above the head to just below the feet.
             var actor = FigureAt(world, target, hostileOnly: false);
+            // At peace a click on anyone, beast or person, brings the hero up to them and shows who it is. A second one on a person talks to them.
+            if (actor is not null && !world.CombatMode)
+            {
+                var again = chosenTargetId == actor.Id && actor.Team != "hostile"; chosenTargetId = actor.Id;
+                Send(new() { Type = again ? "interact" : "approach", TargetId = actor.Id }); return true;
+            }
+            chosenTargetId = null;
             if (actor is not null && actor.Team == "hostile")
             {
-                // An enemy: picked and marked. With the weapon out the hero goes to fight it; at peace only walks up.
-                chosenTargetId = actor.Id;
-                if (world.CombatMode) { charging = true; SetCapture(hwnd); Send(new() { Type = "attack", TargetId = actor.Id, Held = true }); }
-                else { Send(new() { Type = "moveTo", X = actor.X, Z = actor.Z }); PlayMessage?.Invoke("Оружие убрано: Z — достать."); }
+                // An enemy, and the weapon is out: picked, marked and fought.
+                chosenTargetId = actor.Id; charging = true; SetCapture(hwnd); Send(new() { Type = "attack", TargetId = actor.Id, Held = true });
                 return true;
             }
-            if (actor is not null) { Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
+            if (actor is not null) { chosenTargetId = actor.Id; Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
             // Before the placements: the loot lies where the enemy stood, and that place still answers for the enemy.
             if (BodyAt(world, target) is { } body) { SearchedBody = body.Id; Send(new() { Type = "interact", TargetId = body.Id }); return true; }
             if (PouchAt(world, target) is { } pouch) { Send(new() { Type = "takeAll", TargetId = pouch.Id }); return true; }
@@ -673,7 +688,6 @@ public sealed partial class NativeViewport
                 .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();
             if (placement is not null) { Send(new() { Type = "interact", TargetId = placement.Id }); return true; }
             // A step on open ground leaves the fight, as in LoL: the pick is dropped.
-            chosenTargetId = null;
             Send(new() { Type = "moveTo", X = target.X, Z = target.Y });
             return true;
         }
@@ -681,7 +695,6 @@ public sealed partial class NativeViewport
         var slot = key switch { 0x51 => 0, 0x57 => 1, 0x45 => 2, 0x52 => 3, 0x41 => 4, 0x53 => 5, 0x44 => 6, 0x46 => 7, _ => -1 }; // Q W E R A S D F
         if (msg == WM_KEYDOWN)
         {
-            if (slot >= 0 && (GetKeyState(0x11) & 0x8000) != 0) return true; // Ctrl+S out of the editor's habit is not a blow.
             if (slot >= 0 && PlayerWindow == PlayerHud.Skills && PickedSkill is { } chosen) { Send(new() { Type = "assignSkill", SkillId = chosen, Slot = slot }); PickedSkill = null; return true; }
             if (slot >= 0 && SkillFor(attachment.Project, world, slot) is { Shape: GameWorld.Leap } leap)
             {
@@ -692,7 +705,7 @@ public sealed partial class NativeViewport
                 return true;
             }
             if (slot >= 0) { if (SkillFor(attachment.Project, world, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("Слот пуст: умения — K."); return true; }
-            if (key == 0x5A) { if ((GetKeyState(0x11) & 0x8000) == 0) Send(new() { Type = "toggleCombat" }); return true; }   // Z, and not Ctrl+Z from the editor's habit
+            if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z, sneaking (Ctrl) as well
             if (key is 0x49 or 0x4A or 0x43 or 0x4B) { PlayerWindowRequested?.Invoke(key switch { 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K
             if (key == 0x58) { Send(new() { Type = "stop" }); return true; }           // X
             if (key == 0x72) { ToggleCombatDebug(); return true; }                     // F3: combat debug picture
@@ -716,6 +729,8 @@ public sealed partial class NativeViewport
                 else if (line.Choices[0].Available) Send(new() { Type = "chooseDialogue", DialogueId = line.DialogueId, ChoiceId = line.Choices[0].Id });
                 return true;
             }
+            // One press, one hop: holding the button does not make a hare of the hero.
+            if (key == Space) { if (!hopHeld && world.ActiveDialogue is null && world.ActiveInteraction is null) Send(new() { Type = "jump" }); hopHeld = true; return true; }
             if (key == 0x31 && world.ActiveDialogue is { Choices.Count: 0 }) { Send(new() { Type = "closeDialogue" }); return true; }
             if (key is >= 0x31 and <= 0x39 && (world.ActiveDialogue is not null || world.ActiveInteraction is not null))   // 1..9 choose the answer
             {

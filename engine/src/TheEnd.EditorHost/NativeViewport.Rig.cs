@@ -126,6 +126,7 @@ public sealed partial class NativeViewport
             elapsed = TheEnd.Runtime.Gameplay.MeleeView.ClipProgress(blow, actor.Action, actor.ActionTime) * clip.DurationMs * .999;
         // Skill clips are long; compressed to the cast so the gesture lands with the release.
         else if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
+        else if (name == "walk" && actor.Id == TheEnd.Runtime.Gameplay.GameWorld.PlayerId && playWorld?.Sneaking == true) elapsed *= TheEnd.Runtime.Gameplay.GameWorld.SneakPace;
         var frame = ChibiRig.FrameAt(clip, elapsed);
         var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);

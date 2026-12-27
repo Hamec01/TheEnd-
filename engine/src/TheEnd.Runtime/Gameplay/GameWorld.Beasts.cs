@@ -113,7 +113,7 @@ public sealed partial class GameWorld
         {
             if (!person.Alive || person.Team == "hostile" || person.ArenaRunId is not null || IsBeast(person) || Distance(person.X, person.Z, band.X, band.Z) > 400) continue;
             var near = double.MaxValue; var seen = false;
-            foreach (var one in grown) { var d = Distance(one, person); near = Math.Min(near, d); seen |= d <= SeesAt * (1 + Over(one, HeroRules.Perception) * .04) * (one.Mood == Sleeps ? AsleepSight : 1); }
+            foreach (var one in grown) { var d = Distance(one, person); near = Math.Min(near, d); seen |= d <= SeesAt * (1 + Over(one, HeroRules.Perception) * .04) * (one.Mood == Sleeps ? AsleepSight : 1) && Knows(one, person); }
             if (InSafeZone(person) || !MayBeHarmed(person)) continue;
             if (person.Team is "player" or "ally" && OnSight(band, person)) { Set(band, person, "attack"); return; }
             if (!seen || !OnLand(band, person.X, person.Z)) continue;
@@ -140,7 +140,7 @@ public sealed partial class GameWorld
         Calm(band); Hungry(band, grown);
     }
     /// <summary>Whom a shy hunter hides from: people and bigger hunters that have come near.</summary>
-    private Actor? Feared(Band band, Actor shy, double near) => actors.Where(a => a.Alive && a.ArenaRunId is null && (KindOf(a) is { } kind ? kind != band.Kind && Prey(kind).Count > 0 && !Beasts.LifeOf(kind).Shy : true) && Distance(a, shy) < near).OrderBy(a => Distance(a, shy)).FirstOrDefault();
+    private Actor? Feared(Band band, Actor shy, double near) => actors.Where(a => a.Alive && a.ArenaRunId is null && (KindOf(a) is { } kind ? kind != band.Kind && Prey(kind).Count > 0 && !Beasts.LifeOf(kind).Shy : true) && Distance(a, shy) < near && Knows(shy, a)).OrderBy(a => Distance(a, shy)).FirstOrDefault();
     private void Hungry(Band band, List<Actor> grown)
     {
         var now = Now; if (band.Stance != "calm") Calm(band);
@@ -158,7 +158,7 @@ public sealed partial class GameWorld
         return Math.Max(0, temper - (band.Members.Count == 1 ? 25 : 0));
     }
     /// <summary>One the author has made attack on sight (its aggro radius) sees this enemy.</summary>
-    private bool OnSight(Band band, Actor person) => band.Members.Any(a => characters[a.CharacterId].AggroRadius is > 0 and var sight && Distance(a, person) <= sight * (a.Mood == Sleeps ? AsleepSight : 1));
+    private bool OnSight(Band band, Actor person) => band.Members.Any(a => characters[a.CharacterId].AggroRadius is > 0 and var sight && Distance(a, person) <= sight * (a.Mood == Sleeps ? AsleepSight : 1) && Knows(a, person));
     private bool MayBeHarmed(Actor person) => person.Id == PlayerId || !IsCharacterProtected(person.CharacterId, out _);
     private void Forgive(Band band, Actor who) => band.Known[who.Id] = new() { Seen = Now, Since = Now, Probe = Now + 12 };
     private void Calm(Band band)
@@ -245,6 +245,7 @@ public sealed partial class GameWorld
     {
         if (beast.Action != "idle") { beast.Mood = null; return; }
         if (Distance(beast, Player) > WildAwake) return;
+        if (Wonders(beast, dt, goes: false)) { beast.Mood = Alert; return; }
         Roam(band);
         if (Distance(beast.X, beast.Z, beast.HomeX, beast.HomeZ) > RoamRadius + 1) { beast.Mood = null; GoTo(beast, beast.HomeX, beast.HomeZ, dt * (Distance(beast.X, beast.Z, beast.HomeX, beast.HomeZ) > RoamRadius + 12 ? .75 : Strolling)); return; }
         var who = StableHash(beast.Id); var at = Tick * TickSeconds + (uint)who % 1000 * .001 * RestSeconds; var turn = (long)(at / RestSeconds);
@@ -318,9 +319,14 @@ public sealed partial class GameWorld
             }
             beast.LastAttackerId = null;
         }
-        var nearest = Player.Alive ? Distance(beast, Player) : double.MaxValue; var threat = Player;
+        var nearest = Player.Alive && beast.Aware ? Distance(beast, Player) : double.MaxValue; var threat = Player;
         foreach (var band in bands.Values) if (Prey(band.Kind).Contains(KindOf(beast)!)) foreach (var hunter in band.Members) if (Distance(beast, hunter) is var d && d < nearest && (hunter.Quarry is not null || d < 3)) (nearest, threat) = (d, hunter);
-        if (nearest < life.FleesAt) Scare(beast, threat, 1.6);
+        if (nearest < life.FleesAt)
+        {
+            // One that starts running takes the rest of its herd with it, those too that have seen nothing.
+            if (beast.Fright <= 0 && KindOf(beast) == "deer") foreach (var other in beast.Band?.Members ?? []) if (other != beast && other.Fright <= 0 && Distance(other, beast) < 14) Scare(other, threat, 1.6);
+            Scare(beast, threat, 1.6);
+        }
         if (beast.Fright > 0)
         {
             beast.Fright -= dt; var spent = beast.Breath >= HareBreath; beast.Breath = Math.Min(HareBreath + 2.5, beast.Breath + dt);
@@ -328,6 +334,7 @@ public sealed partial class GameWorld
         }
         beast.Breath = Math.Max(0, beast.Breath - dt * .4);
         if (nearest < life.FleesAt + HareHears - HareFlees) { beast.Mood = beast.Action == "idle" ? Alert : null; Face(beast, threat.X, threat.Z); return; }
+        if (Wonders(beast, dt, goes: false)) { beast.Mood = Alert; return; }
         Rest(beast, beast.Band!, dt);
     }
 
