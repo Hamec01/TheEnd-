@@ -35,28 +35,33 @@ public sealed partial class NativeViewport
         foreach (var wound in feel.Body.Wounds(actorId, face))
         {
             if (wound.Kind == "bruise" && quad.Module != "body") continue; // Under the clothes nobody sees it.
-            var (u, v) = helmet ? BodyMarks.UnderHelmet(wound) : (wound.U, wound.V); var at = OnQuad(quad, u, v, left, feet, lean); var angle = turned + (float)wound.Turn * (left ? -1 : 1);
-            if (WoundSheets.GetValueOrDefault(wound.Kind) is { } id && fxSheets?.GetValueOrDefault(id) is { } sheet)
-            {
-                // Seen from the height of the game a scratch as thin as it is drawn would be lost: larger than life, and laid twice, a hair apart.
-                var scale = sheet.Metres * size / (face ? .238f : .26f) * (wound.Kind switch { "blood" or "smear" or "chop" or "bruise" => 1.25f, "pierce" => 1.45f, "face-bruise" => 1.6f, _ => 1.3f });
-                // Blood runs down: a drawn mark is only a little askew.
-                var askew = turned + (angle - turned) * .4f; var cell = new XRectangle(wound.Look % sheet.Frames * sheet.Width, 0, sheet.Width, sheet.Height);
-                for (var pass = 0; pass < (face && wound.Kind != "face-splash" ? 2 : 1); pass++)
-                    batch!.Draw(sheet.Texture, at + new XPoint(0, pass * size * .05f), cell, tint, askew, sheet.Pivot, scale, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
-                continue;
-            }
-            var along = new XPoint(MathF.Cos(angle), MathF.Sin(angle)); var across = new XPoint(-along.Y, along.X);
-            void Stroke(float from, float to, float off, float thick, XColor colour) => DrawLine(at + (along * from + across * off) * size, at + (along * to + across * off) * size, thick * size, Faint(Times(colour, tint), .9f));
-            void Blot(float x, float y, float wide, XColor colour) => batch!.Draw(circle!, at + (along * x + across * y) * size, null, Faint(Times(colour, tint), .85f), angle, new XPoint(CircleSize / 2f), new XPoint(wide, wide * .8f) * size / CircleSize, SpriteEffects.None, 0);
-            var uneven = (float)CombatFeel.Roll(wound.Look, 5, 1) * .2f;
-            switch (wound.Kind)
-            {
-                case "cut" or "chop" or "face-chop": Stroke(-.5f, .5f, 0, .2f, DeepBlood); Stroke(-.4f, .42f, 0, .1f, OldBlood); Blot(-.1f, .22f, .22f, OldBlood); Blot(-.08f, .5f + uneven, .15f, OldBlood); break;
-                case "scrape" or "face-bruise" or "bruise": Stroke(-.45f, .3f, -.22f, .07f, Graze); Stroke(-.3f, .5f, 0, .09f, Graze); Stroke(-.42f, .28f, .22f, .07f, Graze); break;
-                case "pierce": Blot(0, 0, .5f, OldBlood); Blot(.02f, .24f, .28f, OldBlood); Blot(0, 0, .22f, DeepBlood); break;
-                default: Blot(0, 0, .72f, OldBlood); Blot(.32f, .12f + uneven, .42f, OldBlood); Blot(-.36f, .1f, .34f + uneven, OldBlood); Blot(.05f, .42f, .26f, OldBlood); Blot(-.02f, -.02f, .36f, DeepBlood); Blot(.62f, -.2f, .13f, OldBlood); break;
-            }
+            var (u, v) = helmet ? BodyMarks.UnderHelmet(wound) : (wound.U, wound.V); var at = OnQuad(quad, u, v, left, feet, lean);
+            DrawMark(wound, at, turned, size, face, left, tint);
+        }
+    }
+    private void DrawMark(in BodyMarks.Wound wound, XPoint at, float turned, float size, bool face, bool left, XColor tint)
+    {
+        var angle = turned + (float)wound.Turn * (left ? -1 : 1);
+        if (WoundSheets.GetValueOrDefault(wound.Kind) is { } id && fxSheets?.GetValueOrDefault(id) is { } sheet)
+        {
+            // Seen from the height of the game a scratch as thin as it is drawn would be lost: larger than life, and laid twice, a hair apart.
+            var scale = sheet.Metres * size / (face ? .238f : .26f) * (wound.Kind switch { "blood" or "smear" or "chop" or "bruise" => 1.25f, "pierce" => 1.45f, "face-bruise" => 1.6f, _ => 1.3f });
+            // Blood runs down: a drawn mark is only a little askew.
+            var askew = turned + (angle - turned) * .4f; var cell = new XRectangle(wound.Look % sheet.Frames * sheet.Width, 0, sheet.Width, sheet.Height);
+            for (var pass = 0; pass < (face && wound.Kind != "face-splash" ? 2 : 1); pass++)
+                batch!.Draw(sheet.Texture, at + new XPoint(0, pass * size * .05f), cell, tint, askew, sheet.Pivot, scale, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+            return;
+        }
+        var along = new XPoint(MathF.Cos(angle), MathF.Sin(angle)); var across = new XPoint(-along.Y, along.X);
+        void Stroke(float from, float to, float off, float thick, XColor colour) => DrawLine(at + (along * from + across * off) * size, at + (along * to + across * off) * size, thick * size, Faint(Times(colour, tint), .9f));
+        void Blot(float x, float y, float wide, XColor colour) => batch!.Draw(circle!, at + (along * x + across * y) * size, null, Faint(Times(colour, tint), .85f), angle, new XPoint(CircleSize / 2f), new XPoint(wide, wide * .8f) * size / CircleSize, SpriteEffects.None, 0);
+        var uneven = (float)CombatFeel.Roll(wound.Look, 5, 1) * .2f;
+        switch (wound.Kind)
+        {
+            case "cut" or "chop" or "face-chop": Stroke(-.5f, .5f, 0, .2f, DeepBlood); Stroke(-.4f, .42f, 0, .1f, OldBlood); Blot(-.1f, .22f, .22f, OldBlood); Blot(-.08f, .5f + uneven, .15f, OldBlood); break;
+            case "scrape" or "face-bruise" or "bruise": Stroke(-.45f, .3f, -.22f, .07f, Graze); Stroke(-.3f, .5f, 0, .09f, Graze); Stroke(-.42f, .28f, .22f, .07f, Graze); break;
+            case "pierce": Blot(0, 0, .5f, OldBlood); Blot(.02f, .24f, .28f, OldBlood); Blot(0, 0, .22f, DeepBlood); break;
+            default: Blot(0, 0, .72f, OldBlood); Blot(.32f, .12f + uneven, .42f, OldBlood); Blot(-.36f, .1f, .34f + uneven, OldBlood); Blot(.05f, .42f, .26f, OldBlood); Blot(-.02f, -.02f, .36f, DeepBlood); Blot(.62f, -.2f, .13f, OldBlood); break;
         }
     }
     private static XColor Times(XColor a, XColor b) => new((byte)(a.R * b.R / 255), (byte)(a.G * b.G / 255), (byte)(a.B * b.B / 255), (byte)255);

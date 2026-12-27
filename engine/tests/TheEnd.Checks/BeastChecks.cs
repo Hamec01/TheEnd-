@@ -63,5 +63,22 @@ static class BeastChecks
         // The pictures are there for every colour.
         var folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../assets", Beasts.Pack)); var known = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!);
         check(Beasts.All.All(b => new[] { "run", "sleep", "attack", "guard", "howl", "death" }.All(c => known.TryGetValue(Beasts.BeastOf(b.MotionSet) + "_" + c, out var file) && File.Exists(Path.Combine(folder, file)))) && Beasts.BeastOf("look:knight") is null, "wolves: every colour has all its movements");
+        Blood(new GameWorld(Wood(0, (30, 30))).State(), check);
+    }
+
+    /// <summary>Blood on an animal lies on its fur in every frame, and a body found after loading is not clean.</summary>
+    static void Blood(GameWorldState state, Action<bool, string> check)
+    {
+        // Two frames of 100 by 60: a body with a leg at each end and a speck beside it; in the second it lies lower.
+        bool Fur(int x, int y) { var low = x >= 100 ? 20 : 0; x %= 100; return x is >= 10 and < 90 && y >= 10 + low && y < 30 + low || low == 0 && x is >= 15 and < 22 or >= 75 and < 82 && low == 0 && y >= 30 && y < 50 || x is 3 && y is 5; }
+        var shape = BeastShape.Read(Fur, 100, 60, 2); var misses = 0;
+        for (var f = 0; f < 2; f++) for (var u = .25; u <= .75; u += .05) for (var v = .4; v <= .8; v += .05) foreach (var head in new[] { false, true })
+            { var (along, down) = BeastShape.PlaceOf(head, u, v); var (x, y) = shape.At(f, along, down); if (!Fur(f * 100 + (int)x, (int)y)) misses++; }
+        check(misses == 0 && shape.Length(0) is > 79 and < 81 && shape.At(1, .5, .5).Y - shape.At(0, .5, .5).Y is > 19 and < 21, $"beasts: a mark stays on the body when it lies down ({misses} beside it)");
+
+        var wolf = state.Actors.First(a => a.Id != GameWorld.PlayerId);
+        GameWorldState With(string action) => state with { Actors = [.. state.Actors.Select(a => a.Id == wolf.Id ? a with { Action = action, Hp = action == "dead" ? 0 : a.Hp } : a)] };
+        List<BodyMarks.Wound> After(params string[] actions) { var feel = new CombatFeel(); var at = 1.0; foreach (var a in actions) feel.Read(With(a), at += .1); return [.. feel.Body.Wounds(wolf.Id, false)]; }
+        check(After("dead").Count == 2 && After("dead").SequenceEqual(After("dead", "dead")) && After("idle", "dead").Count == 0 && After("idle").Count == 0, "beasts: a body found lying has its blood again, always the same; one who fell here keeps what it got");
     }
 }

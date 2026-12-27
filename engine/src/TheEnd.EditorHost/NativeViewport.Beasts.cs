@@ -13,7 +13,7 @@ namespace TheEnd.EditorHost;
 /// <summary>Animals: painted sheets of the wolves' pack, turned to the left by a mirror. What they do comes from the rules; here it is only shown.</summary>
 public sealed partial class NativeViewport
 {
-    private sealed record BeastSheet(Texture2D Texture, int Width, int Height, int Frames, double Fps, bool Loops, XPoint Pivot, float Metres);
+    private sealed record BeastSheet(Texture2D Texture, int Width, int Height, int Frames, double Fps, bool Loops, XPoint Pivot, float Metres, BeastShape Shape);
     private sealed class BeastGait { public double X, Z, At, Speed, Way; public bool Left; public string Clip = ""; public double Since; }
     private readonly Dictionary<string, BeastSheet> beastSheets = []; private readonly HashSet<string> beastsRead = [];
     private readonly Dictionary<string, BeastGait> gaits = [];
@@ -30,13 +30,16 @@ public sealed partial class NativeViewport
     {
         try
         {
+            XColor[] pixels = [];
             using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(BeastFolder, "manifest.json")));
             foreach (var a in manifest.RootElement.GetProperty("animations").EnumerateArray())
             {
                 var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal)) continue;
                 using var file = File.OpenRead(Path.Combine(BeastFolder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
-                beastSheets[id] = new(Texture2D.FromStream(device, file), a.GetProperty("frameWidth").GetInt32(), a.GetProperty("frameHeight").GetInt32(), a.GetProperty("frames").GetInt32(), a.GetProperty("fps").GetDouble(),
-                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle());
+                var picture = Texture2D.FromStream(device, file); int wide = a.GetProperty("frameWidth").GetInt32(), high = a.GetProperty("frameHeight").GetInt32(), frames = a.GetProperty("frames").GetInt32();
+                if (pixels.Length < picture.Width * picture.Height) pixels = new XColor[picture.Width * picture.Height]; picture.GetData(pixels, 0, picture.Width * picture.Height); var row = picture.Width; var seen = pixels;
+                beastSheets[id] = new(picture, wide, high, frames, a.GetProperty("fps").GetDouble(),
+                    a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle(), BeastShape.Read((x, y) => seen[y * row + x].A > 128, wide, high, frames));
             }
         }
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without its picture a beast is a token, as anyone else is.
@@ -80,6 +83,24 @@ public sealed partial class NativeViewport
         tint = Rotten(tint, actor);
         batch!.Draw(sheet.Texture, position, new XRectangle(frame * sheet.Width, 0, sheet.Width, sheet.Height), Hurt(tint, pose), actor.Action == "dead" ? 0 : (float)pose.Lean * .5f,
             gait.Left ? new XPoint(sheet.Width - sheet.Pivot.X, sheet.Pivot.Y) : sheet.Pivot, sheet.Metres, gait.Left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        if (feel.Body.Any(actor.Id)) DrawBeastMarks(actor, sheet, frame, position, actor.Action == "dead" ? 0 : (float)pose.Lean * .5f, gait.Left, Rotten(XColor.White, actor));
         return true;
+    }
+    /// <summary>Blood, cuts and arrows on an animal: they keep to its side and its head in every movement, and lie on the body after its death.</summary>
+    private void DrawBeastMarks(ActorState actor, BeastSheet sheet, int frame, XPoint feet, float lean, bool left, XColor tint)
+    {
+        XPoint On(bool head, double u, double v)
+        {
+            var (along, down) = BeastShape.PlaceOf(head, u, v); var (x, y) = sheet.Shape.At(frame, along, down);
+            return feet + Turn(new XPoint(((float)x - sheet.Pivot.X) * (left ? -1 : 1), (float)y - sheet.Pivot.Y) * sheet.Metres, lean);
+        }
+        // The same size in every movement: the length of the body changes as it stretches.
+        var size = (float)sheet.Shape.Length(0) * sheet.Metres * .14f;
+        foreach (var head in new[] { false, true })
+            foreach (var wound in feel.Body.Wounds(actor.Id, head))
+                if (wound.Kind is not ("bruise" or "face-bruise")) DrawMark(wound, On(head, wound.U, wound.V), lean, head ? size * .5f : size, head, left, tint); // A bruise is under the fur.
+        if (play is not { } attachment || RigFor(attachment) is not { } loaded) return;
+        foreach (var arrow in feel.Body.Arrows(actor.Id, feelNow))
+            DrawStuck(attachment, loaded, On(arrow.InHead, arrow.U, arrow.V), Turn(new XPoint((float)arrow.DirX * (left ? -1 : 1), (float)arrow.DirY), lean), tint, (float)arrow.Shown);
     }
 }

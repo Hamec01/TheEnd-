@@ -30,7 +30,9 @@ public sealed class BodyMarks
         public double StruckAt = double.NegativeInfinity; public bool Dead; public int Faces;
     }
     private readonly Dictionary<string, Body> bodies = [];
-    public void Clear() => bodies.Clear();
+    /// <summary>Everybody seen so far: one met already dead has fallen before this game was loaded.</summary>
+    private readonly HashSet<string> met = new(StringComparer.Ordinal);
+    public void Clear() { bodies.Clear(); met.Clear(); }
 
     /// <summary>A blow has reached the body: a wound, a bruise that came through a block, or an arrow caught by the shield.</summary>
     internal void Struck(GameEvent e, ActorState target, bool left, double dx, double dz, bool bruise, int seed, double now)
@@ -79,9 +81,23 @@ public sealed class BodyMarks
         }
     }
 
+    /// <summary>Marks are not saved: a body found lying gets blood of its own, the same every time.</summary>
+    private void Fallen(ActorState actor)
+    {
+        var seed = 0; foreach (var c in actor.Id) seed = unchecked(seed * 31 + c); seed &= 0x7fffff; double Roll(int salt) => CombatFeel.Roll(seed, 78, salt);
+        var body = bodies[actor.Id] = new() { Dead = true };
+        for (var i = 0; i < 2; i++) body.Wounds.Add((new(Roll(i) < .5 ? "blood" : "smear", false, .36 + i * .2 + Roll(i + 4) * .1, .45 + Roll(i + 8) * .3, (Roll(i + 12) - .5) * .8, seed + i), actor.MaxHp));
+    }
+
     /// <summary>Healing closes wounds, coming back to life starts anew, and a body left lying keeps its marks.</summary>
     internal void Follow(GameWorldState world, double now)
     {
+        foreach (var actor in world.Actors)
+        {
+            if (!met.Add(actor.Id) || actor.Action != "dead" || bodies.ContainsKey(actor.Id)) continue;
+            var of = actor.Id.IndexOf("-corpse-", StringComparison.Ordinal); if (of > 0 && met.Contains(actor.Id[..of])) continue;
+            Fallen(actor);
+        }
         if (bodies.Count == 0) return;
         foreach (var actor in world.Actors)
         {
