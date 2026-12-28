@@ -1,0 +1,14 @@
+{
+  "id": "bench_broken",
+  "reference": "carved_bench",
+  "description": "Shattered carved oak bench. Recognizable split decorative floral backrest panel lying FLAT at a low angle, three broken seat planks splayed apart, snapped curled armrest, a few pale stone foot blocks and splinters. ALL debris lies low and walkable, nothing upright, no intact bench.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-cb4e2032-c990-4801-993e-9c673566d96f.png",
+  "prompt": "Use case: precise-object-edit. Asset type: transparent painted fantasy RPG prop. Reference image defines the original object, wood grain, warm brown/gold colors, metal details and painterly rendering. Create its DESTROYED state: Shattered carved oak bench. Recognizable split decorative floral backrest panel lying FLAT at a low angle, three broken seat planks splayed apart, snapped curled armrest, a few pale stone foot blocks and splinters. ALL debris lies low and walkable, nothing upright, no intact bench. Front three-quarter view with slightly elevated camera, consistent original perspective. Detailed hand-painted dark medieval fantasy, light from upper left, strong irregular torn wood fibers, restrained dark outlines. Entire silhouette centered with generous transparent margin on every side. True RGBA TRANSPARENT BACKGROUND, no grass, no dirt, no ground tile, no ground shadow, no aura, no text, no frame. Do not copy any backdrop or colored alpha fringe from reference.",
+  "crop": [
+    97,
+    215,
+    1444,
+    860
+  ],
+  "scale": 0.18411284335560504
+}

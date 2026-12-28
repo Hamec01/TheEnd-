@@ -1,0 +1,458 @@
+{
+  "color": "white",
+  "action": "hurt",
+  "xray": {
+    "supported": false,
+    "reason": "Animation X-Ray requires separate anatomical body parts; this artwork has no complete segmented body."
+  },
+  "frames": [
+    {
+      "view": "right",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_0"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 1,
+      "timeMs": 62.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_1"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 2,
+      "timeMs": 125,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_2"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 3,
+      "timeMs": 187.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_3"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 4,
+      "timeMs": 250,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_4"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 5,
+      "timeMs": 312.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_5"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 6,
+      "timeMs": 375,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_6"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 7,
+      "timeMs": 437.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_7"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_0"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 1,
+      "timeMs": 62.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_1"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 2,
+      "timeMs": 125,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_2"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 3,
+      "timeMs": 187.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_3"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 4,
+      "timeMs": 250,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_4"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 5,
+      "timeMs": 312.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_5"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 6,
+      "timeMs": 375,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_6"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 7,
+      "timeMs": 437.5,
+      "visuals": [
+        {
+          "id": "part__wolf",
+          "content": {
+            "kind": "raster",
+            "assetId": "wolf_white_hurt_7"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    }
+  ]
+}

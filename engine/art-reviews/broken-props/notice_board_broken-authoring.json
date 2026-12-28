@@ -1,0 +1,14 @@
+{
+  "id": "notice_board_broken",
+  "reference": "notice_board",
+  "description": "Destroyed village notice board. Snapped short wooden support posts lying down, broken dark wooden board laid almost flat, detached orange shingled little roof fallen beside it, several cream parchment notices with red wax seals scattered on top and beside the wood. All rubble is LOW and walkable, no standing posts.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b13bb0d9-af47-4861-891f-f90dae715f9a.png",
+  "prompt": "Use case: precise-object-edit. Asset type: transparent painted fantasy RPG prop. Reference image defines the original object, wood grain, warm brown/gold colors, metal details and painterly rendering. Create its DESTROYED state: Destroyed village notice board. Snapped short wooden support posts lying down, broken dark wooden board laid almost flat, detached orange shingled little roof fallen beside it, several cream parchment notices with red wax seals scattered on top and beside the wood. All rubble is LOW and walkable, no standing posts. Front three-quarter view with slightly elevated camera, consistent original perspective. Detailed hand-painted dark medieval fantasy, light from upper left, strong irregular torn wood fibers, restrained dark outlines. Entire silhouette centered with generous transparent margin on every side. True RGBA TRANSPARENT BACKGROUND, no grass, no dirt, no ground tile, no ground shadow, no aura, no text, no frame. Do not copy any backdrop or colored alpha fringe from reference.",
+  "crop": [
+    106,
+    88,
+    1464,
+    923
+  ],
+  "scale": 0.18262150220913106
+}

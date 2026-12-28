@@ -1,0 +1,147 @@
+{
+ "exec-7961c6c1-1f7b-4449-bac9-adcb8440d49e.png": [
+  "engine/tools/beast-authoring/bear_brown-death.json",
+  "engine/tools/remains-authoring/bones_bear.json"
+ ],
+ "exec-a23be54d-40a1-4e88-84e6-37047ba0a13b.png": [
+  "engine/tools/beast-authoring/bear_brown-run-correction.json",
+  "engine/tools/beast-authoring/bear_brown-run.json"
+ ],
+ "exec-fdae3325-1527-4521-9a1b-b8fedf34ae28.png": [
+  "engine/tools/beast-authoring/boar_brown-death-correction.json",
+  "engine/tools/beast-authoring/boar_brown-death.json",
+  "engine/tools/remains-authoring/bones_boar.json"
+ ],
+ "exec-410db922-b67f-406e-9e1f-f92e5bf21245.png": [
+  "engine/tools/beast-authoring/deer_doe-death-correction-zmargin.json",
+  "engine/tools/beast-authoring/deer_doe-death-correction.json"
+ ],
+ "exec-b1326669-6e9f-4bb7-a365-dc539d1bd7e2.png": [
+  "engine/tools/beast-authoring/deer_doe-death-correction.json",
+  "engine/tools/beast-authoring/deer_doe-death.json"
+ ],
+ "exec-f747519f-eb3d-48cc-9aed-31584507a564.png": [
+  "engine/tools/beast-authoring/deer_stag-death-correction-zmargin.json",
+  "engine/tools/beast-authoring/deer_stag-death-correction.json"
+ ],
+ "exec-b870e969-d4f8-40a0-b570-fafb73ac5d3a.png": [
+  "engine/tools/beast-authoring/deer_stag-death-correction.json",
+  "engine/tools/beast-authoring/deer_stag-death.json",
+  "engine/tools/remains-authoring/bones_deer.json"
+ ],
+ "exec-7e9c85dd-233b-4dfb-aa00-c3d09f29fa1a.png": [
+  "engine/tools/beast-authoring/deer_stag-idle-correction.json",
+  "engine/tools/beast-authoring/deer_stag-idle.json"
+ ],
+ "exec-1e6f68f9-eada-4cdd-bacf-b95143129ce3.png": [
+  "engine/tools/beast-authoring/fox_red-death-correction.json",
+  "engine/tools/beast-authoring/fox_red-death.json",
+  "engine/tools/remains-authoring/bones_fox.json"
+ ],
+ "exec-18606b61-5ace-42c3-aa4e-a4176de5deb3.png": [
+  "engine/tools/beast-authoring/fox_red-run-correction.json",
+  "engine/tools/beast-authoring/fox_red-run.json"
+ ],
+ "exec-a3c1394d-b2e0-4447-8a29-ff1831efecd2.png": [
+  "engine/tools/beast-authoring/hare_grey-death-correction.json",
+  "engine/tools/beast-authoring/hare_grey-death.json"
+ ],
+ "exec-61c9606e-c38f-472d-8de3-84373c205c1e.png": [
+  "engine/tools/farm-authoring/cat_tabby-idle.json"
+ ],
+ "exec-ef0ca43d-dc9f-400e-b901-5fea96ee3f95.png": [
+  "engine/tools/farm-authoring/dog_mutt-idle.json"
+ ],
+ "exec-2ccc8ea6-fb08-4c29-99cb-5edcf77a46f6.png": [
+  "engine/tools/farm-authoring/hen_brown-idle.json"
+ ],
+ "exec-0fb18e37-c6fd-45d4-9756-5ada2f8bcd88.png": [
+  "engine/tools/farm-authoring/pig_pink-idle.json"
+ ],
+ "exec-2c098a5b-5786-4f02-b729-23868e71798b.png": [
+  "engine/tools/horse-authoring/body.json",
+  "engine/tools/horse-authoring/design.json",
+  "engine/tools/horse-authoring/face.json",
+  "engine/tools/horse-authoring/legs.json",
+  "engine/tools/horse-authoring/tail.json"
+ ],
+ "exec-0e9e2772-51ec-46af-9ec8-c7d58b86dd73.png": [
+  "engine/tools/materials-authoring/potion_antidote.json"
+ ],
+ "exec-a2c01106-5f12-4e9e-a193-9aa6725803ad.png": [
+  "engine/tools/materials-authoring/potion_berserk.json"
+ ],
+ "exec-f974bbc5-63ff-4fdb-826b-5fd980b997dc.png": [
+  "engine/tools/materials-authoring/potion_cold_ward.json"
+ ],
+ "exec-a080b66a-aaad-4e66-b76c-d39a52fd3a39.png": [
+  "engine/tools/materials-authoring/potion_courage.json"
+ ],
+ "exec-603e8456-8aad-4234-ac7a-e846ac372a57.png": [
+  "engine/tools/materials-authoring/potion_heal.json"
+ ],
+ "exec-bc8f6ec7-c536-4dfa-8177-f4309cb9de70.png": [
+  "engine/tools/materials-authoring/potion_heal_great.json"
+ ],
+ "exec-c2a7910d-d767-4b57-a42c-fd6f966a35e2.png": [
+  "engine/tools/materials-authoring/potion_heal_small.json"
+ ],
+ "exec-d268c613-d88c-41a4-af21-77ad10228fe7.png": [
+  "engine/tools/materials-authoring/potion_heat_ward.json"
+ ],
+ "exec-8fa1e5aa-a675-4797-ae6d-2444b9f169db.png": [
+  "engine/tools/materials-authoring/potion_hush_poison.json"
+ ],
+ "exec-57b49d67-f65b-40f2-8be4-d66ebde4c9a3.png": [
+  "engine/tools/materials-authoring/potion_mana.json"
+ ],
+ "exec-1331336e-1c13-4536-9b3b-486a0bca6756.png": [
+  "engine/tools/materials-authoring/potion_poison.json"
+ ],
+ "exec-68a26fec-16db-48af-8e86-a1874acfa06c.png": [
+  "engine/tools/materials-authoring/potion_sight.json"
+ ],
+ "exec-799abf64-4f51-4e05-b0eb-fbe4e5ab6563.png": [
+  "engine/tools/materials-authoring/potion_sleep.json"
+ ],
+ "exec-c769e9c3-68f8-4d62-967b-a346dc39ad64.png": [
+  "engine/tools/materials-authoring/potion_stamina.json"
+ ],
+ "exec-fcbf527c-0447-4aa2-a988-f4b26b5b504e.png": [
+  "engine/tools/materials-authoring/potion_vamp_oil.json"
+ ],
+ "exec-6a3dff91-bc8c-4f2a-82c0-29997721a2c7.png": [
+  "engine/tools/materials-authoring/potion_wolf_oil.json"
+ ],
+ "exec-5a5a87f2-98d4-407b-89a7-00a09d3e3ccb.png": [
+  "engine/tools/materials-authoring/vein_astarion.json"
+ ],
+ "exec-589f21b8-b7d4-4c23-a57f-2b6da097e38b.png": [
+  "engine/tools/materials-authoring/vein_felendar.json"
+ ],
+ "exec-15a4074b-9cbd-4f87-a36a-056db41c1396.png": [
+  "engine/tools/materials-authoring/vein_luminium.json"
+ ],
+ "exec-c0be2eb9-1a2e-45fe-b592-6a08eeec0569.png": [
+  "engine/tools/materials-authoring/vein_meteoric.json"
+ ],
+ "exec-5e0affe7-c7af-49c9-aadb-e1ca7767877a.png": [
+  "engine/tools/materials-authoring/vein_platinum.json"
+ ],
+ "exec-59058996-9687-4c68-8386-7102a378c0ab.png": [
+  "engine/tools/materials-authoring/vein_storm_copper.json"
+ ],
+ "exec-3e537c33-85cd-4160-9079-0b25e9dc02ba.png": [
+  "engine/tools/remains-authoring/bones_cat.json"
+ ],
+ "exec-0f866407-e482-4af9-ae0c-32ab980ef995.png": [
+  "engine/tools/remains-authoring/bones_dog.json"
+ ],
+ "exec-c7664983-df34-4047-be39-7b971b40da6e.png": [
+  "engine/tools/remains-authoring/bones_rooster.json"
+ ],
+ "exec-0a67de2e-27ef-4df6-88b1-daf18c595b5d.png": [
+  "engine/tools/remains-authoring/bones_wolf-correction.json",
+  "engine/tools/remains-authoring/bones_wolf.json"
+ ]
+}

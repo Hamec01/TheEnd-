@@ -1,0 +1,455 @@
+{
+  "action": "run",
+  "fps": 12,
+  "loops": true,
+  "frames": [
+    {
+      "view": "right",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_0"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 1,
+      "timeMs": 83.33333333333333,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_1"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 2,
+      "timeMs": 166.66666666666666,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_2"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 3,
+      "timeMs": 250,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_3"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 4,
+      "timeMs": 333.3333333333333,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_4"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 5,
+      "timeMs": 416.6666666666667,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_5"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 6,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_6"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 7,
+      "timeMs": 583.3333333333334,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_7"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_0"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 1,
+      "timeMs": 83.33333333333333,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_1"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 2,
+      "timeMs": 166.66666666666666,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_2"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 3,
+      "timeMs": 250,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_3"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 4,
+      "timeMs": 333.3333333333333,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_4"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 5,
+      "timeMs": 416.6666666666667,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_5"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 6,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_6"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 7,
+      "timeMs": 583.3333333333334,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "boar_brown_run_7"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -75
+          ],
+          "bounds": {
+            "minX": -133.33333333333334,
+            "minY": -175,
+            "maxX": 133.33333333333334,
+            "maxY": 25
+          }
+        }
+      ]
+    }
+  ]
+}

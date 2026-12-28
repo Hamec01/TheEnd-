@@ -1,0 +1,455 @@
+{
+  "action": "death",
+  "fps": 10,
+  "loops": false,
+  "frames": [
+    {
+      "view": "right",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_0"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 1,
+      "timeMs": 100,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_1"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 2,
+      "timeMs": 200,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_2"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 3,
+      "timeMs": 300,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_3"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 4,
+      "timeMs": 400,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_4"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 5,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_5"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 6,
+      "timeMs": 600,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_6"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 7,
+      "timeMs": 700,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_7"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_0"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 1,
+      "timeMs": 100,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_1"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 2,
+      "timeMs": 200,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_2"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 3,
+      "timeMs": 300,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_3"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 4,
+      "timeMs": 400,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_4"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 5,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_5"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 6,
+      "timeMs": 600,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_6"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 7,
+      "timeMs": 700,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "deer_doe_death_7"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    }
+  ]
+}

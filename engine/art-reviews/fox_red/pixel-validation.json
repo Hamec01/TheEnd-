@@ -1,0 +1,722 @@
+[
+  {
+    "id": "fox_red_idle",
+    "frame": 0,
+    "bounds": [
+      111,
+      141,
+      382,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 1,
+    "bounds": [
+      107,
+      141,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 2,
+    "bounds": [
+      105,
+      139,
+      382,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 3,
+    "bounds": [
+      100,
+      143,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 4,
+    "bounds": [
+      104,
+      145,
+      382,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 5,
+    "bounds": [
+      105,
+      146,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 6,
+    "bounds": [
+      109,
+      143,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_idle",
+    "frame": 7,
+    "bounds": [
+      112,
+      142,
+      382,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 0,
+    "bounds": [
+      106,
+      162,
+      399,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 1,
+    "bounds": [
+      101,
+      162,
+      399,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 2,
+    "bounds": [
+      98,
+      162,
+      400,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 3,
+    "bounds": [
+      95,
+      164,
+      398,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 4,
+    "bounds": [
+      96,
+      165,
+      398,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 5,
+    "bounds": [
+      98,
+      166,
+      399,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 6,
+    "bounds": [
+      99,
+      161,
+      399,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_walk",
+    "frame": 7,
+    "bounds": [
+      101,
+      162,
+      399,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 0,
+    "bounds": [
+      121,
+      135,
+      387,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 1,
+    "bounds": [
+      117,
+      136,
+      387,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 2,
+    "bounds": [
+      102,
+      138,
+      390,
+      314
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 3,
+    "bounds": [
+      112,
+      142,
+      391,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 4,
+    "bounds": [
+      118,
+      139,
+      391,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 5,
+    "bounds": [
+      117,
+      135,
+      389,
+      319
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 6,
+    "bounds": [
+      119,
+      145,
+      392,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_run",
+    "frame": 7,
+    "bounds": [
+      122,
+      146,
+      392,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 0,
+    "bounds": [
+      110,
+      139,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 1,
+    "bounds": [
+      98,
+      165,
+      388,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 2,
+    "bounds": [
+      89,
+      180,
+      403,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 3,
+    "bounds": [
+      86,
+      190,
+      418,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 4,
+    "bounds": [
+      93,
+      190,
+      420,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 5,
+    "bounds": [
+      96,
+      169,
+      398,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 6,
+    "bounds": [
+      101,
+      143,
+      389,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_attack",
+    "frame": 7,
+    "bounds": [
+      107,
+      137,
+      384,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 0,
+    "bounds": [
+      110,
+      170,
+      395,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 1,
+    "bounds": [
+      108,
+      172,
+      396,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 2,
+    "bounds": [
+      105,
+      178,
+      398,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 3,
+    "bounds": [
+      106,
+      183,
+      399,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 4,
+    "bounds": [
+      105,
+      181,
+      398,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 5,
+    "bounds": [
+      108,
+      178,
+      398,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 6,
+    "bounds": [
+      109,
+      177,
+      398,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_guard",
+    "frame": 7,
+    "bounds": [
+      109,
+      172,
+      398,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 0,
+    "bounds": [
+      107,
+      137,
+      385,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 1,
+    "bounds": [
+      101,
+      152,
+      382,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 2,
+    "bounds": [
+      97,
+      183,
+      379,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 3,
+    "bounds": [
+      86,
+      213,
+      411,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 4,
+    "bounds": [
+      93,
+      214,
+      404,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 5,
+    "bounds": [
+      93,
+      214,
+      404,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 6,
+    "bounds": [
+      94,
+      214,
+      405,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_death",
+    "frame": 7,
+    "bounds": [
+      94,
+      213,
+      405,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 0,
+    "bounds": [
+      110,
+      139,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 1,
+    "bounds": [
+      105,
+      166,
+      388,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 2,
+    "bounds": [
+      101,
+      160,
+      383,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 3,
+    "bounds": [
+      103,
+      147,
+      378,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 4,
+    "bounds": [
+      102,
+      151,
+      387,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 5,
+    "bounds": [
+      104,
+      151,
+      384,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 6,
+    "bounds": [
+      105,
+      139,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_hurt",
+    "frame": 7,
+    "bounds": [
+      110,
+      138,
+      384,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 0,
+    "bounds": [
+      108,
+      189,
+      375,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 1,
+    "bounds": [
+      107,
+      179,
+      379,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 2,
+    "bounds": [
+      108,
+      178,
+      377,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 3,
+    "bounds": [
+      108,
+      189,
+      378,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 4,
+    "bounds": [
+      108,
+      190,
+      386,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 5,
+    "bounds": [
+      108,
+      189,
+      389,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 6,
+    "bounds": [
+      108,
+      189,
+      379,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_eat",
+    "frame": 7,
+    "bounds": [
+      108,
+      182,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 0,
+    "bounds": [
+      133,
+      168,
+      385,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 1,
+    "bounds": [
+      132,
+      165,
+      384,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 2,
+    "bounds": [
+      133,
+      165,
+      385,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 3,
+    "bounds": [
+      133,
+      164,
+      385,
+      335
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 4,
+    "bounds": [
+      132,
+      163,
+      385,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 5,
+    "bounds": [
+      132,
+      168,
+      384,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 6,
+    "bounds": [
+      133,
+      170,
+      385,
+      334
+    ]
+  },
+  {
+    "id": "fox_red_sleep",
+    "frame": 7,
+    "bounds": [
+      134,
+      171,
+      385,
+      334
+    ]
+  }
+]

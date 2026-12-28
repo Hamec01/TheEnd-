@@ -1,0 +1,19 @@
+{
+  "id": "bones_bear",
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7961c6c1-1f7b-4449-bac9-adcb8440d49e.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted dark-fantasy old skeleton REMAINS PNG sprite. Reference sheet shows8 phases of a dying animal. Use ONLY THE FINAL SIDE-LYING CORPSE at bottom RIGHT as pose/proportion reference; render ONE SKELETON ONLY, NOT a sprite sheet and NOT eight animals. Replace all fur and flesh with a massive BEAR skeleton, heavy broad short bear skull with large natural canine teeth, thick rib cage and strong spine, FOUR thick bent plantigrade legs and broad paw bones with long claws, tiny bony tail. NO external ear bones, ears are cartilage. Preserve the final corpse's side-lying pose, physical chibi skull/rib/limb proportions, head RIGHT, rump and tail LEFT, four folded leg skeletons visible to the near side in front of rib cage. Old weathered yellowish-grey bone, fine painted cracks and texture matching the live sprite, upper-left lighting. Empty eye sockets, no eyeballs, no skin, blood, flesh or gore. Soft subtle translucent ground shadow directly underneath, otherwise TRUE RGBA transparent. Whole skeleton incl all claws, tusks, antlers and tail safely inside a wide5:3 composition with generous transparent margins; final game file320x192, support(center of body on ground) at(160,152). No scenery, terrain tile, text, frame or watermark. No anatomically impossible external ear-like bony horns.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-db0869b4-54b2-4ea6-ba3e-69c71da3b2d2.png",
+  "pixelsPerMetre": 128,
+  "targetWidth": 304,
+  "crop": [
+    134,
+    240,
+    1491,
+    835
+  ],
+  "scale": 0.22402358142962417,
+  "offset": [
+    8,
+    19
+  ]
+}

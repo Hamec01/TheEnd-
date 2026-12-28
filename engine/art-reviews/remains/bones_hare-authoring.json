@@ -1,0 +1,19 @@
+{
+  "id": "bones_hare",
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-35400d82-d49e-471f-be53-fb8227830792.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END old HARE SKELETON remains PNG. Use reference hare only for chibi body proportions and painterly style. Draw ONE old skeleton lying fully on its side, skull atRIGHT, short vertebral tail atLEFT, small rib cage, narrow spine, TWO LONG strong bent HIND LEGS with elongated hare hindfoot bones, TWO SHORT front legs with small forepaw bones. Recognizable hare skull: large eye socket, narrow muzzle, pronounced paired rodent incisors, NO canine fangs. IMPORTANT: external long hare ears are soft tissue, NOT BONES: draw NO tall ear-like bony horns, no antlers, no fur or flesh. Empty eye sockets, weathered yellowish-grey bones with subtle fine cracks. No blood/gore. Light upper-left, painted dark-fantasy game style matching reference wolf/hare set. Whole skeleton incl all four feet fits safely in wide5:3 composition with true transparent background and a very soft ground shadow directly underneath. Final intent320x192, body physical length0.65metres at384px/metre=250px, supportpointcenterbody(160,152). No terrain, scenery, text, frame or watermark. ONLY bones, no live hare.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-eb43817d-57dc-44a7-85a4-703639e5c708.png",
+  "pixelsPerMetre": 384,
+  "targetWidth": 250,
+  "crop": [
+    147,
+    254,
+    1487,
+    755
+  ],
+  "scale": 0.1865671641791045,
+  "offset": [
+    35,
+    59
+  ]
+}

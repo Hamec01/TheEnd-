@@ -1,0 +1,15 @@
+{
+  "id": "icon_claw",
+  "name": "Медвежий коготь",
+  "subject": "one LONG DARK bear CLAW, gently curving tapered black-brown horn with ridged rough root, subtle worn grey tip and restrained highlights. No paw, fur, blood or jewelry",
+  "prompt": "Use case: stylized-concept. Asset type: THE END128px inventory loot PNG icon. Style reference is existing copper ingot: match its richly painted texture, fine dark outline, upper-left lighting and restrained fantasy material palette. Draw one LONG DARK bear CLAW, gently curving tapered black-brown horn with ridged rough root, subtle worn grey tip and restrained highlights. No paw, fur, blood or jewelry. One object only, strong readable silhouette at small size, centered with generous fully transparent margin around entire object. A game sprite, not a photograph, not flat vector, not a UI card. No ground or cast shadow, no glow halo, text, frame, background, checkerboard or watermark. True RGBA transparency outside the object. Final intended long side128px with4px transparent margin, detailed but clear.",
+  "reference": "D:/TheEnd/engine/assets/matter-fire-v1/ingot_copper.png",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-3a4fb71b-ab09-46a9-9f8d-16ae5af24597.png",
+  "crop": [
+    252,
+    135,
+    1095,
+    1043
+  ],
+  "scale": 0.13215859030837004
+}

@@ -1,0 +1,455 @@
+{
+  "action": "guard",
+  "fps": 8,
+  "loops": true,
+  "frames": [
+    {
+      "view": "right",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_0"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 1,
+      "timeMs": 125,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_1"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 2,
+      "timeMs": 250,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_2"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 3,
+      "timeMs": 375,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_3"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 4,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_4"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 5,
+      "timeMs": 625,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_5"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 6,
+      "timeMs": 750,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_6"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 7,
+      "timeMs": 875,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_7"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_0"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 1,
+      "timeMs": 125,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_1"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 2,
+      "timeMs": 250,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_2"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 3,
+      "timeMs": 375,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_3"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 4,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_4"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 5,
+      "timeMs": 625,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_5"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 6,
+      "timeMs": 750,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_6"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 7,
+      "timeMs": 875,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "bear_brown_guard_7"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -112.5
+          ],
+          "bounds": {
+            "minX": -200,
+            "minY": -262.5,
+            "maxX": 200,
+            "maxY": 37.5
+          }
+        }
+      ]
+    }
+  ]
+}

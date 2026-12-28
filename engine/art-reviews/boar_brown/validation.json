@@ -1,0 +1,63 @@
+{
+  "beast": "boar_brown",
+  "pixelsPerMetre": 192,
+  "frameSize": [
+    512,
+    384
+  ],
+  "pivot": [
+    256,
+    336
+  ],
+  "actions": [
+    {
+      "action": "idle",
+      "fps": 6,
+      "loops": true
+    },
+    {
+      "action": "walk",
+      "fps": 8,
+      "loops": true
+    },
+    {
+      "action": "run",
+      "fps": 12,
+      "loops": true
+    },
+    {
+      "action": "attack",
+      "fps": 12,
+      "loops": false
+    },
+    {
+      "action": "guard",
+      "fps": 8,
+      "loops": true
+    },
+    {
+      "action": "death",
+      "fps": 10,
+      "loops": false
+    },
+    {
+      "action": "hurt",
+      "fps": 16,
+      "loops": false
+    },
+    {
+      "action": "eat",
+      "fps": 6,
+      "loops": true
+    },
+    {
+      "action": "sleep",
+      "fps": 4,
+      "loops": true
+    }
+  ],
+  "xray": {
+    "supported": false,
+    "reason": "Animation X-Ray requires separate anatomical body parts; this artwork has no complete segmented body."
+  }
+}

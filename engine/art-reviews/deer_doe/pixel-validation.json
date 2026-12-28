@@ -1,0 +1,642 @@
+[
+  {
+    "id": "deer_doe_idle",
+    "frame": 0,
+    "bounds": [
+      184,
+      171,
+      331,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 1,
+    "bounds": [
+      183,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 2,
+    "bounds": [
+      183,
+      167,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 3,
+    "bounds": [
+      182,
+      164,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 4,
+    "bounds": [
+      181,
+      164,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 5,
+    "bounds": [
+      181,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 6,
+    "bounds": [
+      184,
+      170,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_idle",
+    "frame": 7,
+    "bounds": [
+      184,
+      170,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 0,
+    "bounds": [
+      184,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 1,
+    "bounds": [
+      183,
+      167,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 2,
+    "bounds": [
+      184,
+      166,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 3,
+    "bounds": [
+      184,
+      167,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 4,
+    "bounds": [
+      182,
+      168,
+      331,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 5,
+    "bounds": [
+      182,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 6,
+    "bounds": [
+      184,
+      170,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_walk",
+    "frame": 7,
+    "bounds": [
+      184,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 0,
+    "bounds": [
+      182,
+      180,
+      331,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 1,
+    "bounds": [
+      160,
+      177,
+      334,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 2,
+    "bounds": [
+      151,
+      172,
+      335,
+      315
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 3,
+    "bounds": [
+      179,
+      178,
+      340,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 4,
+    "bounds": [
+      175,
+      182,
+      335,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 5,
+    "bounds": [
+      160,
+      160,
+      334,
+      319
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 6,
+    "bounds": [
+      151,
+      189,
+      336,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_run",
+    "frame": 7,
+    "bounds": [
+      181,
+      181,
+      336,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 0,
+    "bounds": [
+      180,
+      162,
+      333,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 1,
+    "bounds": [
+      177,
+      177,
+      342,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 2,
+    "bounds": [
+      171,
+      201,
+      346,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 3,
+    "bounds": [
+      153,
+      260,
+      355,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 4,
+    "bounds": [
+      155,
+      258,
+      355,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 5,
+    "bounds": [
+      155,
+      258,
+      356,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 6,
+    "bounds": [
+      157,
+      258,
+      356,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_death",
+    "frame": 7,
+    "bounds": [
+      157,
+      258,
+      355,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 0,
+    "bounds": [
+      185,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 1,
+    "bounds": [
+      178,
+      184,
+      328,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 2,
+    "bounds": [
+      180,
+      187,
+      323,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 3,
+    "bounds": [
+      180,
+      180,
+      319,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 4,
+    "bounds": [
+      181,
+      184,
+      330,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 5,
+    "bounds": [
+      182,
+      176,
+      331,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 6,
+    "bounds": [
+      183,
+      171,
+      331,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_hurt",
+    "frame": 7,
+    "bounds": [
+      184,
+      169,
+      332,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 0,
+    "bounds": [
+      186,
+      152,
+      328,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 1,
+    "bounds": [
+      186,
+      152,
+      327,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 2,
+    "bounds": [
+      186,
+      151,
+      326,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 3,
+    "bounds": [
+      186,
+      151,
+      327,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 4,
+    "bounds": [
+      186,
+      150,
+      327,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 5,
+    "bounds": [
+      186,
+      150,
+      327,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 6,
+    "bounds": [
+      186,
+      151,
+      327,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_alert",
+    "frame": 7,
+    "bounds": [
+      186,
+      151,
+      328,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 0,
+    "bounds": [
+      180,
+      225,
+      336,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 1,
+    "bounds": [
+      180,
+      225,
+      337,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 2,
+    "bounds": [
+      180,
+      225,
+      336,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 3,
+    "bounds": [
+      180,
+      224,
+      337,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 4,
+    "bounds": [
+      180,
+      225,
+      337,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 5,
+    "bounds": [
+      180,
+      224,
+      336,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 6,
+    "bounds": [
+      181,
+      226,
+      337,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_eat",
+    "frame": 7,
+    "bounds": [
+      181,
+      223,
+      337,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 0,
+    "bounds": [
+      175,
+      247,
+      333,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 1,
+    "bounds": [
+      175,
+      249,
+      334,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 2,
+    "bounds": [
+      176,
+      249,
+      334,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 3,
+    "bounds": [
+      176,
+      249,
+      334,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 4,
+    "bounds": [
+      175,
+      250,
+      333,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 5,
+    "bounds": [
+      175,
+      250,
+      334,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 6,
+    "bounds": [
+      176,
+      251,
+      334,
+      335
+    ]
+  },
+  {
+    "id": "deer_doe_sleep",
+    "frame": 7,
+    "bounds": [
+      176,
+      250,
+      334,
+      335
+    ]
+  }
+]

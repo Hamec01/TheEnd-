@@ -1,0 +1,455 @@
+{
+  "action": "idle",
+  "fps": 6,
+  "loops": true,
+  "frames": [
+    {
+      "view": "right",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_0"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 1,
+      "timeMs": 166.66666666666666,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_1"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 2,
+      "timeMs": 333.3333333333333,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_2"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 3,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_3"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 4,
+      "timeMs": 666.6666666666666,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_4"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 5,
+      "timeMs": 833.3333333333334,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_5"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 6,
+      "timeMs": 1000,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_6"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "right",
+      "index": 7,
+      "timeMs": 1166.6666666666667,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_7"
+          },
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 0,
+      "timeMs": 0,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_0"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 1,
+      "timeMs": 166.66666666666666,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_1"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 2,
+      "timeMs": 333.3333333333333,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_2"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 3,
+      "timeMs": 500,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_3"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 4,
+      "timeMs": 666.6666666666666,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_4"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 5,
+      "timeMs": 833.3333333333334,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_5"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 6,
+      "timeMs": 1000,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_6"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    },
+    {
+      "view": "left",
+      "index": 7,
+      "timeMs": 1166.6666666666667,
+      "visuals": [
+        {
+          "id": "part__animal",
+          "content": {
+            "kind": "raster",
+            "assetId": "fox_red_idle_7"
+          },
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -56.25
+          ],
+          "bounds": {
+            "minX": -100,
+            "minY": -131.25,
+            "maxX": 100,
+            "maxY": 18.75
+          }
+        }
+      ]
+    }
+  ]
+}

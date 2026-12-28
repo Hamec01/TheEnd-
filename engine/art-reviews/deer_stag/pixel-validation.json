@@ -1,0 +1,722 @@
+[
+  {
+    "id": "deer_stag_idle",
+    "frame": 0,
+    "bounds": [
+      156,
+      39,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 1,
+    "bounds": [
+      156,
+      39,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 2,
+    "bounds": [
+      157,
+      39,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 3,
+    "bounds": [
+      157,
+      40,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 4,
+    "bounds": [
+      156,
+      40,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 5,
+    "bounds": [
+      157,
+      40,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 6,
+    "bounds": [
+      157,
+      40,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_idle",
+    "frame": 7,
+    "bounds": [
+      157,
+      39,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 0,
+    "bounds": [
+      154,
+      38,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 1,
+    "bounds": [
+      154,
+      39,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 2,
+    "bounds": [
+      150,
+      39,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 3,
+    "bounds": [
+      148,
+      40,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 4,
+    "bounds": [
+      146,
+      39,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 5,
+    "bounds": [
+      149,
+      39,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 6,
+    "bounds": [
+      157,
+      37,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_walk",
+    "frame": 7,
+    "bounds": [
+      155,
+      39,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 0,
+    "bounds": [
+      147,
+      36,
+      378,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 1,
+    "bounds": [
+      103,
+      40,
+      379,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 2,
+    "bounds": [
+      84,
+      47,
+      408,
+      314
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 3,
+    "bounds": [
+      139,
+      31,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 4,
+    "bounds": [
+      143,
+      29,
+      379,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 5,
+    "bounds": [
+      108,
+      21,
+      380,
+      318
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 6,
+    "bounds": [
+      91,
+      66,
+      413,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_run",
+    "frame": 7,
+    "bounds": [
+      137,
+      29,
+      379,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 0,
+    "bounds": [
+      156,
+      39,
+      379,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 1,
+    "bounds": [
+      106,
+      76,
+      388,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 2,
+    "bounds": [
+      103,
+      106,
+      406,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 3,
+    "bounds": [
+      91,
+      115,
+      421,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 4,
+    "bounds": [
+      91,
+      109,
+      430,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 5,
+    "bounds": [
+      102,
+      87,
+      412,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 6,
+    "bounds": [
+      109,
+      63,
+      394,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_attack",
+    "frame": 7,
+    "bounds": [
+      142,
+      25,
+      372,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 0,
+    "bounds": [
+      155,
+      39,
+      376,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 1,
+    "bounds": [
+      127,
+      50,
+      379,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 2,
+    "bounds": [
+      128,
+      64,
+      394,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 3,
+    "bounds": [
+      127,
+      78,
+      399,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 4,
+    "bounds": [
+      127,
+      87,
+      401,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 5,
+    "bounds": [
+      127,
+      92,
+      400,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 6,
+    "bounds": [
+      127,
+      94,
+      402,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_guard",
+    "frame": 7,
+    "bounds": [
+      127,
+      95,
+      400,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 0,
+    "bounds": [
+      142,
+      24,
+      376,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 1,
+    "bounds": [
+      136,
+      52,
+      386,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 2,
+    "bounds": [
+      118,
+      79,
+      390,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 3,
+    "bounds": [
+      101,
+      121,
+      407,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 4,
+    "bounds": [
+      101,
+      120,
+      407,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 5,
+    "bounds": [
+      102,
+      120,
+      407,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 6,
+    "bounds": [
+      101,
+      120,
+      407,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_death",
+    "frame": 7,
+    "bounds": [
+      102,
+      120,
+      407,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 0,
+    "bounds": [
+      157,
+      38,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 1,
+    "bounds": [
+      153,
+      46,
+      376,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 2,
+    "bounds": [
+      147,
+      50,
+      376,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 3,
+    "bounds": [
+      150,
+      32,
+      362,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 4,
+    "bounds": [
+      155,
+      42,
+      377,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 5,
+    "bounds": [
+      156,
+      40,
+      378,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 6,
+    "bounds": [
+      156,
+      39,
+      378,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_hurt",
+    "frame": 7,
+    "bounds": [
+      158,
+      40,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 0,
+    "bounds": [
+      111,
+      138,
+      420,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 1,
+    "bounds": [
+      111,
+      138,
+      420,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 2,
+    "bounds": [
+      112,
+      139,
+      421,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 3,
+    "bounds": [
+      111,
+      140,
+      422,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 4,
+    "bounds": [
+      111,
+      139,
+      421,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 5,
+    "bounds": [
+      111,
+      139,
+      420,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 6,
+    "bounds": [
+      111,
+      138,
+      421,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_eat",
+    "frame": 7,
+    "bounds": [
+      111,
+      138,
+      419,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 0,
+    "bounds": [
+      111,
+      111,
+      413,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 1,
+    "bounds": [
+      112,
+      112,
+      414,
+      335
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 2,
+    "bounds": [
+      112,
+      111,
+      414,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 3,
+    "bounds": [
+      112,
+      111,
+      414,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 4,
+    "bounds": [
+      111,
+      111,
+      413,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 5,
+    "bounds": [
+      112,
+      111,
+      414,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 6,
+    "bounds": [
+      113,
+      111,
+      414,
+      334
+    ]
+  },
+  {
+    "id": "deer_stag_sleep",
+    "frame": 7,
+    "bounds": [
+      112,
+      111,
+      414,
+      334
+    ]
+  }
+]

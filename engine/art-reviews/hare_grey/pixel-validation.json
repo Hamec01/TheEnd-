@@ -1,0 +1,642 @@
+[
+  {
+    "id": "hare_grey_idle",
+    "frame": 0,
+    "bounds": [
+      150,
+      143,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 1,
+    "bounds": [
+      142,
+      143,
+      366,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 2,
+    "bounds": [
+      141,
+      132,
+      362,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 3,
+    "bounds": [
+      141,
+      144,
+      363,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 4,
+    "bounds": [
+      143,
+      148,
+      370,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 5,
+    "bounds": [
+      141,
+      150,
+      375,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 6,
+    "bounds": [
+      143,
+      140,
+      374,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_idle",
+    "frame": 7,
+    "bounds": [
+      143,
+      139,
+      370,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 0,
+    "bounds": [
+      147,
+      144,
+      389,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 1,
+    "bounds": [
+      143,
+      143,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 2,
+    "bounds": [
+      137,
+      131,
+      376,
+      326
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 3,
+    "bounds": [
+      139,
+      143,
+      380,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 4,
+    "bounds": [
+      143,
+      145,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 5,
+    "bounds": [
+      143,
+      145,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 6,
+    "bounds": [
+      139,
+      145,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_walk",
+    "frame": 7,
+    "bounds": [
+      142,
+      142,
+      379,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 0,
+    "bounds": [
+      146,
+      146,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 1,
+    "bounds": [
+      118,
+      128,
+      388,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 2,
+    "bounds": [
+      96,
+      119,
+      409,
+      315
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 3,
+    "bounds": [
+      136,
+      144,
+      391,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 4,
+    "bounds": [
+      140,
+      148,
+      389,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 5,
+    "bounds": [
+      108,
+      116,
+      389,
+      319
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 6,
+    "bounds": [
+      138,
+      141,
+      391,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_run",
+    "frame": 7,
+    "bounds": [
+      147,
+      146,
+      387,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 0,
+    "bounds": [
+      149,
+      141,
+      387,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 1,
+    "bounds": [
+      146,
+      166,
+      373,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 2,
+    "bounds": [
+      145,
+      161,
+      348,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 3,
+    "bounds": [
+      149,
+      156,
+      335,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 4,
+    "bounds": [
+      150,
+      175,
+      370,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 5,
+    "bounds": [
+      143,
+      165,
+      377,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 6,
+    "bounds": [
+      142,
+      152,
+      373,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_hurt",
+    "frame": 7,
+    "bounds": [
+      141,
+      140,
+      379,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 0,
+    "bounds": [
+      142,
+      171,
+      378,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 1,
+    "bounds": [
+      142,
+      171,
+      379,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 2,
+    "bounds": [
+      141,
+      171,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 3,
+    "bounds": [
+      142,
+      171,
+      381,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 4,
+    "bounds": [
+      141,
+      168,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 5,
+    "bounds": [
+      141,
+      168,
+      385,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 6,
+    "bounds": [
+      141,
+      172,
+      382,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_eat",
+    "frame": 7,
+    "bounds": [
+      141,
+      174,
+      378,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 0,
+    "bounds": [
+      138,
+      211,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 1,
+    "bounds": [
+      137,
+      206,
+      382,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 2,
+    "bounds": [
+      136,
+      202,
+      380,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 3,
+    "bounds": [
+      136,
+      202,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 4,
+    "bounds": [
+      138,
+      205,
+      382,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 5,
+    "bounds": [
+      137,
+      213,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 6,
+    "bounds": [
+      137,
+      215,
+      381,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_sleep",
+    "frame": 7,
+    "bounds": [
+      137,
+      218,
+      379,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 0,
+    "bounds": [
+      149,
+      142,
+      383,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 1,
+    "bounds": [
+      134,
+      151,
+      385,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 2,
+    "bounds": [
+      116,
+      176,
+      383,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 3,
+    "bounds": [
+      112,
+      221,
+      391,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 4,
+    "bounds": [
+      111,
+      221,
+      390,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 5,
+    "bounds": [
+      111,
+      221,
+      391,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 6,
+    "bounds": [
+      111,
+      221,
+      390,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_death",
+    "frame": 7,
+    "bounds": [
+      111,
+      221,
+      391,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 0,
+    "bounds": [
+      177,
+      30,
+      341,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 1,
+    "bounds": [
+      178,
+      28,
+      342,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 2,
+    "bounds": [
+      178,
+      22,
+      343,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 3,
+    "bounds": [
+      178,
+      29,
+      342,
+      334
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 4,
+    "bounds": [
+      178,
+      31,
+      342,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 5,
+    "bounds": [
+      178,
+      33,
+      342,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 6,
+    "bounds": [
+      179,
+      29,
+      344,
+      335
+    ]
+  },
+  {
+    "id": "hare_grey_alert",
+    "frame": 7,
+    "bounds": [
+      178,
+      29,
+      342,
+      335
+    ]
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "frameSize": [
+    512,
+    384
+  ],
+  "pivot": [
+    256,
+    336
+  ],
+  "pixelsPerMetre": 192,
+  "actions": [
+    {
+      "color": "grey",
+      "action": "idle",
+      "fps": 6,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "grey",
+      "action": "walk",
+      "fps": 8,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "grey",
+      "action": "hurt",
+      "fps": 16,
+      "loops": false,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "grey",
+      "action": "eat",
+      "fps": 6,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "black",
+      "action": "idle",
+      "fps": 6,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "black",
+      "action": "walk",
+      "fps": 8,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "black",
+      "action": "hurt",
+      "fps": 16,
+      "loops": false,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "black",
+      "action": "eat",
+      "fps": 6,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "white",
+      "action": "idle",
+      "fps": 6,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "white",
+      "action": "walk",
+      "fps": 8,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "white",
+      "action": "hurt",
+      "fps": 16,
+      "loops": false,
+      "xray": "not applicable to full-cel sprite"
+    },
+    {
+      "color": "white",
+      "action": "eat",
+      "fps": 6,
+      "loops": true,
+      "xray": "not applicable to full-cel sprite"
+    }
+  ],
+  "reviewKind": "full-painted-cel normal-art review; no segmented limb rig",
+  "manifestSha256": "118cfc7438ffcb19dc4a47fca8d37616869be0122b046ee5ab393422c357e208",
+  "nativeUi": "All 10 actions selectable. Grey walk/hurt/eat and black walk, white idle played on meadow in Asset Composer.",
+  "previousAcceptedRecordsUnchanged": 18
+}
