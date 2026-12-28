@@ -383,9 +383,14 @@ public sealed class InspectorPanel : ContentControl
             stack.Children.Add(Ui.Label($"Источник: {source.Pack} / {source.Id}", true, 11));
             stack.Children.Add(Ui.Button("Показать в библиотеке", () => session.Reveal(source.Id)));
         }
-        if ((p.Kind ?? "object") == "object" && (p.Height >= 2 || p.Overrides?.Door is not null)) stack.Children.Add(DoorForms.Door(session, project, p)); // first: with a house one mostly comes for its door
+        if ((p.Kind ?? "object") == "object" && (p.Height >= 2 && Things.Of(NightLights.LibraryId(project, p, resolved)) is null || p.Overrides?.Door is not null)) stack.Children.Add(DoorForms.Door(session, project, p)); // first: with a house one mostly comes for its door
         var name = new TextBox { Text = p.Name ?? "" };
         System.Windows.Automation.AutomationProperties.SetName(name, "Подпись объекта");
+        if (p.Overrides?.Pouch is null && Things.Of(NightLights.LibraryId(project, p, resolved)) is { } rule)
+        {
+            if (rule.Hollow) stack.Children.Add(ContentsBox(project, p, resolved.Contents));
+            if (rule.Board) stack.Children.Add(BoardBox(project, p, resolved.Board));
+        }
         stack.Children.Add(Ui.Label("Имя")); stack.Children.Add(name);
         var kind = new ComboBox { ItemsSource = new[] { "object", "npc", "spawn" }, SelectedItem = p.Kind ?? "object", Margin = new Thickness(0, 2, 0, 2) };
         stack.Children.Add(Ui.Label("Тип (object — объект, npc — персонаж, spawn — точка появления)", true, 11)); stack.Children.Add(kind);
@@ -482,6 +487,50 @@ public sealed class InspectorPanel : ContentControl
             }),
             Ui.Button("Дублировать (Ctrl+D)", session.DuplicateSelected),
             Ui.Button("Удалить (Del)", session.DeleteSelected)));
+    }
+    /// <summary>What falls out when the hero breaks this thing.</summary>
+    private GroupBox ContentsBox(ProjectDocument project, WorldPlacement p, PouchComponent? inside)
+    {
+        var box = new GroupBox { Header = "Что внутри" }; var s = new StackPanel(); box.Content = s; List<PouchItem> things = inside?.Items ?? [];
+        void Set(List<PouchItem> next, string done) => session.UpdatePlacement(p with { Overrides = (p.Overrides ?? new PlacementOverrides()) with { Contents = new() { Items = next } } }, done);
+        s.Children.Add(Ui.Label(things.Count == 0 ? "Пусто. Положенное выпадет мешочком, когда вещь разобьют." : "Выпадет мешочком, когда вещь разобьют.", true, 11));
+        foreach (var (thing, at) in things.Select((thing, at) => (thing, at)))
+        {
+            var name = project.Items.FirstOrDefault(i => i.Id == thing.ItemId)?.Name ?? thing.ItemId;
+            var many = new TextBox { Text = thing.Quantity.ToString(), Width = 56 }; System.Windows.Automation.AutomationProperties.SetName(many, "Сколько внутри: " + name);
+            void Save() { var n = (long)Math.Clamp(Math.Round(Ui.Read(many, thing.Quantity)), 1, 1000000); if (n != thing.Quantity) Set([.. things.Select((x, i) => i == at ? x with { Quantity = n } : x)], $"{name}: {n}."); }
+            many.LostKeyboardFocus += (_, _) => Save(); many.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { Save(); e.Handled = true; } };
+            s.Children.Add(Ui.Row(many, Ui.Label(" × " + name + " "), Ui.Button("×", () => Set([.. things.Where((_, i) => i != at)], $"Убрано: {name}."), "Вынуть")));
+        }
+        var add = new RefCombo(project.Items.OrderBy(i => i.Name).Select(i => (i.Id, i.Name)), null, "＋ положить внутрь…"); System.Windows.Automation.AutomationProperties.SetName(add, "Положить внутрь");
+        add.SelectionChanged += (_, _) => { if (add.Value is { } id) Dispatcher.BeginInvoke(() => Set([.. things, new() { ItemId = id, Quantity = 1 }], "Положено внутрь.")); };
+        s.Children.Add(add); return box;
+    }
+    /// <summary>What hangs on this board. A note may carry a quest: the hero takes it from the board.</summary>
+    private GroupBox BoardBox(ProjectDocument project, WorldPlacement p, BoardComponent? board)
+    {
+        var box = new GroupBox { Header = "Записки на доске" }; var s = new StackPanel(); box.Content = s; List<BoardNote> notes = board?.Notes ?? [];
+        void Set(List<BoardNote> next, string done) => session.UpdatePlacement(p with { Overrides = (p.Overrides ?? new PlacementOverrides()) with { Board = new() { Notes = next } } }, done);
+        s.Children.Add(Ui.Label(notes.Count == 0 ? "Пусто. Герой увидит пустую доску." : "Герой читает их, подойдя к доске.", true, 11));
+        foreach (var (note, at) in notes.Select((note, at) => (note, at)))
+        {
+            TextBox Field(string label, string text, bool tall = false)
+            {
+                var field = new TextBox { Text = text, TextWrapping = tall ? TextWrapping.Wrap : TextWrapping.NoWrap, AcceptsReturn = tall, MinHeight = tall ? 54 : 0 }; System.Windows.Automation.AutomationProperties.SetName(field, label + " " + (at + 1));
+                s.Children.Add(Ui.Label(label, true, 11)); s.Children.Add(field); return field;
+            }
+            var title = Field("Заголовок записки", note.Title); var text = Field("Текст записки", note.Text, true); var author = Field("Кто повесил (можно пусто)", note.Author ?? "");
+            var quest = new RefCombo(project.Quests.OrderBy(q => q.Name).Select(q => (q.Id, q.Name)), note.QuestId, "— просто записка —"); System.Windows.Automation.AutomationProperties.SetName(quest, "Задание записки " + (at + 1));
+            s.Children.Add(Ui.Label("Задание, которое с неё берут", true, 11)); s.Children.Add(quest);
+            s.Children.Add(Ui.Row(Ui.Button("Сохранить записку", () =>
+            {
+                static string Cut(string from, int most) => from.Length > most ? from[..most] : from;
+                var next = note with { Title = title.Text.Trim() is { Length: > 0 } named ? Cut(named, 200) : note.Title, Text = Cut(text.Text.Trim(), 2000), Author = author.Text.Trim() is { Length: > 0 } who ? Cut(who, 200) : null, QuestId = quest.Value is { Length: > 0 } job ? job : null };
+                if (next != note) Set([.. notes.Select((n, i) => i == at ? next : n)], "Записка сохранена."); else session.Say("Изменений нет.");
+            }), Ui.Button("Снять", () => Set([.. notes.Where((_, i) => i != at)], "Записка снята."), "Снять записку с доски")));
+        }
+        if (notes.Count < 50) s.Children.Add(Ui.Button("＋ Повесить записку", () => { var n = 1; while (notes.Any(x => x.Id == "note-" + n)) n++; Set([.. notes, new() { Id = "note-" + n, Title = "Новая записка", Text = "" }], "Записка повешена: впишите текст."); }));
+        return box;
     }
     /// <summary>What lies in this pouch. Each change is a command of its own, so Undo gives it back.</summary>
     private GroupBox PouchBox(ProjectDocument project, WorldPlacement p)

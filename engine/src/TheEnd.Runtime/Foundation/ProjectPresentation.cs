@@ -85,7 +85,9 @@ public static class ProjectPresentation
             Vfx = overrides?.Vfx ?? inherited?.Vfx,
             Behavior = overrides?.Behavior ?? inherited?.Behavior,
             Links = overrides?.Links ?? inherited?.Links,
-            Light = overrides?.Light ?? inherited?.Light
+            Light = overrides?.Light ?? inherited?.Light,
+            Contents = overrides?.Contents ?? inherited?.Contents,
+            Board = overrides?.Board ?? inherited?.Board
         };
     }
 }

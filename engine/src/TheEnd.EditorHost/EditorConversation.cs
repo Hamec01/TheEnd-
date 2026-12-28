@@ -55,7 +55,8 @@ public sealed class ConversationOverlay
         last = world; lastProject = project;
         var dialogue = world.ActiveDialogue; var interaction = world.ActiveInteraction; var offers = Offers(world, project).ToList();
         var shop = dialogue is null && interaction is null && world.ShopNpcId is { } shopId ? Shop(world, project, shopId) : null;
-        var sig = shop is not null ? "s|" + shop.Value.Signature : dialogue is not null
+        var board = dialogue is null && interaction is null && shop is null && offers.Count == 0 && world.BoardId is { } boardId ? Board(world, project, boardId) : null;
+        var sig = board is not null ? "b|" + board.Value.Signature : shop is not null ? "s|" + shop.Value.Signature : dialogue is not null
             ? $"d|{target.ActualWidth:0}x{target.ActualHeight:0}|{dialogue.SpeakerId}|{string.Join(",", dialogue.Participants)}|{dialogue.DialogueId}|{dialogue.NodeId}|{dialogue.Text}|{string.Join(",", dialogue.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
             : interaction is not null
                 ? $"i|{interaction.InteractionId}|{string.Join(",", interaction.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
@@ -72,7 +73,7 @@ public sealed class ConversationOverlay
             return;
         }
         if (!ReferenceEquals(popup.Child, box)) { popup.IsOpen = false; popup.Child = box; }
-        if (shop is not null) BuildShop(world, project, shop.Value.Seller, shop.Value.Goods); else Build(interaction, offers);
+        if (shop is not null) BuildShop(world, project, shop.Value.Seller, shop.Value.Goods); else if (board is not null) BuildBoard(world, project, board.Value.Name, board.Value.Notes); else Build(interaction, offers);
         Place();
     }
 
@@ -110,6 +111,40 @@ public sealed class ConversationOverlay
         }
     }
 
+    /// <summary>The board the hero reads: its name, its notes, and how far each errand has come, so a taken one changes at once.</summary>
+    private static (string Name, List<BoardNote> Notes, string Signature)? Board(GameWorldState world, ProjectDocument project, string id)
+    {
+        if (project.Placements.FirstOrDefault(p => p.Id == id) is not { } placement) return null;
+        var prefab = placement.PrefabId is { } from ? project.Prefabs.FirstOrDefault(p => p.Id == from) : null;
+        var notes = TheEnd.Runtime.Foundation.ProjectPresentation.ResolveComponents(placement, prefab).Board?.Notes ?? [];
+        return (placement.Name ?? "Доска объявлений", notes, id + "|" + string.Join(",", notes.Select(n => n.Id + StageOf(world, n))));
+    }
+    private static string? StageOf(GameWorldState world, BoardNote note) => note.QuestId is { Length: > 0 } quest && world.Quests.FirstOrDefault(q => q.QuestId == quest) is { } known ? known.KnownStatus ?? known.Status : null;
+    private void BuildBoard(GameWorldState world, ProjectDocument project, string name, List<BoardNote> notes)
+    {
+        body.Children.Clear(); Title(name);
+        if (notes.Count == 0) Words("Пусто. Пока никто ничего не повесил.");
+        // Sheets of paper pinned a little askew.
+        var sheets = new WrapPanel(); System.Windows.Media.Brush Of(byte r, byte g, byte b) => new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(r, g, b)); var ink = Of(58, 42, 28);
+        foreach (var (note, at) in notes.Select((note, at) => (note, at)))
+        {
+            var words = new StackPanel();
+            words.Children.Add(new TextBlock { Text = "●", Foreground = Of(168, 48, 36), HorizontalAlignment = HorizontalAlignment.Center, FontSize = 12 });
+            words.Children.Add(new TextBlock { Text = note.Title, FontWeight = FontWeights.Bold, FontSize = 15, TextWrapping = TextWrapping.Wrap, Foreground = ink, Margin = new Thickness(0, 0, 0, 4) });
+            words.Children.Add(new TextBlock { Text = note.Text, FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = ink });
+            if (note.Author is { Length: > 0 } author) words.Children.Add(new TextBlock { Text = "— " + author, FontSize = 12, FontStyle = FontStyles.Italic, Foreground = ink, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 4, 0, 0) });
+            if (note.QuestId is { Length: > 0 } quest && project.Quests.Any(q => q.Id == quest))
+            {
+                var stage = StageOf(world, note);
+                if (stage is null or "available" or "offered") { var take = Ui.Button("Взяться за дело", () => { send(new PlayerInput { Type = "takeNote", QuestId = quest }); returnFocus(); }); take.Margin = new Thickness(0, 8, 0, 0); words.Children.Add(take); }
+                else words.Children.Add(new TextBlock { Text = stage is "completed" ? "✓ сделано" : stage is "failed" ? "✕ не вышло" : "✓ вы взялись", FontWeight = FontWeights.SemiBold, Foreground = Of(70, 96, 44), Margin = new Thickness(0, 6, 0, 0) });
+            }
+            sheets.Children.Add(new Border { Width = 196, Background = at % 2 == 0 ? Of(236, 222, 188) : Of(228, 211, 172), BorderBrush = Of(150, 122, 78), BorderThickness = new Thickness(1), Padding = new Thickness(10, 4, 10, 10), Margin = new Thickness(6, 8, 6, 8), Child = words,
+                VerticalAlignment = VerticalAlignment.Top, RenderTransformOrigin = new Point(.5, 0), RenderTransform = new System.Windows.Media.RotateTransform((at % 3 - 1) * 1.4) });
+        }
+        if (notes.Count > 0) body.Children.Add(new ScrollViewer { Content = sheets, MaxHeight = Math.Max(200, target.ActualHeight * .6), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        Answer("Отойти (Esc)", true, null, () => send(new PlayerInput { Type = "closeBoard" }));
+    }
     /// <summary>The trader the hero stands at and what is for sale, with what the hero has and wears, so the window follows every purchase.</summary>
     private static (string Seller, List<ItemDefinition> Goods, string Signature)? Shop(GameWorldState world, ProjectDocument project, string shopId)
     {

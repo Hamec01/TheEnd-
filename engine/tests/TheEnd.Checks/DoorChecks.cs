@@ -70,7 +70,7 @@ static class DoorChecks
         var furnished = new GameWorld(project with { Placements = [.. project.Placements, table] }); furnished.Input(new() { Type = "openDoor", TargetId = "shop" }); Steps(furnished, 6); furnished.Input(new() { Type = "moveTo", X = exit.X, Z = room.Z + 1 }); Steps(furnished, 4);
         check(Math.Abs(Hero(furnished).X - exit.X) < .4 && Math.Abs(Hero(furnished).Z - room.Z - 1) < .4, "room: the hero walks round the furniture");
 
-        foreach (var name in new[] { "creak", "slam", "locked", "knock" }) check(DoorSounds.Make(name) is { Length: > 8000 } s && s.Length % 2 == 0 && s.Any(b => b != 0), $"door: the sound “{name}” is not silence");
+        foreach (var name in new[] { "creak", "slam", "locked", "knock", "crack", "smash" }) check(DoorSounds.Make(name) is { Length: > 8000 } s && s.Length % 2 == 0 && s.Any(b => b != 0), $"door: the sound “{name}” is not silence");
     }
 
     static void Editor(string root, Action<bool, string> check, Action<Action, string> reject)

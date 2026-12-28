@@ -187,6 +187,13 @@ public sealed partial class GameWorld
         player.FacingX = player.AttackFacingX = dx / length; player.FacingZ = player.AttackFacingZ = dz / length;
     }
 
+    /// <summary>A long thing is met by its nearest side, not by its middle.</summary>
+    private static bool Meets(MeleeTrace.Blade before, MeleeTrace.Blade now, Body body, Actor attacker, double thickness)
+    {
+        if (MeleeTrace.Sweep(before, now, body.Shape.X, body.Shape.Z, body.Round + thickness) is not null) return true;
+        if (body.Rule is null || body.Shape.Shape == "circle") return false;
+        var (x, z) = Nearest(body, attacker.X, attacker.Z); return MeleeTrace.Sweep(before, now, x, z, .15 + thickness) is not null;
+    }
     /// <summary>One step of the active part: the blade moves on, what it met is hit once.</summary>
     private void SweepBlade(Actor attacker, AttackDefinition attack, double progress)
     {
@@ -241,8 +248,9 @@ public sealed partial class GameWorld
         }
         foreach (var body in BodiesNear(attacker.X, attacker.Z, now.Length).ToList())
         {
-            if (attacker.HitIds.Contains(body.Id) || MeleeTrace.Sweep(before, now, body.Shape.X, body.Shape.Z, body.Round + thickness) is null) continue;
+            if (attacker.HitIds.Contains(body.Id) || !Meets(before, now, body, attacker, thickness)) continue;
             attacker.HitIds.Add(body.Id); var (bx, bz) = Direction(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z); Shove(body, bx, bz, push);
+            if (attacker.Id == PlayerId) HarmThing(body, damage);
         }
     }
 }

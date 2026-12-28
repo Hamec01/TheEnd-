@@ -9,6 +9,9 @@ public static class DoorSounds
         "creak" => Creak(),
         "slam" => Mix(.45, (0, 70, .16, .95, .5)),
         "locked" => Mix(.42, (0, 210, .035, .5, .9), (.09, 190, .035, .45, .9), (.17, 220, .04, .5, .9)),
+        "crack" => Mix(.3, (0, 240, .03, .8, 1.2), (.05, 420, .015, .4, 1)), // a blow on a barrel
+        "hammer" => Mix(.22, (0, 330, .028, .9, .8), (.004, 1150, .012, .35, .3)), // the carpenter's, on a board
+        "smash" => Mix(.8, (0, 95, .09, 1, 1.4), (.03, 310, .03, .7, 1.6), (.09, 420, .025, .5, 1.5), (.16, 260, .03, .45, 1.2), (.27, 520, .02, .3, 1), (.38, 380, .02, .2, .8)), // and it goes to pieces
         _ => Mix(.95, (0, 150, .05, .8, .45), (.24, 146, .05, .85, .45), (.48, 152, .055, .9, .45)) // three knocks
     };
     /// <summary>Blows on wood: a low tone that falls quickly, and a rustle at its beginning.</summary>

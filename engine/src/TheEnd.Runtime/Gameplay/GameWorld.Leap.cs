@@ -98,6 +98,6 @@ public sealed partial class GameWorld
             var (dx, dz) = far > .05 ? Direction(actor.X, actor.Z, target.X, target.Z) : (actor.AttackFacingX, actor.AttackFacingZ); Shove(target, dx, dz, PushOf(skill));
             if (target.Alive && skill.StunMs is > 0 and var stun) { Stagger(target); target.StunFor = stun / 1000; }
         }
-        Blast(actor.X, actor.Z, skill.Radius, PushOf(skill));
+        Blast(actor.X, actor.Z, skill.Radius, PushOf(skill), actor, SkillDamage(actor, skill));
     }
 }

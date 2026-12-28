@@ -50,7 +50,7 @@ public sealed partial class NativeViewport
             {
                 sounds[name] = null; // One that cannot be read is not tried again.
                 var file = Path.Combine(AppContext.BaseDirectory, "asset-packs", "sounds-v1", name + ".wav");
-                sounds[name] = sound = File.Exists(file) ? SoundEffect.FromFile(file) : name is "creak" or "slam" or "locked" or "knock" ? new(DoorSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : null;
+                sounds[name] = sound = File.Exists(file) ? SoundEffect.FromFile(file) : name is "creak" or "slam" or "locked" or "knock" or "crack" or "smash" or "hammer" ? new(DoorSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : null;
             }
             if (SoundVolume > 0) sound?.Play((float)Math.Clamp(loud * SoundVolume, 0, 1), (float)pitch, (float)pan);
         }

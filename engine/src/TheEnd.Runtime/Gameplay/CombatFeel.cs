@@ -171,6 +171,8 @@ public sealed class CombatFeel
     private Flinch Of(string id) { if (!bodies.TryGetValue(id, out var body)) bodies[id] = body = new(); return body; }
     /// <summary>Someone heavy came down beside the hero: the picture jumps.</summary>
     public void Stomp(double now) => Shake(now, MaxShake, 0, 1);
+    /// <summary>A shake that no blow on somebody gives: something heavy broke.</summary>
+    public void Jolt(double now, double size) => Shake(now, size, .4, 1);
     private void Shake(double now, double size, double dx, double dz)
     {
         // A weaker shake never cuts off a stronger one still going.

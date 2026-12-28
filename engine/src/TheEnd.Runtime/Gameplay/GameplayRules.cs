@@ -724,6 +724,11 @@ public static class GameplayRules
         }
         foreach (var placement in p.Placements)
             foreach (var thing in placement.Overrides?.Pouch?.Items ?? []) ItemRef($"placements[{placement.Id}].overrides.pouch", thing.ItemId);
+        foreach (var placement in p.Placements)
+        {
+            foreach (var thing in placement.Overrides?.Contents?.Items ?? []) ItemRef($"placements[{placement.Id}].overrides.contents", thing.ItemId);
+            foreach (var note in placement.Overrides?.Board?.Notes ?? []) if (note.QuestId is { Length: > 0 } job && p.Quests.All(q => q.Id != job)) Error($"placements[{placement.Id}].overrides.board", $"Записка «{note.Title}»: неизвестный квест «{job}».");
+        }
         foreach (var empty in p.Placements.Where(x => x.Overrides?.Pouch is { Items.Count: 0 })) Warn($"placements[{empty.Id}].overrides.pouch", $"Мешочек «{empty.Name ?? empty.Id}» пуст: в игре его не будет.");
         if (p.Gameplay is { } g)
         {
@@ -770,6 +775,8 @@ public static class GameplayRules
                 result.Add("объект на карте " + (placement.Name ?? placement.Id));
             else if (placement.Overrides?.Pouch is { } pouch && pouch.Items.Any(thing => thing.ItemId == id))
                 result.Add("мешочек на карте " + (placement.Name ?? placement.Id));
+            else if (placement.Overrides?.Contents?.Items.Any(thing => thing.ItemId == id) == true || placement.Overrides?.Board?.Notes.Any(note => note.QuestId == id) == true)
+                result.Add("вещь на карте " + (placement.Name ?? placement.Id));
         return result;
     }
 }

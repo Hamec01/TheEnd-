@@ -15,7 +15,7 @@ public sealed partial class GameWorld
     public bool Sprinting { get; private set; }
 
     /// <summary>Nobody runs with a raised weapon or guard, nor under too heavy a load.</summary>
-    private bool MayRun(Actor actor) => actor.Id == PlayerId && sprintAsked && !sneakAsked && !winded && Stamina > 0 && actor.Action == "idle" && !Overweight;
+    private bool MayRun(Actor actor) => actor.Id == PlayerId && sprintAsked && !sneakAsked && carrying is null && !winded && Stamina > 0 && actor.Action == "idle" && !Overweight;
     private void SpendSprint(Actor hero, bool ran, double dt)
     {
         Sprinting = ran && hero.Moving; var most = MaxStamina; NoticeBreath(hero);

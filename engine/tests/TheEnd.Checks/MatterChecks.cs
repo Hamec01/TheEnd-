@@ -28,9 +28,9 @@ public static class MatterChecks
             {
                 var w = new GameWorld(With(20, 50, [Thing("box", 25, 50, mass, loose), .. more])); w.Input(new() { Type = "moveTo", X = 40, Z = 50 }); for (var i = 0; i < 90; i++) w.Step(); return w.MovedBy("box");
             }
-            var light = Push(50); var heavy = Push(120);
+            var light = Push(35); var heavy = Push(60);
             check(light.X > heavy.X && heavy.X > .5 && Math.Abs(light.Z) < .5, $"matter: walking into a box pushes it, a heavy one slower ({light.X:0.0} m against {heavy.X:0.0} m)");
-            check(Push(1600) == (0, 0) && Push(50, false) == (0, 0), "matter: too heavy or rooted things do not move");
+            check(Push(1600) == (0, 0) && Push(120) == (0, 0) && Push(50, false) == (0, 0), "matter: too heavy for an ordinary hero or rooted things do not move");
             var wall = Push(50, true, Thing("wall", 28, 50, 1, false, 2)); check(wall.X is > .5 and < 1.6, $"matter: a pushed box stops at a wall ({wall.X:0.0} m)");
             var world = new GameWorld(With(20, 50, Thing("box", 25, 50, 50))); world.Input(new() { Type = "moveTo", X = 26, Z = 50 }); for (var i = 0; i < 70; i++) world.Step();
             check(world.MovedBy("box").X > 0 && world.CanStand(24.7, 50) == (Math.Abs(24.7 - 25 - world.MovedBy("box").X) >= .9) && !world.CanStand(25 + world.MovedBy("box").X, 50), "matter: people are stopped where the box is now, not where it was");

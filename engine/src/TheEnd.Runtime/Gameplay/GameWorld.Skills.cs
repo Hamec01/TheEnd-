@@ -74,7 +74,7 @@ public sealed partial class GameWorld
             // A blow being raised is knocked aside.
             if (target.Alive && target.Action == "windup") { CancelWindup(target); target.Heavy = false; }
         }
-        Blast(caster.X + dx * skill.Range * .6, caster.Z + dz * skill.Range * .6, skill.Range * .5, PushOf(skill));
+        Blast(caster.X + dx * skill.Range * .6, caster.Z + dz * skill.Range * .6, skill.Range * .5, PushOf(skill), caster, harm);
         Impact(caster, skill, caster.X + dx * .8, caster.Z + dz * .8);
     }
 }

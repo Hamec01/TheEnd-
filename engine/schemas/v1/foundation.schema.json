@@ -587,6 +587,12 @@
         },
         "light": {
           "$ref": "#/$defs/LightComponent"
+        },
+        "contents": {
+          "$ref": "#/$defs/PouchComponent"
+        },
+        "board": {
+          "$ref": "#/$defs/BoardComponent"
         }
       }
     },
@@ -624,6 +630,12 @@
         },
         "door": {
           "$ref": "#/$defs/DoorComponent"
+        },
+        "contents": {
+          "$ref": "#/$defs/PouchComponent"
+        },
+        "board": {
+          "$ref": "#/$defs/BoardComponent"
         }
       }
     },
@@ -3020,7 +3032,12 @@
             "door",
             "knock",
             "leave",
-            "approach"
+            "approach",
+            "look",
+            "sit",
+            "read",
+            "lift",
+            "smash"
           ]
         },
         "orderX": {
@@ -3096,6 +3113,10 @@
             "eat",
             "alert"
           ]
+        },
+        "mends": {
+          "type": "string",
+          "maxLength": 100
         },
         "stunSeconds": {
           "type": "number",
@@ -3368,7 +3389,12 @@
             "level",
             "door",
             "knock",
-            "locked"
+            "locked",
+            "smash",
+            "crack",
+            "look",
+            "shout",
+            "jail"
           ]
         },
         "text": {
@@ -3808,6 +3834,21 @@
             "$ref": "#/$defs/HabitatState"
           },
           "maxItems": 2000
+        },
+        "carrying": {
+          "$ref": "#/$defs/CarryState"
+        },
+        "sitting": {
+          "$ref": "#/$defs/SeatState"
+        },
+        "boardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "law": {
+          "$ref": "#/$defs/LawState"
         }
       }
     },
@@ -3869,7 +3910,17 @@
             "approach",
             "jump",
             "sneak",
-            "unsneak"
+            "unsneak",
+            "lookThing",
+            "sitThing",
+            "readThing",
+            "liftThing",
+            "smashThing",
+            "windThrow",
+            "throw",
+            "putDown",
+            "closeBoard",
+            "takeNote"
           ]
         },
         "x": {
@@ -8066,6 +8117,36 @@
           "type": "number",
           "minimum": -100,
           "maximum": 100
+        },
+        "harm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "broken": {
+          "type": "boolean"
+        },
+        "lifted": {
+          "type": "boolean"
+        },
+        "flight": {
+          "$ref": "#/$defs/ThingFlight"
+        },
+        "age": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000000000
+        },
+        "mended": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "gathered": {
+          "type": "boolean"
+        },
+        "emptied": {
+          "type": "boolean"
         }
       }
     },
@@ -8805,6 +8886,189 @@
             "$ref": "#/$defs/HabitatLife"
           },
           "maxItems": 20
+        }
+      }
+    },
+    "ThingFlight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromX",
+        "fromZ",
+        "toX",
+        "toZ",
+        "time",
+        "seconds",
+        "power"
+      ],
+      "properties": {
+        "fromX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "fromZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "toX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "toZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "power": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "CarryState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "charge": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "SeatState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "backX",
+        "backZ"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "backX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "backZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        }
+      }
+    },
+    "LawState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "fine",
+        "left"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "fine": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "guardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "refused": {
+          "type": "boolean"
+        }
+      }
+    },
+    "BoardNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "questId": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "BoardComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notes"
+      ],
+      "properties": {
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BoardNote"
+          },
+          "maxItems": 50,
+          "minItems": 0
         }
       }
     }

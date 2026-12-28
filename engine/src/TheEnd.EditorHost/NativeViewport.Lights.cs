@@ -109,6 +109,6 @@ public sealed partial class NativeViewport
 
     // Loose things are drawn where the game has them now.
     private readonly Dictionary<string, (double X, double Z)> movedThings = new(StringComparer.Ordinal);
-    private void ReadMoved(GameWorldState world) { movedThings.Clear(); foreach (var thing in world.MovedThings) movedThings[thing.Id] = (thing.Dx, thing.Dz); }
+    private void ReadMoved(GameWorldState world) { movedThings.Clear(); thingStates.Clear(); foreach (var thing in world.MovedThings) { movedThings[thing.Id] = (thing.Dx, thing.Dz); thingStates[thing.Id] = thing; } }
     private (double X, double Z) MovedBy(string id) => movedThings.GetValueOrDefault(id);
 }

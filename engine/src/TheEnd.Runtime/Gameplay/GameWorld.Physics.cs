@@ -9,10 +9,15 @@ namespace TheEnd.Runtime.Gameplay;
 /// </summary>
 public sealed partial class GameWorld
 {
+    private enum BodyState { Stands, Carried, Flies, Broken }
     private sealed class Body
     {
         public required string Id; public required double HomeX, HomeZ, Mass, Grip, Reach; public required Obstacle Shape;
         public double VX, VZ; public bool Awake; public (int X, int Z) Cell;
+        /// <summary>What can be done with it (GameWorld.Things), how much of its strength blows have taken, and whether it stands fast: it breaks but does not move.</summary>
+        public ThingRule? Rule; public string Name = ""; public double Harm; public bool Rooted, Lifted; public BodyState State;
+        /// <summary>For the carpenter (GameWorld.Mending): how long it has lain damaged, how much work is done, whether the pieces are being carried home; and that what lay inside has fallen out once.</summary>
+        public double Age, Mended; public bool Gathered, Emptied; public ThingFlight? Flight; public bool Broken => State == BodyState.Broken;
         public bool Moved => Math.Abs(Shape.X - HomeX) > 1e-9 || Math.Abs(Shape.Z - HomeZ) > 1e-9;
         public double Round => Shape.Shape == "circle" ? Shape.Radius : Math.Min(Shape.HalfWidth, Shape.HalfDepth);
     }
@@ -21,10 +26,10 @@ public sealed partial class GameWorld
     private readonly Dictionary<(int X, int Z), List<Body>> bodyCells = []; private readonly List<Body> awake = []; private double bodyReach;
 
     private static (int X, int Z) CellAt(double x, double z) => ((int)Math.Floor(x / BodyCell), (int)Math.Floor(z / BodyCell));
-    private void AddBody(Obstacle shape, double mass, double grip)
+    private void AddBody(Obstacle shape, double mass, double grip, ThingRule? rule = null, string? name = null, bool rooted = false)
     {
         var reach = shape.Shape == "circle" ? shape.Radius : Math.Sqrt(shape.HalfWidth * shape.HalfWidth + shape.HalfDepth * shape.HalfDepth);
-        var body = new Body { Id = shape.PlacementId, HomeX = shape.X, HomeZ = shape.Z, Mass = mass, Grip = grip, Reach = reach, Shape = shape, Cell = CellAt(shape.X, shape.Z) };
+        var body = new Body { Id = shape.PlacementId, HomeX = shape.X, HomeZ = shape.Z, Mass = mass, Grip = grip, Reach = reach, Shape = shape, Cell = CellAt(shape.X, shape.Z), Rule = rule, Name = name ?? rule?.Name ?? "", Rooted = rooted };
         bodies[body.Id] = body; bodyReach = Math.Max(bodyReach, reach); Put(body);
     }
     private void Put(Body body) { if (!bodyCells.TryGetValue(body.Cell, out var list)) bodyCells[body.Cell] = list = []; list.Add(body); }
@@ -49,7 +54,7 @@ public sealed partial class GameWorld
     /// <summary>What stops a body at a new place: null when nothing does; another loose thing comes back as <paramref name="other"/>. What it already stood in does not count.</summary>
     private bool Fits(Body body, double x, double z, string? pusher, out Body? other)
     {
-        other = null; double r = body.Round, ox = body.Shape.X, oz = body.Shape.Z;
+        other = null; if (body.Rooted) return false; double r = body.Round, ox = body.Shape.X, oz = body.Shape.Z;
         if (!Within(RoomAt(ox, oz) is { } room ? (room.X, room.Z, room.X + room.Width, room.Z + room.Depth) : (0, 0, Width, Depth), x, z, r)) return false;
         if (IsBlockedTerrain(x, z) && !IsBlockedTerrain(ox, oz) || MountainAt(x, z) && !MountainAt(ox, oz) && !OpenedByHand(x, z)) return false;
         foreach (var o in ObstaclesNear(x, z, r))
@@ -75,7 +80,7 @@ public sealed partial class GameWorld
             // Pushed off its middle a thing goes aside, so one can also get past it.
             var (cx, cz) = Direction(actor.X, actor.Z, body.Shape.X, body.Shape.Z); double px = dx + cx * .6, pz = dz + cz * .6; var length = Math.Sqrt(px * px + pz * pz);
             if (length < .5 || dx * cx + dz * cz < .25) continue;
-            var pace = MatterLaw.PushPace(MatterLaw.ManPush * MassOf(actor) / MatterLaw.ManMass, body.Mass, body.Grip, WetAt(body.Shape.X, body.Shape.Z)); if (pace <= 0) return false;
+            var pace = MatterLaw.PushPace(MatterLaw.ManPush * PushMight * MassOf(actor) / MatterLaw.ManMass, body.Mass, body.Grip, WetAt(body.Shape.X, body.Shape.Z)); if (pace <= 0) return false;
             double go = step * pace, bx = body.Shape.X + px / length * go, bz = body.Shape.Z + pz / length * go;
             if (!Fits(body, bx, bz, actor.Id, out _)) return false;
             Place(body, bx, bz); double ax = actor.X + dx * go * .9, az = actor.Z + dz * go * .9;
@@ -92,15 +97,16 @@ public sealed partial class GameWorld
     private void Shove(Actor target, double dx, double dz, double impulse) { if (impulse > 0) Kick(ref target.PushX, ref target.PushZ, dx, dz, MatterLaw.Speed(impulse, MassOf(target))); }
     private void Shove(Body body, double dx, double dz, double impulse)
     {
-        if (impulse <= 0) return; Kick(ref body.VX, ref body.VZ, dx, dz, MatterLaw.Speed(impulse, body.Mass)); if (!body.Awake) { body.Awake = true; awake.Add(body); }
+        if (impulse <= 0 || body.Rooted || body.State != BodyState.Stands) return; Kick(ref body.VX, ref body.VZ, dx, dz, MatterLaw.Speed(impulse, body.Mass)); if (!body.Awake) { body.Awake = true; awake.Add(body); }
     }
     /// <summary>A blast: everything loose around flies away from its middle, the nearer the harder.</summary>
-    private void Blast(double x, double z, double radius, double impulse)
+    private void Blast(double x, double z, double radius, double impulse, Actor? by = null, double harm = 0)
     {
         foreach (var body in BodiesNear(x, z, radius).ToList())
         {
             var far = Distance(x, z, body.Shape.X, body.Shape.Z); if (far > radius + body.Round) continue;
             var (dx, dz) = Direction(x, z, body.Shape.X, body.Shape.Z); Shove(body, dx, dz, impulse * (1 - .6 * Math.Min(1, far / Math.Max(.1, radius))));
+            if (by?.Id == PlayerId) HarmThing(body, harm);
         }
     }
 
@@ -141,13 +147,17 @@ public sealed partial class GameWorld
         if (left <= Still) actor.PushX = actor.PushZ = 0; else { actor.PushX *= left / v; actor.PushZ *= left / v; }
     }
 
-    private List<MovedThing> MovedThings() => [.. bodies.Values.Where(b => b.Moved || b.Awake).Select(b => new MovedThing { Id = b.Id, Dx = b.Shape.X - b.HomeX, Dz = b.Shape.Z - b.HomeZ, Vx = b.Awake ? b.VX : null, Vz = b.Awake ? b.VZ : null }).Take(20000)];
+    private List<MovedThing> MovedThings() => [.. bodies.Values.Where(b => b.Moved || b.Awake || b.Harm > 0 || b.Lifted || b.Emptied || b.State != BodyState.Stands).Select(b => new MovedThing { Id = b.Id, Dx = b.Shape.X - b.HomeX, Dz = b.Shape.Z - b.HomeZ, Vx = b.Awake ? b.VX : null, Vz = b.Awake ? b.VZ : null,
+        Harm = b.Harm > 0 && !b.Broken ? b.Harm : null, Broken = b.Broken ? true : null, Lifted = b.Lifted && !b.Broken ? true : null, Flight = b.Flight, Age = Damaged(b) ? b.Age : null, Mended = b.Mended > 0 ? b.Mended : null, Gathered = b.Gathered ? true : null, Emptied = b.Emptied ? true : null }).Take(20000)];
     private void RestoreBodies(GameWorldState state)
     {
         foreach (var thing in state.MovedThings)
         {
             if (!bodies.TryGetValue(thing.Id, out var body)) continue; // the author rooted or removed it since
             var (bx, bz) = KeepIn(body.HomeX, body.HomeZ, body.HomeX + thing.Dx, body.HomeZ + thing.Dz); Place(body, bx, bz);
+            body.Harm = thing.Harm ?? 0; body.Lifted = thing.Lifted == true; body.Age = thing.Age ?? 0; body.Mended = thing.Mended ?? 0; body.Gathered = thing.Gathered == true; body.Emptied = thing.Emptied == true;
+            var state0 = thing.Broken == true ? BodyState.Broken : thing.Flight is not null ? BodyState.Flies : state.Carrying?.Id == body.Id ? BodyState.Carried : BodyState.Stands;
+            if (state0 != BodyState.Stands) { bodyCells[body.Cell].Remove(body); body.State = state0; if (thing.Flight is { } flight) { body.Flight = flight; flying.Add(body); } continue; }
             if (thing.Vx is { } vx && thing.Vz is { } vz) { body.VX = vx; body.VZ = vz; body.Awake = true; awake.Add(body); }
         }
     }

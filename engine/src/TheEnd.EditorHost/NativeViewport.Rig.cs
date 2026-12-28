@@ -127,6 +127,9 @@ public sealed partial class NativeViewport
         // Skill clips are long; compressed to the cast so the gesture lands with the release.
         else if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
         else if (name == "walk" && actor.Id == TheEnd.Runtime.Gameplay.GameWorld.PlayerId && playWorld?.Sneaking == true) elapsed *= TheEnd.Runtime.Gameplay.GameWorld.SneakPace;
+        // The carpenter at work: the body bends to the hammer, both by the same clock.
+        float? stroke = actor.Mends is not null && actor.Action == "idle" && !actor.Moving ? StrokeOf(actor.Id) : null;
+        if (stroke is { } blowing && loaded.Clip(look.Age, "anvil_hammer") is { } bending) { clip = bending; elapsed = blowing * bending.DurationMs * .999; }
         var frame = ChibiRig.FrameAt(clip, elapsed);
         var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);
@@ -145,7 +148,7 @@ public sealed partial class NativeViewport
         // every figure, so a blade crossing an enemy is seen over it.
         var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && (blow.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot ? (actor.AttackFacingZ ?? actor.FacingZ) < -.6 : WieldedHandZ(actor, blow) < actor.Z));
         var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId) : null;
-        var hands = HandsOf(look.Skin, glove, position, left);
+        var hands = HandsOf(look.Skin, glove, position, left); var carries = actor.Id == playWorld?.PlayerId && playWorld.Carrying is not null; if (carries) raisedHands = (hands, tint);
         if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, recoil, hands);
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.
         RigModule? InHand(string? id) => id is not null && loaded.Modules.TryGetValue(id, out var known) && known.Local is not null ? known : null;
@@ -162,7 +165,7 @@ public sealed partial class NativeViewport
             if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint, quads.Any(q => q.Module == ChibiRig.UnderHead));
             else if (IsChest(quad)) DrawWounds(actor.Id, quad, false, left, position, lean, tint);
         }
-        if (actor.Action != "dead") DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt, blow, actor, position, tint, hands, lean);
+        if (actor.Action != "dead" && !carries) DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt, blow, actor, position, tint, hands, lean, stroke);
         if (leapt is not null) DrawLeapBlade(attachment, loaded, leapt, actor, leap!, position, tint, hands);
         // Over the hands and what they hold: a hero must see how many arrows stand in whom.
         if (marked) foreach (var quad in quads)

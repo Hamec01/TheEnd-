@@ -488,6 +488,7 @@ public sealed partial class GameWorld
 
             var actor = ResolveNpcActor(state);
             if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null) continue;
+            if (actor.JobId is not null || actor.GoesHome && IsCarpenter(actor)) continue; // Away at work, or on their own way back.
             var dist = Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ);
             if (dist > 0.35)
             {
@@ -1545,6 +1546,7 @@ public sealed partial class GameWorld
     {
         if (activeDialogue is null || string.IsNullOrEmpty(choiceId)) return;
         if (!string.IsNullOrEmpty(dialogueId) && activeDialogue.DialogueId != dialogueId) return;
+        if (activeDialogue.DialogueId == LawTalk) { AnswerLaw(choiceId); return; }
         if (!dialogues.TryGetValue(activeDialogue.DialogueId, out var dlg)) { activeDialogue = null; return; }
         var node = dlg.Nodes.FirstOrDefault(n => n.Id == activeDialogue.NodeId);
         if (choiceId == NextLine && node is { Choices.Count: 0 })

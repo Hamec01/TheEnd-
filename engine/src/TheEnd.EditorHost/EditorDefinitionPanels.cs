@@ -327,7 +327,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         var socialBox = new GroupBox { Header = "Жизнь NPC, расписание, диалоги и смертность (P3)" };
         var sb = new StackPanel(); socialBox.Content = sb; f.Children.Add(socialBox);
         var socialRole = Choice(sb, "Социальная роль / профессия",
-            [("citizen", "Житель"), ("merchant", "Торговец"), ("blacksmith", "Кузнец"), ("healer", "Лекарь"), ("guard", "Стражник"),
+            [("citizen", "Житель"), ("merchant", "Торговец"), ("blacksmith", "Кузнец"), ("carpenter", "Плотник (чинит сломанное)"), ("healer", "Лекарь"), ("guard", "Стражник"),
              ("farmer", "Фермер"), ("baker", "Пекарь"), ("herbalist", "Травник"), ("miner", "Шахтёр"), ("innkeeper", "Трактирщик"),
              ("elder", "Староста"), ("bandit", "Бандит"), ("wildlife", "Зверь")],
             c.SocialRole, "— по боевой роли —");

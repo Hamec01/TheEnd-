@@ -12,7 +12,7 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     /// <summary>Both hands of a figure that does not use them now. What is swung or raised in front has its own hands (DrawWielded).</summary>
-    private void DrawRestingHands(PlayAttachment attachment, ChibiRig loaded, RigClip clip, int frame, RigModule? main, RigModule? off, RigModule? wielded, AttackDefinition? blow, ActorState actor, XPoint feet, XColor tint, Hands hands, float lean)
+    private void DrawRestingHands(PlayAttachment attachment, ChibiRig loaded, RigClip clip, int frame, RigModule? main, RigModule? off, RigModule? wielded, AttackDefinition? blow, ActorState actor, XPoint feet, XColor tint, Hands hands, float lean, float? stroke = null)
     {
         var mainBusy = wielded is not null && wielded == main;
         if (mainBusy && (main!.TwoHanded || bows.ContainsKey(main.Id))) return; // Both are on it.
@@ -23,14 +23,14 @@ public sealed partial class NativeViewport
         {
             wieldedLater.Add(() => DrawPunch(blow, actor, feet, tint, hands)); return; // Over whom it lands on, as a blade is.
         }
-        DrawResting(attachment, loaded, clip, frame, main, true, feet, tint, hands, lean);
+        DrawResting(attachment, loaded, clip, frame, main, true, feet, tint, hands, lean, stroke);
     }
 
-    private void DrawResting(PlayAttachment attachment, ChibiRig loaded, RigClip clip, int frame, RigModule? held, bool main, XPoint feet, XColor tint, Hands hands, float lean)
+    private void DrawResting(PlayAttachment attachment, ChibiRig loaded, RigClip clip, int frame, RigModule? held, bool main, XPoint feet, XColor tint, Hands hands, float lean, float? stroke = null)
     {
         const float unit = (float)(1 / WorldLaw.ComposerUnitsPerMetre);
         var bow = held is not null && bows.TryGetValue(held.Id, out var strung) ? strung : null;
-        var place = RigHands.At(clip, frame, main, held is not null, bow is not null); var side = hands.Left ? -1 : 1;
+        var place = RigHands.At(clip, frame, main, held is not null, bow is not null); if (stroke is { } share) place = Hammering(place, share); var side = hands.Left ? -1 : 1;
         XPoint On(double x, double y) => feet + Turn(new XPoint((float)x * side, (float)y) * unit, lean);
         var at = On(place.X, place.Y); hands = hands with { Chest = On(place.ShoulderX, place.ShoulderY) };
         if (held is not null && RigTexture(attachment, loaded.AtlasFile(held.Atlas)) is { } texture)
@@ -41,6 +41,33 @@ public sealed partial class NativeViewport
                 new XPoint((float)held.Size[0] / rect.Width, (float)held.Size[1] / rect.Height) * unit * (float)place.Scale, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
         DrawHand(hands, held is null ? Relaxed : Grip, at, tint, second: !main, size: (float)place.Scale);
+    }
+
+    /// <summary>When in a stroke the hammer lands.</summary>
+    private const float Lands = .62f;
+    /// <summary>Where one is in the stroke of the hammer, 0..1; two carpenters do not strike together.</summary>
+    private float StrokeOf(string who) => (float)((feelNow / GameWorld.HammerStroke + (SeedOf(who) & 255) / 256.0) % 1);
+    /// <summary>The hammer goes up slowly, comes down at once and rests a moment.</summary>
+    private static RigHands.Place Hammering(RigHands.Place place, float share)
+    {
+        var up = share < .45f ? MathF.Sin(share / .45f * MathF.PI / 2) : share < Lands ? 1 - MathF.Pow((share - .45f) / (Lands - .45f), 2) : 0;
+        return place with { X = place.X + 14 - 20 * up, Y = place.Y + 8 - 52 * up, Lean = 1.75 - 2.15 * up };
+    }
+    private readonly Dictionary<string, long> struckAt = new(StringComparer.Ordinal);
+    /// <summary>The knock and the chips when a hammer lands.</summary>
+    private void HearHammers(GameWorldState world)
+    {
+        foreach (var actor in world.Actors)
+        {
+            if (actor.Mends is not { } id || actor.Moving) { struckAt.Remove(actor.Id); continue; }
+            var count = (long)Math.Floor(feelNow / GameWorld.HammerStroke + (SeedOf(actor.Id) & 255) / 256.0 + 1 - Lands);
+            if (struckAt.TryGetValue(actor.Id, out var before) && before != count)
+            {
+                chippedAt[id] = feelNow; var far = Math.Sqrt(Math.Pow(world.Actors[0].X - actor.X, 2) + Math.Pow(world.Actors[0].Z - actor.Z, 2));
+                if (far < 22) PlaySound("hammer", .75 * (1 - far / 24), pitch: (count % 3 - 1) * .06);
+            }
+            struckAt[actor.Id] = count;
+        }
     }
 
     /// <summary>A blow of the bare fist: drawn back while it is prepared, out along the blow while it lands.</summary>

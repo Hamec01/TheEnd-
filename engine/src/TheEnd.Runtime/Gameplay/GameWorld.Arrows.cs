@@ -87,7 +87,7 @@ public sealed partial class GameWorld
             if (met is not null) { Strikes(arrow, owner, met); effects.Remove(arrow); return; }
             if (MountainAt(arrow.X, arrow.Z) || ObstaclesNear(arrow.X, arrow.Z, 0).Any(o => Inside(o, arrow.X, arrow.Z, 0)))
             {
-                foreach (var body in BodiesNear(arrow.X, arrow.Z, 0).ToList()) if (Inside(body.Shape, arrow.X, arrow.Z, 0)) Shove(body, arrow.DirX, arrow.DirZ, arrow.Push);
+                foreach (var body in BodiesNear(arrow.X, arrow.Z, 0).ToList()) if (Inside(body.Shape, arrow.X, arrow.Z, 0)) { Shove(body, arrow.DirX, arrow.DirZ, arrow.Push); if (owner.Id == PlayerId) HarmThing(body, arrow.Damage * .4); }
                 Stick(arrow); return;
             }
         }
