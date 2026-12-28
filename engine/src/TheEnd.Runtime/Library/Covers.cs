@@ -214,7 +214,8 @@ public sealed class CoverField
             if (Clearing(kind, p.X, p.Z, p.Height, ProjectPresentation.ResolveComponents(p, prefab).Physics, p.Rotation, p.FlipX == true) is { } free) found.Add(free);
         }
         // No tree grows in a wall.
-        foreach (var wall in project.Walls) foreach (var part in Walls.Spans(wall, 2)) found.Add(new(part.X, part.Z, 1.6));
+        foreach (var wall in project.Walls) foreach (var part in Walls.Spans(wall, 2)) found.Add(new(part.X, part.Z, 1.45 + Walls.ThickOf(wall) / 2));
+        foreach (var plan in project.Walls.Select(Walls.PlanOf)) { foreach (var t in plan.Towers) found.Add(new(t.X, t.Z, 4)); foreach (var g in plan.Gates) found.Add(new(g.X, g.Z, 4)); foreach (var s in plan.Stairs) for (var along = -1.0; along < 7; along += 2) { var (x, z) = s.At(along, 1); found.Add(new(x, z, 2.2)); } }
         if (!start) found.Add(new(project.Spaces[0].Width / 2, project.Spaces[0].Depth / 2, 3));
         return found;
     }

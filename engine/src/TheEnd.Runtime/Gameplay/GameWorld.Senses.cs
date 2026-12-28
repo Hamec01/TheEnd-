@@ -42,7 +42,7 @@ public sealed partial class GameWorld
         var sight = sleeps ? 0 : has.Sight * keen * (Sneaking ? .7 : 1) * (one.Mood == Eats ? .6 : 1) * (Night ? beast ? .9 : .6 : 1);
         var (dx, dz) = Direction(one.X, one.Z, hero.X, hero.Z);
         var ahead = one.FacingX * dx + one.FacingZ * dz >= Math.Cos(has.Arc * Math.PI / 360) * Math.Max(1e-9, Math.Sqrt(one.FacingX * one.FacingX + one.FacingZ * one.FacingZ));
-        var open = far <= Math.Max(sight, has.Hearing * RunNoise) && ClearLine(one.X, one.Z, hero.X, hero.Z);
+        var open = far <= Math.Max(sight, has.Hearing * RunNoise) && ClearLine(one, hero);
         if (open && ahead && far <= sight) { gain = 1 / (.06 + .45 * far / sight); most = 1; }
         // What is close behind a back is felt.
         else if (far < 1 && !sleeps) { gain = 1.5; most = 1; }

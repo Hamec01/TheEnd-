@@ -459,6 +459,9 @@ public sealed class InspectorPanel : ContentControl
         it.Children.Add(Ui.Label("Определение (кто это в игре)")); it.Children.Add(link);
         var prompt = new TextBox { Text = resolved.Interaction?.Prompt ?? "" };
         it.Children.Add(Ui.Label("Подсказка при взаимодействии")); it.Children.Add(prompt);
+        // Set where the top of the wall is drawn, they stand on it.
+        var above = new CheckBox { Content = "Стоит на стене", IsChecked = p.Overrides?.OnWall == true, Foreground = Ui.Text, Margin = new Thickness(0, 4, 0, 2) };
+        if (p.Kind == "npc") { it.Children.Add(above); it.Children.Add(Ui.Label("Поставьте человека туда, где нарисован верх стены или башни.", true, 11)); }
 
         stack.Children.Add(Ui.Row(
             Ui.Button("Применить", () =>
@@ -468,7 +471,7 @@ public sealed class InspectorPanel : ContentControl
                 else if (keepAspect.IsChecked == true && Math.Abs(height - p.Height) > 1e-6 && Math.Abs(width - p.Width) < 1e-6) width = p.Width * height / p.Height;
                 var definitionId = definitions[Math.Max(0, link.SelectedIndex)].Id;
                 var overrides = p.Overrides ?? new PlacementOverrides();
-                overrides = overrides with { Links = definitionId.Length > 0 ? new LinkComponent { DefinitionId = definitionId } : null,
+                overrides = overrides with { OnWall = above.IsChecked == true ? true : null, Links = definitionId.Length > 0 ? new LinkComponent { DefinitionId = definitionId } : null,
                     Interaction = prompt.Text.Trim().Length > 0 || definitionId.Length > 0 && (string?)kind.SelectedItem == "npc"
                         ? new InteractionComponent { Enabled = true, Action = (string?)kind.SelectedItem == "npc" ? "talk" : "inspect", Prompt = prompt.Text.Trim(), Radius = 2 } : null };
                 var next = p with { Name = name.Text.Trim().Length > 0 ? name.Text.Trim() : null, Kind = (string?)kind.SelectedItem ?? "object", X = Ui.Read(x.Box, p.X), Z = Ui.Read(z.Box, p.Z),
@@ -1274,7 +1277,7 @@ public sealed class PlayPanel : ContentControl
             hud.Children.Add(Ui.Button("Закрыть лавку", () => Send("closeShop")));
         }
         hud.Children.Add(Ui.Title("Снаряжение и сумка"));
-        foreach (var (slot, worn) in new[] { ("mainHand", world.EquippedWeaponId), ("offHand", world.EquippedOffHandId), ("body", world.EquippedArmorId), ("head", world.EquippedHeadId) })
+        foreach (var (slot, worn) in new[] { ("mainHand", world.EquippedWeaponId), ("offHand", world.EquippedOffHandId), ("body", world.EquippedArmorId), ("head", world.EquippedHeadId), ("hands", world.EquippedHandsId) })
         {
             var row = new WrapPanel(); var def = worn is null ? null : package.Items.FirstOrDefault(i => i.Id == worn);
             if (def is not null) { var shown = viewport.ItemPictures.Of(def, 34); shown.Margin = new Thickness(0, 1, 6, 1); row.Children.Add(shown); }

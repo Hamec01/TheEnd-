@@ -110,7 +110,7 @@ public sealed partial class GameWorld
     }
 
     /// <summary>Near enough to leap at the enemy, with nothing between them.</summary>
-    private bool CanPounce(Actor beast, Actor target) => Distance(beast, target) <= Reach(beast) + ActorRadius + PounceDistance * .85 && ClearLine(beast.X, beast.Z, target.X, target.Z);
+    private bool CanPounce(Actor beast, Actor target) => Distance(beast, target) <= Reach(beast) + ActorRadius + PounceDistance * .85 && SameFloor(beast, target) && ClearLine(beast, target);
 
     /// <summary>In the air: carried where it leapt, until it meets a body or a wall. It does not turn after one who has stepped aside.</summary>
     private void Pounce(Actor beast, double activeSeconds, double dt)

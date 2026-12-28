@@ -72,6 +72,19 @@ static class ShopChecks
         var saved = GameWorld.Restore(project, world.State(), world.Tick);
         check(saved.EquippedWeaponId == "sword" && saved.EquippedOffHandId == "shield" && saved.ShopNpcId == "smith-1" && saved.Gold == 40, "slots and the open shop survive a save");
 
+        // Gloves have a place of their own, change the hands and win over what the armour gives.
+        ItemDefinition Gloves(string id, string look, double armor) => new() { Id = id, Name = id, Kind = "armor", Composition = Made.OfIron, Price = 1, Slot = "hands", HandsLook = look, Armor = armor };
+        var gloved = project with { Items = [.. project.Items.Select(i => i.Id == "mail" ? i with { HandsLook = "steel" } : i), Gloves("g_leather", "leather", 1), Gloves("g_steel", "steel", 3)] };
+        var hero = GameWorld.Restore(gloved, world.State() with { Bag = [.. world.Bag, "g_leather", "g_steel", "mail"], BagStacks = [] }, world.Tick);
+        void Put(string type, string item) => hero.Input(new() { Type = type, ItemId = item });
+        string? Look() => TheEnd.Runtime.Library.RigWear.Glove(gloved, hero.EquippedArmorId, hero.EquippedHandsId);
+        var bare = Look(); Put("equip", "g_leather"); var leather = Look(); Put("equip", "mail"); var over = Look();
+        check(bare is null && leather == "leather" && over == "leather" && hero.EquippedHandsId == "g_leather" && hero.EquippedWeaponId == "sword" && hero.EquippedOffHandId == "shield", "gloves: worn beside sword and shield, they change the hands and win over the armour's own");
+        Put("equip", "g_steel"); var parts = hero.State().WornStacks.Single(s => s.ItemId == "g_steel").Parts.Count; var again = GameWorld.Restore(gloved, hero.State(), hero.Tick);
+        check(Look() == "steel" && hero.Bag.Contains("g_leather") && parts > 0 && again.EquippedHandsId == "g_steel" && again.State().WornStacks.Single(s => s.ItemId == "g_steel").Parts.Count == parts, "gloves: another pair takes the place of the first, and a save keeps them with what they are made of");
+        Put("unequip", "g_steel");
+        check(hero.EquippedHandsId is null && Look() == "steel" && hero.Bag.Contains("g_steel"), "gloves: without them the armour's own hands are seen again");
+
         Input("moveTo", x: 25, z: 10); Steps(90);
         check(world.ShopNpcId is null, "shop: walking away from the trader closes it");
         Input("buyItem", "helm"); check(world.Gold == 40, "shop: a closed shop sells nothing");

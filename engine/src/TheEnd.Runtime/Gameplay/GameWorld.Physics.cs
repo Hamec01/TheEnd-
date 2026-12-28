@@ -145,8 +145,8 @@ public sealed partial class GameWorld
         for (var k = 0; k < parts; k++)
         {
             double x = actor.X + actor.PushX * dt / parts, z = actor.Z + actor.PushZ * dt / parts;
-            if (!CanStand(actor, x, z)) { actor.PushX = actor.PushZ = 0; return; }
-            actor.X = x; actor.Z = z;
+            if (!Stands(actor, x, z, actor.Up, out var up)) { actor.PushX = actor.PushZ = 0; return; }
+            actor.X = x; actor.Z = z; actor.Up = up;
         }
         var left = v - MatterLaw.Hold(1, MatterLaw.Grip, WetAt(actor.X, actor.Z)) * dt;
         if (left <= Still) actor.PushX = actor.PushZ = 0; else { actor.PushX *= left / v; actor.PushZ *= left / v; }

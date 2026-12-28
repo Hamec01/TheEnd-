@@ -76,7 +76,7 @@ public sealed class PlayerWindows
         popup.IsOpen = true;
     }
 
-    private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId)];
+    private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId), (EquipmentSlots.Hands, now.EquippedHandsId)];
     private void Do(string type, string itemId, int? at = null, long? quantity = null) { send(new() { Type = type, ItemId = itemId, StackIndex = at, Quantity = quantity }); map.FocusMap(); }
 
     private static CharacterDefinition HeroOf(GameWorldState now, ProjectDocument of) => of.Characters.FirstOrDefault(c => c.Id == now.Actors[0].CharacterId) ?? GameWorld.DefaultHero;
@@ -117,7 +117,7 @@ public sealed class PlayerWindows
         }
         var (left, right) = Columns(5, 4);
         left.Children.Add(Note("Надето"));
-        var worn = new UniformGrid { Columns = 4 };
+        var worn = new UniformGrid { Columns = 5 };
         foreach (var (slot, id) in Worn(now)) worn.Children.Add(Cell(Item(id), id is null ? EquipmentSlots.Name(slot) : Item(id)?.Name ?? id, id, true, 1, false));
         left.Children.Add(worn); left.Children.Add(Load(now, of));
         left.Children.Add(Note(now.Bag.Count == 0 ? "Сумка пуста" : "В сумке: щелчок — посмотреть и сравнить, двойной — надеть или использовать"));

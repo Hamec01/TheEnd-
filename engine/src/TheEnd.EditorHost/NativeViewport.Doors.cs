@@ -125,7 +125,7 @@ public sealed partial class NativeViewport
         if (!p.Behind(now)) { if (!passageSlam) { passageSlam = true; PlaySound("slam", .75); } return world; }
         passageSlam = false;
         // The hero of the old picture goes on into the doorway.
-        var walker = p.Before.Actors[0]; var goal = p.In ? p.Door?.Foot : p.From is { } room ? Rooms.Exit(room) : null;
+        var walker = p.Before.Actors[0]; var goal = p.In ? p.Door is { } into ? (into.Foot.X, into.Foot.Z - into.Up) : ((double X, double Z)?)null : p.From is { } room ? Rooms.Exit(room) : null;
         if (goal is not { } g) return p.Before;
         var part = Ease((now - p.Start) / Passage.Leaving) * .85;
         return p.Before with { Actors = [walker with { X = walker.X + (g.X - walker.X) * part, Z = walker.Z + (g.Z - walker.Z) * part, Moving = true, Action = "idle", Order = "none", FacingX = 0, FacingZ = p.In ? -1 : 1 }, .. p.Before.Actors.Skip(1)] };
@@ -185,7 +185,7 @@ public sealed partial class NativeViewport
     private (string Text, double At)? doorReply;
     private WorldDoor? DoorAt(ProjectDocument project, XPoint at)
     {
-        WorldDoor? found = null; foreach (var door in PlayDoors(project).Values) if (door.Hit(at.X, at.Y) && (found is null || door.Bottom > found.Bottom)) found = door; return found;
+        WorldDoor? found = null; foreach (var door in PlayDoors(project).Values) if (door.Hit(at.X, at.Y) && (door.PlacementId.StartsWith(WallTops.TowerHatch, StringComparison.Ordinal) ? playWorld?.Actors[0].Up is > 3 : !door.PlacementId.StartsWith(WallTops.TowerDoor, StringComparison.Ordinal) || playWorld?.Actors[0].Up is null) && (found is null || door.Bottom > found.Bottom)) found = door; return found;
     }
     private static bool ExitAt(RoomDefinition? room, XPoint at) => room is not null && Rooms.Exit(room) is var (x, z) && Math.Abs(at.X - x) <= Rooms.ExitHalf + .2 && at.Y >= z - .75 && at.Y <= z + 1.2;
     /// <summary>The choices at a locked door, in pixels of the window.</summary>

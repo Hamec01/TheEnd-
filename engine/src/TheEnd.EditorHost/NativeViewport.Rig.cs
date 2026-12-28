@@ -22,6 +22,8 @@ public sealed partial class NativeViewport
     public ItemPictures ItemPictures => itemPictures ??= new(item =>
     {
         if (play is not { } attachment) return null;
+        // Gloves are a pair of the very hands they give.
+        if (item.IconAssetId is null && item.HandsLook is { } look && TheEnd.Runtime.Gameplay.EquipmentSlots.Of(item) == TheEnd.Runtime.Gameplay.EquipmentSlots.Hands && Path.Combine(AppContext.BaseDirectory, "asset-packs", "inventory-v1", $"gloves_{look}.png") is var pair && File.Exists(pair)) return (pair, new ItemPicture(null, null, null));
         if (ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture)
             // A material: its picture from the library, packed with the game. Until it is drawn there is a sign instead.
             return attachment.Package.Visuals.FirstOrDefault(v => v.EntryId == item.PictureId) is { } drawn && attachment.Sessions.VisualFile(drawn.Image) is { } packed ? (packed, new ItemPicture(null, null, [(int)drawn.X, (int)drawn.Y, (int)drawn.Width, (int)drawn.Height])) : null;
@@ -147,7 +149,7 @@ public sealed partial class NativeViewport
         // A weapon held away from the camera is behind the body: drawn first, the figure covers it. One held towards the camera is drawn after
         // every figure, so a blade crossing an enemy is seen over it.
         var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && (blow.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot ? (actor.AttackFacingZ ?? actor.FacingZ) < -.6 : WieldedHandZ(actor, blow) < actor.Z));
-        var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId) : null;
+        var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId, playWorld.EquippedHandsId) : null;
         var hands = HandsOf(look.Skin, glove, position, left); var carries = actor.Id == playWorld?.PlayerId && playWorld.Carrying is not null; if (carries) raisedHands = (hands, tint);
         if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, recoil, hands);
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.

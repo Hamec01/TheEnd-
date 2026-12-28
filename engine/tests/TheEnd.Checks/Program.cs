@@ -9,6 +9,7 @@ if (args is ["--things"]) { ThingsChecks.Run((ok, name) => Console.WriteLine((ok
 if (args is ["--village"]) { LivingVillageChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--beasts"]) { BeastChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--doors"]) { DoorChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), (_, _) => { }); return; }
+if (args is ["--castle"]) { CastleChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--walls", ..]) { WallChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), args.ElementAtOrDefault(1)); return; }
 if (args is ["--blows"]) { SkillBlowChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--paths"]) { PathChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
@@ -78,7 +79,7 @@ Action[] suites =
     () => EquipmentChecks.Run(Check),
     () => VillageChecks.Run(Check, Reject),
     () => InventoryChecks.Run(Check, Reject),
-    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check), () => InventoryWorldChecks.Run(Check), () => PathChecks.Run(Check), () => WallChecks.Run(Check),
+    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check), () => InventoryWorldChecks.Run(Check), () => PathChecks.Run(Check), () => WallChecks.Run(Check), () => CastleChecks.Run(Check),
     () => MeleeChecks.Run(Check), () => ArrowChecks.Run(Check), () => TacticsChecks.Run(Check),
     () => DoorChecks.Run(Check, Reject),
     () => OrderChecks.Run(Check),

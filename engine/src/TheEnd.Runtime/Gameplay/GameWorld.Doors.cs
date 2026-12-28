@@ -34,11 +34,12 @@ public sealed partial class GameWorld
     /// <summary>Where one stands before a door: the nearest free place below the threshold (a house reaches down past its door, over the steps).</summary>
     private (double X, double Z) StepOf(WorldDoor door)
     {
+        if (door.Up > 0) return door.Foot; if (door.Step is { } step && CanStand(step.X, step.Z)) return step;
         if (doorSteps.TryGetValue(door.PlacementId, out var known)) return known;
         var (x, z) = door.Foot; var found = (x, z);
         for (var down = .1; down <= 8; down += .25)
             foreach (var aside in (ReadOnlySpan<double>)[0, .5, -.5, 1, -1, 1.5, -1.5])
-                if (CanStand(Player, x + aside, z + down)) { found = (x + aside, z + down); goto done; }
+                if (CanStand(x + aside, z + down)) { found = (x + aside, z + down); goto done; }
         done:
         return doorSteps[door.PlacementId] = found;
     }
@@ -59,7 +60,7 @@ public sealed partial class GameWorld
         }
         else if (player.OrderTargetId is { } id && DoorsById.TryGetValue(id, out door)) (x, z) = StepOf(door);
         else { player.Order = "none"; return; }
-        var far = Distance(player.X, player.Z, x, z);
+        var far = Distance(player.X, player.Z, x, z); if (door is not null && Math.Abs(player.Up - door.Up) > SameFloorWithin) far = double.MaxValue;
         if (far > AtDoor)
         {
             if (player.Action != "idle") return;
@@ -75,6 +76,7 @@ public sealed partial class GameWorld
     }
     private void Open(Actor player, WorldDoor door)
     {
+        if (player.ArenaRunId is null && TowerWay(player, door)) return;
         if (!door.Open || project.Rooms.Find(r => r.Id == door.RoomId) is not { } room) { Event("locked", "Заперто.", door.Foot.X, door.Foot.Z); return; }
         if (player.ArenaRunId is not null) { Event("error", "Сначала закончите бой на арене."); return; }
         var (x, z) = Rooms.Exit(room); enteredDoorId = door.PlacementId; MoveHero(player, x, z - .9, 0, -1);
@@ -82,7 +84,7 @@ public sealed partial class GameWorld
     }
     private void Leave(Actor player, RoomDefinition room)
     {
-        var door = enteredDoorId is { } id && DoorsById.TryGetValue(id, out var through) && through.RoomId == room.Id ? through : DoorsById.Values.FirstOrDefault(d => d.RoomId == room.Id);
+        var door = TowerExit(room) ?? (enteredDoorId is { } id && DoorsById.TryGetValue(id, out var through) && through.RoomId == room.Id ? through : DoorsById.Values.FirstOrDefault(d => d.RoomId == room.Id));
         if (door is null) MoveHero(player, spawnX, spawnZ, 0, 1);
         else { var (x, z) = StepOf(door); MoveHero(player, x, z, 0, 1); }
         // Out of an inner room into an outer one: that one has a door of its own to leave by.
@@ -90,8 +92,9 @@ public sealed partial class GameWorld
         Event("door", "", player.X, player.Z);
     }
     /// <summary>Puts the hero into another place, free of what is standing there.</summary>
-    private void MoveHero(Actor player, double x, double z, double facingX, double facingZ)
+    private void MoveHero(Actor player, double x, double z, double facingX, double facingZ, double up = 0)
     {
+        player.Up = up;
         player.X = x; player.Z = z; // the edges of the new place are asked from inside it
         for (var radius = 0.0; radius <= 6; radius += .25)
         {

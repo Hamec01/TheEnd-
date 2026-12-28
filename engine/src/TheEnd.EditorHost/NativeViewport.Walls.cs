@@ -22,6 +22,8 @@ public sealed partial class NativeViewport
     private Texture2D? stakeSheet; private bool stakesMissing; private int stakeWidth, stakeHeight, stakeFoot; private float stakeScale;
     /// <summary>A stroke is done: the walls to keep and those that are gone.</summary>
     public event Action<WallEdit>? WallsEdited;
+    /// <summary>A click put nothing: no wall there, or no room for the thing.</summary>
+    public event Action<string>? WallRefused;
     /// <summary>Esc with nothing under way.</summary>
     public event Action? WallLeft;
     public bool WallMode { get => wallMode; set { wallMode = value; DropWallStroke(); } }
@@ -30,6 +32,11 @@ public sealed partial class NativeViewport
     public bool WallEven { get; set; } = true;
     public double WallEraser { get; set; } = 1.2;
     public void SetWalls(IReadOnlyList<WallLine> list) { walls = list; DropWallStroke(); }
+    /// <summary>The people the author has set on a wall: they are drawn before it, at the place they are put.</summary>
+    public void SetOnWall(HashSet<string> ids) { onWall = ids; renderDirty = true; }
+    private HashSet<string> onWall = [];
+    /// <summary>What a click does instead of leading a wall: tower, gate or stairs; empty for the brush.</summary>
+    public string WallTool { get; set; } = "";
     public void SelectWall(string? id) { selectedWallId = id; renderDirty = true; }
     private void DropWallStroke() { wallStroke = null; wallCorner = null; wallErased = null; wallEdit = null; wallsShown = null; wallErasing = false; renderDirty = true; }
     private void WallEscape() { if (wallStroke is null) { WallLeft?.Invoke(); return; } ReleaseCapture(); DropWallStroke(); }
@@ -42,12 +49,15 @@ public sealed partial class NativeViewport
         var back = Microsoft.Xna.Framework.Matrix.Invert(camera); var a = XPoint.Transform(XPoint.Zero, back); var b = XPoint.Transform(new(width, height), back);
         if (Math.Abs(camera.M11) >= StakesFrom) return Walls.Pieces(ShownWalls, a.X - 1, a.Y - 1, b.X + 1, b.Y + 3);
         var px = 1 / Math.Abs(camera.M11);
-        foreach (var wall in ShownWalls) foreach (var (from, to) in Walls.Sides(wall)) DrawLine(At(from), At(to), Math.Max(px * 2, .4f), new XColor(104, 68, 40));
+        foreach (var wall in ShownWalls) foreach (var (from, to) in Walls.Sides(wall)) DrawLine(At(from), At(to), (float)Math.Max(px * 2, Walls.KindOf(wall.Kind).Stone ? Walls.ThickOf(wall) : .4), Walls.KindOf(wall.Kind).Stone ? new XColor(138, 130, 116) : new XColor(104, 68, 40));
+        foreach (var wall in ShownWalls) { var stone = Walls.KindOf(wall.Kind).Stone; foreach (var t in wall.Towers) DrawDot(new((float)t.X, (float)t.Z), (float)Math.Max(px * 3, stone ? 2.5 : 1), stone ? new XColor(158, 150, 134) : new XColor(104, 68, 40)); }
         return [];
     }
     private static XPoint At(WorldPoint p) => new((float)p.X, (float)p.Z);
     private void DrawStake(WallPiece piece)
     {
+        if (piece.Part is { } part) { DrawWallPart(part, piece.Z); return; }
+        StoneDone();
         if (StakeSheet() is not { } sheet) { batch!.Draw(whitePixel!, new XPoint((float)piece.X, (float)piece.Z), null, new XColor(104, 68, 40), 0, new XPoint(.5f, 1), new XPoint(.2f, 1.75f), SpriteEffects.None, 0); return; }
         batch!.Draw(sheet, new XPoint((float)piece.X, (float)piece.Z), new XRectangle(piece.Look * stakeWidth, 0, stakeWidth, stakeHeight), XColor.White, 0, new XPoint(stakeWidth / 2f, stakeFoot), stakeScale, SpriteEffects.None, 0);
     }
@@ -63,7 +73,7 @@ public sealed partial class NativeViewport
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException or JsonException or KeyNotFoundException) { stakesMissing = true; return null; }
     }
-    private void ClearWalls() { stakeSheet?.Dispose(); stakeSheet = null; stakesMissing = false; }
+    private void ClearWalls() { stakeSheet?.Dispose(); stakeSheet = null; stakesMissing = false; ClearCastle(); }
 
     /// <summary>The line under the wall, its corners and the brush: only while walls are being made.</summary>
     private void DrawWallMarks(float px)
@@ -88,6 +98,10 @@ public sealed partial class NativeViewport
         switch (msg)
         {
             case WM_LBUTTONDOWN or WM_RBUTTONDOWN when wallStroke is null:
+                if (WallTool.Length > 0 && msg == WM_LBUTTONDOWN)
+                {
+                    SetFocus(hwnd); if (Walls.Click(walls, at, WallTool, 1.5) is { Empty: false } put) WallsEdited?.Invoke(put); else WallRefused?.Invoke(WallTool); return true;
+                }
                 SetFocus(hwnd); SetCapture(hwnd); wallStroke = [at]; wallErasing = WallErase || msg == WM_RBUTTONDOWN;
                 // The end of a wall is where the next one goes on from; with Alt, and at every other corner, the dot is dragged.
                 wallCorner = wallErasing ? null : Walls.Corner(walls, at, px * 9);

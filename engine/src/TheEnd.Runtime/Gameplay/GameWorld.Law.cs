@@ -26,14 +26,14 @@ public sealed partial class GameWorld
         var hero = Player; var far = Distance(guard, hero); if (!guard.Alive || far > (Night ? GuardSeesAtNight : GuardSees) || (guard.X < 0) != (hero.X < 0)) return false;
         var (dx, dz) = Direction(guard.X, guard.Z, hero.X, hero.Z); if (far > 1.5 && guard.FacingX * dx + guard.FacingZ * dz < Math.Cos(GuardArcOfSight * Math.PI / 360)) return false;
         // Barrels and benches hide nobody, houses and trunks do.
-        for (double at = .25; at < far; at += .25) { double x = guard.X + dx * at, z = guard.Z + dz * at; if (MountainAt(x, z) || ObstaclesNear(x, z, 0).Any(o => !o.Low && !bodies.ContainsKey(o.PlacementId) && Inside(o, x, z, 0))) return false; }
+        for (double at = .25; at < far; at += .25) { double x = guard.X + dx * at, z = guard.Z + dz * at; if (MountainAt(x, z) || ObstaclesNear(x, z, 0).Any(o => (guard.Up <= 0 && hero.Up <= 0 || Stops(o, x, z, guard.Up + (hero.Up - guard.Up) * at / far + 1.6)) && !o.Low && !bodies.ContainsKey(o.PlacementId) && Inside(o, x, z, 0))) return false; }
         return true;
     }
     private void Heard(double x, double z)
     {
         foreach (var guard in actors) if (guard.Alive && guard.Action == "idle" && guard.Team != "hostile" && IsGuard(guard) && Distance(guard.X, guard.Z, x, z) <= CrashHeard) Face(guard, x, z);
     }
-    private void Shout(Actor who, string text) { log.Add(new() { Tick = Tick, Kind = "shout", Text = text, X = who.X, Z = who.Z, SourceId = who.Id }); TrimLog(); }
+    private void Shout(Actor who, string text) { log.Add(new() { Tick = Tick, Kind = "shout", Text = text, X = who.X, Z = who.Z - who.Up, SourceId = who.Id }); TrimLog(); }
 
     /// <summary>The hero has done harm to somebody's goods, or to somebody.</summary>
     private void Offend(long fine, bool grave = false)

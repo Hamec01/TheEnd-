@@ -132,21 +132,21 @@ public static class HeroRules
     }
 
     // ---------- The whole hero, and one thing against another ----------
-    public sealed record Worn(ItemDefinition? MainHand, ItemDefinition? OffHand, ItemDefinition? Body, ItemDefinition? Head)
+    public sealed record Worn(ItemDefinition? MainHand, ItemDefinition? OffHand, ItemDefinition? Body, ItemDefinition? Head, ItemDefinition? Hands = null)
     {
-        public IEnumerable<ItemDefinition> Things => new[] { MainHand, OffHand, Body, Head }.OfType<ItemDefinition>();
-        public ItemDefinition? In(string slot) => slot switch { EquipmentSlots.MainHand => MainHand, EquipmentSlots.OffHand => OffHand, EquipmentSlots.Body => Body, EquipmentSlots.Head => Head, _ => null };
+        public IEnumerable<ItemDefinition> Things => new[] { MainHand, OffHand, Body, Head, Hands }.OfType<ItemDefinition>();
+        public ItemDefinition? In(string slot) => slot switch { EquipmentSlots.MainHand => MainHand, EquipmentSlots.OffHand => OffHand, EquipmentSlots.Body => Body, EquipmentSlots.Head => Head, EquipmentSlots.Hands => Hands, _ => null };
         /// <summary>What would be worn after putting the thing on: a two-handed weapon empties the left hand, something in the left takes it away.</summary>
         public Worn Wearing(ItemDefinition item) => EquipmentSlots.Of(item) switch
         {
             EquipmentSlots.MainHand => this with { MainHand = item, OffHand = item.TwoHanded == true ? null : OffHand },
             EquipmentSlots.OffHand => this with { OffHand = item, MainHand = MainHand?.TwoHanded == true ? null : MainHand },
-            EquipmentSlots.Body => this with { Body = item }, EquipmentSlots.Head => this with { Head = item }, _ => this
+            EquipmentSlots.Body => this with { Body = item }, EquipmentSlots.Head => this with { Head = item }, EquipmentSlots.Hands => this with { Hands = item }, _ => this
         };
         public static Worn Of(GameWorldState world, IReadOnlyList<ItemDefinition> items)
         {
             ItemDefinition? Item(string? id) => id is null ? null : items.FirstOrDefault(i => i.Id == id);
-            return new(Item(world.EquippedWeaponId), Item(world.EquippedOffHandId), Item(world.EquippedArmorId), Item(world.EquippedHeadId));
+            return new(Item(world.EquippedWeaponId), Item(world.EquippedOffHandId), Item(world.EquippedArmorId), Item(world.EquippedHeadId), Item(world.EquippedHandsId));
         }
     }
     /// <summary>Damage, AttackSeconds and Reach are of the weapon's first attack, the one the right button strikes with.</summary>

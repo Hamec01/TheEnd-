@@ -67,9 +67,9 @@ public sealed partial class GameWorld
         var harm = skill.Damage * (caster.Id == PlayerId ? HeroRules.WeaponPower(SpentPoints, null, null, false) : 1);
         foreach (var target in actors.ToList())
         {
-            if (target == caster || !target.Alive || !Hostile(caster, target) || Distance(caster, target) > skill.Range + ActorRadius) continue;
+            if (target == caster || !target.Alive || !Hostile(caster, target) || !SameFloor(caster, target) || Distance(caster, target) > skill.Range + ActorRadius) continue;
             var (tx, tz) = Distance(caster, target) > .01 ? Direction(caster.X, caster.Z, target.X, target.Z) : (dx, dz);
-            if (tx * dx + tz * dz < cosHalf || !ClearLine(caster.X, caster.Z, target.X, target.Z)) continue;
+            if (tx * dx + tz * dz < cosHalf || !ClearLine(caster, target)) continue;
             Damage(caster, target, harm, skill.Name, target.X - tx * ActorRadius, target.Z - tz * ActorRadius, blunt: true); Shove(target, tx, tz, PushOf(skill)); target.Thrown = target.Alive;
             // A blow being raised is knocked aside.
             if (target.Alive && target.Action == "windup") { CancelWindup(target); target.Heavy = false; }

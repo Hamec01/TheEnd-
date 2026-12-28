@@ -7,9 +7,12 @@ namespace TheEnd.Runtime.Library;
 public sealed record WorldDoor(string PlacementId, string Name, DoorShape Shape, double Left, double Top, double Width, double Height, bool Locked, string? RoomId)
 {
     public double Right => Left + Width;
+    /// <summary>A door on top of a wall is this high above its place on the ground; and where one stands before it, when that is not just below it.</summary>
+    public double Up { get; init; }
+    public (double X, double Z)? Step { get; init; }
     public double Bottom => Top + Height;
     /// <summary>The threshold: the middle of the lower edge.</summary>
-    public (double X, double Z) Foot => (Left + Width / 2, Bottom);
+    public (double X, double Z) Foot => (Left + Width / 2, Bottom + Up);
     /// <summary>One may simply walk in.</summary>
     public bool Open => !Locked && RoomId is not null;
     public bool Hit(double x, double z, double around = .25) => x >= Left - around && x <= Right + around && z >= Top - around && z <= Bottom + around;
@@ -71,6 +74,6 @@ public static class Doors
         var prefabs = project.Prefabs.ToDictionary(p => p.Id, StringComparer.Ordinal); var found = new List<WorldDoor>();
         foreach (var p in project.Placements)
             if (Of(project, p, ProjectPresentation.ResolveComponents(p, p.PrefabId is { } id ? prefabs.GetValueOrDefault(id) : null)) is { } door) found.Add(door);
-        return found;
+        found.AddRange(WallTops.DoorsOf(project)); return found;
     }
 }

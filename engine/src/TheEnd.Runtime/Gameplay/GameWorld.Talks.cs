@@ -18,7 +18,7 @@ public sealed partial class GameWorld
     private readonly List<Conversation> conversations = []; private readonly Queue<string> saidLately = []; private readonly Dictionary<string, long> spokeAt = new(StringComparer.Ordinal);
     private long talksRestUntil; private int spoken;
 
-    private void Speak(Actor who, string text) { log.Add(new() { Tick = Tick, Kind = "say", Text = text, X = who.X, Z = who.Z, SourceId = who.Id }); TrimLog(); }
+    private void Speak(Actor who, string text) { log.Add(new() { Tick = Tick, Kind = "say", Text = text, X = who.X, Z = who.Z - who.Up, SourceId = who.Id }); TrimLog(); }
     private bool Talking(string actorId) => conversations.Any(c => c.A == actorId || c.B == actorId);
     private double Dice(int salt) => Chance(Tick, ++spoken, salt) / 100.0 + Chance(Tick, spoken, salt + 1) / 10000.0;
     private void Remember(Speech speech) { saidLately.Enqueue(speech.Id); while (saidLately.Count > 30) saidLately.Dequeue(); }

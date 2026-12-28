@@ -4,9 +4,13 @@ using TheEnd.Contracts.Foundation;
 namespace TheEnd.Runtime.Library;
 
 /// <summary>What a wall is made of. Step is the distance between its stakes, metres.</summary>
-public sealed record WallKind(string Id, string Name, double Height, double Thick, double Step, int Looks);
-/// <summary>One stake: where it stands and which drawing it is.</summary>
-public readonly record struct WallPiece(double X, double Z, int Look);
+public sealed record WallKind(string Id, string Name, double Height, double Thick, double Step, int Looks)
+{
+    /// <summary>Stone, with a way along its top; otherwise a row of stakes.</summary>
+    public bool Stone => Step == 0;
+}
+/// <summary>One stake: where it stands and which drawing it is. Or a part of a stone wall; then Z is only its depth among everything else that stands.</summary>
+public readonly record struct WallPiece(double X, double Z, int Look, WallPart? Part = null);
 /// <summary>A straight length of wall: its middle, its half length and the direction it goes.</summary>
 public readonly record struct WallSpan(double X, double Z, double Half, double Cos, double Sin);
 /// <summary>What a stroke does to the walls: those made or changed, and those that are gone.</summary>
@@ -20,9 +24,9 @@ public sealed record WallEdit(List<WallLine> Put, List<string> Gone)
 /// Walls are lines on the ground. Everything else comes from the line: the stakes drawn, what stops people and arrows, where no tree grows.
 /// The camera never turns, so a side wall needs no pictures of its own: the stakes simply stand one before another.
 /// </summary>
-public static class Walls
+public static partial class Walls
 {
-    public static readonly WallKind[] Kinds = [new("palisade", "Частокол", 1.75, .3, .2, 8)];
+    public static readonly WallKind[] Kinds = [new("palisade", "Частокол", 1.75, .3, .2, 8), new("castle", "Крепость", 5, 3, 0, 0)];
     public static WallKind KindOf(string id) => Array.Find(Kinds, k => k.Id == id) ?? Kinds[0];
     /// <summary>How near an end or a corner of a standing wall a new one joins it, metres.</summary>
     public const double Joins = 1;
@@ -45,38 +49,33 @@ public static class Walls
         var found = new List<WallPiece>();
         foreach (var wall in walls)
         {
-            var shape = shapes.GetValue(wall, Build); if (shape.Right < left || shape.Left > right || shape.Bottom < top || shape.Top > bottom) continue;
-            foreach (var piece in shape.Pieces) if (piece.X >= left && piece.X <= right && piece.Z >= top && piece.Z <= bottom) found.Add(piece);
+            var shape = shapes.GetValue(wall, Build); if (shape.Right < left - 5 || shape.Left > right + 5 || shape.Bottom < top - 5 || shape.Top > bottom + 9) continue;
+            foreach (var piece in shape.Pieces) if (piece.Part is null ? piece.X >= left && piece.X <= right && piece.Z >= top && piece.Z <= bottom : piece.X >= left - 5 && piece.X <= right + 5 && piece.Z >= top - 5 && piece.Z <= bottom + 9) found.Add(piece);
         }
         found.Sort((a, b) => a.Z != b.Z ? a.Z.CompareTo(b.Z) : a.X.CompareTo(b.X)); return found;
     }
     private static Shape Build(WallLine wall)
     {
-        var kind = KindOf(wall.Kind); var made = new List<WallPiece>();
-        foreach (var (a, b) in Sides(wall))
+        var kind = KindOf(wall.Kind); var made = new List<WallPiece>(); var plan = PlanOf(wall);
+        if (!kind.Stone)
         {
-            var count = Math.Max(1, (int)Math.Round(Far(a, b) / kind.Step));
-            for (var i = 0; i < count; i++) Stand(a.X + (b.X - a.X) * i / count, a.Z + (b.Z - a.Z) * i / count);
+            foreach (var (a, b) in Sides(wall))
+            {
+                var count = Math.Max(1, (int)Math.Round(Far(a, b) / kind.Step));
+                for (var i = 0; i < count; i++) Stand(a.X + (b.X - a.X) * i / count, a.Z + (b.Z - a.Z) * i / count);
+            }
+            if (wall.Closed != true) Stand(wall.Points[^1].X, wall.Points[^1].Z);
         }
-        if (wall.Closed != true) Stand(wall.Points[^1].X, wall.Points[^1].Z);
+        made.AddRange(PartsOf(plan));
         return new() { Pieces = [.. made], Left = wall.Points.Min(p => p.X) - 1, Right = wall.Points.Max(p => p.X) + 1, Top = wall.Points.Min(p => p.Z) - 1, Bottom = wall.Points.Max(p => p.Z) + 1 };
         // The look goes by the place, so mending one end does not reshuffle the rest; a hair of depth keeps a row from being a ruler and its order steady.
         void Stand(double x, double z)
         {
+            foreach (var gate in plan.Gates) if (Math.Abs((x - gate.X) * gate.Cos + (z - gate.Z) * gate.Sin) < gate.Half + .12 && Math.Abs(-(x - gate.X) * gate.Sin + (z - gate.Z) * gate.Cos) < .3) return;
             var hash = (uint)HashOf((long)Math.Round(x * 100), (long)Math.Round(z * 100)); made.Add(new(x, z + (hash / 97 % 1000 / 1000.0 - .5) * .04, (int)(hash % (uint)kind.Looks)));
         }
     }
     private static int HashOf(long x, long z) { unchecked { var h = (ulong)x * 0x9E3779B97F4A7C15UL ^ (ulong)z * 0xC2B2AE3D27D4EB4FUL; h ^= h >> 29; h *= 0xBF58476D1CE4E5B9UL; return (int)(h >> 33); } }
-    /// <summary>What stops people: straight lengths no longer than <paramref name="most"/> metres.</summary>
-    public static IEnumerable<WallSpan> Spans(WallLine wall, double most)
-    {
-        foreach (var (a, b) in Sides(wall))
-        {
-            var far = Far(a, b); if (far < 1e-6) continue; double cos = (b.X - a.X) / far, sin = (b.Z - a.Z) / far; var count = (int)Math.Ceiling(far / most);
-            for (var i = 0; i < count; i++) { var at = (i + .5) * far / count; yield return new(a.X + cos * at, a.Z + sin * at, far / count / 2, cos, sin); }
-        }
-    }
-
     // ---------- The brush ----------
 
     /// <summary>
@@ -96,7 +95,7 @@ public static class Walls
         if (points.Count < 2 || points.Count > MostPoints) return null;
         var line = new WallLine { Id = newId(), Kind = kind, Closed = closed ? true : null, Points = points };
         if (Length(line) < Shortest) return null;
-        if (closed) return new([line], []);
+        if (closed) return new([Cornered(line)], []);
         // Going on from the end of a wall of the same kind makes it longer instead of starting another.
         var gone = new List<string>();
         foreach (var last in (bool[])[false, true])
@@ -106,10 +105,10 @@ public static class Walls
             if (next is null || next.Points.Count + line.Points.Count > MostPoints) continue;
             var other = next.Points.ToList(); if (Same(other[^1], end) == last) other.Reverse();
             var together = last ? [.. line.Points, .. other.Skip(1)] : other.Concat(line.Points.Skip(1)).ToList();
-            gone.Add(next.Id); line = next with { Points = together };
+            gone.Add(next.Id); line = next with { Points = together, Towers = [.. line.Towers, .. next.Towers], Gates = [.. line.Gates, .. next.Gates], Stairs = [.. line.Stairs, .. next.Stairs] };
         }
         if (line.Points.Count > 3 && Same(line.Points[0], line.Points[^1])) line = line with { Points = [.. line.Points.SkipLast(1)], Closed = true };
-        line = line with { Points = Clean(line.Points, line.Closed == true) };
+        line = Cornered(line with { Points = Clean(line.Points, line.Closed == true) });
         return new([line], [.. gone.Where(id => id != line.Id)]);
     }
     /// <summary>The corner, or the place on a wall, within reach; corners first.</summary>
@@ -148,7 +147,7 @@ public static class Walls
             }
             if (!cut) continue;
             if (wall.Closed == true && parts.Count > 1 && now is not null && Same(parts[0][0], wall.Points[0]) && Same(now[^1], wall.Points[0])) { now.AddRange(parts[0].Skip(1)); parts.RemoveAt(0); }
-            var left = parts.Select(p => Clean(p, false)).Where(p => p.Count > 1).Select(p => new WallLine { Id = wall.Id, Kind = wall.Kind, Points = p }).Where(w => Length(w) >= Shortest).ToList();
+            var left = parts.Select(p => Clean(p, false)).Where(p => p.Count > 1).Select(p => Settled(wall with { Closed = null, Points = p })).Where(w => Length(w) >= Shortest).ToList();
             if (left.Count == 0) edit.Gone.Add(wall.Id); else for (var i = 0; i < left.Count; i++) edit.Put.Add(i == 0 ? left[i] : left[i] with { Id = newId() });
             List<WorldPoint> Begin(WorldPoint p) { List<WorldPoint> made = [p]; parts.Add(made); return made; }
         }
@@ -161,7 +160,7 @@ public static class Walls
         foreach (var wall in walls.Where(w => w.Points.Any(p => Same(p, from))))
         {
             var points = Clean([.. wall.Points.Select(p => Same(p, from) ? Round(to) : p)], wall.Closed == true, false);
-            if (points.Count < 2) edit.Gone.Add(wall.Id); else edit.Put.Add(wall with { Points = points, Closed = wall.Closed == true && points.Count > 2 ? true : null });
+            if (points.Count < 2) edit.Gone.Add(wall.Id); else edit.Put.Add(Settled(wall with { Points = points, Closed = wall.Closed == true && points.Count > 2 ? true : null, Towers = [.. wall.Towers.Select(t => Math.Abs(t.X - from.X) < .02 && Math.Abs(t.Z - from.Z) < .02 ? t with { X = Round(to).X, Z = Round(to).Z } : t)] }, 1.5));
         }
         return edit;
     }

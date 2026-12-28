@@ -10,5 +10,75 @@
       "cellHeight": 172,
       "foot": 170
     }
+  },
+  "parts": {
+    "castle_tower_low": {
+      "width": 6.0,
+      "height": 9.771
+    },
+    "castle_tower_top": {
+      "width": 6.0,
+      "height": 9.771
+    },
+    "castle_gatehouse": {
+      "width": 8.0,
+      "height": 6.438
+    },
+    "castle_merlon_front": {
+      "width": 1.302,
+      "height": 0.865
+    },
+    "castle_merlon_side": {
+      "width": 0.552,
+      "height": 1.583
+    },
+    "castle_gate_leaf": {
+      "width": 1.302,
+      "height": 2.573
+    },
+    "tower_floor": {
+      "width": 5.458,
+      "height": 4.74
+    },
+    "tower_jamb": {
+      "width": 0.5,
+      "height": 1.0
+    },
+    "castle_door": {
+      "width": 1.302,
+      "height": 2.438
+    },
+    "tower_ladder": {
+      "width": 1.104,
+      "height": 3.031
+    },
+    "tower_hatch": {
+      "width": 1.104,
+      "height": 0.698
+    },
+    "palisade_post": {
+      "width": 0.344,
+      "height": 1.385
+    },
+    "palisade_gate_frame": {
+      "width": 3.604,
+      "height": 3.344
+    },
+    "palisade_gate_leaf": {
+      "width": 1.052,
+      "height": 2.417
+    },
+    "palisade_watchtower": {
+      "width": 3.198,
+      "height": 6.333
+    },
+    "castle_face": {
+      "width": 8.896,
+      "height": 5.0
+    },
+    "castle_walkway": {
+      "width": 4.0,
+      "height": 4.0
+    }
   }
 }

@@ -20,6 +20,8 @@ public sealed partial class GameWorld
     /// <summary>The left hand: empty while the right one holds a two-handed weapon.</summary>
     public string? EquippedOffHandId => Worn(EquipmentSlots.OffHand);
     public string? EquippedHeadId => Worn(EquipmentSlots.Head);
+    /// <summary>The gloves.</summary>
+    public string? EquippedHandsId => Worn(EquipmentSlots.Hands);
     private string? Worn(string slot) => worn.GetValueOrDefault(slot)?.ItemId;
     /// <summary>Everything the hero wears, slot by slot.</summary>
     public IEnumerable<string> WornItems => EquipmentSlots.All.Select(Worn).OfType<string>();
@@ -147,13 +149,13 @@ public sealed partial class GameWorld
     // ---------- Saves ----------
     private void RestoreBag(GameWorldState state)
     {
-        foreach (var id in state.Bag.Concat(new[] { state.EquippedWeaponId, state.EquippedArmorId, state.EquippedOffHandId, state.EquippedHeadId }.OfType<string>()).Concat(state.GroundPouches.SelectMany(p => p.Stacks).Select(s => s.ItemId)))
+        foreach (var id in state.Bag.Concat(new[] { state.EquippedWeaponId, state.EquippedArmorId, state.EquippedOffHandId, state.EquippedHeadId, state.EquippedHandsId }.OfType<string>()).Concat(state.GroundPouches.SelectMany(p => p.Stacks).Select(s => s.ItemId)))
             if (!items.ContainsKey(id)) throw new InvalidDataException($"Сохранение: неизвестный предмет {id}.");
         bag.Clear(); worn.Clear();
         // A save from before things had parts names them only: they are made anew. Nothing is lost, even when it is more than the bag holds now.
         if (Count(state.BagStacks.Select(s => (s.ItemId, s.Quantity))).SequenceEqual(Count(state.Bag.Select(id => (id, 1L))))) bag.AddRange(state.BagStacks.Select(Known));
         else foreach (var kind in state.Bag.GroupBy(id => id)) InventoryRules.Put(bag, Make(items[kind.Key], kind.Count()), carry.StackOf(items[kind.Key]));
-        foreach (var (slot, id) in new[] { (EquipmentSlots.MainHand, state.EquippedWeaponId), (EquipmentSlots.OffHand, state.EquippedOffHandId), (EquipmentSlots.Body, state.EquippedArmorId), (EquipmentSlots.Head, state.EquippedHeadId) })
+        foreach (var (slot, id) in new[] { (EquipmentSlots.MainHand, state.EquippedWeaponId), (EquipmentSlots.OffHand, state.EquippedOffHandId), (EquipmentSlots.Body, state.EquippedArmorId), (EquipmentSlots.Head, state.EquippedHeadId), (EquipmentSlots.Hands, state.EquippedHandsId) })
             if (id is not null) worn[slot] = state.WornStacks.FirstOrDefault(s => s.ItemId == id) is { } kept ? Known(kept) with { Quantity = 1 } : Make(items[id]);
         static IEnumerable<(string, long)> Count(IEnumerable<(string Id, long N)> things) => things.GroupBy(t => t.Id).Select(g => (g.Key, g.Sum(t => t.N))).OrderBy(t => t.Key, StringComparer.Ordinal);
     }

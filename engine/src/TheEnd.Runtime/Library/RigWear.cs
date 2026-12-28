@@ -14,8 +14,12 @@ public static class RigWear
     /// <summary>What the hero has on: right and left hand, body, head, and whether the weapons are drawn.</summary>
     public sealed record HeroWear(string? MainHand, string? OffHand, string? Body, string? Head, bool Armed);
 
-    /// <summary>The glove a worn piece of armour puts on the hands (a palette of the hands' pack), or null for bare hands.</summary>
-    public static string? Glove(ProjectDocument project, string? armorId) => armorId is null ? null : project.Items.FirstOrDefault(i => i.Id == armorId)?.HandsLook;
+    /// <summary>What covers the hands (a palette of the hands' pack), or null for bare hands. Gloves put on win over those that come with the armour.</summary>
+    public static string? Glove(ProjectDocument project, string? armorId, string? glovesId = null)
+    {
+        string? Look(string? id) => id is null ? null : project.Items.FirstOrDefault(i => i.Id == id)?.HandsLook;
+        return Look(glovesId) ?? Look(armorId);
+    }
 
     public static Dictionary<string, string?>? Overrides(ChibiRig rig, ProjectDocument project, CharacterDefinition character, bool player, HeroWear? hero = null)
     {

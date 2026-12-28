@@ -117,7 +117,7 @@ public sealed partial class GameWorld
             foreach (var side in (ReadOnlySpan<int>)[archer.Side, -archer.Side])
             {
                 double x = archer.X - uz * aside * side, z = archer.Z + ux * aside * side;
-                if (!CanStand(archer, x, z) || !ClearLine(x, z, target.X, target.Z)) continue;
+                if (!CanStand(archer, x, z) || !ClearLine(x, z, target.X, target.Z, archer.Up, target.Up)) continue;
                 archer.Side = side; return MoveToward(archer, x, z, dt);
             }
         return false;

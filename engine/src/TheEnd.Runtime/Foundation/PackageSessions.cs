@@ -142,6 +142,9 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.VariationInstances.Count == 0) node.Remove("variationInstances");
         if (project.Habitats.Count == 0) node.Remove("habitats");
         if (project.Walls.Count == 0) node.Remove("walls");
+        if (node["walls"] is System.Text.Json.Nodes.JsonArray wallList)
+            foreach (var wall in wallList.OfType<System.Text.Json.Nodes.JsonObject>())
+                foreach (var wallField in new[] { "towers", "gates", "stairs" }) if (wall[wallField] is System.Text.Json.Nodes.JsonArray { Count: 0 }) wall.Remove(wallField);
         if (project.Rooms.Count == 0) node.Remove("rooms");
         if (project.DoorShapes.Count == 0) node.Remove("doorShapes");
         if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)

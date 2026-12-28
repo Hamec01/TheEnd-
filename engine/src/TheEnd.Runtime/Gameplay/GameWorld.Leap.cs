@@ -50,6 +50,7 @@ public sealed partial class GameWorld
     /// <summary>One jumps over a low thing, not through the wall of a house or a room, and not over a mountain.</summary>
     private bool ClearLeap(Actor actor, double x, double z)
     {
+        if (actor.Up > 0) return WalkClear(actor, actor.X, actor.Z, x, z); // On a wall one leaps along it.
         var parts = Math.Max(1, (int)Math.Ceiling(Distance(actor.X, actor.Z, x, z) / .2));
         for (var i = 1; i < parts; i++)
         {
@@ -93,7 +94,7 @@ public sealed partial class GameWorld
         foreach (var target in actors.ToList())
         {
             var far = Distance(actor, target);
-            if (target == actor || !target.Alive || !Hostile(actor, target) || far > skill.Radius + ActorRadius || !ClearLine(actor.X, actor.Z, target.X, target.Z)) continue;
+            if (target == actor || !target.Alive || !Hostile(actor, target) || far > skill.Radius + ActorRadius || !SameFloor(actor, target) || !ClearLine(actor, target)) continue;
             Damage(actor, target, most * (1 - (1 - edge) * Math.Clamp(far / skill.Radius, 0, 1)), skill.Name, heavy: true);
             var (dx, dz) = far > .05 ? Direction(actor.X, actor.Z, target.X, target.Z) : (actor.AttackFacingX, actor.AttackFacingZ); Shove(target, dx, dz, PushOf(skill));
             if (target.Alive && skill.StunMs is > 0 and var stun) { Stagger(target); target.StunFor = stun / 1000; }

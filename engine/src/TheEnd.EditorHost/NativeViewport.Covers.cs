@@ -143,15 +143,18 @@ public sealed partial class NativeViewport
         var standing = ShownSprites.Where(s => s.Layer >= 0); if (editRoom is not null) { DrawSprites(standing); return; }
         var trees = VisibleCovers(camera, width, height);
         var stakes = EditorWalls(camera, width, height); var stake = 0;
+        stoneCamera = camera; castleView = null;
         if (trees.Count == 0 && stakes.Count == 0) { DrawSprites(standing); return; }
         var seen = Seen(camera, width, height); var next = 0;
+        double Depth(DrawSprite s) => s.Layer > 0 ? double.MaxValue : WorldLaw.SortZ(s.Kind, s.Z, s.Height) + (onWall.Contains(s.Id) ? 5 + Walls.OnTop : 0);
+        if (onWall.Count > 0) standing = standing.OrderBy(Depth);
         foreach (var sprite in standing)
         {
-            var z = sprite.Layer > 0 ? double.MaxValue : WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height);
-            Upto(z);
+            var z = Depth(sprite);
+            Upto(z); StoneDone();
             oneSprite[0] = sprite; DrawSprites(oneSprite);
         }
-        Upto(double.MaxValue);
+        Upto(double.MaxValue); StoneDone();
         // The trees and the walls between two objects, by depth.
         void Upto(double z)
         {
@@ -159,7 +162,7 @@ public sealed partial class NativeViewport
             {
                 var tree = next < trees.Count && trees[next].Z <= z ? trees[next].Z : double.PositiveInfinity; var post = stake < stakes.Count && stakes[stake].Z <= z ? stakes[stake].Z : double.PositiveInfinity;
                 if (double.IsPositiveInfinity(tree) && double.IsPositiveInfinity(post)) return;
-                if (tree <= post) DrawCover(trees[next++], seen); else DrawStake(stakes[stake++]);
+                if (tree <= post) { StoneDone(); DrawCover(trees[next++], seen); } else DrawStake(stakes[stake++]);
             }
         }
     }

@@ -40,6 +40,7 @@ public sealed partial class GameWorld
     /// <summary>Nothing in the way but what is low: no trunk, no wall, no cliff, no forbidden ground.</summary>
     private bool ClearHop(Actor hero, double x, double z)
     {
+        if (hero.Up > 0) return WalkClear(hero, hero.X, hero.Z, x, z);
         var parts = Math.Max(1, (int)Math.Ceiling(Distance(hero.X, hero.Z, x, z) / .15)); var onEdge = ledges is { Empty: false } && ledges.Blocks(hero.X, hero.Z, LedgeReach);
         for (var i = 1; i < parts; i++)
         {
@@ -66,7 +67,7 @@ public sealed partial class GameWorld
     private void Approach(Actor hero, double dt)
     {
         if (Find(hero.OrderTargetId!) is not { Alive: true } other) { hero.Order = "none"; return; }
-        if (Distance(hero, other) <= BesideDistance + BodyRadius(other) - ActorRadius) { hero.Order = "none"; Face(hero, other.X, other.Z); return; }
+        if (SameFloor(hero, other) && Distance(hero, other) <= BesideDistance + BodyRadius(other) - ActorRadius) { hero.Order = "none"; Face(hero, other.X, other.Z); return; }
         if (hero.Action == "idle" && !GoTo(hero, other.X, other.Z, dt)) { hero.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
     }
 }

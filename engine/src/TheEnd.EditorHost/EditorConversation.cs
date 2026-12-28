@@ -150,7 +150,7 @@ public sealed class ConversationOverlay
     {
         if (world.Actors.FirstOrDefault(a => a.Id == shopId) is not { } trader || project.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is not { } seller) return null;
         var goods = seller.ShopItemIds.Select(id => project.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>().ToList();
-        var worn = string.Join(",", new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId });
+        var worn = string.Join(",", new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId, world.EquippedHandsId });
         return (seller.Name, goods, $"{shopId}|{world.Gold}|{string.Join(",", world.Bag)}|{worn}");
     }
     private void BuildShop(GameWorldState world, ProjectDocument project, string seller, List<ItemDefinition> goods)
@@ -158,13 +158,13 @@ public sealed class ConversationOverlay
         body.Children.Clear();
         Title($"⚒ Лавка: {seller}");
         Words($"Золото: {world.Gold}. Купленное можно сразу надеть.");
-        var worn = new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId };
+        var worn = new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId, world.EquippedHandsId };
         var list = new WrapPanel();
         foreach (var item in goods)
         {
             // What is not worn is bought again and again; arrows by the bundle.
             var id = item.Id; var goesOn = EquipmentSlots.Of(item) is not null; var many = InventoryRules.SoldBy(project, item); var cost = item.Price * many; var have = world.Bag.Count(b => b == id); var owned = goesOn && (worn.Contains(id) || have > 0);
-            var slot = !goesOn ? have > 0 ? $"в сумке: {have}" : many > 1 ? $"связка: {many} шт." : "в сумку" : item.Slot switch { "offHand" => "левая рука", "head" => "голова", "body" => "тело", _ => item.TwoHanded == true ? "обе руки" : "правая рука" };
+            var slot = !goesOn ? have > 0 ? $"в сумке: {have}" : many > 1 ? $"связка: {many} шт." : "в сумку" : item.Slot switch { "offHand" => "левая рука", "head" => "голова", "hands" => "руки", "body" => "тело", _ => item.TwoHanded == true ? "обе руки" : "правая рука" };
             var traits = item.Attacks.Count > 0 ? "урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } at ? $"урон {at.Damage:0.#}" : item.Armor is > 0 ? $"броня {item.Armor:0.#}" : "";
             var (text, enabled, input) = worn.Contains(id) ? ($"✓ {item.Name} — надето", false, (PlayerInput?)null)
                 : owned ? ($"Надеть: {item.Name}", true, new PlayerInput { Type = "equip", ItemId = id })

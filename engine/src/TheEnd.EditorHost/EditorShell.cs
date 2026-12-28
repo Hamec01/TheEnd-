@@ -110,7 +110,7 @@ public sealed class EditorShell : Window
         session.ProjectChanged += RefreshMap;
         session.ProjectChanged += () => Viewport.SetZones(session.Project?.Zones ?? []);
         session.ProjectChanged += () => Viewport.SetHabitats(session.Project?.Habitats ?? []);
-        session.ProjectChanged += () => Viewport.SetWalls(session.Project?.Walls ?? []);
+        session.ProjectChanged += () => { Viewport.SetWalls(session.Project?.Walls ?? []); Viewport.SetOnWall(session.Project is { } p ? [.. p.Placements.Where(x => x.Overrides?.OnWall == true).Select(x => x.Id)] : []); };
         session.ZoneSelectionChanged += () => Viewport.SelectZone(session.SelectedZoneId);
         session.ProjectChanged += () => Viewport.SetSpawnSources(session.Project?.SpawnSources ?? []);
         session.SpawnSourceSelectionChanged += () => Viewport.SelectSpawnSource(session.SelectedSpawnSourceId);

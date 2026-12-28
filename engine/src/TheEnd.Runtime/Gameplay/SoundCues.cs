@@ -44,7 +44,7 @@ public sealed class SoundCues
         long InBag(GameWorldState w) => w.BagStacks.Sum(s => s.Quantity); long OnGround(GameWorldState w) => w.GroundPouches.Where(p => p.BodyId is null).Sum(p => p.Stacks.Sum(s => s.Quantity));
         bool put = false, off = false;
         void Worn(string? was, string? on, string sound) { if (was == on) return; if (on is null) off = true; else { put = true; once(sound, 1, 0); } }
-        Worn(before.EquippedWeaponId, now.EquippedWeaponId, "wield"); Worn(before.EquippedOffHandId, now.EquippedOffHandId, "wield"); Worn(before.EquippedArmorId, now.EquippedArmorId, "wear"); Worn(before.EquippedHeadId, now.EquippedHeadId, "wear");
+        Worn(before.EquippedWeaponId, now.EquippedWeaponId, "wield"); Worn(before.EquippedOffHandId, now.EquippedOffHandId, "wield"); Worn(before.EquippedArmorId, now.EquippedArmorId, "wear"); Worn(before.EquippedHeadId, now.EquippedHeadId, "wear"); Worn(before.EquippedHandsId, now.EquippedHandsId, "wear");
         if (off && !put) once("takeoff", 1, 0);
         var bought = now.ShopNpcId is not null && now.Gold < before.Gold; if (bought) once("buy", 1, 0); else if (now.Gold > before.Gold) once("gold", 1, 0);
         var more = InBag(now) - InBag(before);

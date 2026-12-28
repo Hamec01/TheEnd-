@@ -41,18 +41,26 @@ public sealed class MotionView
             Actors = [.. newest.Actors.Select((actor, i) =>
             {
                 var (x, z) = Between(Place(before.World.Actors, i, actor.Id), Place(after.World.Actors, i, actor.Id), (actor.X, actor.Z), part, span);
-                return actor with { X = x, Z = z, ActionTime = actor.Action is "idle" or "dead" ? actor.ActionTime : actor.ActionTime + ahead };
+                var up = actor.Up;
+                if (up is not null || Find(before.World.Actors, i, actor.Id)?.Up is not null)
+                {
+                    // Up and down stairs smoothly too; through a door at once, as the place itself.
+                    double a = Find(before.World.Actors, i, actor.Id)?.Up ?? 0, b = Find(after.World.Actors, i, actor.Id)?.Up ?? 0; up = Math.Abs(b - a) > 1 ? b : a + (b - a) * part;
+                }
+                return actor with { X = x, Z = z, Up = up is > 0 ? up : null, ActionTime = actor.Action is "idle" or "dead" ? actor.ActionTime : actor.ActionTime + ahead };
             })],
             Effects = newest.Effects.Count == 0 ? newest.Effects : [.. newest.Effects.Select(effect =>
             {
                 var (x, z) = Between(Place(before.World.Effects, effect.Id), Place(after.World.Effects, effect.Id), (effect.X, effect.Z), part, span);
-                return effect with { X = x, Z = z };
+                var (from, to2) = (before.World.Effects.Find(e => e.Id == effect.Id)?.Up ?? effect.Up ?? 0, after.World.Effects.Find(e => e.Id == effect.Id)?.Up ?? effect.Up ?? 0);
+                return effect with { X = x, Z = z, Up = from == 0 && to2 == 0 ? null : from + (to2 - from) * part };
             })]
         };
     }
+    private static ActorState? Find(List<ActorState> actors, int index, string id) => index < actors.Count && actors[index].Id == id ? actors[index] : actors.Find(a => a.Id == id);
     private static (double X, double Z)? Place(List<ActorState> actors, int index, string id)
     {
-        var found = index < actors.Count && actors[index].Id == id ? actors[index] : actors.Find(a => a.Id == id);
+        var found = Find(actors, index, id);
         return found is null || found.Action == "dead" ? null : (found.X, found.Z);
     }
     private static (double X, double Z)? Place(List<EffectState> effects, string id) => effects.Find(e => e.Id == id) is { } found ? (found.X, found.Z) : null;

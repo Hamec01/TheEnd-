@@ -636,6 +636,9 @@
         },
         "board": {
           "$ref": "#/$defs/BoardComponent"
+        },
+        "onWall": {
+          "type": "boolean"
         }
       }
     },
@@ -2217,7 +2220,8 @@
             "mainHand",
             "offHand",
             "body",
-            "head"
+            "head",
+            "hands"
           ]
         },
         "twoHanded": {
@@ -3049,7 +3053,8 @@
             "sit",
             "read",
             "lift",
-            "smash"
+            "smash",
+            "gate"
           ]
         },
         "orderX": {
@@ -3188,6 +3193,11 @@
         "quarryId": {
           "type": "string",
           "maxLength": 100
+        },
+        "up": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
         }
       }
     },
@@ -3791,6 +3801,10 @@
           "type": "string",
           "maxLength": 100
         },
+        "equippedHandsId": {
+          "type": "string",
+          "maxLength": 100
+        },
         "stamina": {
           "type": "number",
           "minimum": 0,
@@ -3889,6 +3903,16 @@
         },
         "law": {
           "$ref": "#/$defs/LawState"
+        },
+        "turnedGateIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 1000
         }
       }
     },
@@ -3963,7 +3987,8 @@
             "takeNote",
             "wait",
             "stopWait",
-            "cheat"
+            "cheat",
+            "useGate"
           ]
         },
         "hours": {
@@ -4612,6 +4637,11 @@
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
           "maxItems": 1000
+        },
+        "up": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 40
         }
       }
     },
@@ -8866,6 +8896,93 @@
         }
       }
     },
+    "WallTower": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "z"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "z": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      }
+    },
+    "WallGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "z"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "z": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "open": {
+          "type": "boolean"
+        }
+      }
+    },
+    "WallStairs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "z"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "z": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "flip": {
+          "type": "boolean"
+        }
+      }
+    },
     "WallLine": {
       "type": "object",
       "additionalProperties": false,
@@ -8884,7 +9001,8 @@
         "kind": {
           "type": "string",
           "enum": [
-            "palisade"
+            "palisade",
+            "castle"
           ]
         },
         "closed": {
@@ -8897,6 +9015,38 @@
           },
           "minItems": 2,
           "maxItems": 400
+        },
+        "thick": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 8
+        },
+        "walk": {
+          "type": "boolean"
+        },
+        "flip": {
+          "type": "boolean"
+        },
+        "towers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WallTower"
+          },
+          "maxItems": 200
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WallGate"
+          },
+          "maxItems": 100
+        },
+        "stairs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WallStairs"
+          },
+          "maxItems": 100
         }
       }
     },

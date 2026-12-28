@@ -208,10 +208,10 @@ public sealed partial class GameWorld
         contactBuffer.Clear();
         foreach (var target in nearBuffer)
         {
-            if (target == attacker || !target.Alive || !Harms(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
+            if (target == attacker || !target.Alive || !Harms(attacker, target) || !SameFloor(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
             meleeCandidates++;
             if (MeleeTrace.Sweep(before, now, target.X, target.Z, BodyRadius(target) + thickness) is not { } contact) continue;
-            if (!ClearLine(attacker.X, attacker.Z, contact.X, contact.Z)) continue;
+            if (!ClearLine(attacker.X, attacker.Z, contact.X, contact.Z, attacker.Up, target.Up)) continue;
             contactBuffer.Add((target, contact.X, contact.Z, Distance(attacker.X, attacker.Z, contact.X, contact.Z)));
         }
         // The nearest are met first; a blade that may hit one stops in the first body.
@@ -230,18 +230,18 @@ public sealed partial class GameWorld
                 case "parry":
                     // Turned aside: no harm, the blow ends here and its striker is open.
                     target.Parried = true;
-                    log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+                    log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z - target.Up, ContactX = cx, ContactZ = cz - target.Up, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Stagger(attacker);
                     return;
                 case "block" when heavy:
                     // The guard is beaten aside: it still took its share of the harm, but its holder is open now.
-                    log.Add(new() { Tick = Tick, Kind = "break", Text = target.Id == PlayerId ? "Ваш блок пробит!" : $"Блок пробит: {Name(target)} открыт.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+                    log.Add(new() { Tick = Tick, Kind = "break", Text = target.Id == PlayerId ? "Ваш блок пробит!" : $"Блок пробит: {Name(target)} открыт.", X = target.X, Z = target.Z - target.Up, ContactX = cx, ContactZ = cz - target.Up, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     var share = BlockShare(target); Stagger(target); target.GuardQueued = false;
                     Damage(attacker, target, damage * (1 - share), called, cx, cz); ShoveByBlow(target, px, pz, push * .6);
                     if (attack.Type == "thrust") return;
                     continue;
                 case "block":
-                    log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
+                    log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z - target.Up, ContactX = cx, ContactZ = cz - target.Up, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Damage(attacker, target, damage * (1 - BlockShare(target)), called, cx, cz); ShoveByBlow(target, px, pz, push * .3);
                     if (attack.Type == "thrust" && skill is null) return;
                     continue;

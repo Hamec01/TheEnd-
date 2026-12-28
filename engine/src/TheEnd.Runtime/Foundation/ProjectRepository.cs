@@ -776,6 +776,7 @@ public sealed class ProjectRepository(string root)
             ValidateLinks(placement.Overrides?.Links, p);
         }
         Rooms.Validate(p);
+        foreach (var wall in p.Walls) if (TheEnd.Runtime.Library.Walls.Fault(wall) is { } fault) throw new InvalidDataException(fault);
         SceneStructure.Validate(p);
         CompositePrefabs.Validate(p);
         Variations.Validate(p);
