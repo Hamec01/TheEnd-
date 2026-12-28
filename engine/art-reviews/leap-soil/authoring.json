@@ -1,0 +1,20 @@
+{
+  "crack": {
+    "id": "soil",
+    "suffix": "",
+    "description": "Bare dry brown EARTH AND MUD ROAD. Thick dry earthen plates and rough heavy irregular clods. No vegetation. Only very subtle dull orange warmth in deepest hairline crevices, never fire, flames or orange outlines.",
+    "kind": "crack",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-4d73f3b5-205f-466b-afe2-250d34732511.png",
+    "prompt": "Use case: precise-object-edit. Asset type: painted dark-fantasy game ground-impact scar with true transparent background. Reference image is the approved GRASS impact scar; change ONLY the ground material. Bare dry brown EARTH AND MUD ROAD. Thick dry earthen plates and rough heavy irregular clods. No vegetation. Only very subtle dull orange warmth in deepest hairline crevices, never fire, flames or orange outlines. Preserve the reference canvas and strike location exactly: x=50%, y=56.25% of canvas, fracturing radius34.375% of canvas width. Same footprint, irregular asymmetrical branching torn cracks, heavy detailed painterly texture, muted palette, light upper left. Scar lies FLAT on ground, top-down view, no airborne upright chunks. Keep empty transparent spaces between narrow branches and all generous transparent outer margin. Do not add a background, terrain tile, glow halo, text, frame, cartoon cone, regular radial triangle pattern or thick smooth outline. No grass/roots may remain. Real RGBA transparency outside the painted scar.",
+    "reference": "engine/assets/skill-fx-v1/ground_crack_grass.png"
+  },
+  "burst": {
+    "id": "soil",
+    "suffix": "",
+    "description": "Bare dry brown EARTH AND MUD ROAD. Thick dry earthen plates and rough heavy irregular clods. No vegetation. Only very subtle dull orange warmth in deepest hairline crevices, never fire, flames or orange outlines.",
+    "kind": "burst",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-17f0c662-3452-4656-9751-436b5906fd44.png",
+    "prompt": "Use case: precise-object-edit. Asset type: dark-fantasy game impact animation sprite sheet, TRUE TRANSPARENT RGBA. Edit reference 3 columns by3 rows sheet of9 frames. Change ONLY ground material to: Bare dry brown EARTH AND MUD ROAD. Thick dry earthen plates and rough heavy irregular clods. No vegetation. Only very subtle dull orange warmth in deepest hairline crevices, never fire, flames or orange outlines. Preserve EXACTLY the nine-cell 3x3 grid, framing, fixed camera, each cell's strike origin at50% width and56.25% height, irregular silhouette footprint and the SAME animation progression: 1initial impact,2-3highest heaviest plates,4-6collapse/settling,7dust,8almost gone,9nearly EMPTY transparent. The sheet is one coherent heavy blast breaking outwards, not nine unrelated explosions. Render jagged irregular slabs and dust, rich hand-painted texture, mature grim fantasy, muted map-ground palette, light upper left. Keep original clear gaps through the center for the hero, empty margins around every cell, isolated particles cannot cross cell borders. NO grass, roots, ground disk, ground scar/crack layer, scenery, background, checkerboard, halo, text, frame, cones, radial triangle pattern or thick even outlines. TRUE transparency outside fragments and naturally translucent dust.",
+    "reference": "engine/art-reviews/leap-grass/reference-grid.png"
+  }
+}

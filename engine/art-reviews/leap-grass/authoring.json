@@ -1,0 +1,38 @@
+{
+  "mode": "built-in image_gen",
+  "crack": {
+    "prompt": "Use case: stylized-concept. Production game VFX sprite for a grim dark-fantasy action RPG. Asset: grass turf impact scar, TOP-DOWN orthographic camera, flat ground decal only. A truly massive weapon has split a meadow. Rough, torn branching earth fissures extend from an irregular central compression dent. Narrow ragged seams reveal almost black moist soil, ripped muted olive grass at fissure lips, tiny root fibers and small broken clods; adult, weighty, physical, natural asymmetry and highly detailed hand-painted materials. No upright or airborne pieces: this is only the FLAT remaining scar under the hero. Important: isolated fracture network with transparent unbroken spaces between branches, NOT a round filled grass terrain tile or a floating island. Varied branching lengths and thickness, lacerated sod seams, 5-7 strong irregular fractures with small tributaries, no equally spaced symmetric radial star. Subdued moss/olive green, dark umber soil, dry tan roots; painterly textured edges, directional light upper left, restrained edge highlights, no thick uniform outline. COMPOSITION TECHNICAL: square 1024x1024 transparent RGBA canvas. The exact weapon impact and convergence point is x512,y576 (50% across,56.25% down). The outer fracture tips reach almost radius352 pixels around this point, especially left/right, with all art inside x150..874 and y214..938 and no clipping. Keep the impact point fixed at this coordinate, not the canvas center. No glow, no fire, no lava, no orange light, no runes, no character, no weapon, no ground shadow, no checkerboard, no scene background, no text, no watermark. Dense gritty painted detail readable after downsampling to448x448. Genuine alpha transparency outside and between fractures.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-514b351d-c1ca-4af1-9f2b-2b1a3418581b.png",
+    "sourcePivot": [
+      627,
+      790
+    ],
+    "targetPivot": [
+      224,
+      252
+    ]
+  },
+  "burst": {
+    "prompt": "Use case: stylized-concept. Environmental particle animation for a painted fantasy landscape game: GRASS TURF, ROOTS AND SOIL DEBRIS expanding upward and settling under gravity. No living subjects or tools. Exactly NINE consecutive animation cels arranged in a precise 3 columns by3 rows grid, reading left-to-right then top-to-bottom. Square1536x1536 RGBA transparent image; each cell512x512. Same fixed frontal/slightly overhead orthographic camera, same scale, fixed particle emission/contact point localx256,y288 in every cell. Each cel has fully transparent background and transparent gaps; no grid lines/borders/labels. Gritty mature naturalistic hand-painted textures: irregular ragged broad grass sod plates, dull grey-olive grass tops, very dark umber soil undersides, exposed tan root fibers, unequal lumpy soil clods and low translucent dirt dust. Upper-left light, restrained material highlights, no thick smooth outlines. Nine DISTINCT phases of one continuous physical motion with recognizable clods: 1 tiny initial low release of turf; 2 sod plates and clods flying upward to either side; 3 highest outward-tilted slabs; 4 clear descending and tumbling; 5 debris much lower; 6 ground-level small settling debris; 7 only a spreading thin low umber dust cloud and few tiny grains; 8 very faint dispersing low dust; 9 almost totally EMPTY TRANSPARENT with2-3 tiny grains and almost invisible residual dust. No big chunks in final three cells. Natural asymmetry, different sizes and tilts; fibrous uneven torn turf silhouettes rather than triangular cone shapes. Leave a clean transparent channel through the central contact point. All content stays inside its own local x40..472,y30..465 area, never overlaps another cell. Do not draw any ground plane, terrain patch, crater, fissure or shadow under the particles: only isolated suspended material and partially transparent dust. No luminous effects, no orange lighting, no saturated bright greens, no text, digits or watermarks. Genuinely alpha-transparent outside all particles. Precisely nine square cels in3x3 grid with consistent scale and contact point.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-78ccd1bb-53c3-4dad-baae-a48ab6e61edc.png",
+    "sourcePivot": [
+      209,
+      351
+    ],
+    "targetPivot": [
+      224,
+      252
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  }
+}
