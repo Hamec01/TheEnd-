@@ -1,0 +1,51 @@
+{
+  "dog_mutt": {
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-b5e63ff2-09fd-4334-90b5-4a3519924faa.png",
+    "prompt": "Use case: stylized-concept. Production painted sprite animation sheet for THE END fantasy 2D RPG. Reference image is ONLY for painting style, muted palette, detailed layered fur/feathers, fine irregular dark silhouette edges, upper-left lighting and side-view camera. Draw a NEW SPECIES: Shaggy village MONGREL DOG. Cream rough fur with irregular brown and dark patches, one ear upright and the other floppy, curled ring tail. Compact strong adult body, large serious head, closed mouth, no clothes or collar. NOT a wolf. Exactly EIGHT sequential IDLE frames arranged 4 columns by 2 rows, equal square cells, reading order. Same individual, same scale, fixed feet support baseline and body position in every frame. Calm standing in right-facing side profile, all four legs (or two bird feet) on ground; subtle breathing, one small ear/head twitch, minute tail motion, seamless cycle. Each entire animal including ears feet and tail fits within central 65 percent of its cell with generous transparent margins. Painterly textures and restrained chibi proportions matching existing fox: slightly enlarged head, short strong body, real animal, not a toy. No scenery, ground, cast shadow, text, frame, grid, watermark, bloom or white outline. True RGBA transparency outside the animal. This establishes identity and scale for later animations.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  },
+  "cat_tabby": {
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-574c5917-24cf-494c-a2f4-a0addcf26397.png",
+    "prompt": "Use case: stylized-concept. Production painted sprite animation sheet for THE END fantasy 2D RPG. Reference image is ONLY for painting style, muted palette, detailed layered fur/feathers, fine irregular dark silhouette edges, upper-left lighting and side-view camera. Draw a NEW SPECIES: Adult brown-grey TABBY CAT with clear dark stripes, white chest, long curved tail, large alert feline head, short strong body, closed mouth. Natural cat, NOT a fox or wolf. Exactly EIGHT sequential IDLE frames arranged 4 columns by 2 rows, equal square cells, reading order. Same individual, same scale, fixed feet support baseline and body position in every frame. Calm standing in right-facing side profile, all four legs (or two bird feet) on ground; subtle breathing, one small ear/head twitch, minute tail motion, seamless cycle. Each entire animal including ears feet and tail fits within central 65 percent of its cell with generous transparent margins. Painterly textures and restrained chibi proportions matching existing fox: slightly enlarged head, short strong body, real animal, not a toy. No scenery, ground, cast shadow, text, frame, grid, watermark, bloom or white outline. True RGBA transparency outside the animal. This establishes identity and scale for later animations.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  },
+  "hen_brown": {
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-095610ad-f4d4-4de2-bbf5-4b9962ac6687.png",
+    "prompt": "Use case: stylized-concept. Production painted sprite animation sheet for THE END fantasy 2D RPG. Reference image is ONLY for painting style, muted palette, detailed layered fur/feathers, fine irregular dark silhouette edges, upper-left lighting and side-view camera. Draw a NEW SPECIES: Adult RUSSET BROWN HEN, compact rounded feathered body, small red comb and wattles, short dark brown tail, two scaly feet, beak facing right. Natural poultry, no smile. Exactly EIGHT sequential IDLE frames arranged 4 columns by 2 rows, equal square cells, reading order. Same individual, same scale, fixed feet support baseline and body position in every frame. Calm standing in right-facing side profile, all four legs (or two bird feet) on ground; subtle breathing, one small ear/head twitch, minute tail motion, seamless cycle. Each entire animal including ears feet and tail fits within central 65 percent of its cell with generous transparent margins. Painterly textures and restrained chibi proportions matching existing fox: slightly enlarged head, short strong body, real animal, not a toy. No scenery, ground, cast shadow, text, frame, grid, watermark, bloom or white outline. True RGBA transparency outside the animal. This establishes identity and scale for later animations.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  },
+  "rooster_red": {
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-50ce8223-d98c-4ffb-ba07-5862e98da324.png",
+    "prompt": "Use case: stylized-concept. Production painted sprite animation sheet for THE END fantasy 2D RPG. Reference image is ONLY for painting style, muted palette, detailed layered fur/feathers, fine irregular dark silhouette edges, upper-left lighting and side-view camera. Draw a NEW SPECIES: Adult ROOSTER with fiery copper orange neck hackles, deep russet body, sweeping black-green sickle tail feathers, large red comb and wattles, visible natural spurs and two scaly feet. Proud but natural, closed beak. Exactly EIGHT sequential IDLE frames arranged 4 columns by 2 rows, equal square cells, reading order. Same individual, same scale, fixed feet support baseline and body position in every frame. Calm standing in right-facing side profile, all four legs (or two bird feet) on ground; subtle breathing, one small ear/head twitch, minute tail motion, seamless cycle. Each entire animal including ears feet and tail fits within central 65 percent of its cell with generous transparent margins. Painterly textures and restrained chibi proportions matching existing fox: slightly enlarged head, short strong body, real animal, not a toy. No scenery, ground, cast shadow, text, frame, grid, watermark, bloom or white outline. True RGBA transparency outside the animal. This establishes identity and scale for later animations.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  },
+  "cow_spotted": {
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-ed27bc34-1445-48d5-8aea-b1ddeff612e8.png",
+    "prompt": "Use case: stylized-concept. Production painted sprite animation sheet for THE END fantasy 2D RPG. Reference image is ONLY for painting style, muted palette, detailed layered fur/feathers, fine irregular dark silhouette edges, upper-left lighting and side-view camera. Draw a NEW SPECIES: Adult black and white spotted dairy COW, broad compact strong body, short natural horns, small udder, leather neck strap with a small bronze bell. Large calm bovine head, closed mouth, tail with tuft. Exactly EIGHT sequential IDLE frames arranged 4 columns by 2 rows, equal square cells, reading order. Same individual, same scale, fixed feet support baseline and body position in every frame. Calm standing in right-facing side profile, all four legs (or two bird feet) on ground; subtle breathing, one small ear/head twitch, minute tail motion, seamless cycle. Each entire animal including ears feet and tail fits within central 65 percent of its cell with generous transparent margins. Painterly textures and restrained chibi proportions matching existing fox: slightly enlarged head, short strong body, real animal, not a toy. No scenery, ground, cast shadow, text, frame, grid, watermark, bloom or white outline. True RGBA transparency outside the animal. This establishes identity and scale for later animations.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  },
+  "sheep_white": {
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-baaa980a-beaf-4ab2-aa78-7ac8d8211fae.png",
+    "prompt": "Use case: stylized-concept. Production painted sprite animation sheet for THE END fantasy 2D RPG. Reference image is ONLY for painting style, muted palette, detailed layered fur/feathers, fine irregular dark silhouette edges, upper-left lighting and side-view camera. Draw a NEW SPECIES: Adult white wool SHEEP with dense uneven ivory fleece in layered locks, dark grey-brown face and lower legs, NO HORNS, compact strong body and large serious head, natural anatomy. Exactly EIGHT sequential IDLE frames arranged 4 columns by 2 rows, equal square cells, reading order. Same individual, same scale, fixed feet support baseline and body position in every frame. Calm standing in right-facing side profile, all four legs (or two bird feet) on ground; subtle breathing, one small ear/head twitch, minute tail motion, seamless cycle. Each entire animal including ears feet and tail fits within central 65 percent of its cell with generous transparent margins. Painterly textures and restrained chibi proportions matching existing fox: slightly enlarged head, short strong body, real animal, not a toy. No scenery, ground, cast shadow, text, frame, grid, watermark, bloom or white outline. True RGBA transparency outside the animal. This establishes identity and scale for later animations.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  },
+  "pig_pink": {
+    "source": "C:/theend/engine/art-reviews/originals/exec-0fb18e37-c6fd-45d4-9756-5ada2f8bcd88.png",
+    "reusedFrom": "pig_pink-idle.json",
+    "action": "idle",
+    "fps": 6,
+    "loop": true
+  }
+}

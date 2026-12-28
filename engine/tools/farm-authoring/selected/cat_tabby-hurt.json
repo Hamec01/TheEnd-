@@ -1,0 +1,9 @@
+{
+  "id": "cat_tabby",
+  "action": "hurt",
+  "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+  "fps": 16,
+  "loop": false,
+  "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-962ada28-c115-4f6f-8ac4-c5a7a6cd06e4.png"
+}

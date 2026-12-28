@@ -1,0 +1,11 @@
+{
+  "id": "wall_face",
+  "prompt": "TEXTURE, wide image 2:1. The front face of a village stone wall: irregular fieldstones of mixed size, each painted individually, in light crumbling mortar, a little moss in the joints. Even lighting over the whole image, no big unique stones. The LEFT and RIGHT edges must continue each other seamlessly when the image is repeated sideways.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: perfectly flat orthographic view, every joint line exactly horizontal or natural to the stone, no perspective, no visible top or side of the wall. The attached scheme only shows where the texture goes: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: none. The texture fills the whole image edge to edge, no border, no margin.",
+  "references": [
+    "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+    "C:\\theend\\engine\\assets\\fantasy-village-v1\\thatch_cottage.png",
+    "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+  ],
+  "tile": true,
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-0b9976bb-7ca7-42a6-b914-d02550b892b3.png"
+}

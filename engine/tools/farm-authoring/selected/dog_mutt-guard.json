@@ -1,0 +1,9 @@
+{
+  "id": "dog_mutt",
+  "action": "guard",
+  "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+  "fps": 8,
+  "loop": true,
+  "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION guard: GUARD/THREAT posture throughout, subtle movement, seamless loop. Dog braces low and snarls with visible teeth, ears back. Cat arches back with raised fur, defensive open hissing mouth, ears back, tail tense. Rooster raises hackle feathers, wings slightly spread, threatening lowered head, strong feet. No attack, blood, target or effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-94aafd4c-c519-4f5c-8060-a2085f3b6f6b.png"
+}

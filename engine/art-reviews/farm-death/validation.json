@@ -1,0 +1,41 @@
+{
+  "animals": [
+    {
+      "id": "dog_mutt",
+      "scale": 0.7247386759581882,
+      "lastThreeIdentical": true
+    },
+    {
+      "id": "cat_tabby",
+      "scale": 0.7442622950819672,
+      "lastThreeIdentical": true
+    },
+    {
+      "id": "hen_brown",
+      "scale": 0.7374517374517374,
+      "lastThreeIdentical": true
+    },
+    {
+      "id": "rooster_red",
+      "scale": 0.7770897832817337,
+      "lastThreeIdentical": true
+    },
+    {
+      "id": "cow_spotted",
+      "scale": 0.7542372881355932,
+      "lastThreeIdentical": true
+    },
+    {
+      "id": "pig_pink",
+      "scale": 0.6598240469208211,
+      "lastThreeIdentical": true
+    },
+    {
+      "id": "sheep_white",
+      "scale": 0.8237179487179487,
+      "lastThreeIdentical": true
+    }
+  ],
+  "oldIdleStripsUnchanged": 14,
+  "totalActions": 14
+}

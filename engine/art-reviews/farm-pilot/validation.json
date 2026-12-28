@@ -1,0 +1,44 @@
+[
+  {
+    "id": "dog_mutt_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  },
+  {
+    "id": "cat_tabby_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  },
+  {
+    "id": "hen_brown_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  },
+  {
+    "id": "rooster_red_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  },
+  {
+    "id": "cow_spotted_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  },
+  {
+    "id": "pig_pink_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  },
+  {
+    "id": "sheep_white_idle",
+    "uniqueFrames": 8,
+    "mirrorExact": true,
+    "boundsAndHashes": true
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "scope": "Raw art checkpoint; not final acceptance",
+  "acceptedReferencesUnchanged": true,
+  "assets": [
+    {
+      "id": "tower_floor",
+      "status": "pilot-shown",
+      "file": "tower_floor.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "d3faa771ba2baf3d12812c12a9c68d302561838a937219db9537b51d07a1ebe0"
+    },
+    {
+      "id": "tower_jamb",
+      "status": "pilot-shown",
+      "file": "tower_jamb.png",
+      "size": [
+        887,
+        1774
+      ],
+      "mode": "RGB",
+      "sha256": "e61722bdf828952e502e6c0c657a8a2bab89b5184732f8e260c029b224b6a832"
+    },
+    {
+      "id": "castle_door",
+      "status": "pilot-shown",
+      "file": "castle_door.png",
+      "size": [
+        887,
+        1774
+      ],
+      "mode": "RGB",
+      "sha256": "65964e5bb62cdbadf5e3c35e6b1f951bec3e6263e17e61b49713f10dd706e063"
+    },
+    {
+      "id": "castle_stairs_side",
+      "status": "work-in-progress",
+      "file": "castle_stairs_side.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "6c66fe101d8bff28b69391aa7bc203c7c4fcb510fa842b8bb13c85de155c70a6"
+    },
+    {
+      "id": "castle_stairs_front",
+      "status": "work-in-progress",
+      "file": "castle_stairs_front.png",
+      "size": [
+        740,
+        2125
+      ],
+      "mode": "RGB",
+      "sha256": "e3b43be2e719f3b5748fd824c6ba68048d74dbd0161e80cb1bb766177d33c83e"
+    },
+    {
+      "id": "tower_ladder",
+      "status": "work-in-progress",
+      "file": "tower_ladder.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "sha256": "ff4a167731588b27eecba33ccb65799aa0cf323d799561f5363c10381b97b340"
+    },
+    {
+      "id": "tower_hatch",
+      "status": "work-in-progress",
+      "file": "tower_hatch.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "1b7d567a99376f1630d88a50601a0dadb3ace1743eff005f2020012d47cad70c"
+    },
+    {
+      "id": "palisade_post",
+      "status": "work-in-progress",
+      "file": "palisade_post.png",
+      "size": [
+        887,
+        1774
+      ],
+      "mode": "RGB",
+      "sha256": "2f9d21d922559714038a94070b8fd84ef48522657ed4416f6b657c4ed60f918d"
+    },
+    {
+      "id": "palisade_gate_frame",
+      "status": "work-in-progress",
+      "file": "palisade_gate_frame.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "a00a7ebc017021982f4a5036e889082c564499ea3e33b23af45c3e9ca2267c00"
+    },
+    {
+      "id": "palisade_gate_leaf",
+      "status": "work-in-progress",
+      "file": "palisade_gate_leaf.png",
+      "size": [
+        887,
+        1774
+      ],
+      "mode": "RGB",
+      "sha256": "3a189f4dacb3916370d0a26fdd6d720b7a51bff8c055a75e9d6fbcc7bef0b88b"
+    },
+    {
+      "id": "palisade_watchtower",
+      "status": "work-in-progress",
+      "file": "palisade_watchtower.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "sha256": "355312743f20f1a85e0e0e22d848f852f70b35493a54ce0a34534fd6ab466d5e"
+    },
+    {
+      "id": "wall_face",
+      "status": "work-in-progress",
+      "file": "wall_face.png",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "sha256": "83512b057165c09dde6b179fc0450eb7f36cf25d660ea5544a8c3320021d901e"
+    },
+    {
+      "id": "wall_top",
+      "status": "not-drawn"
+    },
+    {
+      "id": "wall_tower",
+      "status": "not-drawn"
+    },
+    {
+      "id": "wall_gate_frame",
+      "status": "not-drawn"
+    },
+    {
+      "id": "wall_gate_leaf",
+      "status": "not-drawn"
+    },
+    {
+      "id": "stone_foot",
+      "status": "not-drawn"
+    },
+    {
+      "id": "stone_marks",
+      "status": "not-drawn"
+    }
+  ]
+}

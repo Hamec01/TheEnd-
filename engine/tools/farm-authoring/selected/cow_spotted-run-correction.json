@@ -1,0 +1,8 @@
+{
+  "id": "cow_spotted",
+  "action": "run",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-6f661766-dc77-421e-9b36-a6c51d996dcc.png",
+  "prompt": "Correct this cow RUN sprite sheet ONLY stride margins. Keep SAME black-white cow markings, anatomy, body/head size, painterly style and 8 running poses 4 columns by 2 rows. Curl tail tip closer to rump and shorten hind leg extension in cels 2,3,4,8: maintain minimum 8% completely transparent margin around EACH cel. No limb/tail crosses cell boundaries. Do not shrink body or camera. Same eight phases including airborne bound. Fully transparent ZERO alpha backdrop with no ground, shadow or white layer.",
+  "fps": 12,
+  "loop": true
+}

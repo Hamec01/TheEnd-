@@ -1,0 +1,15 @@
+{
+  "species": "cat_tabby",
+  "action": "eat",
+  "fps": 6,
+  "durationMs": 1333.3333333333333,
+  "loop": true,
+  "profiles": [
+    "right",
+    "left"
+  ],
+  "xray": {
+    "supported": false,
+    "reason": "Full painted cels contain one root bone; anatomical rig colors, depth and skeleton review are unsupported by the shared buildAnimationReview."
+  }
+}

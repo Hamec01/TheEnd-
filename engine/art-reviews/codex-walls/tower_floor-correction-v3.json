@@ -1,0 +1,4 @@
+{
+  "prompt": "Adjust ONLY the viewing angle of this same tower interior floor. The current top rim looks almost circular. It MUST be a clearly HORIZONTAL ELLIPSE, four units wide and three units high. Make the top-rim projection about 25 percent LESS TALL while preserving its width. Target top-rim height divided by width = 0.75, NOT a near-circle. Keep the low wall height, unbroken full ring, empty stone floor, identical stone textures/colors/lighting, symmetrical left-right geometry. Keep square canvas with flat pure #FF00FF all around, no cast shadow, no ground, no objects, no door gaps or battlements. The whole visible object including front wall thickness should be about 0.82 as tall as wide.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-f7c3a79a-d14f-481f-ae1a-10c6e1877fbb.png"
+}

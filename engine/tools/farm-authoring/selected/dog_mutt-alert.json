@@ -1,0 +1,9 @@
+{
+  "id": "dog_mutt",
+  "action": "alert",
+  "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+  "fps": 6,
+  "loop": true,
+  "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for dog_mutt, preserve its markings, head, body length, proportions, species and upper-left lighting. ALERT STANDING, raises head slightly and listens, ears attentive, restrained tail. No aggression, no exposed teeth. Tiny movement with first/final pose matching. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Seamless quiet loop, first and last pose match. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-fe4b0462-ce2f-48d0-884d-b7dac8b17cc4.png"
+}

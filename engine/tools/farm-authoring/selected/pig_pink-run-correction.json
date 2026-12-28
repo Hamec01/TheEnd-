@@ -1,0 +1,8 @@
+{
+  "id": "pig_pink",
+  "action": "run",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-448de4a5-09cd-4afa-88c7-d267dca7881b.png",
+  "prompt": "Correct this pig RUN sprite sheet. Preserve SAME pig identity, painting, body and head size, same 4 columns by 2 rows eight running poses. Shorten stride extension in frames 3 and 4 so hind hooves and all other limbs remain safely inside EACH cell with at least 8% completely transparent margin. Do not shrink the pig body or change camera. No appendage touches cell boundary. Fully transparent zero alpha background, no white backdrop or ground/shadow.",
+  "fps": 12,
+  "loop": true
+}

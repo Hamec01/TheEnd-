@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
 THE END: один файл для агентов.
-Художнику: раздел <template id="task-art"> ниже и список картинок в <script type="text/plain" id="pictures">.
+Рисует сейчас один Кодекс. У Gemini заданий нет: всё, что он не доделал, передано Кодексу.
+Кодексу: раздел <template id="task-art"> ниже, список картинок в <script type="text/plain" id="pictures"> и список стен в <script type="text/plain" id="pictures-walls">. Общие правила для стен — const GEM_RULES в скрипте внизу.
+Gemini: СТОП, рисовать нечего. Список стен в <script type="text/plain" id="pictures-walls"> не твой, его не брать.
 Программисту: раздел <template id="task-code"> ниже и данные в <script type="application/json" id="data">.
 -->
 <html lang="ru">
@@ -16,6 +18,7 @@ THE END: один файл для агентов.
 :root[data-theme="light"]{--bg:#f4efe4;--card:#fffdf8;--ink:#2a241c;--mute:#756b5c;--line:#ded4c2;--acc:#8a4b1f;--accbg:#f1e2cf;--ok:#2f7a44}
 :root[data-theme="dark"]{--bg:#171512;--card:#211e19;--ink:#ece4d4;--mute:#a2977f;--line:#3a342a;--acc:#e0a25f;--accbg:#3a2c1c;--ok:#6fc487}
 *{box-sizing:border-box}
+.ref{display:block;width:100%;height:190px;object-fit:contain}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
 header,main{max-width:1180px;margin:0 auto;padding:12px 16px}
 h1{font:600 24px/1.2 Georgia,serif;margin:6px 0}
@@ -57,9 +60,11 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 </header>
 <main id="main"></main>
 <template id="task-art">
-<h2 id="t-art">Художнику</h2>
+<h2 id="t-art">Кодексу: звери, вещи, мир</h2>
+<p><b>Стены, ворота и башни теперь тоже рисует Кодекс.</b> Gemini сделал 8 картинок и больше ничего не рисует.</p>
 <h3>Что делать сейчас, по порядку</h3>
 <ol>
+<li><b>Крепость: 18 картинок, начиная с <code>tower_floor</code>.</b> Как рисовать и список — сразу под этим перечнем, раздел «Крепость, частокол, каменная стена».</li>
 <li><b>Прыжок веры: ещё четыре земли</b> — голая земля, песок, камень, снег, по две картинки. Трава готова, автору нравится: остальные в том же духе. Как рисовать — пункт 3, список — раздел 1.3.</li>
 <li><b>Волки: спокойное стояние и шаг</b> для серого, чёрного и белого, потом <b>«больно» и «ест»</b>. Как рисовать — пункт 5, список — раздел 1.5.</li>
 <li><b>Скелеты: человек и волк.</b> Как рисовать — пункт 6, список — раздел 1.6.</li>
@@ -70,6 +75,50 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <li><b>Лошади:</b> породы из лора, сбруя, броня, чиби верхом. Сначала одна проба. Как делать — пункт 11.</li>
 <li><b>Домашние животные:</b> кошки, собаки, свиньи, куры, петух, гусь, коровы, бык, овца, баран. Как рисовать — пункт 10, список — раздел 1.10.</li>
 </ol>
+<h3 id="t-walls">Крепость, частокол, каменная стена: 18 картинок</h3>
+<p>Начинал Gemini, теперь это <b>целиком задание Кодекса</b>. Восемь картинок уже готовы и приняты, <b>их не перерисовывать</b>. Нужны три ограды: деревенский <b>частокол</b> (1,6 м), <b>каменная стена</b> (3 м) и <b>большая крепостная стена</b> (5 м), к каждой ворота и башня. Стену любой длины и во все четыре стороны игра соберёт из картинок сама.</p>
+<p><b>Готовые картинки — главный образец.</b> Новые должны стоять рядом с ними, как нарисованные одной рукой: тот же камень, то же дерево, та же толщина контура. Лежат в <code>engine/art-reviews/gemini-walls</code>.</p>
+<div class="grid"><div class="card"><h4>castle_face.png</h4><img class="ref" alt="камень большой стены" src="../../art-reviews/gemini-walls/castle_face.png"><p class="mute">камень большой стены</p></div><div class="card"><h4>castle_walkway.png</h4><img class="ref" alt="плиты хода и полов" src="../../art-reviews/gemini-walls/castle_walkway.png"><p class="mute">плиты хода и полов</p></div><div class="card"><h4>castle_tower.png</h4><img class="ref" alt="башня целиком" src="../../art-reviews/gemini-walls/castle_tower.png"><p class="mute">башня целиком</p></div><div class="card"><h4>castle_gatehouse.png</h4><img class="ref" alt="ворота" src="../../art-reviews/gemini-walls/castle_gatehouse.png"><p class="mute">ворота</p></div><div class="card"><h4>castle_merlon_front.png</h4><img class="ref" alt="зубец спереди" src="../../art-reviews/gemini-walls/castle_merlon_front.png"><p class="mute">зубец спереди</p></div><div class="card"><h4>castle_merlon_side.png</h4><img class="ref" alt="зубец стены вдаль" src="../../art-reviews/gemini-walls/castle_merlon_side.png"><p class="mute">зубец стены вдаль</p></div><div class="card"><h4>castle_gate_leaf.png</h4><img class="ref" alt="дуб и кованое железо" src="../../art-reviews/gemini-walls/castle_gate_leaf.png"><p class="mute">дуб и кованое железо</p></div><div class="card"><h4>palisade_stakes.png</h4><img class="ref" alt="колья частокола" src="../../art-reviews/gemini-walls/palisade_stakes.png"><p class="mute">колья частокола</p></div></div>
+<h4>Как это должно выглядеть</h4>
+<p><b>Образец — постройки игры.</b> Их прикладывать к запросу. С них брать материал, прорисовку, свет и цвет. Угол зрения с них <b>не брать</b>: дома стоят боком, а стены нужны строго спереди.</p>
+<div class="grid"><div class="card"><h4>stone_home.png</h4><img class="ref" alt="Каменный дом" src="../../assets/fantasy-village-v1/stone_home.png"><p class="mute">камень, мох, плющ<br><code>engine/assets/fantasy-village-v1</code></p></div><div class="card"><h4>thatch_cottage.png</h4><img class="ref" alt="Дом под соломой" src="../../assets/fantasy-village-v1/thatch_cottage.png"><p class="mute">дикий камень, балки<br><code>engine/assets/fantasy-village-v1</code></p></div><div class="card"><h4>garden_gate.png</h4><img class="ref" alt="Калитка" src="../../assets/fantasy-village-v1/garden_gate.png"><p class="mute">доски, кованое железо<br><code>engine/assets/fantasy-village-v1</code></p></div><div class="card"><h4>fence.png</h4><img class="ref" alt="Плетень" src="../../assets/matter-fire-v1/fence.png"><p class="mute">брёвна, кора, верёвка<br><code>engine/assets/matter-fire-v1</code></p></div></div>
+<ul>
+<li>Каждый камень и каждая доска прописаны: сколы, трещины, волокна, мох в швах. Цвет соседних камней слегка разный.</li>
+<li>Стены старые, тяжёлые и настоящие. Не игрушечные, не мультяшные: без гладких серых плоскостей, одинаковых кирпичиков и толстой чёрной обводки.</li>
+<li>Свет тёплый, сверху слева.</li>
+<li>Камень у всей большой стены один и тот же, у всей каменной стены тоже.</li>
+</ul>
+<h4>Откуда смотрим</h4>
+<p>Камера в игре не крутится. У любой стены видно только <b>лицо и полоску верха</b>, а у стены, уходящей вдаль, почти один верх. Боковых граней не видно никогда.</p>
+<div class="grid"><div class="card"><h4>walls_scheme_stone.png</h4><img class="ref" alt="Схема: крепость с четырёх сторон" src="art/walls_scheme_stone.png"></div><div class="card"><h4>walls_scheme_wood.png</h4><img class="ref" alt="Схема: частокол с четырёх сторон" src="art/walls_scheme_wood.png"></div></div>
+<p><b>Что должно получиться.</b> Крепость уже собрана из первых картинок. Серые плиты, рыжие двери, лестницы и человечек временные, их и заменят новые рисунки.</p>
+<div class="grid"><div class="card"><h4>walls_scheme_castle.png</h4><img class="ref" alt="Собранная крепость: лестницы выводят на стену" src="art/walls_scheme_castle.png"><p class="mute">лестница кончается площадкой вровень со стеной</p></div><div class="card"><h4>walls_scheme_tower.png</h4><img class="ref" alt="Башня целая и башня, в которую вошёл герой" src="art/walls_scheme_tower.png"><p class="mute">герой вошёл в башню: верх исчез, виден <code>tower_floor</code></p></div></div>
+<p>Башню целиком заново <b>не рисовать</b>: <code>castle_tower</code> годится, игра сама разрежет её на низ и верх. Нужны только пол <code>tower_floor</code> и столбик <code>tower_jamb</code>. Выходы в кольце стены прорежет тоже игра, поэтому кольцо рисовать сплошным.</p>
+<p><b>Две первые схемы — чертёж, а не образец красоты.</b> По нему понимать только угол и как части сойдутся. Плоские цвета и простые формы не повторять. Лежит в <code>engine/docs/materials/art</code>.</p>
+<h4>Как работать</h4>
+<ol>
+<li>Брать картинки из списка ниже по порядку: сначала крепость, потом частокол, потом каменная стена и общее. Кнопка копирует готовый запрос вместе с общими правилами.</li>
+<li>Приложить образцы, названные в карточке. <code>castle_…</code> и <code>palisade_stakes</code> — готовые картинки из <code>engine/art-reviews/gemini-walls</code>, остальные — постройки игры, показанные выше.</li>
+<li>После первых трёх (<code>tower_floor</code>, <code>tower_jamb</code>, <code>castle_door</code>) показать автору рядом с <code>castle_tower</code>.</li>
+<li><code>wall_face</code> задаёт камень маленькой стены. Удачную прикладывать ко всем следующим <code>wall_…</code>.</li>
+<li>Складывать PNG в полном размере, фон <code>#FF00FF</code>, в <code>engine/art-reviews/codex-walls/имя.png</code>. Фон не вырезать, не уменьшать, в <code>engine/assets</code> не класть: это сделает программист, здесь это отличается от остальных заданий.</li>
+<li>Готовое отметить в блоке <code>pictures-walls</code>: <code>[ ]</code> на <code>[x]</code>.</li>
+</ol>
+<!--walls-list-->
+<h4>Если вышло не так</h4>
+<table>
+<tr><th>Что не так</th><th>Что исправить</th></tr>
+<tr><td>Видна боковая грань</td><td><code>Redo: strictly frontal, remove the side face, all vertical lines vertical.</code></td></tr>
+<tr><td>В проёме двери</td><td><code>Same image, but the opening must be empty flat magenta, no doors.</code></td></tr>
+<tr><td>Фон с тенью или узором</td><td><code>Same image on perfectly flat #FF00FF, no shadow, no ground.</code></td></tr>
+<tr><td>Выглядит игрушечно</td><td><code>Too toy-like. Paint every stone individually with wear, chips and moss, realistic weight, same finish as the attached cottage.</code></td></tr>
+<tr><td>Пол башни плоский, как блин</td><td><code>Same image, but seen more from above: the oval must be three quarters as high as it is wide.</code></td></tr>
+<tr><td>В кольце башни проход или дверь</td><td><code>Same image, but the low wall must be one full unbroken ring without any opening.</code></td></tr>
+<tr><td>Лестница без площадки</td><td><code>Same staircase, but add a flat landing after the last step, level with it.</code></td></tr>
+<tr><td>Камень другой</td><td><code>Use exactly the stone of the attached castle_face.</code></td></tr>
+</table>
+<h4>Чего не рисовать</h4>
+<p>Стену отдельно для каждой стороны, углы, вторую створку, открытые ворота, ворота сбоку и разрушенные стены. Это игра соберёт из тех же картинок.</p>
 <p>Значки умений (пункт 4) пока не рисовать.</p>
 <h3>1. Оружие, щиты, броня, шлемы, перчатки, инструменты — только в Asset Composer</h3>
 <p><b>Плоские картинки для них не рисовать:</b> значок в сумке игра берёт из модели на персонаже. Репозиторий <code>Hamec01/asset-composer</code>, папка <code>artifacts/asset-composer</code> (у автора <code>E:\vectoreditor\artifacts\asset-composer</code>). Перед работой прочитать там <code>AGENTS.md</code>.</p>
@@ -219,7 +268,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <li><code>guard</code> — грозит: кошка выгнула спину, собака рычит, гусь вытянул шею и шипит, петух распушил шею, бык роет землю, баран опустил рога. 8, по кругу.</li>
 <li><code>attack</code> — удар на кадрах 3–5: кошка бьёт лапой, собака кусает, гусь щиплет, петух бьёт шпорами, бык и баран бьют рогами. 12, один раз.</li>
 </ul>
-<p><b>Кости</b> — как в пункте 6, по одной картинке на вид. Детёнышей отдельно не рисовать: игра уменьшает взрослых. Осёл — в пункте 11, вместе с лошадьми.</p>
+<p><b>Кости</b> у кошки, собаки и петуха свои, они готовы. Остальным видам отдельно не рисовать: нужна одна общая груда <code>bones_pile</code>, холст как в пункте 6: игра сама подгонит её под длину животного, от кошки до коровы. Детёнышей отдельно не рисовать: игра уменьшает взрослых. Осёл — в пункте 11, вместе с лошадьми.</p>
 <p><b>Порядок:</b> дворняга, полосатая кошка, курица, петух, пятнистая корова, свинья, овца; их показать автору, потом остальных. Список — раздел 1.10.</p>
 <h3>11. Лошади: породы, сбруя, броня, верховая езда</h3>
 <p><b>Самое подробное задание: чиби будут на них ездить.</b> Поэтому лошадь не рисовать лентами, а собрать из частей в Asset Composer, как собраны сами чиби. Тогда движения делаются один раз, а броня надевается на любую лошадь того же сложения и двигается вместе с ней.</p>
@@ -295,8 +344,15 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <li>Остальные движения, затем Золотая Дюна, степняк, Титан, Бегун, Зеленогрив, Странник, остальные масти, осёл.</li>
 <li>Броня: лёгкая, средняя, тяжёлая. Вьюки.</li>
 </ol>
-<p><b>Сдавать</b> набором <code>horse-rig-v1</code> рядом с <code>chibi-rig-v1</code>, такого же устройства: <code>manifest.json</code>, <code>animations-light.json</code> и так далее вместо возрастов, папка <code>looks</code>. Отметить готовое в таблице вещей в пункте 1. Кости лошади <code>bones_horse</code> — в списке, раздел 1.10.</p>
+<p><b>Сдавать</b> набором <code>horse-rig-v1</code> рядом с <code>chibi-rig-v1</code>, такого же устройства: <code>manifest.json</code>, <code>animations-light.json</code> и так далее вместо возрастов, папка <code>looks</code>. Отметить готовое в таблице вещей в пункте 1. Кости лошади отдельно не рисовать: будет общая груда <code>bones_pile</code>.</p>
 <p><b>Потом, не сейчас:</b> тягловые звери Тел’фарена. Муррок — низкий, упрямый, грубая шерсть, широкие копыта. Грондар — серый исполин с костяным гребнем и двумя наростами на спине, между ними вяжут тюки.</p>
+</template>
+<template id="task-gemini">
+<h2 id="t-gemini">Gemini: заданий сейчас нет</h2>
+<p><b>Ничего не рисовать.</b> Все восемь картинок Gemini приняты: камень, дерево и железо хорошие и пойдут в игру. Остальные картинки для стен, 18 штук, начиная с <code>tower_floor</code>, <b>переданы Кодексу</b>. Их не брать, даже когда обновится квота и даже если раньше было обещано продолжить.</p>
+<p>Сделанные файлы лежат в <code>engine/art-reviews/gemini-walls</code>. Не менять и не перерисовывать: по ним Кодекс подбирает камень и дерево.</p>
+<p class="mute">Новое задание для Gemini появится в этом разделе. Пока его здесь нет, работы нет.</p>
+<!--gemini-list-->
 </template>
 <template id="task-code">
 <h2 id="t-code">Программисту: что сделать в игре</h2>
@@ -318,6 +374,28 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <p><b>Уже сделано:</b> материалы, состав и вес вещей, запрет вещи без рецепта, вес героя, сумка, мешочек и его исчезновение.</p>
 <p><b>Пока не делать:</b> кузницу и ремёсла, добычу жил и деревьев, коня и осла.</p>
 <p><b>Готово, если:</b> перчатки надеваются и снимаются, ладони героя меняют вид, в сумке виден значок пары, состав сохраняется после загрузки; все проверки движка проходят.</p>
+<h3>Стены: кисть (картинки начал Gemini, доделывает Кодекс)</h3>
+<p>Готово: кисть и частокол (<code>Library/Walls.cs</code>, <code>NativeViewport.Walls.cs</code>, <code>WallsPanel.cs</code>). Остальное ниже — план.</p>
+<ol>
+<li><b>Стена — линия на земле</b>, а не россыпь картинок: вид, точки, ворота и башни на линии. Автор ведёт кистью, линия выравнивается, рядом с началом замыкается. Кадр собирается из неё при показе, поэтому стену можно потом двигать за точки.</li>
+<li><b>Стороны игра понимает сама:</b> точка на высоте <code>h</code> видна на <code>h</code> выше своего места. Из этого одинаково выходят дальняя, ближняя, боковая и косая стена: лицо и полоса верха. Зубцы стоят по внешнему краю; у замкнутой стены внешняя сторона известна, у незамкнутой её меняет кнопка.</li>
+<li><b>Две толщины.</b> Большая крепостная стена широкая, 3 м: по верху ходят. Каменная стена 3 м высотой тонкая, по ней и по частоколу не ходят. Толщину и «можно ходить» автор меняет у стены в свойствах.</li>
+<li><b>Верх стены — второй этаж.</b> У каждого есть высота: на земле или на стене. Кто наверху, ходит только по верхней дорожке, рисуется на высоту стены выше и вниз не падает. Внизу и наверху друг друга не толкают. Мечом с земли до верха не достать, стрелой можно в обе стороны, зубцы часть стрел останавливают.</li>
+<li><b>Лестницы</b> автор ставит щелчком с внутренней стороны стены: у дальней стены лестница идёт вбок, у боковой — от нас вверх. Наверху площадка вровень со стеной, край стены перед ней открыт. Идёшь по ней — высота плавно растёт. С изнанки ближней стены лестницы не видно, там поднимаются через башню.</li>
+<li><b>Башня — не монолит, а этажи.</b> Внизу комната, на уровне стены круглая площадка <code>tower_floor</code>, наверху открытая площадка с зубцами. Картинка <code>castle_tower</code> режется по высоте хода на низ и верх, лишние ряды камня игра вставляет сама.</li>
+<li><b>Проход через башню.</b> Ход по стене продолжается полом башни, без загрузки и без отдельной комнаты: герой просто идёт со стены на стену. Когда он подходит к башне по верху ближе 1,5 м, верх плавно исчезает, отошёл — возвращается. Открывается только та башня, в которой герой. Врага внутри закрытой башни не видно.</li>
+<li><b>Выходы.</b> Кольцо <code>tower_floor</code> игра прорезает там, где к башне подходят стены, с любой из четырёх сторон, и ставит по краям <code>tower_jamb</code>. Если выход смотрит на нас, на целой башне видна дверь <code>castle_door</code>. Вход сзади или сбоку подсвечивается под мышью.</li>
+<li><b>Между этажами:</b> дверь внизу ведёт в комнату башни, такую же, как в доме. Из неё по <code>tower_ladder</code> через люк <code>tower_hatch</code> на уровень стены, оттуда так же на верхнюю площадку.</li>
+<li><b>Герой на земле за башней:</b> она целиком становится прозрачной, как дома.</li>
+<li><b>Стража</b> умеет подняться сама: путь ищется через лестницы, двери и башни. Лучнику можно назначить место на стене.</li>
+<li><b>Углы и ворота:</b> стена начинается от края башни и на неё не заходит. В проёме ворот лица стены нет, а ход над воротами не прерывается.</li>
+<li><b>Глубина:</b> стена режется на куски около метра, каждый стоит в общем порядке по своему нижнему краю. Герой проходит за ближней стеной и перед дальней. Стена, закрывшая героя, становится прозрачной, как дома.</li>
+<li><b>Проход:</b> каждый кусок — препятствие толщиной в стену, путь зверей и людей его обходит. Через частокол не перепрыгнуть.</li>
+<li><b>Ворота</b> ставятся щелчком по линии, башни — на углах сами и щелчком где угодно. Створки открываются и закрываются, закрытые не пускают. В боковой стене ворота видны как надвратная постройка с проездом и распахнутыми наружу створками.</li>
+<li><b>Слабые компьютеры:</b> рисуются только куски в кадре, картинки общие на все стены.</li>
+<li>Сами стены на карту не ставить: их рисует автор.</li>
+<li><b>Порядок работы:</b> кисть и частокол; каменная и крепостная стена, башни, ворота; ход по верху, лестницы и проход через башни; комнаты башен; стража и лучники наверху.</li>
+</ol>
 <h3>Что лежит в stock</h3>
 </template>
 
@@ -808,6 +886,9 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 
 # 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)
 [ ] | skill_leap_of_faith | 128 | leap | сумка | «Прыжок веры»: воин падает сверху с занесённым мечом, под ним трескается земля
+[ ] | skill_double_strike | 128 | double | сумка | «Двойной удар»: клинок проходит туда и сразу обратно, два светлых следа крест-накрест
+[ ] | skill_whirl | 128 | spin | сумка | «Круговой удар»: воин крутится с мечом, вокруг него светлое кольцо от кончика клинка
+[ ] | skill_lunge | 128 | lunge | сумка | «Выпад»: воин летит вперёд за вытянутым мечом, позади светлые линии скорости
 [ ] | skill_shield_bash | 128 | bash | сумка | «Удар щитом»: щит бьёт вперёд, от него волна удара
 [ ] | skill_second_wind | 128 | passive | сумка | «Второе дыхание»: израненный герой бежит из последних сил, за ним вихрь
 [ ] | skill_third_arrow | 128 | passive | сумка | «Третья стрела»: три стрелы, третья раскалена
@@ -902,18 +983,18 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | market_cart_broken | 256 | matter | мир | обломки повозки: борта врозь, колесо лежит отдельно | engine/assets/matter-fire-v1/market_cart_broken.png
 
 # 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)
-[ ] | cat_tabby_idle | 4096 | cat | мир | кошка полосатая: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_walk | 4096 | cat | мир | кошка полосатая: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_run | 4096 | cat | мир | кошка полосатая: бежит; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_eat | 4096 | cat | мир | кошка полосатая: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_sleep | 4096 | cat | мир | кошка полосатая: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_hurt | 4096 | cat | мир | кошка полосатая: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_death | 4096 | cat | мир | кошка полосатая: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_sit | 4096 | cat | мир | кошка полосатая: сидит; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_alert | 4096 | cat | мир | кошка полосатая: настороже, уши торчком; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_guard | 4096 | cat | мир | кошка полосатая: грозит; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_attack | 4096 | cat | мир | кошка полосатая: бьёт; лента из 8 кадров, вправо и влево
-[ ] | cat_tabby_voice | 4096 | cat | мир | кошка полосатая: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | cat_tabby_idle | 4096 | cat | мир | кошка полосатая: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_idle-right.png
+[x] | cat_tabby_walk | 4096 | cat | мир | кошка полосатая: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_walk-right.png
+[x] | cat_tabby_run | 4096 | cat | мир | кошка полосатая: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_run-right.png
+[x] | cat_tabby_eat | 4096 | cat | мир | кошка полосатая: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_eat-right.png
+[x] | cat_tabby_sleep | 4096 | cat | мир | кошка полосатая: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_sleep-right.png
+[x] | cat_tabby_hurt | 4096 | cat | мир | кошка полосатая: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_hurt-right.png
+[x] | cat_tabby_death | 4096 | cat | мир | кошка полосатая: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_death-right.png
+[x] | cat_tabby_sit | 4096 | cat | мир | кошка полосатая: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_sit-right.png
+[x] | cat_tabby_alert | 4096 | cat | мир | кошка полосатая: настороже, уши торчком; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_alert-right.png
+[x] | cat_tabby_guard | 4096 | cat | мир | кошка полосатая: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_guard-right.png
+[x] | cat_tabby_attack | 4096 | cat | мир | кошка полосатая: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_attack-right.png
+[x] | cat_tabby_voice | 4096 | cat | мир | кошка полосатая: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cat_tabby_voice-right.png
 [ ] | cat_ginger_idle | 4096 | cat | мир | кошка рыжая: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | cat_ginger_walk | 4096 | cat | мир | кошка рыжая: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | cat_ginger_run | 4096 | cat | мир | кошка рыжая: бежит; лента из 8 кадров, вправо и влево
@@ -938,18 +1019,18 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | cat_black_guard | 4096 | cat | мир | кошка чёрная: грозит; лента из 8 кадров, вправо и влево
 [ ] | cat_black_attack | 4096 | cat | мир | кошка чёрная: бьёт; лента из 8 кадров, вправо и влево
 [ ] | cat_black_voice | 4096 | cat | мир | кошка чёрная: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_idle | 4096 | dog | мир | дворняга: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_walk | 4096 | dog | мир | дворняга: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_run | 4096 | dog | мир | дворняга: бежит; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_eat | 4096 | dog | мир | дворняга: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_sleep | 4096 | dog | мир | дворняга: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_hurt | 4096 | dog | мир | дворняга: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_death | 4096 | dog | мир | дворняга: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_sit | 4096 | dog | мир | дворняга: сидит; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_alert | 4096 | dog | мир | дворняга: настороже, уши торчком; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_guard | 4096 | dog | мир | дворняга: грозит; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_attack | 4096 | dog | мир | дворняга: бьёт; лента из 8 кадров, вправо и влево
-[ ] | dog_mutt_voice | 4096 | dog | мир | дворняга: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | dog_mutt_idle | 4096 | dog | мир | дворняга: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_idle-right.png
+[x] | dog_mutt_walk | 4096 | dog | мир | дворняга: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_walk-right.png
+[x] | dog_mutt_run | 4096 | dog | мир | дворняга: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_run-right.png
+[x] | dog_mutt_eat | 4096 | dog | мир | дворняга: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_eat-right.png
+[x] | dog_mutt_sleep | 4096 | dog | мир | дворняга: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_sleep-right.png
+[x] | dog_mutt_hurt | 4096 | dog | мир | дворняга: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_hurt-right.png
+[x] | dog_mutt_death | 4096 | dog | мир | дворняга: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_death-right.png
+[x] | dog_mutt_sit | 4096 | dog | мир | дворняга: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_sit-right.png
+[x] | dog_mutt_alert | 4096 | dog | мир | дворняга: настороже, уши торчком; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_alert-right.png
+[x] | dog_mutt_guard | 4096 | dog | мир | дворняга: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_guard-right.png
+[x] | dog_mutt_attack | 4096 | dog | мир | дворняга: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_attack-right.png
+[x] | dog_mutt_voice | 4096 | dog | мир | дворняга: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_voice-right.png
 [ ] | dog_shepherd_idle | 4096 | dog | мир | пастушья собака: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | dog_shepherd_walk | 4096 | dog | мир | пастушья собака: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | dog_shepherd_run | 4096 | dog | мир | пастушья собака: бежит; лента из 8 кадров, вправо и влево
@@ -986,14 +1067,14 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | dog_mastiff_guard | 4096 | dog | мир | сторожевой пёс: грозит; лента из 8 кадров, вправо и влево
 [ ] | dog_mastiff_attack | 4096 | dog | мир | сторожевой пёс: бьёт; лента из 8 кадров, вправо и влево
 [ ] | dog_mastiff_voice | 4096 | dog | мир | сторожевой пёс: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_idle | 4096 | pig | мир | свинья розовая: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_walk | 4096 | pig | мир | свинья розовая: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_run | 4096 | pig | мир | свинья розовая: бежит; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_eat | 4096 | pig | мир | свинья розовая: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_sleep | 4096 | pig | мир | свинья розовая: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_hurt | 4096 | pig | мир | свинья розовая: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_death | 4096 | pig | мир | свинья розовая: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | pig_pink_voice | 4096 | pig | мир | свинья розовая: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | pig_pink_idle | 4096 | pig | мир | свинья розовая: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_idle-right.png
+[x] | pig_pink_walk | 4096 | pig | мир | свинья розовая: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_walk-right.png
+[x] | pig_pink_run | 4096 | pig | мир | свинья розовая: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_run-right.png
+[x] | pig_pink_eat | 4096 | pig | мир | свинья розовая: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_eat-right.png
+[x] | pig_pink_sleep | 4096 | pig | мир | свинья розовая: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_sleep-right.png
+[x] | pig_pink_hurt | 4096 | pig | мир | свинья розовая: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_hurt-right.png
+[x] | pig_pink_death | 4096 | pig | мир | свинья розовая: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_death-right.png
+[x] | pig_pink_voice | 4096 | pig | мир | свинья розовая: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_voice-right.png
 [ ] | pig_spotted_idle | 4096 | pig | мир | свинья пятнистая: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | pig_spotted_walk | 4096 | pig | мир | свинья пятнистая: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | pig_spotted_run | 4096 | pig | мир | свинья пятнистая: бежит; лента из 8 кадров, вправо и влево
@@ -1002,15 +1083,15 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | pig_spotted_hurt | 4096 | pig | мир | свинья пятнистая: вздрагивает от удара; лента из 8 кадров, вправо и влево
 [ ] | pig_spotted_death | 4096 | pig | мир | свинья пятнистая: падает на бок и лежит; лента из 8 кадров, вправо и влево
 [ ] | pig_spotted_voice | 4096 | pig | мир | свинья пятнистая: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_idle | 4096 | hen | мир | курица рыжая: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_walk | 4096 | hen | мир | курица рыжая: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_run | 4096 | hen | мир | курица рыжая: бежит; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_eat | 4096 | hen | мир | курица рыжая: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_sleep | 4096 | hen | мир | курица рыжая: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_hurt | 4096 | hen | мир | курица рыжая: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_death | 4096 | hen | мир | курица рыжая: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_sit | 4096 | hen | мир | курица рыжая: сидит; лента из 8 кадров, вправо и влево
-[ ] | hen_brown_voice | 4096 | hen | мир | курица рыжая: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | hen_brown_idle | 4096 | hen | мир | курица рыжая: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_idle-right.png
+[x] | hen_brown_walk | 4096 | hen | мир | курица рыжая: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_walk-right.png
+[x] | hen_brown_run | 4096 | hen | мир | курица рыжая: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_run-right.png
+[x] | hen_brown_eat | 4096 | hen | мир | курица рыжая: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_eat-right.png
+[x] | hen_brown_sleep | 4096 | hen | мир | курица рыжая: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_sleep-right.png
+[x] | hen_brown_hurt | 4096 | hen | мир | курица рыжая: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_hurt-right.png
+[x] | hen_brown_death | 4096 | hen | мир | курица рыжая: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_death-right.png
+[x] | hen_brown_sit | 4096 | hen | мир | курица рыжая: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_sit-right.png
+[x] | hen_brown_voice | 4096 | hen | мир | курица рыжая: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_voice-right.png
 [ ] | hen_white_idle | 4096 | hen | мир | курица белая: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | hen_white_walk | 4096 | hen | мир | курица белая: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | hen_white_run | 4096 | hen | мир | курица белая: бежит; лента из 8 кадров, вправо и влево
@@ -1020,16 +1101,16 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | hen_white_death | 4096 | hen | мир | курица белая: падает на бок и лежит; лента из 8 кадров, вправо и влево
 [ ] | hen_white_sit | 4096 | hen | мир | курица белая: сидит; лента из 8 кадров, вправо и влево
 [ ] | hen_white_voice | 4096 | hen | мир | курица белая: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_idle | 4096 | rooster | мир | петух: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_walk | 4096 | rooster | мир | петух: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_run | 4096 | rooster | мир | петух: бежит; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_eat | 4096 | rooster | мир | петух: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_sleep | 4096 | rooster | мир | петух: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_hurt | 4096 | rooster | мир | петух: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_death | 4096 | rooster | мир | петух: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_guard | 4096 | rooster | мир | петух: грозит; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_attack | 4096 | rooster | мир | петух: бьёт; лента из 8 кадров, вправо и влево
-[ ] | rooster_red_voice | 4096 | rooster | мир | петух: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | rooster_red_idle | 4096 | rooster | мир | петух: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_idle-right.png
+[x] | rooster_red_walk | 4096 | rooster | мир | петух: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_walk-right.png
+[x] | rooster_red_run | 4096 | rooster | мир | петух: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_run-right.png
+[x] | rooster_red_eat | 4096 | rooster | мир | петух: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_eat-right.png
+[x] | rooster_red_sleep | 4096 | rooster | мир | петух: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_sleep-right.png
+[x] | rooster_red_hurt | 4096 | rooster | мир | петух: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_hurt-right.png
+[x] | rooster_red_death | 4096 | rooster | мир | петух: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_death-right.png
+[x] | rooster_red_guard | 4096 | rooster | мир | петух: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_guard-right.png
+[x] | rooster_red_attack | 4096 | rooster | мир | петух: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_attack-right.png
+[x] | rooster_red_voice | 4096 | rooster | мир | петух: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_voice-right.png
 [ ] | goose_white_idle | 4096 | goose | мир | гусь: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | goose_white_walk | 4096 | goose | мир | гусь: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | goose_white_run | 4096 | goose | мир | гусь: бежит; лента из 8 кадров, вправо и влево
@@ -1040,14 +1121,14 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | goose_white_guard | 4096 | goose | мир | гусь: грозит; лента из 8 кадров, вправо и влево
 [ ] | goose_white_attack | 4096 | goose | мир | гусь: бьёт; лента из 8 кадров, вправо и влево
 [ ] | goose_white_voice | 4096 | goose | мир | гусь: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_idle | 4096 | cow | мир | корова пятнистая: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_walk | 4096 | cow | мир | корова пятнистая: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_run | 4096 | cow | мир | корова пятнистая: бежит; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_eat | 4096 | cow | мир | корова пятнистая: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_sleep | 4096 | cow | мир | корова пятнистая: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_hurt | 4096 | cow | мир | корова пятнистая: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_death | 4096 | cow | мир | корова пятнистая: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | cow_spotted_voice | 4096 | cow | мир | корова пятнистая: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | cow_spotted_idle | 4096 | cow | мир | корова пятнистая: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_idle-right.png
+[x] | cow_spotted_walk | 4096 | cow | мир | корова пятнистая: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_walk-right.png
+[x] | cow_spotted_run | 4096 | cow | мир | корова пятнистая: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_run-right.png
+[x] | cow_spotted_eat | 4096 | cow | мир | корова пятнистая: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_eat-right.png
+[x] | cow_spotted_sleep | 4096 | cow | мир | корова пятнистая: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_sleep-right.png
+[x] | cow_spotted_hurt | 4096 | cow | мир | корова пятнистая: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_hurt-right.png
+[x] | cow_spotted_death | 4096 | cow | мир | корова пятнистая: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_death-right.png
+[x] | cow_spotted_voice | 4096 | cow | мир | корова пятнистая: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/cow_spotted_voice-right.png
 [ ] | cow_brown_idle | 4096 | cow | мир | корова бурая: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | cow_brown_walk | 4096 | cow | мир | корова бурая: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | cow_brown_run | 4096 | cow | мир | корова бурая: бежит; лента из 8 кадров, вправо и влево
@@ -1066,14 +1147,14 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | bull_black_guard | 4096 | bull | мир | бык: грозит; лента из 8 кадров, вправо и влево
 [ ] | bull_black_attack | 4096 | bull | мир | бык: бьёт; лента из 8 кадров, вправо и влево
 [ ] | bull_black_voice | 4096 | bull | мир | бык: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_idle | 4096 | sheep | мир | овца: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_walk | 4096 | sheep | мир | овца: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_run | 4096 | sheep | мир | овца: бежит; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_eat | 4096 | sheep | мир | овца: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_sleep | 4096 | sheep | мир | овца: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_hurt | 4096 | sheep | мир | овца: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_death | 4096 | sheep | мир | овца: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | sheep_white_voice | 4096 | sheep | мир | овца: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | sheep_white_idle | 4096 | sheep | мир | овца: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_idle-right.png
+[x] | sheep_white_walk | 4096 | sheep | мир | овца: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_walk-right.png
+[x] | sheep_white_run | 4096 | sheep | мир | овца: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_run-right.png
+[x] | sheep_white_eat | 4096 | sheep | мир | овца: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_eat-right.png
+[x] | sheep_white_sleep | 4096 | sheep | мир | овца: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_sleep-right.png
+[x] | sheep_white_hurt | 4096 | sheep | мир | овца: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_hurt-right.png
+[x] | sheep_white_death | 4096 | sheep | мир | овца: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_death-right.png
+[x] | sheep_white_voice | 4096 | sheep | мир | овца: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/sheep_white_voice-right.png
 [ ] | ram_white_idle | 4096 | ram | мир | баран: спокойно стоит; лента из 8 кадров, вправо и влево
 [ ] | ram_white_walk | 4096 | ram | мир | баран: идёт шагом; лента из 8 кадров, вправо и влево
 [ ] | ram_white_run | 4096 | ram | мир | баран: бежит; лента из 8 кадров, вправо и влево
@@ -1084,18 +1165,10 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | ram_white_guard | 4096 | ram | мир | баран: грозит; лента из 8 кадров, вправо и влево
 [ ] | ram_white_attack | 4096 | ram | мир | баран: бьёт; лента из 8 кадров, вправо и влево
 [ ] | ram_white_voice | 4096 | ram | мир | баран: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | bones_cat | 320 | bones | мир | скелет кошки, лежит на боку
-[ ] | bones_dog | 320 | bones | мир | скелет собаки, лежит на боку
-[ ] | bones_pig | 320 | bones | мир | скелет свиньи, лежит на боку
-[ ] | bones_hen | 320 | bones | мир | скелет курицы, лежит на боку
-[ ] | bones_rooster | 320 | bones | мир | скелет петуха, со шпорами, лежит на боку
-[ ] | bones_goose | 320 | bones | мир | скелет гуся, длинная шея, лежит на боку
-[ ] | bones_cow | 320 | bones | мир | скелет коровы, короткие рога, лежит на боку
-[ ] | bones_bull | 320 | bones | мир | скелет быка, широкие рога, лежит на боку
-[ ] | bones_sheep | 320 | bones | мир | скелет овцы, лежит на боку
-[ ] | bones_ram | 320 | bones | мир | скелет барана, закрученные рога, лежит на боку
-[ ] | bones_horse | 320 | bones | мир | скелет лошади, лежит на боку
-[ ] | bones_donkey | 320 | bones | мир | скелет осла, лежит на боку
+[x] | bones_cat | 320 | bones | мир | скелет кошки, лежит на боку | engine/assets/remains-v1/bones_cat.png
+[x] | bones_dog | 320 | bones | мир | скелет собаки, лежит на боку | engine/assets/remains-v1/bones_dog.png
+[x] | bones_pile | 320 | bones | мир | общая груда старых костей для домашних животных без своего скелета, лошади и осла: рёбра, кости лап, без черепа; сейчас вместо неё временная, сложенная из значка кости | engine/assets/remains-v1/bones_pile.png
+[x] | bones_rooster | 320 | bones | мир | скелет петуха, со шпорами, лежит на боку | engine/assets/remains-v1/bones_rooster.png
 
 # 2. Следом: откуда это добывают (жилы, деревья, кусты)
 [x] | vein_tin | 256 | tin | мир | выход породы высотой около метра с хорошо видной жилой: тусклый серо-белый | engine/assets/materials-v1/vein_tin.png
@@ -1525,6 +1598,50 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | tree_aspen | 450 | aspen | мир | дерево целиком, без корней и земли: осина | engine/assets/nature-expansion-v1/aspen.png
 [x] | tree_rowan | 450 | rowan | мир | дерево целиком, без корней и земли: рябина с ягодами | engine/assets/nature-expansion-v1/rowan.png
 </script>
+<script type="text/plain" id="pictures-gemini">
+# СТОП: у Gemini заданий больше нет. Здесь только его 8 готовых картинок. Остальные 18 передано Кодексу (блок pictures-walls), Gemini их НЕ берёт и сюда строк не добавляет.
+# галочка | имя файла без .png | предмет или текстура | образцы | что это | что просить у модели
+
+# Сделано Gemini
+[x] | castle_face | текстура | stone_home | большая стена, лицо: крупные тёсаные блоки ровными рядами | TEXTURE, wide image 2:1. The front face of a great castle wall: large squared stone blocks in regular horizontal courses, about ten courses high. Each block is painted individually: chipped corners, chisel marks, shallow cracks, lichen, thin moss in some joints, narrow deep mortar joints. Colour varies gently from block to block, warm grey with ochre and cool bluish stones. Even lighting over the whole image, no arrow slits, no single block that catches the eye. The LEFT and RIGHT edges must continue each other seamlessly when the image is repeated sideways.
+[x] | castle_merlon_front | предмет | stone_home, castle_face | один зубец большой стены спереди | OBJECT, square image. ONE single battlement (merlon) of the castle wall, exactly the stone of castle_face: a massive block of masonry about as wide as high, two or three courses, with a worn sloped capstone. Its top is visible as a strip above the front. Nothing below it.
+[x] | castle_tower | предмет | stone_home, castle_face | большая круглая башня, без крыши и двери | OBJECT, tall image. A great ROUND castle tower, exactly the stone of castle_face, a little higher than the wall: projecting crown on stone corbels with a ring of battlements, paved open top seen from slightly above as a flattened ellipse, two narrow arrow slits, the base ends in a gentle downward curve. Heavy and old: weathering streaks below the crown, moss near the base. Symmetrical outline left and right. No door, no roof, no flag.
+[x] | castle_gatehouse | предмет | stone_home, castle_face | большие ворота: каменная часть с аркой, без створок | OBJECT, square image. The gatehouse of the castle wall, exactly the stone of castle_face, NO doors: a massive rectangular block of masonry, higher than the wall, battlements on top, one big rounded arch framed by large wedge stones, a carved keystone without any letters, an empty iron torch holder on each side. The arch opening is empty flat magenta down to the ground, about as wide as it is high.
+[x] | palisade_stakes | предмет | fence, garden_gate | частокол: восемь разных заострённых кольев в ряд, порознь | OBJECT SHEET, wide image. Eight SEPARATE vertical wooden stakes of a small village palisade in ONE row, wide magenta gaps between them, all on the same baseline, same thickness. Each is a rough round log with bark remains, wood grain, knots and drying cracks, hewn with an axe to a pale pointed top; its height is about six times its width. All eight differ slightly, one is a bit shorter. No rails, no ropes.
+[x] | castle_walkway | текстура | castle_face | ход по верху стены: плиты, вид сверху | TEXTURE, square image. The walkway on top of the castle wall seen from straight above: worn paving slabs with chipped edges, the stone of castle_face but a little lighter. Seamless on all four edges.
+[x] | castle_merlon_side | предмет | castle_merlon_front | тот же зубец для стены, уходящей вдаль | OBJECT, tall image. The same single battlement as castle_merlon_front, turned by 90 degrees for a wall that runs away from the viewer: its front is NARROW, only half as wide as high, and its top is a LONG strip going straight up behind it. Still strictly frontal, no left or right side visible.
+[x] | castle_gate_leaf | предмет | garden_gate, castle_gatehouse | одна створка больших ворот | OBJECT, tall image. ONE single leaf of a huge castle gate: thick dark oak planks, four wide forged iron bands with rows of rivets, hinges on the LEFT edge, a big iron ring at the right edge. Exactly rectangular with a straight top, twice as high as wide.
+</script>
+<script type="text/plain" id="pictures-walls">
+# Список картинок Кодекса: крепость, частокол, каменная стена. Готово: [ ] заменить на [x]. Gemini эти строки НЕ берёт.
+# галочка | имя файла без .png | предмет или текстура | образцы | что это | что просить у модели
+
+# Дальше: доделать крепость
+[x] | tower_floor | предмет | castle_tower, castle_walkway | башня изнутри на уровне стены: круглый пол и низко срезанная стена вокруг | OBJECT, square image. The inside of the round castle tower, as if its upper part had been lifted off: a ROUND paved stone floor and around it the tower wall cut off cleanly and low, about knee-high, as one full unbroken ring. Seen from above at a slant: the ring is an oval, its height exactly three quarters of its width. The cut top of the wall is a light, flat, even band of the same width all the way round; the inner side of the wall is visible at the back, a narrow strip of the outer side at the front. Exactly the stone of castle_tower, floor slabs as in castle_walkway. The floor is empty: no doors, no openings, no stairs, no furniture, no battlements. Symmetrical left and right.
+[x] | tower_jamb | предмет | castle_tower, castle_face | столбик у выхода из башни: им кончается срезанная стена | OBJECT, tall image. ONE single low square stone pier, the end of a cut castle wall beside a doorway: two or three large squared blocks, exactly the stone of castle_tower, its light flat top visible as a strip above the front. Twice as high as wide. Strictly frontal, no left or right side visible.
+[x] | castle_door | предмет | garden_gate, castle_tower | дверь башни: внизу и на стене, одна картинка на все | OBJECT, tall image. A small arched doorway of a castle tower with its door CLOSED: a frame of large wedge stones, exactly the stone of castle_face, a heavy dark oak door with two forged iron bands and an iron ring, one worn stone step below. Twice as high as wide. Flat to the viewer, no wall around the frame.
+[ ] | castle_stairs_side | предмет | castle_face, castle_walkway | лестница вдоль стены: идёт вбок и вверх, наверху площадка | OBJECT, square image. A solid stone staircase standing against a castle wall, seen exactly from its long side: it climbs from the LOWER LEFT to the UPPER RIGHT in thirteen steps and ends at the upper right in a FLAT LANDING, a level platform as long as four steps, at the height of the last step. The whole is about a third longer than high. The side below the steps and below the landing is solid masonry, exactly the stone of castle_face, down to one straight ground line. The top of every step and of the landing is visible as a strip, because we look slightly from above. No railing, no wall behind it, no left or right end face visible.
+[ ] | castle_stairs_front | предмет | castle_face, castle_walkway | лестница, идущая от нас вверх, наверху площадка | OBJECT, tall image. A straight stone staircase seen exactly from the front, climbing AWAY from the viewer: thirteen steps one above another, every step shows its narrow front and its worn top as two horizontal strips; above the last step a FLAT LANDING, one square of paving as wide as the stairs. All steps have exactly the same width, no perspective narrowing. A low stone kerb on both sides of the steps, NO kerb round the landing, exactly the stone of castle_face. Three and a half times as high as wide.
+[ ] | tower_ladder | предмет | fence, garden_gate | внутри башни: лестница наверх к люку | OBJECT, tall image. A sturdy wooden ladder inside a castle tower leading up to an open square hatch with a thick oak frame and iron corners; dim daylight in the hatch. Seen from the front. No wall behind it.
+[ ] | tower_hatch | предмет | garden_gate, castle_walkway | люк в полу башни, один на все этажи | OBJECT, square image. A square wooden trapdoor lying in the stone floor of a castle tower, CLOSED: thick oak planks, two iron bands, an iron ring, a narrow stone frame. Seen from slightly above, wider than high. Nothing else around it.
+
+# Частокол, высота 1,6 м
+[ ] | palisade_post | предмет | fence, palisade_stakes | угловой столб потолще | OBJECT, tall image. One thick corner post of the same village palisade: a stout log twice as thick as a stake and a little taller, blunt axe-cut top, two turns of old rope around it.
+[ ] | palisade_gate_frame | предмет | garden_gate, palisade_stakes | калитка: столбы и перекладина, без створок | OBJECT, square image. The frame of a small village gate, NO doors: two stout log posts and a log crossbeam with a small weathered shingled roof on top. The opening between the posts is empty flat magenta down to the ground, as wide as it is high.
+[ ] | palisade_gate_leaf | предмет | garden_gate, palisade_stakes | одна створка калитки | OBJECT, tall image. ONE single gate leaf only, no posts: vertical rough planks, two horizontal battens and one diagonal brace, two black forged strap hinges on the LEFT edge, a wooden latch at the right edge. Exactly rectangular with a straight top, twice as high as wide.
+[ ] | palisade_watchtower | предмет | thatch_cottage, palisade_stakes | деревянная вышка | OBJECT, tall image. A village wooden watchtower: four log legs with cross braces, a railed plank platform, a shingled roof, a ladder on the FRONT. Rope lashings, worn wood. All gaps between the legs are flat magenta.
+
+# Каменная стена, высота 3 м, без зубцов
+[ ] | wall_face | текстура | stone_home, thatch_cottage | лицо стены: дикий камень | TEXTURE, wide image 2:1. The front face of a village stone wall: irregular fieldstones of mixed size, each painted individually, in light crumbling mortar, a little moss in the joints. Even lighting over the whole image, no big unique stones. The LEFT and RIGHT edges must continue each other seamlessly when the image is repeated sideways.
+[ ] | wall_top | текстура | wall_face | верх стены: плоские камни, вид сверху | TEXTURE, square image. The top of the same fieldstone wall seen from straight above: one layer of broad flat capping stones, a little lighter than the face. Seamless on all four edges.
+[ ] | wall_tower | предмет | stone_home, wall_face | низкая круглая башенка | OBJECT, tall image. A low ROUND tower of the same fieldstone wall, flat open top with a low rim, the top seen from slightly above as a flattened ellipse, the base ends in a gentle downward curve. Symmetrical outline left and right. No door, no windows, no roof.
+[ ] | wall_gate_frame | предмет | stone_home, wall_face | ворота: столбы и арка, без створок | OBJECT, square image. The gate of the same fieldstone wall, NO doors: two square stone pillars and a stone arch over them, capping stones on top. The opening is empty flat magenta down to the ground, as wide as it is high.
+[ ] | wall_gate_leaf | предмет | garden_gate, stone_home | одна створка: дуб и три железные полосы | OBJECT, tall image. ONE single gate leaf only: heavy oak planks, three forged iron bands, an iron ring at the right edge, hinges on the LEFT edge. Exactly rectangular with a straight top, twice as high as wide.
+
+# Общее для обеих каменных стен
+[ ] | stone_foot | предмет | stone_home, wall_face | низ стены: камешки, трава, мох | OBJECT, very wide image. A low long strip for the foot of a stone wall where it meets the ground: fallen stones, grass tufts, moss, small weeds, uneven upper edge, nothing behind it. Ten times as wide as high. The left and right ends must continue each other when repeated sideways.
+[ ] | stone_marks | предмет | stone_home, castle_face | накладки старости: плющ, мох, трещина, скол | OBJECT SHEET, square image. Six separate overlays for old stone walls in two rows of three, wide magenta gaps between them: hanging ivy, a small ivy tuft, a moss patch, a long crack, a dark damp streak, a chipped place with broken stones. Only the marks themselves, no wall behind them.
+</script>
 <script type="text/plain" id="equipment">
 # Вещи на персонаже. [x] — модель уже есть в Asset Composer, рисовать не надо. [ ] — нужно сделать там и вписать id модели.
 # галочка | id | название | модель | примечание
@@ -1601,6 +1718,24 @@ for(const l of document.getElementById('equipment').textContent.split('\n')){
   const e={done:a[0]!=='[ ]',id:a[1],name:a[2],module:a[3],note:a[4]||'',kind};EQUIP.push(e);
   if(e.module)DONE[thumb(e.module)]='engine/docs/materials/art/'+thumb(e.module)+'.png';
 }
+// Стены: сделанное Gemini и то, что рисует Кодекс.
+const GEM=[];let gemPart='';
+for(const who of ['gemini','walls'])for(const l of document.getElementById('pictures-'+who).textContent.split('\n')){
+  if(l.startsWith('# ')){gemPart=l.slice(2).trim();continue}
+  const a=l.split('|').map(x=>x.trim());if(!/^\[[ xх]\]$/i.test(a[0]))continue;
+  GEM.push({done:a[0]!=='[ ]',name:a[1],tile:a[2]==='текстура',refs:a[3],look:a[4],ask:a[5],part:gemPart,who});
+}
+// Общие правила идут в каждый запрос картинки для стен.
+const GEM_RULES=`STYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.
+CAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.
+NO text, letters, frames, watermarks, people or animals. One image, highest resolution available.`;
+const GEM_BACK={
+  object:'BACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.',
+  tile:'BACKGROUND: none. The texture fills the whole image edge to edge, no border, no margin.'};
+const GEM_FLAT='CAMERA: perfectly flat orthographic view, every joint line exactly horizontal or natural to the stone, no perspective, no visible top or side of the wall. The attached scheme only shows where the texture goes: ignore its look and colours.';
+const gemPrompt=s=>`${s.ask}\n\n${s.tile?GEM_RULES.replace(/CAMERA:.*/,GEM_FLAT):GEM_RULES}\n${s.tile?GEM_BACK.tile:GEM_BACK.object}`;
+const gemCard=s=>`<div class="card"><h4>${s.name}.png ${s.done?'<span class="done">✓ готово</span>':''}</h4><p>${esc(s.look)}</p>${s.done&&s.who==='gemini'?`<img class="ref" loading="lazy" alt="${esc(s.look)}" src="../../art-reviews/gemini-walls/${s.name}.png"></div>`:`<p class="mute">Приложить: ${esc(s.refs)} и схему ${s.name.startsWith('palisade')?'walls_scheme_wood':'walls_scheme_stone'}</p><button data-gem="${s.name}">Копировать запрос</button><details><summary>Прочитать запрос</summary><pre>${esc(gemPrompt(s))}</pre></details></div>`}`;
+const gemList=who=>{const G=GEM.filter(s=>s.who===who);return `<p><b>Готово ${G.filter(s=>s.done).length} из ${G.length}.</b></p>`+[...new Set(G.map(s=>s.part))].map(p=>`<h3>${esc(p)}</h3><div class="grid">${G.filter(s=>s.part===p).map(gemCard).join('')}</div>`).join('')};
 const GROUP={metal:'Металлы',alloy:'Сплавы',wood:'Деревья',stone:'Камни',fuel:'Топливо и соли',gem:'Самоцветы',crystal:'Кристаллы и минералы',creature:'Части существ и ткани',plant:'Травы и грибы',liquid:'Жидкости',ritual:'Рунное и ритуальное',made:'Заготовки'};
 const SRC={'Л':'лор','Р':'старый редактор','М':'реальный мир','Н':'придумано'};
 const ROM=['','I','II','III','IV','V','VI'];
@@ -1663,7 +1798,7 @@ function open_(id){
 }
 
 let tab='tasks',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',section:''};
-const TABS={tasks:'Задания',basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Картинки'};
+const TABS={tasks:'Кодексу',gem:'Gemini',code:'Программисту',basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Картинки'};
 
 function select(key,label,opts,cur){return `<select data-f="${key}" aria-label="${label}"><option value="">${label}: все</option>${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`}
 const groupOpts=Object.entries(GROUP),biomes=[...new Set(C.materials.map(m=>m.biome))];
@@ -1702,7 +1837,9 @@ const KIND=b=>b.id.startsWith('w_')?'Оружие':b.id.startsWith('s_')?'Щит
 const stockBy={};C.stock.forEach(e=>stockBy[e.id]=e);
 const equipTable=()=>`<p><b>Есть модель: ${EQUIP.filter(e=>e.done).length} из ${EQUIP.length}. Сделать: ${EQUIP.filter(e=>!e.done).map(e=>esc(e.name.toLowerCase())).join(', ')}.</b></p><div class="scroll"><table><thead><tr><th></th><th>Вещь</th><th>Модель</th><th>Примечание</th></tr></thead><tbody>${EQUIP.map((e,i)=>(i===0||EQUIP[i-1].kind!==e.kind?`<tr><td colspan="4" class="mute">${esc(e.kind)}</td></tr>`:'')+`<tr><td>${e.done?pic(thumb(e.module)):''}</td><td>${esc(e.name)}</td><td>${e.done?`<span class="done">✓</span> <code>${esc(e.module)}</code>`:'сделать'}</td><td>${esc(e.note)}</td></tr>`).join('')}</tbody></table></div>`;
 const VIEW={
-  tasks:()=>`<div class="row"><button data-jump="t-art">Художнику: картинки</button><button data-jump="t-code">Программисту: код</button></div>`+$('#task-art').innerHTML.replace('<!--equipment-->',()=>equipTable())+`<p><b>Готово ${sprites.filter(s=>DONE[s.name]).length} из ${sprites.length}.</b> Из первой очереди не хватает: ${sprites.filter(s=>s.section.startsWith('1.')&&!DONE[s.name]).map(s=>`<code>${s.name}</code>`).join(', ')||'ничего'}.</p>`+$('#task-code').innerHTML+`<div class="scroll"><table><thead><tr><th></th><th>id</th><th>Название</th><th class="n">кг</th><th>Из чего (выход)</th></tr></thead><tbody>${C.stock.map(e=>`<tr><td>${pic(e.icon)}</td><td><code>${e.id}</code></td><td>${esc(e.name)}</td><td class="n">${e.kg}</td><td>${e.recipe?e.recipe.map(([i,n])=>`${esc(stockBy[i].name)} ×${n}`).join(', ')+` (${e.out})`:'<span class="mute">добывается</span>'}</td></tr>`).join('')}</tbody></table></div>`,
+  tasks:()=>$('#task-art').innerHTML.replace('<!--walls-list-->',()=>gemList('walls')).replace('<!--equipment-->',()=>equipTable())+`<p><b>Готово ${sprites.filter(s=>DONE[s.name]).length} из ${sprites.length}.</b> Из первой очереди не хватает: ${sprites.filter(s=>s.section.startsWith('1.')&&!DONE[s.name]).map(s=>`<code>${s.name}</code>`).join(', ')||'ничего'}.</p>`,
+  gem:()=>$('#task-gemini').innerHTML.replace('<!--gemini-list-->',()=>gemList('gemini')),
+  code:()=>$('#task-code').innerHTML+`<div class="scroll"><table><thead><tr><th></th><th>id</th><th>Название</th><th class="n">кг</th><th>Из чего (выход)</th></tr></thead><tbody>${C.stock.map(e=>`<tr><td>${pic(e.icon)}</td><td><code>${e.id}</code></td><td>${esc(e.name)}</td><td class="n">${e.kg}</td><td>${e.recipe?e.recipe.map(([i,n])=>`${esc(stockBy[i].name)} ×${n}`).join(', ')+` (${e.out})`:'<span class="mute">добывается</span>'}</td></tr>`).join('')}</tbody></table></div>`,
   basic:()=>`<p><b>Правило: у каждой вещи есть рецепт. Без рецепта вещь в игру не попадает. Исключение — артефакты.</b></p><p class="mute">Здесь все вещи игры и две пары перчаток, которые ещё надо добавить. Урон, защита и цена взяты из игры и не менялись. Составы и вес — предложение. Игрок состав не видит: он нужен только кузнецу.</p><p class="mute">«Добыть» считается целыми партиями: из одной плавки бронзы выходит больше накладок, чем нужно на вещь, остаток остаётся кузнецу.</p>`+['Оружие','Щиты','Броня','Перчатки'].map(g=>`<div class="row"><span class="mute">${g}:</span>${C.basic.filter(b=>KIND(b)===g).map(b=>`<button data-jump="r-${b.id}">${esc(b.name)}</button>`).join('')}</div>`).join('')+C.basic.map(b=>{const kg=b.parts.reduce((a,p)=>a+p.kg,0);
     return `<h2 id="r-${b.id}">${esc(b.name)}</h2><div class="row">${pic(b.art,112)}<p>${b.damage!==undefined?'Урон '+b.damage:'Защита '+b.armor} · цена ${b.price} · вес ${kg.toFixed(2)} кг<br><span class="mute"><code>${b.id}</code></span></p></div><div class="scroll"><table><thead><tr><th></th><th>Часть</th><th>Из чего</th><th class="n">Шт. и вес</th></tr></thead><tbody>${b.parts.map(p=>`<tr class="click" data-id="${p.m}"><td>${pic(p.icon)}</td><td>${esc(p.part)}</td><td><a class="l">${esc(p.what)}</a></td><td class="n">×${p.n}<br><span class="mute">${p.kg} кг</span></td></tr>`).join('')}</tbody></table></div><p><b>Добыть:</b> ${totals(b)}</p><p><b>Нужно:</b> ${needs(b)}</p><details><summary>Вся цепочка от добычи</summary><ul>${b.parts.map(p=>p.via?`<li>${esc(p.what)} ×${p.n}<ul><li>бревно: ${link(by[p.m])} ×${Math.ceil(p.n/2)} <span class="mute">(из бревна выходит 2)</span></li></ul></li>`:chain(p.m,p.n)).join('')}</ul></details>`}).join(''),
   mat:()=>`<div class="row"><input type="search" id="q" placeholder="Поиск: название, место, свойство" value="${esc(f.q)}">${select('group','Группа',groupOpts,f.group)}${select('biome','Местность',biomes.map(b=>[b,b]),f.biome)}${select('rar','Редкость',[1,2,3,4,5,6].map(r=>[r,ROM[r]]),f.rar)}${select('src','Источник',Object.entries(SRC),f.src)}</div><p class="mute">Свойства по шкале 0–5: Тв твёрдость, Пр прочность, Гб гибкость, Жр жар, Хл холод, Мг магия, Дх дух. Вес предмета считается по плотности. Все числа — предложения.</p><div id="rows">${matTable()}</div>`,
@@ -1713,7 +1850,7 @@ const VIEW={
   spr:()=>{const n=sprites.filter(s=>DONE[s.name]).length;
     const list=sprites.filter(s=>(!sq.kind||s.kind===sq.kind)&&(!sq.section||s.section===sq.section)&&(sq.state==='all'||!!DONE[s.name]===(sq.state==='done')));
     return `<p><b>Готово ${n} из ${sprites.length}</b></p><progress max="${sprites.length}" value="${n}"></progress>
-<p class="mute">Как отмечать — на вкладке «Задания».</p>
+<p class="mute">Как отмечать — на вкладке «Кодексу». Стены и ворота — там же, отдельным списком.</p>
 <div class="row"><select data-s="state" aria-label="Состояние">${[['todo','Ещё рисовать'],['done','Готовые'],['all','Все']].map(([v,t])=>`<option value="${v}"${sq.state===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="kind" aria-label="Вид">${[['','В сумке и в мире'],['bag','Только в сумке'],['world','Только в мире'],['tile','Полы и стены']].map(([v,t])=>`<option value="${v}"${sq.kind===v?' selected':''}>${t}</option>`).join('')}</select><select data-s="section" aria-label="Очередь"><option value="">Все очереди</option>${[...new Set(sprites.map(s=>s.section))].map(v=>`<option${sq.section===v?' selected':''}>${esc(v)}</option>`).join('')}</select><button data-copyall>Копировать промпты из списка (первые 20)</button></div>
 <div class="scroll"><table><thead><tr><th>Файл</th><th>Что</th><th>Вид</th><th>Статус</th></tr></thead><tbody>${list.map(s=>`<tr class="click" data-id="${s.owner.id}"><td><code>${s.name}</code></td><td>${esc(s.owner.name)}</td><td>${esc(s.look)}</td><td>${DONE[s.name]?'<span class="done">✓</span>':''}</td></tr>`).join('')}</tbody></table></div>`;}
 };
@@ -1729,6 +1866,7 @@ document.addEventListener('click',e=>{
   if(el('[data-close]')||t.id==='dlg'){$('#dlg').classList.remove('on');return}
   if(el('[data-tab]')){tab=el('[data-tab]').dataset.tab;render();return}
   if(el('[data-copy]')){const b=el('[data-copy]');copy(prompt(sprites.find(s=>s.name===b.dataset.copy)),b);return}
+  if(el('[data-gem]')){const b=el('[data-gem]');copy(gemPrompt(GEM.find(s=>s.name===b.dataset.gem)),b);return}
   if(el('[data-copyall]')){const a=sprites.filter(s=>!DONE[s.name]&&(!sq.kind||s.kind===sq.kind)&&(!sq.section||s.section===sq.section)).slice(0,20);copy(a.map(prompt).join('\n\n'),el('[data-copyall]'));return}
   if(el('[data-sort]')){const k=el('[data-sort]').dataset.sort;f.dir=f.sort===k?-f.dir:(k==='name'?1:-1);f.sort=k;$('#rows').innerHTML=matTable();return}
   if(el('tr[data-id],a[data-id]'))open_(el('[data-id]').dataset.id);

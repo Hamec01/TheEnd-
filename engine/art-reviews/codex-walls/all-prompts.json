@@ -1,0 +1,181 @@
+[
+  {
+    "id": "tower_floor",
+    "prompt": "OBJECT, square image. The inside of the round castle tower, as if its upper part had been lifted off: a ROUND paved stone floor and around it the tower wall cut off cleanly and low, about knee-high, as one full unbroken ring. Seen from above at a slant: the ring is an oval, its height exactly three quarters of its width. The cut top of the wall is a light, flat, even band of the same width all the way round; the inner side of the wall is visible at the back, a narrow strip of the outer side at the front. Exactly the stone of castle_tower, floor slabs as in castle_walkway. The floor is empty: no doors, no openings, no stairs, no furniture, no battlements. Symmetrical left and right.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_tower.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_walkway.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "tower_jamb",
+    "prompt": "OBJECT, tall image. ONE single low square stone pier, the end of a cut castle wall beside a doorway: two or three large squared blocks, exactly the stone of castle_tower, its light flat top visible as a strip above the front. Twice as high as wide. Strictly frontal, no left or right side visible.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_tower.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_face.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "castle_door",
+    "prompt": "OBJECT, tall image. A small arched doorway of a castle tower with its door CLOSED: a frame of large wedge stones, exactly the stone of castle_face, a heavy dark oak door with two forged iron bands and an iron ring, one worn stone step below. Twice as high as wide. Flat to the viewer, no wall around the frame.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_tower.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "castle_stairs_side",
+    "prompt": "OBJECT, square image. A solid stone staircase standing against a castle wall, seen exactly from its long side: it climbs from the LOWER LEFT to the UPPER RIGHT in thirteen steps and ends at the upper right in a FLAT LANDING, a level platform as long as four steps, at the height of the last step. The whole is about a third longer than high. The side below the steps and below the landing is solid masonry, exactly the stone of castle_face, down to one straight ground line. The top of every step and of the landing is visible as a strip, because we look slightly from above. No railing, no wall behind it, no left or right end face visible.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_face.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_walkway.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "castle_stairs_front",
+    "prompt": "OBJECT, tall image. A straight stone staircase seen exactly from the front, climbing AWAY from the viewer: thirteen steps one above another, every step shows its narrow front and its worn top as two horizontal strips; above the last step a FLAT LANDING, one square of paving as wide as the stairs. All steps have exactly the same width, no perspective narrowing. A low stone kerb on both sides of the steps, NO kerb round the landing, exactly the stone of castle_face. Three and a half times as high as wide.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_face.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_walkway.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "tower_ladder",
+    "prompt": "OBJECT, tall image. A sturdy wooden ladder inside a castle tower leading up to an open square hatch with a thick oak frame and iron corners; dim daylight in the hatch. Seen from the front. No wall behind it.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\matter-fire-v1\\fence.png",
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "tower_hatch",
+    "prompt": "OBJECT, square image. A square wooden trapdoor lying in the stone floor of a castle tower, CLOSED: thick oak planks, two iron bands, an iron ring, a narrow stone frame. Seen from slightly above, wider than high. Nothing else around it.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_walkway.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "palisade_post",
+    "prompt": "OBJECT, tall image. One thick corner post of the same village palisade: a stout log twice as thick as a stake and a little taller, blunt axe-cut top, two turns of old rope around it.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\matter-fire-v1\\fence.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\palisade_stakes.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_wood.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "palisade_gate_frame",
+    "prompt": "OBJECT, square image. The frame of a small village gate, NO doors: two stout log posts and a log crossbeam with a small weathered shingled roof on top. The opening between the posts is empty flat magenta down to the ground, as wide as it is high.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\palisade_stakes.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_wood.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "palisade_gate_leaf",
+    "prompt": "OBJECT, tall image. ONE single gate leaf only, no posts: vertical rough planks, two horizontal battens and one diagonal brace, two black forged strap hinges on the LEFT edge, a wooden latch at the right edge. Exactly rectangular with a straight top, twice as high as wide.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\palisade_stakes.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_wood.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "palisade_watchtower",
+    "prompt": "OBJECT, tall image. A village wooden watchtower: four log legs with cross braces, a railed plank platform, a shingled roof, a ladder on the FRONT. Rope lashings, worn wood. All gaps between the legs are flat magenta.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\thatch_cottage.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\palisade_stakes.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_wood.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "wall_face",
+    "prompt": "TEXTURE, wide image 2:1. The front face of a village stone wall: irregular fieldstones of mixed size, each painted individually, in light crumbling mortar, a little moss in the joints. Even lighting over the whole image, no big unique stones. The LEFT and RIGHT edges must continue each other seamlessly when the image is repeated sideways.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: perfectly flat orthographic view, every joint line exactly horizontal or natural to the stone, no perspective, no visible top or side of the wall. The attached scheme only shows where the texture goes: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: none. The texture fills the whole image edge to edge, no border, no margin.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\thatch_cottage.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": true
+  },
+  {
+    "id": "wall_top",
+    "prompt": "TEXTURE, square image. The top of the same fieldstone wall seen from straight above: one layer of broad flat capping stones, a little lighter than the face. Seamless on all four edges.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: perfectly flat orthographic view, every joint line exactly horizontal or natural to the stone, no perspective, no visible top or side of the wall. The attached scheme only shows where the texture goes: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: none. The texture fills the whole image edge to edge, no border, no margin.",
+    "references": [
+      "C:\\theend\\engine\\art-reviews\\codex-walls\\wall_face.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": true
+  },
+  {
+    "id": "wall_tower",
+    "prompt": "OBJECT, tall image. A low ROUND tower of the same fieldstone wall, flat open top with a low rim, the top seen from slightly above as a flattened ellipse, the base ends in a gentle downward curve. Symmetrical outline left and right. No door, no windows, no roof.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+      "C:\\theend\\engine\\art-reviews\\codex-walls\\wall_face.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "wall_gate_frame",
+    "prompt": "OBJECT, square image. The gate of the same fieldstone wall, NO doors: two square stone pillars and a stone arch over them, capping stones on top. The opening is empty flat magenta down to the ground, as wide as it is high.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+      "C:\\theend\\engine\\art-reviews\\codex-walls\\wall_face.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "wall_gate_leaf",
+    "prompt": "OBJECT, tall image. ONE single gate leaf only: heavy oak planks, three forged iron bands, an iron ring at the right edge, hinges on the LEFT edge. Exactly rectangular with a straight top, twice as high as wide.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "stone_foot",
+    "prompt": "OBJECT, very wide image. A low long strip for the foot of a stone wall where it meets the ground: fallen stones, grass tufts, moss, small weeds, uneven upper edge, nothing behind it. Ten times as wide as high. The left and right ends must continue each other when repeated sideways.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+      "C:\\theend\\engine\\art-reviews\\codex-walls\\wall_face.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  },
+  {
+    "id": "stone_marks",
+    "prompt": "OBJECT SHEET, square image. Six separate overlays for old stone walls in two rows of three, wide magenta gaps between them: hanging ivy, a small ivy tuft, a moss patch, a long crack, a dark damp streak, a chipped place with broken stones. Only the marks themselves, no wall behind them.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+    "references": [
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\stone_home.png",
+      "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_face.png",
+      "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+    ],
+    "tile": false
+  }
+]

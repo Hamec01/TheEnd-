@@ -109,6 +109,62 @@
         192
       ],
       "sha256": "1c84aebf2f2df1de1c31fd3cf6d725ff2e0de7a6050bc2ed09d4b9d840fc5c2e"
+    },
+    {
+      "id": "bones_cat",
+      "file": "bones_cat.png",
+      "pixelsPerMetre": 384,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "ef64b9f8afe30b49c42500017b2cade85e7befbe39ecc6272beff82558ca5318"
+    },
+    {
+      "id": "bones_dog",
+      "file": "bones_dog.png",
+      "pixelsPerMetre": 256,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "648bc78ef881a3c8359a7ddfd9be6f0957195a0e999ace9356a1756cc0c53261"
+    },
+    {
+      "id": "bones_rooster",
+      "file": "bones_rooster.png",
+      "pixelsPerMetre": 384,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "497f82500b8958d161fc212c2c4467507c7acaf02ac5c3880aa064652e34edf8"
+    },
+    {
+      "id": "bones_pile",
+      "file": "bones_pile.png",
+      "pixelsPerMetre": 192,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "9e3d1719a33aa41d508796c1479e0c3584e65fe08295f9b3386d877e54f7f3a4"
     }
   ]
 }

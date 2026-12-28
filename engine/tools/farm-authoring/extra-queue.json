@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dog_mutt",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for dog_mutt, preserve its markings, head, body length, proportions, species and upper-left lighting. DOG BARKS, head and muzzle lift, jaw opens and closes, chest moves, mouth naturally opens; no speech bubble. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "sit",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for dog_mutt, preserve its markings, head, body length, proportions, species and upper-left lighting. DOG SITTING on haunches, forepaws planted, quietly watching, one ear twitches and ring tail shifts. No human posture. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Seamless quiet loop, first and last pose match. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "alert",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for dog_mutt, preserve its markings, head, body length, proportions, species and upper-left lighting. ALERT STANDING, raises head slightly and listens, ears attentive, restrained tail. No aggression, no exposed teeth. Tiny movement with first/final pose matching. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Seamless quiet loop, first and last pose match. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for cat_tabby, preserve its markings, head, body length, proportions, species and upper-left lighting. CAT MEOWS, looks right, mouth opens and closes briefly, ears and whiskers move naturally. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "sit",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for cat_tabby, preserve its markings, head, body length, proportions, species and upper-left lighting. CAT SITTING with hindquarters on ground; front forepaw lifts to lick and wash face across eight frames, then returns. Natural feline paw, not a human hand. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Seamless quiet loop, first and last pose match. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "alert",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for cat_tabby, preserve its markings, head, body length, proportions, species and upper-left lighting. ALERT STANDING, raises head slightly and listens, ears attentive, restrained tail. No aggression, no exposed teeth. Tiny movement with first/final pose matching. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Seamless quiet loop, first and last pose match. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "hen_brown",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for hen_brown, preserve its markings, head, body length, proportions, species and upper-left lighting. HEN CLUCKS, beak opens and closes, short neck bob and throat motion, two feet planted. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "hen_brown",
+    "action": "sit",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for hen_brown, preserve its markings, head, body length, proportions, species and upper-left lighting. HEN SITTING comfortably with feet tucked under feathers, eyes open and looking around, small head movement, no nest. Not sleeping. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Seamless quiet loop, first and last pose match. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "rooster_red",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for rooster_red, preserve its markings, head, body length, proportions, species and upper-left lighting. ROOSTER CROWS, raises and stretches neck, head tilts upward, beak opens on frames3-5 then returns to neutral, feet planted. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "cow_spotted",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for cow_spotted, preserve its markings, head, body length, proportions, species and upper-left lighting. COW MOOS, gently raises muzzle, mouth opens on frames3-5, throat and jaw move then return neutral; no birds or other animals. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "pig_pink",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/pig_pink-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for pig_pink, preserve its markings, head, body length, proportions, species and upper-left lighting. PIG GRUNTS, snout lifts and mouth opens a little, ears twitch, returns neutral; four feet planted. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  },
+  {
+    "id": "sheep_white",
+    "action": "voice",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "fps": 10,
+    "loop": false,
+    "prompt": "THE END hand-painted domestic animal animation. Reference is exact identity for sheep_white, preserve its markings, head, body length, proportions, species and upper-left lighting. SHEEP BLEATS, muzzle lifts, jaw opens and closes briefly, neck stretches slightly then returns; no horns. Exactly EIGHT sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, same scale as reference, no per-cell zoom. Frames1 neutral,2preparation,3-5voice,6relax,7-8neutral. Entire silhouette in central70% of each cell, at least10% transparent margins. Full ZERO alpha transparency outside animal; no translucent white or grey backdrop. NO ground, cast shadow, halo, scenery, text, frame, grid, effects, food or additional animals. Opaque painted animal with edge antialias only."
+  }
+]

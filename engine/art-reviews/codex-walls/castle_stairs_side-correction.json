@@ -1,0 +1,5 @@
+{
+  "id": "castle_stairs_side",
+  "prompt": "Keep this same isolated stone staircase, exact castle masonry, thin outlines, upper-left lighting and pure magenta background. Correct GEOMETRY only: exactly THIRTEEN stair steps climbing from lower left to upper right, then one horizontal landing exactly FOUR tread depths long. Make the stair slope steeper: each rise about the same height as one tread depth in the side projection. Overall width/height of the whole staircase including landing should be about FOUR TO THREE (1.33), not the long shallow 1.8 shape. Solid masonry under the stairs and landing down to one straight ground line. Pure long SIDE ELEVATION, a strip of top of each tread visible, no end face, no rear wall, rail or surrounding architecture. Keep clear magenta margins, no ground or shadow.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-97762be4-9be4-4449-af24-a85a8857a4e8.png"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "tower_hatch",
+  "prompt": "OBJECT, square image. A square wooden trapdoor lying in the stone floor of a castle tower, CLOSED: thick oak planks, two iron bands, an iron ring, a narrow stone frame. Seen from slightly above, wider than high. Nothing else around it.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.",
+  "references": [
+    "C:\\theend\\engine\\assets\\fantasy-village-v1\\garden_gate.png",
+    "C:\\theend\\engine\\art-reviews\\gemini-walls\\castle_walkway.png",
+    "C:\\theend\\engine\\docs\\materials\\art\\walls_scheme_stone.png"
+  ],
+  "tile": false,
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-6763f3df-de1d-4202-b47a-e54bd3cdcbcd.png"
+}

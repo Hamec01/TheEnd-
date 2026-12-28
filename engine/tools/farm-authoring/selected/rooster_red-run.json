@@ -1,0 +1,9 @@
+{
+  "id": "rooster_red",
+  "action": "run",
+  "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+  "fps": 12,
+  "loop": true,
+  "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-cfabf705-f514-48bd-af8c-98b0799fb070.png"
+}

@@ -1,0 +1,404 @@
+[
+  {
+    "id": "dog_mutt_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "cat_tabby_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "hen_brown_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "rooster_red_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "cow_spotted_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "pig_pink_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "sheep_white_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "cat_tabby_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_alert",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_mutt_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_pink_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_alert",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_tabby_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_brown_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_spotted_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "rooster_red_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "sheep_white_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  }
+]

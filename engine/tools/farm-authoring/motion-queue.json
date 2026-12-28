@@ -1,0 +1,274 @@
+[
+  {
+    "id": "dog_mutt",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "hen_brown",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for hen_brown. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "rooster_red",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cow_spotted",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cow_spotted. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "pig_pink",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/pig_pink-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for pig_pink. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "sheep_white",
+    "action": "run",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "fps": 12,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for sheep_white. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION run: RUN in place: clear gathered and extended phases, physically credible strong stride, at least one middle cel airborne. Birds run on two feet and partly flap wings. Keep total appendage spread within cell, loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "hen_brown",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for hen_brown. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "rooster_red",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cow_spotted",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cow_spotted. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "pig_pink",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/pig_pink-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for pig_pink. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "sheep_white",
+    "action": "eat",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "fps": 6,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for sheep_white. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION eat: EAT in place: head lowers to the ground to sniff and chew, small jaw movement; birds bend and PECK the bare invisible ground. No food, bowl, grass or prey. Loop seamlessly. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "hen_brown",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for hen_brown. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "rooster_red",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cow_spotted",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cow_spotted. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "pig_pink",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/pig_pink-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for pig_pink. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "sheep_white",
+    "action": "sleep",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "fps": 4,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for sheep_white. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION sleep: SLEEP: animal already lying comfortably throughout, tucked legs, relaxed head resting, CLOSED EYES throughout, slow subtle breathing, seamless loop. Birds sitting down with feet hidden under body, head turned tucked into feathers. No Z letters. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "hen_brown",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for hen_brown. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "rooster_red",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cow_spotted",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cow_spotted. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "pig_pink",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/pig_pink-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for pig_pink. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "sheep_white",
+    "action": "hurt",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "fps": 16,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for sheep_white. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION hurt: HURT: frame1 neutral standing,2 abrupt recoil from a strike to the side,3 ears pulled back/head recoils,4 braces,5-6 regains balance,7-8 neutral standing. Birds briefly ruffle feathers and flinch with wings. No blood or impact symbols. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "attack",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 12,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION attack: ATTACK in place: frames1-2 tense preparation, frames3-5 striking forward,6 follow-through,7-8 ready. Dog lunges and BITES with jaws, cat strikes with its FOREPAW extended and visible claws, rooster leaps forward and strikes with spurred feet and spread wings. No target, blood, effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "attack",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 12,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION attack: ATTACK in place: frames1-2 tense preparation, frames3-5 striking forward,6 follow-through,7-8 ready. Dog lunges and BITES with jaws, cat strikes with its FOREPAW extended and visible claws, rooster leaps forward and strikes with spurred feet and spread wings. No target, blood, effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "rooster_red",
+    "action": "attack",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 12,
+    "loop": false,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION attack: ATTACK in place: frames1-2 tense preparation, frames3-5 striking forward,6 follow-through,7-8 ready. Dog lunges and BITES with jaws, cat strikes with its FOREPAW extended and visible claws, rooster leaps forward and strikes with spurred feet and spread wings. No target, blood, effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "dog_mutt",
+    "action": "guard",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png",
+    "fps": 8,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for dog_mutt. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION guard: GUARD/THREAT posture throughout, subtle movement, seamless loop. Dog braces low and snarls with visible teeth, ears back. Cat arches back with raised fur, defensive open hissing mouth, ears back, tail tense. Rooster raises hackle feathers, wings slightly spread, threatening lowered head, strong feet. No attack, blood, target or effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "cat_tabby",
+    "action": "guard",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png",
+    "fps": 8,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for cat_tabby. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION guard: GUARD/THREAT posture throughout, subtle movement, seamless loop. Dog braces low and snarls with visible teeth, ears back. Cat arches back with raised fur, defensive open hissing mouth, ears back, tail tense. Rooster raises hackle feathers, wings slightly spread, threatening lowered head, strong feet. No attack, blood, target or effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  },
+  {
+    "id": "rooster_red",
+    "action": "guard",
+    "reference": "C:/theend/engine/assets/chibi-farm-v1/sources/rooster_red-idle.png",
+    "fps": 8,
+    "loop": true,
+    "prompt": "THE END production painted animal animation sprite sheet. Reference is exact identity for rooster_red. Preserve this individual's fur markings, coloration, proportions, head shape, physical size, detailed hand-painted texture and upper-left lighting. NEW ACTION guard: GUARD/THREAT posture throughout, subtle movement, seamless loop. Dog braces low and snarls with visible teeth, ears back. Cat arches back with raised fur, defensive open hissing mouth, ears back, tail tense. Rooster raises hackle feathers, wings slightly spread, threatening lowered head, strong feet. No attack, blood, target or effects. Exactly EIGHT distinct sequential cels in 4 columns by 2 rows, equal square cells, reading left-right then next row. Right-facing side view, fixed camera, fixed animal head and body length in every cel. SAME standing size as reference, no per-cell zoom. Entire silhouette within middle 70% of cell with at least 10% EMPTY margins, including wings feet tails. Fully transparent ZERO ALPHA backdrop, NOT translucent white/grey backdrop. Animal opaque, antialiased edge alpha only. No ground, cast shadow, scenery, text, frame, grid, watermark, glow, food or extra objects. Do not copy reference idle pose into every cel: action must read from actual limb positions."
+  }
+]
