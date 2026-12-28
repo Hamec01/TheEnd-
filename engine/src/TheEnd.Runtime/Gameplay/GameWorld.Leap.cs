@@ -55,7 +55,7 @@ public sealed partial class GameWorld
         {
             double ax = actor.X + (x - actor.X) * i / parts, az = actor.Z + (z - actor.Z) * i / parts;
             if (MountainAt(ax, az) || ax < 0 && RoomAt(ax, az) is null) return false;
-            foreach (var o in ObstaclesNear(ax, az, 0)) if (o.Shape != "circle" && Math.Max(o.HalfWidth, o.HalfDepth) > 1.2 && Inside(o, ax, az, 0)) return false;
+            foreach (var o in ObstaclesNear(ax, az, 0)) if (o.Shape != "circle" && (o.Wall || Math.Max(o.HalfWidth, o.HalfDepth) > 1.2) && Inside(o, ax, az, 0)) return false;
         }
         return true;
     }

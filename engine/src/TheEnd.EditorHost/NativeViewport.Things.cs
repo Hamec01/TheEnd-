@@ -56,6 +56,7 @@ public sealed partial class NativeViewport
             case "crack" when e.TargetId is { } id: crackedAt[id] = feelNow; feel.Jolt(feelNow, .02); PlaySound("crack", Near(e)); break;
             case "look": Bubble(GameWorld.PlayerId, e.Text, false); break;
             case "shout" when e.SourceId is { } who: Bubble(who, e.Text, true); PlaySound("notice", .8); break;
+            case "say" when e.SourceId is { } speaker: Bubble(speaker, e.Text, false); break;
             case "jail": jailedAt = feelNow; jailWords = e.Text; PlaySound("slam", .9); break;
         }
     }

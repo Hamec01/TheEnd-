@@ -62,10 +62,24 @@ static class BeastChecks
         check(ContentAuthoring.NewWolf(stocked, "beast:wolf_grey").LootItemIds.SequenceEqual(ContentAuthoring.WolfLoot) && ContentAuthoring.NewWolf(Wood(0), "beast:wolf_grey").LootItemIds.Count == 0, "wolves: fat, a hide and fangs are on them when the world knows these things");
         // The pictures are there for every colour.
         var folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../assets"));
-        check(Beasts.All.Take(4).All(b => Beasts.BeastOf(b.MotionSet)! is var beast && System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, Beasts.PackOf(beast), "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!) is var known
+        check(Beasts.Wild.Take(4).All(b => Beasts.BeastOf(b.MotionSet)! is var beast && System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, Beasts.PackOf(beast), "manifest.json"))).RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!) is var known
             && (Beasts.KindOf(beast) == "hare" ? new[] { "run", "walk", "idle", "sleep", "eat", "alert", "hurt", "death" } : ["run", "walk", "idle", "sleep", "eat", "attack", "guard", "howl", "hurt", "death"]).All(c => known.TryGetValue(beast + "_" + c, out var file) && File.Exists(Path.Combine(folder, Beasts.PackOf(beast), file)))) && Beasts.BeastOf("look:knight") is null, "beasts: wolves of every colour and the hare have all their movements");
         WildChecks.Run(check);
         Blood(new GameWorld(Wood(0, (30, 30))).State(), check);
+    }
+
+    /// <summary>A wolf lies dead among hens and pigs: the click on it searches it.</summary>
+    static void Picks(GameWorldState state, Action<bool, string> check)
+    {
+        var some = state.Actors.First(a => a.Id != GameWorld.PlayerId); ActorState Of(string id, string look, double x, double z, string action = "idle", string team = "neutral") => some with { Id = id, CharacterId = look, X = x, Z = z, Action = action, Team = team, Growth = 1, Decay = null };
+        var wolf = Of("w", "beast:wolf_grey", 20, 20, "dead", "hostile"); GroundPouch bag = new() { Id = "b", X = 20, Z = 20, BodyId = "w", AgeTicks = 0, FarTicks = 0, Stacks = [] };
+        GameWorldState With(bool loot, params ActorState[] others) => state with { Actors = [state.Actors[0], wolf, .. others], GroundPouches = loot ? [bag] : [] }; static string? Look(string id) => id;
+        var hen = Of("hen", "beast:hen_brown", 20.9, 20.4); var yard = With(true, hen, Of("pig", "beast:pig_pink", 20.1, 21));
+        check(PlayPick.Loot(yard, Look, 20, 19.8)?.Id == "w" && PlayPick.Figure(yard, Look, 20, 19.4, false) is null, "pick: a hen and a pig beside a dead wolf do not take the click from it");
+        check(PlayPick.Loot(With(true, Of("hen", "beast:hen_brown", 20, 20)), Look, 20, 19.8)?.Id == "w" && PlayPick.Loot(With(false, hen), Look, 20, 19.8) is null, "pick: nor does one that stands on it, and an empty body is in nobody's way");
+        check(PlayPick.Figure(yard, Look, 20.9, 20.1, false)?.Id == "hen" && PlayPick.Figure(yard, Look, 20.9, 18.6, false) is null, "pick: a hen is caught where she is drawn, not two metres above her");
+        var guard = With(true, Of("man", "look:paladin", 20.1, 20.1)); check(PlayPick.Loot(guard, Look, 20.1, 19.6) is null && PlayPick.Figure(guard, Look, 20.1, 18.6, false)?.Id == "man" && PlayPick.Loot(guard, Look, 19.4, 19.8)?.Id == "w", "pick: a man over the body is still a man, the body is taken beside him");
+        check(PlayPick.Figure(With(true, Of("w2", "beast:wolf_black", 21, 21, team: "hostile")), Look, 20, 19, true)?.Id == "w2", "pick: in a fight an enemy is caught as generously as before");
     }
 
     /// <summary>Blood on an animal lies on its fur in every frame, and a body found after loading is not clean.</summary>
@@ -77,6 +91,17 @@ static class BeastChecks
         for (var f = 0; f < 2; f++) for (var u = .25; u <= .75; u += .05) for (var v = .4; v <= .8; v += .05) foreach (var head in new[] { false, true })
             { var (along, down) = BeastShape.PlaceOf(head, u, v); var (x, y) = shape.At(f, along, down); if (!Fur(f * 100 + (int)x, (int)y)) misses++; }
         check(misses == 0 && shape.Length(0) is > 79 and < 81 && shape.At(1, .5, .5).Y - shape.At(0, .5, .5).Y is > 19 and < 21, $"beasts: a mark stays on the body when it lies down ({misses} beside it)");
+
+        // An animal with a tall ear over its head: an arrow in the head is in the head, not in the ear.
+        bool Eared(int x, int y) => x is >= 10 and < 80 && y is >= 60 and < 90 || x is >= 60 and < 100 && y is >= 40 and < 66 || x is >= 78 and < 84 && y is >= 5 and < 40;
+        var eared = BeastShape.Read(Eared, 120, 100, 1); check(Enumerable.Range(0, 11).All(i => BeastShape.PlaceOf(true, .25 + i * .05, .45) is var (along, down) && eared.At(0, along, down) is var (hx, hy) && hy >= 40 && Eared((int)hx, (int)hy)), "beasts: an arrow in the head stands in the head, not over the ears");
+        check(Beasts.SizeOf("deer_doe", "idle") is > 1.2f and < 1.5f && Beasts.SizeOf("deer_stag", "idle") == 1, "beasts: a doe is drawn larger than painted, the stag as he was");
+        Picks(state, check);
+
+        // A body of 400 pixels at 128 to a metre, drawn twice as large, its middle 20 pixels ahead of its feet; bones of 304 pixels.
+        var (bone, aside) = BeastShape.LayBones(400, 276, 256, 2 / 128.0, true, 304, false); var (pup, _) = BeastShape.LayBones(400, 276, 256, 1 / 128.0, true, 304, false);
+        check(Math.Abs(bone * 304 / (400 * 2 / 128.0) - BeastShape.BonesShare) < 1e-9 && Math.Abs(pup * 2 - bone) < 1e-9 && Math.Abs(aside + .3125) < 1e-9 && Math.Abs(shape.Middle(0) - 49.5) < 1, "beasts: the bones are as long as the body was and lie where it lay, a pup's are smaller");
+        var bonesFolder = Path.Combine(AppContext.BaseDirectory, "asset-packs", "remains-v1"); check(File.Exists(Path.Combine(bonesFolder, "bones_pile.png")) && Beasts.Wild.All(b => File.Exists(Path.Combine(bonesFolder, $"bones_{Beasts.KindOf(Beasts.BeastOf(b.MotionSet)!)}.png"))), "beasts: every wild one has its skeleton, and there is a heap for the others");
 
         var wolf = state.Actors.First(a => a.Id != GameWorld.PlayerId);
         GameWorldState With(string action) => state with { Actors = [.. state.Actors.Select(a => a.Id == wolf.Id ? a with { Action = action, Hp = action == "dead" ? 0 : a.Hp } : a)] };

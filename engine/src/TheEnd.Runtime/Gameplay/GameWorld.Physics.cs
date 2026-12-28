@@ -95,6 +95,11 @@ public sealed partial class GameWorld
         vx += dx * speed; vz += dz * speed; var v = Math.Sqrt(vx * vx + vz * vz); if (v > MatterLaw.Fastest) { vx *= MatterLaw.Fastest / v; vz *= MatterLaw.Fastest / v; }
     }
     private void Shove(Actor target, double dx, double dz, double impulse) { if (impulse > 0) Kick(ref target.PushX, ref target.PushZ, dx, dz, MatterLaw.Speed(impulse, MassOf(target))); }
+    /// <summary>A blade or an arrow goes into a small animal, it does not carry it away: the lighter the body, the less of the blow is a push.</summary>
+    private void ShoveByBlow(Actor target, double dx, double dz, double impulse)
+    {
+        var mass = MassOf(target); Shove(target, dx, dz, mass < 40 ? Math.Min(impulse, mass * (.9 + mass * .04)) : impulse);
+    }
     private void Shove(Body body, double dx, double dz, double impulse)
     {
         if (impulse <= 0 || body.Rooted || body.State != BodyState.Stands) return; Kick(ref body.VX, ref body.VZ, dx, dz, MatterLaw.Speed(impulse, body.Mass)); if (!body.Awake) { body.Awake = true; awake.Add(body); }

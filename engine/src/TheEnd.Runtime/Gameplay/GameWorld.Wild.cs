@@ -11,10 +11,18 @@ public sealed partial class GameWorld
 {
     /// <summary>Hunger of one with an ordinary appetite grows by this much an hour of the game; from HuntAt it hunts, from RaidAt it leaves its land for food; without any prey by the author's will it stops at NoPreyHunger.</summary>
     public const double HungerPerHour = 2.5, HuntAt = 45, RaidAt = 85, NoPreyHunger = 40;
+    /// <summary>With such hunger and no game at hand they come at night for what people keep; from DareAt on by day too.</summary>
+    public const double StealAt = 60, DareAt = 95;
     /// <summary>So many of a herd are left alive by hunters.</summary>
     public const int PreyLeft = 2;
     /// <summary>Farther from the hero than this animals do not walk, they are only counted. Metres.</summary>
     public const double WildAwake = 80;
+    /// <summary>A quest goal that counts any animal of a kind: "kind-hare". A flag by which a quest has made a kind hungry until it takes something of people's.</summary>
+    public const string KindTarget = "kind-", HungryFlag = "hungry-";
+    /// <summary>Hungry by the will of a quest: enough to come at night, not yet for attacking people by day.</summary>
+    public const double MadeHungry = 84;
+    private bool MadeToHunger(string kind) => flags.Count > 0 && flags.Contains(HungryFlag + kind);
+    private void Sated(string kind, string eaten) { if (Beasts.LifeOf(eaten).Tame) flags.Remove(HungryFlag + kind); }
     private const double PreyReach = 60, HealPerHour = .1;
 
     private sealed record Land(HabitatDefinition Habitat, HabitatArea Range, HabitatArea Den);
@@ -42,7 +50,7 @@ public sealed partial class GameWorld
     // ---------- Who lives where ----------
     private void SettleLands()
     {
-        lands.Clear(); nextBirths.Clear();
+        lands.Clear(); nextBirths.Clear(); villages = null;
         foreach (var habitat in project.Habitats) lands[habitat.Id] = new(habitat, new(habitat.Range), new(habitat.Den));
     }
     private void Populate(Land land)
@@ -83,6 +91,7 @@ public sealed partial class GameWorld
             var life = Beasts.LifeOf(kind);
             if (beast.Growth < 1) { var share = beast.Hp / beast.MaxHp; beast.Growth = Math.Min(1, beast.Growth + Hours / life.GrowHours); beast.MaxHp = HpNow(beast); beast.Hp = Math.Clamp(beast.MaxHp * share, .1, beast.MaxHp); }
             if (life.Prey.Count > 0) beast.Hunger = Math.Max(beast.Hunger, Math.Min(beast.Band is { } band && HasPrey(band) ? life.MostHunger : NoPreyHunger, beast.Hunger + HungerPerHour * Hours * (characters[beast.CharacterId].Nature?.Appetite ?? 100) / 100));
+            if (beast.Hunger < MadeHungry && MadeToHunger(kind)) beast.Hunger = MadeHungry;
             if (beast.Hp < beast.MaxHp && beast.Quarry is null) beast.Hp = Math.Min(beast.MaxHp, beast.Hp + beast.MaxHp * HealPerHour * Hours);
         }
         foreach (var land in lands.Values) if (land.Habitat.Breeds != false) foreach (var member in land.Habitat.Members) Breed(land, member);
@@ -108,10 +117,24 @@ public sealed partial class GameWorld
 
     // ---------- Food ----------
     /// <summary>Whether the author has given them anything to hunt at all: without it hunger does not drive them mad.</summary>
-    private bool HasPrey(Band band) => band.HasPrey ??= Prey(band.Kind) is { Count: > 0 } prey && (project.Habitats.Any(h => h.Members.Any(m => m.Count > 0 && characters.TryGetValue(m.CharacterId, out var c) && Beasts.BeastOf(c.MotionSet) is { } b && prey.Contains(Beasts.KindOf(b)))
+    private bool HasPrey(Band band) => band.HasPrey ??= Meals(band.Kind) is { Count: > 0 } prey && (project.Habitats.Any(h => h.Members.Any(m => m.Count > 0 && characters.TryGetValue(m.CharacterId, out var c) && Beasts.BeastOf(c.MotionSet) is { } b && prey.Contains(Beasts.KindOf(b)))
             && lands.TryGetValue(h.Id, out var land) && (land.Range.Near(band.X, band.Z, PreyReach) || band.HabitatId is { } own && lands.TryGetValue(own, out var mine) && Touch(land.Range, mine.Range)))
         || actors.Any(a => a.PlacementId is not null && KindOf(a) is { } k && prey.Contains(k) && Distance(a.HomeX, a.HomeZ, band.X, band.Z) <= PreyReach));
     private static IReadOnlyList<string> Prey(string kind) => Beasts.LifeOf(kind).Prey;
+    /// <summary>Its game and what it steals from people.</summary>
+    private static IReadOnlyList<string> Meals(string kind) => eats.GetOrAdd(kind, k => [.. Beasts.LifeOf(k).Prey, .. Beasts.LifeOf(k).Steals]);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, IReadOnlyList<string>> eats = new(StringComparer.Ordinal);
+    /// <summary>The herd can spare one: hunters leave it <see cref="PreyLeft"/>.</summary>
+    private bool Spares(Actor one) => actors.Count(a => a.Alive && a.HabitatId == one.HabitatId && a.CharacterId == one.CharacterId && (one.HabitatId is not null || Distance(a.HomeX, a.HomeZ, one.HomeX, one.HomeZ) <= PreyReach)) > PreyLeft;
+    private bool Dares(double hunger) => hunger >= StealAt && Night || hunger >= DareAt;
+    /// <summary>What people keep within a night's walk of the lair, the nearest to the pack; one is always left of each kind to breed from.</summary>
+    private Actor? StockFor(Band band, double hunger, Actor? from = null, double reach = RaidReach)
+    {
+        var steals = Beasts.LifeOf(band.Kind).Steals; if (steals.Count == 0 || !Dares(from is null ? hunger : Math.Max(hunger, StealAt))) return null;
+        var grown = band.Members.Count(Grown); from ??= band.Leader ?? band.Members[0];
+        return actors.Where(a => a.Alive && a.ArenaRunId is null && KindOf(a) is { } kind && steals.Contains(kind) && Beasts.LifeOf(kind).Hunters <= grown && Distance(a.X, a.Z, band.X, band.Z) <= RaidReach
+            && Distance(a, from) <= reach && !InSafeZone(a) && RoomAt(a.X, a.Z) is null && Spares(a)).MinBy(a => (Distance(a, from), a.Id));
+    }
     private static bool Touch(HabitatArea a, HabitatArea b) => !a.Empty && !b.Empty && a.Left <= b.Right + 20 && b.Left <= a.Right + 20 && a.Top <= b.Bottom + 20 && b.Top <= a.Bottom + 20;
     /// <summary>The nearest one to hunt whose herd can spare it.</summary>
     private Actor? PreyFor(Band band, double reach)
@@ -123,7 +146,7 @@ public sealed partial class GameWorld
             if (!one.Alive || one.ArenaRunId is not null || KindOf(one) is not { } kind || !prey.Contains(kind) || Beasts.LifeOf(kind) is var game && (hunters < game.Hunters || hunger < game.WorthAt)) continue;
             // A big one feeds them all: it is worth a longer way.
             var way = Distance(from, one); var d = way * (hunters > 2 && game.Food > 200 ? .5 : 1); if (way >= reach || d >= far || !OnLand(band, one.X, one.Z, 15) || InSafeZone(one)) continue;
-            if (actors.Count(a => a.Alive && a.HabitatId == one.HabitatId && a.CharacterId == one.CharacterId && (one.HabitatId is not null || Distance(a.HomeX, a.HomeZ, one.HomeX, one.HomeZ) <= PreyReach)) <= PreyLeft) continue;
+            if (!Spares(one)) continue;
             (best, far) = (one, d);
         }
         return best;
@@ -131,8 +154,9 @@ public sealed partial class GameWorld
     private void HuntUnseen(Band band)
     {
         if (band.Members.Count == 0 || band.ArenaRunId is not null || Distance(band.X, band.Z, Player.X, Player.Z) <= WildAwake || band.Members.Average(a => a.Hunger) < HuntAt) return;
-        if (PreyFor(band, 400) is not { } caught || Distance(caught, Player) <= WildAwake) return;
-        Feed(band.Members, Beasts.LifeOf(KindOf(caught)!).Food);
+        var asked = MadeToHunger(band.Kind) ? StockFor(band, band.Members.Average(a => a.Hunger)) : null;
+        if ((asked ?? PreyFor(band, 400) ?? StockFor(band, band.Members.Average(a => a.Hunger))) is not { } caught || Distance(caught, Player) <= WildAwake) return;
+        Sated(band.Kind, KindOf(caught)!); Feed(band.Members, Beasts.LifeOf(KindOf(caught)!).Food); if (Beasts.LifeOf(KindOf(caught)!).Tame) News("stock_killed", caught.X, caught.Z, "stock");
         if (caught.HabitatId is not null) RemoveActor(caught); else { caught.Action = "dead"; caught.ActionTime = CorpseLying; caught.Hp = 0; caught.Decay = Bones; caught.Respawn = 90; }
     }
     /// <summary>They share it: every next bite is the hungriest one's, and nobody eats more than it needs.</summary>
@@ -149,6 +173,6 @@ public sealed partial class GameWorld
         foreach (var known in state.Habitats) if (lands.ContainsKey(known.HabitatId)) foreach (var life in known.Lives) if (life.NextBirthTick is { } due) nextBirths[(known.HabitatId, life.CharacterId)] = due;
         foreach (var land in lands.Values) if (state.Habitats.All(h => h.HabitatId != land.Habitat.Id)) Populate(land);
         GatherBands();
-        foreach (var band in bands.Values) if (band.Members.FirstOrDefault(a => a.Quarry is not null && Find(a.Quarry) is not null) is { } hunter) { band.Stance = Prey(band.Kind).Contains(KindOf(Find(hunter.Quarry!)!) ?? "") ? "hunt" : "attack"; band.TargetId = hunter.Quarry; band.Since = band.Touch = Now; band.Strength = band.Members.Count(Grown); }
+        foreach (var band in bands.Values) if (band.Members.FirstOrDefault(a => a.Quarry is not null && Find(a.Quarry) is not null) is { } hunter) { band.Stance = KindOf(Find(hunter.Quarry!)!) is not { } game ? "attack" : Prey(band.Kind).Contains(game) ? "hunt" : Meals(band.Kind).Contains(game) ? "raid" : "attack"; band.TargetId = hunter.Quarry; band.Since = band.Touch = Now; band.Strength = band.Members.Count(Grown); }
     }
 }

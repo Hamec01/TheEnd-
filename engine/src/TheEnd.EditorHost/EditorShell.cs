@@ -81,7 +81,8 @@ public sealed class EditorShell : Window
         Register("items", "Предметы", new ItemsPanel(session));
         Register("quests", "Квесты", new QuestsPanel(session));
         Register("zones", "Зоны", new ZonesPanel(session, Viewport));
-        Register("habitats", "Ареал животного мира", habitatsPanel = new(session, Viewport, SetHabitatMode)); terrainPanel.BrushOn += () => { if (Viewport.HabitatMode) SetHabitatMode(false); };
+        Register("habitats", "Ареал животного мира", habitatsPanel = new(session, Viewport, SetHabitatMode)); terrainPanel.BrushOn += () => { if (Viewport.HabitatMode) SetHabitatMode(false); if (Viewport.WallMode) SetWallMode(false); };
+        Register("walls", "Стены", wallsPanel = new(session, Viewport, SetWallMode));
         Register("composites", "Составные", new CompositePanel(session));
         Register("variations", "Вариации", new VariationPanel(session));
         Register("history", "История", new HistoryPanel(session));
@@ -109,6 +110,7 @@ public sealed class EditorShell : Window
         session.ProjectChanged += RefreshMap;
         session.ProjectChanged += () => Viewport.SetZones(session.Project?.Zones ?? []);
         session.ProjectChanged += () => Viewport.SetHabitats(session.Project?.Habitats ?? []);
+        session.ProjectChanged += () => Viewport.SetWalls(session.Project?.Walls ?? []);
         session.ZoneSelectionChanged += () => Viewport.SelectZone(session.SelectedZoneId);
         session.ProjectChanged += () => Viewport.SetSpawnSources(session.Project?.SpawnSources ?? []);
         session.SpawnSourceSelectionChanged += () => Viewport.SelectSpawnSource(session.SelectedSpawnSourceId);
@@ -176,7 +178,7 @@ public sealed class EditorShell : Window
     {
         anchorables.Clear();
         var left = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(360) };
-        left.Children.Add(Pane("library", "terrain", "habitats")); left.Children.Add(Pane("scene"));
+        left.Children.Add(Pane("library", "terrain", "habitats", "walls")); left.Children.Add(Pane("scene"));
         var right = new LayoutAnchorablePaneGroup { Orientation = Orientation.Vertical, DockWidth = new GridLength(380) };
         right.Children.Add(Pane("inspector", "brush", "zones")); right.Children.Add(Pane("characters", "items", "quests", "composites", "variations", "import", "project", "content", "history", "settings"));
         var map = new LayoutDocumentPane(new LayoutDocument { ContentId = "map", Title = "Карта", Content = Viewport, CanClose = false, CanFloat = false });
@@ -249,7 +251,7 @@ public sealed class EditorShell : Window
                 }
             }
             // The land of animals is painted like the ground: beside its panel.
-            if (id == "habitats") dock.Layout.Descendents().OfType<LayoutAnchorablePane>().FirstOrDefault(p => p.Children.Any(c => c.ContentId == "terrain"))?.Children.Add(anchorable);
+            if (id is "habitats" or "walls") dock.Layout.Descendents().OfType<LayoutAnchorablePane>().FirstOrDefault(p => p.Children.Any(c => c.ContentId == "terrain"))?.Children.Add(anchorable);
             if (anchorable.Parent is null)
             {
                 var panes = dock.Layout.Descendents().OfType<LayoutAnchorablePane>().ToList();
@@ -314,6 +316,8 @@ public sealed class EditorShell : Window
         zoneButton.Click += (_, _) => SetZoneMode(zoneButton.IsChecked == true);
         habitatButton = new ToggleButton { Content = "🐾 Животный мир", ToolTip = "Режим «Ареал животного мира»: рисовать кистью, где звери живут и где появляются", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
         habitatButton.Click += (_, _) => SetHabitatMode(habitatButton.IsChecked == true);
+        wallButton = new ToggleButton { Content = "🧱 Стены", ToolTip = "Кисть стен: вести мышью, и забор встаёт сам", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        wallButton.Click += (_, _) => SetWallMode(wallButton.IsChecked == true);
         // Free placement by default; the grid is a switch, its steps are game metres and degrees at any zoom.
         var snapButton = new ToggleButton { Content = "⊞ Привязка", ToolTip = "Привязка к сетке и углу. Шаг в метрах и градусах, не зависит от масштаба карты", IsChecked = session.Snap.On, Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
         var steps = new[] { .25, .5, 1, 2, 5, 10 }; var angles = new[] { 5.0, 15, 30, 45, 90 };
@@ -332,7 +336,7 @@ public sealed class EditorShell : Window
         minimap.Checked += (_, _) => { Viewport.ShowMinimap = true; session.SetMinimap(true); };
         minimap.Unchecked += (_, _) => { Viewport.ShowMinimap = false; session.SetMinimap(false); };
         bar.Items.Add(minimap);
-        bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton); bar.Items.Add(habitatButton);
+        bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton); bar.Items.Add(habitatButton); bar.Items.Add(wallButton);
         bar.Items.Add(new Separator());
         bar.Items.Add(Ui.Button("↶", session.Undo, "Отменить (Ctrl+Z)")); bar.Items.Add(Ui.Button("↷", session.Redo, "Повторить (Ctrl+Y)"));
         bar.Items.Add(Ui.Button("💾 Сохранить", session.Save, "Ctrl+S"));
@@ -343,17 +347,24 @@ public sealed class EditorShell : Window
         bar.Items.Add(Ui.Button("■ Стоп", playPanel.Stop, "Shift+F5"));
         return bar;
     }
-    private ToggleButton? colliderButton, zoneButton, habitatButton; private HabitatsPanel habitatsPanel = null!;
+    private ToggleButton? colliderButton, zoneButton, habitatButton, wallButton; private HabitatsPanel habitatsPanel = null!; private WallsPanel wallsPanel = null!;
+    private void SetWallMode(bool on)
+    {
+        if (on) { if (Viewport.HabitatMode) SetHabitatMode(false); if (Viewport.ZoneMode) SetZoneMode(false); if (Viewport.ColliderMode) SetColliderMode(false); session.SetBrush(null); terrainPanel.StopBrush(); }
+        Viewport.WallMode = on; if (wallButton is not null) wallButton.IsChecked = on; wallsPanel.Refresh();
+        if (on) { Show("walls"); status.Text = "Стены: вести левой кнопкой — стена, правой — стереть, тянуть кружок — подвинуть угол. Esc — выйти."; }
+        else status.Text = "Кисть стен выключена.";
+    }
     private void SetHabitatMode(bool on)
     {
-        if (on) { if (Viewport.ZoneMode) SetZoneMode(false); if (Viewport.ColliderMode) SetColliderMode(false); session.SetBrush(null); terrainPanel.StopBrush(); }
+        if (on) { if (Viewport.WallMode) SetWallMode(false); if (Viewport.ZoneMode) SetZoneMode(false); if (Viewport.ColliderMode) SetColliderMode(false); session.SetBrush(null); terrainPanel.StopBrush(); }
         Viewport.HabitatMode = on; if (habitatButton is not null) habitatButton.IsChecked = on; habitatsPanel.Refresh();
         if (on) { Show("habitats"); status.Text = "Ареал животного мира: левая кнопка рисует, правая стирает. Esc — выйти."; }
         else status.Text = "Режим «Ареал животного мира» выключен.";
     }
     private void SetZoneMode(bool on)
     {
-        if (on && Viewport.HabitatMode) SetHabitatMode(false);
+        if (on && Viewport.HabitatMode) SetHabitatMode(false); if (on && Viewport.WallMode) SetWallMode(false);
         Viewport.ZoneMode = on; if (zoneButton is not null) zoneButton.IsChecked = on;
         if (on) { Show("zones"); status.Text = "Зоны: клик — выбрать, тянуть — двигать, жёлтые ручки — размер. Новая зона — кнопками в панели «Зоны». Z — выйти."; }
         else status.Text = "Режим зон выключен.";
@@ -502,7 +513,7 @@ public sealed class EditorShell : Window
     public object SelectionState => new { ids = session.Selection.Ids, primary = session.Selection.Primary, gizmo = Viewport.Gizmo };
     private void SetColliderMode(bool on)
     {
-        if (on && Viewport.HabitatMode) SetHabitatMode(false);
+        if (on && Viewport.HabitatMode) SetHabitatMode(false); if (on && Viewport.WallMode) SetWallMode(false);
         Viewport.ColliderMode = on; if (colliderButton is not null) colliderButton.IsChecked = on;
         status.Text = on ? "Режим коллизии: выберите объект, тяните внутри красной рамки — сдвиг, жёлтую ручку — размер. C — выйти." : "Режим коллизии выключен.";
     }
@@ -519,14 +530,14 @@ public sealed class EditorShell : Window
         "", "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать · ПКМ или Esc — снять кисть",
         "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  Группа: клик берёт её целиком, второй клик — один объект",
         "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
-        "", "Игра", "  ПКМ — идти / подойти / атаковать, по человеку ещё раз — говорить · ЛКМ — рассмотреть · левый Shift (держать) — бежать · левый Ctrl (держать) — красться · пробел — прыжок · Q W E R A S D F — умения: зажать прицел, отпустить · K — умения и навыки · Z — оружие · X — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
+        "", "Игра", "  ПКМ — идти / подойти / атаковать, по человеку ещё раз — говорить · ЛКМ — рассмотреть · левый Shift (держать) — бежать · левый Ctrl (держать) — красться · пробел — прыжок · Q W E R A S D F — умения: зажать прицел, отпустить · K — умения и навыки · T — ждать · Z — оружие · X — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
 
     // ---------- Arrangements of panels ----------
     private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()
     {
-        ["Стандартная"] = (["library", "terrain", "habitats"], ["scene"], ["inspector", "brush", "zones"], ["characters", "dialogues", "social", "items", "quests", "composites", "variations", "import", "project", "content", "history", "settings"], ["play"]),
-        ["Мир"] = (["library", "terrain", "habitats"], ["scene"], ["inspector", "brush", "zones"], ["composites", "variations", "social", "project", "settings"], ["play"]),
-        ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones", "habitats"], ["characters", "dialogues", "social", "items", "quests", "settings"], []),
+        ["Стандартная"] = (["library", "terrain", "habitats", "walls"], ["scene"], ["inspector", "brush", "zones"], ["characters", "dialogues", "social", "items", "quests", "composites", "variations", "import", "project", "content", "history", "settings"], ["play"]),
+        ["Мир"] = (["library", "terrain", "habitats", "walls"], ["scene"], ["inspector", "brush", "zones"], ["composites", "variations", "social", "project", "settings"], ["play"]),
+        ["Геймплей"] = (["scene"], ["play"], ["inspector", "zones", "habitats", "walls"], ["characters", "dialogues", "social", "items", "quests", "settings"], []),
         ["Контент"] = (["characters", "dialogues"], ["items", "social"], ["quests"], ["content", "project", "settings"], []),
         ["Анимация"] = (["library"], ["characters"], ["inspector"], ["items", "settings"], [])
     };
@@ -644,6 +655,7 @@ public sealed class EditorShell : Window
                     $"Коллизия изменена для всех «{prefab.Name}» ({project.Placements.Count(p => p.PrefabId == prefab.Id)} шт.).");
             else session.UpdatePlacement(placement with { Overrides = (placement.Overrides ?? new PlacementOverrides()) with { Physics = physics } }, "Коллизия этого объекта изменена.");
         };
+        Viewport.WallLeft += () => SetWallMode(false);
         Viewport.HabitatLeft += () => SetHabitatMode(false);
         Viewport.ZoneSelected += id => { session.SelectZone(id); if (id.Length > 0) Show("zones"); };
         Viewport.ZoneEdited += zone => session.Apply([EditorSession.Op("zone.upsert") with { Zone = zone }], $"Зона «{zone.Name}» изменена.");

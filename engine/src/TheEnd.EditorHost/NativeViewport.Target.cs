@@ -18,7 +18,7 @@ public sealed partial class NativeViewport
     private void DrawTargetCard(int width, int height, PlayAttachment attachment, GameWorldState world, bool outside)
     {
         if (CardAt(world, width, height, outside) is not { } at || world.Actors.First(a => a.Id == chosenTargetId) is not { } actor || !playCharacters.TryGetValue(actor.CharacterId, out var character)) return;
-        var card = TargetCard.Of(actor, character, world.CombatMode); var s = (float)at.Scale; var enemy = actor.Team == "hostile";
+        var card = TargetCard.Of(actor, character, world.CombatMode, world.NpcSocialStates.Find(n => n.NpcId == actor.Id)); var s = (float)at.Scale; var enemy = actor.Team == "hostile";
         void Begin() => batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
         Begin(); Plate(at.Panel, new(24, 21, 19, 215), new(120, 92, 48), s); Fill(at.Portrait, new(58, 66, 60));
         var left = (float)at.Bar.X; var line = (float)at.Bar.Height;

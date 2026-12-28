@@ -150,7 +150,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
         string Name(string type, int count) => type switch
         {
             "object.transform" => $"Изменено: {Objects(count)}", "object.place" => $"Поставлено: {Objects(count)}", "object.remove" => $"Удалено: {Objects(count)}",
-            "terrain.paint" => "Мазок поверхности", "prefab.upsert" => "Изменён шаблон", "zone.upsert" => "Изменена зона", "habitat.upsert" => "Изменён ареал", "habitat.remove" => "Удалён ареал", "composite.upsert" => "Изменена основа", _ => type
+            "terrain.paint" => "Мазок поверхности", "prefab.upsert" => "Изменён шаблон", "zone.upsert" => "Изменена зона", "habitat.upsert" => "Изменён ареал", "habitat.remove" => "Удалён ареал", "wall.upsert" => "Изменена стена", "wall.remove" => "Удалена стена", "composite.upsert" => "Изменена основа", _ => type
         };
         return string.Join(", ", kinds.Take(3).Select(k => Name(k.Key, k.Count())));
     }

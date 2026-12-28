@@ -25,7 +25,7 @@ public sealed partial class NativeViewport
     private void ReadSounds(GameWorldState world, ProjectDocument project)
     {
         var hero = world.Actors[0];
-        foreach (var cue in cues.Read(world)) if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan);
+        foreach (var cue in cues.Read(world)) if (world.WaitingUntil is not null) continue; else if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan);
         music.Go(Rooms.At(project, hero.X, hero.Z) is { Kind: "cave" } ? "cave" : "land");
         // Windows over the map: opened, closed, or one gone over into another.
         var open = (PlayerWindow, world.ActiveDialogue is not null, world.ShopNpcId is not null, SearchedBody, world.ActiveDialogue?.NodeId); var was = openBefore; openBefore = open; if (was is not { } old || old == open) return;

@@ -10,6 +10,7 @@ public static class MatterChecks
     public static void Run(Action<bool, string> check)
     {
         check(MatterLaw.PushPace(900, 90, .6) > MatterLaw.PushPace(900, 140, .6) && MatterLaw.PushPace(900, 1600, .6) == 0 && MatterLaw.PushPace(900, 220, .12) > MatterLaw.PushPace(900, 90, .6), "matter: a light barrel goes easily, a boulder not at all, a heavy cart rolls on its wheels");
+        check(new[] { "village_v1_carved_bench", "village_v1_notice_board", "village_v1_market_cart" }.All(id => Things.Of(id)?.Pieces is { } left && File.Exists(Path.Combine(AppContext.BaseDirectory, "asset-packs", "matter-fire-v1", left + ".png"))), "matter: a broken bench, notice board and cart have their drawn pieces");
         check(MatterLaw.Of("village_v1_rain_barrel").Loose && !MatterLaw.Of("village_v1_stone_home").Loose && !MatterLaw.Of("nature_v1_granite_range").Loose && !MatterLaw.Of(null).Loose, "matter: houses, ranges and unknown things are rooted");
         var root = Path.Combine(Path.GetTempPath(), "theend-matter-" + Guid.NewGuid().ToString("N"));
         try

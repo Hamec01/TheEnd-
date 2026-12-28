@@ -86,7 +86,7 @@ public sealed partial class GameWorld
         foreach (var actor in actors)
         {
             if (actor.Id == PlayerId) continue;
-            if (!characters.TryGetValue(actor.CharacterId, out var cDef)) continue;
+            if (IsVillager(actor) || !characters.TryGetValue(actor.CharacterId, out var cDef)) continue;
             // Named/unique characters use CharacterId as their primary NpcId so quests/dialogues/tests can address them directly.
             var npcId = charCounts.GetValueOrDefault(actor.CharacterId) == 1 ? actor.CharacterId : actor.Id;
             var state = CreateNpcSocialState(npcId, actor, cDef, "placed", ++genIdx);
@@ -387,7 +387,7 @@ public sealed partial class GameWorld
         foreach (var npcId in npcStates.Keys.ToList())
         {
             var state = npcStates[npcId];
-            if (!state.Alive) continue;
+            if (!state.Alive || state.CurrentGoal == VillageLife) continue; // A village keeps its own hours.
 
             // Emergency needs override if allowed to break schedule
             if (!forceImmediate && state.Capabilities.CanBreakSchedule && state.AutonomyMode is "autonomous" or "full" or "guided")
@@ -487,8 +487,8 @@ public sealed partial class GameWorld
             var effectiveDt = isDistant ? dt * 3.0 : dt;
 
             var actor = ResolveNpcActor(state);
-            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null) continue;
-            if (actor.JobId is not null || actor.GoesHome && IsCarpenter(actor)) continue; // Away at work, or on their own way back.
+            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null || IsBeast(actor)) continue; // An animal lives by its own ways.
+            if (Indoors(actor) || Talking(actor.Id) || actor.JobId is not null || actor.GoesHome && IsCarpenter(actor)) continue; // Away at work, or on their own way back.
             var dist = Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ);
             if (dist > 0.35)
             {
@@ -984,9 +984,11 @@ public sealed partial class GameWorld
             ? $"{a.NpcId}:{b.NpcId}"
             : $"{b.NpcId}:{a.NpcId}";
 
-        npcSocialCooldowns[a.NpcId] = Tick + 90;
-        npcSocialCooldowns[b.NpcId] = Tick + 60;
-        socialPairCooldowns[pairKey] = Tick + 360;
+        // In a village people live side by side for years: a word now and then, not a flood.
+        var village = a.CurrentGoal == VillageLife || b.CurrentGoal == VillageLife;
+        npcSocialCooldowns[a.NpcId] = Tick + (village ? 500 : 90);
+        npcSocialCooldowns[b.NpcId] = Tick + (village ? 400 : 60);
+        socialPairCooldowns[pairKey] = Tick + (village ? 4 * TicksPerHour : 360);
 
         var relAB = GetRelationship(a.NpcId, b.NpcId);
         var relBA = GetRelationship(b.NpcId, a.NpcId);
@@ -1012,6 +1014,9 @@ public sealed partial class GameWorld
         {
             kind = "chat";
         }
+
+        if (village) { if (VillageMood(a, b, kind) is not { } mood) return; kind = mood; }
+        SayAloud(a, b, kind);
 
         // Primary interaction
         SocialInteract(a.NpcId, b.NpcId, kind);

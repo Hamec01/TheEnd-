@@ -80,7 +80,7 @@ public sealed partial class GameWorld
             ActorsNear(arrow.X, arrow.Z, ActorRadius * Beasts.MostGirth + ArrowRadius, nearBuffer);
             foreach (var target in nearBuffer)
             {
-                if (target == owner || !target.Alive || !Hostile(owner, target)) continue;
+                if (target == owner || !target.Alive || !Harms(owner, target)) continue;
                 var far = Distance(arrow.X, arrow.Z, target.X, target.Z);
                 if (far <= BodyRadius(target) + ArrowRadius && far < nearest) (met, nearest) = (target, far);
             }
@@ -103,10 +103,10 @@ public sealed partial class GameWorld
         if (guard is null)
         {
             var head = InHead(arrow.Id, target.Id, arrow.Heavy); var harm = head ? 1 + (HeadHarm - 1) * (Helmeted(target) ? HelmetLeaves : 1) : 1;
-            Damage(owner, target, arrow.Damage * harm, arrow.Strong ? Passives(owner).FirstOrDefault(SkillRules.CountsShots)?.Name : null, arrow.X, arrow.Z, arrow.Heavy, true, head); Shove(target, arrow.DirX, arrow.DirZ, arrow.Push);
+            Damage(owner, target, arrow.Damage * harm, arrow.Strong ? Passives(owner).FirstOrDefault(SkillRules.CountsShots)?.Name : null, arrow.X, arrow.Z, arrow.Heavy, true, head); ShoveByBlow(target, arrow.DirX, arrow.DirZ, arrow.Push);
             return;
         }
-        if (guard == "parry") target.Parried = true; else Shove(target, arrow.DirX, arrow.DirZ, arrow.Push * .5);
+        if (guard == "parry") target.Parried = true; else ShoveByBlow(target, arrow.DirX, arrow.DirZ, arrow.Push * .5);
         log.Add(new() { Tick = Tick, Kind = guard, Text = target.Id == PlayerId ? guard == "parry" ? "Вы отбиваете стрелу." : "Стрела в щите." : guard == "parry" ? $"{Name(target)} отбивает стрелу." : $"{Name(target)}: стрела в щите.",
             Shot = true, X = target.X, Z = target.Z, ContactX = arrow.X, ContactZ = arrow.Z, SourceId = owner.Id, TargetId = target.Id }); TrimLog();
     }

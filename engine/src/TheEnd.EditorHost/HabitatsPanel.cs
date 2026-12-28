@@ -92,6 +92,18 @@ public sealed class HabitatsPanel : ContentControl
         var free = project.Characters.Where(c => c.Role != "player" && habitat.Members.All(m => m.CharacterId != c.Id)).OrderByDescending(c => Beasts.BeastOf(c.MotionSet) is not null).ThenBy(c => c.Name).Select(c => (c.Id, c.Name)).ToList();
         void Add(string id) => Save(habitat with { Members = [.. habitat.Members, Settler(project.Characters.First(c => c.Id == id))] }, "Поселены в ареале.");
         if (free.Count > 0 && habitat.Members.Count < 20) { var who = new RefCombo(free, null, "Поселить…"); who.SelectionChanged += (_, _) => { if (who.Value is { } id) Add(id); }; stack.Children.Add(who); }
+        // People: with a character, a trade and a day of their own.
+        stack.Children.Add(Ui.Button("＋ Жители деревни", () =>
+        {
+            var p = project; var operations = new List<EditOperation>(); var members = habitat.Members.ToList();
+            foreach (var (person, many) in ContentAuthoring.VillagePeople.Zip([2, 2, 3]))
+            {
+                var who = ContentAuthoring.Villager(p, person);
+                if (p.Characters.All(c => c.Id != who.Id)) { operations.Add(EditorSession.Op("character.upsert") with { Character = who }); p = p with { Characters = [.. p.Characters, who] }; }
+                if (members.All(m => m.CharacterId != who.Id)) members.Add(new() { CharacterId = who.Id, Count = many });
+            }
+            session.Apply([.. operations, EditorSession.Op("habitat.upsert") with { Habitat = habitat with { Members = members } }], "Поселены жители: у каждого своё имя и характер, дело выберут сами.");
+        }, "Семеро жителей. Нарисуйте землю так, чтобы дома были внутри неё, а поле, загон, вода или лес рядом: от этого зависит, какие дела им доступны"));
         // Animals this world does not have yet.
         var unknown = Beasts.All.Where(b => project.Characters.All(c => c.MotionSet != b.MotionSet)).ToList();
         if (unknown.Count > 0) stack.Children.Add(Ui.Row([.. unknown.Select(b => Ui.Button("＋ " + b.Name, () =>
@@ -104,5 +116,5 @@ public sealed class HabitatsPanel : ContentControl
         stack.Children.Add(Ui.Label("Хищники охотятся на зайцев в своём ареале и рядом. Если зайцев не останется, стая голодает и уходит к людям или на соседнюю стаю.", true, 11));
         stack.Children.Add(Ui.Button("Удалить ареал", () => session.Apply([EditorSession.Op("habitat.remove") with { DefinitionId = habitat.Id }], $"Ареал «{habitat.Name}» удалён.")));
     }
-    private static HabitatMember Settler(CharacterDefinition who) => new() { CharacterId = who.Id, Count = Beasts.BeastOf(who.MotionSet) is { } b && Beasts.LifeOf(Beasts.KindOf(b)).Timid ? 8 : 3 };
+    private static HabitatMember Settler(CharacterDefinition who) => new() { CharacterId = who.Id, Count = Beasts.BeastOf(who.MotionSet) is { } b && Beasts.LifeOf(Beasts.KindOf(b)) is { Timid: true, Tame: false } ? 8 : 3 };
 }

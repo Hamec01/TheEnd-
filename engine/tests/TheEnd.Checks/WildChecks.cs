@@ -38,7 +38,7 @@ static class WildChecks
     public static void Run(Action<bool, string> check)
     {
         // Side by side: each has its own worlds. What they found is told in order.
-        var parts = new Action<Action<bool, string>>[] { Painting, Packs, Territory, Fighting, Hunting, Hungry, Game, Loners }; var found = parts.Select(_ => new List<(bool, string)>()).ToArray();
+        var parts = new Action<Action<bool, string>>[] { Painting, Packs, Territory, Fighting, Hunting, Hungry, Game, Loners, Farm, Theft, Yard, Waits }; var found = parts.Select(_ => new List<(bool, string)>()).ToArray();
         Parallel.For(0, parts.Length, i => parts[i]((ok, name) => found[i].Add((ok, name))));
         foreach (var (ok, name) in found.SelectMany(f => f)) check(ok, name);
     }
@@ -177,7 +177,7 @@ static class WildChecks
     static void Game(Action<bool, string> check)
     {
         var pack = Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.OtherPack); string[] all = ["idle", "walk", "run", "death", "hurt", "eat", "sleep"];
-        var missing = Beasts.All.Skip(3).Select(b => Beasts.BeastOf(b.MotionSet)!).SelectMany(b => all.Concat(Beasts.LifeOf(Beasts.KindOf(b)).Timid ? [] : ["attack", "guard"]).Select(a => $"{b}_{a}-right.png")).Where(n => !File.Exists(Path.Combine(pack, n))).ToList();
+        var missing = Beasts.Wild.Skip(3).Select(b => Beasts.BeastOf(b.MotionSet)!).SelectMany(b => all.Concat(Beasts.LifeOf(Beasts.KindOf(b)).Timid ? [] : ["attack", "guard"]).Select(a => $"{b}_{a}-right.png")).Where(n => !File.Exists(Path.Combine(pack, n))).ToList();
         check(missing.Count == 0, "beasts: every animal has its movements " + string.Join(", ", missing));
         ActorState Hungry(ActorState a, double hunger) => a.CharacterId is "wolf" or "bear_brown" or "fox_red" ? a with { Hunger = hunger } : a;
         var herd = Zoo([Land("wolves", "wolf", 3, 100, 100, 45), Land("deer", "deer_doe", 4, 118, 100, 30, 0, 8)], 135, 135); var w = With(herd, a => Hungry(a, 60), tick: 1); var ate = false; For(w, 90, s => { ate |= s.Actors.Any(a => a.Mood == "eat" && a.CharacterId == "wolf"); return false; });
@@ -190,6 +190,81 @@ static class WildChecks
         if (!horned.CombatMode) horned.Input(new() { Type = "toggleCombat" }); horned.Input(new() { Type = "attack", TargetId = s0.Actors[1].Id }); For(horned, 6, s => s.Actors[0].Hp < Full); check(horned.State().Actors[0].Hp < Full, "game: a stag that is caught meets one with its horns");
         var herdFlees = Zoo([Land("deer", "deer_doe", 4, 100, 100, 50, 0, 4)], 108, 100); var away = new GameWorld(herdFlees); For(away, 4); var state = away.State(); check(state.Actors.Skip(1).All(a => Far(a, state.Actors[0]) > 9), "game: the herd runs from the hero");
     }
+    /// <summary>Those of a farm: drawn from their own pack, in nobody's way, and used to people.</summary>
+    static void Farm(Action<bool, string> check)
+    {
+        var pack = Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.FarmPack); var looks = Beasts.Farm.Select(b => Beasts.BeastOf(b.MotionSet)!).ToList();
+        using var manifest = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(Path.Combine(pack, "manifest.json")));
+        var known = manifest.RootElement.GetProperty("animations").EnumerateArray().ToDictionary(a => a.GetProperty("id").GetString()!, a => a.GetProperty("directions").GetProperty("right").GetString()!);
+        check(looks.Count == 7 && looks.All(b => Beasts.PackOf(b) == Beasts.FarmPack && known.TryGetValue(b + "_idle", out var file) && File.Exists(Path.Combine(pack, file))), "farm: all seven have their standing picture in the game");
+        var lacks = looks.SelectMany(b => new[] { "walk", "run", "death" }.Where(a => !known.TryGetValue($"{b}_{a}", out var file) || !File.Exists(Path.Combine(pack, file))).Select(a => $"{b}_{a}")).ToList(); check(lacks.Count == 0, "farm: all seven can walk, run and die " + string.Join(", ", lacks));
+        var yard = Zoo([.. looks.Select((b, i) => Land(b, b, 1, 90 + i * 4, 100, 8, 0, 2)), Land("wolves", "wolf", 3, 100, 112, 30)], 100, 103); var w = With(yard, a => a.CharacterId == "wolf" ? a with { Hunger = 90 } : a, tick: 1);
+        var before = w.State().Actors.Where(a => looks.Contains(a.CharacterId)).ToDictionary(a => a.Id); var walked = new HashSet<string>(); For(w, 90, s => { foreach (var a in s.Actors) if (before.ContainsKey(a.Id) && a.Moving) walked.Add(a.CharacterId); return false; });
+        var after = w.State().Actors.Where(a => before.ContainsKey(a.Id)).ToList(); check(before.Count == 7 && after.Count == 7 && after.All(a => a.Team == "neutral" && a.Hp == before[a.Id].Hp && a.LootItemsNone(yard)), "farm: hungry wolves leave them alone, and they carry nothing"); check(walked.Count == 7, $"farm: they stroll about their yard ({string.Join(", ", walked)})");
+        var one = Zoo([Land("cows", "cow_spotted", 1, 100, 100, 8, 0, 1)], 100, 101.5); var cow = new GameWorld(one); var id = cow.State().Actors[1].Id; cow.Input(new() { Type = "interact", TargetId = id }); For(cow, 4); var s0 = cow.State(); check(s0.ActiveDialogue is null && Far(s0.Actors[0], s0.Actors[1]) < 6, "farm: a cow does not run from the hero, nor talk");
+        var born = new GameWorld(one).State(); var struck = GameWorld.Restore(one, born with { Actors = [.. born.Actors.Select(a => a.Id == id ? a with { X = 100, Z = 100.5 } : a)] }, 1); if (!struck.CombatMode) struck.Input(new() { Type = "toggleCombat" }); struck.Input(new() { Type = "attack", TargetId = id }); For(struck, 4, s => s.Actors[1].Hp < s.Actors[1].MaxHp); struck.Input(new() { Type = "stop" }); For(struck, 4); var s1 = struck.State();
+        check(s1.Actors[1].Hp < s1.Actors[1].MaxHp && Far(s1.Actors[0], s1.Actors[1]) > 2, $"farm: a cow struck with a drawn weapon is hurt ({s1.Actors[1].Hp:0} of {s1.Actors[1].MaxHp:0}) and runs ({Far(s1.Actors[0], s1.Actors[1]):0.0} m)");
+        var calm = GameWorld.Restore(one, struck.State() with { CombatMode = false, Actors = [.. born.Actors.Select(a => a.Id == id ? a with { X = 100, Z = 100.5 } : a)] }, 1); calm.Input(new() { Type = "attack", TargetId = id }); For(calm, 3); check(!calm.CombatMode && calm.State().Actors[1].Hp == calm.State().Actors[1].MaxHp, "farm: with the weapon put away nobody peaceful is struck");
+    }
+    /// <summary>Hungry wolves and what people keep: a pen forty metres from the lair.</summary>
+    static void Theft(Action<bool, string> check)
+    {
+        const long Hour = GameWorld.TicksPerHour;
+        var yard = Zoo([Land("wolves", "wolf", 3, 100, 100, 25), Land("pen", "pig_pink", 5, 100, 140, 6, 0, 4)], 112, 150);
+        (int Left, double Hunger, bool Raid, GameWorld World) Night(ProjectDocument p, double hunger, long hour, double seconds, bool waits = false)
+        {
+            var w = With(p, a => a.CharacterId == "wolf" ? a with { Hunger = hunger } : a, tick: 1); w.Input(new() { Type = "setWorldHour", WorldHour = hour }); if (waits) w.Input(new() { Type = "wait", Hours = 6 });
+            var raid = false; For(w, seconds, s => { raid |= s.Actors.Any(a => a.CharacterId == "wolf" && a.QuarryId is { } q && s.Actors.Any(x => x.Id == q && x.CharacterId == "pig_pink")); return waits && s.WaitingUntil is null; });
+            var end = w.State(); return (Alive(end, "pig_pink").Count(), Alive(end, "wolf").Average(a => a.Hunger ?? 0), raid, w);
+        }
+        var fed = Night(yard, 20, 21, 60); var day = Night(yard, 70, 11, 60); var night = Night(yard, 70, 21, 60); var starved = Night(yard, 96, 11, 60);
+        check(!fed.Raid && fed.Left == 5, "theft: a pack that is not hungry leaves the pen alone at night"); check(!day.Raid && day.Left == 5, "theft: a hungry one waits for the night");
+        check(night.Raid && night.Left < 5 && night.Hunger < 45, $"theft: at night a hungry pack comes and eats ({night.Left} pigs of 5 left, hunger {night.Hunger:0})"); check(starved.Raid && starved.Left < 5, "theft: a starving one comes by day too");
+        var last = Night(yard with { Habitats = [yard.Habitats[0], yard.Habitats[1] with { Members = [new() { CharacterId = "pig_pink", Count = 2 }] }] }, 90, 21, 60); check(last.Left == 2, "theft: the last two are left to breed from");
+        var wood = Night(yard with { Habitats = [.. yard.Habitats, Land("hares", "hare", 12, 100, 100, 25, 0, 20)] }, 70, 21, 12); check(!wood.Raid && Alive(wood.World.State(), "hare").Count() < 12, "theft: while there are hares at hand they hunt hares");
+        // Nobody near: counted by the hour, by the same law.
+        var far = Zoo([Land("wolves", "wolf", 3, 60, 60, 25), Land("pen", "pig_pink", 5, 60, 100, 6, 0, 4)], 280, 280); check(Night(far, 70, 21, 75).Left < 5 && Night(far, 70, 9, 75).Left == 5, "theft: the same happens where the hero does not see it");
+        var woken = Night(yard, 70, 21, 60, true); check(!woken.World.Waiting && woken.World.State().Log.Any(e => e.Text.Contains("вой")) && woken.World.WorldHour is 21, "theft: the howl wakes a hero who waits near");
+        check(night.World.Tick < 3 * Hour, "theft: within the night");
+    }
+    static void Yard(Action<bool, string> check)
+    {
+        var p = Zoo([Land("wolves", "wolf", 4, 100, 100, 20), Land("pen", "pig_pink", 8, 100, 150, 6, 0, 4)], 135, 150); static IEnumerable<ActorState> Off(GameWorldState s) => Alive(s, "wolf").Where(a => a.Z > 125);
+        GameWorld Come(ProjectDocument of) { var w = With(of, a => a.CharacterId == "wolf" ? a with { Hunger = 84 } : a, tick: 1); w.Input(new() { Type = "setWorldHour", WorldHour = 22 }); return w; }
+        var alone = Come(p); var each = 0; var eats = false; For(alone, 45, s => { each = Math.Max(each, Alive(s, "wolf").Where(a => a.QuarryId is not null).Select(a => a.QuarryId).Distinct().Count()); eats |= Alive(s, "wolf").Any(a => a.Mood == "eat" && a.Z > 130); return false; });
+        check(each >= 3 && eats && Alive(alone.State(), "pig_pink").Count() is >= 2 and <= 5, $"yard: every wolf goes for a pig of its own and eats it ({each} pigs hunted at once, {Alive(alone.State(), "pig_pink").Count()} of 8 left)");
+        // Two die: the others run home, though they were hungry, and do not come again this night.
+        var guarded = p with { Characters = [.. p.Characters.Select(c => c.Id == "guard" ? c with { SocialRole = "guard", MaxHp = 5000, MoveSpeed = 5 } : c)] }; guarded.Items[0] = guarded.Items[0] with { Attack = guarded.Items[0].Attack! with { Damage = 60 } };
+        guarded.Placements.Add(new() { Id = "post", AssetId = "a", SpaceId = "world-main", X = 108, Z = 150, Width = 1, Height = 1, Rotation = 0, Kind = "npc", Overrides = new() { Links = new() { DefinitionId = "guard" } } });
+        var watched = Come(guarded); var came = false; var after = -1.0; var back = false; var time = 0.0;
+        For(watched, 130, s => { time += 6 * Part; came |= Off(s).Any(); var left = Alive(s, "wolf").Count(); if (left <= 2 && after < 0) after = time; if (after >= 0 && time - after > 25) back |= Off(s).Any(); return false; });
+        check(came && after >= 0 && !back && Alive(watched.State(), "wolf").Count() is >= 1, $"yard: when two wolves lie dead the others run home and stay there (after {after:0} s, {Alive(watched.State(), "wolf").Count()} live)");
+        // One that is lost near the pen, hunting nobody, is not left in peace.
+        var stray = With(guarded with { Habitats = [Land("wolves", "wolf", 1, 100, 60, 10), guarded.Habitats[1]] }, a => a.CharacterId == "wolf" ? a with { X = 118, Z = 158, Hunger = 5, Hp = 20 } : a); var met = false; For(stray, 12, s => { met |= s.Actors.Any(a => a.CharacterId == "guard" && a.QuarryId is not null); return false; });
+        check(met && (!Alive(stray.State(), "wolf").Any() || Alive(stray.State(), "wolf").Single().Z < 130), $"yard: a guard goes for a wolf that is lost by the pen, until it is dead or gone ({met}, {string.Join(";", stray.State().Actors.Where(a => a.CharacterId is "wolf" or "guard").Select(a => $"{a.CharacterId} {a.X:0},{a.Z:0} {a.Action} home {a.HomeX:0},{a.HomeZ:0}"))})");
+    }
+    static void Waits(Action<bool, string> check)
+    {
+        const long Hour = GameWorld.TicksPerHour; var p = World([], 150, 150); GameWorld At(long hour) { var made = new GameWorld(p); made.Input(new() { Type = "setWorldHour", WorldHour = hour }); return made; }
+        long Until(GameWorld w) { long n = 0; while (w.Waiting && n < 30 * Hour) { w.Step(); n++; } return n; }
+        var three = At(8); three.Input(new() { Type = "wait", Hours = 3 }); var lived = Until(three); check(lived == 3 * Hour && three.WorldHour == 11, $"wait: three hours are {lived} ticks really lived, then it is {three.WorldHour}:00");
+        var night = At(8); night.Step(); night.Input(new() { Type = "wait", WorldHour = 22 }); Until(night); var morning = night; var day = night.WorldDay; check(night.State().WorldClockTicks == 22 * Hour, "wait: until night is until 22:00 sharp");
+        morning.Input(new() { Type = "wait", WorldHour = 7 }); Until(morning); check(morning.WorldHour == 7 && morning.WorldDay == day + 1, "wait: until morning is the next morning");
+        var again = At(12); again.Input(new() { Type = "wait", WorldHour = 12 }); check(Until(again) == 24 * Hour, "wait: at noon, until noon is a whole day");
+        var walk = At(8); walk.Input(new() { Type = "wait", Hours = 5 }); walk.Step(); walk.Input(new() { Type = "moveTo", X = 160, Z = 150 }); For(walk, 1); var s = walk.State(); check(!walk.Waiting && s.WaitingUntil is null && Math.Abs(s.Actors[0].X - 150) < .1, "wait: a step only wakes, the next one goes");
+        // With a pack at one's throat there is no waiting, and one that comes up wakes.
+        var wolves = World([Land("land", "wolf", 3, 100, 100, 30)], 104, 100, new() { Aggression = 100 }); var hunted = Angered(wolves); hunted.Input(new() { Type = "wait", Hours = 4 }); check(!hunted.Waiting && hunted.CannotWait is not null, "wait: refused while wolves are after the hero");
+        var asleep = false; for (var i = 1; i < 30 && !asleep; i++) { var w = With(wolves, a => a, tick: i * 41); w.Input(new() { Type = "wait", Hours = 8 }); if (!w.Waiting) continue; Until(w); asleep = w.State().Actors.Any(a => a.QuarryId == GameWorld.PlayerId) && w.State().Actors[0].Hp > Full - 200; } check(asleep, "wait: whoever comes for the hero wakes them in time");
+        var root = Path.Combine(Path.GetTempPath(), "theend-wait-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var repository = new ProjectRepository(root); var made = repository.Create(new() { Name = "Ждать", Width = 100, Depth = 100 }).Project; var sessions = new PackageSessions(repository); var id = sessions.Play(sessions.Publish(made.Id, made.Revision).Id).Session.Id;
+            sessions.Input(id, new() { Type = "wait", Hours = 2 }); sessions.TickPart(0, 0); var once = sessions.Snapshot(id).WorldTick; var turns = 1; while (sessions.Waiting && turns < 5000) { sessions.TickPart(0, 0); turns++; }
+            check(once > 5 && sessions.Snapshot(id).WorldTick == 2 * Hour, $"wait: the window lets time run ({once} ticks in the first piece, two hours in {turns})"); sessions.Stop(id);
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+    private static bool LootItemsNone(this ActorState actor, ProjectDocument p) => p.Characters.First(c => c.Id == actor.CharacterId).LootItemIds.Count == 0;
     static void Loners(Action<bool, string> check)
     {
         var foxes = Zoo([Land("foxes", "fox_red", 1, 100, 100, 45, 0, 2)], 104, 100); var fox = new GameWorld(foxes); For(fox, 4); var s = fox.State(); check(Far(s.Actors[0], s.Actors[1]) > 7 && s.Actors[0].Hp == Full, "fox: hides from people");

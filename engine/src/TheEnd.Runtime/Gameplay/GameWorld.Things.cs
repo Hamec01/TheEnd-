@@ -156,10 +156,9 @@ public sealed partial class GameWorld
         body.Flight = null;
         if (met is not null)
         {
-            var (dx, dz) = Direction(flight.FromX, flight.FromZ, flight.ToX, flight.ToZ); var peaceful = met.Team != "hostile" && !IsBeast(met);
+            var (dx, dz) = Direction(flight.FromX, flight.FromZ, flight.ToX, flight.ToZ);
             Damage(hero, met, (6 + body.Mass * .16) * (.6 + .8 * flight.Power), body.Name, x, z, heavy: flight.Power > .8, blunt: true); Shove(met, dx, dz, body.Mass * (2 + 3 * flight.Power));
             if (met.Alive && flight.Power > .5) { Stagger(met); met.StunFor = .9; }
-            if (peaceful) Offend(met.Alive ? 60 : 250, grave: IsGuard(met) || !met.Alive);
         }
         else if (ObstaclesNear(x, z, .3).FirstOrDefault(o => Inside(o, x, z, .3) && o.PlacementId != body.Id) is { } struck && ThingOf(struck.PlacementId) is { State: BodyState.Stands } other) HarmThing(other, 12 + 20 * flight.Power);
         if (wall)

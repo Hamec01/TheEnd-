@@ -47,6 +47,9 @@ static class ThingsChecks
         double near = Thrown(0), far = Thrown(1.2); check(near is > 2 and < 4 && far > near * 2 && far < 12, $"throw: {near:0.0} m at once, {far:0.0} m with the button held, and the barrel breaks");
         var foe = World(Barrel(22, 50), StepsChecks.Npc("bandit", 28, 50)); var fight = Strong(foe); Do(fight, "liftThing", "barrel"); StepsChecks.For(fight, .6); Do(fight, "windThrow"); StepsChecks.For(fight, 1); Do(fight, "throw", null, 28, 50); Until(fight, s => s.MovedThings.Any(t => t.Broken == true), 3);
         check(fight.State().Actors.First(a => a.Id == "npc-bandit").Hp < 90 && Of(fight, "barrel")!.Broken == true, $"throw: a bandit hit by it is left with {fight.State().Actors.First(a => a.Id == "npc-bandit").Hp:0} of 100");
+        var farm = World(Barrel(22, 50), StepsChecks.Npc("bandit", 28, 50)); farm = farm with { Characters = [.. farm.Characters.Select(c => c.Id == "bandit" ? ContentAuthoring.NewBeast(farm, "beast:cow_spotted") with { Id = "bandit" } : c)] };
+        var yardOf = Strong(farm); ActorState Cow() => yardOf.State().Actors.First(a => a.Id == "npc-bandit"); Do(yardOf, "liftThing", "barrel"); StepsChecks.For(yardOf, .6); Do(yardOf, "windThrow"); StepsChecks.For(yardOf, 1); var aim = Cow(); Do(yardOf, "throw", null, aim.X, aim.Z); Until(yardOf, s => s.MovedThings.Any(t => t.Broken == true), 3);
+        var hit = Cow(); StepsChecks.For(yardOf, 4); var ran = Cow(); check(hit.Hp < hit.MaxHp && ran.Action != "dead" && Math.Abs(ran.X - Hero(yardOf).X) + Math.Abs(ran.Z - Hero(yardOf).Z) > Math.Abs(hit.X - Hero(yardOf).X) + Math.Abs(hit.Z - Hero(yardOf).Z) + 2, $"throw: a cow is hurt by it ({hit.Hp:0} of {hit.MaxHp:0}) and runs away");
 
         // Breaking
         var full = World(Barrel(22, 50) with { Overrides = Barrel(22, 50).Overrides! with { Contents = new() { Items = [new() { ItemId = "bread", Quantity = 3 }] } } });
@@ -61,6 +64,14 @@ static class ThingsChecks
         var rest = new GameWorld(bench); Do(rest, "sitThing", "bench"); StepsChecks.For(rest, 1.5); var sits = rest.State(); var kept = GameWorld.Restore(bench, sits, 0); Do(rest, "moveTo", null, 15, 50); StepsChecks.For(rest, 1);
         check(sits.Sitting?.Id == "bench" && Math.Abs(sits.Actors[0].X - 22) < .01 && kept.State().Sitting is not null && rest.State().Sitting is null && Hero(rest).X < 20.5, "bench: the hero sits on it, a save keeps them there, a step gets them up");
 
+        // A weapon turned on the peaceful
+        ProjectDocument Street(double z = 50) => World(StepsChecks.Npc("trader", 22, 50), StepsChecks.Npc("guard", 14, z));
+        var sheathed = Strong(Street()); Do(sheathed, "attack", "npc-trader"); StepsChecks.For(sheathed, 2); ActorState One(GameWorld w, string id) => w.State().Actors.First(a => a.Id == "npc-" + id);
+        check(!sheathed.CombatMode && One(sheathed, "trader").Hp == One(sheathed, "trader").MaxHp, "peaceful: with the weapon put away nobody is struck");
+        var assault = Strong(Street()); Do(assault, "toggleCombat"); Do(assault, "attack", "npc-trader"); Until(assault, s => s.Actors.First(a => a.Id == "npc-trader").Hp < 100, 3); var wounded = One(assault, "trader"); Do(assault, "stop"); StepsChecks.For(assault, 2);
+        check(wounded.Hp < wounded.MaxHp && One(assault, "trader").X > wounded.X + 3 && assault.State().Law is not null, $"peaceful: with it drawn they are hurt ({wounded.Hp:0} of {wounded.MaxHp:0}), run, and a guard who saw it acts");
+        var by = Strong(World(StepsChecks.Npc("bandit", 21.3, 50), StepsChecks.Npc("trader", 21.3, 50.7))); Do(by, "toggleCombat"); Do(by, "attack", "npc-bandit"); Until(by, s => s.Actors.First(a => a.Id == "npc-bandit").Hp < 60, 8);
+        check(One(by, "bandit").Hp < 100 && One(by, "trader").Hp == One(by, "trader").MaxHp, "peaceful: one who only stands beside the enemy is not touched");
         // The guards
         ProjectDocument Town(double guardX, params WorldPlacement[] more) => World([Barrel(22, 50), Thing("second", "matter_v1_barrel", 22, 53), StepsChecks.Npc("guard", guardX, 50), .. more]);
         GameWorld Breaks(ProjectDocument p, string id, GameWorld? w = null) { w ??= new GameWorld(p); if (!w.CombatMode) Do(w, "toggleCombat"); Do(w, "smashThing", id); Until(w, s => s.Actors[0].Order != "smash", 8); return w; }

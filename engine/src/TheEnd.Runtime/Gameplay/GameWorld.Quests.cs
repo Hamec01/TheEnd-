@@ -1217,6 +1217,9 @@ public sealed partial class GameWorld
                         RecheckQuests();
                     }
                     break;
+                case "make_hungry":
+                    if (Library.Beasts.Wild.Any(b => Library.Beasts.KindOf(Library.Beasts.BeastOf(b.MotionSet)!) == effect.TargetId)) flags.Add(HungryFlag + effect.TargetId);
+                    break;
                 case "set_weather":
                     OrderWeather(effect.TargetId, effect.Amount ?? 0);
                     break;

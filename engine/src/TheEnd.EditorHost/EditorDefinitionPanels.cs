@@ -218,7 +218,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         row.Children.Add(Ui.Button("＋ Новый враг", () => Create("hostile")));
         row.Children.Add(Ui.Button("＋ Новый волк", () => CreateBeast("beast:wolf_grey"), "Живёт стаей: в ареале (панель «Ареалы») или у места, где поставлен. Чужих на своей земле то пропустит, то прогонит, то нападёт. Окрас меняется в «Вид»."));
         var animals = new ContextMenu(); foreach (var (look, name) in Beasts.All) { var item = new MenuItem { Header = name }; item.Click += (_, _) => CreateBeast(look); animals.Items.Add(item); }
-        var another = Ui.Button("＋ Животное ▾", () => animals.IsOpen = true, "Заяц, олень, вепрь, лиса, медведь, волк. Характеристики и нрав уже заданы, их можно изменить."); animals.PlacementTarget = another; row.Children.Add(another);
+        var another = Ui.Button("＋ Животное ▾", () => animals.IsOpen = true, "Дикие: заяц, олень, вепрь, лиса, медведь, волк. Домашние: собака, кошка, курица, петух, корова, свинья, овца; они пока только стоят на месте. Характеристики и нрав уже заданы, их можно изменить."); animals.PlacementTarget = another; row.Children.Add(another);
         row.Children.Add(Ui.Button("Дублировать", () =>
         {
             if (Session.Project is not { } p || Current is not { } c) return;

@@ -118,6 +118,7 @@ public sealed class FoundationClock(PackageSessions sessions) : IHostedService, 
         while (!stop.IsSet)
         {
             if (!sessions.Running) { stop.Wait(20); next = Now + GameWorld.PartSeconds; continue; }
+            if (sessions.Waiting) { var at = Now; sessions.TickPart(at, at); timer.Wait(.004); next = Now + GameWorld.PartSeconds; continue; }
             var left = next - Now;
             if (left > 0) { timer.Wait(left); continue; }
             // A short stall is caught up; a long one (sleep, debugger) is dropped, so game time never jumps.

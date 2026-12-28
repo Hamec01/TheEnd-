@@ -16,7 +16,7 @@ public sealed record TargetCard(string Name, string About, string Hint, double S
         return new(s, new(left, top, w, Math.Round(104 * s)), Box(8, 8, 88, 88), Box(106, 34, 176, 18));
     }
 
-    public static TargetCard Of(ActorState actor, CharacterDefinition character, bool armed)
+    public static TargetCard Of(ActorState actor, CharacterDefinition character, bool armed, NpcSocialState? person = null)
     {
         var beast = Beasts.BeastOf(character.MotionSet) is not null; var enemy = actor.Team == "hostile"; var young = actor.Growth is { } grown && grown < Beasts.Grown;
         var mood = !beast ? enemy ? "враг" : "мирный житель" : actor.Mood switch
@@ -24,7 +24,10 @@ public sealed record TargetCard(string Name, string About, string Hint, double S
             GameWorld.Sleeps => "спит", GameWorld.Eats => "ест", GameWorld.Snarls => "грозит", GameWorld.Howls => "воет", GameWorld.Alert => "насторожен", _ => actor.Moving ? "идёт" : "спокоен"
         };
         if (young) mood = "детёныш, " + mood;
-        return new(character.Name, character.Level is { } level ? $"ур. {level} · {mood}" : mood, enemy || beast ? armed ? "" : "Z — достать оружие" : "ПКМ ещё раз — поговорить",
+        // Somebody of a village has a name, a trade and something they are at.
+        if (person is { CurrentGoal: GameWorld.VillageLife } && !enemy)
+            mood = (Trades.Of(person.CurrentRole)?.Call(character.SocialRole == GameWorld.VillageWomanRole).ToLowerInvariant() ?? "без дела") + person.CurrentActivity switch { "work" => " · за работой", "eat" => " · ест", "socialize" => " · отдыхает с людьми", "sleep" => " · идёт спать", "wander" => " · гуляет", _ => " · отдыхает" };
+        return new(person?.Name ?? character.Name, character.Level is { } level ? $"ур. {level} · {mood}" : mood, beast && !enemy ? "" : enemy || beast ? armed ? "" : "Z — достать оружие" : "ПКМ ещё раз — поговорить",
             Math.Clamp(actor.Hp / Math.Max(1, actor.MaxHp), 0, 1), $"{Math.Ceiling(actor.Hp):0} / {actor.MaxHp:0}", !enemy && !beast);
     }
 }

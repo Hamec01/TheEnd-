@@ -6,8 +6,11 @@ if (args is ["--determinism-hash"]) { Console.Write(WorldPartitionChecks.Determi
 if (args is ["--shop"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ShopChecks.Run(Say); MeleeChecks.Run(Say); ArrowChecks.Run(Say); TacticsChecks.Run(Say); return; }
 if (args is ["--steps"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); StepsChecks.Run(Say); SensesChecks.Run(Say); return; }
 if (args is ["--things"]) { ThingsChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--village"]) { LivingVillageChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--beasts"]) { BeastChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--doors"]) { DoorChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), (_, _) => { }); return; }
+if (args is ["--walls", ..]) { WallChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), args.ElementAtOrDefault(1)); return; }
+if (args is ["--blows"]) { SkillBlowChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--paths"]) { PathChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--bag"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); InventoryWorldChecks.Run(Say); HeroChecks.Run(Say); ShopChecks.Run(Say); return; }
 if (args is ["--land"]) { void Tell(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ReliefChecks.Run(Tell); LedgeChecks.Run(Tell); TerrainChecks.Run(Tell); MotionChecks.Run(Tell); return; }
@@ -75,7 +78,7 @@ Action[] suites =
     () => EquipmentChecks.Run(Check),
     () => VillageChecks.Run(Check, Reject),
     () => InventoryChecks.Run(Check, Reject),
-    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check), () => InventoryWorldChecks.Run(Check), () => PathChecks.Run(Check),
+    () => ShopChecks.Run(Check), () => HeroChecks.Run(Check), () => InventoryWorldChecks.Run(Check), () => PathChecks.Run(Check), () => WallChecks.Run(Check),
     () => MeleeChecks.Run(Check), () => ArrowChecks.Run(Check), () => TacticsChecks.Run(Check),
     () => DoorChecks.Run(Check, Reject),
     () => OrderChecks.Run(Check),
@@ -83,7 +86,7 @@ Action[] suites =
     () => SceneAuthoringChecks.Run(Check, Reject),
     () => LibraryChecks.Run(Check),
     () => GameplayChecks.Run(Check, Reject),
-    () => SkillChecks.Run(Check),
+    () => SkillChecks.Run(Check), () => SkillBlowChecks.Run(Check),
     () => ZoneQuestChecks.Run(Check),
     () => BehavioralCoverageChecks.Run(Check),
     () => NpcDialogueSocialChecks.Run(Check, Reject),
@@ -109,6 +112,7 @@ Action[] suites =
     () => MotionChecks.Run(Check),
     () => SmartBrushChecks.Run(Check),
     () => KeyMapChecks.Run(Check),
+    () => LivingVillageChecks.Run(Check),
     Benchmark
 ];
 for (var i = 0; i < suites.Length; i++) if (i % part[1] == part[0] - 1) suites[i]();

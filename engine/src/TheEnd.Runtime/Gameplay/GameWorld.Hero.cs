@@ -6,7 +6,6 @@ namespace TheEnd.Runtime.Gameplay;
 public sealed partial class GameWorld
 {
     /// <summary>What the player has put in, stat by stat; what everybody starts with is not in it.</summary>
-    public StatPoints SpentPoints { get; private set; } = HeroRules.None;
     private string? BodyWeight => EquippedArmorId is { } id && items.TryGetValue(id, out var item) ? item.Weight : null;
 
     /// <summary>The hero's greatest health follows level and points; what is gained is also healed, what the wounds took stays taken.</summary>

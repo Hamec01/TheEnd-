@@ -19,6 +19,10 @@ public sealed partial class GameWorld
     public const double HowlSeconds = 1.3, SnarlSeconds = .6;
     /// <summary>A pack may well leave its land with the hero this near to see it; people farther than RaidReach from its lair are safe. Metres.</summary>
     public const double RaidReach = 120;
+    /// <summary>So many dead make the rest of a pack run home, for so long they are remembered; then the pack does not come for the stock for so long. Seconds.</summary>
+    public const int LostBreaks = 2; private const double MournSeconds = 120, BrokenRest = 240, RunHomeSeconds = 60;
+    /// <summary>A guard goes for a beast of prey that has left its land this near, but not farther than this from its post; and runs so much faster than it walks.</summary>
+    public const double GuardSpies = 32, GuardGoes = 50, GuardHurry = 1.4;
     private const double RestSeconds = 12, Strolling = .28, ForgetSeconds = 30, HuntSeconds = 18, RaidSeconds = 90, EatSeconds = 7, FleeSeconds = 9;
 
     private sealed class Regard { public string Mind = "ignore"; public double Seen, Since, Probe; }
@@ -27,19 +31,21 @@ public sealed partial class GameWorld
         public required string Key, Kind; public string? HabitatId, ArenaRunId;
         public readonly List<Actor> Members = []; public Actor? Leader; public double X, Z;
         /// <summary>calm, warn, attack, hunt, raid, flee or eat; about whom.</summary>
-        public string Stance = "calm"; public string? TargetId; public double Since, Touch, Until, Struck = -99, NextRaid; public int Strength;
+        public string Stance = "calm"; public string? TargetId; public double Since, Touch, Until, Struck = -99, NextRaid, LostAt = -999, RaidedAt = -999; public int Strength, Lost; public bool Broken, Told;
         public readonly Dictionary<string, Regard> Known = []; public bool? HasPrey; public long NextRoam;
         public bool Fights => Stance is "attack" or "hunt" or "raid";
     }
     private readonly Dictionary<string, Band> bands = new(StringComparer.Ordinal);
     private readonly List<Actor> raiders = [];
+    /// <summary>Beasts of prey off their own land: whether they hunt, run or are lost there, guards drive them out.</summary>
+    private readonly List<Actor> strays = [];
     private double Now => Tick * TickSeconds;
 
     /// <summary>Who belongs with whom, once a tick. Animals placed by hand near each other are one band, those of a painted land another.</summary>
     private void GatherBands()
     {
         foreach (var band in bands.Values) band.Members.Clear();
-        raiders.Clear();
+        raiders.Clear(); strays.Clear();
         foreach (var beast in actors)
         {
             if (KindOf(beast) is not { } kind || IsCorpse(beast) || beast.Id == PlayerId) continue;
@@ -55,6 +61,7 @@ public sealed partial class GameWorld
             if (!beast.Alive) { beast.Quarry = null; beast.Leader = false; continue; }
             beast.Band.Members.Add(beast); if (beast.Quarry is not null && beast.ArenaRunId is null) raiders.Add(beast);
         }
+        foreach (var band in bands.Values) if (band.ArenaRunId is null && band.Members.Count > 0 && Beasts.LifeOf(band.Kind) is { Timid: false, Shy: false, Prey.Count: > 0 }) foreach (var one in band.Members) if (!OnLand(band, one.X, one.Z, ChaseMetres) || Now - band.RaidedAt < RaidSeconds + RunHomeSeconds && Distance(one.X, one.Z, one.HomeX, one.HomeZ) > 15) strays.Add(one);
         foreach (var gone in bands.Where(b => b.Value.ArenaRunId is not null && b.Value.Members.Count == 0).Select(b => b.Key).ToList()) bands.Remove(gone);
         foreach (var band in bands.Values)
         {
@@ -82,6 +89,8 @@ public sealed partial class GameWorld
         if (grown.Count == 0) { Calm(band); return; }
         var target = band.TargetId is { } id ? Find(id) : null; var life = Beasts.LifeOf(band.Kind);
         if (life.Shy && band.ArenaRunId is null && Feared(band, grown[0], life.FleesAt) is { } feared) { Calm(band); band.Stance = "flee"; band.TargetId = feared.Id; band.Until = now + 3; return; }
+        if ((band.Fights || band.Stance == "eat") && Broken(band, grown, target)) return;
+        if (band.Stance == "raid" && (target is null || IsBeast(target) && Beasts.LifeOf(KindOf(target)!).Tame)) { Raiding(band, grown, target); return; }
         if (band.Fights)
         {
             if (target is not { Alive: true } || target.ArenaRunId != band.ArenaRunId || InSafeZone(target)) { Calm(band); return; }
@@ -101,7 +110,10 @@ public sealed partial class GameWorld
             if (over) { if (band.Stance == "attack" && target.Id == PlayerId) Event("info", "Преследование окончено: вас отпустили.", target.X, target.Z); band.Until = now + 15; Forgive(band, target); Calm(band); }
             return;
         }
-        if (band.Stance is "flee" or "eat") { if (now < band.Until) return; if (band.Stance == "eat") Eaten(band, target); Calm(band); }
+        if (band.Stance is "flee" or "eat") { if (now < band.Until && !(band.Broken && grown.All(a => Distance(a.X, a.Z, a.HomeX, a.HomeZ) <= RoamRadius) && now - band.LostAt > FleeSeconds)) return; if (band.Stance == "eat") Eaten(band, target); Calm(band);
+            // Already in the yard and not yet full: another one, before they go home.
+            if (target is not null && IsBeast(target) && Beasts.LifeOf(KindOf(target)!).Tame && grown.Average(a => a.Hunger) is >= HuntAt and var still && StockFor(band, still, grown[0], 25) is { } more) { Set(band, more, "raid"); return; }
+        }
 
         if (band.ArenaRunId is not null) { if (Player.Alive && Player.ArenaRunId == band.ArenaRunId) Set(band, Player, "attack"); return; }
         var close = Distance(band.X, band.Z, Player.X, Player.Z) <= WildAwake + 40 || Nearest(grown, Player) <= WildAwake;
@@ -145,7 +157,9 @@ public sealed partial class GameWorld
     {
         var now = Now; if (band.Stance != "calm") Calm(band);
         var hunger = grown.Average(a => a.Hunger); if (hunger < HuntAt || now < band.Until) return;
+        if (MadeToHunger(band.Kind) && now >= band.NextRaid && StockFor(band, hunger) is { } wanted) { band.NextRaid = now + 20; Set(band, wanted, "raid"); return; }
         if (PreyFor(band, 45) is { } prey) { Set(band, prey, "hunt"); return; }
+        if (now >= band.NextRaid && StockFor(band, hunger) is { } stock) { band.NextRaid = now + 20; Set(band, stock, "raid"); return; }
         if (hunger >= RaidAt && now >= band.NextRaid && grown.Average(a => a.Hp / a.MaxHp) > .5) { band.NextRaid = now + 20; if (Chance(Tick, StableHash(band.Key), 45) < 45) Raid(band, grown, hunger); }
     }
     /// <summary>Their mood towards strangers, percent.</summary>
@@ -164,13 +178,15 @@ public sealed partial class GameWorld
     private void Calm(Band band)
     {
         if (band.Stance != "calm") { band.Stance = "calm"; band.TargetId = null; }
-        foreach (var one in band.Members) { one.Quarry = null; one.Engaged = false; one.LastAttackerId = null; }
+        band.Broken = false;
+        foreach (var one in band.Members) { one.Feast = null; one.Quarry = null; one.Engaged = false; one.LastAttackerId = null; }
     }
     private void Set(Band band, Actor target, string stance, Actor? struck = null)
     {
-        var fresh = !band.Fights; band.Stance = stance; band.TargetId = target.Id; band.Since = band.Touch = Now;
+        var fresh = !band.Fights; band.Stance = stance; band.TargetId = target.Id; band.Since = band.Touch = Now; if (stance == "raid") band.RaidedAt = Now;
         var grown = band.Members.Where(Grown).ToList(); band.Strength = Math.Max(grown.Count, struck is { Alive: false } ? grown.Count + 1 : 0);
         if (!fresh || stance == "hunt") return;
+        if (stance == "raid" && Waiting && Distance(band.Leader ?? grown[0], Player) < WakesAt) WakeUp(IsBeast(target) ? "Вас разбудил волчий вой: стая идёт за скотиной!" : "Вас разбудил волчий вой: стая вышла на охоту!");
         // The first word is the leader's; when somebody is struck the nearest to him calls.
         var caller = grown.Count + (struck is { Alive: false } ? 1 : 0) < 2 ? null : struck is null ? band.Leader ?? grown[0] : grown.Where(a => a != struck).OrderBy(a => Distance(a, struck)).FirstOrDefault();
         foreach (var one in grown) { one.Patience = 0; one.Mood = one == caller ? Howls : Snarls; one.MoodFor = one == struck ? 0 : one == caller ? HowlSeconds : SnarlSeconds; }
@@ -185,7 +201,12 @@ public sealed partial class GameWorld
         if (beast.Band is not { } band) return;
         if (Beasts.LifeOf(kind).Shy && band.ArenaRunId is null) { Calm(band); band.Stance = "flee"; band.TargetId = attacker.Id; band.Until = Now + FleeSeconds; return; }
         band.Struck = Now; beast.MoodFor = 0;
-        if (band.Stance == "flee" && band.TargetId == attacker.Id) return;
+        if (band.Stance == "flee" && (band.Broken || band.TargetId == attacker.Id)) return;
+        if (band.Stance == "raid" && Find(band.TargetId ?? "") is { } prize && IsBeast(prize) && Beasts.LifeOf(KindOf(prize)!).Tame && !IsBeast(attacker))
+        {
+            // In the yard the struck one turns on whoever struck it; the others are too hungry to let go.
+            if (beast.Alive) { beast.Feast = null; beast.Quarry = beast.LastTargetId = attacker.Id; } return;
+        }
         if (!band.Fights || band.TargetId != attacker.Id && (band.Stance == "hunt" || Find(band.TargetId ?? "") is not { Alive: true } now || Distance(beast, now) > 4)) Set(band, attacker, "attack", beast);
     }
     private void Raid(Band band, List<Actor> grown, double hunger)
@@ -199,15 +220,21 @@ public sealed partial class GameWorld
     private bool Fallen(Actor body)
     {
         if (body.LastAttackerId is not { } by || Find(by) is not { Alive: true, Band: { } band } || Prey(band.Kind).Count == 0 || body.Id == PlayerId || band.ArenaRunId is not null || band.Members.Average(a => a.Hunger) < 20) return false;
+        if (band.Stance == "raid" && KindOf(body) is { } stock && Beasts.LifeOf(stock).Tame)
+        {
+            // In the yard each eats what it has torn; the others do not wait for it.
+            var eater = Find(by)!; eater.Feast = body.Id; eater.FeastFor = FeastSeconds; eater.Quarry = null; band.Since = Now; return true;
+        }
         band.Stance = "eat"; band.TargetId = body.Id; band.Until = Now + EatSeconds; foreach (var one in band.Members) { one.Quarry = null; one.Engaged = false; one.LastAttackerId = null; }
-        return KindOf(body) is { } kind && Prey(band.Kind).Contains(kind);
+        return KindOf(body) is { } kind && Meals(band.Kind).Contains(kind);
     }
     private void Eaten(Band band, Actor? body)
     {
         if (body is null || body.Alive) return;
         var there = band.Members.Where(a => Distance(a, body) <= 8).ToList(); if (there.Count == 0) return;
+        if (KindOf(body) is { } eaten) Sated(band.Kind, eaten);
         Feed(there, KindOf(body) is { } kind ? Beasts.LifeOf(kind).Food : 160); band.Until = Now + 30;
-        if (KindOf(body) is { } prey && Prey(band.Kind).Contains(prey)) body.Decay = Math.Max(body.Decay, Bones);
+        if (KindOf(body) is { } prey && Meals(band.Kind).Contains(prey)) body.Decay = Math.Max(body.Decay, Bones);
     }
 
     // ---------- One animal ----------
@@ -216,6 +243,7 @@ public sealed partial class GameWorld
         if (beast.Band is not { } band) { GatherBands(); if (beast.Band is not { } found) return; band = found; if (!Beasts.LifeOf(band.Kind).Timid) Think(band); }
         if (Beasts.LifeOf(band.Kind).Timid) { Timid(beast, dt); return; }
         var target = band.TargetId is { } id ? Find(id) : null;
+        if (band.Stance == "raid" && (target is null || IsBeast(target) && Beasts.LifeOf(KindOf(target)!).Tame)) { RaidBrain(beast, band, target, dt); return; }
         if (target is null || band.Stance == "calm" || band.Fights && !target.Alive) { AtPeace(beast); Rest(beast, band, dt); return; }
         switch (band.Stance)
         {
@@ -224,6 +252,10 @@ public sealed partial class GameWorld
                 if (Distance(beast, target) > 12) { Rest(beast, band, dt); return; }
                 var (ex, ez) = Beside(beast, target, .75); if (Distance(beast.X, beast.Z, ex, ez) > .3 && Distance(beast, target) > .6 && GoTo(beast, ex, ez, dt * .6)) { beast.Mood = null; return; }
                 Face(beast, target.X, target.Z); beast.Mood = Eats; return;
+            case "flee" when band.ArenaRunId is null && (!OnLand(band, beast.X, beast.Z) || band.Broken && Distance(beast.X, beast.Z, beast.HomeX, beast.HomeZ) > RoamRadius):
+                // Home, by whatever way there is: running blindly from the enemy it would end in a corner of a fence.
+                AtPeace(beast); if (beast.Action != "idle") return; beast.Mood = null; if (!GoTo(beast, beast.HomeX, beast.HomeZ, dt * 1.15)) Away(beast, target.X, target.Z, dt); return;
+            case "flee" when Distance(beast, target) > 25: AtPeace(beast); Rest(beast, band, dt); return;
             case "flee": AtPeace(beast); Away(beast, target.X, target.Z, dt); return;
             case "warn":
                 AtPeace(beast); if (beast.Action != "idle") return;
@@ -235,7 +267,7 @@ public sealed partial class GameWorld
         if (!Grown(beast)) { AtPeace(beast); if (beast.Action == "idle" && Distance(beast, target) < 9) Away(beast, target.X, target.Z, dt); else { Face(beast, target.X, target.Z); beast.Mood = null; } return; }
         if (band.Stance == "hunt" && band.Members.Count(a => Grown(a) && a != beast && Distance(a, target) < Distance(beast, target)) >= 3) { AtPeace(beast); Rest(beast, band, dt); return; }
         beast.Quarry = target.Id; beast.LastTargetId = target.Id;
-        if (band.Stance == "hunt") Chase(beast, target, dt); else Hound(beast, band, target, dt);
+        if (band.Stance == "hunt" || band.Stance == "raid" && IsBeast(target) && KindOf(target) != band.Kind) Chase(beast, target, dt); else Hound(beast, band, target, dt);
     }
     private static void AtPeace(Actor beast) { beast.Quarry = null; beast.LastTargetId = null; beast.Engaged = false; beast.BackOff = beast.Wait = beast.Feint = beast.Dodge = beast.MoodFor = 0; }
     private static (double X, double Z) Beside(Actor beast, Actor body, double far) { var at = (uint)StableHash(beast.Id) % 628 / 100.0; return (body.X + Math.Cos(at) * far, body.Z + Math.Sin(at) * far * .6); }
@@ -307,8 +339,9 @@ public sealed partial class GameWorld
     private const double HareBreath = 5;
     private void Timid(Actor beast, double dt)
     {
+        var life = Beasts.LifeOf(KindOf(beast)!);
         if (Distance(beast, Player) > WildAwake && beast.Fright <= 0) return;
-        var life = Beasts.LifeOf(KindOf(beast)!); beast.Quarry = null;
+        beast.Quarry = null;
         // Caught up with, a stag turns and meets them with its horns.
         if (Beasts.Horned(Beasts.BeastOf(characters[beast.CharacterId].MotionSet)) && Grown(beast) && beast.LastAttackerId is { } by && Find(by) is { Alive: true } foe)
         {
@@ -319,8 +352,9 @@ public sealed partial class GameWorld
             }
             beast.LastAttackerId = null;
         }
-        var nearest = Player.Alive && beast.Aware ? Distance(beast, Player) : double.MaxValue; var threat = Player;
-        foreach (var band in bands.Values) if (Prey(band.Kind).Contains(KindOf(beast)!)) foreach (var hunter in band.Members) if (Distance(beast, hunter) is var d && d < nearest && (hunter.Quarry is not null || d < 3)) (nearest, threat) = (d, hunter);
+        // Those of a farm are used to people: they run only from one who has struck them.
+        var nearest = Player.Alive && beast.Aware && !life.Tame ? Distance(beast, Player) : double.MaxValue; var threat = Player;
+        foreach (var band in bands.Values) if (Meals(band.Kind).Contains(KindOf(beast)!) && (!life.Tame || band.Stance == "raid")) foreach (var hunter in band.Members) if (Distance(beast, hunter) is var d && d < nearest && (hunter.Quarry is not null || d < 3)) (nearest, threat) = (d, hunter);
         if (nearest < life.FleesAt)
         {
             // One that starts running takes the rest of its herd with it, those too that have seen nothing.
@@ -343,12 +377,17 @@ public sealed partial class GameWorld
     private Actor? Defends(Actor person, double dt)
     {
         person.Scared = false; person.Quarry = null;
-        if (raiders.Count == 0 || person.ArenaRunId is not null) return null;
+        if (raiders.Count == 0 && strays.Count == 0 || person.ArenaRunId is not null) return null;
         var armed = characters[person.CharacterId].WeaponItemId is not null; Actor? foe = null; var far = armed ? 14.0 : 11.0;
         foreach (var beast in raiders)
         {
-            if (!beast.Alive || beast.Quarry is not { } id || Find(id) is not { } victim || IsBeast(victim) || !armed && victim != person && Distance(beast, person) > 6) continue;
+            if (!beast.Alive || beast.Quarry is not { } id || Find(id) is not { } victim || IsBeast(victim) && !(Beasts.LifeOf(KindOf(victim)!).Tame && (IsGuard(person) || !armed)) || !armed && victim != person && Distance(beast, person) > 6) continue;
             var d = Distance(beast, person); if (d < far) (foe, far) = (beast, d);
+        }
+        if (foe is null && armed && IsGuard(person))
+        {
+            var nearest = GuardSpies;
+            foreach (var beast in strays) if (beast.Alive && Distance(beast, person) is var d && d < nearest && Distance(beast.X, beast.Z, person.HomeX, person.HomeZ) <= GuardGoes) (foe, nearest) = (beast, d);
         }
         if (foe is null) return null;
         if (armed) { person.Quarry = foe.Id; return foe; }

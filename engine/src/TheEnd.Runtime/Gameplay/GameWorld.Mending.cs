@@ -17,7 +17,7 @@ public sealed partial class GameWorld
     /// <summary>How long the work takes: more for what bears more.</summary>
     public static double MendSeconds(double health, double harm, bool broken) => broken ? 5 + health * .15 : 3 + harm * .15;
 
-    private bool IsCarpenter(Actor actor) => actor.Id != PlayerId && actor.ArenaRunId is null && characters[actor.CharacterId].SocialRole == Carpenter;
+    private bool IsCarpenter(Actor actor) => actor.Id != PlayerId && actor.ArenaRunId is null && (characters[actor.CharacterId].SocialRole == Carpenter || IsVillager(actor) && npcStates.TryGetValue(actor.Id, out var who) && who is { CurrentRole: Carpenter, CurrentActivity: "work" });
     private static bool Damaged(Body body) => body.Rule is not null && (body.Broken || body.State == BodyState.Stands && body.Harm > 0);
     private void UpdateMending(double dt) { foreach (var body in bodies.Values) if (Damaged(body)) body.Age += dt; }
 

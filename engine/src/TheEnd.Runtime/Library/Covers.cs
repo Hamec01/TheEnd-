@@ -213,6 +213,8 @@ public sealed class CoverField
             var prefab = p.PrefabId is { } id ? prefabs.GetValueOrDefault(id) : null; var kind = p.Kind ?? prefab?.Kind ?? "object"; start |= kind == "spawn";
             if (Clearing(kind, p.X, p.Z, p.Height, ProjectPresentation.ResolveComponents(p, prefab).Physics, p.Rotation, p.FlipX == true) is { } free) found.Add(free);
         }
+        // No tree grows in a wall.
+        foreach (var wall in project.Walls) foreach (var part in Walls.Spans(wall, 2)) found.Add(new(part.X, part.Z, 1.6));
         if (!start) found.Add(new(project.Spaces[0].Width / 2, project.Spaces[0].Depth / 2, 3));
         return found;
     }

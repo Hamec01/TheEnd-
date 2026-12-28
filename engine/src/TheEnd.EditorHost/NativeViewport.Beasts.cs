@@ -10,7 +10,7 @@ using XRectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace TheEnd.EditorHost;
 
-/// <summary>Animals: painted sheets of the wolves' pack, turned to the left by a mirror. What they do comes from the rules; here it is only shown.</summary>
+/// <summary>Animals: painted sheets of the packs, turned to the left by a mirror. What they do comes from the rules; here it is only shown.</summary>
 public sealed partial class NativeViewport
 {
     private sealed record BeastSheet(Texture2D Texture, int Width, int Height, int Frames, double Fps, bool Loops, XPoint Pivot, float Metres, BeastShape Shape);
@@ -47,7 +47,7 @@ public sealed partial class NativeViewport
     private static float BeastSize(ActorState actor) => (float)Beasts.SizeOf(actor.Growth ?? 1, actor.Leader == true);
     private bool DrawBeast(string beast, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
     {
-        if (!beastSheets.ContainsKey(beast + "_run")) return false;
+        if (!beastSheets.ContainsKey(beast + "_idle")) return false;
         if (!gaits.TryGetValue(actor.Id, out var gait)) gaits[actor.Id] = gait = new() { X = actor.X, Z = actor.Z, At = feelNow, Left = actor.FacingX < 0, Since = feelNow };
         if (actor.Hp < gait.Hp - .5) gait.HurtAt = feelNow; gait.Hp = actor.Hp;
         var passed = feelNow - gait.At;
@@ -65,8 +65,8 @@ public sealed partial class NativeViewport
         var walks = Has("walk") && gait.Speed < WalksBelow;
         var life = Beasts.LifeOf(Beasts.KindOf(beast)); // One round of its gait carries so far: the paws keep to the ground.
         var size = BeastSize(actor); var hurt = Has("hurt") && actor.Action is "idle" or "stagger" && blow is null && feelNow - gait.HurtAt < .45;
-        var clip = actor.Action == "dead" ? "death" : hurt ? "hurt" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 ? walks ? "walk" : "run"
-            : actor.Mood switch { GameWorld.Sleeps => "sleep", GameWorld.Howls when Has("howl") => "howl", GameWorld.Howls when Has("guard") => "guard", GameWorld.Snarls when Has("guard") => "guard", GameWorld.Eats when Has("eat") => "eat", GameWorld.Alert when Has("alert") => "alert", _ => Has("idle") ? "idle" : "howl:0" };
+        var clip = actor.Action == "dead" ? "death" : hurt ? "hurt" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 && (walks || Has("run")) ? walks ? "walk" : "run"
+            : actor.Mood switch { GameWorld.Sleeps when Has("sleep") => "sleep", GameWorld.Howls when Has("howl") => "howl", GameWorld.Howls when Has("guard") => "guard", GameWorld.Snarls when Has("guard") => "guard", GameWorld.Eats when Has("eat") => "eat", GameWorld.Alert when Has("alert") => "alert", _ => Has("idle") ? "idle" : "howl:0" };
         if (gait.Clip != clip) { gait.Clip = clip; gait.Since = feelNow; if (clip == "death") gait.Since -= Math.Min(600, actor.ActionTime); }
         var still = clip.EndsWith(":0", StringComparison.Ordinal); if (!beastSheets.TryGetValue(beast + "_" + (still ? clip[..^2] : clip), out var sheet)) return false;
         int frame;
@@ -77,7 +77,7 @@ public sealed partial class NativeViewport
             double Part(double ms) => Math.Clamp(actor.ActionTime * 1000 / Math.Max(1, ms), 0, .999);
             frame = actor.Action switch { "windup" => (int)(Part(blow.WindupMs) * 2), "active" => 2 + (int)(Part(blow.ActiveMs) * 3), _ => 5 + (int)(Part(blow.RecoveryMs) * 3) };
         }
-        else if (clip is "run" or "walk") frame = (int)(gait.Way / ((walks ? life.WalkMetres : life.RunMetres) * size) * sheet.Frames);
+        else if (clip is "run" or "walk") frame = (int)(gait.Way / ((walks ? life.WalkMetres : life.RunMetres) * (beast == "deer_doe" ? Beasts.ScaleOf(beast) : 1) * size) * sheet.Frames);
         else frame = (int)((feelNow - gait.Since) * sheet.Fps + (sheet.Loops ? Math.Abs(actor.HomeX * 7) % sheet.Frames : 0)); // Two asleep side by side do not breathe as one.
         frame = sheet.Loops ? frame % sheet.Frames : Math.Clamp(frame, 0, sheet.Frames - 1);
         var pose = feel.PoseOf(actor, feelNow); var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;

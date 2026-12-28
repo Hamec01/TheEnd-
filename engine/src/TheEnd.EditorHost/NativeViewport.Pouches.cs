@@ -25,9 +25,7 @@ public sealed partial class NativeViewport
     public string? SearchedBody { get; set; }
     public System.Windows.Point SearchedAt { get; private set; }
     /// <summary>The body under the mouse: of those that lie together, the one with something on it.</summary>
-    private static ActorState? BodyAt(GameWorldState world, XPoint at) => world.Actors.Skip(1)
-        .Where(a => a.Action == "dead" && a.Decay is not >= GameWorld.Gone && Math.Abs(a.X - at.X) < .85 && at.Y > a.Z - .8 && at.Y < a.Z + .3)
-        .OrderBy(a => world.GroundPouches.Any(p => p.BodyId == a.Id) ? 0 : 1).ThenBy(a => XPoint.Distance(new((float)a.X, (float)a.Z - .25f), at)).FirstOrDefault();
+    private static ActorState? BodyAt(GameWorldState world, XPoint at) => PlayPick.Body(world, at.X, at.Y);
     private string? bodyUnderMouse;
     private GroundPouch? PouchAt(GameWorldState world, XPoint at) => world.GroundPouches.Where(p => p.BodyId is null)
         .Where(p => OwnDrawing(p) is { } own ? Hit(own, at) : Math.Abs(p.X - at.X) < .4 && at.Y > p.Z - PouchHeight - .1 && at.Y < p.Z + .2).MinBy(p => XPoint.Distance(new((float)p.X, (float)p.Z), at));

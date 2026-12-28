@@ -181,7 +181,7 @@ public sealed partial class GameWorld
     private void Aim(Actor player, double x, double z)
     {
         if (player is { Alive: true, Action: "windup", CastSkillId: { } prepared } && skills[prepared].Shape == Leap) { player.CastX = x; player.CastZ = z; return; }
-        if (!player.Alive || player.Action is not ("windup" or "guard") || player.CastSkillId is not null) return;
+        if (!player.Alive || player.Action is not ("windup" or "guard") || player.CastSkillId is not null && !Lunges(player)) return;
         double dx = x - player.X, dz = z - player.Z, length = Math.Sqrt(dx * dx + dz * dz);
         if (length < .05) return;
         player.FacingX = player.AttackFacingX = dx / length; player.FacingZ = player.AttackFacingZ = dz / length;
@@ -195,7 +195,7 @@ public sealed partial class GameWorld
         var (x, z) = Nearest(body, attacker.X, attacker.Z); return MeleeTrace.Sweep(before, now, x, z, .15 + thickness) is not null;
     }
     /// <summary>One step of the active part: the blade moves on, what it met is hit once.</summary>
-    private void SweepBlade(Actor attacker, AttackDefinition attack, double progress)
+    private void SweepBlade(Actor attacker, AttackDefinition attack, double progress, SkillDefinition? skill = null)
     {
         meleeAttackers++;
         var now = MeleeTrace.At(attacker.X, attacker.Z, attacker.AttackFacingX, attacker.AttackFacingZ, attack, progress);
@@ -208,7 +208,7 @@ public sealed partial class GameWorld
         contactBuffer.Clear();
         foreach (var target in nearBuffer)
         {
-            if (target == attacker || !target.Alive || !Hostile(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
+            if (target == attacker || !target.Alive || !Harms(attacker, target) || attacker.HitIds.Contains(target.Id)) continue;
             meleeCandidates++;
             if (MeleeTrace.Sweep(before, now, target.X, target.Z, BodyRadius(target) + thickness) is not { } contact) continue;
             if (!ClearLine(attacker.X, attacker.Z, contact.X, contact.Z)) continue;
@@ -216,9 +216,12 @@ public sealed partial class GameWorld
         }
         // The nearest are met first; a blade that may hit one stops in the first body.
         contactBuffer.Sort((a, b) => a.Far.CompareTo(b.Far));
-        var damage = attack.Damage * BlowPower(attacker, attack) * (attacker.Heavy ? HeavyDamage : 1); var push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (attacker.Heavy ? HeavyPush : 1);
+        var heavy = attacker.Heavy && skill is null; // In a skill the mark means its second blow, not a raised one.
+        var whole = attack.Damage * BlowPower(attacker, attack) * (heavy ? HeavyDamage : 1) + (skill is null ? 0 : SkillDamage(attacker, skill)); var push = (attack.Push ?? MatterLaw.BlowOf(attack.Damage)) * (heavy ? HeavyPush : 1);
         foreach (var (target, cx, cz, _) in contactBuffer)
         {
+            var far = Distance(attacker, target); var tip = skill is not null && SkillBlow.ByTip(skill, far, now.Length);
+            var damage = whole * (skill is null ? 1 : SkillBlow.Share(skill, far, now.Length)); var called = skill is null ? null : tip ? skill.Name + ", остриём" : skill.Name;
             if (attacker.HitIds.Count >= limit) break;
             attacker.HitIds.Add(target.Id); meleeHits++;
             var (px, pz) = Distance(attacker, target) > .01 ? Direction(attacker.X, attacker.Z, target.X, target.Z) : (attacker.AttackFacingX, attacker.AttackFacingZ);
@@ -230,27 +233,27 @@ public sealed partial class GameWorld
                     log.Add(new() { Tick = Tick, Kind = "parry", Text = target.Id == PlayerId ? $"Вы парируете: {Name(attacker)} открыт." : $"{Name(target)} парирует удар.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Stagger(attacker);
                     return;
-                case "block" when attacker.Heavy:
+                case "block" when heavy:
                     // The guard is beaten aside: it still took its share of the harm, but its holder is open now.
                     log.Add(new() { Tick = Tick, Kind = "break", Text = target.Id == PlayerId ? "Ваш блок пробит!" : $"Блок пробит: {Name(target)} открыт.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     var share = BlockShare(target); Stagger(target); target.GuardQueued = false;
-                    Damage(attacker, target, damage * (1 - share), null, cx, cz); Shove(target, px, pz, push * .6);
+                    Damage(attacker, target, damage * (1 - share), called, cx, cz); ShoveByBlow(target, px, pz, push * .6);
                     if (attack.Type == "thrust") return;
                     continue;
                 case "block":
                     log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z, ContactX = cx, ContactZ = cz, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
-                    Damage(attacker, target, damage * (1 - BlockShare(target)), null, cx, cz); Shove(target, px, pz, push * .3);
-                    if (attack.Type == "thrust") return;
+                    Damage(attacker, target, damage * (1 - BlockShare(target)), called, cx, cz); ShoveByBlow(target, px, pz, push * .3);
+                    if (attack.Type == "thrust" && skill is null) return;
                     continue;
             }
-            Damage(attacker, target, damage, null, cx, cz, attacker.Heavy);
-            Shove(target, px, pz, push);
+            Damage(attacker, target, damage, called, cx, cz, heavy || tip);
+            ShoveByBlow(target, px, pz, push);
         }
         foreach (var body in BodiesNear(attacker.X, attacker.Z, now.Length).ToList())
         {
             if (attacker.HitIds.Contains(body.Id) || !Meets(before, now, body, attacker, thickness)) continue;
             attacker.HitIds.Add(body.Id); var (bx, bz) = Direction(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z); Shove(body, bx, bz, push);
-            if (attacker.Id == PlayerId) HarmThing(body, damage);
+            if (attacker.Id == PlayerId) HarmThing(body, whole * (skill is null ? 1 : SkillBlow.Share(skill, Distance(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z), now.Length)));
         }
     }
 }

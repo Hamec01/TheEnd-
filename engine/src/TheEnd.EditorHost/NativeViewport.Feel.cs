@@ -22,7 +22,9 @@ public sealed partial class NativeViewport
     /// </summary>
     private void DrawBladeTrail(ActorState actor, AttackDefinition attack, double fx, double fz, double progress, XPoint lift)
     {
-        const double Tail = .6, Lingers = .11; const int Parts = 14, Bands = 5;
+        const double Lingers = .11; const int Bands = 5;
+        // A whirl leaves more than half a ring behind it, not all of its turns.
+        var arc = Math.Abs((attack.ArcTo ?? 0) - (attack.ArcFrom ?? 0)); double Tail = arc > 300 ? 220 / arc : .6; var Parts = arc > 300 ? 30 : 14;
         var left = actor.Action == "active" ? 1 : actor.Action == "recovery" ? 1 - actor.ActionTime / Lingers : 0;
         if (left <= 0) return;
         double from = Math.Max(0, progress - Tail); if (progress - from < 1e-3) return;
@@ -68,7 +70,7 @@ public sealed partial class NativeViewport
     }
     /// <summary>Sheets kept in video memory: those the fight shows today.</summary>
     private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break"];
-    private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; ClearBeasts(); ClearRemains(); }
+    private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; ClearBeasts(); ClearWalls(); ClearRemains(); }
 
     /// <summary>One moment of a sheet standing by its pivot. The last frames thin out, so an effect goes and does not blink off.</summary>
     private void DrawFx(string id, double age, XPoint at, float angle, float size = 1, double hold = 0)

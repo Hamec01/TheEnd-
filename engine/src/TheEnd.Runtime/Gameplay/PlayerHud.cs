@@ -22,7 +22,7 @@ public static class PlayerHud
         public required IReadOnlyList<Box> Slots { get; init; }
     }
 
-    public const string Bag = "bag", Hero = "hero", Quests = "quests", Skills = "skills", Weapon = "weapon";
+    public const string Bag = "bag", Hero = "hero", Quests = "quests", Skills = "skills", Weapon = "weapon", Wait = "wait", Cheats = "cheats";
 
     /// <summary>Everything grows with the height of the window, so it reads alike on a small and a large screen.</summary>
     public static Layout For(double width, double height)
@@ -34,7 +34,7 @@ public static class PlayerHud
         // The bar never grows wider than the window.
         double cell = Math.Round(Math.Min(54 * s, (width - 24) / (SkillRules.Slots * 1.1 + .3))), gap = Math.Round(cell * .1), wide = SkillRules.Slots * (cell + gap) + gap, left = Math.Round((width - wide) / 2), top = Math.Round(height - cell - 2 * gap - 10 * s);
         return new(s, At(12, 12, 334, 108), At(20, 20, 92, 92), bars,
-            [new(Bag, "🎒", "I", "Сумка и снаряжение", At(12, 126, 46, 46)), new(Hero, "💪", "C", "Характеристики", At(64, 126, 46, 46)), new(Quests, "📜", "J", "Задания", At(116, 126, 46, 46)), new(Skills, "✨", "K", "Умения и навыки", At(168, 126, 46, 46)), new(Weapon, "⚔", "Z", "Оружие", At(220, 126, 46, 46))])
+            [new(Bag, "🎒", "I", "Сумка и снаряжение", At(12, 126, 46, 46)), new(Hero, "💪", "C", "Характеристики", At(64, 126, 46, 46)), new(Quests, "📜", "J", "Задания", At(116, 126, 46, 46)), new(Skills, "✨", "K", "Умения и навыки", At(168, 126, 46, 46)), new(Weapon, "⚔", "Z", "Оружие", At(220, 126, 46, 46)), new(Wait, "⏳", "T", "Ждать", At(272, 126, 46, 46)), new(Cheats, "🧪", "Y", "Читы для проверки", At(324, 126, 46, 46))])
         { Bar = new(left, top, wide, cell + 2 * gap), Slots = [.. Enumerable.Range(0, SkillRules.Slots).Select(i => new Box(left + gap + i * (cell + gap), top + gap, cell, cell))] };
     }
     public static bool Covers(Layout layout, double x, double y) => layout.Panel.Has(x, y) || layout.Bar.Has(x, y) || layout.Buttons.Any(b => b.At.Has(x, y));

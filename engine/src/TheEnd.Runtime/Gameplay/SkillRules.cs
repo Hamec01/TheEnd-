@@ -20,7 +20,7 @@ public static class SkillRules
     /// <summary>What must be in the hands for this skill and is not; null when all is there.</summary>
     public static string? Lacks(SkillDefinition skill, ItemDefinition? main, ItemDefinition? off) =>
         skill.Shape == Bash && !IsShield(off) ? "нужен щит"
-        : skill.Shape == GameWorld.Leap && !IsMelee(main) ? "нужно оружие ближнего боя"
+        : (skill.Shape == GameWorld.Leap || SkillBlow.Is(skill)) && !IsMelee(main) ? "нужно оружие ближнего боя"
         : CountsShots(skill) && !IsBow(main) ? "нужен лук" : null;
 
     public static IEnumerable<SkillDefinition> Of(ProjectDocument project, GameWorldState world)
@@ -39,6 +39,31 @@ public static class SkillRules
     /// <summary>The numbers of a skill in words, a line each, for its window.</summary>
     public static IEnumerable<string> Facts(SkillDefinition s)
     {
+        if (SkillBlow.Is(s))
+        {
+            if (s.Shape == SkillBlow.Double)
+            {
+                yield return $"Два удара подряд, каждый: {s.WeaponFactor ?? SkillBlow.DoubleFactor:0.##} удара оружием";
+                if ((s.Tempo ?? SkillBlow.Tempo) is < 1 and var tempo) yield return $"Каждый быстрее обычного на {(1 / tempo - 1) * 100:0}%";
+            }
+            else if (s.Shape == SkillBlow.Lunge)
+            {
+                yield return $"Отпустить сразу: рывок на {SkillBlow.Carries(s, false):0.#} м, {s.WeaponFactor ?? SkillBlow.LungeFactor:0.##} удара оружием";
+                yield return $"Держать {SkillBlow.FullSeconds(s):0.#} с и дольше: рывок на {SkillBlow.Carries(s, true):0.#} м, {s.HeldFactor ?? SkillBlow.LungeHeldFactor:0.##} удара";
+                yield return "Бьёт всех на пути острия";
+            }
+            else
+            {
+                yield return $"Нажать: один оборот, {s.WeaponFactor ?? SkillBlow.SpinFactor:0.##} удара оружием";
+                yield return $"Держать {(s.HeldMs ?? SkillBlow.HeldMs) / 1000:0.#} с: два оборота по {s.HeldFactor ?? SkillBlow.HeldFactor:0.##} удара";
+                yield return $"Остриём урон ×{s.TipFactor ?? SkillBlow.TipFactor:0.##}, серединой ×{s.InnerFactor ?? SkillBlow.InnerFactor:0.##}";
+                yield return $"В обороте шаг быстрее на {(s.RunSpeed ?? SkillBlow.SpinPace) * 100:0}%";
+            }
+            if (s.Damage > 0) yield return $"Урон сверх оружия: {s.Damage:0}";
+            if (s.StaminaCost is > 0 and var spent) yield return SkillBlow.Gathers(s) && s.HeldCost is { } held ? $"Стамина: {spent:0}, {(s.Shape == SkillBlow.Spin ? "за два оборота" : "полный выпад")} {held:0}" : $"Стамина: {spent:0}";
+            if (s.CooldownMs > 0) yield return $"Перезарядка: {s.CooldownMs / 1000:0.#} с";
+            yield break;
+        }
         if (s.BelowHp is { } below) yield return $"Действует, пока здоровья меньше {below * 100:0}%";
         if (s.RunSpeed is > 0 and var faster) yield return $"Бег быстрее на {faster * 100:0}%";
         if (s.RunSaving is > 0 and var saving) yield return $"Стамина на бег тратится медленнее на {saving * 100:0}%";

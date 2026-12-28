@@ -142,15 +142,26 @@ public sealed partial class NativeViewport
     {
         var standing = ShownSprites.Where(s => s.Layer >= 0); if (editRoom is not null) { DrawSprites(standing); return; }
         var trees = VisibleCovers(camera, width, height);
-        if (trees.Count == 0) { DrawSprites(standing); return; }
+        var stakes = EditorWalls(camera, width, height); var stake = 0;
+        if (trees.Count == 0 && stakes.Count == 0) { DrawSprites(standing); return; }
         var seen = Seen(camera, width, height); var next = 0;
         foreach (var sprite in standing)
         {
             var z = sprite.Layer > 0 ? double.MaxValue : WorldLaw.SortZ(sprite.Kind, sprite.Z, sprite.Height);
-            for (; next < trees.Count && trees[next].Z <= z; next++) DrawCover(trees[next], seen);
+            Upto(z);
             oneSprite[0] = sprite; DrawSprites(oneSprite);
         }
-        for (; next < trees.Count; next++) DrawCover(trees[next], seen);
+        Upto(double.MaxValue);
+        // The trees and the walls between two objects, by depth.
+        void Upto(double z)
+        {
+            while (true)
+            {
+                var tree = next < trees.Count && trees[next].Z <= z ? trees[next].Z : double.PositiveInfinity; var post = stake < stakes.Count && stakes[stake].Z <= z ? stakes[stake].Z : double.PositiveInfinity;
+                if (double.IsPositiveInfinity(tree) && double.IsPositiveInfinity(post)) return;
+                if (tree <= post) DrawCover(trees[next++], seen); else DrawStake(stakes[stake++]);
+            }
+        }
     }
 
     private void ClearCovers()

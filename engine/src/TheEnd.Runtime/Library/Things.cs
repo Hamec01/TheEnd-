@@ -14,7 +14,7 @@ public static class Things
         ("rain_barrel", new("Бочка", 26, 15, Strength: 10, Hollow: true, Pieces: "barrel_broken")), ("matter_v1_barrel", new("Бочка", 24, 15, Strength: 10, Hollow: true, Pieces: "barrel_broken")),
         ("matter_v1_crate", new("Ящик", 24, 10, Strength: 7, Hollow: true, Pieces: "crate_broken")), ("matter_v1_pot", new("Горшок", 5, 4, Wood: false, Strength: 3, Hollow: true, Pieces: "pot_broken")),
         ("matter_v1_basket", new("Корзина", 8, 4, Strength: 2, Hollow: true, Pieces: "basket_broken")), ("matter_v1_plank_pile", new("Доски", 45, 15, Pieces: "plank_pile_broken")), ("matter_v1_fence", new("Забор", 40, 12, Pieces: "fence_broken")),
-        ("carved_bench", new("Скамья", 42, 25, Seat: true)), ("notice_board", new("Доска объявлений", 60, 40, Board: true)), ("market_cart", new("Повозка", 80, 60)), ("garden_gate", new("Калитка", 60, 25)),
+        ("carved_bench", new("Скамья", 42, 25, Seat: true, Pieces: "bench_broken")), ("notice_board", new("Доска объявлений", 60, 40, Board: true, Pieces: "notice_board_broken")), ("market_cart", new("Повозка", 80, 60, Pieces: "market_cart_broken")), ("garden_gate", new("Калитка", 60, 25)),
         ("interiors_v1_chair", new("Стул", 18, 8, Strength: 5, Seat: true)), ("interiors_v1_table", new("Стол", 45, 20)), ("interiors_v1_shelf", new("Полка", 40, 20, Hollow: true)), ("interiors_v1_chest", new("Сундук", 60, 30, Hollow: true)),
     ];
     public static ThingRule? Of(string? libraryId)

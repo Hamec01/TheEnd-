@@ -343,13 +343,13 @@ public static class GameplayRules
                     Warn(at, $"Квест «{q.Name}»: цель '{o.Type}' пока не работает: выполнить её в игре нельзя.", "quest.objective.unsupported");
                 switch (o.Type)
                 {
-                    case "talk" or "defeat" or "kill" or "escort" when !characters.ContainsKey(o.TargetId): Error(at, $"Квест «{q.Name}»: персонаж «{o.TargetId}» не существует."); break;
+                    case "talk" or "defeat" or "kill" or "escort" when !characters.ContainsKey(o.TargetId) && !(o.Type == "kill" && o.TargetId.StartsWith(GameWorld.KindTarget, StringComparison.Ordinal) && characters.Values.Any(c => Library.Beasts.BeastOf(c.MotionSet) is { } b && GameWorld.KindTarget + Library.Beasts.KindOf(b) == o.TargetId)): Error(at, $"Квест «{q.Name}»: персонаж «{o.TargetId}» не существует."); break;
                     case "talk" when !placedCharacters.Contains(o.TargetId): Error(at, $"Квест «{q.Name}»: с «{characters[o.TargetId].Name}» не поговорить — его нет на карте."); break;
                     case "winArena" when !arenas.ContainsKey(o.TargetId): Error(at, $"Квест «{q.Name}»: арена «{o.TargetId}» не существует."); break;
                     case "winArena" when !placedArenas.Contains(o.TargetId): Error(at, $"Квест «{q.Name}»: арена «{arenas[o.TargetId].Name}» не поставлена на карту."); break;
                     case "collect" when !items.ContainsKey(o.TargetId): Error(at, $"Квест «{q.Name}»: предмет «{o.TargetId}» не существует."); break;
                 }
-                if (o.Type is "defeat" or "kill")
+                if (o.Type is "defeat" or "kill" && characters.ContainsKey(o.TargetId))
                     lethalTargets.Add((q.Id, o.TargetId, at, requiredDone));
             }
 
@@ -668,6 +668,8 @@ public static class GameplayRules
                 Warn($"npcArchetypes[{arch.Id}].autonomyMode", $"Шаблон NPC «{arch.Name}»: режим автономности 'ambient' пока не имеет отдельного ИИ толпы и работает как декоративный сценарный режим.", "archetype.autonomy.ambient_unsupported");
         }
 
+        foreach (var wall in p.Walls)
+            if (wall.Points.Any(at => at.X < 0 || at.Z < 0 || at.X > p.Spaces[0].Width || at.Z > p.Spaces[0].Depth)) Warn($"walls[{wall.Id}].points", $"{TheEnd.Runtime.Library.Walls.KindOf(wall.Kind).Name}: часть стены стоит за краем карты.");
         foreach (var habitat in p.Habitats)
         {
             var at = $"habitats[{habitat.Id}]";

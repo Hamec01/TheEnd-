@@ -141,6 +141,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.VariationTemplates.Count == 0) node.Remove("variationTemplates");
         if (project.VariationInstances.Count == 0) node.Remove("variationInstances");
         if (project.Habitats.Count == 0) node.Remove("habitats");
+        if (project.Walls.Count == 0) node.Remove("walls");
         if (project.Rooms.Count == 0) node.Remove("rooms");
         if (project.DoorShapes.Count == 0) node.Remove("doorShapes");
         if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)
@@ -252,13 +253,18 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
             foreach (var id in sessions.Keys.ToArray())
                 if (!sessions[id].Paused)
                 {
-                    var world = worlds[id]; world.StepPart();
+                    var world = worlds[id];
+                    if (world.Waiting) { var until = System.Diagnostics.Stopwatch.GetTimestamp() + System.Diagnostics.Stopwatch.Frequency * WaitSliceMs / 1000; do world.Step(); while (world.Waiting && System.Diagnostics.Stopwatch.GetTimestamp() < until); }
+                    else world.StepPart();
                     if (sessions[id].WorldTick != world.Tick) sessions[id] = sessions[id] with { WorldTick = world.Tick };
                     frames.Remove(id);
                 }
         }
     }
     private double steppedDue, late;
+    /// <summary>While the hero waits, time runs as fast as the machine can; after each such piece the picture gets its turn.</summary>
+    private const int WaitSliceMs = 10;
+    public bool Waiting { get { lock (gate) return sessions.Any(s => !s.Value.Paused && worlds[s.Key].Waiting); } }
     private readonly Dictionary<string, GameWorldState> frames = [];
     /// <summary>The newest state with the moment it stands for and how late steps have lately been. The same object until the world changes: a frame in between copies nothing.</summary>
     public (GameWorldState World, double Due, double Late)? FrameAt(string id)

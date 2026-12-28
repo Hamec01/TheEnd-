@@ -43,6 +43,9 @@ static class PathChecks
         // A bay open away from the enemy: sliding along the wall never leaves it.
         var bay = World(44, 30, Wall("back", 38, 30, 1, 12), Wall("north", 41, 24.5, 6, 1), Wall("south", 41, 35.5, 6, 1)); took = Until(bay, () => Gap(bay) < 1.7, 450);
         check(took < 450, $"paths: out of a yard whose open side is the far one ({took / 30.0:0.0} s)");
+        // A palisade so long that one look is not enough: the search goes on over several steps, and the mouth of the pocket is behind the back.
+        var longWall = World(44, 30, Wall("back", 38, 30, 1, 42), Wall("north", 48, 9.5, 20, 1), Wall("south", 48, 50.5, 20, 1)); took = Until(longWall, () => Gap(longWall) < 1.7, 1500);
+        check(took < 1500, $"paths: a long way round a palisade is found ({took / 30.0:0.0} s)");
         // No way at all: it costs little and nobody goes through a wall.
         GameWorld Shut() => World(44, 30, Wall("w", 41, 30, 1, 8), Wall("e", 48, 30, 1, 8), Wall("n", 44.5, 26, 8, 1), Wall("s", 44.5, 34, 8, 1));
         var shut = Shut(); for (var i = 0; i < 30; i++) shut.Step(); var clock = Stopwatch.StartNew(); for (var i = 0; i < 300; i++) shut.Step(); var each = clock.Elapsed.TotalMilliseconds / 300; var foe = Who(shut, "foe-1");

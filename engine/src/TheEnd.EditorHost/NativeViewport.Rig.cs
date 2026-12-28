@@ -122,7 +122,7 @@ public sealed partial class NativeViewport
         if ((loaded.Clip(look.Age, name) ?? loaded.Clip(look.Age, "idle")) is not { } clip) return false;
         var elapsed = (now - started).TotalMilliseconds;
         // A blade blow: the clip follows the blow's phases from the game, so the swing on screen lands when the blade is active.
-        if (blow is not null)
+        if (blow is not null && WhirlOf(actor, project) is null)
             elapsed = TheEnd.Runtime.Gameplay.MeleeView.ClipProgress(blow, actor.Action, actor.ActionTime) * clip.DurationMs * .999;
         // Skill clips are long; compressed to the cast so the gesture lands with the release.
         else if (actor.Action is "windup" or "active" or "recovery") elapsed *= 1.6;
@@ -137,7 +137,7 @@ public sealed partial class NativeViewport
         if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         if (actor.Action == "dead") tint = XColor.Lerp(tint, new XColor(120, 120, 120), .35f);
         tint = Rotten(tint, actor);
-        var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean;
+        var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean + LungeLean(actor, project, blow);
         // A shield thrown forward: drawn back first, then out at full arm and back, the body a little after it.
         var recoil = (float)pose.Recoil; if (bash is not null) { var thrust = Thrust(actor, bash); recoil -= thrust * .62f; position += new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)) * thrust * .22f; }
         // Nothing until the head is ready: the stand-in token is better than a headless body.
@@ -201,8 +201,12 @@ public sealed partial class NativeViewport
         DrawBladeTrail(actor, attack, fx, fz, progress, lift);
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
+        if (play is { } shown && LungeOf(actor, shown.Project) is { } lunge)
+        {
+            var drawn = new XPoint((float)fx, (float)fz) * LungePull(actor, lunge, attack); hand += drawn; tip += drawn; DrawLungeStreaks(actor, attack, hand, tip);
+        }
         // The strength is gathered: the raised weapon trembles, and a glint flashes near its point at that very moment.
-        var full = TheEnd.Runtime.Gameplay.GameWorld.HeavyAt(attack);
+        var full = play is { } on && GatheredOf(actor, on.Project) is { } gathered ? TheEnd.Runtime.Gameplay.SkillBlow.FullSeconds(gathered) : TheEnd.Runtime.Gameplay.GameWorld.HeavyAt(attack);
         if (actor.Action == "windup" && actor.Heavy == true) { var tremble = new XPoint(MathF.Sin((float)actor.ActionTime * 90) * .012f, 0); hand += tremble; tip += tremble; }
         DrawHeld(attachment, loaded, weapon, hand, tip - hand, (tip - hand).Length(), tint, hands);
         if (actor.Action == "windup" && actor.Heavy == true) DrawFx("charge_glint", Math.Max(0, actor.ActionTime - full), XPoint.Lerp(hand, tip, .8f), 0, 1.2f, .08);

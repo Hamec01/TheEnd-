@@ -82,11 +82,13 @@ public static class MeleeView
     /// <summary>The attack the fighter is making now, or null when it is not striking with a blade.</summary>
     public static AttackDefinition? Current(ProjectDocument project, GameWorldState world, ActorState actor)
     {
-        if (actor.Action is not ("windup" or "active" or "recovery") || actor.CastSkillId is not null) return null;
+        if (actor.Action is not ("windup" or "active" or "recovery")) return null;
+        SkillDefinition? skill = null; if (actor.CastSkillId is { } cast && ((skill = project.Skills.FirstOrDefault(s => s.Id == cast)) is null || !SkillBlow.Is(skill))) return null;
         var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId); if (character is null) return null;
         var weaponId = actor.Id == world.PlayerId ? world.EquippedWeaponId : character.WeaponItemId;
         var attacks = MeleeTrace.Attacks(weaponId is null ? null : project.Items.FirstOrDefault(i => i.Id == weaponId), character.Attack);
-        return attacks.FirstOrDefault(a => a.Id == actor.AttackId) ?? attacks[0];
+        var own = attacks.FirstOrDefault(a => a.Id == actor.AttackId);
+        return skill is null ? own ?? attacks[0] : SkillBlow.Of(skill, own ?? SkillBlow.Base(skill, attacks), actor.Heavy == true);
     }
 
     /// <summary>

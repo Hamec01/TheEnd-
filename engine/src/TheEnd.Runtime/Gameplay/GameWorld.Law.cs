@@ -26,7 +26,7 @@ public sealed partial class GameWorld
         var hero = Player; var far = Distance(guard, hero); if (!guard.Alive || far > (Night ? GuardSeesAtNight : GuardSees) || (guard.X < 0) != (hero.X < 0)) return false;
         var (dx, dz) = Direction(guard.X, guard.Z, hero.X, hero.Z); if (far > 1.5 && guard.FacingX * dx + guard.FacingZ * dz < Math.Cos(GuardArcOfSight * Math.PI / 360)) return false;
         // Barrels and benches hide nobody, houses and trunks do.
-        for (double at = .5; at < far; at += .5) { double x = guard.X + dx * at, z = guard.Z + dz * at; if (MountainAt(x, z) || ObstaclesNear(x, z, 0).Any(o => !o.Low && !bodies.ContainsKey(o.PlacementId) && Inside(o, x, z, 0))) return false; }
+        for (double at = .25; at < far; at += .25) { double x = guard.X + dx * at, z = guard.Z + dz * at; if (MountainAt(x, z) || ObstaclesNear(x, z, 0).Any(o => !o.Low && !bodies.ContainsKey(o.PlacementId) && Inside(o, x, z, 0))) return false; }
         return true;
     }
     private void Heard(double x, double z)
@@ -39,6 +39,7 @@ public sealed partial class GameWorld
     private void Offend(long fine, bool grave = false)
     {
         var hero = Player; if (hero.ArenaRunId is not null || lawGuard is not null) return;
+        if (!grave) News("hero_smashed", hero.X, hero.Z, "hero", 14);
         var guard = actors.Where(a => IsGuard(a) && Witnesses(a)).MinBy(a => Distance(a, hero)); if (guard is null) return;
         lawFine += fine; if (lawGrace > 0 && !grave) return; // The swing that was on its way when they called.
         if (lawLevel == 2) { lawLeft = WantedFor; return; }

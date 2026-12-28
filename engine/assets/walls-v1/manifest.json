@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "walls-v1",
+  "name": "THE END · Стены",
+  "pixelsPerMetre": 96,
+  "sheets": {
+    "palisade_stakes": {
+      "cells": 8,
+      "cellWidth": 28,
+      "cellHeight": 172,
+      "foot": 170
+    }
+  }
+}

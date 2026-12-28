@@ -11,7 +11,7 @@ public static class ContentAuthoring
 
     /// <summary>All definitions share one ID space.</summary>
     public static HashSet<string> AllIds(ProjectDocument p) =>
-        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id), .. p.Dialogues.Select(x => x.Id), .. p.NpcArchetypes.Select(x => x.Id), .. p.Settlements.Select(x => x.Id), .. p.SpawnSources.Select(x => x.Id), .. p.Habitats.Select(x => x.Id)];
+        [.. p.Items.Select(x => x.Id), .. p.Characters.Select(x => x.Id), .. p.Arenas.Select(x => x.Id), .. p.Quests.Select(x => x.Id), .. p.Skills.Select(x => x.Id), .. p.Zones.Select(x => x.Id), .. p.QuestInteractions.Select(x => x.Id), .. p.DynamicQuestTemplates.Select(x => x.Id), .. p.Dialogues.Select(x => x.Id), .. p.NpcArchetypes.Select(x => x.Id), .. p.Settlements.Select(x => x.Id), .. p.SpawnSources.Select(x => x.Id), .. p.Habitats.Select(x => x.Id), .. p.Walls.Select(x => x.Id)];
 
     public static string NewId(ProjectDocument p, string prefix)
     {
@@ -36,6 +36,14 @@ public static class ContentAuthoring
         Id = NewId(p, "char"), Name = FreeName(p.Characters.Select(c => c.Name), role switch { "player" => "Герой", "hostile" => "Новый враг", _ => "Новый персонаж" }), Role = role,
         MaxHp = role == "player" ? 100 : 50, Armor = 0, MoveSpeed = role == "player" ? 5 : 3, AggroRadius = role == "hostile" ? 8 : 0, Level = role == "hostile" ? 1 : null, RewardGold = 0, RewardXp = role == "hostile" ? 10 : 0, Attack = Fists
     };
+    /// <summary>The people a village is settled with: their looks and who they are; name, character and trade each gets when born.</summary>
+    public static readonly (string Name, string Look, bool Woman)[] VillagePeople = [("Житель деревни", "look:citizen", false), ("Житель в плаще", "look:trader", false), ("Жительница деревни", "look:scout", true)];
+    /// <summary>One of <see cref="VillagePeople"/>, the one this world has already or a new one.</summary>
+    public static CharacterDefinition Villager(ProjectDocument p, (string Name, string Look, bool Woman) who)
+    {
+        var role = who.Woman ? GameWorld.VillageWomanRole : GameWorld.VillagerRole; if (p.Characters.Find(c => c.SocialRole == role && c.MotionSet == who.Look) is { } known) return known;
+        var made = NewCharacter(p, "neutral", who.Look); return made with { Name = p.Characters.Any(c => c.Name == who.Name) ? made.Name : who.Name, SocialRole = role, MaxHp = 60, MoveSpeed = 2.6 };
+    }
     /// <summary>What a wolf has on it: fat, a hide, two fangs.</summary>
     public static readonly string[] WolfLoot = ["m_fat", "m_hide", "m_fang", "m_fang"];
     /// <summary>A wolf ready to be let into the wood: grey, black (stronger) or white (the strongest).</summary>
@@ -58,7 +66,7 @@ public static class ContentAuthoring
         Attack = new() { Damage = 1, Range = .5, ArcDegrees = 60, WindupMs = 300, ActiveMs = 100, RecoveryMs = 400 }
     };
     /// <summary>What can be taken from an animal of this look.</summary>
-    public static string[] LootOf(string look) => Beasts.KindOf(Beasts.BeastOf(look) ?? "") switch { "hare" or "fox" => HareLoot, "deer" => ["m_hide", "m_hide"], "boar" => ["m_fat", "m_hide", "m_fang", "m_fang"], "bear" => ["m_fat", "m_fat", "m_hide", "m_hide", "m_fang", "m_fang"], _ => WolfLoot };
+    public static string[] LootOf(string look) => Beasts.KindOf(Beasts.BeastOf(look) ?? "") switch { "hare" or "fox" => HareLoot, "deer" => ["m_hide", "m_hide"], "boar" => ["m_fat", "m_hide", "m_fang", "m_fang"], "bear" => ["m_fat", "m_fat", "m_hide", "m_hide", "m_fang", "m_fang"], "wolf" => WolfLoot, _ => [] };
     /// <summary>An animal ready to be let out: its strength, speed and temper are like its kind's.</summary>
     public static CharacterDefinition NewBeast(ProjectDocument p, string look)
     {
@@ -68,6 +76,8 @@ public static class ContentAuthoring
             Stats = new() { Strength = stats[0], Dexterity = stats[1], Constitution = stats[2], Perception = stats[3], Intelligence = 2, Willpower = stats[4], Luck = 5 }, Nature = new() { Aggression = Beasts.LifeOf(Beasts.KindOf(Beasts.BeastOf(look)!)).Aggression, Appetite = 100 },
             Attack = new() { Damage = bite, Range = range, ArcDegrees = 80, WindupMs = windup, ActiveMs = 220, RecoveryMs = 550 }
         };
+        // One of a farm: nobody's enemy, and nothing is learnt or taken from it.
+        CharacterDefinition Tame(double hp, double speed, double mass) => Of(hp, speed, mass, 1, 0, [5, 5, 5, 5, 5], 1, .5, 400) with { Role = "neutral" };
         return look switch
         {
             "beast:hare_grey" => NewHare(p),
@@ -76,6 +86,8 @@ public static class ContentAuthoring
             "beast:boar_brown" => Of(110, 5.2, 110, 3, 55, [9, 5, 10, 6, 9], 15, 1.1, 520),
             "beast:fox_red" => Of(25, 5.9, 8, 1, 10, [3, 10, 4, 11, 3], 5, .8, 350),
             "beast:bear_brown" => Of(240, 5, 300, 6, 160, [14, 5, 14, 7, 12], 26, 2, 620),
+            "beast:dog_mutt" => Tame(40, 5.5, 20), "beast:cat_tabby" => Tame(12, 5, 4), "beast:hen_brown" => Tame(6, 3, 2), "beast:rooster_red" => Tame(8, 3.5, 3),
+            "beast:cow_spotted" => Tame(120, 3, 500), "beast:pig_pink" => Tame(70, 3.5, 120), "beast:sheep_white" => Tame(45, 4, 60),
             _ => NewWolf(p, look)
         };
     }

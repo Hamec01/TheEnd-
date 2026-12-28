@@ -51,13 +51,17 @@ public sealed class PlayerWindows
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
         if (carries && popup.IsOpen) return; // The card in the hand must not be rebuilt under it.
         var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
+            : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
+            : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
             : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
             : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
         shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
         // The hero's windows are wide, but never wider than the map.
-        frame.Width = Math.Min(id == PlayerHud.Quests ? 380 : 860, Math.Max(320, map.ActualWidth - 24));
+        frame.Width = Math.Min(id is PlayerHud.Quests or PlayerHud.Wait or PlayerHud.Cheats ? 380 : 860, Math.Max(320, map.ActualWidth - 24));
         if (id == PlayerHud.Quests) BuildQuests(now, of);
+        else if (id == PlayerHud.Wait) BuildWait(now);
+        else if (id == PlayerHud.Cheats) BuildCheats(now);
         else
         {
             body.Children.Add(Tabs(id, now));
@@ -255,6 +259,34 @@ public sealed class PlayerWindows
         right.Children.Add(Note("Вложенные очки пока не вернуть: перераспределение появится позже. Shift — по 5 очков."));
     }
 
+    /// <summary>How long to wait: until a part of the day, or so many hours.</summary>
+    private void BuildCheats(GameWorldState now)
+    {
+        body.Children.Add(Heading("Читы", "Чтобы быстрее проверять игру"));
+        void Row(string title, string about, string what, bool on)
+        {
+            var box = new CheckBox { Content = title, IsChecked = on, Foreground = Ui.Text, FontSize = 15, Margin = new Thickness(0, 6, 0, 0) }; System.Windows.Automation.AutomationProperties.SetName(box, title);
+            box.Click += (_, _) => { send(new() { Type = "cheat", TargetId = what }); map.FocusMap(); }; body.Children.Add(box);
+            var words = Ui.Label(about, true, 11); words.Margin = new Thickness(22, 0, 0, 6); body.Children.Add(words);
+        }
+        Row("Бесконечные статы", "Все характеристики на пределе, здоровье не убывает. Выключите, и вернутся ваши.", GameWorld.CheatStats, now.Cheats?.Stats == true);
+        Row("Бесконечная стамина", "Бег, прыжки и приёмы ничего не тратят.", GameWorld.CheatStamina, now.Cheats?.Stamina == true);
+    }
+    private void BuildWait(GameWorldState now)
+    {
+        var hour = now.WorldHour ?? 8; body.Children.Add(Heading("Ждать", $"Сейчас {hour:00}:00, {TheEnd.Runtime.Library.DayLight.Name(hour)}"));
+        void Row(string title, IEnumerable<(string Name, PlayerInput Order)> choices)
+        {
+            body.Children.Add(Ui.Label(title, true)); var row = new WrapPanel { Margin = new Thickness(0, 2, 0, 8) }; body.Children.Add(row);
+            foreach (var (name, order) in choices)
+            {
+                var button = Ui.Button(name, () => { Toggle(""); send(order); map.FocusMap(); }); button.Margin = new Thickness(0, 0, 4, 4); button.Padding = new Thickness(12, 5, 12, 5); row.Children.Add(button);
+            }
+        }
+        Row("До времени суток", new[] { ("До утра (7:00)", 7L), ("До полудня (12:00)", 12L), ("До вечера (18:00)", 18L), ("До ночи (22:00)", 22L) }.Select(c => (c.Item1, new PlayerInput { Type = "wait", WorldHour = c.Item2 })));
+        Row("Сколько часов", new[] { 1L, 2, 4, 8, 12, 24 }.Select(h => ($"{h} ч", new PlayerInput { Type = "wait", Hours = h })));
+        body.Children.Add(new TextBlock { Text = "Мир живёт всё это время. Если рядом появится опасность, ожидание прервётся.", TextWrapping = TextWrapping.Wrap, Foreground = Ui.Muted });
+    }
     private void BuildQuests(GameWorldState now, ProjectDocument of)
     {
         body.Children.Add(Heading("Задания", "")); var list = new StackPanel(); var known = of.Quests.Concat(now.DynamicQuests.Select(d => d.Quest)).ToList();
