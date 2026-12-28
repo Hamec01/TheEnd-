@@ -1,0 +1,11 @@
+{
+  "beast": "deer_stag",
+  "label": "Олень с рогами",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b870e969-d4f8-40a0-b570-fafb73ac5d3a.png",
+  "prompt": "Precise action correction. Same Олень с рогами individual, anatomy, coat and markings, physical size, painterly style, light upper left, fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three IDENTICAL corpse resting ON ITS SIDE, four limbs extend visibly SIDEWAYS in front of pale underside, head at right cheek rests flat on ground, neck relaxed, eyes fully CLOSED. NOT belly-down, NOT resting upright head or tucked sleeping paws. Full antlers remain attached to head, antler side tilts down WITH head, not upright. Keep first two starting frames, no per-cell zoom, identical physical dimensions and root registration. All limbs/tail/antlers inside each cell with generous transparent margins. No blood/gore or symbols, no ground or shadow, no scene, text or frame. True RGBA transparency.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f747519f-eb3d-48cc-9aed-31584507a564.png"
+}

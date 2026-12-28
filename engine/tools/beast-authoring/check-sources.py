@@ -3,7 +3,7 @@ import json,sys
 from PIL import Image
 here=Path(__file__).parent
 jobs={}
-for path in sorted(here.glob('*-*.json'),key=lambda p:('correction' in p.stem,p.name)):
+for path in sorted(here.glob('*-*.json'),key=lambda p:('correction' in p.stem,len(p.stem),p.name)):
     j=json.loads(path.read_text('utf-8'));jobs[(j['beast'],j['action'])]=j
 bad=[]
 for (beast,action),j in jobs.items():

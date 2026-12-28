@@ -1,0 +1,10 @@
+{
+  "beast": "cat_tabby",
+  "label": "Полосатая кошка",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "pixelsPerMetre": 384,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-61c9606e-c38f-472d-8de3-84373c205c1e.png",
+  "prompt": "Use case: stylized-concept. Asset type: THE END painted CHIBI FARM ANIMAL animation sheet. Reference is STYLE ONLY: match its mature hand-painted texture, volume, fine dark edges, lighting and believable large-headed chibi proportions; do NOT copy fox anatomy onto new animal. Subject: Grey-brown TABBY CAT with clear dark stripes, white chest, compact feline muzzle, amber eyes, long cat tail. Real cat anatomy, four soft paws, not a fox or dog. One SAME individual repeated in EIGHT sequential frames in exactly4columns by2rows of equal cells. Action IDLE: calm standing, subtle breathing of chest, tiny ear/head/tail movements; all feet planted on common baseline within each cell. First and final pose join seamlessly. RIGHT facing side profile with slightly three-quarter face, NEVER rear view. Real animal, no smile, no baby/toy/cartoon mascot. Fixed camera, physical head/body/limb size identical across all8frames, no per-cell zoom. Entire silhouette including every hoof/paw/comb/tail inside middle75%of cell, at least10% transparent cell margin, NO cell crossing or cutoff. True RGBA transparent background outside animal. No scenery, tile, grass, ground, falling shadow, glow, food, text, frame or watermark. Muted natural palette, light upper left. Detailed textured fur/skin, like accepted wild beast pack."
+}

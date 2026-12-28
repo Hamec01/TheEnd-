@@ -22,6 +22,14 @@ public static class RigHands
         var m = clip.Frames[frame]["chest"]; var side = main ? 1 : -1;
         (double X, double Y) Of(double x, double y) => (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]);
         var scale = Math.Sqrt(m[0] * m[0] + m[1] * m[1]);
+        // Composer authors the seated palms; their matrices already include age, lean and breathing.
+        var palmBone = main ? "token_palm_main" : "token_palm_off";
+        if (clip.Name is "sit" or "rest" or "council_talk" or "eat_at_hearth" or "tell_stories"
+            && clip.Frames[frame].TryGetValue(palmBone, out var palm))
+        {
+            var (shoulderX, shoulderY) = Of(side * ShoulderOut, -ShoulderUp);
+            return new(palm[4], palm[5], shoulderX, shoulderY, Math.Atan2(m[1], m[0]), scale);
+        }
         var stride = clip.Name switch { "walk" => Stride, "run" => RunStride, _ => 0 } * (holds ? Loaded : 1);
         var swing = Math.Sin(2 * Math.PI * frame / clip.Frames.Count) * side;
         var (x, y) = Of(side * Out + swing * stride, Down - Math.Abs(swing) * stride * .3 - (bow ? BowUp : 0));

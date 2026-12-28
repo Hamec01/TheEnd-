@@ -1,0 +1,13 @@
+{
+  "id": "seated_palms",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-ab7a2a0c-8dea-4a09-b659-095584f4dfc8.png",
+  "prompt": "Use case: stylized-concept. Asset type: painted CHIBI RPG hand sprites, SIX color/material variants of the SAME relaxed resting hand, 3 columns by2 rows of equal cells. Mature medieval fantasy painted illustration, textured shading, fine dark outline, light from upper left. Gesture: anatomically natural palm resting DOWN on a lap, wrist entering from upper-left, four fingers TOGETHER and gently CURVED down toward lower-right, thumb resting softly alongside index. Back of hand visible. Short stout chibi hand, fingernails subtly indicated. NO raised finger, no pointing, no fist, no obscene gesture. Just ONE complete hand per cell, identical outline/camera/size and registration in all six cells. Row1: warm tan bare skin, pale peach bare skin, dark brown bare skin. Row2: muted olive brown bare skin, worn dark brown leather glove, articulated dull steel plate gauntlet with fingers resting together. Same physical size. Whole hand INCLUDING short wrist cuff fully inside middle65% of its cell, generous transparent margins, nothing touches borders or neighbors. True RGBA transparent background outside all six hands. No arms, character, ground, shadow, text, frame, props, symbols or watermark. Detailed painted volumes, not flat vector clipart.",
+  "palettes": [
+    "warm",
+    "light",
+    "dark",
+    "olive",
+    "leather",
+    "steel"
+  ]
+}

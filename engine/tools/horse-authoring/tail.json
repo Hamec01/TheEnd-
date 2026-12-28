@@ -1,0 +1,14 @@
+{
+  "id": "tail",
+  "columns": 3,
+  "rows": 1,
+  "parts": [
+    "tail_base",
+    "tail_middle",
+    "tail_tip"
+  ],
+  "request": "EXACTLY three isolated contiguous black horse tail HAIR segments in3columns1row: first rooted upper tail flowing down-left, second flowing middle tail down-left, third tapered bushy lower tip down-left. Each has rounded filled hairy overlap at upper connector; base/middle continue into broad opaque overlapping lowerends without dark cut lines. Long layered painted charcoal black strands, same tail texture as reference. No rump/body, no props, no full horse. Not three entire tails, just three segments of ONE long tail.",
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-2c098a5b-5786-4f02-b729-23868e71798b.png",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-1a4e3879-ac9c-4d61-9a91-724942c04451.png",
+  "prompt": "Use case: precise-object-edit. Asset type: modular painted HORSE puppet parts for native Asset Composer skeletal animation. Reference defines EXACT bayhorse identity, coat texture, head anatomy, mane and black lowerlegs. EXACTLY three isolated contiguous black horse tail HAIR segments in3columns1row: first rooted upper tail flowing down-left, second flowing middle tail down-left, third tapered bushy lower tip down-left. Each has rounded filled hairy overlap at upper connector; base/middle continue into broad opaque overlapping lowerends without dark cut lines. Long layered painted charcoal black strands, same tail texture as reference. No rump/body, no props, no full horse. Not three entire tails, just three segments of ONE long tail. Each complete part CENTERED independently in its own equal rectangular cell, entire silhouette occupies middle65-75% of cell leaving generous margin around everyend. Different part sizes will be set by native rig later. Common strict RIGHT side profile; upper-left lighting and mature darkfantasy painterly detail, no flat vector. True RGBA TRANSPARENT outside components and between every cell. No background, ground, shadows, glow, joints or skeleton lines, labels, numbers, text, frame or watermark. Exactly specified components/order, no extras."
+}

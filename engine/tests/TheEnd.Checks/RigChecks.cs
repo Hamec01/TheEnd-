@@ -184,6 +184,13 @@ static class RigChecks
         var jump = Enumerable.Range(0, step.Count).Max(i => Math.Abs(step[i].Main.X - step[(i + 1) % step.Count].Main.X));
         check(Swing(step.Select(h => h.Main.X)) > 10 && Swing(step.Select((h, f) => h.Main.X + h.Off.X - 2 * walk.Frames[f]["chest"][4])) < 3 && Swing(step.Select(h => h.Held.X)) < Swing(step.Select(h => h.Main.X)) && jump < 4,
             $"hands: walking swings them against each other without a jump, less with a weapon ({jump:0.0} at most between frames)");
+        var seatedFrame = idle.Frames[0].ToDictionary(p => p.Key, p => p.Value);
+        seatedFrame["token_palm_main"] = [1, 0, 0, 1, 28, 7];
+        seatedFrame["token_palm_off"] = [-1, 0, 0, 1, -24, 7];
+        var seated = idle with { Name = "rest", Frames = [seatedFrame] };
+        var mainLap = RigHands.At(seated, 0, true); var offLap = RigHands.At(seated, 0, false);
+        check(mainLap.X == 28 && mainLap.Y == 7 && offLap.X == -24 && offLap.Y == 7,
+            "hands: seated palms use Composer bones instead of hanging beside the sleeves");
     }
 
     /// <summary>The frame cache gives exactly what assembly gives, and a village of variants measures without errors.</summary>

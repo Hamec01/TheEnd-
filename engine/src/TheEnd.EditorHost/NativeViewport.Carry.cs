@@ -14,6 +14,12 @@ public sealed partial class NativeViewport
     /// <summary>Both hands of a figure that does not use them now. What is swung or raised in front has its own hands (DrawWielded).</summary>
     private void DrawRestingHands(PlayAttachment attachment, ChibiRig loaded, RigClip clip, int frame, RigModule? main, RigModule? off, RigModule? wielded, AttackDefinition? blow, ActorState actor, XPoint feet, XColor tint, Hands hands, float lean, float? stroke = null)
     {
+        if (clip.Name is "sit" or "rest" or "council_talk" or "eat_at_hearth" or "tell_stories")
+        {
+            DrawResting(attachment, loaded, clip, frame, null, false, feet, tint, hands, lean);
+            DrawResting(attachment, loaded, clip, frame, null, true, feet, tint, hands, lean);
+            return;
+        }
         var mainBusy = wielded is not null && wielded == main;
         if (mainBusy && (main!.TwoHanded || bows.ContainsKey(main.Id))) return; // Both are on it.
         // The far hand first, so the near one lies over it.
@@ -40,7 +46,10 @@ public sealed partial class NativeViewport
             batch!.Draw(texture, at, rect, tint, (float)place.Lean * side + lean, new XPoint(flip ? rect.Width - grip.X : grip.X, grip.Y),
                 new XPoint((float)held.Size[0] / rect.Width, (float)held.Size[1] / rect.Height) * unit * (float)place.Scale, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
-        DrawHand(hands, held is null ? Relaxed : Grip, at, tint, second: !main, size: (float)place.Scale);
+        var seated = clip.Name is "sit" or "rest" or "council_talk" or "eat_at_hearth" or "tell_stories";
+        var angle = (float)place.Lean * side + lean;
+        DrawHand(hands, held is null ? Relaxed : Grip, at, tint, second: !main, size: (float)place.Scale,
+            wrist: seated ? new XPoint(MathF.Sin(angle), -MathF.Cos(angle)) : null);
     }
 
     /// <summary>When in a stroke the hammer lands.</summary>

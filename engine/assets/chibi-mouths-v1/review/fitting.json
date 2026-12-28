@@ -1,0 +1,605 @@
+{
+  "styles": [
+    {
+      "id": "mouth_male_thin",
+      "name": "Мужской · тонкие губы",
+      "atlas": "mouth_male_thin",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_male_wide",
+      "name": "Мужской · широкий рот",
+      "atlas": "mouth_male_wide",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_female_thin",
+      "name": "Женский · тонкие губы",
+      "atlas": "mouth_female_thin",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_female_bow",
+      "name": "Женский · мягкий изгиб",
+      "atlas": "mouth_female_bow",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_full_soft",
+      "name": "Женский · полные мягкие губы",
+      "atlas": "mouth_full_soft",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_full_rose",
+      "name": "Женский · полные розовые губы",
+      "atlas": "mouth_full_rose",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_scar",
+      "name": "Рот со шрамом",
+      "atlas": "mouth_scar",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    },
+    {
+      "id": "mouth_peasant",
+      "name": "Крестьянский · неровные зубы",
+      "atlas": "mouth_peasant",
+      "index": 0,
+      "slot": "token_mouth",
+      "bone": "head",
+      "category": "face",
+      "width": 36,
+      "height": 24,
+      "x": 12,
+      "y": -24
+    }
+  ],
+  "poses": [
+    "rest",
+    "m",
+    "a",
+    "e",
+    "o",
+    "f",
+    "clench",
+    "shout",
+    "surprise",
+    "gasp",
+    "pain",
+    "disgust"
+  ],
+  "profileCount": 2,
+  "actors": [
+    {
+      "id": "ddd846cf-efdc-4977-8003-b0848205fc1e",
+      "name": "Мужской · тонкие губы · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "bf8ce5de-14c5-48aa-8b76-02da308acd50",
+      "name": "Мужской · тонкие губы · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "fa59ed52-3cc7-40a0-9816-3f7eb7388139",
+      "name": "Мужской · тонкие губы · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "725f6d36-4c0e-4684-913e-3077bbe82a35",
+      "name": "Мужской · тонкие губы · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "cb096e4b-23ea-4b24-a234-f2f6a83842f3",
+      "name": "Мужской · тонкие губы · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "ab9da173-5b96-4f8b-80a6-2efea579a43e",
+      "name": "Мужской · тонкие губы · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "c0cf859e-51d7-4a3e-a60b-082417c061d1",
+      "name": "Мужской · тонкие губы · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "56f8335d-8d6b-46ac-a499-fca05ff20cea",
+      "name": "Мужской · тонкие губы · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "f34860f0-d501-4297-8492-9e62a58dcc3a",
+      "name": "Мужской · тонкие губы · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "50d9d733-aed3-43ee-918e-11949e02fb3d",
+      "name": "Мужской · тонкие губы · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "deac907c-c40e-480f-81fa-bcdd76385674",
+      "name": "Мужской · тонкие губы · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "4caec4df-3dda-40f4-8ae0-84f338d0a44b",
+      "name": "Мужской · тонкие губы · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "1674a52e-7386-48d8-bf3e-1fb26c68a5f2",
+      "name": "Мужской · широкий рот · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "ded23355-99f2-49d3-a1d2-e26bbe641135",
+      "name": "Мужской · широкий рот · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "0de5a45e-9b52-4457-998e-93ebd4021561",
+      "name": "Мужской · широкий рот · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "3b9f59a7-5d05-4344-ae86-bd41e271e83e",
+      "name": "Мужской · широкий рот · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "3ff846ee-e616-4f25-8f74-38caa37ccea4",
+      "name": "Мужской · широкий рот · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "1abf240f-554b-4cd2-941d-2e5ec7b8be6f",
+      "name": "Мужской · широкий рот · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "87c4f6fa-60ed-4656-947b-4ea26f047dbf",
+      "name": "Мужской · широкий рот · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "a71d599b-04d1-414e-87be-1a5e80616695",
+      "name": "Мужской · широкий рот · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "74e494d7-6e86-43ed-bfaf-17fa121271e2",
+      "name": "Мужской · широкий рот · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "bfef2f55-2a40-420c-86d9-67661ae4a070",
+      "name": "Мужской · широкий рот · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "1fb20526-e5b7-4c9f-af80-ffecda25c510",
+      "name": "Мужской · широкий рот · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "2eca40b1-643b-449d-960a-459ead325df1",
+      "name": "Мужской · широкий рот · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "4deb3412-f527-4446-8927-4561d81e8aeb",
+      "name": "Женский · тонкие губы · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "377d1797-c886-4b63-a196-70fd5a5608b2",
+      "name": "Женский · тонкие губы · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "011be0a2-25fd-41cb-b1d2-8da40a90c43d",
+      "name": "Женский · тонкие губы · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "bb24fb17-99ed-41be-ba4d-c9c4e622a385",
+      "name": "Женский · тонкие губы · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "ccdfed3c-1924-43de-8876-7eae5b10947e",
+      "name": "Женский · тонкие губы · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "098f6d0b-eee5-4ff1-89c1-8131cba0dfa9",
+      "name": "Женский · тонкие губы · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "c236186f-d1af-4481-822c-4212b064cd63",
+      "name": "Женский · тонкие губы · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "a696cb8c-33be-42fc-be41-dd60b511783b",
+      "name": "Женский · тонкие губы · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "b2a0d19b-2e4a-42f2-afd3-17f3c6df8659",
+      "name": "Женский · тонкие губы · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "89909682-ac58-4918-ac9b-2e22ee832ce1",
+      "name": "Женский · тонкие губы · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "56ea0bc9-4684-4520-95d8-6dc8a15ab971",
+      "name": "Женский · тонкие губы · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "8f6fcb40-17b2-4c27-8277-1c25f8f1fcf1",
+      "name": "Женский · тонкие губы · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "72003727-c603-42d5-b6d1-648aa3c6a935",
+      "name": "Женский · мягкий изгиб · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "cd2a5ed3-10e4-4931-8e39-1cad7c16c5af",
+      "name": "Женский · мягкий изгиб · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "795d7d09-d4f4-4e13-8632-3381a4817d6e",
+      "name": "Женский · мягкий изгиб · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "66721c71-7a6b-41fc-8e66-251de8e41ad2",
+      "name": "Женский · мягкий изгиб · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "87517c5e-2335-485e-a623-4bdfd5586407",
+      "name": "Женский · мягкий изгиб · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "430f08cd-c104-44f7-ab04-ce5df6b4d36b",
+      "name": "Женский · мягкий изгиб · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "e38ae495-474d-45f9-9d5d-b7847ee5011d",
+      "name": "Женский · мягкий изгиб · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "d9b80d16-c321-48f5-ab66-e0acebb7c26c",
+      "name": "Женский · мягкий изгиб · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "87c596e0-4713-4f50-8e3d-e2a9a88955d5",
+      "name": "Женский · мягкий изгиб · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "ea520046-0632-4d6c-b02e-bea2665ceef9",
+      "name": "Женский · мягкий изгиб · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "5e0ef07c-f3a6-4f54-901b-6087a88754ee",
+      "name": "Женский · мягкий изгиб · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "8b19a1fd-bb5b-454d-9516-cbfbe0d8a0e9",
+      "name": "Женский · мягкий изгиб · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "39b4d8d7-bf4e-44c9-a344-c58c6348aa5e",
+      "name": "Женский · полные мягкие губы · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "7399357b-4e42-4af1-b16c-c28dca5b16b4",
+      "name": "Женский · полные мягкие губы · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "9d0fd941-1f8d-4742-b929-9bedeb3a3919",
+      "name": "Женский · полные мягкие губы · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "c1e96a84-35bd-4719-9a17-1d347f87f084",
+      "name": "Женский · полные мягкие губы · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "a0e0bf20-9278-4143-a56b-dbef1113771b",
+      "name": "Женский · полные мягкие губы · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "a14a539a-c7e5-4223-b564-90a5e127df65",
+      "name": "Женский · полные мягкие губы · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "f50a84f5-f0a4-4ff5-a6c4-1ab3ee60579b",
+      "name": "Женский · полные мягкие губы · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "d5228687-fe79-4660-a81b-d57f55fef1d4",
+      "name": "Женский · полные мягкие губы · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "4f6b1ae0-aed1-4f68-8997-4179bb3d9ab7",
+      "name": "Женский · полные мягкие губы · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "918a5382-e1ed-452c-b0f3-f1ce05d6a829",
+      "name": "Женский · полные мягкие губы · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "d943719e-af94-402c-81a6-ed3ec13bc6f5",
+      "name": "Женский · полные мягкие губы · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "c1490704-d0bb-42fd-a286-f380f4514b77",
+      "name": "Женский · полные мягкие губы · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "50cc7e9f-8506-4636-9dbe-a65dfedd8254",
+      "name": "Женский · полные розовые губы · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "71c2f15d-b062-4217-8dd5-078c6b34e8b7",
+      "name": "Женский · полные розовые губы · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "6105e771-6172-46f4-9883-1d4763c3402e",
+      "name": "Женский · полные розовые губы · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "ee946bad-db68-4c0b-873c-90591e12e1e3",
+      "name": "Женский · полные розовые губы · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "f8a663d0-a111-406d-b01e-f73ad0d084cf",
+      "name": "Женский · полные розовые губы · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "51916284-2430-4d39-8d48-b9e07a28b279",
+      "name": "Женский · полные розовые губы · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "7a37d657-6acc-4a42-84e3-bbcc254a23d2",
+      "name": "Женский · полные розовые губы · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "97c549ec-6093-497b-827b-da33d163fc14",
+      "name": "Женский · полные розовые губы · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "cf2edfa5-b284-4c64-a22f-2152488ab513",
+      "name": "Женский · полные розовые губы · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "f12791c6-5537-4503-ac59-4fc29a4684a1",
+      "name": "Женский · полные розовые губы · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "5b86ce71-5d69-4895-ac11-200217119649",
+      "name": "Женский · полные розовые губы · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "28daa1fc-3d70-40ab-9825-c46eaa140aa2",
+      "name": "Женский · полные розовые губы · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "7166e7f1-5a4d-4d05-9af4-a91dabc2e2bf",
+      "name": "Рот со шрамом · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "bfe519d5-3166-4c65-a525-3cb66138b5b7",
+      "name": "Рот со шрамом · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "fccdf754-00f0-4600-bcd0-41e2a53a39fc",
+      "name": "Рот со шрамом · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "ca5cb3b4-0ebc-4987-b69c-794d10470c73",
+      "name": "Рот со шрамом · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "a789e56e-cc7e-48dc-a05b-56d95fb3b9f1",
+      "name": "Рот со шрамом · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "fcb84ba6-9587-4907-a048-ad67a069f947",
+      "name": "Рот со шрамом · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "48ada555-b2fb-42d8-b789-3c6c12ee4ed1",
+      "name": "Рот со шрамом · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "ee2724d8-6608-41e0-a1cc-3a6868fa9d4b",
+      "name": "Рот со шрамом · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "0de4cee4-474e-4f78-bf36-5eca9dfd4238",
+      "name": "Рот со шрамом · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "9acc29fc-d23a-4204-88a9-38519657d7e3",
+      "name": "Рот со шрамом · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "88c1f7f8-bd37-4e50-8ef0-2ab1915f380b",
+      "name": "Рот со шрамом · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "10e99790-ce5a-4951-8fc3-6e086e28e2ee",
+      "name": "Рот со шрамом · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "6aff2577-6394-47ee-8d09-68860d5fb516",
+      "name": "Крестьянский · неровные зубы · neutral · RIGHT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "bb2f9bc8-2622-4aeb-80e5-b967c04be793",
+      "name": "Крестьянский · неровные зубы · neutral · LEFT",
+      "clip": "chibi_token_skin_1__idle"
+    },
+    {
+      "id": "63d948ab-583f-4c26-ba29-03039c250be6",
+      "name": "Крестьянский · неровные зубы · Речь · RIGHT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "6a39e051-2cb1-4dce-8e4d-504b54219804",
+      "name": "Крестьянский · неровные зубы · Речь · LEFT",
+      "clip": "chibi_token_skin_1__face_talk"
+    },
+    {
+      "id": "cbd4e01c-ea8e-4531-9833-3bc6b1490205",
+      "name": "Крестьянский · неровные зубы · angry · RIGHT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "975e64ae-829c-4709-8d9d-be8c2aa3a4d2",
+      "name": "Крестьянский · неровные зубы · angry · LEFT",
+      "clip": "chibi_token_skin_1__face_angry"
+    },
+    {
+      "id": "47b38147-fb1e-415f-ac9e-f0492a2f8a2f",
+      "name": "Крестьянский · неровные зубы · surprised · RIGHT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "3ac0990c-f52a-40e5-9836-e7fb92c186a0",
+      "name": "Крестьянский · неровные зубы · surprised · LEFT",
+      "clip": "chibi_token_skin_1__face_surprised"
+    },
+    {
+      "id": "3d4a6acc-cbe4-4859-9ae2-6092e76a6643",
+      "name": "Крестьянский · неровные зубы · pain · RIGHT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "990c50b8-e76e-4850-b0a9-e5462bd6f4df",
+      "name": "Крестьянский · неровные зубы · pain · LEFT",
+      "clip": "chibi_token_skin_1__face_pain"
+    },
+    {
+      "id": "cfb80c13-750e-4e69-86e9-579d103fdba0",
+      "name": "Крестьянский · неровные зубы · disgust · RIGHT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    },
+    {
+      "id": "dfd0b676-7148-4b3a-9346-eb7856c66cf9",
+      "name": "Крестьянский · неровные зубы · disgust · LEFT",
+      "clip": "chibi_token_skin_1__face_disgust"
+    }
+  ]
+}

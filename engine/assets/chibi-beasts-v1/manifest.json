@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "chibi-beasts-v1",
   "name": "THE END · Новые звери чиби",
-  "status": "native-composer-review",
+  "status": "native-composer-reviewed",
   "mode": "built-in image_gen",
   "frameSize": [
     512,
@@ -2945,21 +2945,21 @@
         "left": "bear_brown_death-left.png"
       },
       "sha256": {
-        "right": "16c23bd4de115fee2e437d743529f3bf2d47ac1f689011efa8105adc96cfebf3",
-        "left": "b5b4b12a5ff390421cf4b2d721c6e7f08704dcc74fd9726fc3e3bdfc0fbd8642"
+        "right": "9b823fbeaf3243d879a54f43e58cee6df5e6b9f73d6a51a10af5ddb7e7d0d221",
+        "left": "ab5664b37e66d7578dfc4d33f0cd63ec7f2fe9eae95931fee441bb6986b36271"
       },
       "registration": [
         {
           "sourceRect": [
-            46,
+            44,
             126,
-            360,
-            262
+            363,
+            263
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            122,
-            137
+            121,
+            136
           ],
           "airbornePixels": 0
         },
@@ -2968,96 +2968,96 @@
             489,
             143,
             369,
-            245
+            246
           ],
           "scale": 0.7588932806324111,
           "offset": [
             122,
-            150
+            149
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            921,
-            161,
-            383,
+            919,
+            176,
+            368,
             228
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            114,
+            112,
             163
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1353,
-            200,
-            388,
-            193
+            1342,
+            219,
+            406,
+            183
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            105,
-            190
+            97,
+            197
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            23,
-            645,
-            391,
-            193
+            11,
+            662,
+            408,
+            183
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            105,
-            190
+            96,
+            197
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            467,
-            645,
-            390,
-            194
+            455,
+            662,
+            407,
+            183
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            105,
-            189
+            96,
+            197
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            910,
-            645,
-            391,
-            193
+            899,
+            662,
+            407,
+            183
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            105,
-            190
+            97,
+            197
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1353,
-            645,
-            392,
-            194
+            1342,
+            662,
+            407,
+            183
           ],
           "scale": 0.7588932806324111,
           "offset": [
-            105,
-            189
+            97,
+            197
           ],
           "airbornePixels": 0
         }
@@ -4655,119 +4655,119 @@
         "left": "fox_red_death-left.png"
       },
       "sha256": {
-        "right": "3faaf7376a3805b34e3b22724d3e68ba805c129e8ad0ccd12e46596572bd63f7",
-        "left": "511d1a4f3ea19cf960031d1f6f94b3f719dfed8de1a5f21b708b766c0395bf69"
+        "right": "a1c6c586bb6d530971069ba775532d89b82127e6667079a60c7f32a5ea94fe3d",
+        "left": "5d7c5c982ca8ce4a4193434523fb9ae300a8c84ae2303b75cfd086cad7a9757e"
       },
       "registration": [
         {
           "sourceRect": [
-            39,
+            37,
             118,
-            342,
-            247
+            346,
+            248
           ],
           "scale": 0.8084210526315789,
           "offset": [
-            108,
+            106,
             136
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            476,
-            140,
-            347,
-            228
-          ],
-          "scale": 0.8084210526315789,
-          "offset": [
-            103,
-            152
-          ],
-          "airbornePixels": 0
-        },
-        {
-          "sourceRect": [
-            917,
-            165,
-            330,
-            213
-          ],
-          "scale": 0.8084210526315789,
-          "offset": [
-            101,
-            164
-          ],
-          "airbornePixels": 0
-        },
-        {
-          "sourceRect": [
-            1343,
-            216,
-            364,
-            163
-          ],
-          "scale": 0.8084210526315789,
-          "offset": [
-            87,
-            204
-          ],
-          "airbornePixels": 0
-        },
-        {
-          "sourceRect": [
-            28,
-            667,
-            367,
-            158
-          ],
-          "scale": 0.8084210526315789,
-          "offset": [
-            99,
-            208
-          ],
-          "airbornePixels": 0
-        },
-        {
-          "sourceRect": [
-            471,
-            667,
-            368,
-            157
-          ],
-          "scale": 0.8084210526315789,
-          "offset": [
-            99,
-            209
-          ],
-          "airbornePixels": 0
-        },
-        {
-          "sourceRect": [
-            915,
-            667,
-            368,
-            157
+            473,
+            139,
+            351,
+            230
           ],
           "scale": 0.8084210526315789,
           "offset": [
             100,
-            209
+            150
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1359,
-            667,
-            368,
-            157
+            911,
+            182,
+            351,
+            191
           ],
           "scale": 0.8084210526315789,
           "offset": [
-            100,
-            209
+            96,
+            182
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1339,
+            231,
+            407,
+            154
+          ],
+          "scale": 0.8084210526315789,
+          "offset": [
+            84,
+            212
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            18,
+            677,
+            390,
+            153
+          ],
+          "scale": 0.8084210526315789,
+          "offset": [
+            91,
+            212
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            462,
+            677,
+            390,
+            153
+          ],
+          "scale": 0.8084210526315789,
+          "offset": [
+            91,
+            212
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            907,
+            677,
+            388,
+            153
+          ],
+          "scale": 0.8084210526315789,
+          "offset": [
+            93,
+            212
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1349,
+            677,
+            390,
+            153
+          ],
+          "scale": 0.8084210526315789,
+          "offset": [
+            92,
+            212
           ],
           "airbornePixels": 0
         }
@@ -6365,21 +6365,21 @@
         "left": "deer_stag_death-left.png"
       },
       "sha256": {
-        "right": "84e371bd78d9dd2ddf8db9ec3792bf0154f1fe081a5edf02ca1cfe84697d3dd8",
-        "left": "b5897d093d782931be25fa29544bf709b53b4584139e36e06f3cd5fdcfa278dd"
+        "right": "d7894f6b103fe727457f8ed9248cbe6a7d8fdf8cb898a2493647ab07b63f9c3d",
+        "left": "fa79b5dad9292276a3e82ffcbe6f26ff2bc11ee09fa552925b03585338d2c281"
       },
       "registration": [
         {
           "sourceRect": [
-            77,
-            17,
-            302,
-            394
+            76,
+            18,
+            299,
+            395
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            141,
-            23
+            140,
+            22
           ],
           "airbornePixels": 0
         },
@@ -6387,97 +6387,97 @@
           "sourceRect": [
             512,
             54,
-            323,
-            356
+            318,
+            358
           ],
           "scale": 0.7956756756756757,
           "offset": [
             134,
-            53
+            51
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            953,
-            78,
-            321,
-            333
+            932,
+            86,
+            345,
+            325
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            132,
-            71
+            116,
+            77
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1352,
-            143,
-            410,
-            272
+            1356,
+            141,
+            388,
+            273
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            97,
-            120
+            100,
+            119
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            20,
-            594,
-            414,
-            259
+            26,
+            584,
+            387,
+            274
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            95,
-            130
+            100,
+            118
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            464,
-            593,
-            414,
-            260
+            469,
+            584,
+            388,
+            274
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            96,
-            129
+            100,
+            118
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            907,
-            594,
-            415,
-            259
+            913,
+            584,
+            388,
+            274
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            96,
-            130
+            100,
+            118
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1351,
-            594,
-            414,
-            259
+            1356,
+            584,
+            388,
+            274
           ],
           "scale": 0.7956756756756757,
           "offset": [
-            96,
-            130
+            100,
+            118
           ],
           "airbornePixels": 0
         }
@@ -7695,119 +7695,119 @@
         "left": "deer_doe_death-left.png"
       },
       "sha256": {
-        "right": "ff3edb8af7f41b1adc436c713fc5ec10fe2db9af73955b7193b31e7816f7a96c",
-        "left": "5eeac43956da97ddb68e029992f520ddf01fc0dbf0dca133e31b789c551b4009"
+        "right": "67121cff21a59c21ee223fd65d242c9e5dc4c50f471d9e8ed0f0ced315b3171c",
+        "left": "ed41f8dabb1f23c5f275fd71a9cd04d5dd8fe91400fe8aff83c1dda422c34f92"
       },
       "registration": [
         {
           "sourceRect": [
-            79,
-            52,
-            294,
-            331
+            72,
+            45,
+            303,
+            343
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            183,
-            167
+            179,
+            161
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            518,
-            83,
-            312,
-            302
-          ],
-          "scale": 0.5104294478527608,
-          "offset": [
-            181,
-            182
-          ],
-          "airbornePixels": 0
-        },
-        {
-          "sourceRect": [
-            954,
-            111,
+            509,
+            76,
             328,
-            271
+            313
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            177,
-            198
+            176,
+            176
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1376,
-            180,
-            364,
-            203
+            940,
+            121,
+            346,
+            267
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            166,
-            232
+            170,
+            200
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            42,
-            655,
-            372,
-            165
+            1348,
+            249,
+            399,
+            150
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            164,
-            252
+            152,
+            259
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            486,
-            655,
-            371,
-            165
+            22,
+            684,
+            395,
+            154
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            164,
-            252
+            154,
+            257
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            929,
-            655,
-            372,
-            165
+            465,
+            684,
+            397,
+            154
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            164,
-            252
+            154,
+            257
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1373,
-            655,
-            371,
-            165
+            912,
+            684,
+            394,
+            154
           ],
           "scale": 0.5104294478527608,
           "offset": [
-            165,
-            252
+            156,
+            257
+          ],
+          "airbornePixels": 0
+        },
+        {
+          "sourceRect": [
+            1357,
+            684,
+            392,
+            154
+          ],
+          "scale": 0.5104294478527608,
+          "offset": [
+            156,
+            257
           ],
           "airbornePixels": 0
         }
@@ -9595,119 +9595,119 @@
         "left": "boar_brown_death-left.png"
       },
       "sha256": {
-        "right": "e76c86c2edcc53feb55812f40af91dd6891c66787923d10417c1b41026a6598c",
-        "left": "d824e44693526f2735bd034a4dcb8104035f86677c7b5c3754dcb6a49f3c1ee5"
+        "right": "ac82c0f477f360fc3bf874b15be0a6b675dc9f2529a2734e5e66f8a8715e2498",
+        "left": "9cb49e9a32abb07fab6dd498ee1a63b4f94bdb7614b5956458eb5301663123eb"
       },
       "registration": [
         {
           "sourceRect": [
-            41,
-            117,
-            365,
-            245
+            39,
+            115,
+            367,
+            248
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            95,
-            119
+            94,
+            116
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            486,
-            136,
-            371,
+            483,
+            140,
+            380,
             231
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            97,
+            94,
             131
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            931,
-            141,
-            347,
-            242
+            918,
+            160,
+            369,
+            234
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            98,
-            121
+            87,
+            128
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1351,
-            173,
-            379,
-            216
+            1342,
+            197,
+            405,
+            199
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            78,
-            144
+            70,
+            159
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            23,
-            620,
-            377,
-            210
+            17,
+            641,
+            400,
+            199
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            79,
-            150
+            74,
+            159
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            466,
-            620,
-            378,
-            210
+            460,
+            641,
+            401,
+            199
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            79,
-            150
+            74,
+            159
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            910,
-            620,
-            378,
-            210
+            904,
+            641,
+            401,
+            199
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            80,
-            150
+            75,
+            159
           ],
           "airbornePixels": 0
         },
         {
           "sourceRect": [
-            1353,
-            620,
-            377,
-            210
+            1347,
+            641,
+            401,
+            199
           ],
           "scale": 0.8873949579831933,
           "offset": [
-            79,
-            150
+            74,
+            159
           ],
           "airbornePixels": 0
         }
@@ -10285,6 +10285,11 @@
     }
   ],
   "reviewedSpecies": [
-    "hare_grey"
+    "hare_grey",
+    "deer_stag",
+    "deer_doe",
+    "boar_brown",
+    "bear_brown",
+    "fox_red"
   ]
 }

@@ -19,7 +19,7 @@ def bounds(image,i):
 for spec in specs:
     beast=spec['id']
     if beast not in selected:continue
-    raw_jobs=[json.loads(p.read_text('utf-8')) for p in sorted(here.glob(beast+'-*.json'),key=lambda p:('correction' in p.stem,p.name))]
+    raw_jobs=[json.loads(p.read_text('utf-8')) for p in sorted(here.glob(beast+'-*.json'),key=lambda p:('correction' in p.stem,len(p.stem),p.name))]
     jobs=list({j['action']:j for j in raw_jobs}.values())
     if not jobs:continue
     idle=next(j for j in jobs if j['action']=='idle');im=Image.open(idle['source']);assert im.mode=='RGBA'
@@ -33,7 +33,9 @@ for spec in specs:
         if not job:continue
         key=beast+'_'+action
         source=out/'sources'/(beast+'-'+action+'.png')
-        if key in records and source.exists() and hashlib.sha256(source.read_bytes()).digest()==hashlib.sha256(Path(job['source']).read_bytes()).digest():continue
+        if key in records and source.exists() and hashlib.sha256(source.read_bytes()).digest()==hashlib.sha256(Path(job['source']).read_bytes()).digest():
+            record=records[key]
+            if all((out/f).exists() and hashlib.sha256((out/f).read_bytes()).hexdigest()==record['sha256'][d] for d,f in record['directions'].items()):continue
         shutil.copy2(job['source'],source);image=Image.open(source);assert image.mode=='RGBA'
         scale=calibration[beast]['normalizedScale']/(image.width/4);evidence=[]
         for i in range(8):

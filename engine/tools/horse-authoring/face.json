@@ -1,0 +1,17 @@
+{
+  "id": "face",
+  "columns": 3,
+  "rows": 2,
+  "parts": [
+    "ear_near",
+    "ear_far",
+    "mane",
+    "forelock",
+    "eye",
+    "eyelid"
+  ],
+  "request": "EXACTLY six isolated parts in3columns2rows: row1 single large near pointed horse EAR (warm brown fur, darkinside), single smaller far EAR (darkerbrown), entire separate flowing BLACK MANE ribbon following back of upright curved neck, long layered tufts extending down-left, NO neck skin; row2 BLACK FORELOCK tuft for forehead above eye, one open glossy dark brown equine EYE in small coat-colored socket with no extra face, one closed EYE/LID in same tiny socket/shape. No head, neck/body or otherparts. Ear roots have rounded filled overlap. Mane/forelock maintain full flowing natural tapered hair tufts.",
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-2c098a5b-5786-4f02-b729-23868e71798b.png",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-40f7378d-09a3-4af6-b533-65e9d64ff5f0.png",
+  "prompt": "Use case: precise-object-edit. Asset type: modular painted HORSE puppet parts for native Asset Composer skeletal animation. Reference defines EXACT bayhorse identity, coat texture, head anatomy, mane and black lowerlegs. EXACTLY six isolated parts in3columns2rows: row1 single large near pointed horse EAR (warm brown fur, darkinside), single smaller far EAR (darkerbrown), entire separate flowing BLACK MANE ribbon following back of upright curved neck, long layered tufts extending down-left, NO neck skin; row2 BLACK FORELOCK tuft for forehead above eye, one open glossy dark brown equine EYE in small coat-colored socket with no extra face, one closed EYE/LID in same tiny socket/shape. No head, neck/body or otherparts. Ear roots have rounded filled overlap. Mane/forelock maintain full flowing natural tapered hair tufts. Each complete part CENTERED independently in its own equal rectangular cell, entire silhouette occupies middle65-75% of cell leaving generous margin around everyend. Different part sizes will be set by native rig later. Common strict RIGHT side profile; upper-left lighting and mature darkfantasy painterly detail, no flat vector. True RGBA TRANSPARENT outside components and between every cell. No background, ground, shadows, glow, joints or skeleton lines, labels, numbers, text, frame or watermark. Exactly specified components/order, no extras."
+}

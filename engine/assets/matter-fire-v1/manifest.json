@@ -834,6 +834,78 @@
       "intactVariant": "barrel"
     },
     {
+      "id": "bench_broken",
+      "name": "Сломанная скамья",
+      "group": "broken",
+      "file": "bench_broken.png",
+      "imageWidth": 256,
+      "imageHeight": 127,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        119
+      ],
+      "pivot": [
+        124.0,
+        119
+      ],
+      "composerHeight": 45,
+      "worldWidth": 2.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1a19521444fd0f8d1087a7b3c78860dc0a62d1ae811598d4e2ce461944bbd9bf",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "notice_board_broken",
+      "name": "Сломанная доска объявлений",
+      "group": "broken",
+      "file": "notice_board_broken.png",
+      "imageWidth": 256,
+      "imageHeight": 160,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        152
+      ],
+      "pivot": [
+        124.0,
+        152
+      ],
+      "composerHeight": 45,
+      "worldWidth": 2.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "abf3bd026aabd45507d95f41adbdc14fbd106d063e286a44d6cf165575e9d52e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "market_cart_broken",
+      "name": "Сломанная повозка",
+      "group": "broken",
+      "file": "market_cart_broken.png",
+      "imageWidth": 256,
+      "imageHeight": 137,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        129
+      ],
+      "pivot": [
+        124.0,
+        129
+      ],
+      "composerHeight": 45,
+      "worldWidth": 2.5,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "55474dabce94ff73a32c4af968fe62680ce9e748c2139fdf648b36f816f27071",
+      "touchesCanvasEdge": false
+    },
+    {
       "id": "pot",
       "name": "Глиняный горшок",
       "group": "props",

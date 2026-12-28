@@ -1,0 +1,9 @@
+{
+  "beast": "bear_brown",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-3dcc29d4-ccda-4144-a352-958f305ec29d.png",
+  "prompt": "Precise action correction. Same brown bear, same painterly style, physical size and fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with a CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three identical corpse on its SIDE, feet protrude horizontally toward viewer from pale belly, both forepaws and bent hindlegs lie together beside body, head on right cheek, eyes fully closed, muzzle slack. NOT lying belly down, NOT curled or resting on tucked paws. Keep first two initiating frames, all physical body/head/limb sizes and root registration unchanged. No blood/gore. Every full silhouette within cell with generous margins, no cutoff. True RGBA transparent background; no scene, ground, shadows, text or frame."
+}

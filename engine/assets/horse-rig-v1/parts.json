@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "id": "horse-rig-v1",
+  "name": "THE END · Horse prototype",
+  "status": "prototype-needs-author-decision",
+  "mode": "segmented-native-composer",
+  "unitsPerMetre": 100,
+  "looks": [
+    "horse_common_bay"
+  ],
+  "parts": {
+    "chest": {
+      "file": "parts/chest.png",
+      "width": 451,
+      "height": 356,
+      "sha256": "08b726e3e7d0e3f7b95a5a494762fd53384d0be3f497a97bde290f58527ee1bb",
+      "sourceRect": [
+        46,
+        88,
+        451,
+        356
+      ]
+    },
+    "rump": {
+      "file": "parts/rump.png",
+      "width": 463,
+      "height": 344,
+      "sha256": "22afb15f567ed682c887a562f6461440c3fb4f1497f061444bc9176abf9e6550",
+      "sourceRect": [
+        540,
+        86,
+        463,
+        344
+      ]
+    },
+    "neck_lower": {
+      "file": "parts/neck_lower.png",
+      "width": 326,
+      "height": 398,
+      "sha256": "0052d68ad6309b13c6e377faad74e001df7bd20c95914ac7331ae43191982926",
+      "sourceRect": [
+        1097,
+        69,
+        326,
+        398
+      ]
+    },
+    "neck_upper": {
+      "file": "parts/neck_upper.png",
+      "width": 402,
+      "height": 441,
+      "sha256": "e91d46abff03f32c3d1bbf3c9030624c84c819ef4b0f3496f5afe0181d63bb0f",
+      "sourceRect": [
+        61,
+        554,
+        402,
+        441
+      ]
+    },
+    "head": {
+      "file": "parts/head.png",
+      "width": 434,
+      "height": 377,
+      "sha256": "322860eb6a6ce94c49187a4634e38c705cfc3201ccacfc58ae152e577500a48d",
+      "sourceRect": [
+        548,
+        586,
+        434,
+        377
+      ]
+    },
+    "jaw": {
+      "file": "parts/jaw.png",
+      "width": 378,
+      "height": 259,
+      "sha256": "902c2d273be6fab70f1dc900e6902fcdb848a384a88c8a3457726dc98a17ee2f",
+      "sourceRect": [
+        1085,
+        681,
+        378,
+        259
+      ]
+    },
+    "ear_near": {
+      "file": "parts/ear_near.png",
+      "width": 258,
+      "height": 430,
+      "sha256": "011fa823cf1e3dcd166fd37a2d704ff0f45eb4d0624eb4713c68b53a282df542",
+      "sourceRect": [
+        131,
+        52,
+        258,
+        430
+      ]
+    },
+    "ear_far": {
+      "file": "parts/ear_far.png",
+      "width": 207,
+      "height": 331,
+      "sha256": "2bd49211666da372f75d9f82635e789c5a2ba5b80bc59662426efce136d58a5a",
+      "sourceRect": [
+        671,
+        116,
+        207,
+        331
+      ]
+    },
+    "mane": {
+      "file": "parts/mane.png",
+      "width": 435,
+      "height": 447,
+      "sha256": "df11e10e76371a1a09008ad4d2294ff430000d4e916aa38c52e1635bbf4814e1",
+      "sourceRect": [
+        1057,
+        40,
+        435,
+        447
+      ]
+    },
+    "forelock": {
+      "file": "parts/forelock.png",
+      "width": 431,
+      "height": 315,
+      "sha256": "2cdedfadbaad28a35527a82963393ab95d84ac0218aa4b466d0851e4fe8ff700",
+      "sourceRect": [
+        58,
+        614,
+        431,
+        315
+      ]
+    },
+    "eye": {
+      "file": "parts/eye.png",
+      "width": 383,
+      "height": 274,
+      "sha256": "88a92ea5b173b398272b61681b2d35c7e48144a401fddb238bdd81d89ee4353e",
+      "sourceRect": [
+        576,
+        620,
+        383,
+        274
+      ]
+    },
+    "eyelid": {
+      "file": "parts/eyelid.png",
+      "width": 381,
+      "height": 270,
+      "sha256": "c653989e6d2084d978e0d2550ae450de882d5f315cc09251e440736c4cc07d96",
+      "sourceRect": [
+        1076,
+        622,
+        381,
+        270
+      ]
+    },
+    "front_upper_near": {
+      "file": "parts/front_upper_near.png",
+      "width": 137,
+      "height": 302,
+      "sha256": "f036d6a1c7cff0dc5992cfd7f11fc6ba3745f789026ac32c3688d0f5b4b30ac1",
+      "sourceRect": [
+        116,
+        8,
+        137,
+        302
+      ]
+    },
+    "front_lower_near": {
+      "file": "parts/front_lower_near.png",
+      "width": 96,
+      "height": 301,
+      "sha256": "2910f0a5ebf7fd9328d7dc0ab50b7cd04155410c121467f3574c4f1c411de604",
+      "sourceRect": [
+        428,
+        7,
+        96,
+        301
+      ]
+    },
+    "front_pastern_near": {
+      "file": "parts/front_pastern_near.png",
+      "width": 110,
+      "height": 194,
+      "sha256": "049bb8c06e24b4f2028d6bbe66e9a1a40b09c152d37db1765c6fea343fa9a3fa",
+      "sourceRect": [
+        727,
+        67,
+        110,
+        194
+      ]
+    },
+    "front_hoof_near": {
+      "file": "parts/front_hoof_near.png",
+      "width": 135,
+      "height": 85,
+      "sha256": "69f4b9fa8d620b6e1d790313be11a3795614a4a5d63f9b6c0e11d55bf35d3910",
+      "sourceRect": [
+        1026,
+        127,
+        135,
+        85
+      ]
+    },
+    "hind_upper_near": {
+      "file": "parts/hind_upper_near.png",
+      "width": 163,
+      "height": 300,
+      "sha256": "857b47deb2f1992b2e492bf9aed6689d1a3d52fe8210f2bf2aff3fdf2739bf8c",
+      "sourceRect": [
+        92,
+        321,
+        163,
+        300
+      ]
+    },
+    "hind_lower_near": {
+      "file": "parts/hind_lower_near.png",
+      "width": 105,
+      "height": 303,
+      "sha256": "ab4c9fd8b03193f0c7e33b121905bf89653d7f80ce57ea37dfc16dbe167aef12",
+      "sourceRect": [
+        431,
+        320,
+        105,
+        303
+      ]
+    },
+    "hind_pastern_near": {
+      "file": "parts/hind_pastern_near.png",
+      "width": 123,
+      "height": 200,
+      "sha256": "3162fb10ec2fee93feed8b6840dd6e878593c9ccc820461532ce7f0790638a84",
+      "sourceRect": [
+        726,
+        381,
+        123,
+        200
+      ]
+    },
+    "hind_hoof_near": {
+      "file": "parts/hind_hoof_near.png",
+      "width": 145,
+      "height": 95,
+      "sha256": "28425bd75f5ee5c1d69826a50142ff39b0960e8507aa62e9752d973b8297b603",
+      "sourceRect": [
+        1023,
+        439,
+        145,
+        95
+      ]
+    },
+    "front_upper_far": {
+      "file": "parts/front_upper_far.png",
+      "width": 137,
+      "height": 303,
+      "sha256": "883c0aa4a88ca7c08e7984c7717720ccb1d68bba31a0e74f6540c013544f8c6b",
+      "sourceRect": [
+        116,
+        638,
+        137,
+        303
+      ]
+    },
+    "front_lower_far": {
+      "file": "parts/front_lower_far.png",
+      "width": 97,
+      "height": 302,
+      "sha256": "540db663bfe40250e2a1bd0ddf8110cf82c7c586bbe89ebf6ac7d5842adb28c1",
+      "sourceRect": [
+        427,
+        638,
+        97,
+        302
+      ]
+    },
+    "front_pastern_far": {
+      "file": "parts/front_pastern_far.png",
+      "width": 111,
+      "height": 197,
+      "sha256": "aafce06794bad0f2d84160daf270f4497872175611ff942e31e9784654950d1f",
+      "sourceRect": [
+        727,
+        696,
+        111,
+        197
+      ]
+    },
+    "front_hoof_far": {
+      "file": "parts/front_hoof_far.png",
+      "width": 134,
+      "height": 86,
+      "sha256": "bf24841186265f4f0bbe24ed5a7555f96e9ef191946bfea778fd8cf2106617c4",
+      "sourceRect": [
+        1027,
+        758,
+        134,
+        86
+      ]
+    },
+    "hind_upper_far": {
+      "file": "parts/hind_upper_far.png",
+      "width": 163,
+      "height": 300,
+      "sha256": "47ebb1b234a8a0ad8e0b9c1ce44827b81e5a1a2744309c61ad37d1388dd02eec",
+      "sourceRect": [
+        92,
+        953,
+        163,
+        300
+      ]
+    },
+    "hind_lower_far": {
+      "file": "parts/hind_lower_far.png",
+      "width": 106,
+      "height": 303,
+      "sha256": "7587118e9f66ded9c859bcf59e5bd0c34f8b2b52d1107223e3d972277a160267",
+      "sourceRect": [
+        431,
+        952,
+        106,
+        303
+      ]
+    },
+    "hind_pastern_far": {
+      "file": "parts/hind_pastern_far.png",
+      "width": 123,
+      "height": 199,
+      "sha256": "8a534581328185d17ab351c1d787188f7fc3388aa372dfa4510424444389b462",
+      "sourceRect": [
+        726,
+        1013,
+        123,
+        199
+      ]
+    },
+    "hind_hoof_far": {
+      "file": "parts/hind_hoof_far.png",
+      "width": 145,
+      "height": 96,
+      "sha256": "c8248b3c2d7c52d91e83db96d0cda5257bc07f8bb71516d2c0b2968bbe0cec74",
+      "sourceRect": [
+        1023,
+        1070,
+        145,
+        96
+      ]
+    },
+    "tail_base": {
+      "file": "parts/tail_base.png",
+      "width": 540,
+      "height": 648,
+      "sha256": "63214b59b2331252a2bb40e3bc6866feaedcfaa1aeb2c3899998662cdbd184ce",
+      "sourceRect": [
+        106,
+        42,
+        540,
+        648
+      ]
+    },
+    "tail_middle": {
+      "file": "parts/tail_middle.png",
+      "width": 565,
+      "height": 652,
+      "sha256": "4e685a6e93c1530f6c5737f4a8f7d49e52f6eea43e5796a88ca52187487950fd",
+      "sourceRect": [
+        807,
+        37,
+        565,
+        652
+      ]
+    },
+    "tail_tip": {
+      "file": "parts/tail_tip.png",
+      "width": 450,
+      "height": 647,
+      "sha256": "5d4fda1a7e955fc5e66a7549a5e44f0ec8afdb45b502aeffc1c97a213b6e5246",
+      "sourceRect": [
+        1610,
+        41,
+        450,
+        647
+      ]
+    }
+  },
+  "directions": [
+    "right",
+    "left"
+  ],
+  "leftMethod": "single root mirror",
+  "reviewIssues": [
+    "visible neck and leg joins",
+    "puppet-like gallop"
+  ],
+  "reviewed": false
+}

@@ -13,6 +13,15 @@ if kind=='fx':
 elif kind=='remains':
     for key in sys.argv[2:]:
         file=engine/'assets/remains-v1'/(key+'.png');im=Image.open(file);assert im.mode=='RGBA' and im.size==(320,192);files[key]=file
+elif kind=='pictures':
+    for folder in ['matter-fire-v1','materials-v1']:
+        out=engine/'assets'/folder;m=json.loads((out/'manifest.json').read_text('utf-8'))
+        for a in m['assets']:
+            if a['id'] not in sys.argv[2:]:continue
+            file=out/a['file'];assert hashlib.sha256(file.read_bytes()).hexdigest()==a['sha256'];im=Image.open(file);assert im.mode=='RGBA'
+            b=im.getchannel('A').point(lambda a:255 if a>24 else 0).getbbox();assert b and b[0]>0 and b[1]>0 and b[2]<im.width and b[3]<im.height
+            files[a['id']]=file
+    assert set(files)==set(sys.argv[2:])
 elif kind=='beast':
     beast=sys.argv[2];out=engine/'assets/chibi-beasts-v1';m=json.loads((out/'manifest.json').read_text('utf-8'));spec=next(s for s in m['species'] if s['id']==beast)
     animations=[a for a in m['animations'] if a['beast']==beast];assert {a['action'] for a in animations}==set(spec['actions'])

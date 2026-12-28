@@ -3,7 +3,7 @@ import re,json,collections,sys
 sys.stdout.reconfigure(encoding='utf-8')
 root=Path(__file__).resolve().parents[2]
 s=(root/'engine/docs/materials/index.html').read_text('utf-8')
-art=re.search(r'<template id="task-art">(.*?)</template>',s,re.S).group(1)
+art=re.search(r'^<template id="task-art">(.*?)</template>',s,re.S|re.M).group(1)
 if '--instructions' in sys.argv:print(art)
 result={}
 for block in ['pictures','equipment']:

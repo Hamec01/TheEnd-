@@ -1,0 +1,11 @@
+{
+  "beast": "boar_brown",
+  "label": "Бурый вепрь",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 192,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fdae3325-1527-4521-9a1b-b8fedf34ae28.png",
+  "prompt": "Precise action correction. Same Бурый вепрь individual, anatomy, coat and markings, physical size, painterly style, light upper left, fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three IDENTICAL corpse resting ON ITS SIDE, four limbs extend visibly SIDEWAYS in front of pale underside, head at right cheek rests flat on ground, neck relaxed, eyes fully CLOSED. NOT belly-down, NOT resting upright head or tucked sleeping paws. Keep first two starting frames, no per-cell zoom, identical physical dimensions and root registration. All limbs/tail/antlers inside each cell with generous transparent margins. No blood/gore or symbols, no ground or shadow, no scene, text or frame. True RGBA transparency.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c97d2241-8a78-4993-be7f-c85bfddcbbf1.png"
+}

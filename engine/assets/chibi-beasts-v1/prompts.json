@@ -12,6 +12,15 @@
   },
   {
     "beast": "bear_brown",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 128,
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-3dcc29d4-ccda-4144-a352-958f305ec29d.png",
+    "prompt": "Precise action correction. Same brown bear, same painterly style, physical size and fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with a CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three identical corpse on its SIDE, feet protrude horizontally toward viewer from pale belly, both forepaws and bent hindlegs lie together beside body, head on right cheek, eyes fully closed, muzzle slack. NOT lying belly down, NOT curled or resting on tucked paws. Keep first two initiating frames, all physical body/head/limb sizes and root registration unchanged. No blood/gore. Every full silhouette within cell with generous margins, no cutoff. True RGBA transparent background; no scene, ground, shadows, text or frame."
+  },
+  {
+    "beast": "bear_brown",
     "label": "Бурый медведь",
     "action": "death",
     "fps": 10,
@@ -139,6 +148,17 @@
     "fps": 10,
     "loop": false,
     "pixelsPerMetre": 192,
+    "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fdae3325-1527-4521-9a1b-b8fedf34ae28.png",
+    "prompt": "Precise action correction. Same Бурый вепрь individual, anatomy, coat and markings, physical size, painterly style, light upper left, fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three IDENTICAL corpse resting ON ITS SIDE, four limbs extend visibly SIDEWAYS in front of pale underside, head at right cheek rests flat on ground, neck relaxed, eyes fully CLOSED. NOT belly-down, NOT resting upright head or tucked sleeping paws. Keep first two starting frames, no per-cell zoom, identical physical dimensions and root registration. All limbs/tail/antlers inside each cell with generous transparent margins. No blood/gore or symbols, no ground or shadow, no scene, text or frame. True RGBA transparency.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c97d2241-8a78-4993-be7f-c85bfddcbbf1.png"
+  },
+  {
+    "beast": "boar_brown",
+    "label": "Бурый вепрь",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 192,
     "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-eeed4d79-a47a-45fb-8acc-0c14c40f2e34.png",
     "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI BROWN BOAR animation sheet. Edit reference into NEW ACTION, preserve EXACT SAME massivebristlyboar, heavyhead, broadPIG SNOUT androundnostrils, tinyserious eyes, pairedcurvedupIVORY TUSKS, mohawkridgeback, fourshortstronglegswithCLOVEN HOOVES, tinythin tail. Preserve skull/rib/limb/tusklengths, paintedbrownbristlesandupper-leftlight. Exactly8sequentialframes arranged SAME4columns by2rows; fixedcamera/cellcenters/bodyroot, immutablecharacterscale. Nozoom/resizeanyaction, especiallysleep/death. RIGHTsideviewneverrear. Action: DEATH:1normalstance,2kneesfold,3bodyrotates towardviewer,4roll ontoNEAR SIDE,5settles,6-8IDENTICAL motionless SIDE-LYING boar, headRIGHT, cheekonground,snouttusksintact, eyesclosed,bent fourshortlegsvisible togetherinfront of partlyvisiblepaleunderside. Tiny tailLEFT. NOT belly-downsleepingcrouch. No blood/gore orbones, nozoom. Maturewildanimal,notcartoonpig,nosmiling. Fullbodyinclearcellmargins,nothingclipped. No blood/gore, scenery, ground, shadows,text,frame,watermark. TRUE RGBA transparent outside all silhouettes.",
     "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fdae3325-1527-4521-9a1b-b8fedf34ae28.png"
@@ -239,6 +259,28 @@
     "fps": 10,
     "loop": false,
     "pixelsPerMetre": 128,
+    "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-410db922-b67f-406e-9e1f-f92e5bf21245.png",
+    "prompt": "Correct ONLY cell-boundary clipping of this 8-frame 4x2 deer death sheet. In frames3 and4, the muzzle or hind hoof crosses the cell border: RECENTER entire deer within its own cell, tuck/bend the falling hind knees closer to abdomen to shorten horizontal projection without changing body/head/limb physical size. Same camera scale and unchanged ribcage/head sizes across all8 cells. Every complete silhouette including antlers/ears/tail/paws needs at least6% of CELL width transparent margin left/right and5% cell height top/bottom. Frame3fall initiates, frame4lies onSIDE, frames5-8motionless SIDE corpse cheek down eyesCLOSED, allfourlimbs tosideofbelly. Preserve the successful flank pose, coat, identity, upper-left lighting and style. No intact upright head at end. No blood/gore or symbols, no shadow/ground/text. True RGBA transparency.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7184ba85-478f-407d-813e-f9d6fef541bf.png"
+  },
+  {
+    "beast": "deer_doe",
+    "label": "Олениха",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 128,
+    "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b1326669-6e9f-4bb7-a365-dc539d1bd7e2.png",
+    "prompt": "Precise action correction. Same Олениха individual, anatomy, coat and markings, physical size, painterly style, light upper left, fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three IDENTICAL corpse resting ON ITS SIDE, four limbs extend visibly SIDEWAYS in front of pale underside, head at right cheek rests flat on ground, neck relaxed, eyes fully CLOSED. NOT belly-down, NOT resting upright head or tucked sleeping paws. Keep first two starting frames, no per-cell zoom, identical physical dimensions and root registration. All limbs/tail/antlers inside each cell with generous transparent margins. No blood/gore or symbols, no ground or shadow, no scene, text or frame. True RGBA transparency.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-410db922-b67f-406e-9e1f-f92e5bf21245.png"
+  },
+  {
+    "beast": "deer_doe",
+    "label": "Олениха",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 128,
     "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-935443b9-83ce-4fd7-90b5-fe31e4aa57a3.png",
     "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED DEER DOE animation sheet. Edit reference into a new action. Preserve EXACT SAME female deer, slender tan-brown body, pale throat and underside, narrow deer muzzle, large oval ears, dark watchful eyes, FOUR long slender legs with CLOVEN HOOVES, and short tail. NO ANTLERS, horns, mane or spots. Preserve physical head, neck, rib cage and limb lengths, painted texture and upper-left light. Exactly8 sequential frames arranged SAME4 columns by2 rows. Fixed camera, cell centers and body root; immutable physical scale, no per-frame/per-action zoom, especially sleep and death. RIGHT side view, never rear. Action: DEATH: frame1 normal stance;2 knees buckle;3 shoulder rotates toward viewer;4 rolls onto NEAR SIDE;5 settles;6-8 IDENTICAL motionless SIDE-LYING doe with closed eyes, cheek resting on ground, pale underside partly visible, four long bent legs resting together in front of torso. Head RIGHT and short tail LEFT. No tucked sleeping crouch, no blood/gore or bones, no zoom. Mature wild deer, no smiling or toy proportions. Whole ears/tail/hooves safely inside every cell with large transparent margins. No blood/gore, scenery, ground, shadows, text, frame or watermark. True RGBA transparency outside the animal.",
     "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b1326669-6e9f-4bb7-a365-dc539d1bd7e2.png"
@@ -320,6 +362,28 @@
     "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-786b4f3b-4eca-4e30-9a3d-5c02c420505f.png",
     "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED DEER STAG animation sheet. Edit reference into a new action. Preserve EXACT SAME male deer, dark warm-brown body, shaggy neck MANE, serious deer muzzle, large ears, FOUR long slender legs with CLOVEN HOOVES, short tail, and both large BRANCHED ANTLERS with identical tine geometry. Preserve physical head, neck, rib cage, antler and limb lengths, painted texture and upper-left light. Exactly8 sequential frames arranged SAME4 columns by2 rows. Fixed camera, cell centers and body root; immutable physical scale, no per-frame/per-action zoom, especially sleep and death. RIGHT side view, never rear. Action: STAG ANTLER THRUST attack. Frames1-2 lower head and antlers forward as windup;3-5 forceful forward lunge RIGHT driving the ANTLER TINES into target zone in front of head;6-8 pull head back and recover four-hoofed stance. Antlers remain attached to skull and maintain same branch geometry. No paw swipe, kick or bite. No victim, blood or slash graphics. No antler clipping at cell borders. Mature wild deer, no smiling or toy proportions. Full antlers, ears, tail and hooves safely inside every cell with large transparent margins. No blood/gore, scenery, ground, SHADOW OVALS, haze, text, frame or watermark. True RGBA zero alpha outside the actual animal.",
     "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-8db2c4e3-e68b-4f78-b07e-fc4327cd2665.png"
+  },
+  {
+    "beast": "deer_stag",
+    "label": "Олень с рогами",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 128,
+    "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f747519f-eb3d-48cc-9aed-31584507a564.png",
+    "prompt": "Correct ONLY cell-boundary clipping of this 8-frame 4x2 deer death sheet. In frames3 and4, the muzzle or hind hoof crosses the cell border: RECENTER entire deer within its own cell, tuck/bend the falling hind knees closer to abdomen to shorten horizontal projection without changing body/head/limb physical size. Same camera scale and unchanged ribcage/head sizes across all8 cells. Every complete silhouette including antlers/ears/tail/paws needs at least6% of CELL width transparent margin left/right and5% cell height top/bottom. Frame3fall initiates, frame4lies onSIDE, frames5-8motionless SIDE corpse cheek down eyesCLOSED, allfourlimbs tosideofbelly. Preserve the successful flank pose, coat, identity, upper-left lighting and style. No intact upright head at end. No blood/gore or symbols, no shadow/ground/text. True RGBA transparency.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6319f2a6-308e-480d-9737-1b3184ceea35.png"
+  },
+  {
+    "beast": "deer_stag",
+    "label": "Олень с рогами",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 128,
+    "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b870e969-d4f8-40a0-b570-fafb73ac5d3a.png",
+    "prompt": "Precise action correction. Same Олень с рогами individual, anatomy, coat and markings, physical size, painterly style, light upper left, fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three IDENTICAL corpse resting ON ITS SIDE, four limbs extend visibly SIDEWAYS in front of pale underside, head at right cheek rests flat on ground, neck relaxed, eyes fully CLOSED. NOT belly-down, NOT resting upright head or tucked sleeping paws. Full antlers remain attached to head, antler side tilts down WITH head, not upright. Keep first two starting frames, no per-cell zoom, identical physical dimensions and root registration. All limbs/tail/antlers inside each cell with generous transparent margins. No blood/gore or symbols, no ground or shadow, no scene, text or frame. True RGBA transparency.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f747519f-eb3d-48cc-9aed-31584507a564.png"
   },
   {
     "beast": "deer_stag",
@@ -431,6 +495,17 @@
     "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-b24805b8-449a-4e27-9ed1-351ea0848a9e.png",
     "prompt": "Use case: identity-preserve. Asset type: THE END adult wild CHIBI RED FOX animation sheet. Edit reference into NEW ACTION, preserve EXACT SAME slender fox identity, thin pointed muzzle, largepointedears, warmrussetfur, WHITE CHEST, BLACK LOWER LEGS and long full WHITE-TIPPED TAIL, fourcanine paws. Preserve head/body/limb/tail lengths, rich painted fur, upper-left lighting. Exactly8sequential frames arranged SAME4columns by2rows, fixed camera/cellcenters/bodyroot, same immutable character scale. No per-action zoom or per-frame resizing, especially sleep/death. RIGHTsideview neverrear. Action: FOX BITE attack.1-2windup crouch muzzle draws back,3-5quick forward low lunge with mouth OPEN sharp small canine teeth, bite contact directly infront of muzzle,6-8retract and return to normal stance. No victim, blood, slash graphics or extra teeth floating. Mature watchful wildfox, no smiling or toy proportions. Entire animal incltail andears safelyinside eachcell withlarge transparentmargins. No blood/gore, scenery, ground, shadows,text,frame,watermark. TRUE RGBA transparent outside all silhouettes.",
     "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c2693f3c-e75c-4ac7-b5ee-1bda58c4dc9b.png"
+  },
+  {
+    "beast": "fox_red",
+    "label": "Рыжая лиса",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "pixelsPerMetre": 256,
+    "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-1e6f68f9-eada-4cdd-bacf-b95143129ce3.png",
+    "prompt": "Precise action correction. Same Рыжая лиса individual, anatomy, coat and markings, physical size, painterly style, light upper left, fixed 4-column 2-row eight-cell layout. Current death end looks like sleeping crouch. Replace frames3-8 with CLEAR SIDEWAYS FALL: third legs buckle and shoulder rolls toward camera; fourth torso rotates onto flank; fifth settles, last three IDENTICAL corpse resting ON ITS SIDE, four limbs extend visibly SIDEWAYS in front of pale underside, head at right cheek rests flat on ground, neck relaxed, eyes fully CLOSED. NOT belly-down, NOT resting upright head or tucked sleeping paws. Keep first two starting frames, no per-cell zoom, identical physical dimensions and root registration. All limbs/tail/antlers inside each cell with generous transparent margins. No blood/gore or symbols, no ground or shadow, no scene, text or frame. True RGBA transparency.",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f7510fa1-9f16-4395-9cbb-5389a10318b4.png"
   },
   {
     "beast": "fox_red",

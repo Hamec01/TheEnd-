@@ -1,0 +1,11 @@
+{
+  "beast": "deer_doe",
+  "label": "Олениха",
+  "action": "death",
+  "fps": 10,
+  "loop": false,
+  "pixelsPerMetre": 128,
+  "reference": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-410db922-b67f-406e-9e1f-f92e5bf21245.png",
+  "prompt": "Correct ONLY cell-boundary clipping of this 8-frame 4x2 deer death sheet. In frames3 and4, the muzzle or hind hoof crosses the cell border: RECENTER entire deer within its own cell, tuck/bend the falling hind knees closer to abdomen to shorten horizontal projection without changing body/head/limb physical size. Same camera scale and unchanged ribcage/head sizes across all8 cells. Every complete silhouette including antlers/ears/tail/paws needs at least6% of CELL width transparent margin left/right and5% cell height top/bottom. Frame3fall initiates, frame4lies onSIDE, frames5-8motionless SIDE corpse cheek down eyesCLOSED, allfourlimbs tosideofbelly. Preserve the successful flank pose, coat, identity, upper-left lighting and style. No intact upright head at end. No blood/gore or symbols, no shadow/ground/text. True RGBA transparency.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-7184ba85-478f-407d-813e-f9d6fef541bf.png"
+}
