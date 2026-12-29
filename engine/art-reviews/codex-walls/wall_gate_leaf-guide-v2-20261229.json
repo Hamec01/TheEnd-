@@ -1,0 +1,11 @@
+{
+  "id": "wall_gate_leaf",
+  "prompt": "Use case: sketch-to-render. FIRST image is EXACT structural drawing. SECOND is WOOD TEXTURE ONLY, not a shape reference. Paint first drawing's rectangular door silhouette EXACTLY as drawn: width720, height1440, straighttop,2:1. Do NOT narrowtheleaf or stretchitvertically. DrawoneheavyoldOAKgateleaf, threeforgedironbands at shownpositions, LEFT iron hinges,RIGHTironring. Preserve image margins. Materialdetail: agedoakgrainlike secondreference,wornironsurface,darkfinepaintedcontours,warmupperleftlight,mattehandpaintedmaturefantasyRPG. No ornament/carving/emblem,posts,frame,ground,shadow,text/watermark. Alloutsideperfectlyflatpure#FF00FF. FullresolutiontallPNG, exactlyguidegeometry,fullypaintedwoodandiron ratherthanflatguidecolors.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_leaf-2to1-guide.png",
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/oak-texture-reference.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-fee022cb-394d-42cb-a60e-7b8b4ffa7ce7.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

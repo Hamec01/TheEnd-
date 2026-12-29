@@ -1,0 +1,10 @@
+{
+  "id": "stone_foot",
+  "prompt": "Use case: precise-object-edit. Existing painted rubble strip on flat#FF00FF. Repair ONLY the small VERTICAL seam at exactimagecentre x1086, within120pixelsleft/right. Connect cutrockhalves and nearby moss/weeds naturally across that shortstrip. Preserve ALLotherpixels/composition/shape/height, especially100pixels at outerleft/rightedges and ALLmagenta. Foregroundmaximumheight217pixelwithsamebaseline andmagentaabove/below. Do notaddheight or newlarge boulders,grass,wall,groundplane or shadow. Same mature paintedfieldstonefinishandwarmupperleftlight. Fullresolution2172×724PNG, no crop,resize,labelsorwatermark. Only paintthebrokenjoin, notthewholeimage.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/stone_foot-wrapped-guide.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-38a3852f-8bd5-4b50-b953-299635d7ae27.png",
+  "mode": "built-in image_gen",
+  "status": "painted-patch-for-native-composition"
+}

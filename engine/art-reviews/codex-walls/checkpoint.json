@@ -37,126 +37,186 @@
     },
     {
       "id": "castle_stairs_side",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "castle_stairs_side.png",
       "size": [
         1254,
         1254
       ],
       "mode": "RGB",
-      "sha256": "6c66fe101d8bff28b69391aa7bc203c7c4fcb510fa842b8bb13c85de155c70a6"
+      "sha256": "c6951d690e9878ec2ad6f2a91bde0b157ae59b6aa019b23181b8c91f530dfff1",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "castle_stairs_front",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "castle_stairs_front.png",
       "size": [
-        740,
-        2125
+        887,
+        1774
       ],
       "mode": "RGB",
-      "sha256": "e3b43be2e719f3b5748fd824c6ba68048d74dbd0161e80cb1bb766177d33c83e"
+      "sha256": "e9e336c557b26a0a65949ce71fbb8e83b97bc438c53e9a7b3c1c829419af5950",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "tower_ladder",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "tower_ladder.png",
       "size": [
         1024,
         1536
       ],
       "mode": "RGB",
-      "sha256": "ff4a167731588b27eecba33ccb65799aa0cf323d799561f5363c10381b97b340"
+      "sha256": "ff4a167731588b27eecba33ccb65799aa0cf323d799561f5363c10381b97b340",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "tower_hatch",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "tower_hatch.png",
       "size": [
         1254,
         1254
       ],
       "mode": "RGB",
-      "sha256": "1b7d567a99376f1630d88a50601a0dadb3ace1743eff005f2020012d47cad70c"
+      "sha256": "1b7d567a99376f1630d88a50601a0dadb3ace1743eff005f2020012d47cad70c",
+      "review": "materials-finish/asset-composer-project.json; preview beside accepted Gemini reference"
     },
     {
       "id": "palisade_post",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "palisade_post.png",
       "size": [
         887,
         1774
       ],
       "mode": "RGB",
-      "sha256": "2f9d21d922559714038a94070b8fd84ef48522657ed4416f6b657c4ed60f918d"
+      "sha256": "2f9d21d922559714038a94070b8fd84ef48522657ed4416f6b657c4ed60f918d",
+      "review": "materials-finish/asset-composer-project.json; preview beside accepted Gemini reference"
     },
     {
       "id": "palisade_gate_frame",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "palisade_gate_frame.png",
       "size": [
         1254,
         1254
       ],
       "mode": "RGB",
-      "sha256": "a00a7ebc017021982f4a5036e889082c564499ea3e33b23af45c3e9ca2267c00"
+      "sha256": "a00a7ebc017021982f4a5036e889082c564499ea3e33b23af45c3e9ca2267c00",
+      "review": "materials-finish/asset-composer-project.json; preview beside accepted Gemini reference"
     },
     {
       "id": "palisade_gate_leaf",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "palisade_gate_leaf.png",
       "size": [
         887,
         1774
       ],
       "mode": "RGB",
-      "sha256": "3a189f4dacb3916370d0a26fdd6d720b7a51bff8c055a75e9d6fbcc7bef0b88b"
+      "sha256": "9e8646c95365f22ce6f4e20a6a58301260a0984904bb1ed884075fbba3a9d95e",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "palisade_watchtower",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "palisade_watchtower.png",
       "size": [
         1024,
         1536
       ],
       "mode": "RGB",
-      "sha256": "355312743f20f1a85e0e0e22d848f852f70b35493a54ce0a34534fd6ab466d5e"
+      "sha256": "c7b9beb261c39594d120188140e4fc00bddb6f3abb82761b9994e2bdf949937b",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "wall_face",
-      "status": "work-in-progress",
+      "status": "native-art-reviewed",
       "file": "wall_face.png",
       "size": [
         1774,
         887
       ],
-      "mode": "RGB",
-      "sha256": "83512b057165c09dde6b179fc0450eb7f36cf25d660ea5544a8c3320021d901e"
+      "mode": "RGBA",
+      "sha256": "12d28e0c8024be9744d2a50e0f5397dbe087f0dbf59122935649f7da38352ca9",
+      "review": "tile-seam-authoring/asset-composer-project.json",
+      "authoring": "tile-seam-authoring/wall_face.svg"
     },
     {
       "id": "wall_top",
-      "status": "not-drawn"
+      "status": "native-art-reviewed",
+      "file": "wall_top.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "42ccaceeb28553fe382cee28d1b3774fadd634fc149fdf59cad17dd8e73a07d1",
+      "review": "tile-seam-authoring/asset-composer-project.json",
+      "authoring": "tile-seam-authoring/wall_top.svg"
     },
     {
       "id": "wall_tower",
-      "status": "not-drawn"
+      "status": "native-art-reviewed",
+      "file": "wall_tower.png",
+      "size": [
+        1077,
+        1460
+      ],
+      "mode": "RGB",
+      "sha256": "e77a9776f10f9364e4d6b97b34d0eb4cb09e14502acfdb9acdbfd03a2a1db7f7",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "wall_gate_frame",
-      "status": "not-drawn"
+      "status": "native-art-reviewed",
+      "file": "wall_gate_frame.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "4e1ffe5e3ce609d059c91050647765ed57c37c5beb5be00961b4c218ea1ec261",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "wall_gate_leaf",
-      "status": "not-drawn"
+      "status": "native-art-reviewed",
+      "file": "wall_gate_leaf.png",
+      "size": [
+        887,
+        1774
+      ],
+      "mode": "RGB",
+      "sha256": "6ef958cbb76af0e96aa513dc25cdb35680677df3a1030322d0eefc7216157c98",
+      "review": "native-review-20261229/asset-composer-project.json"
     },
     {
       "id": "stone_foot",
-      "status": "not-drawn"
+      "status": "native-art-reviewed",
+      "file": "stone_foot.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256": "90f6b1b4fb31241987410d2b30dc057470b933d5810c6bc2b1f4483fce3ae0cd",
+      "review": "tile-seam-authoring/asset-composer-project.json",
+      "authoring": "tile-seam-authoring/stone_foot.svg"
     },
     {
       "id": "stone_marks",
-      "status": "not-drawn"
+      "status": "native-art-reviewed",
+      "file": "stone_marks.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "3c96e2ccfb6bb178591ccaf1662e24194ebced7ba0c7f365847f6a3ee5db218b",
+      "review": "native-review-20261229/asset-composer-project.json"
     }
   ]
 }

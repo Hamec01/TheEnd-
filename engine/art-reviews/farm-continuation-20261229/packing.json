@@ -1,0 +1,3657 @@
+{
+  "prepared": [
+    "dog_shepherd",
+    "dog_hound"
+  ],
+  "pending": [],
+  "frames": [
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        52,
+        112,
+        327,
+        259
+      ],
+      "placement": [
+        96,
+        93,
+        307,
+        243
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        498,
+        106,
+        323,
+        265
+      ],
+      "placement": [
+        99,
+        87,
+        303,
+        249
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        937,
+        99,
+        325,
+        272
+      ],
+      "placement": [
+        95,
+        81,
+        305,
+        255
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1385,
+        113,
+        321,
+        258
+      ],
+      "placement": [
+        99,
+        94,
+        301,
+        242
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        52,
+        562,
+        327,
+        252
+      ],
+      "placement": [
+        96,
+        99,
+        307,
+        237
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        492,
+        557,
+        330,
+        257
+      ],
+      "placement": [
+        93,
+        95,
+        310,
+        241
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        936,
+        550,
+        327,
+        264
+      ],
+      "placement": [
+        94,
+        88,
+        307,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "idle",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1383,
+        555,
+        326,
+        259
+      ],
+      "placement": [
+        97,
+        93,
+        306,
+        243
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        48,
+        109,
+        336,
+        264
+      ],
+      "placement": [
+        93,
+        88,
+        316,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        481,
+        107,
+        347,
+        267
+      ],
+      "placement": [
+        83,
+        85,
+        326,
+        251
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        922,
+        108,
+        350,
+        265
+      ],
+      "placement": [
+        81,
+        87,
+        329,
+        249
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1362,
+        113,
+        354,
+        264
+      ],
+      "placement": [
+        78,
+        88,
+        332,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        31,
+        558,
+        356,
+        262
+      ],
+      "placement": [
+        77,
+        90,
+        334,
+        246
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        481,
+        557,
+        348,
+        263
+      ],
+      "placement": [
+        83,
+        89,
+        327,
+        247
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        916,
+        557,
+        357,
+        264
+      ],
+      "placement": [
+        75,
+        88,
+        335,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "walk",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-walk.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1364,
+        556,
+        352,
+        265
+      ],
+      "placement": [
+        79,
+        87,
+        331,
+        249
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        34,
+        123,
+        350,
+        252
+      ],
+      "placement": [
+        79,
+        99,
+        329,
+        237
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        463,
+        116,
+        373,
+        257
+      ],
+      "placement": [
+        66,
+        95,
+        350,
+        241
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        893,
+        111,
+        416,
+        233
+      ],
+      "placement": [
+        54,
+        103,
+        391,
+        219
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1352,
+        113,
+        377,
+        264
+      ],
+      "placement": [
+        68,
+        88,
+        354,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        26,
+        559,
+        368,
+        266
+      ],
+      "placement": [
+        72,
+        86,
+        346,
+        250
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        475,
+        562,
+        358,
+        256
+      ],
+      "placement": [
+        77,
+        84,
+        336,
+        240
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        897,
+        558,
+        380,
+        251
+      ],
+      "placement": [
+        57,
+        100,
+        357,
+        236
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "run",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-run.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1338,
+        556,
+        408,
+        251
+      ],
+      "placement": [
+        55,
+        100,
+        383,
+        236
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        50,
+        111,
+        334,
+        265
+      ],
+      "placement": [
+        94,
+        87,
+        314,
+        249
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        492,
+        133,
+        338,
+        243
+      ],
+      "placement": [
+        93,
+        108,
+        317,
+        228
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        934,
+        195,
+        338,
+        182
+      ],
+      "placement": [
+        92,
+        165,
+        317,
+        171
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1379,
+        196,
+        324,
+        194
+      ],
+      "placement": [
+        94,
+        154,
+        304,
+        182
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        49,
+        640,
+        324,
+        202
+      ],
+      "placement": [
+        94,
+        146,
+        304,
+        190
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        492,
+        638,
+        327,
+        183
+      ],
+      "placement": [
+        93,
+        164,
+        307,
+        172
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        935,
+        586,
+        334,
+        234
+      ],
+      "placement": [
+        93,
+        116,
+        314,
+        220
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "eat",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-eat.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1380,
+        553,
+        334,
+        267
+      ],
+      "placement": [
+        94,
+        85,
+        314,
+        251
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        34,
+        176,
+        381,
+        185
+      ],
+      "placement": [
+        79,
+        162,
+        358,
+        174
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        477,
+        169,
+        381,
+        192
+      ],
+      "placement": [
+        79,
+        156,
+        358,
+        180
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        921,
+        162,
+        381,
+        199
+      ],
+      "placement": [
+        80,
+        149,
+        358,
+        187
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1364,
+        171,
+        382,
+        190
+      ],
+      "placement": [
+        79,
+        158,
+        359,
+        178
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        34,
+        620,
+        381,
+        185
+      ],
+      "placement": [
+        79,
+        162,
+        358,
+        174
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        477,
+        622,
+        381,
+        183
+      ],
+      "placement": [
+        79,
+        164,
+        358,
+        172
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        921,
+        616,
+        381,
+        188
+      ],
+      "placement": [
+        80,
+        159,
+        358,
+        177
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sleep",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sleep.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1364,
+        613,
+        382,
+        192
+      ],
+      "placement": [
+        79,
+        156,
+        359,
+        180
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        49,
+        111,
+        332,
+        263
+      ],
+      "placement": [
+        94,
+        89,
+        312,
+        247
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        483,
+        108,
+        347,
+        264
+      ],
+      "placement": [
+        85,
+        88,
+        326,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        925,
+        105,
+        346,
+        267
+      ],
+      "placement": [
+        84,
+        85,
+        325,
+        251
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1364,
+        148,
+        357,
+        227
+      ],
+      "placement": [
+        79,
+        123,
+        335,
+        213
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        44,
+        582,
+        346,
+        237
+      ],
+      "placement": [
+        89,
+        113,
+        325,
+        223
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        484,
+        564,
+        346,
+        254
+      ],
+      "placement": [
+        86,
+        97,
+        325,
+        239
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        935,
+        556,
+        335,
+        262
+      ],
+      "placement": [
+        93,
+        90,
+        315,
+        246
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "hurt",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-hurt.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1379,
+        555,
+        334,
+        263
+      ],
+      "placement": [
+        94,
+        89,
+        314,
+        247
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        45,
+        103,
+        342,
+        275
+      ],
+      "placement": [
+        90,
+        78,
+        321,
+        258
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        487,
+        132,
+        342,
+        246
+      ],
+      "placement": [
+        88,
+        105,
+        321,
+        231
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        915,
+        163,
+        359,
+        223
+      ],
+      "placement": [
+        74,
+        127,
+        337,
+        209
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1345,
+        237,
+        382,
+        150
+      ],
+      "placement": [
+        62,
+        195,
+        359,
+        141
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        32,
+        665,
+        381,
+        167
+      ],
+      "placement": [
+        78,
+        179,
+        358,
+        157
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        468,
+        677,
+        387,
+        153
+      ],
+      "placement": [
+        71,
+        192,
+        363,
+        144
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        911,
+        676,
+        388,
+        154
+      ],
+      "placement": [
+        71,
+        191,
+        364,
+        145
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "death",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-death.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1353,
+        677,
+        389,
+        153
+      ],
+      "placement": [
+        69,
+        192,
+        365,
+        144
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        63,
+        91,
+        312,
+        317
+      ],
+      "placement": [
+        107,
+        38,
+        293,
+        298
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        508,
+        85,
+        309,
+        321
+      ],
+      "placement": [
+        108,
+        35,
+        290,
+        301
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        953,
+        74,
+        305,
+        331
+      ],
+      "placement": [
+        110,
+        25,
+        286,
+        311
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1394,
+        91,
+        311,
+        317
+      ],
+      "placement": [
+        108,
+        38,
+        292,
+        298
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        63,
+        539,
+        311,
+        315
+      ],
+      "placement": [
+        107,
+        40,
+        292,
+        296
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        508,
+        539,
+        310,
+        315
+      ],
+      "placement": [
+        108,
+        40,
+        291,
+        296
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        952,
+        531,
+        309,
+        322
+      ],
+      "placement": [
+        109,
+        34,
+        290,
+        302
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "sit",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-sit.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1396,
+        526,
+        308,
+        323
+      ],
+      "placement": [
+        110,
+        33,
+        289,
+        303
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        50,
+        114,
+        332,
+        257
+      ],
+      "placement": [
+        94,
+        95,
+        312,
+        241
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        494,
+        108,
+        330,
+        263
+      ],
+      "placement": [
+        95,
+        89,
+        310,
+        247
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        938,
+        96,
+        326,
+        275
+      ],
+      "placement": [
+        96,
+        78,
+        306,
+        258
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1383,
+        96,
+        326,
+        275
+      ],
+      "placement": [
+        97,
+        78,
+        306,
+        258
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        52,
+        539,
+        326,
+        276
+      ],
+      "placement": [
+        96,
+        77,
+        306,
+        259
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        494,
+        554,
+        331,
+        261
+      ],
+      "placement": [
+        95,
+        91,
+        311,
+        245
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        937,
+        558,
+        330,
+        257
+      ],
+      "placement": [
+        95,
+        95,
+        310,
+        241
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "alert",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-alert.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1379,
+        561,
+        332,
+        254
+      ],
+      "placement": [
+        94,
+        97,
+        312,
+        239
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        42,
+        117,
+        345,
+        251
+      ],
+      "placement": [
+        87,
+        100,
+        324,
+        236
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        475,
+        157,
+        356,
+        211
+      ],
+      "placement": [
+        77,
+        138,
+        334,
+        198
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        910,
+        188,
+        359,
+        180
+      ],
+      "placement": [
+        70,
+        167,
+        337,
+        169
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1351,
+        194,
+        364,
+        174
+      ],
+      "placement": [
+        67,
+        173,
+        342,
+        163
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        25,
+        636,
+        360,
+        176
+      ],
+      "placement": [
+        71,
+        171,
+        338,
+        165
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        473,
+        594,
+        353,
+        218
+      ],
+      "placement": [
+        75,
+        131,
+        331,
+        205
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        917,
+        576,
+        352,
+        236
+      ],
+      "placement": [
+        76,
+        114,
+        331,
+        222
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "guard",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-guard.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1365,
+        563,
+        349,
+        249
+      ],
+      "placement": [
+        80,
+        102,
+        328,
+        234
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        47,
+        110,
+        334,
+        264
+      ],
+      "placement": [
+        92,
+        88,
+        314,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        469,
+        143,
+        368,
+        230
+      ],
+      "placement": [
+        71,
+        120,
+        346,
+        216
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        901,
+        129,
+        380,
+        243
+      ],
+      "placement": [
+        61,
+        108,
+        357,
+        228
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1346,
+        113,
+        409,
+        251
+      ],
+      "placement": [
+        63,
+        100,
+        384,
+        236
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        20,
+        565,
+        381,
+        241
+      ],
+      "placement": [
+        66,
+        110,
+        358,
+        226
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        470,
+        583,
+        373,
+        238
+      ],
+      "placement": [
+        72,
+        113,
+        350,
+        223
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        922,
+        572,
+        352,
+        250
+      ],
+      "placement": [
+        81,
+        101,
+        331,
+        235
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "attack",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-attack.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1377,
+        553,
+        335,
+        264
+      ],
+      "placement": [
+        92,
+        88,
+        315,
+        248
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        51,
+        112,
+        330,
+        260
+      ],
+      "placement": [
+        95,
+        92,
+        310,
+        244
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        493,
+        101,
+        330,
+        271
+      ],
+      "placement": [
+        94,
+        82,
+        310,
+        254
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        937,
+        93,
+        328,
+        279
+      ],
+      "placement": [
+        95,
+        74,
+        308,
+        262
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1378,
+        88,
+        333,
+        284
+      ],
+      "placement": [
+        93,
+        69,
+        313,
+        267
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        48,
+        540,
+        331,
+        275
+      ],
+      "placement": [
+        93,
+        78,
+        311,
+        258
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        492,
+        548,
+        333,
+        268
+      ],
+      "placement": [
+        93,
+        84,
+        313,
+        252
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        937,
+        557,
+        329,
+        259
+      ],
+      "placement": [
+        95,
+        93,
+        309,
+        243
+      ]
+    },
+    {
+      "id": "dog_shepherd",
+      "action": "voice",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-voice.png",
+      "scale": 0.938996138996139,
+      "crop": [
+        1381,
+        556,
+        330,
+        259
+      ],
+      "placement": [
+        95,
+        93,
+        310,
+        243
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        43,
+        107,
+        349,
+        253
+      ],
+      "placement": [
+        86,
+        96,
+        332,
+        240
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        486,
+        102,
+        347,
+        258
+      ],
+      "placement": [
+        85,
+        91,
+        330,
+        245
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        930,
+        96,
+        344,
+        264
+      ],
+      "placement": [
+        86,
+        85,
+        327,
+        251
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        1374,
+        92,
+        344,
+        268
+      ],
+      "placement": [
+        87,
+        81,
+        327,
+        255
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        44,
+        540,
+        344,
+        265
+      ],
+      "placement": [
+        87,
+        84,
+        327,
+        252
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        486,
+        551,
+        351,
+        254
+      ],
+      "placement": [
+        85,
+        95,
+        333,
+        241
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        930,
+        551,
+        350,
+        254
+      ],
+      "placement": [
+        86,
+        95,
+        332,
+        241
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "idle",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "scale": 0.95,
+      "crop": [
+        1373,
+        551,
+        351,
+        254
+      ],
+      "placement": [
+        86,
+        95,
+        333,
+        241
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        42,
+        107,
+        350,
+        256
+      ],
+      "placement": [
+        85,
+        93,
+        332,
+        243
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        481,
+        105,
+        355,
+        257
+      ],
+      "placement": [
+        81,
+        92,
+        337,
+        244
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        927,
+        101,
+        350,
+        260
+      ],
+      "placement": [
+        84,
+        89,
+        332,
+        247
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        1369,
+        99,
+        354,
+        263
+      ],
+      "placement": [
+        82,
+        86,
+        336,
+        250
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        40,
+        544,
+        352,
+        262
+      ],
+      "placement": [
+        83,
+        87,
+        334,
+        249
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        483,
+        549,
+        354,
+        258
+      ],
+      "placement": [
+        83,
+        91,
+        336,
+        245
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        929,
+        551,
+        349,
+        255
+      ],
+      "placement": [
+        85,
+        94,
+        332,
+        242
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "walk",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-walk.png",
+      "scale": 0.95,
+      "crop": [
+        1371,
+        552,
+        352,
+        255
+      ],
+      "placement": [
+        84,
+        94,
+        334,
+        242
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        32,
+        133,
+        363,
+        228
+      ],
+      "placement": [
+        76,
+        119,
+        345,
+        217
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        470,
+        127,
+        377,
+        234
+      ],
+      "placement": [
+        70,
+        114,
+        358,
+        222
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        904,
+        125,
+        404,
+        191
+      ],
+      "placement": [
+        62,
+        141,
+        384,
+        181
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        1355,
+        126,
+        381,
+        235
+      ],
+      "placement": [
+        69,
+        113,
+        362,
+        223
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        32,
+        571,
+        371,
+        241
+      ],
+      "placement": [
+        76,
+        107,
+        352,
+        229
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        482,
+        572,
+        363,
+        231
+      ],
+      "placement": [
+        82,
+        105,
+        345,
+        219
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        911,
+        571,
+        381,
+        227
+      ],
+      "placement": [
+        68,
+        120,
+        362,
+        216
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "run",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-run.png",
+      "scale": 0.95,
+      "crop": [
+        1357,
+        570,
+        378,
+        216
+      ],
+      "placement": [
+        71,
+        131,
+        359,
+        205
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        44,
+        106,
+        349,
+        257
+      ],
+      "placement": [
+        87,
+        92,
+        332,
+        244
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        487,
+        130,
+        351,
+        233
+      ],
+      "placement": [
+        86,
+        115,
+        333,
+        221
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        931,
+        175,
+        337,
+        188
+      ],
+      "placement": [
+        87,
+        157,
+        320,
+        179
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        1376,
+        175,
+        321,
+        198
+      ],
+      "placement": [
+        89,
+        148,
+        305,
+        188
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        45,
+        619,
+        326,
+        194
+      ],
+      "placement": [
+        88,
+        152,
+        310,
+        184
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        487,
+        616,
+        344,
+        191
+      ],
+      "placement": [
+        86,
+        155,
+        327,
+        181
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        930,
+        569,
+        351,
+        238
+      ],
+      "placement": [
+        86,
+        110,
+        333,
+        226
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "eat",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-eat.png",
+      "scale": 0.95,
+      "crop": [
+        1375,
+        549,
+        347,
+        258
+      ],
+      "placement": [
+        88,
+        91,
+        330,
+        245
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        47,
+        199,
+        358,
+        148
+      ],
+      "placement": [
+        90,
+        195,
+        340,
+        141
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        491,
+        195,
+        357,
+        152
+      ],
+      "placement": [
+        90,
+        192,
+        339,
+        144
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        934,
+        189,
+        356,
+        158
+      ],
+      "placement": [
+        90,
+        186,
+        338,
+        150
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        1378,
+        186,
+        355,
+        162
+      ],
+      "placement": [
+        91,
+        182,
+        337,
+        154
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        47,
+        632,
+        356,
+        159
+      ],
+      "placement": [
+        90,
+        185,
+        338,
+        151
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        491,
+        643,
+        358,
+        148
+      ],
+      "placement": [
+        90,
+        195,
+        340,
+        141
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        934,
+        644,
+        358,
+        147
+      ],
+      "placement": [
+        90,
+        196,
+        340,
+        140
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sleep",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sleep.png",
+      "scale": 0.95,
+      "crop": [
+        1378,
+        644,
+        358,
+        147
+      ],
+      "placement": [
+        91,
+        196,
+        340,
+        140
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        43,
+        106,
+        351,
+        261
+      ],
+      "placement": [
+        86,
+        88,
+        333,
+        248
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        482,
+        102,
+        346,
+        266
+      ],
+      "placement": [
+        82,
+        83,
+        329,
+        253
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        933,
+        99,
+        343,
+        269
+      ],
+      "placement": [
+        89,
+        80,
+        326,
+        256
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        1374,
+        173,
+        361,
+        201
+      ],
+      "placement": [
+        87,
+        145,
+        343,
+        191
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        43,
+        581,
+        353,
+        234
+      ],
+      "placement": [
+        86,
+        114,
+        335,
+        222
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        487,
+        554,
+        348,
+        259
+      ],
+      "placement": [
+        86,
+        90,
+        331,
+        246
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        928,
+        548,
+        353,
+        264
+      ],
+      "placement": [
+        85,
+        85,
+        335,
+        251
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "hurt",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-hurt.png",
+      "scale": 0.95,
+      "crop": [
+        1374,
+        548,
+        352,
+        264
+      ],
+      "placement": [
+        87,
+        85,
+        334,
+        251
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        44,
+        107,
+        347,
+        255
+      ],
+      "placement": [
+        87,
+        94,
+        330,
+        242
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        483,
+        126,
+        359,
+        238
+      ],
+      "placement": [
+        83,
+        110,
+        341,
+        226
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        920,
+        157,
+        364,
+        209
+      ],
+      "placement": [
+        77,
+        137,
+        346,
+        199
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        1341,
+        240,
+        385,
+        127
+      ],
+      "placement": [
+        56,
+        215,
+        366,
+        121
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        26,
+        678,
+        387,
+        125
+      ],
+      "placement": [
+        70,
+        217,
+        368,
+        119
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        468,
+        689,
+        388,
+        119
+      ],
+      "placement": [
+        68,
+        223,
+        369,
+        113
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        911,
+        689,
+        388,
+        119
+      ],
+      "placement": [
+        68,
+        223,
+        369,
+        113
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "death",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-death.png",
+      "scale": 0.95,
+      "crop": [
+        1354,
+        689,
+        390,
+        119
+      ],
+      "placement": [
+        68,
+        223,
+        370,
+        113
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        75,
+        93,
+        303,
+        293
+      ],
+      "placement": [
+        116,
+        58,
+        288,
+        278
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        518,
+        88,
+        299,
+        297
+      ],
+      "placement": [
+        116,
+        54,
+        284,
+        282
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        961,
+        81,
+        296,
+        304
+      ],
+      "placement": [
+        116,
+        47,
+        281,
+        289
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        1405,
+        76,
+        296,
+        310
+      ],
+      "placement": [
+        116,
+        42,
+        281,
+        294
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        75,
+        520,
+        296,
+        309
+      ],
+      "placement": [
+        116,
+        42,
+        281,
+        294
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        518,
+        531,
+        303,
+        298
+      ],
+      "placement": [
+        116,
+        53,
+        288,
+        283
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        961,
+        537,
+        305,
+        292
+      ],
+      "placement": [
+        116,
+        59,
+        290,
+        277
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "sit",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-sit.png",
+      "scale": 0.95,
+      "crop": [
+        1405,
+        537,
+        304,
+        292
+      ],
+      "placement": [
+        116,
+        59,
+        289,
+        277
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        46,
+        114,
+        346,
+        250
+      ],
+      "placement": [
+        89,
+        98,
+        329,
+        238
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        489,
+        105,
+        343,
+        259
+      ],
+      "placement": [
+        88,
+        90,
+        326,
+        246
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        933,
+        97,
+        342,
+        266
+      ],
+      "placement": [
+        89,
+        83,
+        325,
+        253
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        1376,
+        90,
+        345,
+        274
+      ],
+      "placement": [
+        89,
+        76,
+        328,
+        260
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        46,
+        536,
+        344,
+        271
+      ],
+      "placement": [
+        89,
+        79,
+        327,
+        257
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        489,
+        548,
+        344,
+        259
+      ],
+      "placement": [
+        88,
+        90,
+        327,
+        246
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        933,
+        554,
+        345,
+        253
+      ],
+      "placement": [
+        89,
+        96,
+        328,
+        240
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "alert",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-alert.png",
+      "scale": 0.95,
+      "crop": [
+        1376,
+        558,
+        345,
+        249
+      ],
+      "placement": [
+        89,
+        99,
+        328,
+        237
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        27,
+        150,
+        394,
+        214
+      ],
+      "placement": [
+        71,
+        133,
+        374,
+        203
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        461,
+        163,
+        400,
+        201
+      ],
+      "placement": [
+        62,
+        145,
+        380,
+        191
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        894,
+        187,
+        411,
+        177
+      ],
+      "placement": [
+        52,
+        168,
+        390,
+        168
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        1341,
+        166,
+        397,
+        198
+      ],
+      "placement": [
+        56,
+        148,
+        377,
+        188
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        23,
+        610,
+        395,
+        198
+      ],
+      "placement": [
+        67,
+        148,
+        375,
+        188
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        466,
+        597,
+        396,
+        211
+      ],
+      "placement": [
+        66,
+        136,
+        376,
+        200
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        908,
+        609,
+        390,
+        199
+      ],
+      "placement": [
+        66,
+        147,
+        370,
+        189
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "guard",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-guard.png",
+      "scale": 0.95,
+      "crop": [
+        1340,
+        624,
+        402,
+        184
+      ],
+      "placement": [
+        55,
+        161,
+        382,
+        175
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        42,
+        106,
+        350,
+        258
+      ],
+      "placement": [
+        85,
+        91,
+        332,
+        245
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        466,
+        135,
+        379,
+        229
+      ],
+      "placement": [
+        66,
+        118,
+        360,
+        218
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        910,
+        117,
+        372,
+        254
+      ],
+      "placement": [
+        67,
+        95,
+        353,
+        241
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        1350,
+        108,
+        390,
+        247
+      ],
+      "placement": [
+        64,
+        101,
+        370,
+        235
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        27,
+        556,
+        374,
+        249
+      ],
+      "placement": [
+        71,
+        99,
+        355,
+        237
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        470,
+        565,
+        373,
+        241
+      ],
+      "placement": [
+        70,
+        107,
+        354,
+        229
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        918,
+        553,
+        365,
+        255
+      ],
+      "placement": [
+        75,
+        94,
+        347,
+        242
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "attack",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-attack.png",
+      "scale": 0.95,
+      "crop": [
+        1369,
+        551,
+        354,
+        258
+      ],
+      "placement": [
+        82,
+        91,
+        336,
+        245
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        45,
+        106,
+        346,
+        256
+      ],
+      "placement": [
+        88,
+        93,
+        329,
+        243
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        489,
+        100,
+        348,
+        262
+      ],
+      "placement": [
+        88,
+        87,
+        331,
+        249
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        934,
+        90,
+        342,
+        272
+      ],
+      "placement": [
+        90,
+        78,
+        325,
+        258
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        1377,
+        80,
+        338,
+        283
+      ],
+      "placement": [
+        90,
+        67,
+        321,
+        269
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        48,
+        526,
+        338,
+        280
+      ],
+      "placement": [
+        91,
+        70,
+        321,
+        266
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        488,
+        537,
+        348,
+        270
+      ],
+      "placement": [
+        87,
+        80,
+        331,
+        256
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        933,
+        547,
+        346,
+        259
+      ],
+      "placement": [
+        89,
+        90,
+        329,
+        246
+      ]
+    },
+    {
+      "id": "dog_hound",
+      "action": "voice",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-voice.png",
+      "scale": 0.95,
+      "crop": [
+        1376,
+        550,
+        347,
+        256
+      ],
+      "placement": [
+        89,
+        93,
+        330,
+        243
+      ]
+    }
+  ]
+}

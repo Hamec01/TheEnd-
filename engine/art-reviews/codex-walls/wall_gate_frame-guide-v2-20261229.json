@@ -1,0 +1,11 @@
+{
+  "id": "wall_gate_frame",
+  "prompt": "Use case: sketch-to-render. The FIRST image is the EXACT structural drawing to paint. The SECOND is a stone TEXTURE reference ONLY. Preserve first silhouette and empty magenta shape pixelforpixel in proportions. Opening MUST remain square width=height, verybroad arch and short pillars as drawn. Do NOT elongate pillars. Paint heavy old village fieldstone blocks, archwedge stones, small cappingstones as in firstdrawing, palecrumblingmortar, slightmoss, warmupperleftlight, fineirregular darkoutline, rich mature handpainted fantasygame finish. Entiremagentaopeningempty downtoground; outsidealsoflatpure#FF00FF. Strictfrontalorthographic with narrowtopstrip,no left/rightendfaces. No door,text,flowers,emblems,groundshadow or extraneous decoration. One square fullresolutionPNG.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_frame-square-guide.png",
+    "D:/TheEnd/engine/art-reviews/codex-walls/wall_face.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-e439aa60-92e5-4870-8d88-b349353db1b5.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

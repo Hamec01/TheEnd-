@@ -5143,6 +5143,534 @@
       "collisionRadius": 0,
       "sha256": "5d57da94d6fe15b0210173f285e8129e1a9306b39f7d59851215040523d09b1f",
       "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_antidote",
+      "name": "Противоядие",
+      "group": "materials",
+      "file": "potion_antidote.png",
+      "imageWidth": 87,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        79,
+        120
+      ],
+      "pivot": [
+        39.5,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.079,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "2045b19858efeedbce6718e32188e7b854c9509e0040c2796a9c0b720e6e22f3",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_berserk",
+      "name": "Берсерка",
+      "group": "materials",
+      "file": "potion_berserk.png",
+      "imageWidth": 84,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        76,
+        120
+      ],
+      "pivot": [
+        38.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.076,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7d228d9a5f2756cdd8367bdbf2e8ab61a0e880596e1a090062489f21190d0f96",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_cold_ward",
+      "name": "От холода",
+      "group": "materials",
+      "file": "potion_cold_ward.png",
+      "imageWidth": 88,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        80,
+        120
+      ],
+      "pivot": [
+        40.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.08,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "814ca4342f83bb2fdb25921e265912ab1a072be62a1fbeeb3eb336f78ed1c7a1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_courage",
+      "name": "Против страха",
+      "group": "materials",
+      "file": "potion_courage.png",
+      "imageWidth": 91,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        83,
+        120
+      ],
+      "pivot": [
+        41.5,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.083,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "95b77efabab34e82a37087573a29e471aa887480b217c103ab15bc1bdd0fa948",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_heal",
+      "name": "Лечебное",
+      "group": "materials",
+      "file": "potion_heal.png",
+      "imageWidth": 84,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        76,
+        120
+      ],
+      "pivot": [
+        38.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.076,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "98cf3ed57fa5ab81ccf75cb61810604cc3eca411fc7e156ae059b356c0c4c034",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_heal_great",
+      "name": "Великое лечебное",
+      "group": "materials",
+      "file": "potion_heal_great.png",
+      "imageWidth": 96,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        88,
+        120
+      ],
+      "pivot": [
+        44.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.088,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8a9986d201a677d4765f4faa44010b127bea0090eab53234b0fa4b98fa57745e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_heal_small",
+      "name": "Малое лечебное",
+      "group": "materials",
+      "file": "potion_heal_small.png",
+      "imageWidth": 95,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        87,
+        120
+      ],
+      "pivot": [
+        43.5,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.087,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8d2d74964209779f1f6e866549bbe8fafee33d702e61c875accb7db7b87855ef",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_heat_ward",
+      "name": "От жары",
+      "group": "materials",
+      "file": "potion_heat_ward.png",
+      "imageWidth": 92,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        84,
+        120
+      ],
+      "pivot": [
+        42.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.084,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "61c7527ed57614e41f5e890502b8d2d2950c7073f2c831d13a91b65b96197da6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_hush_poison",
+      "name": "Гасящий яд",
+      "group": "materials",
+      "file": "potion_hush_poison.png",
+      "imageWidth": 91,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        83,
+        120
+      ],
+      "pivot": [
+        41.5,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.083,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0f9a9e3da31d73dae8ed310436f2cecd6f8fae852aea801ca982884a19530c66",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_mana",
+      "name": "Маны",
+      "group": "materials",
+      "file": "potion_mana.png",
+      "imageWidth": 88,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        80,
+        120
+      ],
+      "pivot": [
+        40.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.08,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "21d783c483cc3d5a030e581b50724a481045ec96037239836d343e620768a6a7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_poison",
+      "name": "Яд на клинок",
+      "group": "materials",
+      "file": "potion_poison.png",
+      "imageWidth": 128,
+      "imageHeight": 118,
+      "sourceRect": [
+        4,
+        4,
+        120,
+        110
+      ],
+      "pivot": [
+        60.0,
+        110
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.131,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7388fd5573047c615c812388e3e288c8a2bc611790d517e7a11f34faa35d0ff4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_sight",
+      "name": "Зрения",
+      "group": "materials",
+      "file": "potion_sight.png",
+      "imageWidth": 92,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        84,
+        120
+      ],
+      "pivot": [
+        42.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.084,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6aee6cc414856012af01926fa47745d1185c2c4cfeb1e2c6dbde0aee7c29f574",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_sleep",
+      "name": "Сонное",
+      "group": "materials",
+      "file": "potion_sleep.png",
+      "imageWidth": 84,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        76,
+        120
+      ],
+      "pivot": [
+        38.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.076,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4acfb43bc17c301a45e7155d5184f492d11abe96ea0b9bc03ad426f2ebb462c9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_stamina",
+      "name": "Выносливости",
+      "group": "materials",
+      "file": "potion_stamina.png",
+      "imageWidth": 86,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        78,
+        120
+      ],
+      "pivot": [
+        39.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.078,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4f984fc40d82f60bbb031ffbc453d4dbfca42eb37451d53952eb6a25ce33ddaa",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_vamp_oil",
+      "name": "Масло против вампиров",
+      "group": "materials",
+      "file": "potion_vamp_oil.png",
+      "imageWidth": 83,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        75,
+        120
+      ],
+      "pivot": [
+        37.5,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.075,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "07feb599598bd011381e521ccfc1ac274e5c59d6414f76bf3614d7f5b7d13cc5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_wolf_oil",
+      "name": "Масло против оборотней",
+      "group": "materials",
+      "file": "potion_wolf_oil.png",
+      "imageWidth": 88,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        80,
+        120
+      ],
+      "pivot": [
+        40.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.08,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "92aeb7d7160e6bc296b9eb6c72ea6d922546cb29d71c98466538c48ff56816e0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_astarion",
+      "name": "Астарион",
+      "group": "materials",
+      "file": "vein_astarion.png",
+      "imageWidth": 256,
+      "imageHeight": 231,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        223
+      ],
+      "pivot": [
+        124.0,
+        223
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.112,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "036699ff7dc301ae9334bc6cb622fd22c5bd73229a3e8ae05637d5c34a846bf0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_felendar",
+      "name": "Фелендар",
+      "group": "materials",
+      "file": "vein_felendar.png",
+      "imageWidth": 256,
+      "imageHeight": 240,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        232
+      ],
+      "pivot": [
+        124.0,
+        232
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.069,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4426ddca7ef2d0a1bfbae54103e30fe3b0e17ec0a7d11b13a72993c2e2c8290a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_luminium",
+      "name": "Люминиум",
+      "group": "materials",
+      "file": "vein_luminium.png",
+      "imageWidth": 256,
+      "imageHeight": 241,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        233
+      ],
+      "pivot": [
+        124.0,
+        233
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.064,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e8215f3257cc9e3e6bd3522c0f30f4ede2130cbc52f8a7212aa39213c2d73c1b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_meteoric",
+      "name": "Метеоритное железо",
+      "group": "materials",
+      "file": "vein_meteoric.png",
+      "imageWidth": 256,
+      "imageHeight": 216,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        208
+      ],
+      "pivot": [
+        124.0,
+        208
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.192,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d44e3fb493e4a7ea768baa2c6d0afeb07aa773b77dae821ddddb320af074d969",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_platinum",
+      "name": "Платина",
+      "group": "materials",
+      "file": "vein_platinum.png",
+      "imageWidth": 256,
+      "imageHeight": 251,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        243
+      ],
+      "pivot": [
+        124.0,
+        243
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.021,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "83d7fb2a16db173a9ee2eab2b1a9ead067195b8d21471947b913ae4b7c20c579",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_storm_copper",
+      "name": "Грозовая медь",
+      "group": "materials",
+      "file": "vein_storm_copper.png",
+      "imageWidth": 256,
+      "imageHeight": 238,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        230
+      ],
+      "pivot": [
+        124.0,
+        230
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.078,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7bab3421a03b06b34c726983c1cd0ae2a187b0523bc57589286127de9b121883",
+      "touchesCanvasEdge": false
     }
   ]
 }

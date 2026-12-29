@@ -1,0 +1,11 @@
+{
+  "id": "wall_tower",
+  "prompt": "OBJECT, tall image. A low ROUND tower of the same fieldstone wall, flat open top with a low rim, the top seen from slightly above as a flattened ellipse, the base ends in a gentle downward curve. Symmetrical outline left and right. No door, no windows, no roof.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.\n\n",
+  "references": [
+    "D:/TheEnd/engine/assets/fantasy-village-v1/stone_home.png",
+    "D:/TheEnd/engine/art-reviews/codex-walls/wall_face.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-04de19e8-96c0-46a1-a7d3-83e12e6d17cf.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

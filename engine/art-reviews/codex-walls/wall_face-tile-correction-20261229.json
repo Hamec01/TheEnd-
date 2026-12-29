@@ -1,0 +1,10 @@
+{
+  "id": "wall_face",
+  "prompt": "Use case: precise-object-edit. Fix ONLY tiling of the provided hand-painted village fieldstone wall texture. It must wrap horizontally with NO vertical seam. Keep front-flatcamera, individual greybeige irregular fieldstones,palemortar,subtlemoss,evenlighting and sameamountofdetail. Design the LEFT and RIGHT boundary to be identical matching halves of SAME stones, with mortar lines at EXACT same ycoordinates. No mortar line or vertical column marking textureborder. Every stone cut at leftedge continues at exactlysameheight/colour/contour at rightedge. Avoid darkening or highlights at boundaries. Fill WHOLE 2:1 image edge-to-edge. No frame,no margin,no magenta,no labels,text,watermark. This is a seamless reusable game texture, not an illustration panel.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_face-20261229.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-83765f4a-d05b-4793-b284-f33b99b22919.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

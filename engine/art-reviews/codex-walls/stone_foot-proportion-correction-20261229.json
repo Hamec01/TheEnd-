@@ -1,0 +1,10 @@
+{
+  "id": "stone_foot",
+  "prompt": "Use case: precise-object-edit. Edit the existing painted rubble/grass strip, preserving its mature fieldstone texture, moss,weeds, fine natural contours and warmupperleftlight. Increase the heightofrocks/grass clumps so the foregroundstrip itself is EXACTLY10times as wideas its maxheight, ratherthan current17times. It must befallenloose rubble, NOT stonewall. NO wallbehind. Uneven upperedge, even ground baseline, no groundplane or shadow. At LEFT/RIGHTimageedges the rubbleprofile must match heightandstonecontours so strip repeats seamlessly sideways. Outside foreground pureflat#FF00FF, no backdropgradient,no additionalobjects,textorwatermark. Fullresolution verywidePNG; keepbackgroundarea, do notcropthe source.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/stone_foot-20261229.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-2702d827-e134-4c5c-8084-c87ca527246d.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

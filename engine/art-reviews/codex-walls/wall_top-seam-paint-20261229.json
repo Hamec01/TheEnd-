@@ -1,0 +1,10 @@
+{
+  "id": "wall_top",
+  "prompt": "Use case: precise-object-edit. This is an existing painted stone texture shifted to move a bad tile seam INTO THE CENTRE. Fix the CENTRAL CROSS: vertical and horizontal seams through exactcentre. Redraw ONLY a narrow band within150pixels of these two centre lines so formerlycutstones and mortar connect naturally. Continue each interruptedstone coherently, remove straightline/brokenhalves. Match handpaintedgreybeige fieldstone,moss,mortar, evenlighting precisely. Preserve ALL outside the narrowrepairband UNCHANGED, especially outer100pixels at everyimageedge. Do not globalrepaint, zoom, crop, restyle, add borders or perspective. This is texture REPAIR, not a new randompattern. Full-resolution sameaspect PNG, edge-to-edgestonetexture, no margin, text or watermark.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_top-wrapped-guide.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-13c948ab-6a99-42d3-abc9-21eef1ad3f0a.png",
+  "mode": "built-in image_gen",
+  "status": "painted-patch-for-native-composition"
+}

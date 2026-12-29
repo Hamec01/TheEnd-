@@ -1,0 +1,19 @@
+{
+  "id": "cat_ginger",
+  "name": "Рыжая кошка",
+  "pixelsPerMetre": 384,
+  "heightMetres": 0.45,
+  "lengthMetres": 0.8,
+  "description": "Ginger/orange domestic cat, large head, one clearly NOTCHED/TORN ear tip, amber eyes, mature natural feline muzzle, warm ginger coat; no white chest bib.",
+  "kind": "cat",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "prompt": "Use case: stylized-concept. THE END mature hand-painted CHIBI farm animal animation sheet. Reference is STYLE/ANATOMY/SCALE ONLY, do not retain its tabby color or white bib. New animal: Ginger/orange domestic cat, large head, one clearly NOTCHED/TORN ear tip, amber eyes, mature natural feline muzzle, warm ginger coat; no white chest bib. Match existing believable large-headed chibi proportions, detailed fur, fine irregular darkcontours, warmupperleftlight, muted natural fantasy palette. No smile or plush toy. EIGHT distinct sequential IDLE frames in exactly4columns×2rows of equal squarecells, allRIGHT-facing sideprofile, neverrear. Calmstanding, subtle breathing, tinyears/head/tail shifts; all4feetplanted on commonbaseline, first/lastseamless. Same individual, markings, head/bodylength and physicalscale acrossall8frames, nozooms. Entireanimalincludingtailandearssafelyinsidecentral70%ofeachcell, at least10%EMPTYtransparentmargin. True RGBA zeroalphaoutsideopaqueanimal. No ground/shadow, grass, props, collar, scenery, background/checkerboard, labels, grid, text or watermark. One fullresolution PNG sheet.",
+  "references": [
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cat_tabby-idle.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-4acb8784-1e72-4709-bad7-f6973d78b346.png",
+  "mode": "built-in image_gen",
+  "status": "unused-after-user-request-to-recolour-existing-animations"
+}

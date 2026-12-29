@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_idle-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_idle-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_idle-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_idle-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_death-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_death-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_death-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_death-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_run-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_run-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_run-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_run-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_walk-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_walk-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_walk-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_walk-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_eat-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_eat-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_eat-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_eat-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_hurt-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_hurt-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_hurt-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_hurt-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sleep-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sleep-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sleep-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sleep-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_guard-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_guard-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_guard-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_guard-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_attack-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_attack-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_attack-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_attack-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_sit-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_sit-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_sit-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_sit-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_alert-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_alert-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_alert-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_alert-right-7.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-0.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 0,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-0.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-0.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-1.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 1,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-1.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-1.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-2.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 2,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-2.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-2.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-3.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 3,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-3.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-3.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-4.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 4,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-4.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-4.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-5.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 5,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-5.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-5.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-6.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 6,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-6.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-6.png"
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_ginger_voice-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_ginger_voice-right-7.png"
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 7,
+    "svg": "D:/TheEnd/engine/art-reviews/cat-palette-variants/svg/cat_black_voice-right-7.svg",
+    "png": "D:/TheEnd/engine/art-reviews/cat-palette-variants/frames/cat_black_voice-right-7.png"
+  }
+]

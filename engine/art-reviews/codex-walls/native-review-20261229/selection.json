@@ -1,0 +1,178 @@
+{
+  "tower_floor": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/tower_floor.png",
+    "sha256": "d3faa771ba2baf3d12812c12a9c68d302561838a937219db9537b51d07a1ebe0",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "tower_jamb": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/tower_jamb.png",
+    "sha256": "e61722bdf828952e502e6c0c657a8a2bab89b5184732f8e260c029b224b6a832",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "castle_door": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/castle_door.png",
+    "sha256": "65964e5bb62cdbadf5e3c35e6b1f951bec3e6263e17e61b49713f10dd706e063",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "castle_stairs_side": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/castle_stairs_side-guided-20261229.png",
+    "sha256": "c6951d690e9878ec2ad6f2a91bde0b157ae59b6aa019b23181b8c91f530dfff1",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "castle_stairs_front": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/castle_stairs_front-guided-20261229.png",
+    "sha256": "e9e336c557b26a0a65949ce71fbb8e83b97bc438c53e9a7b3c1c829419af5950",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "tower_ladder": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/tower_ladder.png",
+    "sha256": "ff4a167731588b27eecba33ccb65799aa0cf323d799561f5363c10381b97b340",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  "tower_hatch": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/tower_hatch.png",
+    "sha256": "1b7d567a99376f1630d88a50601a0dadb3ace1743eff005f2020012d47cad70c",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "palisade_post": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/palisade_post.png",
+    "sha256": "2f9d21d922559714038a94070b8fd84ef48522657ed4416f6b657c4ed60f918d",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "palisade_gate_frame": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/palisade_gate_frame.png",
+    "sha256": "a00a7ebc017021982f4a5036e889082c564499ea3e33b23af45c3e9ca2267c00",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "palisade_gate_leaf": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/palisade_gate_leaf-20261229.png",
+    "sha256": "9e8646c95365f22ce6f4e20a6a58301260a0984904bb1ed884075fbba3a9d95e",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "palisade_watchtower": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/palisade_watchtower-20261229.png",
+    "sha256": "c7b9beb261c39594d120188140e4fc00bddb6f3abb82761b9994e2bdf949937b",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  "wall_face": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_face-tile-correction-20261229.png",
+    "sha256": "07c2dcdd8ff58a4cddf9804934ab8c0ac02dc58b77f9adb4c921877b5779860b",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "wall_top": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_top-tile-correction-20261229.png",
+    "sha256": "09553068447da8aa9f30b8042a7dc598af632783e8d8a261ce07d1f81e39ad05",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "wall_tower": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_tower-20261229.png",
+    "sha256": "e77a9776f10f9364e4d6b97b34d0eb4cb09e14502acfdb9acdbfd03a2a1db7f7",
+    "size": [
+      1077,
+      1460
+    ]
+  },
+  "wall_gate_frame": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_frame-guided-v2-20261229.png",
+    "sha256": "4e1ffe5e3ce609d059c91050647765ed57c37c5beb5be00961b4c218ea1ec261",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "wall_gate_leaf": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_leaf-guided-v2-20261229.png",
+    "sha256": "6ef958cbb76af0e96aa513dc25cdb35680677df3a1030322d0eefc7216157c98",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "stone_foot": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/stone_foot-proportion-correction-20261229.png",
+    "sha256": "2c01fdf9a470975012e4f33cd583650e574e9ab1c11bb5854ffe56920ca63e7f",
+    "size": [
+      2172,
+      724
+    ]
+  },
+  "stone_marks": {
+    "path": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/stone_marks-20261229.png",
+    "sha256": "3c96e2ccfb6bb178591ccaf1662e24194ebced7ba0c7f365847f6a3ee5db218b",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "ref_castle_face": {
+    "path": "D:/TheEnd/engine/art-reviews/gemini-walls/castle_face.png",
+    "sha256": "eaf3cbf9b2494052df213e4732d76bf40cecde673a629fa97076ab24effd5f8f",
+    "size": [
+      1344,
+      756
+    ]
+  },
+  "ref_castle_walkway": {
+    "path": "D:/TheEnd/engine/art-reviews/gemini-walls/castle_walkway.png",
+    "sha256": "815cdc313a0c1b173b067a631ed6524c096a983c65abd2603b1723a5c059adcb",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "ref_castle_tower": {
+    "path": "D:/TheEnd/engine/art-reviews/gemini-walls/castle_tower.png",
+    "sha256": "b5205ae63e337b087ff681e59d8e00ef02e79264c6e838f4cb9e99ee7773ff25",
+    "size": [
+      832,
+      1248
+    ]
+  },
+  "ref_palisade_stakes": {
+    "path": "D:/TheEnd/engine/art-reviews/gemini-walls/palisade_stakes.png",
+    "sha256": "9600b71c62acd5080c83b97e82a9357d88546233803a8c447a0b01f351bcae5a",
+    "size": [
+      1344,
+      756
+    ]
+  }
+}

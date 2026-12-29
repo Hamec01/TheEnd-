@@ -1,0 +1,12 @@
+{
+  "id": "wall_face",
+  "prompt": "TEXTURE, wide image 2:1. The front face of a village stone wall: irregular fieldstones of mixed size, each painted individually, in light crumbling mortar, a little moss in the joints. Even lighting over the whole image, no big unique stones. The LEFT and RIGHT edges must continue each other seamlessly when the image is repeated sideways.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: perfectly flat orthographic view, every joint line exactly horizontal or natural to the stone, no perspective, no visible top or side of the wall. The attached scheme only shows where the texture goes: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: none. The texture fills the whole image edge to edge, no border, no margin.\n\nTILE CORRECTION: first reference is edit target. Retain the same fieldstone and natural irregular stone sizes, but redraw LEFT/RIGHT boundary so every cut stone and mortar line matches exactly across the seam. No vertical seam when tiled3times horizontally. Texture fills image edge-to-edge, no margin, no magenta. Exact same even brightness at both edges.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/wall_face.png",
+    "D:/TheEnd/engine/assets/fantasy-village-v1/stone_home.png",
+    "D:/TheEnd/engine/assets/fantasy-village-v1/thatch_cottage.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-c4f13d73-81e1-42b5-8925-dd2852efaa5a.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

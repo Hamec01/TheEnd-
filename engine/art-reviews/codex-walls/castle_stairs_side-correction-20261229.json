@@ -1,0 +1,7 @@
+{
+  "id": "castle_stairs_side",
+  "prompt": "Use case: precise-object-edit. Edit target FIRST image: existing side-view castle stairs. SECOND image is accepted castle_face material/style reference ONLY. Redraw the staircase GEOMETRY while preserving this mature hand-painted worn sandstone finish and exact frontal side elevation. CRITICAL: exactly THIRTEEN vertical risers from flat ground to the level landing. Exactly TWELVE short horizontal treads between them; the THIRTEENTH riser leads directly onto the long FLAT LANDING. Count 13 rises, not 14. Rise 1 begins at lower left, rise 13 at upper right. Short tread run 1 unit, riser height 1 unit; long landing run FOUR tread units. Thus silhouette total length16units, height13units, about4:3. Leave margin on all sides. Side under entire stepped flight AND landing is solid masonry all the way to ONE straight horizontal ground baseline. Show the top of every tread and landing as thin strips, no left/right endface, no perspective, no railings or wall behind. Use exact same individual chipped warmgrey/beige rectangular stones and subtle moss, warm upperleft light, fine darkcontour. Do NOT repeat the old excessively long low shape. Square canvas. Entire exterior flat pure magenta #FF00FF, NO ground, shadow or gradient. No labels,numbers,text,people or watermark. One full resolution PNG.",
+  "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6ac188f0-1ed8-4384-87d6-b59d5f332610.png",
+  "method": "built-in image_gen",
+  "status": "draft-awaiting-review"
+}

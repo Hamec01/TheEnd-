@@ -1,0 +1,38 @@
+[
+  {
+    "id": "wall_face",
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "12d28e0c8024be9744d2a50e0f5397dbe087f0dbf59122935649f7da38352ca9",
+    "leftRightDifference": 7.214956783164224,
+    "normalDifference": 7.1064826207467515,
+    "topBottomDifference": 40.64487034949267,
+    "method": "image_gen local painted repair, native Composer SVG composition; original dimensions"
+  },
+  {
+    "id": "wall_top",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "42ccaceeb28553fe382cee28d1b3774fadd634fc149fdf59cad17dd8e73a07d1",
+    "leftRightDifference": 6.6640085061137695,
+    "normalDifference": 6.170365392064892,
+    "topBottomDifference": 6.825093035619352,
+    "method": "image_gen local painted repair, native Composer SVG composition; original dimensions"
+  },
+  {
+    "id": "stone_foot",
+    "size": [
+      2172,
+      724
+    ],
+    "sha256": "90f6b1b4fb31241987410d2b30dc057470b933d5810c6bc2b1f4483fce3ae0cd",
+    "leftRightDifference": 2.9825046040515653,
+    "normalDifference": 1.9897858341964605,
+    "topBottomDifference": 4.56767955801105,
+    "method": "image_gen local painted repair, native Composer SVG composition; original dimensions"
+  }
+]

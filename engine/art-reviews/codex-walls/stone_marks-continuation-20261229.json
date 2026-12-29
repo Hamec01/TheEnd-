@@ -1,0 +1,11 @@
+{
+  "id": "stone_marks",
+  "prompt": "OBJECT SHEET, square image. Six separate overlays for old stone walls in two rows of three, wide magenta gaps between them: hanging ivy, a small ivy tuft, a moss patch, a long crack, a dark damp streak, a chipped place with broken stones. Only the marks themselves, no wall behind them.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.\n\nExactly6 OVERLAYS in a2row×3columnsheet. Each isolated mark is separatedbywideflatmagenta. Ivy/moss contain natural finepaintedleaves; crack/dampstreak have NONE of the base wall paintedbehind. Bottomright chippedplace is fewloosebrokenstonefragments, no rectangular stonepanel. NO labels.",
+  "references": [
+    "D:/TheEnd/engine/assets/fantasy-village-v1/stone_home.png",
+    "D:/TheEnd/engine/art-reviews/gemini-walls/castle_face.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-1e0de659-daeb-4c2b-99ee-c18e41b53604.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

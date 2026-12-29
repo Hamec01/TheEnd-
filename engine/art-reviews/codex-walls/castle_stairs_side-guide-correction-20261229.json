@@ -1,0 +1,11 @@
+{
+  "id": "castle_stairs_side",
+  "prompt": "Use case: sketch-to-render. FIRST image is an EXACT silhouette GEOMETRY guide with13 numbered rises. SECOND is the accepted stone painting STYLE. Paint the FIRST silhouette in the SECOND style. Preserve every silhouette coordinate: exactly13 vertical risers,12 short treads, a long flat landing after riser13 exactlyfour treads long; total shape4:3 length:height. DO NOT add an extra bottom step or plinth, DO NOT add another rise at the landing. Ground is the bottom edge of the guide. Solid masonry beneath flight AND landing all the way to straight ground. Strict frontal long side, climbing lowerleft to upperright, NO endfaces. Every tread's worn top is a thin strip. Detailed individual chipped greybeige castle stones, subtle old mortar/moss, thin irregular contours, upperleftwarmlight, mature painted RPG not smoothvector. Preserve guide geometry but replace its flat colors with fully painted stone. REMOVE ALL guide numbers/text. Square fullresolution PNG. Exterior perfectlyflatpure#FF00FF marginallaround; no shadows,ground,backwall,railings,people,watermark.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/castle_stairs_side-13-guide.png",
+    "D:/TheEnd/engine/art-reviews/gemini-walls/castle_face.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-a970dfad-79cd-4ffb-8abe-c5401b68599c.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

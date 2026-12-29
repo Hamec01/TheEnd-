@@ -1,0 +1,11 @@
+{
+  "id": "stone_foot",
+  "prompt": "Use case: sketch-to-render. FIRST image is EXACT height/shape envelope for a painted rubble strip, SECOND is stonepaintingtextureonly. Paint ONLY inside first's grey silhouette, preserving its upperenvelope and straightbaseline. DO NOT fillbackground or alter envelopeheight! Actualforeground2172wide,217highmaximum,10:1. Fill with many individualloosefallenfieldstones of different sizes, moss, verySHORT tufts ofgrass andsmallweeds withinenvelope. Not a solidstandingwall: naturaldroppedrubblewithsmallgapsrevealingmagenta. Biggest stones occupy centraltallbulges, smallerstoneslowersections, nevergrassaboveguide. Bothleftandrightends identicalheightandcontinuingstone/mortarlayout forhorizontalrepeat. Richmaturehandpaintedgreybeigechippedstone,palemoss,warmupperleftlight,fineirregularcontours, noflatvectororplastic. Outsideentireguide remainsexactflatpure#FF00FF. No groundplane,wallbehind,castshadow,text,watermark. Fullresolution verywidePNG,preserveverticalmagentamargins.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/stone_foot-10to1-guide.png",
+    "D:/TheEnd/engine/art-reviews/codex-walls/wall_face.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-439ef204-328a-4db5-874c-0b97c54a43cd.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

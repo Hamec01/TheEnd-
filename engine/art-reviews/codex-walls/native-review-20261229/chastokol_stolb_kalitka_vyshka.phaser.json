@@ -1,0 +1,46 @@
+{
+  "textures": [
+    {
+      "image": "chastokol_stolb_kalitka_vyshka.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "chastokol_stolb_kalitka_vyshka_idle_000",
+          "trimmed": false,
+          "rotated": false,
+          "sourceSize": {
+            "w": 512,
+            "h": 512
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 512
+          },
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 512
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.85
+          }
+        }
+      ],
+      "animations": {}
+    }
+  ],
+  "meta": {
+    "app": "Asset Composer / Phaser",
+    "version": "1.0",
+    "clipsMeta": {}
+  }
+}

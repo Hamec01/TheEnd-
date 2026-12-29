@@ -1,8 +1,8 @@
 from pathlib import Path
 from PIL import Image,ImageOps
-import json,hashlib
+import json,hashlib,os
 engine=Path(__file__).resolve().parents[2]
-p=engine/'assets/chibi-farm-v1';q=Path('E:/vectoreditor/artifacts/asset-composer/public/asset-packs/chibi-farm-v1')
+p=engine/'assets/chibi-farm-v1';q=Path(os.environ.get('THEEND_ASSET_COMPOSER_ROOT','D:/asset-composer/artifacts/asset-composer'))/'public/asset-packs/chibi-farm-v1'
 m=json.loads((p/'manifest.json').read_text('utf-8'));assert (p/'manifest.json').read_bytes()==(q/'manifest.json').read_bytes()
 required={'idle','walk','run','eat','sleep','hurt','death'}
 report=[]

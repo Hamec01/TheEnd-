@@ -1,0 +1,12 @@
+{
+  "id": "palisade_gate_leaf",
+  "prompt": "OBJECT, tall image. ONE single gate leaf only, no posts: vertical rough planks, two horizontal battens and one diagonal brace, two black forged strap hinges on the LEFT edge, a wooden latch at the right edge. Exactly rectangular with a straight top, twice as high as wide.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.\n\nCORRECTION: first reference is edit target. WIDEN the complete leaf so painted rectangular wood silhouette is EXACTLY2:1 height:width, not2.4:1. Fill most tall canvas with it. Keep2horizontalbattens,1diagonalbrace,2LEFTstrap-hinges,RIGHTwoodlatch. No posts. Preserve mature painted material and frontal camera.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/palisade_gate_leaf.png",
+    "D:/TheEnd/engine/assets/fantasy-village-v1/garden_gate.png",
+    "D:/TheEnd/engine/art-reviews/gemini-walls/palisade_stakes.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-5125a798-a8d7-4531-b306-bc0522198549.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

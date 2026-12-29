@@ -1,0 +1,23 @@
+{
+  "id": "dog_shepherd",
+  "action": "hurt",
+  "fps": 16,
+  "loop": false,
+  "holdLast": true,
+  "name": "Пастушья собака",
+  "pixelsPerMetre": 256,
+  "heightMetres": 0.95,
+  "lengthMetres": 1.5,
+  "kind": "dog",
+  "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+  "references": [
+    "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-hurt.png"
+  ],
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's HURT phases: recoils fromhit, blink, tuckears, brieflylowerbody thenrecover tostand. One shot, no blood or attacker. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet.",
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-3493797f-4529-4f3a-8302-8fee544a2601.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review",
+  "originalSource": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-f927a930-31a7-4f62-a461-12a45c45221c.png",
+  "backgroundCorrection": "dog_shepherd-hurt-alpha-correction.json"
+}

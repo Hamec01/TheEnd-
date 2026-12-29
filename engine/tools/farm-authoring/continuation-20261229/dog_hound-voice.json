@@ -1,0 +1,21 @@
+{
+  "id": "dog_hound",
+  "action": "voice",
+  "fps": 10,
+  "loop": false,
+  "holdLast": true,
+  "name": "Гончая",
+  "pixelsPerMetre": 256,
+  "heightMetres": 0.95,
+  "lengthMetres": 1.5,
+  "kind": "dog",
+  "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+  "references": [
+    "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-voice.png"
+  ],
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's BARK phases: muzzle/headlift, mouthopensandcloses, chestrises, relaxbacktostand. One shot, no text,speechbubble, symbols or soundeffects. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet.",
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-bf8a8408-9f9e-435c-a986-761bc4ba0051.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

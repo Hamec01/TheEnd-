@@ -1,0 +1,398 @@
+[
+  {
+    "id": "dog_shepherd",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-death.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's DEATH phases:1standing,2weakcrouch,3losesbalance,4collapse,5rollontoSIDE,6settleddead onSIDE with limp legs andclosedeyes,7and8SAMEsettledside-deathpose as6. Not sitting, not sleeping withpawsunderbody. No blood/gore. One shot HOLDlast. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "run",
+    "fps": 12,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-run.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse the SECOND reference's RUN phases: alternating gathered and fully extended strides with airborne phases. Same body/head length, no zoom, naturally longtail trails. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "walk",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-walk.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse the SECOND reference's WALK phases, slow coherent fourpaw gait, feet lift and plant in sequence, calm body and natural swingingtail, looping. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "eat",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-eat.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's EATING phases: head lowers to ground and chews/licks, fourpaws staygrounded. No bowl or food. Breedbodydoesnotshrink when headlowers. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "sleep",
+    "fps": 4,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-sleep.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's SLEEP phases: dogliescurled/settled, closedeyes, tinybreathing, pawsandtailvisibleasappropriate. NOT dead. Preserve breed's physicalbody/headsize. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "hurt",
+    "fps": 16,
+    "loop": false,
+    "holdLast": true,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-hurt.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's HURT phases: recoils fromhit, blink, tuckears, brieflylowerbody thenrecover tostand. One shot, no blood or attacker. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "guard",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-guard.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's GUARD phases: low braced stance, warns with baredteeth, earsback, shouldersandchesttense, smallbreathingmotion, not attacking or movingoff. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "attack",
+    "fps": 12,
+    "loop": false,
+    "holdLast": true,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-attack.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's ATTACK phases: prepare, lungeforward withopenjaws andfrontpaws, biteextension, recoverbacktoinitialstance. One shot, no targetor props. Preservebreed's anatomy ratherthan copyreferencefur. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "sit",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-sit.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's SIT phases: hindquartersonfloor, frontlegsupright, tinyheadbreathing/ears/tailmotion, true doganatomy. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "alert",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-alert.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's ALERT phases: attentivebracedstanding, raisedhead, focusforward, earsliftattheBASE while floppybreedtipsstayfloppy; poisedtail. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_shepherd",
+    "action": "voice",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "name": "Пастушья собака",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_shepherd-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-voice.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_shepherd: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's BARK phases: muzzle/headlift, mouthopensandcloses, chestrises, relaxbacktostand. One shot, no text,speechbubble, symbols or soundeffects. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-death.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's DEATH phases:1standing,2weakcrouch,3losesbalance,4collapse,5rollontoSIDE,6settleddead onSIDE with limp legs andclosedeyes,7and8SAMEsettledside-deathpose as6. Not sitting, not sleeping withpawsunderbody. No blood/gore. One shot HOLDlast. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "run",
+    "fps": 12,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-run.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse the SECOND reference's RUN phases: alternating gathered and fully extended strides with airborne phases. Same body/head length, no zoom, naturally longtail trails. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "walk",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-walk.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse the SECOND reference's WALK phases, slow coherent fourpaw gait, feet lift and plant in sequence, calm body and natural swingingtail, looping. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "eat",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-eat.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's EATING phases: head lowers to ground and chews/licks, fourpaws staygrounded. No bowl or food. Breedbodydoesnotshrink when headlowers. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "sleep",
+    "fps": 4,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-sleep.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's SLEEP phases: dogliescurled/settled, closedeyes, tinybreathing, pawsandtailvisibleasappropriate. NOT dead. Preserve breed's physicalbody/headsize. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "hurt",
+    "fps": 16,
+    "loop": false,
+    "holdLast": true,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-hurt.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's HURT phases: recoils fromhit, blink, tuckears, brieflylowerbody thenrecover tostand. One shot, no blood or attacker. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "guard",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-guard.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's GUARD phases: low braced stance, warns with baredteeth, earsback, shouldersandchesttense, smallbreathingmotion, not attacking or movingoff. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "attack",
+    "fps": 12,
+    "loop": false,
+    "holdLast": true,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-attack.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's ATTACK phases: prepare, lungeforward withopenjaws andfrontpaws, biteextension, recoverbacktoinitialstance. One shot, no targetor props. Preservebreed's anatomy ratherthan copyreferencefur. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "sit",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-sit.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's SIT phases: hindquartersonfloor, frontlegsupright, tinyheadbreathing/ears/tailmotion, true doganatomy. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "alert",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-alert.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's ALERT phases: attentivebracedstanding, raisedhead, focusforward, earsliftattheBASE while floppybreedtipsstayfloppy; poisedtail. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  },
+  {
+    "id": "dog_hound",
+    "action": "voice",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "name": "Гончая",
+    "pixelsPerMetre": 256,
+    "heightMetres": 0.95,
+    "lengthMetres": 1.5,
+    "kind": "dog",
+    "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-voice.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse SECOND reference's BARK phases: muzzle/headlift, mouthopensandcloses, chestrises, relaxbacktostand. One shot, no text,speechbubble, symbols or soundeffects. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet."
+  }
+]

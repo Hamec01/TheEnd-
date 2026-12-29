@@ -1,0 +1,11 @@
+{
+  "id": "wall_gate_leaf",
+  "prompt": "Use case: sketch-to-render. FIRST is EXACT GEOMETRYguide, SECOND is MATERIAL/STYLE reference ONLY. Paint ONE heavy OAK gateleaf occupying the FIRST guide rectangle exactly720unitswide by1440unitstall:2:1, do NOT narrowit or addheight. Preserve3horizontalforgedironbands at guidepositions, LEFT hinges, ironRING at RIGHT. Exactlyrectangular straighttop and sides. Detailed old oakboards, chippedforgediron, thin darkcontour, warmupperleftlight matching reference. Remove leaf-shapedornament, noemblems,nocarving, nosymbols,text orlabels. No posts, no wall, no ground, no shadow. Strictfrontorthographic onlynarrow topstripvisible, no endfaces. Fullresolution tallPNG, alloutside perfectlyflatpure#FF00FF with generousmargin. GeometryfromFIRST only, texturefromSECOND, no flatguidecolors.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_leaf-2to1-guide.png",
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_leaf-20261229.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-909fa39d-a523-4339-ab7f-a9d588055879.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

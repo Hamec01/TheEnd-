@@ -1,0 +1,19 @@
+{
+  "id": "dog_shepherd",
+  "name": "Пастушья собака",
+  "pixelsPerMetre": 256,
+  "heightMetres": 0.95,
+  "lengthMetres": 1.5,
+  "kind": "dog",
+  "description": "A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel.",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "prompt": "Use case: stylized-concept. THE END mature painted CHIBI farm animal sprites. Reference is STYLE/CAMERA ONLY: same fine textured painted fur, crisp thincontour, warmupperleftlight, believable largeheaded animals. Newanimal: A long-haired sheep-herding dog, collie-like black-and-white coat with warm rusty/tan patches on cheeks and legs, full white neckruff, long feathered downward-sweeping tail, strong natural canine muzzle. Four real paws, large serious chibihead, alert folding ears. Not a wolf or a copy of the curlytailed mongrel. Eight sequential IDLE poses, exactly4columns by2rows of equalsquarecells. Sameindividual/markings/physicalsize/headbodylength acrossall8cels. Calmstanding, subtlebreathing andtinyhead/ear/tailshifts,4feetplanted oncommonbaseline. First/lastjoinseamlessly. RIGHT-facing sideprofile, neverrear. Keepwholeanimalinsidemiddle70%ofeachcell and10%EMPTYtransparentmargin. Entiretail/ears/pawstipsinsidecell. TrueRGBA ZEROALPHA outsideopaqueanimal. No baby/plush/toystyle, nosmile, collar,props,ground,shadow,grass,scenery, background/checkerboard, frame, text or watermark. FullresolutionPNG8-celsheet.",
+  "references": [
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-3b83e660-de10-4e9a-bc40-a26d51c2bfea.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

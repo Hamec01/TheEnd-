@@ -1,0 +1,1550 @@
+[
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 0,
+    "yellowEyePixels": 13,
+    "earNotch": [
+      344,
+      169
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 0,
+    "yellowEyePixels": 13,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 1,
+    "yellowEyePixels": 10,
+    "earNotch": [
+      342,
+      165
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 1,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 2,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      341,
+      166
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 2,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 3,
+    "yellowEyePixels": 11,
+    "earNotch": [
+      343,
+      165
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 3,
+    "yellowEyePixels": 11,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 4,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      342,
+      170
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 4,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 5,
+    "yellowEyePixels": 11,
+    "earNotch": [
+      342,
+      169
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 5,
+    "yellowEyePixels": 11,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 6,
+    "yellowEyePixels": 18,
+    "earNotch": [
+      342,
+      169
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 6,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "idle",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      343,
+      168
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "idle",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 0,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 0,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 1,
+    "yellowEyePixels": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 1,
+    "yellowEyePixels": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 2,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 2,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 4,
+    "yellowEyePixels": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 4,
+    "yellowEyePixels": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 5,
+    "yellowEyePixels": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 5,
+    "yellowEyePixels": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 6,
+    "yellowEyePixels": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 6,
+    "yellowEyePixels": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "death",
+    "frame": 7,
+    "yellowEyePixels": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "death",
+    "frame": 7,
+    "yellowEyePixels": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 0,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      349,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 0,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 1,
+    "yellowEyePixels": 7,
+    "earNotch": [
+      352,
+      185
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 1,
+    "yellowEyePixels": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 2,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      362,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 2,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 3,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      356,
+      207
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 3,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 4,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      353,
+      181
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 4,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 5,
+    "yellowEyePixels": 11,
+    "earNotch": [
+      355,
+      164
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 5,
+    "yellowEyePixels": 11,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 6,
+    "yellowEyePixels": 10,
+    "earNotch": [
+      352,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 6,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "run",
+    "frame": 7,
+    "yellowEyePixels": 10,
+    "earNotch": [
+      354,
+      176
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "run",
+    "frame": 7,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 0,
+    "yellowEyePixels": 18,
+    "earNotch": [
+      343,
+      168
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 0,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 1,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      347,
+      174
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 1,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 2,
+    "yellowEyePixels": 19,
+    "earNotch": [
+      351,
+      178
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 2,
+    "yellowEyePixels": 19,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 3,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      337,
+      174
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 3,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 4,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      347,
+      170
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 4,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 5,
+    "yellowEyePixels": 19,
+    "earNotch": [
+      348,
+      164
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 5,
+    "yellowEyePixels": 19,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 6,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      346,
+      168
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 6,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "walk",
+    "frame": 7,
+    "yellowEyePixels": 19,
+    "earNotch": [
+      345,
+      167
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "walk",
+    "frame": 7,
+    "yellowEyePixels": 19,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 0,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 0,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 1,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 1,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 2,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 2,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 4,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 4,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 5,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 5,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 6,
+    "yellowEyePixels": 13,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 6,
+    "yellowEyePixels": 13,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "eat",
+    "frame": 7,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "eat",
+    "frame": 7,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 0,
+    "yellowEyePixels": 18,
+    "earNotch": [
+      345,
+      167
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 0,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 1,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 1,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 2,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 2,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 3,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      341,
+      183
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 3,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 4,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      339,
+      169
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 4,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 5,
+    "yellowEyePixels": 9,
+    "earNotch": [
+      341,
+      162
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 5,
+    "yellowEyePixels": 9,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 6,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      343,
+      163
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 6,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "hurt",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      344,
+      163
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "hurt",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 0,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 0,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 1,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 1,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 2,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 2,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 4,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 4,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 5,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 5,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 6,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 6,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sleep",
+    "frame": 7,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sleep",
+    "frame": 7,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 0,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      359,
+      195
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 0,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 1,
+    "yellowEyePixels": 17,
+    "earNotch": [
+      364,
+      202
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 1,
+    "yellowEyePixels": 17,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 2,
+    "yellowEyePixels": 17,
+    "earNotch": [
+      363,
+      214
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 2,
+    "yellowEyePixels": 17,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 3,
+    "yellowEyePixels": 18,
+    "earNotch": [
+      364,
+      217
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 3,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 4,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      363,
+      215
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 4,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 5,
+    "yellowEyePixels": 22,
+    "earNotch": [
+      362,
+      200
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 5,
+    "yellowEyePixels": 22,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 6,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      362,
+      194
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 6,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "guard",
+    "frame": 7,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      363,
+      193
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "guard",
+    "frame": 7,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 0,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      353,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 0,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 1,
+    "yellowEyePixels": 19,
+    "earNotch": [
+      344,
+      195
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 1,
+    "yellowEyePixels": 19,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 2,
+    "yellowEyePixels": 22,
+    "earNotch": [
+      335,
+      185
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 2,
+    "yellowEyePixels": 22,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 3,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      324,
+      181
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 3,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 4,
+    "yellowEyePixels": 17,
+    "earNotch": [
+      327,
+      173
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 4,
+    "yellowEyePixels": 17,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 5,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      334,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 5,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 6,
+    "yellowEyePixels": 18,
+    "earNotch": [
+      336,
+      170
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 6,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "attack",
+    "frame": 7,
+    "yellowEyePixels": 21,
+    "earNotch": [
+      335,
+      169
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "attack",
+    "frame": 7,
+    "yellowEyePixels": 21,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 0,
+    "yellowEyePixels": 16,
+    "earNotch": [
+      333,
+      135
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 0,
+    "yellowEyePixels": 16,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 1,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      330,
+      133
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 1,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 2,
+    "yellowEyePixels": 11,
+    "earNotch": [
+      324,
+      137
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 2,
+    "yellowEyePixels": 11,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 3,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 4,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 4,
+    "yellowEyePixels": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 5,
+    "yellowEyePixels": 7,
+    "earNotch": [
+      320,
+      132
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 5,
+    "yellowEyePixels": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 6,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      332,
+      131
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 6,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "sit",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      334,
+      134
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "sit",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 0,
+    "yellowEyePixels": 13,
+    "earNotch": [
+      340,
+      164
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 0,
+    "yellowEyePixels": 13,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 1,
+    "yellowEyePixels": 9,
+    "earNotch": [
+      341,
+      160
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 1,
+    "yellowEyePixels": 9,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 2,
+    "yellowEyePixels": 12,
+    "earNotch": [
+      335,
+      161
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 2,
+    "yellowEyePixels": 12,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 3,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      333,
+      156
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 3,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 4,
+    "yellowEyePixels": 10,
+    "earNotch": [
+      333,
+      153
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 4,
+    "yellowEyePixels": 10,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 5,
+    "yellowEyePixels": 13,
+    "earNotch": [
+      343,
+      160
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 5,
+    "yellowEyePixels": 13,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 6,
+    "yellowEyePixels": 15,
+    "earNotch": [
+      341,
+      162
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 6,
+    "yellowEyePixels": 15,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "alert",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": [
+      341,
+      162
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "alert",
+    "frame": 7,
+    "yellowEyePixels": 14,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 0,
+    "yellowEyePixels": 20,
+    "earNotch": [
+      344,
+      169
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 0,
+    "yellowEyePixels": 20,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 1,
+    "yellowEyePixels": 13,
+    "earNotch": [
+      343,
+      170
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 1,
+    "yellowEyePixels": 13,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 2,
+    "yellowEyePixels": 20,
+    "earNotch": [
+      352,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 2,
+    "yellowEyePixels": 20,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 3,
+    "yellowEyePixels": 18,
+    "earNotch": [
+      350,
+      175
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 3,
+    "yellowEyePixels": 18,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 4,
+    "yellowEyePixels": 17,
+    "earNotch": [
+      347,
+      172
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 4,
+    "yellowEyePixels": 17,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 5,
+    "yellowEyePixels": 19,
+    "earNotch": [
+      346,
+      166
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 5,
+    "yellowEyePixels": 19,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 6,
+    "yellowEyePixels": 23,
+    "earNotch": [
+      344,
+      166
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 6,
+    "yellowEyePixels": 23,
+    "earNotch": null
+  },
+  {
+    "id": "cat_ginger",
+    "action": "voice",
+    "frame": 7,
+    "yellowEyePixels": 20,
+    "earNotch": [
+      345,
+      166
+    ]
+  },
+  {
+    "id": "cat_black",
+    "action": "voice",
+    "frame": 7,
+    "yellowEyePixels": 20,
+    "earNotch": null
+  }
+]

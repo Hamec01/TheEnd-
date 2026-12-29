@@ -1,0 +1,1886 @@
+{
+  "baseFramesUnchanged": 96,
+  "newSpecies": [
+    "cat_ginger",
+    "cat_black"
+  ],
+  "actionsPerSpecies": 12,
+  "frames": [
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        340,
+        165,
+        347,
+        173
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        338,
+        162,
+        344,
+        169
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        337,
+        162,
+        344,
+        170
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        339,
+        161,
+        346,
+        169
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        338,
+        166,
+        345,
+        174
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        338,
+        165,
+        345,
+        173
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        338,
+        165,
+        345,
+        173
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "idle",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        339,
+        164,
+        346,
+        172
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "death",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        345,
+        171,
+        352,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        348,
+        181,
+        355,
+        189
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        358,
+        171,
+        365,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        352,
+        204,
+        359,
+        211
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        350,
+        178,
+        356,
+        185
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        351,
+        160,
+        358,
+        168
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        348,
+        171,
+        355,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "run",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        350,
+        172,
+        357,
+        180
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        339,
+        164,
+        346,
+        172
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        344,
+        171,
+        350,
+        178
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        347,
+        174,
+        354,
+        182
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        333,
+        171,
+        340,
+        178
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        344,
+        166,
+        350,
+        174
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        345,
+        161,
+        351,
+        168
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        342,
+        164,
+        349,
+        172
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "walk",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        341,
+        163,
+        348,
+        171
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "eat",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        341,
+        163,
+        348,
+        171
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        337,
+        181,
+        344,
+        187
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        335,
+        166,
+        342,
+        173
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        337,
+        158,
+        344,
+        166
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        339,
+        159,
+        346,
+        167
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "hurt",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        340,
+        159,
+        347,
+        167
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sleep",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        355,
+        191,
+        362,
+        199
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        360,
+        199,
+        367,
+        206
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        359,
+        211,
+        366,
+        218
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        360,
+        213,
+        367,
+        221
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        359,
+        211,
+        366,
+        219
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        358,
+        197,
+        365,
+        204
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        358,
+        190,
+        365,
+        198
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "guard",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        359,
+        189,
+        366,
+        197
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        349,
+        171,
+        356,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        340,
+        192,
+        347,
+        199
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        331,
+        182,
+        338,
+        189
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        320,
+        178,
+        327,
+        185
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        323,
+        170,
+        330,
+        177
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        330,
+        172,
+        337,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        332,
+        166,
+        339,
+        174
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "attack",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        331,
+        165,
+        338,
+        173
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        329,
+        131,
+        336,
+        139
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        327,
+        130,
+        333,
+        137
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        320,
+        134,
+        327,
+        141
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        316,
+        128,
+        323,
+        136
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        328,
+        128,
+        335,
+        135
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "sit",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        330,
+        130,
+        337,
+        138
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        336,
+        161,
+        343,
+        168
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        337,
+        157,
+        344,
+        164
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        331,
+        158,
+        338,
+        165
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        329,
+        152,
+        336,
+        160
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        329,
+        150,
+        336,
+        157
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        339,
+        157,
+        346,
+        164
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        337,
+        159,
+        344,
+        166
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "alert",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        337,
+        159,
+        344,
+        166
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 0,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        340,
+        165,
+        347,
+        173
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 1,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        339,
+        166,
+        346,
+        174
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 2,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        348,
+        171,
+        355,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 3,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        346,
+        172,
+        353,
+        179
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 4,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        343,
+        169,
+        350,
+        176
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 5,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        342,
+        162,
+        349,
+        170
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 6,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        340,
+        162,
+        347,
+        170
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_ginger",
+      "action": "voice",
+      "frame": 7,
+      "baseAlphaRetained": false,
+      "onlyEarNotch": [
+        341,
+        162,
+        348,
+        170
+      ],
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "idle",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "death",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "run",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "walk",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "eat",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "hurt",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sleep",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "guard",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "attack",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "sit",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "alert",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 0,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 1,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 2,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 3,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 4,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 5,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 6,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    },
+    {
+      "id": "cat_black",
+      "action": "voice",
+      "frame": 7,
+      "baseAlphaRetained": true,
+      "onlyEarNotch": null,
+      "mirror": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "variants": [
+    "cat_ginger",
+    "cat_black"
+  ],
+  "actions": [
+    "cat_ginger_idle",
+    "cat_ginger_death",
+    "cat_ginger_run",
+    "cat_ginger_walk",
+    "cat_ginger_eat",
+    "cat_ginger_hurt",
+    "cat_ginger_sleep",
+    "cat_ginger_guard",
+    "cat_ginger_attack",
+    "cat_ginger_sit",
+    "cat_ginger_alert",
+    "cat_ginger_voice",
+    "cat_black_idle",
+    "cat_black_death",
+    "cat_black_run",
+    "cat_black_walk",
+    "cat_black_eat",
+    "cat_black_hurt",
+    "cat_black_sleep",
+    "cat_black_guard",
+    "cat_black_attack",
+    "cat_black_sit",
+    "cat_black_alert",
+    "cat_black_voice"
+  ],
+  "method": "native Composer palette transfer of existing cat_tabby frames",
+  "reviewed": true
+}

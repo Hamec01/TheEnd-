@@ -1,0 +1,21 @@
+{
+  "id": "dog_hound",
+  "action": "run",
+  "fps": 12,
+  "loop": true,
+  "holdLast": false,
+  "name": "Гончая",
+  "pixelsPerMetre": 256,
+  "heightMetres": 0.95,
+  "lengthMetres": 1.5,
+  "kind": "dog",
+  "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+  "references": [
+    "D:/TheEnd/engine/tools/farm-authoring/continuation-20261229/dog_hound-idle.png",
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-run.png"
+  ],
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. FIRST reference is EXACT identity/anatomy/markings of new dog_hound: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. SECOND reference is EXISTING MOTION ONLY; reuse its eight phases, do NOT copy its mongrel appearance. Reuse the SECOND reference's RUN phases: alternating gathered and fully extended strides with airborne phases. Same body/head length, no zoom, naturally longtail trails. Loop. Eight sequentialcels in exactly4columns×2rows of equalsquarecells, reading left-rightthen nextrow. RIGHT-facing sideprofile, neverrear. Sameindividualfurmarkings/headbodylength/physicalscale acrossall8frames andsameasFIRST reference. No percelzoom or squash tofit; wide10%EMPTYtransparentcellmargins andentireears/tail/pawsinsidecentral70%. Detailed mature handpaintedfur,thin irregularcontour,warmupperleftlight, believablelargeheadedchibiproportions. No toy,baby,cutesmile,collar,props,ground,shadow,background/checkerboard,grass,scenery,text,grid,frameorwatermark. FulltrueRGBAzeroalphaoutsideopaqueanimal. OnefullresolutionPNGsheet.",
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-d2b2ea8d-fe8a-4ffc-b9d3-5a62d4d3d8f9.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

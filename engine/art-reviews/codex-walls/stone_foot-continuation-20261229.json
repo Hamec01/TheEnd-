@@ -1,0 +1,11 @@
+{
+  "id": "stone_foot",
+  "prompt": "OBJECT, very wide image. A low long strip for the foot of a stone wall where it meets the ground: fallen stones, grass tufts, moss, small weeds, uneven upper edge, nothing behind it. Ten times as wide as high. The left and right ends must continue each other when repeated sideways.\n\nSTYLE: hand-painted game art for a mature 2D fantasy RPG. Match the attached building sprites in material, level of detail, light and colour: rich painted texture, warm light from the UPPER LEFT, crisp but thin dark contours, believable weight and age. NOT cartoonish, NOT toy-like, NOT flat vector, NOT glossy mobile-game style, no thick black outlines, no plain smooth surfaces. Do NOT copy the angle of the attached buildings: they are turned sideways, your image must not be.\nCAMERA: fixed orthographic view, strictly FRONTAL and slightly from above. The front face is flat to the viewer, all vertical lines exactly vertical, all horizontal lines exactly horizontal. The top surface is visible as a strip above the front. NEVER show a left or right side face, no three-quarter angle, no perspective, no vanishing point. The attached scheme with plain grey or brown walls explains ONLY the camera: ignore its look and colours.\nNO text, letters, frames, watermarks, people or animals. One image, highest resolution available.\nBACKGROUND: one perfectly flat pure magenta #FF00FF, clear margin on all sides, no ground, no cast shadow, no gradient, no magenta tint on the object.\n\nOne verywide10:1 strip, silhouette height no more than one tenth width. Loose mossy rubble/grass rather than full stonewall. NO wall behind. Bothendscontinue each other. Backgroundpuremagenta.",
+  "references": [
+    "D:/TheEnd/engine/assets/fantasy-village-v1/stone_home.png",
+    "D:/TheEnd/engine/art-reviews/codex-walls/wall_face.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-35b0dbd4-0aef-4b35-88c8-8290590ec4de.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

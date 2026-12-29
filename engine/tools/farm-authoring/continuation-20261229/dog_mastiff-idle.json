@@ -1,0 +1,19 @@
+{
+  "id": "dog_mastiff",
+  "name": "Сторожевой пёс",
+  "pixelsPerMetre": 256,
+  "heightMetres": 1.1,
+  "lengthMetres": 1.7,
+  "kind": "dog",
+  "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "prompt": "Use case: stylized-concept. THE END mature handpainted CHIBI farm animal sprites. Reference is STYLE/CAMERA ONLY, not breed. Newanimal: A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles. Eight sequentialIDLEcels exactly4columns×2rows equalsquarecells. Sameindividual/markings/physicalsize/headbodylength across8frames; calm alertstanding, tinybreathing/head/ear/tailshifts; fourpawsplantedcommonbaseline, seamlesslyloop. RIGHT-facing sideprofile, neverrear. Wholeanimalinsidecentral70%ofeachcell and10%EMPTYtransparentmargin, allpawstips/tail/earsinside. Richfinepaintedfur, crispthincontours, warmupperleftlight, believablelargeheadedchibianimal, notbaby/plush/toy. TRUE RGBAexactZEROalphaoutsideFULLYopaqueanimalinteriorsalpha255. No whiteveil, background/checkerboard, scenery, ground, shadow,grass, props, text, frameorwatermark. FullresolutionPNG8-celsheet.",
+  "references": [
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-8e69ac7e-6215-4113-99b0-8bb5b8a472d2.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

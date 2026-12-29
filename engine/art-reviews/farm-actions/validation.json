@@ -400,5 +400,347 @@
     "hashesAndMirror": true,
     "margin": true,
     "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "cat_ginger_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_alert",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_ginger_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "cat_black_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_alert",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cat_black_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "hen_white_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "hen_white_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "dog_shepherd_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_alert",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_shepherd_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "dog_hound_sit",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_alert",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "dog_hound_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
   }
 ]

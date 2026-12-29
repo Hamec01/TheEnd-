@@ -1,0 +1,46 @@
+{
+  "textures": [
+    {
+      "image": "wall_face_proverka_povtora.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 64,
+        "h": 64
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "wall_face_proverka_povtora_idle_000",
+          "trimmed": false,
+          "rotated": false,
+          "sourceSize": {
+            "w": 64,
+            "h": 64
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.85
+          }
+        }
+      ],
+      "animations": {}
+    }
+  ],
+  "meta": {
+    "app": "Asset Composer / Phaser",
+    "version": "1.0",
+    "clipsMeta": {}
+  }
+}

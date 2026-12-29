@@ -1,0 +1,92 @@
+[
+  {
+    "id": "castle_stairs_side",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/castle_stairs_side-guided-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/castle_stairs_side.png",
+    "sha256": "c6951d690e9878ec2ad6f2a91bde0b157ae59b6aa019b23181b8c91f530dfff1",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "id": "castle_stairs_front",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/castle_stairs_front-guided-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/castle_stairs_front.png",
+    "sha256": "e9e336c557b26a0a65949ce71fbb8e83b97bc438c53e9a7b3c1c829419af5950",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  {
+    "id": "tower_ladder",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/tower_ladder.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/tower_ladder.png",
+    "sha256": "ff4a167731588b27eecba33ccb65799aa0cf323d799561f5363c10381b97b340",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "palisade_gate_leaf",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/palisade_gate_leaf-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/palisade_gate_leaf.png",
+    "sha256": "9e8646c95365f22ce6f4e20a6a58301260a0984904bb1ed884075fbba3a9d95e",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  {
+    "id": "palisade_watchtower",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/palisade_watchtower-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/palisade_watchtower.png",
+    "sha256": "c7b9beb261c39594d120188140e4fc00bddb6f3abb82761b9994e2bdf949937b",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  {
+    "id": "wall_tower",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_tower-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/wall_tower.png",
+    "sha256": "e77a9776f10f9364e4d6b97b34d0eb4cb09e14502acfdb9acdbfd03a2a1db7f7",
+    "size": [
+      1077,
+      1460
+    ]
+  },
+  {
+    "id": "wall_gate_frame",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_frame-guided-v2-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/wall_gate_frame.png",
+    "sha256": "4e1ffe5e3ce609d059c91050647765ed57c37c5beb5be00961b4c218ea1ec261",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "id": "wall_gate_leaf",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_gate_leaf-guided-v2-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/wall_gate_leaf.png",
+    "sha256": "6ef958cbb76af0e96aa513dc25cdb35680677df3a1030322d0eefc7216157c98",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  {
+    "id": "stone_marks",
+    "source": "D:/TheEnd/engine/art-reviews/codex-walls/drafts/stone_marks-20261229.png",
+    "file": "D:/TheEnd/engine/art-reviews/codex-walls/stone_marks.png",
+    "sha256": "3c96e2ccfb6bb178591ccaf1662e24194ebced7ba0c7f365847f6a3ee5db218b",
+    "size": [
+      1254,
+      1254
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "id": "dog_hound",
+  "name": "Гончая",
+  "pixelsPerMetre": 256,
+  "heightMetres": 0.95,
+  "lengthMetres": 1.5,
+  "kind": "dog",
+  "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+  "action": "idle",
+  "fps": 6,
+  "loop": true,
+  "prompt": "Use case: stylized-concept. THE END mature painted CHIBI farm animal sprites. Reference is STYLE/CAMERA ONLY: same fine textured painted fur, crisp thincontour, warmupperleftlight, believable largeheaded animals. Newanimal: A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail. Eight sequential IDLE poses, exactly4columns by2rows of equalsquarecells. Sameindividual/markings/physicalsize/headbodylength acrossall8cels. Calmstanding, subtlebreathing andtinyhead/ear/tailshifts,4feetplanted oncommonbaseline. First/lastjoinseamlessly. RIGHT-facing sideprofile, neverrear. Keepwholeanimalinsidemiddle70%ofeachcell and10%EMPTYtransparentmargin. Entiretail/ears/pawstipsinsidecell. TrueRGBA ZEROALPHA outsideopaqueanimal. No baby/plush/toystyle, nosmile, collar,props,ground,shadow,grass,scenery, background/checkerboard, frame, text or watermark. FullresolutionPNG8-celsheet.",
+  "references": [
+    "D:/TheEnd/engine/assets/chibi-farm-v1/sources/dog_mutt-idle.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-d8e010a2-e3fa-49e0-bda2-7898f6f2eaf6.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

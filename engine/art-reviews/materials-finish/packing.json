@@ -1,0 +1,574 @@
+[
+  {
+    "id": "potion_antidote",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-0e9e2772-51ec-46af-9ec8-c7d58b86dd73.png",
+    "crop": [
+      404,
+      122,
+      987,
+      1004
+    ],
+    "scale": 0.1360544217687075,
+    "frameSize": [
+      87,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "2045b19858efeedbce6718e32188e7b854c9509e0040c2796a9c0b720e6e22f3",
+    "alphaBounds": [
+      4,
+      4,
+      83,
+      124
+    ]
+  },
+  {
+    "id": "potion_berserk",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a2c01106-5f12-4e9e-a193-9aa6725803ad.png",
+    "crop": [
+      354,
+      128,
+      948,
+      1066
+    ],
+    "scale": 0.1279317697228145,
+    "frameSize": [
+      84,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "7d228d9a5f2756cdd8367bdbf2e8ab61a0e880596e1a090062489f21190d0f96",
+    "alphaBounds": [
+      4,
+      4,
+      80,
+      124
+    ]
+  },
+  {
+    "id": "potion_cold_ward",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-f974bbc5-63ff-4fdb-826b-5fd980b997dc.png",
+    "crop": [
+      310,
+      62,
+      996,
+      1095
+    ],
+    "scale": 0.11616650532429816,
+    "frameSize": [
+      88,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "814ca4342f83bb2fdb25921e265912ab1a072be62a1fbeeb3eb336f78ed1c7a1",
+    "alphaBounds": [
+      4,
+      4,
+      84,
+      124
+    ]
+  },
+  {
+    "id": "potion_courage",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-a080b66a-aaad-4e66-b76c-d39a52fd3a39.png",
+    "crop": [
+      402,
+      133,
+      999,
+      992
+    ],
+    "scale": 0.13969732246798602,
+    "frameSize": [
+      91,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "95b77efabab34e82a37087573a29e471aa887480b217c103ab15bc1bdd0fa948",
+    "alphaBounds": [
+      4,
+      4,
+      87,
+      124
+    ]
+  },
+  {
+    "id": "potion_heal",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-603e8456-8aad-4234-ac7a-e846ac372a57.png",
+    "crop": [
+      318,
+      78,
+      976,
+      1114
+    ],
+    "scale": 0.11583011583011583,
+    "frameSize": [
+      84,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "98cf3ed57fa5ab81ccf75cb61810604cc3eca411fc7e156ae059b356c0c4c034",
+    "alphaBounds": [
+      4,
+      4,
+      80,
+      124
+    ]
+  },
+  {
+    "id": "potion_heal_great",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-bc8f6ec7-c536-4dfa-8177-f4309cb9de70.png",
+    "crop": [
+      350,
+      95,
+      1037,
+      1033
+    ],
+    "scale": 0.1279317697228145,
+    "frameSize": [
+      96,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "8a9986d201a677d4765f4faa44010b127bea0090eab53234b0fa4b98fa57745e",
+    "alphaBounds": [
+      4,
+      4,
+      92,
+      124
+    ]
+  },
+  {
+    "id": "potion_heal_small",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c2a7910d-d767-4b57-a42c-fd6f966a35e2.png",
+    "crop": [
+      432,
+      178,
+      967,
+      913
+    ],
+    "scale": 0.16326530612244897,
+    "frameSize": [
+      95,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "8d2d74964209779f1f6e866549bbe8fafee33d702e61c875accb7db7b87855ef",
+    "alphaBounds": [
+      4,
+      4,
+      91,
+      124
+    ]
+  },
+  {
+    "id": "potion_heat_ward",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-d268c613-d88c-41a4-af21-77ad10228fe7.png",
+    "crop": [
+      340,
+      128,
+      959,
+      1011
+    ],
+    "scale": 0.13590033975084936,
+    "frameSize": [
+      92,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "61c7527ed57614e41f5e890502b8d2d2950c7073f2c831d13a91b65b96197da6",
+    "alphaBounds": [
+      4,
+      4,
+      88,
+      124
+    ]
+  },
+  {
+    "id": "potion_hush_poison",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-8fa1e5aa-a675-4797-ae6d-2444b9f169db.png",
+    "crop": [
+      374,
+      102,
+      1005,
+      1010
+    ],
+    "scale": 0.13215859030837004,
+    "frameSize": [
+      91,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "0f9a9e3da31d73dae8ed310436f2cecd6f8fae852aea801ca982884a19530c66",
+    "alphaBounds": [
+      4,
+      4,
+      87,
+      124
+    ]
+  },
+  {
+    "id": "potion_mana",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-57b49d67-f65b-40f2-8be4-d66ebde4c9a3.png",
+    "crop": [
+      317,
+      162,
+      928,
+      1077
+    ],
+    "scale": 0.13114754098360656,
+    "frameSize": [
+      88,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "21d783c483cc3d5a030e581b50724a481045ec96037239836d343e620768a6a7",
+    "alphaBounds": [
+      4,
+      4,
+      84,
+      124
+    ]
+  },
+  {
+    "id": "potion_poison",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-1331336e-1c13-4536-9b3b-486a0bca6756.png",
+    "crop": [
+      266,
+      152,
+      1125,
+      938
+    ],
+    "scale": 0.13969732246798602,
+    "frameSize": [
+      128,
+      118
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "7388fd5573047c615c812388e3e288c8a2bc611790d517e7a11f34faa35d0ff4",
+    "alphaBounds": [
+      4,
+      4,
+      124,
+      114
+    ]
+  },
+  {
+    "id": "potion_sight",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-68a26fec-16db-48af-8e86-a1874acfa06c.png",
+    "crop": [
+      367,
+      89,
+      1016,
+      1013
+    ],
+    "scale": 0.12987012987012986,
+    "frameSize": [
+      92,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "6aee6cc414856012af01926fa47745d1185c2c4cfeb1e2c6dbde0aee7c29f574",
+    "alphaBounds": [
+      4,
+      4,
+      88,
+      124
+    ]
+  },
+  {
+    "id": "potion_sleep",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-799abf64-4f51-4e05-b0eb-fbe4e5ab6563.png",
+    "crop": [
+      327,
+      90,
+      971,
+      1106
+    ],
+    "scale": 0.11811023622047244,
+    "frameSize": [
+      84,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "4acfb43bc17c301a45e7155d5184f492d11abe96ea0b9bc03ad426f2ebb462c9",
+    "alphaBounds": [
+      4,
+      4,
+      80,
+      124
+    ]
+  },
+  {
+    "id": "potion_stamina",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c769e9c3-68f8-4d62-967b-a346dc39ad64.png",
+    "crop": [
+      355,
+      114,
+      947,
+      1027
+    ],
+    "scale": 0.13143483023001096,
+    "frameSize": [
+      86,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "4f984fc40d82f60bbb031ffbc453d4dbfca42eb37451d53952eb6a25ce33ddaa",
+    "alphaBounds": [
+      4,
+      4,
+      82,
+      124
+    ]
+  },
+  {
+    "id": "potion_vamp_oil",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-fcbf527c-0447-4aa2-a988-f4b26b5b504e.png",
+    "crop": [
+      398,
+      81,
+      992,
+      1035
+    ],
+    "scale": 0.12578616352201258,
+    "frameSize": [
+      83,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "07feb599598bd011381e521ccfc1ac274e5c59d6414f76bf3614d7f5b7d13cc5",
+    "alphaBounds": [
+      4,
+      4,
+      79,
+      124
+    ]
+  },
+  {
+    "id": "potion_wolf_oil",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-6a3dff91-bc8c-4f2a-82c0-29997721a2c7.png",
+    "crop": [
+      323,
+      96,
+      979,
+      1086
+    ],
+    "scale": 0.12121212121212122,
+    "frameSize": [
+      88,
+      128
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-potions.png",
+    "sha256": "92aeb7d7160e6bc296b9eb6c72ea6d922546cb29d71c98466538c48ff56816e0",
+    "alphaBounds": [
+      4,
+      4,
+      84,
+      124
+    ]
+  },
+  {
+    "id": "vein_astarion",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-5a5a87f2-98d4-407b-89a7-00a09d3e3ccb.png",
+    "crop": [
+      30,
+      33,
+      1273,
+      1150
+    ],
+    "scale": 0.1995172968624296,
+    "frameSize": [
+      256,
+      231
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-ore-outcrops.png",
+    "sha256": "036699ff7dc301ae9334bc6cb622fd22c5bd73229a3e8ae05637d5c34a846bf0",
+    "alphaBounds": [
+      4,
+      4,
+      252,
+      227
+    ]
+  },
+  {
+    "id": "vein_felendar",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-589f21b8-b7d4-4c23-a57f-2b6da097e38b.png",
+    "crop": [
+      24,
+      15,
+      1278,
+      1190
+    ],
+    "scale": 0.19776714513556617,
+    "frameSize": [
+      256,
+      240
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-ore-outcrops.png",
+    "sha256": "4426ddca7ef2d0a1bfbae54103e30fe3b0e17ec0a7d11b13a72993c2e2c8290a",
+    "alphaBounds": [
+      4,
+      4,
+      252,
+      236
+    ]
+  },
+  {
+    "id": "vein_luminium",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-15a4074b-9cbd-4f87-a36a-056db41c1396.png",
+    "crop": [
+      37,
+      55,
+      1241,
+      1188
+    ],
+    "scale": 0.2059800664451827,
+    "frameSize": [
+      256,
+      241
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-ore-outcrops.png",
+    "sha256": "e8215f3257cc9e3e6bd3522c0f30f4ede2130cbc52f8a7212aa39213c2d73c1b",
+    "alphaBounds": [
+      4,
+      4,
+      252,
+      237
+    ]
+  },
+  {
+    "id": "vein_meteoric",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-c0be2eb9-1a2e-45fe-b592-6a08eeec0569.png",
+    "crop": [
+      103,
+      139,
+      1197,
+      1057
+    ],
+    "scale": 0.226691042047532,
+    "frameSize": [
+      256,
+      216
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-ore-outcrops.png",
+    "sha256": "d44e3fb493e4a7ea768baa2c6d0afeb07aa773b77dae821ddddb320af074d969",
+    "alphaBounds": [
+      4,
+      4,
+      252,
+      212
+    ]
+  },
+  {
+    "id": "vein_platinum",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-5e0affe7-c7af-49c9-aadb-e1ca7767877a.png",
+    "crop": [
+      55,
+      58,
+      1197,
+      1178
+    ],
+    "scale": 0.2171628721541156,
+    "frameSize": [
+      256,
+      251
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-ore-outcrops.png",
+    "sha256": "83d7fb2a16db173a9ee2eab2b1a9ead067195b8d21471947b913ae4b7c20c579",
+    "alphaBounds": [
+      4,
+      4,
+      252,
+      247
+    ]
+  },
+  {
+    "id": "vein_storm_copper",
+    "source": "C:/Users/ham/.codex/generated_images/01a2a2a9-acb0-7fc3-8d38-6478aa257441/exec-59058996-9687-4c68-8386-7102a378c0ab.png",
+    "crop": [
+      33,
+      25,
+      1273,
+      1175
+    ],
+    "scale": 0.2,
+    "frameSize": [
+      256,
+      238
+    ],
+    "mode": "built-in image_gen",
+    "reviewed": true,
+    "reviewMethod": "Asset Composer native preview and export",
+    "nativeReview": "native-ore-outcrops.png",
+    "sha256": "7bab3421a03b06b34c726983c1cd0ae2a187b0523bc57589286127de9b121883",
+    "alphaBounds": [
+      4,
+      4,
+      252,
+      234
+    ]
+  }
+]

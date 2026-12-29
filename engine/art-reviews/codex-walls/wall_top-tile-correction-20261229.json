@@ -1,0 +1,10 @@
+{
+  "id": "wall_top",
+  "prompt": "Use case: precise-object-edit. Fix ONLY FOUR-SIDED seamless tiling of this provided hand-painted top-down fieldstone cap texture. LEFT/RIGHT edges must be matching halves of the SAME cutstones at exact sameheights andcolour; TOP/BOTTOM likewise matching cutsame stones at exact same horizontalcoordinates/colour. Every mortarline endsat matchinglocation on oppositeedge. No visible borders or periodic darkline. Keep mature detailedpainted broadflatgreybeigestones,smallmoss,palemortar,evensamebrightness on all edges. One layer viewed exactlystraightfromabove. Whole squarefilledtextureedge-to-edge,no frame,margin,magenta,text orwatermark.",
+  "references": [
+    "D:/TheEnd/engine/art-reviews/codex-walls/drafts/wall_top-20261229.png"
+  ],
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-50f35f23-1b11-4d78-bb37-4e444eb7dc24.png",
+  "mode": "built-in image_gen",
+  "status": "draft-awaiting-native-review"
+}

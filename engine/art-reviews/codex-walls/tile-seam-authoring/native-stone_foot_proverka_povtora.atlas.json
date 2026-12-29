@@ -1,0 +1,54 @@
+{
+  "frames": {
+    "stone_foot_proverka_povtora_idle_000": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.85
+      }
+    }
+  },
+  "animations": {},
+  "clipsMeta": {},
+  "meta": {
+    "app": "Asset Composer",
+    "version": "1.0",
+    "image": "stone_foot_proverka_povtora.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 64,
+      "h": 64
+    },
+    "scale": "1",
+    "entity": {
+      "id": "stone_foot_repeat",
+      "name": "stone_foot · проверка повтора"
+    },
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    }
+  }
+}
