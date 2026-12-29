@@ -39,6 +39,11 @@ public sealed partial class NativeViewport
             DrawFieldPicture((actor.Load ?? 0) > 0 || (actor.WorkShare ?? 0) > .35 ? actor.LoadItem == Goods.Apple ? "basket_apples" : Goods.Bulk(actor.LoadItem ?? "") ?? "basket_empty" : "basket_empty", on(-34, 6), .85f, tint: tint);
             DrawHand(hands, Relaxed, on(pose.OtherX, pose.OtherY), tint, second: true); if (high && share is > .45 and < .9) DrawFieldPicture("apple", hand + new XPoint(0, .06f), .9f, tint: tint); DrawHand(hands, share is > .4 and < .9 ? Grip : Relaxed, hand, tint); return;
         }
+        if (actor.Work == GameWorld.Drinks)
+        {
+            // Held from below: the hands are as big as the mug and would hide it.
+            DrawHand(hands, Grip, on(pose.OtherX, pose.OtherY), tint, second: true); DrawHand(hands, Grip, hand + new XPoint(.07f * side, .13f), tint); DrawMug(hand - new XPoint(0, .06f), (float)pose.Turn * side, share is > .16 and < .8, tint); return;
+        }
         if (actor.Work == GameWorld.Kneads) { DrawHand(hands, Relaxed, on(pose.OtherX, pose.OtherY), tint, second: true); DrawHand(hands, Relaxed, hand, tint); return; }
         // The peel: its picture lies aslant, the handle up to the right. It is turned to point into the oven; what is baked rides on the blade.
         if (FieldPicture("peel") is not { } peel) return; var handle = new XPoint(peel.Width * .97f, peel.Height * .05f); var blade = new XPoint(peel.Width * .3f, peel.Height * .64f); var along = blade - handle; var length = along.Length() / FieldPixels; along.Normalize();
@@ -47,6 +52,18 @@ public sealed partial class NativeViewport
         // In with raw dough, out with what has come of it.
         var inside = share is > .42 and < .58; var raw = (actor.WorkShare ?? 0) < .5; if (!inside && (raw ? share < .5 : share > .5) && Goods.PictureOf(actor.LoadItem ?? "") is { } made) DrawFieldPicture(made, hand + way * length * .68f + new XPoint(0, .06f), .75f, tint: raw ? new XColor(255, 244, 214, 255) : tint);
         DrawHand(hands, Grip, hand + way * .3f, tint, second: true); DrawHand(hands, Grip, hand, tint);
+    }
+
+    /// <summary>A wooden mug: the artist's picture when there is one, till then staves and hoops drawn here.</summary>
+    private void DrawMug(XPoint at, float turn, bool full, XColor tint)
+    {
+        if (FieldPicture("wooden_mug") is { } picture) { batch!.Draw(picture, at, null, tint, turn, new XPoint(picture.Width / 2f, picture.Height / 2f), 1 / FieldPixels, SpriteEffects.None, 0); return; }
+        var (sin, cos) = MathF.SinCos(turn); XPoint Of(float x, float y) => at + new XPoint(x * cos - y * sin, x * sin + y * cos); XColor Lit(int r, int g, int b) => new(r * tint.R / 255, g * tint.G / 255, b * tint.B / 255, tint.A);
+        void Bar(float x, float y, float w, float h, XColor colour) => batch!.Draw(whitePixel!, Of(x, y), null, colour, turn, new XPoint(whitePixel!.Width / 2f, whitePixel.Height / 2f), new XPoint(w / whitePixel.Width, h / whitePixel.Height), SpriteEffects.None, 0);
+        void Round(float x, float y, float w, float h, XColor colour) => batch!.Draw(circle!, Of(x, y), null, colour, turn, new XPoint(CircleSize / 2f), new XPoint(w, h) / CircleSize, SpriteEffects.None, 0);
+        var dark = Lit(44, 28, 18); Bar(0, 0, .27f, .3f, dark); Round(0, .15f, .27f, .08f, dark); Round(0, -.15f, .29f, .13f, dark);
+        Bar(0, 0, .23f, .3f, Lit(166, 108, 60)); Bar(-.07f, 0, .05f, .3f, Lit(196, 138, 82)); Bar(0, -.05f, .24f, .035f, Lit(92, 84, 80)); Bar(0, .1f, .24f, .035f, Lit(92, 84, 80));
+        Round(0, -.15f, .25f, .1f, full ? Lit(120, 188, 226) : Lit(74, 46, 28));
     }
 
     // ---------- Apples ----------

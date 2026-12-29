@@ -1,3 +1,5 @@
+using TheEnd.Contracts.Foundation;
+
 namespace TheEnd.Runtime.Gameplay;
 
 /// <summary>
@@ -8,8 +10,12 @@ namespace TheEnd.Runtime.Gameplay;
 public sealed partial class GameWorld
 {
     /// <summary>After its blow a fighter steps back this often, percent; otherwise it strikes on. How often it steps out of a blow it sees coming.</summary>
-    public const int StepBackPercent = 65, StepOutPercent = 25;
+    public const int StepBackPercent = 85, StepOutPercent = 35;
     public const double StepBackSeconds = .45, StepOutSeconds = .35;
+    /// <summary>The first moments of a step back are a spring, this many times quicker than a walk.</summary>
+    public const double Spring = 2.3, AfterSpring = .17;
+    /// <summary>How much longer an armed enemy raises its weapon than the hero does: it must be seen coming. How often a second blow follows the first at once, percent, and which share of the recovery it waits.</summary>
+    public const double SlowRaise = 1.7, FollowAfter = .35; public const int FollowPercent = 45, OtherBlowPercent = 35;
     /// <summary>How far outside its own reach a waiting fighter keeps; from how much farther still it goes for one who is open. Metres.</summary>
     public const double WaitGap = 1, PunishGap = 1.8;
     /// <summary>A guard held this long is seen as such; how long a fighter tries to walk round it before it strikes at it; how often that blow is heavy, percent.</summary>
@@ -57,7 +63,7 @@ public sealed partial class GameWorld
         if (actor.BackOff > 0)
         {
             actor.BackOff -= dt; var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z);
-            var went = KeepIn(actor.X, actor.Z, actor.X + ax * 2, actor.Z + az * 2) is var (bx, bz) && MoveToward(actor, bx, bz, dt); Face(actor, target.X, target.Z);
+            var went = KeepIn(actor.X, actor.Z, actor.X + ax * 2, actor.Z + az * 2) is var (bx, bz) && MoveToward(actor, bx, bz, dt * (actor.BackOff > AfterSpring ? Spring : .8)); Face(actor, target.X, target.Z);
             if (went) return true;
             actor.BackOff = 0; // Its back is against something.
         }
@@ -76,6 +82,22 @@ public sealed partial class GameWorld
             actor.Flank += dt; actor.EngagedFor = 0; Circle(actor, target, reach * .95, companion, dt); return true;
         }
         return false;
+    }
+    /// <summary>A blow of an armed enemy is raised slowly up to its ordinary windup; the gathering of a heavy one runs as the hero's does.</summary>
+    private double Raising(Actor actor, AttackDefinition attack) => actor.Id != PlayerId && actor.Action == "windup" && actor.CastSkillId is null && actor.ActionTime < attack.WindupMs / 1000 && Fences(actor) ? 1 / SlowRaise : 1;
+    /// <summary>Whether another blow follows this one without a step back.</summary>
+    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && Fences(actor) && Roll(actor.ActionId, actor, 7) < FollowPercent;
+    /// <summary>An armed enemy does not strike one way only: some of its blows are the weapon's other one.</summary>
+    private AttackDefinition ChooseBlow(Actor actor, Actor target)
+    {
+        var attacks = AttacksOf(actor); if (actor.Id == PlayerId || attacks.Count < 2 || !Fences(actor) || Roll(serial, actor, 8) >= OtherBlowPercent) return attacks[0];
+        return !IsShot(attacks[1]) && Distance(actor, target) <= attacks[1].Reach + ActorRadius * .5 ? attacks[1] : attacks[0];
+    }
+    /// <summary>It goes into its blow with a step, straight where the blow points: to stand still before it is to be hit, to step aside is not.</summary>
+    private void StepIn(Actor actor, Actor target, double dt)
+    {
+        if (actor.Action is not ("windup" or "active") || actor.CastSkillId is not null || actor.Attack is not { } blow || Distance(actor, target) < blow.Reach * .85) return;
+        double fx = actor.FacingX, fz = actor.FacingZ; MoveToward(actor, actor.X + actor.AttackFacingX, actor.Z + actor.AttackFacingZ, dt * .6, straight: true); (actor.FacingX, actor.FacingZ) = (fx, fz);
     }
     private static void StepAway(Actor actor, double seconds, double wait) { actor.BackOff = seconds; actor.Wait = wait; actor.Engaged = false; actor.Side = -actor.Side; }
 

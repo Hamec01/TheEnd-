@@ -49,6 +49,16 @@ public sealed class ItemPictures(Func<ItemDefinition, (string File, ItemPicture 
         return frame;
     }
 
+    /// <summary>The bare picture for the map, which draws by itself; null while it is being read or when there is none (then Missing).</summary>
+    public (BitmapSource? Picture, bool Slanted, bool Missing) Bare(ItemDefinition item)
+    {
+        if (find(item) is not { } found) return (null, false, true);
+        var key = found.File + "|" + string.Join(",", found.Picture.Cell ?? []);
+        if (ready.TryGetValue(key, out var known)) return (known, found.Picture.Slanted, known is null);
+        if (!waiting.ContainsKey(key)) { waiting[key] = []; Load(key, found.File, found.Picture.Cell); }
+        return (null, false, false);
+    }
+
     private readonly SemaphoreSlim one = new(1, 1);
     private (string File, BitmapSource Sheet)? open;
     private async void Load(string key, string file, int[]? cell)

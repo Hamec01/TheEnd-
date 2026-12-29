@@ -53,7 +53,7 @@ public sealed partial class GameWorld
         var taken = stack with { Quantity = fits };
         InventoryRules.Put(bag, taken, carry.StackOf(ItemOf(stack.ItemId)));
         Event("item", $"{how}: {Told(taken)}.");
-        Triggers("itemAcquire", stack.ItemId); RecheckQuests();
+        NoteHandy(stack.ItemId); Triggers("itemAcquire", stack.ItemId); RecheckQuests();
         return fits;
     }
     /// <summary>A thing given to the hero. What cannot be carried lies in a pouch at the hero's feet: a reward is never lost.</summary>
@@ -93,7 +93,7 @@ public sealed partial class GameWorld
         if (worn.TryGetValue(slot, out var old)) InventoryRules.Put(after, old, 1);
         if (other is not null) InventoryRules.Put(after, worn[other], 1);
         if (after.Count > Math.Max(carry.Places, bag.Count)) { Event("error", "Нет места в сумке для снятых вещей."); return; }
-        bag.Clear(); bag.AddRange(after); worn[slot] = thing;
+        bag.Clear(); bag.AddRange(after); worn[slot] = thing; KeepSpare(slot, id, old?.ItemId);
         if (other is not null) { Event("item", $"Снято: {items[worn[other].ItemId].Name}: {(other == EquipmentSlots.OffHand ? "оружие двуручное" : "левая рука занята")}."); worn.Remove(other); }
         Event("item", $"Надето: {item.Name}.");
     }

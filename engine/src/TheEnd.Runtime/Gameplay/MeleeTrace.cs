@@ -92,6 +92,31 @@ public static class MeleeView
     }
 
     /// <summary>
+    /// How the weapon and the body go in a blow, over what the rules know of it: drawn back while it is raised, thrown through, carried on a little past the end.
+    /// Turn: degrees the blade is turned from the game's own place, against the blow when negative; Pull: metres along the blow; Lean: of the body, towards the blow when positive;
+    /// Step: metres the body goes with it. While the blade can hurt it comes to the game's own place at once: what is seen is what hits.
+    /// </summary>
+    public readonly record struct Swing(double Turn, double Pull, double Lean, double Step);
+    public static Swing SwingOf(AttackDefinition attack, string action, double time)
+    {
+        if (attack.Type == GameWorld.Shot) return default;
+        var thrust = attack.Type == "thrust"; double windup = Math.Max(.001, attack.WindupMs / 1000), full = Math.Clamp((time - windup) / GameWorld.ChargeSeconds, 0, 1);
+        double turned = thrust ? 0 : -44 - 22 * full, pulled = thrust ? -.42 - .16 * full : -.1, leant = -.15 - .06 * full, stepped = -.1 - .04 * full;
+        if (action == "windup") { var part = Math.Clamp(time / windup, 0, 1); part = 1 - (1 - part) * (1 - part); return new(turned * part, pulled * part, leant * part, stepped * part); }
+        if (action == "active")
+        {
+            var t = Math.Clamp(time / Math.Max(.001, attack.ActiveMs / 1000), 0, 1); var back = 1 - Math.Min(1, t / .25); back *= back; var on = Math.Min(1, t / .4);
+            return new((thrust ? 0 : -44) * back, (thrust ? -.42 : -.1) * back, -.15 * back + .2 * on, -.1 * back + .17 * on);
+        }
+        if (action == "recovery")
+        {
+            var t = Math.Clamp(time / Math.Max(.001, attack.RecoveryMs / 1000), 0, 1); var rest = (1 - t) * (1 - t); var past = Math.Sin(Math.PI * Math.Min(1, t * 1.3));
+            return new(thrust ? 0 : 24 * past, thrust ? -.2 * past : 0, .2 * rest, .17 * rest);
+        }
+        return default;
+    }
+
+    /// <summary>
     /// How far through its attack clip a fighter is, 0 to 1. The phases come from the attack's data; the clip only follows them:
     /// the clip's moment of impact (<paramref name="impact"/>, a share of the clip) falls on the start of the active part.
     /// </summary>

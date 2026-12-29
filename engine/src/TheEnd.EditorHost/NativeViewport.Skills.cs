@@ -77,14 +77,15 @@ public sealed partial class NativeViewport
         var passives = SkillRules.Of(project, world).Where(SkillRules.IsPassive).ToList();
         for (var i = 0; i < passives.Count; i++)
         {
-            var skill = passives[i]; var at = new PlayerHud.Box(layout.Bar.X + i * 40 * s, layout.Bar.Y - 40 * s, 35 * s, 35 * s); var works = SkillRules.Works(skill, world); var useless = LacksFor(project, world, skill) is not null;
+            var skill = passives[i]; var at = new PlayerHud.Box(layout.Bar.X + i * 40 * s, layout.Swap.Y - 40 * s, 35 * s, 35 * s); var works = SkillRules.Works(skill, world); var useless = LacksFor(project, world, skill) is not null;
             Plate(at, new(24, 21, 19, 215), works && !useless ? new(255, 214, 110) : new(104, 82, 48), works && !useless ? 2 * s : s); DrawSkillFace(at, skill, s, useless || !works && skill.BelowHp is not null);
             if (SkillRules.CountsShots(skill) && !useless) { var count = new PlayerHud.Box(at.X + 14 * s, at.Y + 22 * s, 21 * s, 13 * s); Fill(count, new(12, 11, 11, 220)); Words($"{Math.Min(world.ShotCount ?? 0, skill.EveryShot!.Value - 1)}/{skill.EveryShot}", 10 * s, Middle(count), XColor.White); }
             if (at.Has(mouse.X, mouse.Y)) told = skill.Name + " (действует само)";
         }
         if (barDrag is { } carried && SkillRules.At(project, world, carried) is { } moved) { var ghost = new PlayerHud.Box(mouse.X - from.Width / 2, mouse.Y - from.Height / 2, from.Width, from.Height); Fill(ghost, new(12, 11, 11, 160)); DrawSkillFace(ghost, moved, s, false); }
         if (told is null && placing) told = PickedSkill is null ? "Перетащите умение из окна на слот" : "Нажмите клавишу или слот для умения";
-        if (told is not null) Words(told, 15 * s, new XPoint((float)(layout.Bar.X + layout.Bar.Width / 2), (float)(layout.Bar.Y - (passives.Count > 0 ? 54 : 14) * s)), XColor.White);
+        told ??= QuickTold(layout, project, world);
+        if (told is not null) Words(told, 15 * s, new XPoint((float)(layout.Bar.X + layout.Bar.Width / 2), (float)(layout.Swap.Y - (passives.Count > 0 ? 54 : 14) * s)), XColor.White);
     }
 
     private static SkillDefinition? BashOf(ActorState actor, ProjectDocument project) =>

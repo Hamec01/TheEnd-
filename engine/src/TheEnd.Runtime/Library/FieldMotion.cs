@@ -19,13 +19,13 @@ public static class FieldMotion
     public readonly record struct Pose(double X, double Y, double Turn, double OtherX = 0, double OtherY = 0);
 
     public static string? ToolOf(string? work) => work switch { "plough" => Hoe, "sow" => SeedBag, "reap" => Scythe, _ => null };
-    public static string? ClipOf(string? work) => work switch { "plough" => "plough", "sow" => "sow_seeds", "reap" => "scythe_harvest", "carry" => "carry", "thresh" => "plough", "grind" => "quern_grind", "gather" => "gather", "knead" => "knead_dough", "bake" => "deposit", _ => null };
+    public static string? ClipOf(string? work) => work switch { "plough" => "plough", "sow" => "sow_seeds", "reap" => "scythe_harvest", "carry" => "carry", "thresh" => "plough", "grind" => "quern_grind", "gather" => "gather", "knead" => "knead_dough", "bake" => "deposit", "drink" => "gather", _ => null };
     /// <summary>The baker's and the gatherer's work.</summary>
-    public static bool Trades(string? work) => work is "gather" or "knead" or "bake";
+    public static bool Trades(string? work) => work is "gather" or "knead" or "bake" or "drink";
     /// <summary>Stands and works at one place.</summary>
     public static bool Works(string? work) => work is not null and not "carry" && ClipOf(work) is not null;
     /// <summary>Strokes to a bed; the work ends together with the last of them.</summary>
-    public static int Strokes(string? work) => work switch { "plough" => 5, "sow" => 3, "reap" => 4, "thresh" => 6, "grind" => 5, "gather" => 4, "knead" => 6, "bake" => 2, _ => 1 };
+    public static int Strokes(string? work) => work switch { "plough" => 5, "sow" => 3, "reap" => 4, "thresh" => 6, "grind" => 5, "gather" => 4, "knead" => 6, "bake" => 2, "drink" => 2, _ => 1 };
     /// <summary>Where in the present stroke one is, 0..1, and which stroke it is.</summary>
     public static (double Share, int Stroke) StrokeAt(string? work, double done)
     {
@@ -51,6 +51,8 @@ public static class FieldMotion
         "knead" => new(70 + 13 * Math.Sin(t * Math.Tau), -84 + 7 * Math.Abs(Math.Cos(t * Math.Tau)), 0, 58 + 13 * Math.Sin(t * Math.Tau), -80 + 7 * Math.Abs(Math.Cos(t * Math.Tau))),
         // The peel goes into the oven and comes out again.
         "bake" => Between(t, (0, 16, -64, 1.25), (.45, 62, -78, 1.2), (.55, 62, -78, 1.2), (1, 16, -64, 1.25)),
+        // A mug in both hands: down to the water, up to the mouth and tipped, a little while there.
+        "drink" => Between(t, (0, 40, -44, 0), (.18, 50, -34, .25), (.48, 31, -62, 0), (.62, 29, -70, -.5), (.84, 28, -72, -.7), (1, 40, -44, 0)) is var mug ? mug with { OtherX = mug.X - 9, OtherY = mug.Y + 10 } : default,
         _ => new(20, -40, 0)
     };
     /// <summary>Which way the beater points from the end of the handle, from upright forward: on the sheaves it lies flat, raised it hangs behind and whirls over.</summary>
@@ -72,6 +74,7 @@ public static class FieldMotion
     public static IEnumerable<Bit> Flying(string? work, double t, int seed)
     {
         var life = work == "sow" ? .32 : .4; var age = (t - (work == "sow" ? .5 : Lands - .06)) / life; if (work is "bake" || work != "grind" && age is < 0 or > 1 || !Works(work)) yield break;
+        if (work == "drink") { for (var i = 0; i < 5; i++) { double a = Roll(seed, i, 1), b = Roll(seed, i, 2); yield return new(26 + a * 16, -64 + age * age * 56 + b * 8, 0, 4 + b * 3, Math.Min(1, (1 - age) * 3)); } yield break; }
         if (Trades(work)) { for (var i = 0; i < (work == "knead" ? 6 : 4); i++) { double a = Roll(seed, i, 1), b = Roll(seed, i, 2); yield return new(64 + (a - .5) * 44, (work == "knead" ? -82 : -54) - Math.Sin(age * Math.PI) * 12 * b + age * 26 * a, a * 6 + age * 4, work == "knead" ? 3 + b * 3 : 5 + b * 3, Math.Min(1, (1 - age) * 3)); } yield break; }
         if (work == "grind") { for (var i = 0; i < 9; i++) { double a = Roll(seed % 97, i, 1), down = (t + Roll(seed % 97, i, 2)) % 1; yield return new(StoneX - 40 + a * 80, -27 + down * 20 + 8 * Math.Sin(a * Math.PI), a * 6, 3.5 + a * 2, Math.Min(1, (1 - down) * 2)); } yield break; }
         var count = work switch { "plough" => 7, "sow" => 20, "thresh" => 14, _ => 12 };

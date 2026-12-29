@@ -34,16 +34,17 @@ public sealed partial class GameWorld
 
     // ---------- Orders ----------
     /// <summary>Everything the hands or the legs are needed for is refused with a barrel over the head.</summary>
-    private bool HandsBusy(string type) => carrying is not null && type is "strike" or "charge" or "cast" or "guard" or "attack" or "toggleCombat" or "jump" or "liftThing" or "smashThing" or "sitThing" or "takeItem" or "takeAll" or "takeStock";
+    private bool HandsBusy(string type) => carrying is not null && type is "strike" or "charge" or "cast" or "guard" or "attack" or "toggleCombat" or "jump" or "liftThing" or "smashThing" or "sitThing" or "drinkThing" or "takeItem" or "takeAll" or "takeStock";
     private static bool NeedsLegs(string type) => type is "moveTo" or "strike" or "charge" or "cast" or "guard" or "attack" or "jump" or "approach" or "interact" or "openDoor" or "knockDoor" or "leaveRoom" or "takeItem" or "takeAll" or "stop"
-        or "lookThing" or "sitThing" or "readThing" or "liftThing" or "smashThing" or "takeStock";
+        or "lookThing" or "sitThing" or "drinkThing" or "readThing" or "liftThing" or "smashThing" or "takeStock";
     private void OrderThing(Actor hero, string order, string? id, bool held = false)
     {
         if (!hero.Alive) return;
-        if (ThingOf(id) is not { } body || order == "sit" && !body.Rule!.Seat || order == "read" && !body.Rule!.Board || order == "lift" && body.Rule!.Strength == 0) { Event("error", "С этим ничего не сделать."); return; }
+        if (ThingOf(id) is not { } body || order == "sit" && !body.Rule!.Seat || order == "read" && !body.Rule!.Board || order == "lift" && body.Rule!.Strength == 0 || order == Drinks && !body.Rule!.Water || order == "smash" && body.Rule!.Health <= 0) { Event("error", "С этим ничего не сделать."); return; }
         if (order == "smash" && !CombatMode) { Event("info", "Оружие убрано: Z — достать."); return; }
         if (order == "lift" && HeroStat(HeroRules.Strength) < body.Rule!.Strength) { Say($"Не поднять: нужна сила {body.Rule.Strength}, а у вас {HeroStat(HeroRules.Strength)}."); return; }
-        CancelWindup(hero); if (hero.Action == "recovery" && order != "smash") { hero.Action = "idle"; hero.ActionTime = 0; hero.Attack = null; hero.CastSkillId = null; }
+        if (order == Drinks && HadEnough()) { SayEnough(); return; }
+        StopDrinking(hero); CancelWindup(hero); if (hero.Action == "recovery" && order != "smash") { hero.Action = "idle"; hero.ActionTime = 0; hero.Attack = null; hero.CastSkillId = null; }
         hero.Order = order; hero.OrderTargetId = id; hero.Pressed = held;
     }
     /// <summary>A word over the hero's head.</summary>
@@ -65,6 +66,7 @@ public sealed partial class GameWorld
             return;
         }
         if (gap > ThingReach) { if (hero.Action == "idle" && !GoTo(hero, body.Shape.X, body.Shape.Z, dt) && gap > InteractDistance) { hero.Order = "none"; Event("error", "Не подойти: путь перекрыт."); return; } else if (hero.Moving || hero.Action != "idle") return; }
+        if (hero.Order == Drinks) { Drink(hero, body, dt); return; }
         var order = hero.Order; hero.Order = "none"; Face(hero, body.Shape.X, body.Shape.Z);
         switch (order)
         {
@@ -79,7 +81,7 @@ public sealed partial class GameWorld
     {
         var rule = body.Rule!; var words = body.Harm <= 0 ? "целая вещь" : body.Harm < rule.Health / 2 ? "потрескалась" : "еле держится";
         var told = $"{body.Name}: {words}, около {body.Mass:0} кг.";
-        if (rule.Hollow) told += Inside(body).Count > 0 ? " Внутри что-то есть." : " Внутри пусто.";
+        if (rule.Water) told += " Вода чистая, можно попить."; if (rule.Hollow) told += Inside(body).Count > 0 ? " Внутри что-то есть." : " Внутри пусто.";
         if (rule.Strength > 0) told += $" Поднять — сила {rule.Strength}.";
         return told + (PushNeeds(body) is { } might ? $" Сдвинуть — сила и телосложение вместе {might} (у вас {HeroStat(HeroRules.Strength) + HeroStat(HeroRules.Constitution)})." : " С места не сдвинуть.");
     }
@@ -173,7 +175,7 @@ public sealed partial class GameWorld
     /// <summary>The hero's blow on a thing. What cannot be broken only takes the push.</summary>
     private void HarmThing(Body body, double damage)
     {
-        if (body.Rule is null || body.State != BodyState.Stands || damage <= 0) return;
+        if (body.Rule is not { Health: > 0 } || body.State != BodyState.Stands || damage <= 0) return;
         if (body.Harm + damage >= body.Rule.Health) { Break(body); return; }
         body.Harm += damage; body.Age = body.Mended = 0;
         log.Add(new() { Tick = Tick, Kind = "crack", Text = "", X = body.Shape.X, Z = body.Shape.Z, TargetId = body.Id }); TrimLog(); Heard(body.Shape.X, body.Shape.Z); Offend(Priced(body, damage));

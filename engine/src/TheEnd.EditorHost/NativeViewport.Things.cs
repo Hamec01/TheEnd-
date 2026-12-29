@@ -100,7 +100,7 @@ public sealed partial class NativeViewport
         string? found = null; var front = double.NegativeInfinity;
         foreach (var (id, thing) in PlayThings(project))
         {
-            var foot = FootOf(id, thing); if (Math.Abs(foot.X - at.X) > 6 || Math.Abs(foot.Y - at.Y) > 7 || foot.Y <= front || !Usable(id) || spriteById.GetValueOrDefault(id) is not { } sprite) continue;
+            var foot = FootOf(id, thing); if (Math.Abs(foot.X - at.X) > 6 || Math.Abs(foot.Y - at.Y) > 7 || foot.Y <= front || playWorld?.CombatMode == true && thing.Rule.Health <= 0 || !Usable(id) || spriteById.GetValueOrDefault(id) is not { } sprite) continue;
             var (mx, mz) = MovedBy(id); if (Hit(sprite with { X = sprite.X + mx, Z = sprite.Z + mz }, at)) (found, front) = (id, foot.Y);
         }
         return found;
@@ -116,7 +116,7 @@ public sealed partial class NativeViewport
     {
         if (thingMenu is not { } menu || !PlayThings(project).TryGetValue(menu.Id, out var thing)) return [];
         var rows = new List<(string? Order, string Text)>(); var strength = HeroRules.Value(world.SpentPoints, null, HeroRules.Strength);
-        if (thing.Rule.Board) rows.Add(("readThing", "Читать")); if (thing.Rule.Seat) rows.Add(("sitThing", "Сесть")); rows.Add(("lookThing", "Посмотреть"));
+        if (thing.Rule.Water) rows.Add(("drinkThing", "Попить")); if (thing.Rule.Board) rows.Add(("readThing", "Читать")); if (thing.Rule.Seat) rows.Add(("sitThing", "Сесть")); rows.Add(("lookThing", "Посмотреть"));
         if (thing.Rule.Strength > 0) rows.Add(strength >= thing.Rule.Strength ? ("liftThing", "Взять") : (null, $"Взять — нужна сила {thing.Rule.Strength}"));
         double w = rows.Max(r => r.Text.Length) > 14 ? 236 : 178; const double h = 34; double x = Math.Clamp(menu.At.X - w / 2, 4, Math.Max(4, width - w - 4)), y = Math.Clamp(menu.At.Y + 10, 34, Math.Max(34, height - h * rows.Count - 8));
         return [.. rows.Select((r, i) => (new PlayerHud.Box(x, y + h * i, w, h), r.Order, r.Text))];

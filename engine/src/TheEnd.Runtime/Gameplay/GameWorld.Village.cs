@@ -20,7 +20,7 @@ public sealed partial class GameWorld
 
     private sealed class Village
     {
-        public required Land Land; public List<WorldDoor> Homes = []; public HashSet<string> Dwellings = []; public List<(long X, long Z)> Beds = []; public (double X, double Z) Square; public string? Barn, Bakery; public List<Bearer> Bearers = []; public List<(double X, double Z)> Ovens = []; public List<Stall> Stalls = [];
+        public required Land Land; public List<WorldDoor> Homes = []; public HashSet<string> Dwellings = []; public List<(long X, long Z)> Beds = []; public (double X, double Z) Square; public string? Barn, Bakery; public List<Bearer> Bearers = []; public List<(double X, double Z)> Ovens = []; public List<Stall> Stalls = []; public List<string> Water = [];
         /// <summary>Where each trade is done here; a trade without a place is not open.</summary>
         public Dictionary<string, List<(double X, double Z)>> Work = new(StringComparer.Ordinal);
     }
@@ -56,6 +56,7 @@ public sealed partial class GameWorld
             if (placement.Kind is "npc" or "spawn" || !range.Near(placement.X, placement.Z, VillageReach) || NightLights.LibraryId(project, placement, components) is not { } id) continue;
             var foot = placement.Z + placement.Height / 2;
             if (Stores.IsBarn(id)) village.Barn ??= placement.Id; if (Has(id, "bakery")) village.Bakery ??= placement.Id;
+            if (Things.Of(id) is { Water: true }) village.Water.Add(placement.Id);
             if (Has(id, "_oven")) village.Ovens.Add((placement.X, foot)); if (Has(id, "_stall", "market_cart", "produce_shop", "fruit_shed")) built.Add((placement.X, foot, placement.Width));
             if (Has(id, "notice_board", "_well", "campfire", "fountain")) squares.Add((placement.X, foot + 1.5));
             if (Has(id, "steppe", "wheat", "garden", "crop", "field")) Open(Trades.Farmer, placement.X, placement.Z);

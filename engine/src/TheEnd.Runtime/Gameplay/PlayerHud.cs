@@ -20,6 +20,11 @@ public static class PlayerHud
         /// <summary>The bar of skills at the bottom, in the middle, and its places.</summary>
         public required Box Bar { get; init; }
         public required IReadOnlyList<Box> Slots { get; init; }
+        /// <summary>The row over it: things at hand (keys 1 to 0), and apart from them the second set of weapons.</summary>
+        public required IReadOnlyList<Box> Quick { get; init; }
+        public required Box Swap { get; init; }
+        /// <summary>The purse, beside the portrait's panel.</summary>
+        public required Box Gold { get; init; }
     }
 
     public const string Bag = "bag", Hero = "hero", Quests = "quests", Skills = "skills", Weapon = "weapon", Wait = "wait", Cheats = "cheats";
@@ -33,18 +38,23 @@ public static class PlayerHud
         foreach (var tall in new[] { 25.0, 18, 18, 14 }) { bars.Add(At(122, y, 214, tall)); y += tall + 5; }
         // The bar never grows wider than the window.
         double cell = Math.Round(Math.Min(54 * s, (width - 24) / (SkillRules.Slots * 1.1 + .3))), gap = Math.Round(cell * .1), wide = SkillRules.Slots * (cell + gap) + gap, left = Math.Round((width - wide) / 2), top = Math.Round(height - cell - 2 * gap - 10 * s);
+        double small = Math.Round((wide - 13 * gap) / (GameWorld.QuickPlaces + 1)), row = top - small - Math.Round(6 * s);
         return new(s, At(12, 12, 334, 108), At(20, 20, 92, 92), bars,
             [new(Bag, "🎒", "I", "Сумка и снаряжение", At(12, 126, 46, 46)), new(Hero, "💪", "C", "Характеристики", At(64, 126, 46, 46)), new(Quests, "📜", "J", "Задания", At(116, 126, 46, 46)), new(Skills, "✨", "K", "Умения и навыки", At(168, 126, 46, 46)), new(Weapon, "⚔", "Z", "Оружие", At(220, 126, 46, 46)), new(Wait, "⏳", "T", "Ждать", At(272, 126, 46, 46)), new(Cheats, "🧪", "Y", "Читы для проверки", At(324, 126, 46, 46))])
-        { Bar = new(left, top, wide, cell + 2 * gap), Slots = [.. Enumerable.Range(0, SkillRules.Slots).Select(i => new Box(left + gap + i * (cell + gap), top + gap, cell, cell))] };
+        { Bar = new(left, top, wide, cell + 2 * gap), Slots = [.. Enumerable.Range(0, SkillRules.Slots).Select(i => new Box(left + gap + i * (cell + gap), top + gap, cell, cell))],
+            Quick = [.. Enumerable.Range(0, GameWorld.QuickPlaces).Select(i => new Box(left + i * (small + gap), row, small, small))], Swap = new(left + wide - small, row, small, small), Gold = At(354, 12, 124, 36) };
     }
-    public static bool Covers(Layout layout, double x, double y) => layout.Panel.Has(x, y) || layout.Bar.Has(x, y) || layout.Buttons.Any(b => b.At.Has(x, y));
+    public static bool Covers(Layout layout, double x, double y) => layout.Panel.Has(x, y) || layout.Bar.Has(x, y) || layout.Gold.Has(x, y) || layout.Swap.Has(x, y) || QuickAt(layout, x, y) is not null || layout.Buttons.Any(b => b.At.Has(x, y));
     public static int? SlotAt(Layout layout, double x, double y) { for (var i = 0; i < layout.Slots.Count; i++) if (layout.Slots[i].Has(x, y)) return i; return null; }
+    public static int? QuickAt(Layout layout, double x, double y) { for (var i = 0; i < layout.Quick.Count; i++) if (layout.Quick[i].Has(x, y)) return i; return null; }
+    /// <summary>The key of a quick place: 1 to 9 and 0.</summary>
+    public static string QuickKey(int place) => ((place + 1) % 10).ToString();
     public static Button? ButtonAt(Layout layout, double x, double y) => layout.Buttons.FirstOrDefault(b => b.At.Has(x, y));
 
     public static IReadOnlyList<Bar> Bars(GameWorldState world)
     {
         var hero = world.Actors[0]; var (into, needed) = HeroRules.Progress(world.Xp); double mana = HeroRules.MaxMana(world.SpentPoints), stamina = HeroRules.MaxStamina(world.SpentPoints);
-        return [new("hp", Math.Clamp(hero.Hp / Math.Max(1, hero.MaxHp), 0, 1), $"{Math.Ceiling(hero.Hp):0} / {hero.MaxHp:0}", true), new("mana", 1, $"{mana:0} / {mana:0}", false), new("stamina", Math.Clamp((world.Stamina ?? stamina) / stamina, 0, 1), $"{Math.Floor(world.Stamina ?? stamina):0} / {stamina:0}", true),
+        return [new("hp", Math.Clamp(hero.Hp / Math.Max(1, hero.MaxHp), 0, 1), $"{Math.Ceiling(hero.Hp):0} / {hero.MaxHp:0}", true), new("mana", Math.Clamp((world.Mana ?? mana) / mana, 0, 1), $"{Math.Floor(world.Mana ?? mana):0} / {mana:0}", false), new("stamina", Math.Clamp((world.Stamina ?? stamina) / stamina, 0, 1), $"{Math.Floor(world.Stamina ?? stamina):0} / {stamina:0}", true),
             new("xp", needed == 0 ? 1 : into / (double)needed, needed == 0 ? "Высший уровень" : $"Опыт {into} / {needed}", true)];
     }
 }

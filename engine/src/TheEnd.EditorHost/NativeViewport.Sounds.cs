@@ -25,7 +25,7 @@ public sealed partial class NativeViewport
     private void ReadSounds(GameWorldState world, ProjectDocument project)
     {
         var hero = world.Actors[0];
-        foreach (var cue in cues.Read(world)) if (world.WaitingUntil is not null) continue; else if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan);
+        foreach (var cue in cues.Read(world)) if (world.WaitingUntil is not null) continue; else if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan, BlowSounds.Names.Contains(cue.Name) ? Random.Shared.NextDouble() * .24 - .12 : 0); // No two blows sound quite alike.
         music.Go(Rooms.At(project, hero.X, hero.Z) is { Kind: "cave" } ? "cave" : "land");
         // Windows over the map: opened, closed, or one gone over into another.
         var open = (PlayerWindow, world.ActiveDialogue is not null, world.ShopNpcId is not null, SearchedBody, world.ActiveDialogue?.NodeId); var was = openBefore; openBefore = open; if (was is not { } old || old == open) return;
@@ -50,7 +50,7 @@ public sealed partial class NativeViewport
             {
                 sounds[name] = null; // One that cannot be read is not tried again.
                 var file = Path.Combine(AppContext.BaseDirectory, "asset-packs", "sounds-v1", name + ".wav");
-                sounds[name] = sound = File.Exists(file) ? SoundEffect.FromFile(file) : name is "creak" or "slam" or "locked" or "knock" or "crack" or "smash" or "hammer" or "hoe" or "sow" or "scythe" or "flail" or "quern" ? new(DoorSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : null;
+                sounds[name] = sound = File.Exists(file) ? SoundEffect.FromFile(file) : BlowSounds.Names.Contains(name) ? new(BlowSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : name is "creak" or "slam" or "locked" or "knock" or "crack" or "smash" or "hammer" or "hoe" or "sow" or "scythe" or "flail" or "quern" ? new(DoorSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : null;
             }
             if (SoundVolume > 0) sound?.Play((float)Math.Clamp(loud * SoundVolume, 0, 1), (float)pitch, (float)pan);
         }

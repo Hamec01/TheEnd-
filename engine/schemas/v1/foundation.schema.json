@@ -3097,7 +3097,8 @@
             "stock",
             "pick",
             "deliver",
-            "labor"
+            "labor",
+            "drink"
           ]
         },
         "orderX": {
@@ -3254,7 +3255,8 @@
             "gather",
             "knead",
             "bake",
-            "haul"
+            "haul",
+            "drink"
           ]
         },
         "workBed": {
@@ -3560,6 +3562,9 @@
         },
         "own": {
           "$ref": "#/$defs/StatPoints"
+        },
+        "zones": {
+          "type": "boolean"
         }
       }
     },
@@ -4074,6 +4079,33 @@
             "$ref": "#/$defs/YardStack"
           },
           "maxItems": 2000
+        },
+        "mana": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "water": {
+          "$ref": "#/$defs/WaterState"
+        },
+        "quickSlots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]*$"
+          },
+          "maxItems": 10
+        },
+        "spareWeaponId": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "spareOffHandId": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
         }
       }
     },
@@ -4154,7 +4186,12 @@
             "pickPlant",
             "workBed",
             "workYard",
-            "giveSheaves"
+            "giveSheaves",
+            "drinkThing",
+            "assignQuick",
+            "useQuick",
+            "setSpare",
+            "swapWeapons"
           ]
         },
         "hours": {
@@ -4183,7 +4220,7 @@
         "slot": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 7
+          "maximum": 9
         },
         "skillId": {
           "type": "string",
@@ -7425,6 +7462,11 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100
+        },
+        "thirst": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
         }
       }
     },
@@ -7547,7 +7589,10 @@
     "TownDay": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "day"],
+      "required": [
+        "id",
+        "day"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -9861,6 +9906,30 @@
           },
           "maxItems": 50,
           "minItems": 0
+        }
+      }
+    },
+    "WaterState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "limit",
+        "since"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "since": {
+          "type": "integer"
         }
       }
     }

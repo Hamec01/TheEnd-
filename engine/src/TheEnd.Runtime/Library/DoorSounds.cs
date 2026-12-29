@@ -20,7 +20,7 @@ public static class DoorSounds
         _ => Mix(.95, (0, 150, .05, .8, .45), (.24, 146, .05, .85, .45), (.48, 152, .055, .9, .45)) // three knocks
     };
     /// <summary>Blows on wood: a low tone that falls quickly, and a rustle at its beginning.</summary>
-    private static byte[] Mix(double seconds, params (double At, double Tone, double Fall, double Loud, double Rough)[] blows)
+    internal static byte[] Mix(double seconds, params (double At, double Tone, double Fall, double Loud, double Rough)[] blows)
     {
         var samples = new double[(int)(seconds * Rate)]; uint noise = 2463534242; var smooth = 0.0;
         foreach (var (at, tone, fall, loud, rough) in blows)
@@ -33,7 +33,7 @@ public static class DoorSounds
         return Bytes(samples);
     }
     /// <summary>A rustle that swells and falls: seed on the ground, a blade through straw. <paramref name="sharp"/> 0..1 lets more of the high through.</summary>
-    private static byte[] Swish(double seconds, double loud, double sharp)
+    internal static byte[] Swish(double seconds, double loud, double sharp)
     {
         var samples = new double[(int)(seconds * Rate)]; uint noise = 88172645; double low = 0, slow = 0;
         for (var i = 0; i < samples.Length; i++)
@@ -56,7 +56,7 @@ public static class DoorSounds
         }
         return Bytes(samples);
     }
-    private static byte[] Bytes(double[] samples)
+    internal static byte[] Bytes(double[] samples)
     {
         var bytes = new byte[samples.Length * 2]; var most = Math.Max(.01, samples.Max(Math.Abs));
         for (var i = 0; i < samples.Length; i++)

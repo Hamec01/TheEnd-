@@ -717,7 +717,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         {
             if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001); } // WM_GETDLGCODE: keep Q/W/E/R/Z/S keys in the viewport.
             if (msg == 0x020A) { playViewMeters = Math.Clamp(playViewMeters * Math.Pow(1.12, -(short)(wParam.ToInt64() >> 16) / 120.0), 6, 120); handled = true; return IntPtr.Zero; }
-            if (PlayInput(hwnd, msg, wParam, point)) { handled = true; return IntPtr.Zero; }
+            if (PlayInput(hwnd, msg, wParam, point, (lParam.ToInt64() & 0x40000000) != 0)) { handled = true; return IntPtr.Zero; }
             if (msg is 0x0201 or 0x0202 or 0x0204 or 0x0205) { handled = true; return IntPtr.Zero; }
         }
         if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001 | 0x0080); } // WM_GETDLGCODE: all keys stay in the map.

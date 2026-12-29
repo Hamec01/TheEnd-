@@ -38,7 +38,7 @@ public sealed class PlayerWindows
     /// <summary>Opens the window, or closes it when it is the one open.</summary>
     public void Toggle(string id)
     {
-        map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = ""; map.PickedSkill = null; ghost.IsOpen = false; pending = HeroRules.None;
+        map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = ""; map.PickedSkill = map.PickedThing = null; ghost.IsOpen = false; pending = HeroRules.None;
         if (world is not null && project is not null) Update(world, project); else if (map.PlayerWindow is null) popup.IsOpen = false;
     }
     public void Reset() { popup.IsOpen = false; ghost.IsOpen = false; carries = false; map.PlayerWindow = null; shown = ""; world = null; project = null; picked = null; pending = HeroRules.None; }
@@ -50,7 +50,7 @@ public sealed class PlayerWindows
         world = now; project = of;
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
         if (carries && popup.IsOpen) return; // The card in the hand must not be rebuilt under it.
-        var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
+        var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.QuickSlots)}|{now.SpareWeaponId}|{now.SpareOffHandId}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
             : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
             : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
             : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
@@ -72,7 +72,7 @@ public sealed class PlayerWindows
         // Under the hero's corner, which is measured in pixels of the screen.
         var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(map); var corner = PlayerHud.For(map.ActualWidth * dpi.DpiScaleX, map.ActualHeight * dpi.DpiScaleY); var last = corner.Buttons[0].At;
         popup.HorizontalOffset = last.X / dpi.DpiScaleX; popup.VerticalOffset = (last.Y + last.Height + 8) / dpi.DpiScaleY;
-        whole.MaxHeight = Math.Max(200, map.ActualHeight - popup.VerticalOffset - 34 - (id == PlayerHud.Skills ? (corner.Bar.Height + 70 * corner.Scale) / dpi.DpiScaleY : 0));
+        whole.MaxHeight = Math.Max(200, map.ActualHeight - popup.VerticalOffset - 34 - (id is PlayerHud.Skills or PlayerHud.Bag ? (corner.Bar.Y + corner.Bar.Height - corner.Swap.Y + 62 * corner.Scale) / dpi.DpiScaleY : 0));
         popup.IsOpen = true;
     }
 
@@ -131,7 +131,7 @@ public sealed class PlayerWindows
         var empty = new UniformGrid { Columns = 6, VerticalAlignment = VerticalAlignment.Top };
         for (var free = now.BagStacks.Count; free < InventoryRules.Of(of).Places; free++) empty.Children.Add(new Border { Width = 48, Height = 48, CornerRadius = new CornerRadius(4), Background = Ui.Field, Opacity = .5, Margin = new Thickness(0, 2, 4, 2), VerticalAlignment = VerticalAlignment.Top });
         left.Children.Add(bagScroll = new ScrollViewer { Content = new StackPanel { Children = { things, empty } }, MaxHeight = Math.Max(200, map.ActualHeight * .42), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
-        BuildDetails(right, now, of, Item(picked));
+        BuildDetails(right, now, of, Item(picked)); map.PickedThing = !pickedWorn && Item(picked) is { } looked && GameWorld.Handy(looked) ? looked.Id : null;
     }
     /// <summary>What the hero carries against what the hero can: kilograms and places.</summary>
     private static FrameworkElement Load(GameWorldState now, ProjectDocument of)
@@ -161,7 +161,26 @@ public sealed class PlayerWindows
         if (id is not null && id == picked && worn == pickedWorn && (worn || at == pickedAt)) { button.BorderBrush = Ui.Accent; button.Background = Ui.Selected; }
         // The second click of two meets a cell built anew, so the count of clicks is asked and not the button's own event.
         button.PreviewMouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2 && id is not null && (worn ? "unequip" : Act(item)) is { } act) { e.Handled = true; Do(act, id, worn ? null : at); } };
+        if (item is not null && !worn && GameWorld.Handy(item)) Carried(button, item);
         System.Windows.Automation.AutomationProperties.SetName(button, item is null ? under + ": пусто" : item.Name); return button;
+    }
+    /// <summary>The thing is carried by the mouse onto a quick place, as a skill onto its button.</summary>
+    private void Carried(Button cell, ItemDefinition item)
+    {
+        cell.PreviewMouseLeftButtonDown += (_, e) => { pressedAt = e.GetPosition(cell); carries = false; };
+        cell.PreviewMouseMove += (_, e) =>
+        {
+            if (!cell.IsMouseCaptured || e.LeftButton != MouseButtonState.Pressed || PresentationSource.FromVisual(cell) is null) return; var here = e.GetPosition(cell);
+            if (!carries && Math.Abs(here.X - pressedAt.X) + Math.Abs(here.Y - pressedAt.Y) < 6) return;
+            if (!carries) { carries = true; ghost.Child = map.ItemPictures.Of(item, 44); ghost.IsOpen = true; }
+            var screen = cell.PointToScreen(here); var dpi = VisualTreeHelper.GetDpi(map); ghost.HorizontalOffset = screen.X / dpi.DpiScaleX - 22; ghost.VerticalOffset = screen.Y / dpi.DpiScaleY - 22; map.Hover(screen);
+        };
+        cell.PreviewMouseLeftButtonUp += (_, e) =>
+        {
+            if (!carries) return; e.Handled = true; var to = PresentationSource.FromVisual(cell) is null ? null : map.QuickUnder(cell.PointToScreen(e.GetPosition(cell))); cell.ReleaseMouseCapture();
+            if (to is { } place) send(new() { Type = "assignQuick", ItemId = item.Id, Slot = place }); Again();
+        };
+        cell.LostMouseCapture += (_, _) => { ghost.IsOpen = false; carries = false; };
     }
     private void BuildDetails(StackPanel to, GameWorldState now, ProjectDocument of, ItemDefinition? item)
     {
@@ -201,10 +220,27 @@ public sealed class PlayerWindows
             var button = Ui.Button(act switch { "unequip" => "Снять", "equip" => barred ? "Не хватает характеристик" : "Надеть", _ => "Использовать" }, () => Do(act, item.Id, pickedWorn ? null : pickedAt));
             button.IsEnabled = !barred; button.Margin = new Thickness(0, 10, 0, 0); button.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(button);
         }
+        if (!pickedWorn) AtHand(to, now, item, slot);
         if (pickedWorn || stack is null || !(item.CanDrop ?? (item.Kind != "quest"))) return;
         var drop = Ui.Button("Выбросить", () => Do("dropItem", item.Id, pickedAt, 1), "Упадёт мешочком под ноги; пролежит недолго"); drop.Margin = new Thickness(0, 6, 0, 0); drop.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(drop);
         if (stack.Quantity < 2) return;
         var all = Ui.Button($"Выбросить все ({stack.Quantity})", () => Do("dropItem", item.Id, pickedAt, stack.Quantity)); all.Margin = new Thickness(0, 4, 0, 0); all.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(all);
+    }
+    /// <summary>Where the thing may be put at hand: a quick place, the second set of weapons.</summary>
+    private void AtHand(StackPanel to, GameWorldState now, ItemDefinition item, string? slot)
+    {
+        if (!GameWorld.Handy(item)) return;
+        to.Children.Add(Note("Быстрый слот: выберите номер, нажмите его клавишу или перетащите вещь вниз экрана"));
+        var row = new UniformGrid { Columns = GameWorld.QuickPlaces }; to.Children.Add(row); var lies = now.QuickSlots.IndexOf(item.Id);
+        for (var i = 0; i < GameWorld.QuickPlaces; i++)
+        {
+            var place = i; var key = Ui.Button(PlayerHud.QuickKey(i), () => { send(new() { Type = "assignQuick", ItemId = lies == place ? "" : item.Id, Slot = place }); map.FocusMap(); }, lies == i ? "Убрать из слота" : null);
+            System.Windows.Automation.AutomationProperties.SetName(key, "Быстрый слот " + PlayerHud.QuickKey(i)); key.Margin = new Thickness(0, 0, 2, 0); key.Padding = new Thickness(0, 4, 0, 4); if (lies == i) { key.Background = Ui.Selected; key.BorderBrush = Ui.Accent; } row.Children.Add(key);
+        }
+        if (slot is not (EquipmentSlots.MainHand or EquipmentSlots.OffHand)) return;
+        var there = now.SpareWeaponId == item.Id || now.SpareOffHandId == item.Id;
+        var spare = Ui.Button(there ? "Убрать из второго комплекта" : "Во второй комплект (смена: Ё)", () => Do("setSpare", item.Id), "Второе оружие и щит: берутся в руки одной клавишей");
+        spare.IsEnabled = there || HeroRules.CannotWear(item, now.SpentPoints) is null; spare.Margin = new Thickness(0, 6, 0, 0); spare.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(spare);
     }
     private static FrameworkElement Line(string name, string before, string after, string change, int better)
     {
@@ -276,6 +312,7 @@ public sealed class PlayerWindows
         }
         Row("Бесконечные статы", "Все характеристики на пределе, здоровье не убывает. Выключите, и вернутся ваши.", GameWorld.CheatStats, now.Cheats?.Stats == true);
         Row("Бесконечная стамина", "Бег, прыжки и приёмы ничего не тратят.", GameWorld.CheatStamina, now.Cheats?.Stamina == true);
+        Row("Зоны ударов врагов", "Красным на земле видно, куда придётся удар. Выключено: следите за замахом.", GameWorld.CheatZones, now.Cheats?.Zones == true);
     }
     private void BuildWait(GameWorldState now)
     {

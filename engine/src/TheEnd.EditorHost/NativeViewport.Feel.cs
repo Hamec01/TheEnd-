@@ -110,8 +110,8 @@ public sealed partial class NativeViewport
                 case "block": DrawFx("block_sparks", mark.Age, at, along + MathF.PI, 1.35f, .07); break;
                 case "break": DrawFx("guard_break", mark.Age, at, 0, 1.1f, .08); break;
                 case "heavy": DrawFx("blood_spray", mark.Age, at, along, 1.1f); DrawFx("heavy_impact", mark.Age, at, 0, .75f, .06); break;
-                case "punch": DrawFx("hit_flash", mark.Age, at, along, .6f); break;
-                case "hit": DrawFx("blood_spray", mark.Age, at, along, .8f); DrawFx("hit_flash", mark.Age, at, along, .6f); break;
+                case "punch": DrawFx("hit_flash", mark.Age, at, along, .85f); break;
+                case "hit": DrawFx("blood_spray", mark.Age, at, along, .9f); DrawFx("hit_flash", mark.Age, at, along, .75f, .03); break;
             }
         }
     }
@@ -119,13 +119,21 @@ public sealed partial class NativeViewport
     /// <summary>Words over the fighters: they rise and fade. Drawn on the screen, so the letters stay sharp at any distance.</summary>
     private void DrawCalls(Microsoft.Xna.Framework.Matrix camera, GameWorldState world)
     {
-        if (!feel.Calls(feelNow).Any()) return;
+        if (!feel.Calls(feelNow).Any() && !feel.Numbers(feelNow).Any()) return;
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
         foreach (var call in feel.Calls(feelNow))
         {
             var over = world.Actors.Find(a => a.Id == call.TargetId);
             var at = XPoint.Transform(new XPoint((float)(over?.X ?? call.X), (float)((over?.Z ?? call.Z) - 2.5 - call.Age * .45)), camera); var shown = (byte)(255 * Math.Clamp((CombatFeel.CallSeconds - call.Age) / .4, 0, 1));
             Words("В голову!", 20, at, call.OnHero ? new XColor((byte)255, (byte)105, (byte)90, shown) : new XColor((byte)255, (byte)214, (byte)92, shown));
+        }
+        // What each blow took: it springs up beside the body and goes; gold for a heavy one, red on the hero, pale through a guard.
+        foreach (var n in feel.Numbers(feelNow))
+        {
+            var over = world.Actors.Find(a => a.Id == n.TargetId); var aside = (n.Seed % 3 - 1) * .5; var up = 1 - Math.Pow(1 - n.Age / CombatFeel.NumberSeconds, 3);
+            var at = XPoint.Transform(new XPoint((float)((over?.X ?? n.X) + aside * (.6 + up * .5)), (float)((over?.Z ?? n.Z) - 1.7 - up * .9)), camera); var shown = (byte)(255 * Math.Clamp((CombatFeel.NumberSeconds - n.Age) / .3, 0, 1));
+            var colour = n.Kind == "block" ? new XColor((byte)190, (byte)200, (byte)215, shown) : n.OnHero ? new XColor((byte)255, (byte)95, (byte)80, shown) : n.Kind == "heavy" ? new XColor((byte)255, (byte)206, (byte)74, shown) : new XColor((byte)255, (byte)255, (byte)255, shown);
+            Words((n.OnHero ? "−" : "") + Math.Max(1, Math.Round(n.Amount)), n.Kind == "heavy" ? 28 : n.Kind == "block" ? 16 : 21, at, colour);
         }
         batch.End();
     }

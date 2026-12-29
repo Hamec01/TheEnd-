@@ -33,6 +33,7 @@ public sealed class SoundCues
             else if (kind == "arena" && text.StartsWith("Победа", StringComparison.Ordinal)) Once("victory");
             else if (kind == "arena" && text.StartsWith("Поражение", StringComparison.Ordinal) || kind == "death" && text.StartsWith("Вы пали", StringComparison.Ordinal)) Once("fallen");
         }
+        Blows(before, now, from, Once);
         if (before.Arena is null && now.Arena is not null) Once("fight");
         if (!Equals(before.SpentPoints, now.SpentPoints)) Once("confirm");
         Deaths(before, now, Once); Steps(before.Actors[0], now, Once);
@@ -50,6 +51,29 @@ public sealed class SoundCues
         var more = InBag(now) - InBag(before);
         if (more > 0 && !bought && !off) once("pickup", 1, 0);
         else if (more < 0 && OnGround(now) > OnGround(before)) once("drop", 1, 0);
+    }
+
+    /// <summary>The fight: the air at every swing, and what the weapon met.</summary>
+    private static void Blows(GameWorldState before, GameWorldState now, int from, Action<string, double, double> once)
+    {
+        var hero = now.Actors[0];
+        void Near(string name, double loud, double x, double z)
+        {
+            var far = Math.Sqrt((x - hero.X) * (x - hero.X) + (z - hero.Z) * (z - hero.Z)); if (far < Earshot) once(name, loud * (1 - far / Earshot * .85), Math.Clamp((x - hero.X) / Earshot, -1, 1));
+        }
+        foreach (var actor in now.Actors.Where(a => a.Action == "active"))
+            if (Math.Abs(actor.X - hero.X) < Earshot && before.Actors.FirstOrDefault(a => a.Id == actor.Id) is { } was && (was.Action != "active" || was.ActionId != actor.ActionId)) Near(actor.Heavy == true ? "swing_heavy" : "swing", actor.Heavy == true ? .6 : .4, actor.X, actor.Z);
+        foreach (var effect in now.Effects.Where(e => e.Kind == "arrow")) if (!before.Effects.Any(e => e.Id == effect.Id)) Near("bow", .5, effect.X, effect.Z);
+        for (var i = from; i < now.Log.Count; i++)
+        {
+            var e = now.Log[i]; double x = e.X ?? hero.X, z = e.Z ?? hero.Z;
+            if (e.Kind == "parry") Near("parry", .75, x, z);
+            else if (e.Kind == "break") Near("guard_break", .8, x, z);
+            else if (e.Kind == "block") Near("clang", .6, x, z);
+            // What came through a guard has already sounded on it.
+            else if (e.Kind == "hit" && e.SourceId is not null && !(i > 0 && now.Log[i - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.Tick == e.Tick))
+                Near(e.Shot == true ? "arrow_hit" : e.Blunt == true ? "punch" : e.Heavy == true ? "hit_heavy" : "hit", e.Heavy == true ? .95 : .7, x, z);
+        }
     }
 
     private static void Deaths(GameWorldState before, GameWorldState now, Action<string, double, double> once)

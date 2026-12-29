@@ -169,8 +169,8 @@ public sealed partial class NativeViewport
         void Marks()
         {
             // Telegraphs under the actors: the player must see enemy attacks coming.
-            foreach (var actor in world.Actors.Where(a => a.Action == "windup")) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
-            foreach (var effect in world.Effects.Where(e => e.Kind == "area")) DrawAreaWarning(effect, attachment.Project, px);
+            foreach (var actor in world.Actors.Where(a => a.Action == "windup" && (ShowsZones || a.Id == world.PlayerId))) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
+            foreach (var effect in world.Effects.Where(e => e.Kind == "area" && (ShowsZones || e.OwnerId == world.PlayerId))) DrawAreaWarning(effect, attachment.Project, px);
             if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(OrderMark(attachment.Project, hero, ox, oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
             if (aimingSlot is { } slot && SkillFor(attachment.Project, world, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
             DrawTargets(world, ScreenToWorld(mouse, camera), px);
@@ -333,7 +333,7 @@ public sealed partial class NativeViewport
             : actor.CharacterId is { } definition ? definitionSprite.GetValueOrDefault(definition) : null;
         var textureId = (actor.CharacterId is { } characterId ? actorTextureOf.GetValueOrDefault(characterId) : null) ?? placementSprite?.TextureId;
         var dead = actor.Action == "dead";
-        var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero ? new XColor(255, 200, 200) : XColor.White;
+        var tint = dead ? new XColor(90, 90, 90, 140) : actor.Action == "windup" && !isHero && ShowsZones ? new XColor(255, 200, 200) : XColor.White;
         var height = (float)(placementSprite?.Height ?? 2); var width = (float)(placementSprite?.Width ?? 2);
         var character = actor.CharacterId is { } known && ReferenceEquals(playCharactersOf, project) ? playCharacters.GetValueOrDefault(known) : project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
         if (DrawRemains(actor, character, position)) return;
@@ -411,6 +411,8 @@ public sealed partial class NativeViewport
         return true;
     }
 
+    /// <summary>Where the enemies' blows will fall is shown only when asked for among the cheats: a blow is read from the one who raises it.</summary>
+    private bool ShowsZones => playWorld?.Cheats?.Zones == true;
     private void DrawTelegraph(ActorState actor, ProjectDocument project, bool isHero)
     {
         var origin = new XPoint((float)actor.X, (float)actor.Z);
@@ -593,7 +595,7 @@ public sealed partial class NativeViewport
     }
 
     /// <summary>Play input. Returns true when the message was consumed.</summary>
-    private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point)
+    private bool PlayInput(IntPtr hwnd, int msg, IntPtr wParam, XPoint point, bool repeated = false)
     {
         var attachment = play!;
         msg = msg switch { 0x0203 => 0x0201, 0x0206 => 0x0204, _ => msg }; // A quick second press comes as a double click; for the game it is a press.
@@ -665,6 +667,7 @@ public sealed partial class NativeViewport
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && PlayerHud.For(rect.Right, rect.Bottom) is var corner && PlayerHud.Covers(corner, point.X, point.Y))
         {
             SetFocus(hwnd); mouse = point;
+            if (QuickClick(corner, world, point, msg == WM_RBUTTONDOWN, Send)) return true;
             if (PlayerHud.SlotAt(corner, point.X, point.Y) is { } place)
             {
                 // The bar is arranged with its window open; in the fight a stray click changes nothing.
@@ -803,6 +806,7 @@ public sealed partial class NativeViewport
                 else if (world.ActiveInteraction is { } inter && index < inter.Choices.Count && inter.Choices[index].Available) Send(new() { Type = "chooseInteraction", InteractionId = inter.InteractionId, ChoiceId = inter.Choices[index].Id });
                 return true;
             }
+            if (QuickKeyDown(key, repeated, Send)) return true;   // 1..0, Ё
             if (key == 0x09) { PlayPanelRequested?.Invoke(); return true; }             // Tab
             return false;
         }

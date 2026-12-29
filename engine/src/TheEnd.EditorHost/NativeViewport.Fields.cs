@@ -102,7 +102,7 @@ public sealed partial class NativeViewport
         }
         DrawHand(hands, actor.Work == GameWorld.Sows && share is > .5 and < .85 ? Relaxed : Grip, hand, tint);
         flying:
-        var (dark, light) = actor.Work switch { GameWorld.PicksPlants => (new XColor(46, 74, 30), new XColor(116, 160, 66)), GameWorld.Grinds or GameWorld.Kneads => (new XColor(196, 186, 164), new XColor(248, 244, 232)), GameWorld.Ploughs => (new XColor(74, 48, 30), new XColor(128, 88, 56)), GameWorld.Sows => (new XColor(150, 104, 40), new XColor(236, 196, 104)), _ => (new XColor(150, 104, 32), new XColor(240, 200, 96)) };
+        var (dark, light) = actor.Work switch { GameWorld.Drinks => (new XColor(52, 104, 150), new XColor(168, 216, 244)), GameWorld.PicksPlants => (new XColor(46, 74, 30), new XColor(116, 160, 66)), GameWorld.Grinds or GameWorld.Kneads => (new XColor(196, 186, 164), new XColor(248, 244, 232)), GameWorld.Ploughs => (new XColor(74, 48, 30), new XColor(128, 88, 56)), GameWorld.Sows => (new XColor(150, 104, 40), new XColor(236, 196, 104)), _ => (new XColor(150, 104, 32), new XColor(240, 200, 96)) };
         foreach (var bit in FieldMotion.Flying(actor.Work, share, SeedOf(actor.Id) + stroke * 31))
         {
             var at = On(bit.X, bit.Y); var size = (float)bit.Size * unit; var thick = actor.Work is GameWorld.Reaps or GameWorld.Threshes && bit.Size > 6 ? size * .22f : size * .8f;
@@ -132,7 +132,7 @@ public sealed partial class NativeViewport
             if (!FieldMotion.Works(actor.Work) || actor.Moving) { strokesHeard.Remove(actor.Id); continue; }
             var (share, stroke) = FieldMotion.StrokeAt(actor.Work, actor.WorkShare ?? 0); if (share < FieldMotion.Lands - .05 || strokesHeard.TryGetValue(actor.Id, out var before) && before == (actor.Work!, stroke)) continue;
             strokesHeard[actor.Id] = (actor.Work!, stroke); var far = Math.Sqrt(Math.Pow(world.Actors[0].X - actor.X, 2) + Math.Pow(world.Actors[0].Z - actor.Z, 2));
-            if (far < 16 && actor.Work is not (GameWorld.Kneads or GameWorld.Bakes)) PlaySound(actor.Work switch { GameWorld.Ploughs => "hoe", GameWorld.Sows or GameWorld.PicksPlants => "sow", GameWorld.Threshes => "flail", GameWorld.Grinds => "quern", _ => "scythe" }, .5 * (1 - far / 17), pitch: (stroke % 3 - 1) * .05);
+            if (far < 16 && actor.Work is not (GameWorld.Kneads or GameWorld.Bakes)) PlaySound(actor.Work switch { GameWorld.Drinks => "potion", GameWorld.Ploughs => "hoe", GameWorld.Sows or GameWorld.PicksPlants => "sow", GameWorld.Threshes => "flail", GameWorld.Grinds => "quern", _ => "scythe" }, .5 * (1 - far / 17), pitch: (stroke % 3 - 1) * .05);
         }
     }
 }

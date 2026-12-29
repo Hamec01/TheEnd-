@@ -8,6 +8,8 @@ if (args is ["--steps"]) { void Say(bool ok, string name) => Console.WriteLine((
 if (args is ["--things"]) { ThingsChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--fields"]) { HouseChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); FieldChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); TheftChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--south"]) { SouthernChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }); return; }
+if (args is ["--quick"]) { QuickChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--water"]) { WaterChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--labour"]) { LabourChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--stores"]) { StoreChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--market"]) { MarketChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
@@ -125,6 +127,8 @@ Action[] suites =
     () => MarketChecks.Run(Check),
     () => StoreChecks.Run(Check),
     () => LabourChecks.Run(Check),
+    () => WaterChecks.Run(Check),
+    () => QuickChecks.Run(Check),
     () => TheftChecks.Run(Check),
     () => SouthernChecks.Run(Check, TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }),
     () => HouseChecks.Run(Check),

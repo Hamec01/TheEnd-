@@ -526,6 +526,9 @@ public sealed partial class GameWorld
                 : 0.08 * stepScale;
             var hunger = Math.Clamp(n.Hunger + hungerDelta, 0, 100);
 
+            // Only the people of a village walk to the water: some three times a day. At home by night there is a jug.
+            double? thirst = state.CurrentGoal == VillageLife ? Math.Clamp(ThirstOf(state) + (state.CurrentActivity == "sleep" ? -.6 : isWorking ? .4 : .3) * stepScale, 0, 100) : null;
+
             // Social need: Socialize +1.5/update, Awake alone -0.06/update
             var socialDelta = state.CurrentActivity == "socialize"
                 ? 1.5 * stepScale
@@ -578,6 +581,7 @@ public sealed partial class GameWorld
                 {
                     Fatigue = fatigue,
                     Hunger = hunger,
+                    Thirst = thirst,
                     Social = social,
                     Stress = stress,
                     Income = income,

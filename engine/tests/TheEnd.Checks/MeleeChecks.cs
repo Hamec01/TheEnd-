@@ -141,10 +141,12 @@ static class MeleeChecks
         check(kept.State().Actors[0] is { Action: "windup", Heavy: true } && Hp(kept, "d1") == 1000, "heavy: kept down, the blow waits raised");
         Steps(heavy, 40); check(heavy.State().Log.Where(e => e.Kind == "hit" && e.TargetId == "d1").Skip(1).All(e => e.Heavy is null) && heavy.State().Log.Count(e => e.Kind == "hit" && e.TargetId == "d1") > 1, "heavy: the blows after it are ordinary again");
         // Against a guard: an ordinary blow is blocked, a heavy one beats it aside and its holder is open; a parry still turns it.
+        // The one who only blocks raises the guard while the blow still gathers: up for so long it is no parry any more.
+        static bool Gathers(ActorState a, bool glints) => a is { Action: "windup", AttackId: "slash" } && (a.Heavy == true || !glints && a.ActionTime > Slash.WindupMs / 1000.0 + .1);
         GameWorld Broken(bool parry)
         {
             var w = World(57); Steps(w, 1);
-            for (var i = 0; i < 4000 && w.State().Actors.Single(a => a.Id == "bandit") is not { Action: "windup", Heavy: true }; i++) w.StepPart();
+            for (var i = 0; i < 4000 && !Gathers(w.State().Actors.Single(a => a.Id == "bandit"), parry); i++) w.StepPart();
             var b = w.State().Actors.Single(a => a.Id == "bandit"); w.Input(new() { Type = "toggleCombat" });
             if (parry) for (var i = 0; i < 6; i++) w.StepPart();
             w.Input(new() { Type = "guard", X = b.X, Z = b.Z }); var had = w.State().Log.Count(e => e.Kind is "break" or "parry");
@@ -174,10 +176,17 @@ static class MeleeChecks
         var from = swinging.State().Actors[0].X; swinging.Input(new() { Type = "moveTo", X = 7, Z = 30 }); swinging.Step(); var moved = from - swinging.State().Actors[0].X;
         check(swinging.State().Actors[0].Action is "active" or "recovery" && moved > 0 && moved < 5 / 30.0 * .5, $"melee: a swing already moving is not called off by a step, only slowed ({moved:0.000})");
 
+        // Which blows are heavy goes by their number: and an armed enemy has two of them: these scenes need an ordinary slash.
+        var plainSerial = Enumerable.Range(100, 50).First(s =>
+        {
+            var w = World(57, 30, s); var seen = false;
+            for (var i = 0; i < 600; i++) { w.StepPart(); var act = w.State().Actors.Single(a => a.Id == "bandit"); if (act.Heavy == true) return false; if (act.Action == "active") { seen = act.AttackId == "slash"; break; } }
+            return seen;
+        });
         // An enemy's blow: standing still costs health, stepping out during its windup does not.
         GameWorld Duel(string enemy, bool dodge, double dx, double dz)
         {
-            var w = World(enemy == "bandit" ? 57 : 117); Steps(w, 1);
+            var w = enemy == "bandit" ? World(57, 30, plainSerial) : World(117); Steps(w, 1);
             for (var i = 0; i < 300 && w.State().Actors.Single(a => a.Id == enemy).Action != "windup"; i++) w.Step();
             var hero = w.State().Actors[0];
             if (dodge) w.Input(new() { Type = "moveTo", X = hero.X + dx, Z = hero.Z + dz });
@@ -186,23 +195,16 @@ static class MeleeChecks
             return w;
         }
         check(Duel("bandit", false, 0, 0).State().Actors[0].Hp < 1000 && Duel("bandit", true, -2.5, 0).State().Actors[0].Hp == 1000,
-            "melee: an enemy's slash lands on a hero who stands and misses one who steps back");
+            $"melee: an enemy's slash lands on a hero who stands and misses one who steps back ({string.Join(" / ", Duel("bandit", true, -2.5, 0).State().Actors.Where(a => a.Id is "player" or "bandit").Select(a => $"{a.X:0.00} {a.Action} {a.Hp}"))})");
         check(Duel("spear", false, 0, 0).State().Actors[0].Hp < 1000 && Duel("spear", true, 0, 2.5).State().Actors[0].Hp == 1000,
             "melee: an enemy's thrust misses a hero who steps aside");
-        var into = World(57); Steps(into, 1);
+        var into = World(57, 30, plainSerial); Steps(into, 1);
         for (var i = 0; i < 300 && into.State().Actors.Single(a => a.Id == "bandit").Action != "windup"; i++) into.Step();
         var at = into.State().Actors[0]; into.Input(new() { Type = "moveTo", X = at.X - 1.2, Z = at.Z }); Steps(into, 4); into.Input(new() { Type = "moveTo", X = at.X, Z = at.Z });
         for (var i = 0; i < 30 && into.State().Actors.Single(a => a.Id == "bandit").Action != "recovery"; i++) into.Step();
         check(into.State().Actors[0].Hp < 1000, "melee: walking back into the blade while it is active is a hit");
 
         // Guard on one button: a guard raised just before the blade parries it, one held longer blocks half of it, one facing away does nothing.
-        // Which blows are heavy goes by their number: these scenes need an ordinary one.
-        var plainSerial = Enumerable.Range(100, 50).First(s =>
-        {
-            var w = World(57, 30, s); var seen = false;
-            for (var i = 0; i < 600; i++) { w.StepPart(); var act = w.State().Actors.Single(a => a.Id == "bandit"); if (act.Heavy == true) return false; if (act.Action == "active") { seen = true; break; } }
-            return seen;
-        });
         GameWorld Guarded(double raiseAt, bool away)
         {
             var w = World(57, 30, plainSerial); Steps(w, 1);

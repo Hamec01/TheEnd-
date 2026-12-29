@@ -148,10 +148,17 @@ public sealed partial class NativeViewport
         var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
-        if (actor.Action == "windup" && actor.Team == "hostile") tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
+        if (actor.Action == "windup" && actor.Team == "hostile" && ShowsZones) tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         if (actor.Action == "dead") tint = XColor.Lerp(tint, new XColor(120, 120, 120), .35f);
         tint = Rotten(tint, actor);
         var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean + LungeLean(actor, project, blow);
+        // The body goes into the blow: back with the weapon, then after it.
+        position += new XPoint((float)pose.Shiver, 0);
+        if (blow is not null && GatheredOf(actor, project) is null)
+        {
+            var (toX, toZ) = ((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)); var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(blow, actor.Action, actor.ActionTime);
+            lean += (float)swing.Lean * toX; position += new XPoint(toX, toZ) * (float)swing.Step;
+        }
         // A shield thrown forward: drawn back first, then out at full arm and back, the body a little after it.
         var recoil = (float)pose.Recoil; if (bash is not null) { var thrust = Thrust(actor, bash); recoil -= thrust * .62f; position += new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)) * thrust * .22f; }
         // Nothing until the head is ready: the stand-in token is better than a headless body.
@@ -220,6 +227,12 @@ public sealed partial class NativeViewport
         DrawBladeTrail(actor, attack, fx, fz, progress, lift);
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
+        if (play is { } known && GatheredOf(actor, known.Project) is null)
+        {
+            var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(attack, actor.Action, actor.ActionTime); var middle = new XPoint((float)actor.X, (float)actor.Z) + lift;
+            var turn = (float)(swing.Turn * Math.PI / 180) * ((attack.ArcTo ?? 0) < (attack.ArcFrom ?? 0) ? -1 : 1); var along = new XPoint((float)fx, (float)fz) * (float)(swing.Pull + swing.Step);
+            hand = middle + Turn(hand - middle, turn) + along; tip = middle + Turn(tip - middle, turn) + along;
+        }
         if (play is { } shown && LungeOf(actor, shown.Project) is { } lunge)
         {
             var drawn = new XPoint((float)fx, (float)fz) * LungePull(actor, lunge, attack); hand += drawn; tip += drawn; DrawLungeStreaks(actor, attack, hand, tip);

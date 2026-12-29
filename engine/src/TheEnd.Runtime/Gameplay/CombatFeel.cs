@@ -17,7 +17,14 @@ public sealed class CombatFeel
     /// <summary>A drop that has landed: it stays a while and fades. Fade goes from 1 to 0.</summary>
     public readonly record struct Spot(double X, double Z, double Size, double Fade, int Look);
     /// <summary>How a body is shown now: lean about the feet (radians, right is positive), flush of a wound 0–1, and how far the guard is knocked back, metres (negative: thrust out).</summary>
-    public readonly record struct Pose(double Lean, double Hurt, double Recoil);
+    public readonly record struct Pose(double Lean, double Hurt, double Recoil)
+    {
+        /// <summary>The body shivers in the first moments after a blow has met it, metres aside.</summary>
+        public double Shiver { get; init; }
+    }
+    /// <summary>What a blow took, written over whom it met. Kind: "hit", "heavy" or "block" (what came through a guard).</summary>
+    public readonly record struct Number(string TargetId, double X, double Z, double Age, double Amount, string Kind, bool OnHero, int Seed);
+    public const double NumberSeconds = .85, ShiverSeconds = .13;
 
     /// <summary>A word over a fighter: an arrow in the head. It goes with the fighter; X, Z is where the arrow met it, for one who is gone. OnHero: it is the hero who was hit.</summary>
     public readonly record struct Call(string TargetId, double X, double Z, double Age, bool OnHero);
@@ -25,7 +32,7 @@ public sealed class CombatFeel
     public const double CallSeconds = 1.3;
     public const double MarkSeconds = .36, HurtSeconds = .24, LeanSeconds = .28, RecoilSeconds = .2, ShakeSeconds = .18, SpotSeconds = 7;
     /// <summary>The picture never shakes further than this, metres: the player must go on seeing where to click.</summary>
-    public const double MaxShake = .07;
+    public const double MaxShake = .11;
     /// <summary>No more drops than this at once, however large the fight.</summary>
     public const int MaxDrops = 160;
     /// <summary>Blows farther than this from the hero are not shown: they are off the screen.</summary>
@@ -44,10 +51,11 @@ public sealed class CombatFeel
     private readonly List<(string Kind, double Born, double X, double Z, double DirX, double DirZ, int Seed)> marks = [];
     private readonly List<Flying> drops = [];
     private readonly List<(double Born, string TargetId, double X, double Z, bool OnHero)> calls = [];
+    private readonly List<(double Born, string TargetId, double X, double Z, double Amount, string Kind, bool OnHero, int Seed)> numbers = [];
     private GameEvent? last; private bool started; private int seed;
     private double shakeAt = Never, shakeSize, shakeX, shakeZ;
 
-    public void Clear() { bodies.Clear(); marks.Clear(); drops.Clear(); calls.Clear(); last = null; started = false; seed = 0; shakeAt = Never; Body.Clear(); }
+    public void Clear() { bodies.Clear(); marks.Clear(); drops.Clear(); calls.Clear(); numbers.Clear(); last = null; started = false; seed = 0; shakeAt = Never; Body.Clear(); }
 
     /// <summary>Takes in the events new since the last frame. What was in the log when the game was opened is past and is not shown.</summary>
     public void Read(GameWorldState world, double now)
@@ -60,6 +68,7 @@ public sealed class CombatFeel
         last = log.Count > 0 ? log[^1] : null;
         Body.Follow(world, now);
         calls.RemoveAll(c => now - c.Born > CallSeconds);
+        numbers.RemoveAll(n => now - n.Born > NumberSeconds);
         marks.RemoveAll(m => now - m.Born > MarkSeconds);
         drops.RemoveAll(d => now - d.Born > d.Lands + SpotSeconds);
     }
@@ -104,12 +113,14 @@ public sealed class CombatFeel
         if (e.Headshot == true && ofHero) calls.Add((now, targetId, target.X, target.Z, targetId == world.PlayerId));
         // What still came through a block is a bruise: the block has already answered, no blood.
         var bruise = index > 0 && log[index - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.SourceId == e.SourceId && met.Tick == e.Tick;
-        Body.Struck(e, target, DrawnLeft(target), dx, dz, bruise, seed, now); if (bruise) return;
+        Body.Struck(e, target, DrawnLeft(target), dx, dz, bruise, seed, now);
+        if (ofHero && e.Amount is > 0 and var took) numbers.Add((now, targetId, target.X, target.Z, took, bruise ? "block" : e.Heavy == true ? "heavy" : "hit", targetId == world.PlayerId, seed));
+        if (bruise) return;
         body.HurtSize = 1;
         var heavy = e.Heavy == true;
         marks.Add((e.Blunt == true ? "punch" : heavy ? "heavy" : "hit", now, x, z, dx, dz, seed)); marks.Add(("dust", now, target.X, target.Z, dx, dz, seed));
-        (body.LeanAt, body.LeanX, body.LeanSize) = (now, dx, heavy ? .3 : .17);
-        if (ofHero) Shake(now, heavy ? MaxShake : targetId == world.PlayerId ? .06 : .03, dx, dz);
+        (body.LeanAt, body.LeanX, body.LeanSize) = (now, dx, heavy ? .38 : .24);
+        if (ofHero) Shake(now, heavy ? MaxShake : targetId == world.PlayerId ? .085 : .055, dx, dz);
         if (e.Blunt == true) return; // A fist draws no blood.
         var count = (heavy ? 6 : 3) + (int)Math.Min(5, (e.Amount ?? 0) / Math.Max(1, target.MaxHp) * 12);
         for (var i = 0; i < count; i++)
@@ -124,12 +135,12 @@ public sealed class CombatFeel
 
     public Pose PoseOf(ActorState actor, double now)
     {
-        double lean = 0, hurt = 0, recoil = 0;
+        double lean = 0, hurt = 0, recoil = 0, shiver = 0;
         if (bodies.TryGetValue(actor.Id, out var body))
         {
             hurt = body.HurtSize * Fade(now - body.HurtAt, HurtSeconds);
             var bent = Fade(now - body.LeanAt, LeanSeconds); lean = body.LeanX * body.LeanSize * bent * bent;
-            var knocked = Fade(now - body.GuardAt, RecoilSeconds); recoil = body.GuardSize * knocked * knocked;
+            shiver = Math.Sin((now - body.HurtAt) * 95) * .05 * body.HurtSize * Fade(now - body.HurtAt, ShiverSeconds); var knocked = Fade(now - body.GuardAt, RecoilSeconds); recoil = body.GuardSize * knocked * knocked;
         }
         if (actor.Action == "dead") return new(0, hurt, 0);
         // Thrown off balance: rocks back from the parried blow and to and fro, less and less, until it can act again. Seen for as long as it lasts.
@@ -138,7 +149,7 @@ public sealed class CombatFeel
             var back = (actor.AttackFacingX ?? actor.FacingX) >= 0 ? -1 : 1;
             lean += back * .26 * Math.Cos(actor.ActionTime * 15) * Fade(actor.ActionTime, actor.StunSeconds ?? GameWorld.StaggerSeconds);
         }
-        return new(lean, hurt, recoil);
+        return new(lean, hurt, recoil) { Shiver = shiver };
     }
 
     /// <summary>How far the picture is moved now, metres. Only drawing: clicks are read from the picture that stands still.</summary>
@@ -150,6 +161,7 @@ public sealed class CombatFeel
     }
 
     public IEnumerable<Call> Calls(double now) => calls.Where(c => now - c.Born <= CallSeconds).Select(c => new Call(c.TargetId, c.X, c.Z, Math.Max(0, now - c.Born), c.OnHero));
+    public IEnumerable<Number> Numbers(double now) => numbers.Where(n => now - n.Born <= NumberSeconds).Select(n => new Number(n.TargetId, n.X, n.Z, Math.Max(0, now - n.Born), n.Amount, n.Kind, n.OnHero, n.Seed));
     public IEnumerable<Mark> Marks(double now) => marks.Where(m => now - m.Born <= MarkSeconds).Select(m => new Mark(m.Kind, m.X, m.Z, m.DirX, m.DirZ, Math.Max(0, now - m.Born), m.Seed));
     public IEnumerable<Drop> Drops(double now)
     {
