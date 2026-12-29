@@ -814,5 +814,281 @@
     "hashesAndMirror": true,
     "margin": true,
     "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "pig_spotted_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "pig_spotted_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "goose_white_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "goose_white_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "cow_brown_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "cow_brown_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "bull_black_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "bull_black_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_idle",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_walk",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_run",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_eat",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_sleep",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_hurt",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_death",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 6
+  },
+  {
+    "id": "ram_white_guard",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_attack",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
+  },
+  {
+    "id": "ram_white_voice",
+    "hashesAndMirror": true,
+    "margin": true,
+    "uniqueFrames": 8
   }
 ]

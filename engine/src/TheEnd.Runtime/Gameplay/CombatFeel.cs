@@ -86,6 +86,18 @@ public sealed class CombatFeel
         var ofHero = targetId == world.PlayerId || e.SourceId == world.PlayerId;
         var body = Of(targetId);
         seed++;
+        if (e.Bleeding == true)
+        {
+            // Blood runs by itself: a few drops and the number, no blow, no shake.
+            if (ofHero && e.Amount is > 0 and var lost) numbers.Add((now, targetId, target.X, target.Z, lost, "hit", targetId == world.PlayerId, seed));
+            for (var i = 0; i < 4; i++)
+            {
+                if (drops.Count >= MaxDrops) drops.RemoveAt(0);
+                double turn = Roll(seed, i, 0) * Math.Tau, speed = .2 + Roll(seed, i, 1) * .5, up = .2 + Roll(seed, i, 2) * .5;
+                drops.Add(new(now, target.X, target.Z, Math.Cos(turn) * speed, Math.Sin(turn) * speed, up, .03 + Roll(seed, i, 3) * .03, (up + Math.Sqrt(up * up + 2 * Gravity * DropFrom)) / Gravity, (int)(Roll(seed, i, 4) * 1000)));
+            }
+            return;
+        }
         if (e.Kind == "parry")
         {
             marks.Add(("parry", now, x, z, dx, dz, seed));
@@ -144,7 +156,7 @@ public sealed class CombatFeel
         }
         if (actor.Action == "dead") return new(0, hurt, 0);
         // Thrown off balance: rocks back from the parried blow and to and fro, less and less, until it can act again. Seen for as long as it lasts.
-        if (actor.Action == "stagger")
+        if (actor.Action == "stagger" && actor.Down != true)
         {
             var back = (actor.AttackFacingX ?? actor.FacingX) >= 0 ? -1 : 1;
             lean += back * .26 * Math.Cos(actor.ActionTime * 15) * Fade(actor.ActionTime, actor.StunSeconds ?? GameWorld.StaggerSeconds);

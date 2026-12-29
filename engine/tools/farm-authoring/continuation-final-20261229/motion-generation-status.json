@@ -1,0 +1,143 @@
+{
+  "results": [
+    {
+      "id": "goose_white-walk",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-walk.png"
+    },
+    {
+      "id": "goose_white-run",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-run.png"
+    },
+    {
+      "id": "goose_white-eat",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-eat.png"
+    },
+    {
+      "id": "goose_white-sleep",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-sleep.png"
+    },
+    {
+      "id": "goose_white-hurt",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-hurt.png"
+    },
+    {
+      "id": "goose_white-death",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-death.png"
+    },
+    {
+      "id": "goose_white-guard",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-guard.png"
+    },
+    {
+      "id": "goose_white-attack",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-attack.png"
+    },
+    {
+      "id": "goose_white-voice",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\goose_white-voice.png"
+    },
+    {
+      "id": "bull_black-walk",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-walk.png"
+    },
+    {
+      "id": "bull_black-run",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-run.png"
+    },
+    {
+      "id": "bull_black-eat",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-eat.png"
+    },
+    {
+      "id": "bull_black-sleep",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-sleep.png"
+    },
+    {
+      "id": "bull_black-hurt",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-hurt.png"
+    },
+    {
+      "id": "bull_black-death",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-death.png"
+    },
+    {
+      "id": "bull_black-guard",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-guard.png"
+    },
+    {
+      "id": "bull_black-attack",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-attack.png"
+    },
+    {
+      "id": "bull_black-voice",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\bull_black-voice.png"
+    },
+    {
+      "id": "ram_white-walk",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-walk.png"
+    },
+    {
+      "id": "ram_white-run",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-run.png"
+    },
+    {
+      "id": "ram_white-eat",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-eat.png"
+    },
+    {
+      "id": "ram_white-sleep",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-sleep.png"
+    },
+    {
+      "id": "ram_white-hurt",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-hurt.png"
+    },
+    {
+      "id": "ram_white-death",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-death.png"
+    },
+    {
+      "id": "ram_white-guard",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-guard.png"
+    },
+    {
+      "id": "ram_white-attack",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-attack.png"
+    },
+    {
+      "id": "ram_white-voice",
+      "status": "source-generated",
+      "file": "engine\\tools\\farm-authoring\\continuation-final-20261229\\ram_white-voice.png"
+    }
+  ],
+  "total": 27,
+  "completed": 27,
+  "stopped": false,
+  "resolution": "ram_white-hurt copy finished after exec yielded; ram_white-voice generated in one additional built-in call; no art regeneration needed"
+}

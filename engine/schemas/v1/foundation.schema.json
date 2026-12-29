@@ -292,6 +292,13 @@
             "forest_oasis",
             "forest_bloom",
             "forest_dry",
+            "forest_palm",
+            "forest_sandlord",
+            "forest_cactus",
+            "forest_dunes",
+            "forest_bones",
+            "forest_ember",
+            "forest_stones",
             "mount_snow",
             "mount_rock",
             "mount_green",
@@ -2286,6 +2293,12 @@
           "minLength": 1,
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "polearm": {
+          "type": "boolean"
+        },
+        "tallShield": {
+          "type": "boolean"
         }
       }
     },
@@ -3277,6 +3290,23 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 100
+        },
+        "down": {
+          "type": "boolean"
+        },
+        "bleedSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "bleedDamage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "bleedById": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3543,6 +3573,9 @@
         },
         "contactZ": {
           "type": "number"
+        },
+        "bleeding": {
+          "type": "boolean"
         }
       }
     },
@@ -4538,6 +4571,7 @@
             "double",
             "spin",
             "lunge",
+            "slam",
             "passive"
           ]
         },
@@ -4681,6 +4715,16 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000
+        },
+        "bleedDamage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "bleedMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600000
         }
       }
     },

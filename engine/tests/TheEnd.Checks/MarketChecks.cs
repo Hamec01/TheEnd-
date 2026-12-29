@@ -32,7 +32,7 @@ static class MarketChecks
 
     public static void Run(Action<bool, string> check)
     {
-        var parts = new Action<Action<bool, string>>[] { Chain, Hero, Rules }; var found = parts.Select(_ => new List<(bool, string)>()).ToArray();
+        var parts = new Action<Action<bool, string>>[] { Chain, Talk, Hero, Rules }; var found = parts.Select(_ => new List<(bool, string)>()).ToArray();
         Parallel.For(0, parts.Length, i => parts[i]((ok, name) => found[i].Add((ok, name)))); foreach (var (ok, name) in found.SelectMany(f => f)) check(ok, name);
     }
 
@@ -55,6 +55,24 @@ static class MarketChecks
         check(wrong == 0, $"market: not a coin appears or is lost in three days, but for what the city pays in the morning ({coins} coins, {wrong} wrong)"); check(saved && same, "market: a save made while the oven is hot goes on from the same place");
     }
 
+    static void Talk(Action<bool, string> check)
+    {
+        // Who talks stands and looks at the other: walked by their affairs and turned back by the talk at once, people trembled on the spot.
+        var quiet = new GameWorld(World(), 3); GameEvent? before = null; (double X, double Z)? stood = null; var answers = 0; var walked = 0.0; var most = 0; var turns = 0; double side = 0;
+        for (var i = 0; i < 14 * Hour * 2; i++)
+        {
+            quiet.StepPart(); var now = quiet.State(); var word = now.Log.LastOrDefault(e => e.Kind == "say");
+            if (before is not null && now.Actors.FirstOrDefault(a => a.Id == before.SourceId) is { } first)
+            {
+                if (side * first.FacingX < 0) turns++; side = first.FacingX;
+                // Answered: the talk still went on, and the first speaker should not have left the place.
+                if (word is not null && word != before && word.SourceId != before.SourceId && word.Tick - before.Tick < 240 && Math.Abs(word.X!.Value - first.X) + Math.Abs(word.Z!.Value - first.Z) < 12)
+                { answers++; most = Math.Max(most, turns); walked = Math.Max(walked, Math.Sqrt(Math.Pow(first.X - stood!.Value.X, 2) + Math.Pow(first.Z - stood.Value.Z, 2))); }
+            }
+            if (word is not null && word != before) { before = word; turns = 0; side = 0; stood = now.Actors.FirstOrDefault(a => a.Id == word.SourceId) is { } speaker ? (speaker.X, speaker.Z) : (0, 0); }
+        }
+        check(answers > 10 && walked < .6 && most <= 2, $"village: who talks stands and does not turn to and fro ({answers} answers, at most {walked:0.00} m and {most} turns between two words)");
+    }
     static void Hero(Action<bool, string> check)
     {
         var w = new GameWorld(World(), 3); while (w.WorldHour is < 9 or > 10) w.Step(); var hero = GameWorld.PlayerId;

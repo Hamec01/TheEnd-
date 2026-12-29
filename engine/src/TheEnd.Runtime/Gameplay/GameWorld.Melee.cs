@@ -160,7 +160,7 @@ public sealed partial class GameWorld
     /// <summary>The parried striker is thrown off balance: its blow ends and it cannot act for a moment.</summary>
     private static void Stagger(Actor actor)
     {
-        actor.Action = "stagger"; actor.ActionTime = actor.StunFor = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = actor.Heavy = false; actor.CastSkillId = null;
+        actor.Action = "stagger"; actor.ActionTime = actor.StunFor = 0; actor.Attack = null; actor.HasBlade = false; actor.Held = actor.Heavy = false; actor.CastSkillId = null; actor.Down = false;
     }
     /// <summary>An armed NPC sometimes raises its guard against a blow it sees coming: decided once per blow, the same in every replay.</summary>
     private bool MaybeBlock(Actor actor, CharacterDefinition character, Actor target)
@@ -181,7 +181,7 @@ public sealed partial class GameWorld
     private void Aim(Actor player, double x, double z)
     {
         if (player is { Alive: true, Action: "windup", CastSkillId: { } prepared } && skills[prepared].Shape == Leap) { player.CastX = x; player.CastZ = z; return; }
-        if (!player.Alive || player.Action is not ("windup" or "guard") || player.CastSkillId is not null && !Lunges(player)) return;
+        if (!player.Alive || player.Action is not ("windup" or "guard") || player.CastSkillId is not null && !Lunges(player) && !Slams(player)) return;
         double dx = x - player.X, dz = z - player.Z, length = Math.Sqrt(dx * dx + dz * dz);
         if (length < .05) return;
         player.FacingX = player.AttackFacingX = dx / length; player.FacingZ = player.AttackFacingZ = dz / length;

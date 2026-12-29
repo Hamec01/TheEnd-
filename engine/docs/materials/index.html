@@ -86,7 +86,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <li><b>Стены:</b> все 18 картинок Кодекса и 8 готовых образцов Gemini.</li>
 <li><b>Животные:</b> 30 движений волков, 53 движения шести диких зверей и все 182 движения 18 домашних видов. Последние 38: белый гусь — 10, бурая корова — 8, чёрный бык — 10, белый баран — 10. Проверены в Asset Composer, вправо и влево; подробнее — конец пункта 10. <a href="../../art-reviews/farm-final-20261229/README.ru.md">Отчёт и проекты Composer</a>.</li>
 <li><b>Деревянная кружка:</b> <code>wooden_mug</code>, готовый прозрачный PNG 64×64 в <code>engine/assets/market-v1</code>. Два тёмных обруча, вода внутри, ручка справа. Примерена в Composer с готовой кистью чиби. <a href="../../art-reviews/wooden-mug/README.ru.md">Отчёт и примерка</a>.</li>
-<li><b>Остальные закрытые картинки:</b> 23 картинки комнат и пещер, все 10 файлов «Прыжка веры» для пяти земель, скелеты и общая груда костей, четыре значка добычи и три сломанных предмета. В таблице <code>equipment</code> готовы все 31 позиция вне лошадей.</li>
+<li><b>Остальные закрытые картинки:</b> 23 картинки комнат и пещер, все 10 файлов «Прыжка веры» для пяти земель, скелеты и общая груда костей, четыре значка добычи и три сломанных предмета. В таблице <code>equipment</code> готовы 31 прежняя позиция; новые 11 предметов Арталона и 17 позиций лошадей остаются открытыми.</li>
 <li><b>Посадка чиби:</b> <code>sit</code> и <code>rest</code> реализованы для четырёх возрастов, используются готовые ладони. <a href="../../art-reviews/chibi-seated/README.ru.md">Отчёт по посадке</a>. Прежние замечания к <code>chibiWork.test.ts</code> и <code>characterStudioUI.test.tsx</code> учтены в коде тестов: рот исключён из предметов, устаревшая надпись больше не проверяется.</li>
 </ul>
 <p>Ниже сохранены технические требования к наборам. Состояние отдельных картинок определяют строки <code>[x]</code> и <code>[ ]</code>; брать только открытые строки. Проверка очереди: <code>python -X utf8 engine/tools/art-queue-audit.py --open</code>.</p>
@@ -433,6 +433,59 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 </ol>
 </template>
 <template id="task-gemini">
+<h3 id="t-telfaren">13. Тел’фарен: чего не хватает карте</h3>
+<p>Карта Тел’фарена раскрашена: пески, дюны, оазис, лес, дороги. Под города, вулканы и особые места оставлены пустые поляны, на них ничего не растёт. Туда и нужны эти картинки. Деревья, кактусы, дюны, кости и камни уже есть: <b>заново не рисовать</b>.</p>
+<div class="grid"><div class="card"><h4>telfaren_map_plan.jpg</h4><img class="ref" alt="План Тел’фарена с местами под города и вулканы" src="art/telfaren_map_plan.jpg"><p class="mute">план: красные круги — пустые места. Розовое — то, что автор нарисовал раньше</p></div><div class="card"><h4>telfaren_moods.jpg</h4><img class="ref" alt="Дюны, кактусы, огненные деревья и высохшее озеро из игры" src="art/telfaren_moods.jpg"><p class="mute">снимки из редактора: картинки должны подходить к этим краскам</p></div></div>
+<p><b>Для всех:</b> PNG с прозрачным фоном, свет слева сверху, без земли под ногами и без тени на ней, вид тот же, что у домов <code>telfaren_sandstone_house</code> и деревьев. Дома — 140 точек на метр ширины, горы — 48 точек на метр.</p>
+<h4>Сначала: горы и вулканы</h4>
+<table>
+<tr><th>Что</th><th>Имя картинки</th><th>Размер в игре</th><th>Как выглядит</th></tr>
+<tr><td>Песчаные горы, набор частей</td><td><code>mount_kit_v1_sand_…</code></td><td>как у серых гор</td><td>те же 34 части с теми же окончаниями, что у <code>mount_kit_v1_rock_…</code> (вершины, хребты, склоны, осыпи, земля): слоистый жёлто-рыжий песчаник, гладкий от ветра. Для хребта вдоль восточного берега</td></tr>
+<tr><td>Вулкан Старый</td><td><code>volcano_old</code></td><td>150 × 95 м</td><td>широкий, край кратера обвален, по склону две застывшие чёрные реки с красными трещинами</td></tr>
+<tr><td>Вулкан Близнец</td><td><code>volcano_twin</code></td><td>130 × 90 м</td><td>два кратера рядом, один дымит, другой спит</td></tr>
+<tr><td>Вулкан Малый</td><td><code>volcano_low</code></td><td>80 × 45 м</td><td>молодой, низкий, чёрный конус, видна лава внутри</td></tr>
+<tr><td>Дым вулкана</td><td><code>volcano_smoke</code></td><td>кадры, 12 штук</td><td>густой серый столб, по кругу; отдельно от горы</td></tr>
+<tr><td>Каменный столб, 3 вида</td><td><code>desert_pillar_1…3</code></td><td>4 × 12 м</td><td>одинокие столбы у Башни Бездны, узкие снизу</td></tr>
+<tr><td>Стена Лабиринта</td><td><code>labyrinth_wall_straight, _corner, _end, _cross</code></td><td>8 × 7 м</td><td>глухая стена из слоистого камня, выше человека втрое; сейчас вместо неё стоят валуны</td></tr>
+</table>
+<h4>Города</h4>
+<table>
+<tr><th>Что</th><th>Имя картинки</th><th>Размер в игре</th><th>Как выглядит</th></tr>
+<tr><td>Гилденфорт: ворота</td><td><code>gildenfort_gate</code></td><td>16 × 13 м</td><td>полированный песчаник и бронза, над воротами чёрный меч, пронзающий золотое солнце</td></tr>
+<tr><td>Гилденфорт: стена и башня</td><td><code>gildenfort_wall, gildenfort_tower</code></td><td>8 × 7 и 8 × 15 м</td><td>ровная кладка, красные полотнища</td></tr>
+<tr><td>Гилденфорт: дворец короны</td><td><code>gildenfort_palace</code></td><td>34 × 26 м</td><td>строгий, ступени, статуи безликих воинов</td></tr>
+<tr><td>Гилденфорт: дома, казарма, рынок</td><td><code>gildenfort_house_1…3, gildenfort_barracks, gildenfort_market</code></td><td>8–16 м</td><td>плоские крыши, навесы от солнца</td></tr>
+<tr><td>Драккенхольм: ворота, стена</td><td><code>drakkenholm_gate, drakkenholm_wall</code></td><td>18 × 14, 8 × 8 м</td><td>чёрный камень и железо, перекрещённые молот и меч; гномья работа</td></tr>
+<tr><td>Драккенхольм: большая кузница</td><td><code>drakkenholm_forge</code></td><td>26 × 20 м</td><td>трубы, горящее нутро; рядом с готовой <code>artalon_forge_citadel</code></td></tr>
+<tr><td>Драккенхольм: вход в шахту, дом</td><td><code>drakkenholm_mine, drakkenholm_house_1…2</code></td><td>10 × 8, 8 × 7 м</td><td>низкие двери, сажа на стенах</td></tr>
+<tr><td>Харроуделл: причал, маяк</td><td><code>harrowdell_pier, harrowdell_lighthouse</code></td><td>20 × 8, 9 × 22 м</td><td>светлое дерево, белёный камень</td></tr>
+<tr><td>Харроуделл: склад, дом, корабль</td><td><code>harrowdell_warehouse, harrowdell_house_1…2, harrowdell_ship</code></td><td>14, 8, 26 м</td><td>канаты, бочки, выцветшие паруса</td></tr>
+</table>
+<h4>Особые места</h4>
+<table>
+<tr><th>Что</th><th>Имя картинки</th><th>Размер в игре</th><th>Как выглядит</th></tr>
+<tr><td>Башня Бездны</td><td><code>abyss_tower</code></td><td>18 × 34 м</td><td>чёрная, без окон, сверху обломана, у подножья трещина с тёмно-лиловым светом. Рядом не хочется стоять</td></tr>
+<tr><td>Башня Знания</td><td><code>knowledge_tower</code></td><td>18 × 34 м</td><td>светлая, стройная, вокруг вершины кружит песок; академия магии у озера</td></tr>
+<tr><td>Рунные столбы Поля Молчания, 4 вида</td><td><code>silence_pillar_1…4</code></td><td>1,6 × 5 м</td><td>будто обугленные кости; врезанные старые руны</td></tr>
+<tr><td>Те же столбы, руны горят</td><td><code>silence_pillar_1_lit…4_lit</code></td><td>1,6 × 5 м</td><td>тот же рисунок, руны светятся мертвенно-белым; никакого тепла в цвете</td></tr>
+<tr><td>Туман Поля Молчания</td><td><code>silence_mist</code></td><td>кадры, 8 штук</td><td>плотный, низкий, стоит на месте</td></tr>
+<tr><td>Гномьи развалины</td><td><code>dwarf_ruin_wall_1…2, dwarf_ruin_corner</code></td><td>8 × 4 м</td><td>две стены и осыпавшийся угол, наполовину в песке</td></tr>
+<tr><td>Тир’Калем: дом воды</td><td><code>tirkalem_water_house</code></td><td>8 × 6 м</td><td>глина, гномьи медные трубы, жёлоб и пустые кувшины</td></tr>
+<tr><td>Тир’Калем: глиняный забор</td><td><code>tirkalem_wall, tirkalem_gate</code></td><td>6 × 2,5 м</td><td>низкий, оплывший от ветра</td></tr>
+<tr><td>Стан Сынов Песчаного Ужа</td><td><code>tribe_terror_totem, tribe_terror_tent</code></td><td>3 × 5, 6 × 4 м</td><td>череп огромной змеи на шесте; палатка из чешуйчатой кожи</td></tr>
+<tr><td>Стан Пепельных Ветров</td><td><code>tribe_ash_totem, tribe_ash_tent</code></td><td>3 × 5, 6 × 4 м</td><td>серые полотнища, на них зола; живут у вулканов</td></tr>
+<tr><td>Стан Хранителей Оазиса</td><td><code>tribe_oasis_totem, tribe_oasis_tent</code></td><td>3 × 5, 6 × 4 м</td><td>зелень и белое, чаша с водой на резном столбе</td></tr>
+</table>
+<h4>Мелочи для дорог и песков</h4>
+<table>
+<tr><th>Что</th><th>Имя картинки</th><th>Размер в игре</th><th>Как выглядит</th></tr>
+<tr><td>Дорожный знак, верстовой камень</td><td><code>road_sign_artalon, road_milestone</code></td><td>1,2 × 2 м</td><td>с мечом и солнцем</td></tr>
+<tr><td>Повозка каравана, целая и брошенная</td><td><code>caravan_wagon, caravan_wagon_wreck</code></td><td>7 × 4 м</td><td>жилая, с решётчатым окном и дверью; вторая без колеса, в песке</td></tr>
+<tr><td>Кости великана, 3 вида</td><td><code>giant_bones_skull, giant_bones_ribs, giant_bones_spine</code></td><td>6–14 м</td><td>для Кладбища зверей: сейчас там только мелкие кости</td></tr>
+<tr><td>Колодец пустыни</td><td><code>desert_well</code></td><td>2,4 × 2,6 м</td><td>глиняный, с навесом из листьев</td></tr>
+<tr><td>Застывшая лава, 3 куска</td><td><code>lava_crust_1…3</code></td><td>6 × 4 м</td><td>лежит на земле, чёрная корка с красными щелями</td></tr>
+<tr><td>Земля: стеклянная корка</td><td><code>ground_sand_glass</code></td><td>плитка 1024 × 1024</td><td>бесшовная земля: песок, спёкшийся в тусклое стекло</td></tr>
+</table>
 <h2 id="t-gemini">Gemini: заданий сейчас нет</h2>
 <p><b>Ничего не рисовать.</b> Все восемь картинок Gemini приняты: камень, дерево и железо хорошие и пойдут в игру. Остальные картинки для стен, 18 штук, начиная с <code>tower_floor</code>, <b>переданы Кодексу</b>. Их не брать, даже когда обновится квота и даже если раньше было обещано продолжить.</p>
 <p>Сделанные файлы лежат в <code>engine/art-reviews/gemini-walls</code>. Не менять и не перерисовывать: по ним Кодекс подбирает камень и дерево.</p>
@@ -1260,9 +1313,9 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | bones_rooster | 320 | bones | мир | скелет петуха, со шпорами, лежит на боку | engine/assets/remains-v1/bones_rooster.png
 
 # 1.11. Арталон: навык «Удар арталонца» (как рисовать — в разделе «Художнику», пункт 12; класть в engine/assets/skill-fx-v1)
-[ ] | shield_slam_wave | 5760 | artalon | мир | «Удар арталонца, волна»: лента из 9 кадров, низкое кольцо нейтральной пыли и камешков бежит по земле от удара щитом
-[ ] | shield_hold_dust | 2048 | artalon | мир | «Удар арталонца, щит поднят»: лента из 8 кадров по кругу, у ног дрожат и приподнимаются песчинки и камешки
-[ ] | spear_flurry | 1280 | artalon | мир | «Удар арталонца, уколы»: лента из 4 разных следов быстрого укола копьём вправо
+[x] | shield_slam_wave | 5760 | artalon | мир | «Удар арталонца, волна»: лента из 9 кадров, низкое кольцо нейтральной пыли и камешков бежит по земле от удара щитом | engine/assets/skill-fx-v1/shield_slam_wave.png
+[x] | shield_hold_dust | 2048 | artalon | мир | «Удар арталонца, щит поднят»: лента из 8 кадров по кругу, у ног дрожат и приподнимаются песчинки и камешки | engine/assets/skill-fx-v1/shield_hold_dust.png
+[x] | spear_flurry | 1280 | artalon | мир | «Удар арталонца, уколы»: лента из 4 разных следов быстрого укола копьём вправо | engine/assets/skill-fx-v1/spear_flurry.png
 
 # 2. Следом: откуда это добывают (жилы, деревья, кусты)
 [x] | vein_tin | 256 | tin | мир | выход породы высотой около метра с хорошо видной жилой: тусклый серо-белый | engine/assets/materials-v1/vein_tin.png
@@ -1776,13 +1829,13 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | ring | Кольцо | materials_ring |
 [x] | amulet | Амулет | materials_amulet |
 # Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)
-[ ] | artalon_tower_shield | Ростовой щит Гильденфорта |  | первым; высокий, прямой верх, слегка выгнут; бронзовая оковка, тёмно-красное поле, в середине золотое солнце, пронзённое чёрным мечом; нижний край окован и сколот
-[ ] | artalon_spear | Копьё легионера Гильденфорта |  | первым; длинный листовидный стальной наконечник, бронзовая втулка, тёмное древко, короткая красная лента, стальной вток; под одну руку со щитом
-[ ] | artalon_cuirass | Доспех легионера Гильденфорта |  | полированная бронза и пластины песочного цвета, солнце с мечом на груди, красная ткань с гербом на наплечниках, короткий красный плащ
-[ ] | artalon_helm | Шлем легионера Гильденфорта |  | бронзовый, закрывает верхнюю половину лица личиной с прорезями для глаз, солнечные лучи на лбу; рот и подбородок открыты
-[ ] | artalon_round_shield | Большой круглый щит Гильденфорта |  | поперечник около 110 точек, бронза, по кругу выбиты сцены побед, в середине солнце
-[ ] | artalon_officer_spear | Копьё офицера Гильденфорта |  | как у легионера, но с золотой насечкой на лезвии и солнцем на втулке
-[ ] | artalon_officer_cuirass | Доспех офицера Гильденфорта |  | та же бронза с золотыми вставками, короткий меч поверх солнца на груди, плащ с золотой каймой
+[x] | artalon_tower_shield | Ростовой щит Гильденфорта | artalon_tower_shield | первым; высокий, прямой верх, слегка выгнут; бронзовая оковка, тёмно-красное поле, в середине золотое солнце, пронзённое чёрным мечом; нижний край окован и сколот
+[x] | artalon_spear | Копьё легионера Гильденфорта | artalon_spear | первым; длинный листовидный стальной наконечник, бронзовая втулка, тёмное древко, короткая красная лента, стальной вток; под одну руку со щитом
+[x] | artalon_cuirass | Доспех легионера Гильденфорта | artalon_cuirass | полированная бронза и пластины песочного цвета, солнце с мечом на груди, красная ткань с гербом на наплечниках, короткий красный плащ
+[x] | artalon_helm | Шлем легионера Гильденфорта | artalon_helm | бронзовый, закрывает верхнюю половину лица личиной с прорезями для глаз, солнечные лучи на лбу; рот и подбородок открыты
+[x] | artalon_round_shield | Большой круглый щит Гильденфорта | artalon_round_shield | поперечник около 110 точек, бронза, по кругу выбиты сцены побед, в середине солнце
+[x] | artalon_officer_spear | Копьё офицера Гильденфорта | artalon_officer_spear | как у легионера, но с золотой насечкой на лезвии и солнцем на втулке
+[x] | artalon_officer_cuirass | Доспех офицера Гильденфорта | artalon_officer_cuirass | та же бронза с золотыми вставками, короткий меч поверх солнца на груди, плащ с золотой каймой
 [ ] | artalon_officer_helm | Шлем офицера Гильденфорта |  | шлем легионера с высоким красным гребнем и золотым ободом
 [ ] | drakkenholm_tower_shield | Щит кузнечного легиона |  | ростовой, тёмная клёпаная сталь с медью, скрещённые молот и меч на фоне солнца, следы окалины
 [ ] | drakkenholm_mask_helm | Шлем кузнечного легиона |  | тёмная сталь, железная полумаска; к готовой кирасе artalon_armor_2
@@ -1807,8 +1860,8 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | horse_emblem_sun | Знак «всадник на фоне солнца» |  | накладка на попону
 </script>
 <script type="application/json" id="extra">
-{"animals":{"hare_grey": "Серый заяц", "bear_brown": "Бурый медведь", "fox_red": "Рыжая лиса", "deer_stag": "Олень с рогами", "deer_doe": "Олениха", "boar_brown": "Бурый вепрь", "dog_mutt": "Дворняга", "cat_tabby": "Полосатая кошка", "hen_brown": "Рыжая курица", "rooster_red": "Рыжий петух", "cow_spotted": "Пятнистая корова", "pig_pink": "Розовая свинья", "sheep_white": "Белая овца", "cat_ginger": "Рыжая кошка", "cat_black": "Чёрная кошка", "dog_shepherd": "Пастушья собака", "dog_hound": "Гончая", "hen_white": "Белая курица", "dog_mastiff": "Сторожевой пёс", "wolf_grey": "Серый волк", "wolf_black": "Чёрный волк", "wolf_white": "Белый волк"},
-"actions":{"hare_grey": ["idle", "walk", "run", "death", "hurt", "alert", "eat", "sleep"], "bear_brown": ["idle", "walk", "run", "attack", "guard", "howl", "death", "hurt", "eat", "sleep"], "fox_red": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "deer_stag": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "deer_doe": ["idle", "walk", "run", "death", "hurt", "alert", "eat", "sleep"], "boar_brown": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "dog_mutt": ["idle", "death", "run", "walk", "eat", "sleep", "hurt", "guard", "attack", "sit", "alert", "voice"], "cat_tabby": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "hen_brown": ["idle", "death", "eat", "run", "walk", "sleep", "hurt", "sit", "voice"], "rooster_red": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "guard", "attack", "voice"], "cow_spotted": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "voice"], "pig_pink": ["idle", "death", "run", "eat", "walk", "sleep", "hurt", "voice"], "sheep_white": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "voice"], "cat_ginger": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "cat_black": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "dog_shepherd": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "dog_hound": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "hen_white": ["idle", "death", "eat", "run", "walk", "sleep", "hurt", "sit", "voice"], "dog_mastiff": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "wolf_grey": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"], "wolf_black": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"], "wolf_white": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"]},
+{"animals":{"hare_grey": "Серый заяц", "bear_brown": "Бурый медведь", "fox_red": "Рыжая лиса", "deer_stag": "Олень с рогами", "deer_doe": "Олениха", "boar_brown": "Бурый вепрь", "dog_mutt": "Дворняга", "cat_tabby": "Полосатая кошка", "hen_brown": "Рыжая курица", "rooster_red": "Рыжий петух", "cow_spotted": "Пятнистая корова", "pig_pink": "Розовая свинья", "sheep_white": "Белая овца", "cat_ginger": "Рыжая кошка", "cat_black": "Чёрная кошка", "dog_shepherd": "Пастушья собака", "dog_hound": "Гончая", "hen_white": "Белая курица", "dog_mastiff": "Сторожевой пёс", "pig_spotted": "Пятнистая свинья", "goose_white": "Белый гусь", "cow_brown": "Бурая корова", "bull_black": "Чёрный бык", "ram_white": "Белый баран", "wolf_grey": "Серый волк", "wolf_black": "Чёрный волк", "wolf_white": "Белый волк"},
+"actions":{"hare_grey": ["idle", "walk", "run", "death", "hurt", "alert", "eat", "sleep"], "bear_brown": ["idle", "walk", "run", "attack", "guard", "howl", "death", "hurt", "eat", "sleep"], "fox_red": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "deer_stag": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "deer_doe": ["idle", "walk", "run", "death", "hurt", "alert", "eat", "sleep"], "boar_brown": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "dog_mutt": ["idle", "death", "run", "walk", "eat", "sleep", "hurt", "guard", "attack", "sit", "alert", "voice"], "cat_tabby": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "hen_brown": ["idle", "death", "eat", "run", "walk", "sleep", "hurt", "sit", "voice"], "rooster_red": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "guard", "attack", "voice"], "cow_spotted": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "voice"], "pig_pink": ["idle", "death", "run", "eat", "walk", "sleep", "hurt", "voice"], "sheep_white": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "voice"], "cat_ginger": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "cat_black": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "dog_shepherd": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "dog_hound": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "hen_white": ["idle", "death", "eat", "run", "walk", "sleep", "hurt", "sit", "voice"], "dog_mastiff": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "pig_spotted": ["idle", "death", "run", "eat", "walk", "sleep", "hurt", "voice"], "goose_white": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "guard", "attack", "voice"], "cow_brown": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "voice"], "bull_black": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "guard", "attack", "voice"], "ram_white": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "guard", "attack", "voice"], "wolf_grey": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"], "wolf_black": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"], "wolf_white": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"]},
 "list":[
 {"s": "trees", "n": "Старый раскидистый дуб", "d": "Толстый ствол и широкая крона. Главное дерево старого леса.", "p": "engine/assets/nature-brush-v2/oak_ancient.png", "w": 8.9},
 {"s": "trees", "n": "Молодой развилистый дуб", "d": "Ствол делится надвое. Для опушек и рощ.", "p": "engine/assets/nature-brush-v2/oak_young.png", "w": 3.8},
@@ -2035,6 +2088,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 {"s": "market", "n": "Ватрушка", "d": "Сладкая круглая выпечка с творогом.", "p": "engine/assets/market-v1/vatrushka.png", "w": 0.4},
 {"s": "market", "n": "Корзина ягод", "d": "Собранные ягоды в корзине.", "p": "engine/assets/market-v1/basket_berries.png", "w": 0.5},
 {"s": "market", "n": "Корзина грибов", "d": "Собранные грибы в корзине.", "p": "engine/assets/market-v1/basket_mushrooms.png", "w": 0.5},
+{"s": "market", "n": "Деревянная кружка", "d": "Деревянная кружка с двумя тёмными обручами, водой внутри и ручкой справа. Для питья героя и жителей.", "p": "engine/assets/market-v1/wooden_mug.png", "w": 0.3},
 {"s": "field", "n": "Всходы", "d": "Пшеница, ступень 1: первые ростки.", "p": "engine/assets/field-v1/wheat_1.png", "w": 0.3},
 {"s": "field", "n": "Зелень", "d": "Пшеница, ступень 2: зелёная трава.", "p": "engine/assets/field-v1/wheat_2.png", "w": 0.5},
 {"s": "field", "n": "Пшеница в рост", "d": "Пшеница, ступень 3: выросла, ещё зелёная.", "p": "engine/assets/field-v1/wheat_3.png", "w": 0.8},

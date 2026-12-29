@@ -14,7 +14,7 @@ public sealed partial class GameWorld
     /// <summary>How long news is told, days.</summary>
     public const int NewsLasts = 3;
     private const string NewsPrefix = "news:";
-    private sealed record Conversation(string A, string B, List<(bool First, string Text)> Lines) { public int Next; public long At; }
+    private sealed record Conversation(string A, string B, List<(bool First, string Text)> Lines) { public int Next; public long At, Began; }
     private readonly List<Conversation> conversations = []; private readonly Queue<string> saidLately = []; private readonly Dictionary<string, long> spokeAt = new(StringComparer.Ordinal);
     private long talksRestUntil; private int spoken;
 
@@ -104,7 +104,7 @@ public sealed partial class GameWorld
         var fit = kind is "chat" ? Talks.Two : [.. Talks.Two.Where(t => t.When.Contains("kind:" + kind) || kind == "befriend" && !t.When.Any(w => w.StartsWith("kind:", StringComparison.Ordinal)))];
         if (Talks.Pick(fit, truth, saidLately, Dice(73)) is not { } speech) return;
         Remember(speech); var (names, women) = WordsFor(a, b, third);
-        conversations.Add(new(one.Id, two.Id, [.. speech.Lines.Select(l => (l.StartsWith("а:", StringComparison.Ordinal), Talks.Fill(l[2..].Trim(), names, women)))]) { At = Tick + 6 });
+        conversations.Add(new(one.Id, two.Id, [.. speech.Lines.Select(l => (l.StartsWith("а:", StringComparison.Ordinal), Talks.Fill(l[2..].Trim(), names, women)))]) { At = Tick + 6, Began = Tick });
     }
     private bool Free(Actor actor) => actor.Action == "idle" && !actor.Scared && actor.Quarry is null && !Indoors(actor) && actor.Mends is null && actor.Work is null && !Talking(actor.Id) && !(activeDialogue is not null && Distance(actor, Player) < InteractDistance + 1);
     private void KeepTalks()
@@ -112,7 +112,9 @@ public sealed partial class GameWorld
         for (var i = conversations.Count - 1; i >= 0; i--)
         {
             var talk = conversations[i];
-            if (Find(talk.A) is not { Alive: true, Action: "idle", Scared: false, Quarry: null } a || Find(talk.B) is not { Alive: true, Action: "idle", Scared: false, Quarry: null } b || lawLevel > 1 || Distance(a, b) > 9) { conversations.RemoveAt(i); continue; }
+            if (Find(talk.A) is not { Alive: true, Action: "idle", Scared: false, Quarry: null } a || Find(talk.B) is not { Alive: true, Action: "idle", Scared: false, Quarry: null } b || lawLevel > 1 || Distance(a, b) > 9
+                || Tick > talk.Began && Math.Min(a.Stood, b.Stood) < Tick) // Something more pressing has called one of them away.
+                { conversations.RemoveAt(i); continue; }
             Face(a, b.X, b.Z); Face(b, a.X, a.Z); if (Tick < talk.At) continue;
             if (talk.Next >= talk.Lines.Count) { conversations.RemoveAt(i); talksRestUntil = Tick + 150 + (long)(Dice(77) * 200); continue; }
             var (first, text) = talk.Lines[talk.Next++]; Speak(first ? a : b, text); talk.At = Tick + 40 + text.Length * 3 / 2;

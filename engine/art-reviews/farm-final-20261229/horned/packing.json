@@ -1,0 +1,1535 @@
+{
+  "prepared": [
+    "bull_black"
+  ],
+  "pending": [
+    {
+      "id": "ram_white",
+      "missing": [
+        "voice"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        32,
+        83,
+        389,
+        272
+      ],
+      "placement": [
+        103,
+        117,
+        313,
+        219
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        470,
+        80,
+        393,
+        275
+      ],
+      "placement": [
+        99,
+        115,
+        316,
+        221
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        907,
+        74,
+        399,
+        281
+      ],
+      "placement": [
+        94,
+        110,
+        321,
+        226
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1351,
+        86,
+        402,
+        269
+      ],
+      "placement": [
+        94,
+        120,
+        323,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        32,
+        535,
+        390,
+        263
+      ],
+      "placement": [
+        103,
+        124,
+        314,
+        212
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        478,
+        533,
+        387,
+        266
+      ],
+      "placement": [
+        105,
+        122,
+        311,
+        214
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        916,
+        532,
+        393,
+        267
+      ],
+      "placement": [
+        101,
+        121,
+        316,
+        215
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "idle",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1362,
+        527,
+        391,
+        272
+      ],
+      "placement": [
+        103,
+        117,
+        315,
+        219
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        29,
+        87,
+        394,
+        271
+      ],
+      "placement": [
+        101,
+        118,
+        317,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        458,
+        88,
+        408,
+        268
+      ],
+      "placement": [
+        89,
+        120,
+        328,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        900,
+        88,
+        410,
+        270
+      ],
+      "placement": [
+        88,
+        119,
+        330,
+        217
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1338,
+        88,
+        417,
+        270
+      ],
+      "placement": [
+        84,
+        119,
+        335,
+        217
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        18,
+        532,
+        407,
+        270
+      ],
+      "placement": [
+        92,
+        119,
+        327,
+        217
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        463,
+        533,
+        405,
+        269
+      ],
+      "placement": [
+        93,
+        120,
+        326,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        900,
+        531,
+        413,
+        271
+      ],
+      "placement": [
+        88,
+        118,
+        332,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "walk",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-walk.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1355,
+        531,
+        398,
+        271
+      ],
+      "placement": [
+        98,
+        118,
+        320,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        27,
+        90,
+        391,
+        273
+      ],
+      "placement": [
+        99,
+        116,
+        315,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        450,
+        85,
+        413,
+        274
+      ],
+      "placement": [
+        83,
+        116,
+        332,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        891,
+        70,
+        425,
+        288
+      ],
+      "placement": [
+        81,
+        90,
+        342,
+        232
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1331,
+        83,
+        428,
+        248
+      ],
+      "placement": [
+        78,
+        136,
+        344,
+        200
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        9,
+        530,
+        417,
+        253
+      ],
+      "placement": [
+        85,
+        132,
+        335,
+        204
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        448,
+        536,
+        417,
+        268
+      ],
+      "placement": [
+        81,
+        108,
+        335,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        898,
+        537,
+        411,
+        270
+      ],
+      "placement": [
+        87,
+        119,
+        331,
+        217
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "run",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-run.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1355,
+        537,
+        395,
+        271
+      ],
+      "placement": [
+        98,
+        118,
+        318,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        31,
+        83,
+        391,
+        275
+      ],
+      "placement": [
+        102,
+        115,
+        315,
+        221
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        467,
+        115,
+        401,
+        243
+      ],
+      "placement": [
+        96,
+        141,
+        323,
+        195
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        909,
+        129,
+        394,
+        229
+      ],
+      "placement": [
+        96,
+        152,
+        317,
+        184
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1357,
+        134,
+        380,
+        240
+      ],
+      "placement": [
+        99,
+        143,
+        306,
+        193
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        28,
+        579,
+        377,
+        243
+      ],
+      "placement": [
+        100,
+        141,
+        303,
+        195
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        470,
+        571,
+        397,
+        231
+      ],
+      "placement": [
+        99,
+        150,
+        319,
+        186
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        912,
+        560,
+        398,
+        242
+      ],
+      "placement": [
+        98,
+        141,
+        320,
+        195
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "eat",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-eat.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1356,
+        528,
+        393,
+        274
+      ],
+      "placement": [
+        98,
+        116,
+        316,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        36,
+        149,
+        384,
+        195
+      ],
+      "placement": [
+        106,
+        179,
+        309,
+        157
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        480,
+        143,
+        382,
+        200
+      ],
+      "placement": [
+        107,
+        175,
+        307,
+        161
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        923,
+        138,
+        378,
+        205
+      ],
+      "placement": [
+        107,
+        171,
+        304,
+        165
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1367,
+        132,
+        377,
+        211
+      ],
+      "placement": [
+        107,
+        166,
+        303,
+        170
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        37,
+        581,
+        378,
+        206
+      ],
+      "placement": [
+        107,
+        170,
+        304,
+        166
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        480,
+        592,
+        383,
+        195
+      ],
+      "placement": [
+        107,
+        179,
+        308,
+        157
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        923,
+        596,
+        385,
+        191
+      ],
+      "placement": [
+        107,
+        182,
+        310,
+        154
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "sleep",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1366,
+        599,
+        386,
+        188
+      ],
+      "placement": [
+        106,
+        185,
+        311,
+        151
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        31,
+        90,
+        386,
+        269
+      ],
+      "placement": [
+        102,
+        120,
+        311,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        454,
+        74,
+        390,
+        286
+      ],
+      "placement": [
+        86,
+        106,
+        314,
+        230
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        899,
+        61,
+        369,
+        300
+      ],
+      "placement": [
+        87,
+        95,
+        297,
+        241
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1361,
+        76,
+        383,
+        284
+      ],
+      "placement": [
+        102,
+        108,
+        308,
+        228
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        32,
+        531,
+        385,
+        273
+      ],
+      "placement": [
+        103,
+        116,
+        310,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        477,
+        533,
+        383,
+        270
+      ],
+      "placement": [
+        104,
+        119,
+        308,
+        217
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        919,
+        534,
+        385,
+        269
+      ],
+      "placement": [
+        104,
+        120,
+        310,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "hurt",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-hurt.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1362,
+        534,
+        385,
+        269
+      ],
+      "placement": [
+        103,
+        120,
+        310,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        30,
+        84,
+        393,
+        274
+      ],
+      "placement": [
+        102,
+        116,
+        316,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        465,
+        106,
+        405,
+        252
+      ],
+      "placement": [
+        95,
+        133,
+        326,
+        203
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        905,
+        138,
+        411,
+        224
+      ],
+      "placement": [
+        92,
+        156,
+        331,
+        180
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1339,
+        190,
+        421,
+        176
+      ],
+      "placement": [
+        85,
+        194,
+        339,
+        142
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        11,
+        636,
+        422,
+        174
+      ],
+      "placement": [
+        86,
+        196,
+        339,
+        140
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        455,
+        637,
+        422,
+        173
+      ],
+      "placement": [
+        87,
+        197,
+        339,
+        139
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        898,
+        637,
+        423,
+        173
+      ],
+      "placement": [
+        87,
+        197,
+        340,
+        139
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "death",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-death.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1342,
+        637,
+        423,
+        173
+      ],
+      "placement": [
+        87,
+        197,
+        340,
+        139
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        30,
+        85,
+        388,
+        274
+      ],
+      "placement": [
+        102,
+        116,
+        312,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        474,
+        90,
+        393,
+        269
+      ],
+      "placement": [
+        102,
+        120,
+        316,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        911,
+        112,
+        384,
+        247
+      ],
+      "placement": [
+        97,
+        137,
+        309,
+        199
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1340,
+        126,
+        400,
+        233
+      ],
+      "placement": [
+        85,
+        149,
+        322,
+        187
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        14,
+        573,
+        397,
+        236
+      ],
+      "placement": [
+        89,
+        146,
+        319,
+        190
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        461,
+        576,
+        394,
+        230
+      ],
+      "placement": [
+        91,
+        151,
+        317,
+        185
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        906,
+        565,
+        393,
+        241
+      ],
+      "placement": [
+        93,
+        142,
+        316,
+        194
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "guard",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-guard.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1358,
+        532,
+        392,
+        271
+      ],
+      "placement": [
+        100,
+        118,
+        315,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        30,
+        84,
+        386,
+        271
+      ],
+      "placement": [
+        102,
+        118,
+        311,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        459,
+        120,
+        398,
+        233
+      ],
+      "placement": [
+        90,
+        149,
+        320,
+        187
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        897,
+        133,
+        416,
+        220
+      ],
+      "placement": [
+        86,
+        159,
+        335,
+        177
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1334,
+        144,
+        433,
+        208
+      ],
+      "placement": [
+        81,
+        169,
+        348,
+        167
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        12,
+        578,
+        426,
+        219
+      ],
+      "placement": [
+        87,
+        160,
+        343,
+        176
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        462,
+        571,
+        404,
+        226
+      ],
+      "placement": [
+        92,
+        154,
+        325,
+        182
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        908,
+        559,
+        398,
+        239
+      ],
+      "placement": [
+        95,
+        144,
+        320,
+        192
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "attack",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-attack.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1359,
+        528,
+        384,
+        271
+      ],
+      "placement": [
+        101,
+        118,
+        309,
+        218
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        28,
+        89,
+        391,
+        268
+      ],
+      "placement": [
+        100,
+        120,
+        315,
+        216
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        471,
+        77,
+        391,
+        279
+      ],
+      "placement": [
+        100,
+        112,
+        315,
+        224
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        912,
+        67,
+        402,
+        289
+      ],
+      "placement": [
+        98,
+        104,
+        323,
+        232
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1350,
+        66,
+        401,
+        290
+      ],
+      "placement": [
+        94,
+        103,
+        323,
+        233
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        25,
+        512,
+        398,
+        288
+      ],
+      "placement": [
+        98,
+        104,
+        320,
+        232
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        473,
+        527,
+        388,
+        273
+      ],
+      "placement": [
+        101,
+        116,
+        312,
+        220
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        916,
+        533,
+        389,
+        267
+      ],
+      "placement": [
+        101,
+        121,
+        313,
+        215
+      ]
+    },
+    {
+      "id": "bull_black",
+      "action": "voice",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-voice.png",
+      "scale": 0.8044362292051754,
+      "crop": [
+        1361,
+        533,
+        388,
+        267
+      ],
+      "placement": [
+        102,
+        121,
+        312,
+        215
+      ]
+    }
+  ]
+}

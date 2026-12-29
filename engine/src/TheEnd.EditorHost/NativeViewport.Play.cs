@@ -25,13 +25,20 @@ public sealed partial class NativeViewport
         public ProjectDocument Project => Goods.Known(WallTops.Housed(Package.Project));
     }
     /// <summary>Drawn side per actor. Presentation state: not part of saves or rules.</summary>
-    private readonly Dictionary<string, bool> drawnLeft = [];
+    private readonly Dictionary<string, bool> drawnLeft = []; private readonly Dictionary<string, double> turnedAt = [];
+    /// <summary>One of the people who has just turned does not turn back at once: going round a corner is not trembling. Seconds.</summary>
+    private const double TurnsAgain = .3;
     private bool DrawnLeft(ActorState actor)
     {
         // During a blow the figure looks where the blow goes, even when it steps another way.
         // In a whirl it turns with the weapon: there is no front view, so it looks to the side the blade is on.
         var facingX = WhirlSide(actor) ?? (actor.Action is "windup" or "active" or "recovery" ? actor.AttackFacingX ?? actor.FacingX : actor.FacingX);
         var left = TheEnd.Runtime.Gameplay.VisualFacing.IsLeft(drawnLeft.GetValueOrDefault(actor.Id), facingX);
+        if (drawnLeft.TryGetValue(actor.Id, out var was) && was != left)
+        {
+            if (actor.Id != GameWorld.PlayerId && actor.Action == "idle" && feelNow >= turnedAt.GetValueOrDefault(actor.Id) && feelNow - turnedAt.GetValueOrDefault(actor.Id, -9) < TurnsAgain) return was;
+            turnedAt[actor.Id] = feelNow;
+        }
         drawnLeft[actor.Id] = left;
         return left;
     }
@@ -339,7 +346,7 @@ public sealed partial class NativeViewport
         if (DrawRemains(actor, character, position)) return;
         if (dead) tint = Rotten(tint, actor);
         if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = (float)Beasts.TallOf(beast) * (actor.Growth is { } grown && grown < 1 ? BeastSize(actor) : 1);
-        else if (character is not null && LookIdOf(actor, character) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : isHero && BendOf(actor) is { } bend ? DrawBent(actor, bend, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
+        else if (character is not null && LookIdOf(actor, character) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : actor.Down == true ? DrawFallen(actor, () => DrawRig(lookId, actor, character, project, position)) : isHero && BendOf(actor) is { } bend ? DrawBent(actor, bend, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
         {
@@ -371,10 +378,10 @@ public sealed partial class NativeViewport
     private (string Clip, DateTime Started) ChooseClip(ActorState actor, CharacterDefinition character, ProjectDocument project, DateTime now, string attackClip)
     {
         var previous = motionState.TryGetValue(actor.Id, out var known) ? known : (Clip: "", Started: now, Hp: actor.Hp, HitAt: DateTime.MinValue);
-        var hitAt = actor.Hp < previous.Hp - .01 ? now : previous.HitAt;
+        var hitAt = actor.Hp < previous.Hp - .01 - (actor.BleedDamage ?? 0) ? now : previous.HitAt;
         var skillShape = actor.CastSkillId is { } skill ? project.Skills.FirstOrDefault(x => x.Id == skill)?.Shape : null;
         var clip = actor.Action == "dead" ? "death"
-            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { SkillBlow.Spin => actor.Moving ? "run" : "idle", GameWorld.Leap or SkillRules.Bash => "idle", "area" => "rally_shout", "cone" or "dash" => "slash_combo", _ => attackClip }
+            : actor.Action is "windup" or "active" or "recovery" ? skillShape switch { SkillBlow.Spin => actor.Moving ? "run" : "idle", GameWorld.Leap or GameWorld.Slam or SkillRules.Bash => "idle", "area" => "rally_shout", "cone" or "dash" => "slash_combo", _ => attackClip }
             : (now - hitAt).TotalSeconds < .35 ? "hit"
             : !actor.Moving ? "idle" : (actor.Id == GameWorld.PlayerId ? playWorld?.Sprinting == true : character.MoveSpeed >= 4.5) ? "run" : "walk";
         // Attacks restart with every new action ID so each swing plays from its first frame.
@@ -424,6 +431,7 @@ public sealed partial class NativeViewport
             switch (skill.Shape)
             {
                 case GameWorld.Leap: DrawLeapAim(actor, skill, isHero); break;
+                case GameWorld.Slam: DrawSlamAim(actor, skill, isHero); break;
                 case SkillBlow.Spin: DrawWhirlReach(actor, skill, project, isHero); break;
                 case SkillBlow.Lunge: DrawLungeWay(actor, skill, project, origin, facing, isHero); break;
                 case SkillBlow.Double when playWorld is { } fight && MeleeView.Current(project, fight, actor) is { } twice: DrawFan(origin, facing, (float)twice.Reach + .4f, (float)Math.Abs((twice.ArcTo ?? 0) - (twice.ArcFrom ?? 0)), color); break;
@@ -473,7 +481,7 @@ public sealed partial class NativeViewport
     private void DrawEffect(EffectState effect, ProjectDocument project)
     {
         if (effect.Kind is "arrow" or "stuck") { if (!OnGround(effect)) DrawArrow(effect); return; }
-        if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill || skill.Shape == GameWorld.Leap) return;
+        if (project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is not { } skill || skill.Shape is GameWorld.Leap or GameWorld.Slam) return;
         if (skill.Shape == SkillRules.Bash) { DrawBash(effect, skill); return; }
         var entryId = effect.Kind == "impact" ? skill.ImpactVfxEntryId ?? skill.VfxEntryId : skill.VfxEntryId;
         var center = new XPoint((float)effect.X, (float)effect.Z);
@@ -759,7 +767,7 @@ public sealed partial class NativeViewport
         if (msg == WM_KEYDOWN)
         {
             if (slot >= 0 && PlayerWindow == PlayerHud.Skills && PickedSkill is { } chosen) { Send(new() { Type = "assignSkill", SkillId = chosen, Slot = slot }); PickedSkill = null; return true; }
-            if (slot >= 0 && SkillFor(attachment.Project, world, slot) is { Shape: GameWorld.Leap or SkillBlow.Spin or SkillBlow.Double or SkillBlow.Lunge } leap)
+            if (slot >= 0 && SkillFor(attachment.Project, world, slot) is { Shape: GameWorld.Leap or GameWorld.Slam or SkillBlow.Spin or SkillBlow.Double or SkillBlow.Lunge } leap)
             {
                 // Held, not pressed: the crouch or the whirl begins at once and is let go with the button; a double blow answers the press itself. Repeats are not new presses.
                 if (leapKey is not null) return true;

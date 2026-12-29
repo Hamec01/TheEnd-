@@ -1,0 +1,249 @@
+[
+  {
+    "file": "cow_brown-1.png",
+    "species": "cow_brown",
+    "actions": [
+      "idle",
+      "walk"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "cow_brown-2.png",
+    "species": "cow_brown",
+    "actions": [
+      "run",
+      "eat"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "cow_brown-3.png",
+    "species": "cow_brown",
+    "actions": [
+      "sleep",
+      "hurt"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "cow_brown-4.png",
+    "species": "cow_brown",
+    "actions": [
+      "death",
+      "voice"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "goose_white-1.png",
+    "species": "goose_white",
+    "actions": [
+      "idle",
+      "walk"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "goose_white-2.png",
+    "species": "goose_white",
+    "actions": [
+      "run",
+      "eat"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "goose_white-3.png",
+    "species": "goose_white",
+    "actions": [
+      "sleep",
+      "hurt"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "goose_white-4.png",
+    "species": "goose_white",
+    "actions": [
+      "death",
+      "guard"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "goose_white-5.png",
+    "species": "goose_white",
+    "actions": [
+      "attack",
+      "voice"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "bull_black-1.png",
+    "species": "bull_black",
+    "actions": [
+      "idle",
+      "walk"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "bull_black-2.png",
+    "species": "bull_black",
+    "actions": [
+      "run",
+      "eat"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "bull_black-3.png",
+    "species": "bull_black",
+    "actions": [
+      "sleep",
+      "hurt"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "bull_black-4.png",
+    "species": "bull_black",
+    "actions": [
+      "death",
+      "guard"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "bull_black-5.png",
+    "species": "bull_black",
+    "actions": [
+      "attack",
+      "voice"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "ram_white-1.png",
+    "species": "ram_white",
+    "actions": [
+      "idle",
+      "walk"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "ram_white-2.png",
+    "species": "ram_white",
+    "actions": [
+      "run",
+      "eat"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "ram_white-3.png",
+    "species": "ram_white",
+    "actions": [
+      "sleep",
+      "hurt"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "ram_white-4.png",
+    "species": "ram_white",
+    "actions": [
+      "death",
+      "guard"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  },
+  {
+    "file": "ram_white-5.png",
+    "species": "ram_white",
+    "actions": [
+      "attack",
+      "voice"
+    ],
+    "profiles": [
+      "right",
+      "left"
+    ],
+    "source": "native Composer exports"
+  }
+]

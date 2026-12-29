@@ -1,0 +1,23 @@
+{
+  "id": "bull_black",
+  "name": "Чёрный бык",
+  "kind": "bull",
+  "pixelsPerMetre": 128,
+  "heightMetres": 1.7,
+  "lengthMetres": 2.8,
+  "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+  "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+  "action": "sleep",
+  "fps": 4,
+  "loop": true,
+  "holdLast": false,
+  "references": [
+    "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+  ],
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. SLEEP, a subtle eight-cel breathing loop. Goose sits low with both feet tucked, long neck folded back and head nestled under near wing, eyes CLOSED. Mammals lie belly-down with legs naturally folded beneath them, head rests low and eyes CLOSED. Calm sleeping posture, not standing, not dead. Same body volume as idle, no zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet.",
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-f9b37b62-1346-4d73-8373-ddae7bb0e453.png",
+  "portableSource": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-sleep.png",
+  "mode": "built-in image_gen",
+  "status": "artist-reviewed-installed-author-approval-pending",
+  "nativeReview": "engine/art-reviews/farm-final-20261229/native/asset-composer-project.json"
+}

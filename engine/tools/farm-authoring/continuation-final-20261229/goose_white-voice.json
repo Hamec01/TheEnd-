@@ -1,0 +1,22 @@
+{
+  "id": "goose_white",
+  "name": "Белый гусь",
+  "kind": "goose",
+  "pixelsPerMetre": 320,
+  "heightMetres": 0.85,
+  "lengthMetres": 0.8,
+  "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+  "action": "voice",
+  "fps": 10,
+  "loop": false,
+  "holdLast": false,
+  "references": [
+    "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+  ],
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. VOICE ONCE: 1neutral,2inhales and lifts head,3-5jaw/bill clearly opens for the animal's call,6jaw/bill closes,7-8neutral. Goose HONKS with neck extended up and orange bill open, bull MOOS with broad muzzle open and nose ring retained, ram BLEATS with small lower-jaw movement. Feet planted and physical body dimensions fixed. No text, sound glyphs, musical notes or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet.",
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-429fc965-946d-4178-8db3-5d3a4bf532bb.png",
+  "portableSource": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+  "mode": "built-in image_gen",
+  "status": "artist-reviewed-installed-author-approval-pending",
+  "nativeReview": "engine/art-reviews/farm-final-20261229/native/asset-composer-project.json"
+}

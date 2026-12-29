@@ -91,6 +91,19 @@ public static class TerrainCovers
         return [new(27, .97, large), new(15, .4, foothills)];
     }
 
+    // Tel'faren: the plants of the lore and the pictures of the desert.
+    private static CoverPlant Lore(string id, double aspect, double height, string group = "trees") => new("pic_" + id, height, aspect, group);
+    private static CoverPlant Desert(string id, double aspect, double height, string group = Flat) => new("telfaren_desert_v1_" + id, height, aspect, group);
+    /// <summary>Lies on the ground, as a dune does: one walks over it, and it is seen from afar.</summary>
+    internal const string Flat = "flat";
+    private static readonly CoverPlant RainPalm = Lore("tree_rain_palm", .667, 8), SaharaShade = Lore("tree_sahara_shade", 1.49, 5.6), SandLord = Lore("tree_sand_lord", 1.049, 7.4), Thorn = Lore("tree_thorntrunk", .66, 6), BloodRoot = Lore("tree_blood_root", .811, 6.4),
+        Sunflame = Lore("tree_sunflame", 1.095, 6.4), Tarhol = Lore("tree_tarhol_fire", .947, 7), FlameVortex = Lore("tree_flame_vortex", .831, 6.4),
+        Kalendra = Lore("plant_kalendra", .938, .8, "props"), Silidora = Lore("plant_silidora", .691, .9, "props"), Artanvaar = Lore("plant_artanvaar", .879, .8, "props"), Cinderwort = Lore("plant_cinderwort", .805, .8, "props"), WeepGrass = Lore("plant_weep_grass", .848, .9, "props"),
+        Flameseed = Lore("bush_flameseed", .98, 1.5, "bushes"), Agave = Desert("desert_agave", 1.1642, 1.1, "bushes"), DesertScrub = Desert("desert_scrub", 1.2062, 1.5, "bushes"),
+        Saguaro = Desert("cactus_saguaro", .6306, 3.6, "cactus"), Columnar = Desert("cactus_columnar", .6760, 3.2, "cactus"), Pricklypear = Desert("cactus_pricklypear", 1.1273, 1.9, "cactus"), Barrel = Desert("cactus_barrel", 1.0600, 1.3, "cactus"), MoonCactus = Lore("cactus_moon_cactus", .977, 1.3, "cactus"), PozhenCactus = Lore("cactus_pozhen_cactus", 1.274, 1.1, "cactus"),
+        DuneCrescent = Desert("dune_crescent", 2.5871, 6), DuneRidge = Desert("dune_ridge_s", 2.9945, 5.4), DuneMound = Desert("dune_mound", 2.1198, 6), DuneWaves = Desert("dune_twin_wave", 3.1176, 5), Ripples = Desert("sand_ripples", 1.3047, 4), CrackedClay = Desert("sand_cracked_clay", 1.3082, 4), SandPebbles = Desert("sand_pebbles", 1.4127, 2.2), DryGrass = Desert("sand_dry_grass", 1.3867, 1.7), BeastBones = Desert("sand_beast_bones", 1.5991, 3.4), BrokenPots = Desert("sand_broken_pots", 1.5897, 1.6),
+        Sandstone = Lore("node_sandstone", 1.016, 5, "stones"), Rock = Lore("node_rock", 1.143, 3.4, "stones"), Basalt = Lore("node_basalt", 1.094, 3, "stones");
+
     public static readonly IReadOnlyDictionary<string, CoverRow[]> Rows = new Dictionary<string, CoverRow[]>(StringComparer.Ordinal)
     {
         ["forest_leaf"] = [new(4, .72, Mix([Oak, Elm, Maple, Birch, Alder, Chestnut, Aspen], "oak_ancient", "oak_young", "chestnut_shaggy", "birch_forked", "beech_twins", "maple_scarlet", "aspen_gold", "linden_round")),
@@ -118,6 +131,14 @@ public static class TerrainCovers
         ["forest_dry"] = [new(8, .5, Mix([Juniper, Dead], "juniper_crooked", "tree_dead_dry", "acacia_umbrella", "olive_gnarled", "pine_leaning")),
             new(8, .5, Mix([Scrub], "sagebrush", "heather_purple")), Decor("lavender_flowers", "steppe_grass"),
             Meadow(.35, Poppies, Pack("lavender_flowers"), Pack("steppe_grass")), Berries(.35, JuniperBush, Rosehip), Wood(.35, Branches, Stump, Pebbles)],
+        ["forest_palm"] = [new(6, .5, RainPalm, RainPalm, RainPalm, SaharaShade, Pack("poplar_twins")), new(7, .4, Agave, Fern, Pack("sedge_marsh")),
+            Meadow(.6, Silidora, WeepGrass, Artanvaar, Kalendra), new(9, .25, Reeds, Pack("steppe_grass"), Branches)],
+        ["forest_sandlord"] = [new(11, .6, SandLord, SandLord, SandLord, SaharaShade), new(9, .3, DesertScrub, Pack("sagebrush"), Agave), new(8, .35, DryGrass, SandPebbles, DryGrass), new(1.8, .4, Kalendra, Silidora) { Patch = 24 }],
+        ["forest_cactus"] = [new(9, .5, Saguaro, Columnar, Pricklypear, Barrel, Saguaro, Pricklypear), new(23, .4, MoonCactus, PozhenCactus), new(8, .3, Agave, DesertScrub), new(12, .4, SandPebbles, DryGrass)],
+        ["forest_dunes"] = [new(21, .72, DuneCrescent, DuneRidge, DuneMound, DuneWaves), new(13, .45, Ripples, Ripples, DryGrass)],
+        ["forest_bones"] = [new(17, .3, Thorn, Dead, Pack("tree_dead_dry")), new(24, .4, BeastBones, BeastBones, BrokenPots), new(14, .45, CrackedClay, SandPebbles, DryGrass), new(12, .3, DesertScrub)],
+        ["forest_ember"] = [new(9, .5, Sunflame, Tarhol, FlameVortex, BloodRoot), new(16, .5, Basalt), new(8, .4, Flameseed, DesertScrub), new(1.8, .4, Cinderwort) { Patch = 22 }],
+        ["forest_stones"] = [new(4, .97, Sandstone, Sandstone, Rock), new(9, .3, SandPebbles)],
         ["mount_snow"] = Mountains(Mix([Range("snow", 2.253, Big), Range("glacier", 1.537, Big)], "snow_twin_spires", "glacier_folded", "snow_knife_ridge", "snow_dome")),
         ["mount_rock"] = MountainKit.Rows("mount_rock") ?? Mountains(Mix([Range("granite", 1.659, Big), Range("basalt", 1.556, Big), Range("limestone", 1.499, Big)], "granite_horn", "limestone_split", "basalt_columns")),
         ["mount_green"] = Mountains(Mix([Range("green", 1.502, Big), Range("forest", 1.556, Big)], "granite_horn", "limestone_split", "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
@@ -147,7 +168,7 @@ public readonly record struct CoverItem(CoverPlant Plant, double X, double Z, do
     public double? Foot(double x) => Plant.Shape is { } shape && shape.At(Across(x), out _, out var to) ? Top + to * Height : null;
     private double Across(double x) { var u = (x - Left) / Width; return Flip ? 1 - u : u; }
     /// <summary>What stops the hero, by the same law as a placed object; null when one walks through: in a forest only trunks stand in the way. A mountain stops by its outline, see <see cref="CoverField.Mountain"/>.</summary>
-    public PhysicsComponent? Footprint => Plant.Mountain || Plant.Group is "props" or "bushes" || WorldLaw.Walkable(Plant.LibraryId) ? null : WorldLaw.Footprint("environment", Plant.Group, Width);
+    public PhysicsComponent? Footprint => Plant.Mountain || Plant.Group is "props" or "bushes" or TerrainCovers.Flat || WorldLaw.Walkable(Plant.LibraryId) ? null : WorldLaw.Footprint("environment", Plant.Group, Width);
 }
 /// <summary>A place kept free: a house, a person, the hero's start.</summary>
 public readonly record struct CoverClearing(double X, double Z, double Radius);

@@ -1,0 +1,26 @@
+{
+  "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/wooden_mug.png",
+  "sourceSha256": "7dd8db767f93be624a09fff5ae4cf4431d310056c3a34ba1b36dc4ee5cffa6be",
+  "crop": [
+    298,
+    121,
+    1156,
+    990
+  ],
+  "scale": 0.06444188722669736,
+  "size": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    60
+  ],
+  "bounds": [
+    4,
+    4,
+    60,
+    60
+  ],
+  "sha256": "cc97e666058f531945a6aacbc7c1df523ee06e0d40984a35205a34587611baf5"
+}

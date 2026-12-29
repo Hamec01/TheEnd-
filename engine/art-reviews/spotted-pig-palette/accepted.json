@@ -1,0 +1,37 @@
+{
+  "species": "pig_spotted",
+  "actions": [
+    "pig_spotted_idle",
+    "pig_spotted_death",
+    "pig_spotted_run",
+    "pig_spotted_eat",
+    "pig_spotted_walk",
+    "pig_spotted_sleep",
+    "pig_spotted_hurt",
+    "pig_spotted_voice"
+  ],
+  "artistReviewed": true,
+  "authorApprovalPending": true,
+  "sourceFramesUnchanged": 64,
+  "otherAnimationRecordsUnchanged": 136,
+  "nativeReviewSheets": {
+    "pig_spotted-idle-right-review.png": "5a9195903b203f79fa82087b09b87dd7549418f1c662a7e6622da2940864bb10",
+    "pig_spotted-idle-left-review.png": "70787c26a099f39762545f4b5d592125009d18dfcf57f55464f0965289b723f0",
+    "pig_spotted-death-right-review.png": "c1c2336f6187f28a829e7492573ea0fcfd2ac4e612c13a4e509fcc99249f9a2b",
+    "pig_spotted-death-left-review.png": "c841572ec22c300e5617e84edec927f711e341624eacdd86dce1460d616197b3",
+    "pig_spotted-run-right-review.png": "4b8c3ff642eaa28fff81fd8d62bd5223dc63b89d79ee8ef09a332fff2d000236",
+    "pig_spotted-run-left-review.png": "0230ae8a586da162914b790213547e669bb76c9d4456019e96ac4a3deb153c2b",
+    "pig_spotted-eat-right-review.png": "35f71afdf4f8265b32a9301cc39754e63f9d4342375fd8fe46ad41260383009e",
+    "pig_spotted-eat-left-review.png": "819e480c05b225d898701222e85a2830bb6474c2670c47f8c4780062dd5053bb",
+    "pig_spotted-walk-right-review.png": "d2c1f5b6c58e928e807396a1b53508cd5d59bc60a5cdcb0ae991222a1eb2c446",
+    "pig_spotted-walk-left-review.png": "06d4fd1e5b911767c46989bc91c88b9ff74622f9e9ac5bf41dcc2d4c0faae5ea",
+    "pig_spotted-sleep-right-review.png": "fdd9c103c6b406e5ddf81daa40062e2174ecc8328362c42ecd61b37a63eaa7f4",
+    "pig_spotted-sleep-left-review.png": "fdd2053bd4b89b58efb97fb7b6efb551716576dd3d40def46a8c28142508f838",
+    "pig_spotted-hurt-right-review.png": "253b13b9ae254c6f6c4be59a8a0fd2c96a20d021a8ad961542ef8ce988605949",
+    "pig_spotted-hurt-left-review.png": "9d8936d5f3cceece4dfa5511b0c11839d26cee15185f578007a58fcf1df432c3",
+    "pig_spotted-voice-right-review.png": "9aea5c0cce136649db0d712f62c037592c615396067d9bfcae93728d377d80f5",
+    "pig_spotted-voice-left-review.png": "4bde1456567b7d71698127a00576cc0e39e84a1f29f80535c5ae4841de73745e"
+  },
+  "method": "native editable SVG colour transfer of accepted pig_pink cels",
+  "anatomicalXray": "unsupported for monolithic painted cels"
+}

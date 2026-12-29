@@ -1,0 +1,479 @@
+[
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "walk",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. WALK in place, eight distinct phases of a natural gait, common foot baseline. Alternate contacts and lifted feet; do not slide the whole body. Goose: two webbed feet alternate with a slight waddle, wings folded. Mammal: four anatomically correct cloven-hoof steps, no extra or fused legs. First/final pose joins. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "run",
+    "fps": 12,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. RUN in place: eight distinct energetic phases with at least one clearly airborne middle cel, gathering and extension. Goose runs on two webbed feet and FLAPS both wings in a COMPACT arc; wing tips stay below the crown of the extended neck, not flying. Bull gallops with weight; ram bounds powerfully. Fixed head/body size; compact stride; first/final join. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "eat",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. EAT, a natural grazing cycle: 1standing,2neck lowers,3head approaches ground,4-5bill/muzzle touches the shared ground baseline,6rises,7-8returns to standing. Goose pecks with orange bill, mammals graze with mouths. No food, grass or props. Ribcage size and four/two limbs unchanged. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "sleep",
+    "fps": 4,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. SLEEP, a subtle eight-cel breathing loop. Goose sits low with both feet tucked, long neck folded back and head nestled under near wing, eyes CLOSED. Mammals lie belly-down with legs naturally folded beneath them, head rests low and eyes CLOSED. Calm sleeping posture, not standing, not dead. Same body volume as idle, no zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "hurt",
+    "fps": 16,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. HURT / recoil ONCE: 1neutral,2startled recoil,3maximum short flinch with eyes squeezing and head/neck drawing back,4hesitation,5recover,6-8neutral. Keep feet/body anatomically plausible. No blood, injury marks, stars, effects or symbols. The animal never changes identity. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. DEATH, a clear full fall onto the NEAR SIDE: 1standing,2legs buckle,3shoulder rolls toward viewer,4falls onto flank,5settles,6-8EXACT SAME motionless side-lying final pose. Eyes fully CLOSED, cheek/bill rests on ground at RIGHT, neck slack, limbs extend SIDEWAYS beside belly. Goose neck lies slack out to right, a wing lies partly open on ground and two webbed feet lie beside belly. NOT belly-down sleeping crouch or tucked-head sleep. Mammals retain horns/tail and all four cloven hooves visible. No blood, gore, bones, effects or symbols. Fixed physical size through collapse. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "guard",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. GUARD / threat loop. Goose stretches its long neck HORIZONTALLY toward RIGHT, bill open hissing, wings slightly raised to look formidable while two feet brace; neck length stays constant. Bull lowers broad horned head, scrapes ground with one FRONT hoof, thick neck tense. Ram lowers spiral-horned head, firm four-hoof stance, threatening tiny weight shifts. Eight distinct breathing/weight phases, first/final join. No opponent, ground, dust or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "attack",
+    "fps": 12,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. ATTACK ONCE toward empty space at RIGHT. Eight phases: 1-2windup,3-5decisive contact,6-8recover to neutral. Goose thrusts the long neck forward and PINCHES with its beak, bill closes on frame4, short forward body lean and partly spread compact wings for balance; feet brace, no hands. Bull thrusts horns/forehead forward with a short powerful braced body lunge; ram drives curled horns/forehead forward with a compact headbutt. Keep horn anatomy, head size and all limbs. No opponent, victim, blood, weapons or effects. No whole-frame zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "voice",
+    "fps": 10,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament. VOICE ONCE: 1neutral,2inhales and lifts head,3-5jaw/bill clearly opens for the animal's call,6jaw/bill closes,7-8neutral. Goose HONKS with neck extended up and orange bill open, bull MOOS with broad muzzle open and nose ring retained, ram BLEATS with small lower-jaw movement. Feet planted and physical body dimensions fixed. No text, sound glyphs, musical notes or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "walk",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. WALK in place, eight distinct phases of a natural gait, common foot baseline. Alternate contacts and lifted feet; do not slide the whole body. Goose: two webbed feet alternate with a slight waddle, wings folded. Mammal: four anatomically correct cloven-hoof steps, no extra or fused legs. First/final pose joins. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "run",
+    "fps": 12,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. RUN in place: eight distinct energetic phases with at least one clearly airborne middle cel, gathering and extension. Goose runs on two webbed feet and FLAPS both wings in a COMPACT arc; wing tips stay below the crown of the extended neck, not flying. Bull gallops with weight; ram bounds powerfully. Fixed head/body size; compact stride; first/final join. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "eat",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. EAT, a natural grazing cycle: 1standing,2neck lowers,3head approaches ground,4-5bill/muzzle touches the shared ground baseline,6rises,7-8returns to standing. Goose pecks with orange bill, mammals graze with mouths. No food, grass or props. Ribcage size and four/two limbs unchanged. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "sleep",
+    "fps": 4,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. SLEEP, a subtle eight-cel breathing loop. Goose sits low with both feet tucked, long neck folded back and head nestled under near wing, eyes CLOSED. Mammals lie belly-down with legs naturally folded beneath them, head rests low and eyes CLOSED. Calm sleeping posture, not standing, not dead. Same body volume as idle, no zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "hurt",
+    "fps": 16,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. HURT / recoil ONCE: 1neutral,2startled recoil,3maximum short flinch with eyes squeezing and head/neck drawing back,4hesitation,5recover,6-8neutral. Keep feet/body anatomically plausible. No blood, injury marks, stars, effects or symbols. The animal never changes identity. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. DEATH, a clear full fall onto the NEAR SIDE: 1standing,2legs buckle,3shoulder rolls toward viewer,4falls onto flank,5settles,6-8EXACT SAME motionless side-lying final pose. Eyes fully CLOSED, cheek/bill rests on ground at RIGHT, neck slack, limbs extend SIDEWAYS beside belly. Goose neck lies slack out to right, a wing lies partly open on ground and two webbed feet lie beside belly. NOT belly-down sleeping crouch or tucked-head sleep. Mammals retain horns/tail and all four cloven hooves visible. No blood, gore, bones, effects or symbols. Fixed physical size through collapse. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "guard",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. GUARD / threat loop. Goose stretches its long neck HORIZONTALLY toward RIGHT, bill open hissing, wings slightly raised to look formidable while two feet brace; neck length stays constant. Bull lowers broad horned head, scrapes ground with one FRONT hoof, thick neck tense. Ram lowers spiral-horned head, firm four-hoof stance, threatening tiny weight shifts. Eight distinct breathing/weight phases, first/final join. No opponent, ground, dust or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "attack",
+    "fps": 12,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. ATTACK ONCE toward empty space at RIGHT. Eight phases: 1-2windup,3-5decisive contact,6-8recover to neutral. Goose thrusts the long neck forward and PINCHES with its beak, bill closes on frame4, short forward body lean and partly spread compact wings for balance; feet brace, no hands. Bull thrusts horns/forehead forward with a short powerful braced body lunge; ram drives curled horns/forehead forward with a compact headbutt. Keep horn anatomy, head size and all limbs. No opponent, victim, blood, weapons or effects. No whole-frame zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "bull_black",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "action": "voice",
+    "fps": 10,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/bull_black-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. VOICE ONCE: 1neutral,2inhales and lifts head,3-5jaw/bill clearly opens for the animal's call,6jaw/bill closes,7-8neutral. Goose HONKS with neck extended up and orange bill open, bull MOOS with broad muzzle open and nose ring retained, ram BLEATS with small lower-jaw movement. Feet planted and physical body dimensions fixed. No text, sound glyphs, musical notes or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "walk",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. WALK in place, eight distinct phases of a natural gait, common foot baseline. Alternate contacts and lifted feet; do not slide the whole body. Goose: two webbed feet alternate with a slight waddle, wings folded. Mammal: four anatomically correct cloven-hoof steps, no extra or fused legs. First/final pose joins. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "run",
+    "fps": 12,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. RUN in place: eight distinct energetic phases with at least one clearly airborne middle cel, gathering and extension. Goose runs on two webbed feet and FLAPS both wings in a COMPACT arc; wing tips stay below the crown of the extended neck, not flying. Bull gallops with weight; ram bounds powerfully. Fixed head/body size; compact stride; first/final join. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "eat",
+    "fps": 6,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. EAT, a natural grazing cycle: 1standing,2neck lowers,3head approaches ground,4-5bill/muzzle touches the shared ground baseline,6rises,7-8returns to standing. Goose pecks with orange bill, mammals graze with mouths. No food, grass or props. Ribcage size and four/two limbs unchanged. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "sleep",
+    "fps": 4,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. SLEEP, a subtle eight-cel breathing loop. Goose sits low with both feet tucked, long neck folded back and head nestled under near wing, eyes CLOSED. Mammals lie belly-down with legs naturally folded beneath them, head rests low and eyes CLOSED. Calm sleeping posture, not standing, not dead. Same body volume as idle, no zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "hurt",
+    "fps": 16,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. HURT / recoil ONCE: 1neutral,2startled recoil,3maximum short flinch with eyes squeezing and head/neck drawing back,4hesitation,5recover,6-8neutral. Keep feet/body anatomically plausible. No blood, injury marks, stars, effects or symbols. The animal never changes identity. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "holdLast": true,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. DEATH, a clear full fall onto the NEAR SIDE: 1standing,2legs buckle,3shoulder rolls toward viewer,4falls onto flank,5settles,6-8EXACT SAME motionless side-lying final pose. Eyes fully CLOSED, cheek/bill rests on ground at RIGHT, neck slack, limbs extend SIDEWAYS beside belly. Goose neck lies slack out to right, a wing lies partly open on ground and two webbed feet lie beside belly. NOT belly-down sleeping crouch or tucked-head sleep. Mammals retain horns/tail and all four cloven hooves visible. No blood, gore, bones, effects or symbols. Fixed physical size through collapse. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "guard",
+    "fps": 8,
+    "loop": true,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. GUARD / threat loop. Goose stretches its long neck HORIZONTALLY toward RIGHT, bill open hissing, wings slightly raised to look formidable while two feet brace; neck length stays constant. Bull lowers broad horned head, scrapes ground with one FRONT hoof, thick neck tense. Ram lowers spiral-horned head, firm four-hoof stance, threatening tiny weight shifts. Eight distinct breathing/weight phases, first/final join. No opponent, ground, dust or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "attack",
+    "fps": 12,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. ATTACK ONCE toward empty space at RIGHT. Eight phases: 1-2windup,3-5decisive contact,6-8recover to neutral. Goose thrusts the long neck forward and PINCHES with its beak, bill closes on frame4, short forward body lean and partly spread compact wings for balance; feet brace, no hands. Bull thrusts horns/forehead forward with a short powerful braced body lunge; ram drives curled horns/forehead forward with a compact headbutt. Keep horn anatomy, head size and all limbs. No opponent, victim, blood, weapons or effects. No whole-frame zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "action": "voice",
+    "fps": 10,
+    "loop": false,
+    "holdLast": false,
+    "references": [
+      "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. VOICE ONCE: 1neutral,2inhales and lifts head,3-5jaw/bill clearly opens for the animal's call,6jaw/bill closes,7-8neutral. Goose HONKS with neck extended up and orange bill open, bull MOOS with broad muzzle open and nose ring retained, ram BLEATS with small lower-jaw movement. Feet planted and physical body dimensions fixed. No text, sound glyphs, musical notes or effects. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet."
+  }
+]

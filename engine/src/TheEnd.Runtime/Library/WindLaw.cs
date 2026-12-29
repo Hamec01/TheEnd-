@@ -12,7 +12,7 @@ public static class WindLaw
     public const double Most = .036;
 
     private static readonly HashSet<string> Living = [.. TerrainCovers.Rows.Values.SelectMany(rows => rows).SelectMany(r => r.Plants)
-        .Where(p => p.Group == "trees" && !p.LibraryId.Contains("dead", StringComparison.Ordinal) && !p.LibraryId.Contains("snag", StringComparison.Ordinal)).Select(p => p.LibraryId)];
+        .Where(p => p.Group == "trees" && !p.LibraryId.Contains("dead", StringComparison.Ordinal) && !p.LibraryId.Contains("snag", StringComparison.Ordinal) && !p.LibraryId.Contains("thorntrunk", StringComparison.Ordinal) && !p.LibraryId.Contains("blood_root", StringComparison.Ordinal)).Select(p => p.LibraryId)];
     /// <summary>A living tree: dry ones do not bend.</summary>
     public static bool Bends(string? libraryId) => libraryId is not null && Living.Contains(libraryId);
 

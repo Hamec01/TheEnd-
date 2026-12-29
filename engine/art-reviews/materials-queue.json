@@ -1048,6 +1048,19 @@
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
         "done": false,
+        "id": "skill_artalon_strike",
+        "columns": [
+          "[ ]",
+          "skill_artalon_strike",
+          "128",
+          "artalon",
+          "сумка",
+          "«Удар арталонца»: воин бьёт краем большого щита в землю, от него кольцо пыли, над щитом поднято копьё"
+        ]
+      },
+      {
+        "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
+        "done": false,
         "id": "skill_third_arrow",
         "columns": [
           "[ ]",
@@ -2162,6 +2175,20 @@
           "мир",
           "обломки повозки: борта врозь, колесо лежит отдельно",
           "engine/assets/matter-fire-v1/market_cart_broken.png"
+        ]
+      },
+      {
+        "section": "# 1.9.1. Кружка (простая вещь в руку, в том же стиле, что миска теста; класть в engine/assets/market-v1)",
+        "done": true,
+        "id": "wooden_mug",
+        "columns": [
+          "[x]",
+          "wooden_mug",
+          "64",
+          "matter",
+          "мир",
+          "деревянная кружка для питья: стоит прямо, вид сбоку и чуть сверху, внутри видна вода, ручка справа, два тёмных обруча; прозрачный фон, без теней; из неё пьют герой и жители, сейчас вместо неё нарисованная кодом",
+          "engine/assets/market-v1/wooden_mug.png"
         ]
       },
       {
@@ -3454,106 +3481,114 @@
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_idle",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_walk",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: идёт шагом; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_run",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: бежит; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_eat",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_sleep",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: спит лёжа; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_hurt",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_death",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "pig_spotted_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "pig_spotted_voice",
           "4096",
           "pig",
           "мир",
-          "свинья пятнистая: подаёт голос; лента из 8 кадров, вправо и влево"
+          "свинья пятнистая: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/pig_spotted_voice-right.png"
         ]
       },
       {
@@ -3950,132 +3985,142 @@
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_idle",
           "4096",
           "goose",
           "мир",
-          "гусь: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "гусь: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_walk",
           "4096",
           "goose",
           "мир",
-          "гусь: идёт шагом; лента из 8 кадров, вправо и влево"
+          "гусь: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_run",
           "4096",
           "goose",
           "мир",
-          "гусь: бежит; лента из 8 кадров, вправо и влево"
+          "гусь: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_eat",
           "4096",
           "goose",
           "мир",
-          "гусь: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "гусь: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_sleep",
           "4096",
           "goose",
           "мир",
-          "гусь: спит лёжа; лента из 8 кадров, вправо и влево"
+          "гусь: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_hurt",
           "4096",
           "goose",
           "мир",
-          "гусь: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "гусь: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_death",
           "4096",
           "goose",
           "мир",
-          "гусь: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "гусь: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_guard",
           "4096",
           "goose",
           "мир",
-          "гусь: грозит; лента из 8 кадров, вправо и влево"
+          "гусь: грозит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_guard-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_attack",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_attack",
           "4096",
           "goose",
           "мир",
-          "гусь: бьёт; лента из 8 кадров, вправо и влево"
+          "гусь: бьёт; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_attack-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "goose_white_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "goose_white_voice",
           "4096",
           "goose",
           "мир",
-          "гусь: подаёт голос; лента из 8 кадров, вправо и влево"
+          "гусь: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/goose_white_voice-right.png"
         ]
       },
       {
@@ -4192,236 +4237,254 @@
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_idle",
           "4096",
           "cow",
           "мир",
-          "корова бурая: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "корова бурая: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_walk",
           "4096",
           "cow",
           "мир",
-          "корова бурая: идёт шагом; лента из 8 кадров, вправо и влево"
+          "корова бурая: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_run",
           "4096",
           "cow",
           "мир",
-          "корова бурая: бежит; лента из 8 кадров, вправо и влево"
+          "корова бурая: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_eat",
           "4096",
           "cow",
           "мир",
-          "корова бурая: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "корова бурая: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_sleep",
           "4096",
           "cow",
           "мир",
-          "корова бурая: спит лёжа; лента из 8 кадров, вправо и влево"
+          "корова бурая: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_hurt",
           "4096",
           "cow",
           "мир",
-          "корова бурая: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "корова бурая: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_death",
           "4096",
           "cow",
           "мир",
-          "корова бурая: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "корова бурая: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "cow_brown_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "cow_brown_voice",
           "4096",
           "cow",
           "мир",
-          "корова бурая: подаёт голос; лента из 8 кадров, вправо и влево"
+          "корова бурая: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/cow_brown_voice-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_idle",
           "4096",
           "bull",
           "мир",
-          "бык: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "бык: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_walk",
           "4096",
           "bull",
           "мир",
-          "бык: идёт шагом; лента из 8 кадров, вправо и влево"
+          "бык: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_run",
           "4096",
           "bull",
           "мир",
-          "бык: бежит; лента из 8 кадров, вправо и влево"
+          "бык: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_eat",
           "4096",
           "bull",
           "мир",
-          "бык: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "бык: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_sleep",
           "4096",
           "bull",
           "мир",
-          "бык: спит лёжа; лента из 8 кадров, вправо и влево"
+          "бык: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_hurt",
           "4096",
           "bull",
           "мир",
-          "бык: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "бык: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_death",
           "4096",
           "bull",
           "мир",
-          "бык: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "бык: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_guard",
           "4096",
           "bull",
           "мир",
-          "бык: грозит; лента из 8 кадров, вправо и влево"
+          "бык: грозит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_guard-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_attack",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_attack",
           "4096",
           "bull",
           "мир",
-          "бык: бьёт; лента из 8 кадров, вправо и влево"
+          "бык: бьёт; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_attack-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "bull_black_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "bull_black_voice",
           "4096",
           "bull",
           "мир",
-          "бык: подаёт голос; лента из 8 кадров, вправо и влево"
+          "бык: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/bull_black_voice-right.png"
         ]
       },
       {
@@ -4538,132 +4601,142 @@
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_idle",
           "4096",
           "ram",
           "мир",
-          "баран: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "баран: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_walk",
           "4096",
           "ram",
           "мир",
-          "баран: идёт шагом; лента из 8 кадров, вправо и влево"
+          "баран: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_run",
           "4096",
           "ram",
           "мир",
-          "баран: бежит; лента из 8 кадров, вправо и влево"
+          "баран: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_eat",
           "4096",
           "ram",
           "мир",
-          "баран: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "баран: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_sleep",
           "4096",
           "ram",
           "мир",
-          "баран: спит лёжа; лента из 8 кадров, вправо и влево"
+          "баран: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_hurt",
           "4096",
           "ram",
           "мир",
-          "баран: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "баран: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_death",
           "4096",
           "ram",
           "мир",
-          "баран: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "баран: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_guard",
           "4096",
           "ram",
           "мир",
-          "баран: грозит; лента из 8 кадров, вправо и влево"
+          "баран: грозит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_guard-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_attack",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_attack",
           "4096",
           "ram",
           "мир",
-          "баран: бьёт; лента из 8 кадров, вправо и влево"
+          "баран: бьёт; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_attack-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "ram_white_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "ram_white_voice",
           "4096",
           "ram",
           "мир",
-          "баран: подаёт голос; лента из 8 кадров, вправо и влево"
+          "баран: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/ram_white_voice-right.png"
         ]
       },
       {
@@ -4720,6 +4793,48 @@
           "мир",
           "скелет петуха, со шпорами, лежит на боку",
           "engine/assets/remains-v1/bones_rooster.png"
+        ]
+      },
+      {
+        "section": "# 1.11. Арталон: навык «Удар арталонца» (как рисовать — в разделе «Художнику», пункт 12; класть в engine/assets/skill-fx-v1)",
+        "done": true,
+        "id": "shield_slam_wave",
+        "columns": [
+          "[x]",
+          "shield_slam_wave",
+          "5760",
+          "artalon",
+          "мир",
+          "«Удар арталонца, волна»: лента из 9 кадров, низкое кольцо нейтральной пыли и камешков бежит по земле от удара щитом",
+          "engine/assets/skill-fx-v1/shield_slam_wave.png"
+        ]
+      },
+      {
+        "section": "# 1.11. Арталон: навык «Удар арталонца» (как рисовать — в разделе «Художнику», пункт 12; класть в engine/assets/skill-fx-v1)",
+        "done": true,
+        "id": "shield_hold_dust",
+        "columns": [
+          "[x]",
+          "shield_hold_dust",
+          "2048",
+          "artalon",
+          "мир",
+          "«Удар арталонца, щит поднят»: лента из 8 кадров по кругу, у ног дрожат и приподнимаются песчинки и камешки",
+          "engine/assets/skill-fx-v1/shield_hold_dust.png"
+        ]
+      },
+      {
+        "section": "# 1.11. Арталон: навык «Удар арталонца» (как рисовать — в разделе «Художнику», пункт 12; класть в engine/assets/skill-fx-v1)",
+        "done": true,
+        "id": "spear_flurry",
+        "columns": [
+          "[x]",
+          "spear_flurry",
+          "1280",
+          "artalon",
+          "мир",
+          "«Удар арталонца, уколы»: лента из 4 разных следов быстрого укола копьём вправо",
+          "engine/assets/skill-fx-v1/spear_flurry.png"
         ]
       },
       {
@@ -10631,8 +10746,7 @@
       }
     ],
     "openBySection": {
-      "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)": 7,
-      "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)": 46,
+      "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)": 8,
       "# 3. Позже: значки остальных материалов, вещей и зелий": 1
     },
     "checkedMissingFiles": []
@@ -11362,6 +11476,138 @@
         ]
       },
       {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_tower_shield",
+        "columns": [
+          "[x]",
+          "artalon_tower_shield",
+          "Ростовой щит Гильденфорта",
+          "artalon_tower_shield",
+          "первым; высокий, прямой верх, слегка выгнут; бронзовая оковка, тёмно-красное поле, в середине золотое солнце, пронзённое чёрным мечом; нижний край окован и сколот"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_spear",
+        "columns": [
+          "[x]",
+          "artalon_spear",
+          "Копьё легионера Гильденфорта",
+          "artalon_spear",
+          "первым; длинный листовидный стальной наконечник, бронзовая втулка, тёмное древко, короткая красная лента, стальной вток; под одну руку со щитом"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_cuirass",
+        "columns": [
+          "[x]",
+          "artalon_cuirass",
+          "Доспех легионера Гильденфорта",
+          "artalon_cuirass",
+          "полированная бронза и пластины песочного цвета, солнце с мечом на груди, красная ткань с гербом на наплечниках, короткий красный плащ"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_helm",
+        "columns": [
+          "[x]",
+          "artalon_helm",
+          "Шлем легионера Гильденфорта",
+          "artalon_helm",
+          "бронзовый, закрывает верхнюю половину лица личиной с прорезями для глаз, солнечные лучи на лбу; рот и подбородок открыты"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_round_shield",
+        "columns": [
+          "[x]",
+          "artalon_round_shield",
+          "Большой круглый щит Гильденфорта",
+          "artalon_round_shield",
+          "поперечник около 110 точек, бронза, по кругу выбиты сцены побед, в середине солнце"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_officer_spear",
+        "columns": [
+          "[x]",
+          "artalon_officer_spear",
+          "Копьё офицера Гильденфорта",
+          "artalon_officer_spear",
+          "как у легионера, но с золотой насечкой на лезвии и солнцем на втулке"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": true,
+        "id": "artalon_officer_cuirass",
+        "columns": [
+          "[x]",
+          "artalon_officer_cuirass",
+          "Доспех офицера Гильденфорта",
+          "artalon_officer_cuirass",
+          "та же бронза с золотыми вставками, короткий меч поверх солнца на груди, плащ с золотой каймой"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": false,
+        "id": "artalon_officer_helm",
+        "columns": [
+          "[ ]",
+          "artalon_officer_helm",
+          "Шлем офицера Гильденфорта",
+          "",
+          "шлем легионера с высоким красным гребнем и золотым ободом"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": false,
+        "id": "drakkenholm_tower_shield",
+        "columns": [
+          "[ ]",
+          "drakkenholm_tower_shield",
+          "Щит кузнечного легиона",
+          "",
+          "ростовой, тёмная клёпаная сталь с медью, скрещённые молот и меч на фоне солнца, следы окалины"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": false,
+        "id": "drakkenholm_mask_helm",
+        "columns": [
+          "[ ]",
+          "drakkenholm_mask_helm",
+          "Шлем кузнечного легиона",
+          "",
+          "тёмная сталь, железная полумаска; к готовой кирасе artalon_armor_2"
+        ]
+      },
+      {
+        "section": "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)",
+        "done": false,
+        "id": "harrowdell_shield",
+        "columns": [
+          "[ ]",
+          "harrowdell_shield",
+          "Щит Харроуделла",
+          "",
+          "вытянутый овал около 110 точек, просмолённое дерево и кожа, синяя волна и рыба с мечом в пасти; к готовой кирасе artalon_armor_6"
+        ]
+      },
+      {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
         "done": false,
         "id": "horse_common_bay",
@@ -11567,6 +11813,7 @@
       }
     ],
     "openBySection": {
+      "# Арталон: снаряжение воинов (пункт 12 в разделе «Художнику»)": 4,
       "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)": 17
     },
     "checkedMissingFiles": []

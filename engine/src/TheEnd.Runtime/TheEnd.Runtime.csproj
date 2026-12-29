@@ -15,6 +15,7 @@
     <Content Include="../../assets/nature-brush-v2/*.png;../../assets/nature-brush-v2/manifest.json"
              Link="asset-packs/nature-brush-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/telfaren-desert-v1/*.png;../../assets/telfaren-desert-v1/manifest.json" Link="asset-packs/telfaren-desert-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/matter-fire-v1/*.png;../../assets/matter-fire-v1/manifest.json" Link="asset-packs/matter-fire-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/combat-fx-v1/*.png;../../assets/combat-fx-v1/manifest.json" Link="asset-packs/combat-fx-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/chibi-wolves-v1/*-right.png;../../assets/chibi-wolves-v1/manifest.json" Link="asset-packs/chibi-wolves-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

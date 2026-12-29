@@ -34,6 +34,14 @@ public static class CoverChecks
         check(trees.All(t => Math.Sqrt(Math.Pow(t.X - 250, 2) + Math.Pow(t.Z - 250, 2)) >= 12) && trees.All(t => Math.Sqrt(Math.Pow(t.X - 360, 2) + Math.Pow(t.Z - 360, 2)) >= 18), "covers: nothing grows at a house or where the brush cleared");
         check(!new CoverField([], null, null, null, [], side, side).Items(0, 0, side, side).Any() && new CoverField([], null, null, null, [], side, side).Empty, "covers: a world without forests pays nothing");
 
+        // Tel'faren: every desert is its own, its pictures are all there, one walks over a dune and not through a rock.
+        var deserts = new[] { "forest_palm", "forest_sandlord", "forest_cactus", "forest_dunes", "forest_bones", "forest_ember", "forest_stones" }; var things0 = TerrainCovers.Rows.Where(r => deserts.Contains(r.Key)).SelectMany(r => r.Value).SelectMany(r => r.Plants).DistinctBy(p => p.LibraryId).Where(p => !p.LibraryId.StartsWith("nature_v1_", StringComparison.Ordinal)).ToList();
+        var badly = things0.Where(p => { try { var s = library.Find(p.LibraryId); return Math.Abs(p.Aspect * s.Height / s.Width - 1) > .01; } catch (Exception e) when (e is KeyNotFoundException or InvalidDataException) { return true; } }).Select(p => p.LibraryId).ToList();
+        check(badly.Count == 0 && things0.Count > 30, $"covers: every picture of the deserts is in the library with its own proportions ({things0.Count}; wrong: {string.Join(", ", badly)})");
+        var first = deserts.ToDictionary(d => d, d => Field([Stroke(d, d, 200, (512, 512))]).Items(256, 256, 768, 768)); string Main(string d) => first[d].GroupBy(i => i.Plant.LibraryId).MaxBy(g => g.Count(i => i.Plant.Group is not ("props" or "bushes")))!.Key;
+        check(deserts.Select(Main).Distinct().Count() == deserts.Length && first.Values.All(v => v.Count > 100), $"covers: no two deserts look alike ({string.Join(", ", deserts.Select(Main))})");
+        check(first["forest_dunes"].All(i => i.Footprint is null) && first["forest_stones"].Where(i => i.Plant.Group == "stones").All(i => i.Footprint is not null) && first["forest_cactus"].Any(i => i.Plant.Group == "cactus" && i.Footprint is not null), "covers: one walks over dunes, not through rocks and cacti");
+
         // Baked from afar: neighbouring squares join, and the picture is asked only for what is there.
         var dot = new byte[64 * 64 * 4]; for (var i = 0; i < dot.Length; i += 4) { dot[i] = 10; dot[i + 1] = 200; dot[i + 2] = 30; dot[i + 3] = 255; }
         var picture = CoverPicture.Make(dot, 64, 64, 64);

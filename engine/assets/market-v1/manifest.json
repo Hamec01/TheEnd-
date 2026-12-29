@@ -562,6 +562,21 @@
       ],
       "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 22_02_17.png",
       "sha256": "42f1e1a6aaa8d890463968304bebd1a4aad5997c64d160916dafe7bc76870cb5"
+    },
+    {
+      "id": "wooden_mug",
+      "name": "Деревянная кружка",
+      "file": "wooden_mug.png",
+      "width": 64,
+      "height": 64,
+      "metres": 0.32,
+      "pivot": [
+        32,
+        60
+      ],
+      "source": "engine/tools/farm-authoring/continuation-final-20261229/wooden_mug.png",
+      "sha256": "cc97e666058f531945a6aacbc7c1df523ee06e0d40984a35205a34587611baf5",
+      "temporary": false
     }
   ]
 }

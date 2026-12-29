@@ -642,6 +642,180 @@
         "voice"
       ],
       "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "pig_spotted",
+      "name": "Пятнистая свинья",
+      "pixelsPerMetre": 192,
+      "heightMetres": 0.9,
+      "lengthMetres": 1.5,
+      "bones": "bones_pig",
+      "kind": "pig",
+      "description": "Светлая шкура с угольно-чёрными пятнами; сохранены рисованная фактура, розовые уши и пятачок, исходные позы pig_pink.",
+      "actions": [
+        "idle",
+        "death",
+        "run",
+        "eat",
+        "walk",
+        "sleep",
+        "hurt",
+        "voice"
+      ],
+      "openActions": [],
+      "plannedActions": [
+        "idle",
+        "death",
+        "run",
+        "eat",
+        "walk",
+        "sleep",
+        "hurt",
+        "voice"
+      ],
+      "variantOf": "pig_pink",
+      "colourVariant": true
+    },
+    {
+      "id": "goose_white",
+      "name": "Белый гусь",
+      "pixelsPerMetre": 320,
+      "heightMetres": 0.85,
+      "lengthMetres": 0.8,
+      "bones": "bones_pile",
+      "kind": "goose",
+      "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "openActions": [],
+      "plannedActions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "cow_brown",
+      "name": "Бурая корова",
+      "pixelsPerMetre": 128,
+      "heightMetres": 1.5,
+      "lengthMetres": 2.5,
+      "bones": "bones_cow",
+      "kind": "cow",
+      "description": "Рыже-бурая корова со светлой мордой; исходные движения cow_spotted, прежние колокольчик, вымя и рисованная фактура. Окрас изменён нативным SVG-фильтром с мягким подъёмом тёмной шерсти.",
+      "actions": [
+        "idle",
+        "death",
+        "walk",
+        "eat",
+        "run",
+        "sleep",
+        "hurt",
+        "voice"
+      ],
+      "openActions": [],
+      "plannedActions": [
+        "idle",
+        "death",
+        "walk",
+        "eat",
+        "run",
+        "sleep",
+        "hurt",
+        "voice"
+      ],
+      "variantOf": "cow_spotted",
+      "colourVariant": true
+    },
+    {
+      "id": "bull_black",
+      "name": "Чёрный бык",
+      "pixelsPerMetre": 128,
+      "heightMetres": 1.7,
+      "lengthMetres": 2.8,
+      "bones": "bones_pile",
+      "kind": "bull",
+      "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "openActions": [],
+      "plannedActions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white",
+      "name": "Белый баран",
+      "pixelsPerMetre": 192,
+      "heightMetres": 1.1,
+      "lengthMetres": 1.5,
+      "bones": "bones_pile",
+      "kind": "ram",
+      "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "openActions": [],
+      "plannedActions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "authoringBatch": "final-farm-20261229"
     }
   ],
   "calibration": {
@@ -749,6 +923,48 @@
       "medianSourceBounds": [
         341.0,
         280.5
+      ],
+      "method": "one fixed camera for all actions; normalized by source width"
+    },
+    "pig_spotted": {
+      "scale": 0.6595419847328244,
+      "medianSourceBounds": [
+        340.5,
+        262.0
+      ],
+      "method": "exact accepted pig_pink frames with native colour transfer",
+      "variantOf": "pig_pink"
+    },
+    "goose_white": {
+      "scale": 0.7895500725689405,
+      "medianSourceBounds": [
+        251.0,
+        344.5
+      ],
+      "method": "one fixed camera for all actions; normalized by source width"
+    },
+    "cow_brown": {
+      "scale": 0.7544204322200393,
+      "medianSourceBounds": [
+        361.5,
+        254.5
+      ],
+      "method": "exact accepted cow_spotted frames with native colour transfer",
+      "variantOf": "cow_spotted"
+    },
+    "bull_black": {
+      "scale": 0.8044362292051755,
+      "medianSourceBounds": [
+        392.0,
+        270.5
+      ],
+      "method": "one fixed camera for all actions; normalized by source width"
+    },
+    "ram_white": {
+      "scale": 0.7147208121827412,
+      "medianSourceBounds": [
+        350.0,
+        295.5
       ],
       "method": "one fixed camera for all actions; normalized by source width"
     }
@@ -12121,10 +12337,3940 @@
         "left": "39c464d7ff4e46861729562c5109a53ba660e403cb7a409b281038fdb4c167d1"
       },
       "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "pig_spotted_idle",
+      "beast": "pig_spotted",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "pig_spotted_idle-right.png",
+        "left": "pig_spotted_idle-left.png"
+      },
+      "sha256": {
+        "right": "639407febc960b07cb80a6c811dc7dd5211495cb9b2dbb097a609cb1c0a9858f",
+        "left": "d2b642801f337d2533c1b44cb27c3faee471cd1d120a87c53bb84eaf4582ed96"
+      },
+      "variantOf": "pig_pink_idle",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_death",
+      "beast": "pig_spotted",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "pig_spotted_death-right.png",
+        "left": "pig_spotted_death-left.png"
+      },
+      "sha256": {
+        "right": "846d2cc734847eddc068c0d072e78e9c47d724a91d656a27f11b9eab19b9a95a",
+        "left": "32aaf51858115124bdd09e3779b8104337287c0bf8ac2be4f6a244df46778cfc"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            144,
+            166,
+            372,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            142,
+            174,
+            371,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            142,
+            186,
+            374,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            115,
+            219,
+            384,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            119,
+            223,
+            385,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            120,
+            223,
+            385,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            120,
+            223,
+            385,
+            336
+          ],
+          "scale": 0.6598240469208211
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            120,
+            223,
+            385,
+            336
+          ],
+          "scale": 0.6598240469208211
+        }
+      ],
+      "variantOf": "pig_pink_death",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_run",
+      "beast": "pig_spotted",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "pig_spotted_run-right.png",
+        "left": "pig_spotted_run-left.png"
+      },
+      "sha256": {
+        "right": "1f52f2d748518d5de2e51a3afeeae655ba5aa8013465399e212e3ec907a29ebf",
+        "left": "e3868b14c004cd3751c52a3931497677e0ee8b64531dd9e8eeacfb3e52e4bde4"
+      },
+      "variantOf": "pig_pink_run",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_eat",
+      "beast": "pig_spotted",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "pig_spotted_eat-right.png",
+        "left": "pig_spotted_eat-left.png"
+      },
+      "sha256": {
+        "right": "3be3c0c16af8484f391dd904afc72732bc6a6944aca882d724759f4e86960680",
+        "left": "5ee72b3322f5fe5def0b2ed695fe8d46e9840cf3f86fee5d4e566861623a355d"
+      },
+      "variantOf": "pig_pink_eat",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_walk",
+      "beast": "pig_spotted",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "pig_spotted_walk-right.png",
+        "left": "pig_spotted_walk-left.png"
+      },
+      "sha256": {
+        "right": "194ac6b9d35b1d98a0a918bf650817684c9f7357f0243beddcaeeebb0197c0fe",
+        "left": "69794b628aab4450e0500d932480f9fdafcac452bce0fd9fb38384945afa110c"
+      },
+      "variantOf": "pig_pink_walk",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_sleep",
+      "beast": "pig_spotted",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "pig_spotted_sleep-right.png",
+        "left": "pig_spotted_sleep-left.png"
+      },
+      "sha256": {
+        "right": "9372725bb2d0f89979a7bb0bdee4149948d2580bff02d94f8aa663d90c7a122d",
+        "left": "db495cae741878690f7d9b93fb9bb3b2fac62c830b7e1406a05acd8b87bc492e"
+      },
+      "variantOf": "pig_pink_sleep",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_hurt",
+      "beast": "pig_spotted",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "pig_spotted_hurt-right.png",
+        "left": "pig_spotted_hurt-left.png"
+      },
+      "sha256": {
+        "right": "320823518f7b166befde5ac9ab31138423ec91bc8cf0f1d142edf1ee24d0c6d6",
+        "left": "e0c531c3c82d18c41ba260696ddd48e9d685ad370111789268d7e83c5f18cece"
+      },
+      "variantOf": "pig_pink_hurt",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "pig_spotted_voice",
+      "beast": "pig_spotted",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "pig_spotted_voice-right.png",
+        "left": "pig_spotted_voice-left.png"
+      },
+      "sha256": {
+        "right": "121b23c78c518c923e46483a2c54e62efd5dd9cfab3a6d4431d80d8a24b3095a",
+        "left": "dcc07018a1e4d38f793117fec1cfa00792874c4668a37d89c2be23456385fafd"
+      },
+      "variantOf": "pig_pink_voice",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "goose_white_idle",
+      "beast": "goose_white",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "goose_white_idle-right.png",
+        "left": "goose_white_idle-left.png"
+      },
+      "sha256": {
+        "right": "a3dfeea4f351c679240f806113152115427614cb63ee096f34a43a9d4d3ec80e",
+        "left": "846e726e97017110749ccdbbd10d6c62cddde364aa96415a7ae4123f83cb6a54"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_walk",
+      "beast": "goose_white",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "goose_white_walk-right.png",
+        "left": "goose_white_walk-left.png"
+      },
+      "sha256": {
+        "right": "dfbeca60f7232314c4e9ef66e7009e1b292fe4b004a028d9de9db9b8cfc39de2",
+        "left": "cfd5071bb4d3a1754e62934c05b00d1492431b9dbe573088ffe04536c6a09e77"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_run",
+      "beast": "goose_white",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "goose_white_run-right.png",
+        "left": "goose_white_run-left.png"
+      },
+      "sha256": {
+        "right": "f3cfb0bf792b6dc15ae014c06273a3cb51827a3a75895880e4d22d6fd0518146",
+        "left": "0032cfe9da0c9bd33d35213cdc6889fc0e032189b1961f7d060efe33db258525"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_eat",
+      "beast": "goose_white",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "goose_white_eat-right.png",
+        "left": "goose_white_eat-left.png"
+      },
+      "sha256": {
+        "right": "b3f821e6b3f172e228d647939fba92a07824ebcf48c863029a4b8817e9e8512d",
+        "left": "02bbde22d2e808535e1e68987456740238ace4474fd23c5df5d936bb8315328a"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_sleep",
+      "beast": "goose_white",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "goose_white_sleep-right.png",
+        "left": "goose_white_sleep-left.png"
+      },
+      "sha256": {
+        "right": "cb95e9b00422d16a53d01272084df225ada32a34bd0a10e02d37e2f59966e38f",
+        "left": "210d20bfa4d4c8a410369a62790bac0bef4ecfbba64400714b3f9b763f360180"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_hurt",
+      "beast": "goose_white",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "goose_white_hurt-right.png",
+        "left": "goose_white_hurt-left.png"
+      },
+      "sha256": {
+        "right": "a4ee548d676b6f8c01d0c03fb5b17785b734f45e035a7e357582d25d31285bf6",
+        "left": "0efe03c50af3b0cd1e012df7d7edaaebe384e8b5228a6bd06987520160ff2044"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_death",
+      "beast": "goose_white",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "goose_white_death-right.png",
+        "left": "goose_white_death-left.png"
+      },
+      "sha256": {
+        "right": "ecb931c00db86f60fa77e0d41670bea7e2c6fb68c57498b0629deef34e10e565",
+        "left": "188c4e1d76ca392788d544fc10fbaa7af02a7da28ca0f8d4ed3fe7291988060d"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            152,
+            137,
+            363,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            148,
+            158,
+            364,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            132,
+            179,
+            358,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            114,
+            224,
+            397,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            114,
+            225,
+            396,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        }
+      ],
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_guard",
+      "beast": "goose_white",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "goose_white_guard-right.png",
+        "left": "goose_white_guard-left.png"
+      },
+      "sha256": {
+        "right": "5cf4325d0a4962e5845cbf3cca7d0be953175eba618355427b771444fd3572cd",
+        "left": "239f65a7313eca053c998e87d7e230e46456699cca4c1f42bf962af4d4f0c3ac"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_attack",
+      "beast": "goose_white",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "goose_white_attack-right.png",
+        "left": "goose_white_attack-left.png"
+      },
+      "sha256": {
+        "right": "6f1434fdff0ee75399c7b493a5d4c5ab5781250cdd66250aeb93fd2bd0a0bad4",
+        "left": "c359421d477b5e9de62eab947eac5be62f64e4bb18b66e73c1df6733f04a6418"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "goose_white_voice",
+      "beast": "goose_white",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 320,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "goose_white_voice-right.png",
+        "left": "goose_white_voice-left.png"
+      },
+      "sha256": {
+        "right": "5ba0e202c8b336f913fe1f18d69f34d04c59339b790ddfe885f67ce4f1f92d14",
+        "left": "32eb8b9d16a500fec6bc1f3cc76c556a70814a9eacac64d25f1f86d51ff30fe7"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "cow_brown_idle",
+      "beast": "cow_brown",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "cow_brown_idle-right.png",
+        "left": "cow_brown_idle-left.png"
+      },
+      "sha256": {
+        "right": "a2ee61bf57d4d1323dbd8bf3b1032f8bca5b2d687be7b7890a47cefab411cfbd",
+        "left": "b78d8262737f5306720c813e25a2dda1080de45f554e0f84889184e9d3c874fe"
+      },
+      "variantOf": "cow_spotted_idle",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_death",
+      "beast": "cow_brown",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "cow_brown_death-right.png",
+        "left": "cow_brown_death-left.png"
+      },
+      "sha256": {
+        "right": "3a955b4e67e7d4c5652c972d326c147a86220d50d2f8eb218f90ca1bcd595c8a",
+        "left": "98d89b53427682984856a7b9dc9b2a5a071aff9722231d375c0854cd7217f0fa"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            123,
+            141,
+            393,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            119,
+            159,
+            399,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            114,
+            187,
+            402,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            95,
+            218,
+            407,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            104,
+            223,
+            410,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            103,
+            223,
+            410,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            103,
+            223,
+            410,
+            336
+          ],
+          "scale": 0.7542372881355932
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            103,
+            223,
+            410,
+            336
+          ],
+          "scale": 0.7542372881355932
+        }
+      ],
+      "variantOf": "cow_spotted_death",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_walk",
+      "beast": "cow_brown",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "cow_brown_walk-right.png",
+        "left": "cow_brown_walk-left.png"
+      },
+      "sha256": {
+        "right": "a18701df0126863ba4aff017635b13fb43af1bc150763bc9ea455c4162596325",
+        "left": "7864bb87e84323a6226d40b771d6928f6def5cbaf0b7a2d3ed9befcf6a6f8e11"
+      },
+      "variantOf": "cow_spotted_walk",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_eat",
+      "beast": "cow_brown",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "cow_brown_eat-right.png",
+        "left": "cow_brown_eat-left.png"
+      },
+      "sha256": {
+        "right": "5920c503a2db793a3ac2b3cfee16af7bd24ad5f7338f76ca57bf4388ce7f0599",
+        "left": "0cb1ef14e41f418945533d46570a0215f428cc3bca89a70304504571db93bada"
+      },
+      "variantOf": "cow_spotted_eat",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_run",
+      "beast": "cow_brown",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "cow_brown_run-right.png",
+        "left": "cow_brown_run-left.png"
+      },
+      "sha256": {
+        "right": "cecb2eba57893596344073900b4a8c8a97a0f18d216dec4431cd0212e413a2bc",
+        "left": "e86ad5454b1ec830372961dbe48d466a87f89afe9b616d29b3ba920a7fd46f92"
+      },
+      "variantOf": "cow_spotted_run",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_sleep",
+      "beast": "cow_brown",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "cow_brown_sleep-right.png",
+        "left": "cow_brown_sleep-left.png"
+      },
+      "sha256": {
+        "right": "48c7db9998a8e28892a638cd8c0a842f206e8c89cc2e5e1651747914c00ab451",
+        "left": "a2181bc61fb9fd0be597f5ac3797ac8af5e997f54708771953f62ad4292f06f8"
+      },
+      "variantOf": "cow_spotted_sleep",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_hurt",
+      "beast": "cow_brown",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "cow_brown_hurt-right.png",
+        "left": "cow_brown_hurt-left.png"
+      },
+      "sha256": {
+        "right": "0de31174e6aea7fe9d9516470b99d34efcd40c80df1f3da15a0f1175a19d9476",
+        "left": "fc81188d1efb572fc42d93fc53786d0771f3d57eca77290ef52dba0d891c4b9c"
+      },
+      "variantOf": "cow_spotted_hurt",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "cow_brown_voice",
+      "beast": "cow_brown",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "cow_brown_voice-right.png",
+        "left": "cow_brown_voice-left.png"
+      },
+      "sha256": {
+        "right": "47708ea0efe2cd34e406fcea57f1fce1ea50581255eb713b6e00ea1e1a60a91e",
+        "left": "ea29bc0af368b01ecfe84793f3c3146a9b26a5e209ad8dafaca938794ff52c13"
+      },
+      "variantOf": "cow_spotted_voice",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "bull_black_idle",
+      "beast": "bull_black",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "bull_black_idle-right.png",
+        "left": "bull_black_idle-left.png"
+      },
+      "sha256": {
+        "right": "79d619490efdd168ad73395a05054d80fd62a8b09c7a68bfc64899d3ee021cab",
+        "left": "449624b0c78dd121185912cb9e291f3564fc37a6cd68b72c26f26afe7ec5c234"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_walk",
+      "beast": "bull_black",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "bull_black_walk-right.png",
+        "left": "bull_black_walk-left.png"
+      },
+      "sha256": {
+        "right": "4bbb129b9147442be5bd6e92927c696d853e58695eb89c435889a2c5231778e0",
+        "left": "5fcae616771996dbde8cdd9c987b944f103dd528f5af5037eebf67e075dbb413"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_run",
+      "beast": "bull_black",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "bull_black_run-right.png",
+        "left": "bull_black_run-left.png"
+      },
+      "sha256": {
+        "right": "e7b22b448587b4db2c7fa54f2cadd56dc6c504e51cf3a662fb806eb55fe81aec",
+        "left": "17add4ab3db2ae76d8bdc8de5d1274efe5f22db4b01757f45d2fbefc2454d4f3"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_eat",
+      "beast": "bull_black",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "bull_black_eat-right.png",
+        "left": "bull_black_eat-left.png"
+      },
+      "sha256": {
+        "right": "7771190c102e33edd057ecd5d0ce401d8d23407050e3df253d523c78b8d4850e",
+        "left": "c3f9ea7c488fff67fac0c4ceba6fbc8bd51824221950edaea027154b9d038f1f"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_sleep",
+      "beast": "bull_black",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "bull_black_sleep-right.png",
+        "left": "bull_black_sleep-left.png"
+      },
+      "sha256": {
+        "right": "e04a601c46ac52aa9f855046b54697814513ac06f017859a18bc83edaa9b5077",
+        "left": "d224d969b527edd766b545b34013ea07941a0711d6db2687d297f586e3e4a371"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_hurt",
+      "beast": "bull_black",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "bull_black_hurt-right.png",
+        "left": "bull_black_hurt-left.png"
+      },
+      "sha256": {
+        "right": "59b1a2913d00370796b7e3f9735880658beab9cfb90eae45417abaaf3aa969b4",
+        "left": "ee35a2d3be8797c8e2bcfa3d1db99c8f5cb89948e30990dec5f12306269ad6f1"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_death",
+      "beast": "bull_black",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "bull_black_death-right.png",
+        "left": "bull_black_death-left.png"
+      },
+      "sha256": {
+        "right": "33c04ab7dad82b1c2577697863e74cfc1442cc8f428aef2df73db636397345f0",
+        "left": "7732dbc84afeb42ae36c09f1b71496914f9df5bd64f72b2adf43cb71c3a73948"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            152,
+            137,
+            363,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            148,
+            158,
+            364,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            132,
+            179,
+            358,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            114,
+            224,
+            397,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            114,
+            225,
+            396,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        }
+      ],
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_guard",
+      "beast": "bull_black",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "bull_black_guard-right.png",
+        "left": "bull_black_guard-left.png"
+      },
+      "sha256": {
+        "right": "5135fb509e9b200923cbdff6d245dd38468449647fa283876a127de8cb12db17",
+        "left": "117f786010c0c51be5a9ad777d7e0a12b2b950b938d353dae90dffabc9b45e71"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_attack",
+      "beast": "bull_black",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "bull_black_attack-right.png",
+        "left": "bull_black_attack-left.png"
+      },
+      "sha256": {
+        "right": "3203bf4be475f7fc21399c8f5e31e97921f0a0c265ce0a33ed4495ead1c934ea",
+        "left": "837e73e87f29cb85dcde065b93fefdcf2a1bac04b4be378ece48fe51acd45170"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "bull_black_voice",
+      "beast": "bull_black",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "bull_black_voice-right.png",
+        "left": "bull_black_voice-left.png"
+      },
+      "sha256": {
+        "right": "6c60e7d4fc926a5ef45f855a1a40065fddb72ffa8a410c786d56e7cd0a2d6c44",
+        "left": "235e1b8e8bedbabff7dda758d662c5dcc3aecb14e42baaa5dc7b35541974be87"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_idle",
+      "beast": "ram_white",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "ram_white_idle-right.png",
+        "left": "ram_white_idle-left.png"
+      },
+      "sha256": {
+        "right": "d6d2e954fa892d258e1280d7c43f7833b47e8368410855e35a35473634baef70",
+        "left": "aa1fb558d6b8feadba63aba7a69d54175e6bd45beff2257496ab8b166feee448"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_walk",
+      "beast": "ram_white",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "ram_white_walk-right.png",
+        "left": "ram_white_walk-left.png"
+      },
+      "sha256": {
+        "right": "4ba08ef11e499da4423279b536abb6e1856d91574b0358a440e6b604b9bb3a29",
+        "left": "cfc470eebc6f5d9436590d61416832df86dec5af650bd0feee627c728728829c"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_run",
+      "beast": "ram_white",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "ram_white_run-right.png",
+        "left": "ram_white_run-left.png"
+      },
+      "sha256": {
+        "right": "a32ad719b137a1df35a37258627dde24fefb029dbaa10163ed4a72ce1999917d",
+        "left": "57ce49de3656b5dea8badf67cc4423dc16412f35bee13c5280c8ea4ee238b552"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_eat",
+      "beast": "ram_white",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "ram_white_eat-right.png",
+        "left": "ram_white_eat-left.png"
+      },
+      "sha256": {
+        "right": "e0097b443fb45e7835c9ed7c444694df76b93650812d9075b456b5504a3e554d",
+        "left": "74a944502f940f73bfc3db79f6c94fd1889476ec5cb0f396193a26986b707d73"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_sleep",
+      "beast": "ram_white",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "ram_white_sleep-right.png",
+        "left": "ram_white_sleep-left.png"
+      },
+      "sha256": {
+        "right": "20861ac46208855a745d02686b94ed497463253f88f35cfb92a96ae66a65f246",
+        "left": "bd21de433cc44259ef1724428bb9c1995e5e279d2f60b04b0a1c7019068434e3"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_hurt",
+      "beast": "ram_white",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "ram_white_hurt-right.png",
+        "left": "ram_white_hurt-left.png"
+      },
+      "sha256": {
+        "right": "ae7c81263721dce40e875ba45b6ead050f2b8397484041bd0de64d4eb73c0e3c",
+        "left": "a53fc703aa839d465025002f9e62afe7be6483c11fb6abbf815bf053361ba689"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_death",
+      "beast": "ram_white",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "ram_white_death-right.png",
+        "left": "ram_white_death-left.png"
+      },
+      "sha256": {
+        "right": "4ae289a4a9b9a86c63eaa09f3dc4ac2ae64fe775dfa747eaabea6aeb0faa0daf",
+        "left": "eac7843ba05d2d0fdeaba2631548f23ee07a3c29f37ef051040b1efc3c626d0b"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            152,
+            137,
+            363,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            148,
+            158,
+            364,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            132,
+            179,
+            358,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            114,
+            224,
+            397,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            114,
+            225,
+            396,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        }
+      ],
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_guard",
+      "beast": "ram_white",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "ram_white_guard-right.png",
+        "left": "ram_white_guard-left.png"
+      },
+      "sha256": {
+        "right": "dd49919f639bac86c59117eb52d7f4bae0d5adc89f2dac1cc9d029e8d50464b3",
+        "left": "12f84ff53ff9273f92976a9a1a3cdc457467d759d591c1e5b62d5d82c25d59a1"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_attack",
+      "beast": "ram_white",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "ram_white_attack-right.png",
+        "left": "ram_white_attack-left.png"
+      },
+      "sha256": {
+        "right": "11e6755f418b1346a383d9eaa7b23bb734244732cd9899f6dfa05d112756ad6d",
+        "left": "10e1cb372561880af054f3a3970882e2b7acbfc13766b8d1ad6a775df417e3fa"
+      },
+      "authoringBatch": "final-farm-20261229"
+    },
+    {
+      "id": "ram_white_voice",
+      "beast": "ram_white",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 192,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "ram_white_voice-right.png",
+        "left": "ram_white_voice-left.png"
+      },
+      "sha256": {
+        "right": "d8d0850f9be76741cd14228cda407b54d1cf616e05648143bd793e08a746b8c6",
+        "left": "5df4a7a03e551407f4051425f89cc4b1379206cf1e5ce4555bc8834a97ca826c"
+      },
+      "authoringBatch": "final-farm-20261229"
     }
   ],
   "reviewedPaletteVariants": [
     "cat_ginger",
-    "cat_black"
+    "cat_black",
+    "pig_spotted",
+    "cow_brown"
+  ],
+  "reviewedSpecies": [
+    "cow_brown",
+    "goose_white",
+    "bull_black",
+    "ram_white"
   ]
 }

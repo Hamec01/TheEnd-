@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "id": "goose_white-walk",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-eat",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-run",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-sleep",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-death",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-hurt",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-attack",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-guard",
+      "status": "source-generated"
+    },
+    {
+      "id": "goose_white-voice",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-run",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-eat",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-walk",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-sleep",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-death",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-attack",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-hurt",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-voice",
+      "status": "source-generated"
+    },
+    {
+      "id": "bull_black-guard",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-walk",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-eat",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-sleep",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-run",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-death",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-hurt",
+      "status": "failed",
+      "error": "Error"
+    },
+    {
+      "id": "ram_white-guard",
+      "status": "source-generated"
+    },
+    {
+      "id": "ram_white-attack",
+      "status": "source-generated"
+    }
+  ],
+  "next": 26,
+  "total": 27,
+  "stopped": true
+}

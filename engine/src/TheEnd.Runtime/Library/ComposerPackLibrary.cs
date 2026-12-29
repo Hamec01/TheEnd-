@@ -34,6 +34,9 @@ public sealed class ComposerPackLibrary(string root)
     /// <summary>The oven, the stalls and the orchard of a village; it always ships with the program.</summary>
     public const string MarketPack = "market-v1";
     private static readonly string BundledMarket = Path.Combine(AppContext.BaseDirectory, "asset-packs", MarketPack);
+    /// <summary>Cacti, dunes and what lies on the sand of Tel'faren; the desert brushes are made of it, so it always ships with the program.</summary>
+    internal const string DesertPack = "telfaren-desert-v1";
+    private static readonly string BundledDesert = Path.Combine(AppContext.BaseDirectory, "asset-packs", DesertPack);
     /// <summary>Drawn in real metres as the matter pack is; a bed must hold a chibi, but a table no taller than a chest.</summary>
     private const double InteriorScale = 1.35;
     /// <summary>The picture of a pouch on the ground.</summary>
@@ -108,6 +111,7 @@ public sealed class ComposerPackLibrary(string root)
             if (pack == InventoryPack && File.Exists(Path.Combine(BundledInventory, "manifest.json"))) dir = BundledInventory;
             if (pack == MarketPack && File.Exists(Path.Combine(BundledMarket, "manifest.json"))) dir = BundledMarket;
             if (pack == InteriorsPack && File.Exists(Path.Combine(BundledInteriors, "manifest.json"))) dir = BundledInteriors;
+            if (pack == DesertPack && File.Exists(Path.Combine(BundledDesert, "manifest.json"))) dir = BundledDesert;
             if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
             if (pack == MountainKit.Pack && File.Exists(Path.Combine(BundledMountains, "manifest.json"))) dir = BundledMountains;
             var manifest = Path.Combine(dir, "manifest.json");
@@ -197,6 +201,13 @@ public sealed class ComposerPackLibrary(string root)
             a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
         (MarketPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Where(a => a.TryGetProperty("library", out _)).Select(a => Rect(dir, MarketPack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, a.GetProperty("category").GetString()!, a.GetProperty("group").GetString()!,
             a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
+        (DesertPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            // Dunes and what lies on the sand are walked over; cacti stand in the way.
+            var key = a.GetProperty("key").GetString()!; var lies = key.StartsWith("dune_", StringComparison.Ordinal) || key.StartsWith("sand_", StringComparison.Ordinal);
+            return Rect(dir, DesertPack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, lies ? "surface" : "environment", lies ? TerrainCovers.Flat : key.StartsWith("cactus_", StringComparison.Ordinal) ? "cactus" : "bushes",
+                a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble(), lies ? 0 : Number(a, "collisionRadius"), Number(a, "composerHeight"));
+        })),
         ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
         (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
         (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal))),

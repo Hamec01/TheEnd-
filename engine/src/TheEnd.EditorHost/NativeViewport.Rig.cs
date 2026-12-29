@@ -129,6 +129,12 @@ public sealed partial class NativeViewport
         {
             leapt = swung; overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null }; wornKey += ";blow";
         }
+        // The stabs of the blow of Artalon have no movement of their own yet: the spear leaves the figure and is drawn thrusting.
+        var slam = SlamOf(actor, project); RigModule? stabs = null; var stab = slam is not null && loaded.Clip(look.Age, "artalon_flurry") is null ? StabOf(actor) : null;
+        if (stab is not null && main is not null && loaded.Modules.TryGetValue(main, out var spear) && spear.Local is not null)
+        {
+            stabs = spear; overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null }; wornKey += ";blow";
+        }
         var now = DateTime.UtcNow;
         var (name, started) = ChooseClip(actor, character, project, now, loaded.AttackClip(look.Age, main, "sword_attack"));
         if ((loaded.Clip(look.Age, name) ?? loaded.Clip(look.Age, "idle")) is not { } clip) return false;
@@ -144,6 +150,7 @@ public sealed partial class NativeViewport
         if (stroke is { } blowing && loaded.Clip(look.Age, "anvil_hammer") is { } bending) { clip = bending; elapsed = blowing * bending.DurationMs * .999; }
         else if (fields && loaded.Clip(look.Age, FieldMotion.ClipOf(actor.Work)!) is { } tilling) { clip = tilling; elapsed = FieldMotion.StrokeAt(actor.Work, actor.WorkShare ?? 0).Share * tilling.DurationMs * .999; }
         else if (bundled && actor.Moving && loaded.Clip(look.Age, "carry") is { } bearing) clip = bearing;
+        if (slam is not null && SlamClip(loaded, look.Age, actor, slam) is { } blowClip) (clip, elapsed) = blowClip;
         var frame = ChibiRig.FrameAt(clip, elapsed);
         var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);
@@ -191,12 +198,13 @@ public sealed partial class NativeViewport
         if (fields) DrawFieldWork(attachment, loaded, actor, position, tint, hands, lean);
         else if (bundled && actor.LoadItem is not null) DrawBurden(actor, position, tint, hands, lean);
         else if (bundled) DrawSheaves(actor, position, tint, hands, lean, front: true);
-        else if (actor.Action != "dead" && !carries) DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt, blow, actor, position, tint, hands, lean, stroke);
+        else if (actor.Action != "dead" && !carries) DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt ?? stabs, blow, actor, position, tint, hands, lean, stroke);
+        if (stabs is not null) wieldedLater.Add(() => DrawStab(attachment, loaded, stabs, actor, stab!.Value, position, tint, hands));
         if (leapt is not null) DrawLeapBlade(attachment, loaded, leapt, actor, leap!, position, tint, hands);
         // Over the hands and what they hold: a hero must see how many arrows stand in whom.
         if (marked) foreach (var quad in quads)
             if (IsChest(quad) || quad.Module == "head" || quad.Module == inOff?.Id && inOff!.Category == "shield") DrawArrowsIn(attachment, loaded, actor.Id, quad, !IsChest(quad) && quad.Module != "head", quad.Module == "head", left, position, lean, tint);
-        if (actor.Action == "stagger") { var head = position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
+        if (actor.Action == "stagger") { var head = actor.Down == true ? position + new XPoint((DrawnLeft(actor) ? 1 : -1) * .75f, -.95f) : position + Turn(new XPoint(0, -2.25f), lean); wieldedLater.Add(() => DrawFx("stun_stars", actor.ActionTime, head, 0)); }
         if (wielded is not null && !behind) wieldedLater.Add(() => DrawWielded(attachment, loaded, wielded, blow, actor, position, tint, recoil, hands));
         return true;
     }

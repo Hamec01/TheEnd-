@@ -1,0 +1,23 @@
+{
+  "id": "ram_white",
+  "name": "Белый баран",
+  "kind": "ram",
+  "pixelsPerMetre": 192,
+  "heightMetres": 1.1,
+  "lengthMetres": 1.5,
+  "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+  "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+  "action": "attack",
+  "fps": 12,
+  "loop": false,
+  "holdLast": false,
+  "references": [
+    "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png"
+  ],
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation. The reference is the EXACT individual, proportions, species anatomy, coat/feather markings and accessories to retain. Identity: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. ATTACK ONCE toward empty space at RIGHT. Eight phases: 1-2windup,3-5decisive contact,6-8recover to neutral. Goose thrusts the long neck forward and PINCHES with its beak, bill closes on frame4, short forward body lean and partly spread compact wings for balance; feet brace, no hands. Bull thrusts horns/forehead forward with a short powerful braced body lunge; ram drives curled horns/forehead forward with a compact headbutt. Keep horn anatomy, head size and all limbs. No opponent, victim, blood, weapons or effects. No whole-frame zoom. Exactly EIGHT sequential cels in FOUR columns by TWO rows of equal square cells, reading left-to-right then next row. RIGHT-facing side profile, never rear. One fixed camera and identical physical scale to reference idle, no head/body growth or per-frame rescaling. Keep ENTIRE animal within central 65% of each cell and all horns, wings, tail, bill, feet within generous empty transparent margins. Fine irregular painted fur/feathers/wool, warm upper-left light, thin crisp contour, mature believable fantasy game animal. Not flat vector, plush, toy, baby or smiling mascot. Genuine transparent RGBA PNG, ZERO alpha outside the painted animal. No scenery, grass, ground, cast shadow, background/checkerboard, frame, text or watermark. One full-resolution eight-cel sheet.",
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-f09d1f1a-cf4c-4735-9c4e-e2b797ca6c33.png",
+  "portableSource": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+  "mode": "built-in image_gen",
+  "status": "artist-reviewed-installed-author-approval-pending",
+  "nativeReview": "engine/art-reviews/farm-final-20261229/native/asset-composer-project.json"
+}

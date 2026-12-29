@@ -1,0 +1,11 @@
+{
+  "id": "wooden_mug",
+  "file": "D:/TheEnd/engine/assets/market-v1/wooden_mug.png",
+  "sha256": "cc97e666058f531945a6aacbc7c1df523ee06e0d40984a35205a34587611baf5",
+  "artistReviewed": true,
+  "authorApprovalPending": true,
+  "sourceMode": "built-in image_gen",
+  "nativeFraming": "editable SVG plus native Resvg",
+  "nativeFitting": "existing chibi rig and existing grip_light_right palm; no new hands",
+  "priorMarketEntriesPreserved": 31
+}

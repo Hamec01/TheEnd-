@@ -49,6 +49,12 @@ public static class FoundationEndpoints
         app.MapGet("/api/foundation/projects/{id}/draw-list", (string id, int previewActors) => Guard(() => ProjectPresentation.Build(repository.Open(id).Project, previewActors)));
         app.MapPost("/api/foundation/projects/{id}/save", (string id, long revision) => Guard(() => repository.Save(id, revision)));
         app.MapPost("/api/foundation/commands", (HttpRequest request) => Body<EditorCommand>(request, repository.Apply));
+        // A drawn map of the ground (or of forests and mountains) as its file; the command world.groundMap or world.coverMap then puts it under the world.
+        app.MapPost("/api/foundation/projects/{id}/land-map", async (string id, bool covers, HttpRequest request) =>
+        {
+            using var bytes = new MemoryStream(); await request.Body.CopyToAsync(bytes);
+            return Guard(() => { var map = TheEnd.Runtime.Library.GroundMap.FromFile(bytes.ToArray()); return covers ? repository.ImportCoverMap(id, map) : repository.ImportGroundMap(id, map); });
+        });
         app.MapPost("/api/foundation/projects/{id}/reference", async (string id, HttpRequest request) =>
         {
             const long limit = 64 * 1024 * 1024;
@@ -84,7 +90,7 @@ public static class FoundationEndpoints
             catch (Exception e) when (e is InvalidOperationException or IOException or InvalidDataException) { return Results.NotFound(); }
         });
         app.MapGet("/api/foundation/saves", () => Guard(() => sessions.ListSaves()));
-        app.MapPost("/api/foundation/packages/{id}/play", (string id) => Guard(() => sessions.Play(id)));
+        app.MapPost("/api/foundation/packages/{id}/play", (string id, double? x, double? z) => Guard(() => sessions.Play(id, x is { } px && z is { } pz ? (px, pz) : null)));
         app.MapGet("/api/foundation/sessions/{id}", (string id) => Guard(() => sessions.Snapshot(id)));
         app.MapPost("/api/foundation/sessions/{id}/pause", (string id, bool paused) => Guard(() => sessions.Pause(id, paused)));
         app.MapPost("/api/foundation/sessions/{id}/save", (string id) => Guard(() => sessions.Save(id)));

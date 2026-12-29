@@ -1,0 +1,24 @@
+{
+  "completed": {
+    "wooden_mug": 1,
+    "cow_brown": 8,
+    "goose_white": 10,
+    "bull_black": 10,
+    "ram_white": 10
+  },
+  "htmlCheckedRows": 39,
+  "oldAnimationRecordsUnchanged": 144,
+  "composerCatalogSprites": 871,
+  "catalogSyncCheck": "pass",
+  "typecheck": "pass",
+  "theEndGameTests": 3,
+  "build": "pending",
+  "uiReview": {
+    "mug": "adult right with existing grip palm",
+    "cow": "run",
+    "goose": "attack",
+    "bull": "attack",
+    "ram": "attack and run"
+  },
+  "allMotionSheetsReviewed": 76
+}

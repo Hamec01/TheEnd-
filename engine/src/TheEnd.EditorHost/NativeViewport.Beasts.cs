@@ -49,7 +49,7 @@ public sealed partial class NativeViewport
     {
         if (!beastSheets.ContainsKey(beast + "_idle")) return false;
         if (!gaits.TryGetValue(actor.Id, out var gait)) gaits[actor.Id] = gait = new() { X = actor.X, Z = actor.Z, At = feelNow, Left = actor.FacingX < 0, Since = feelNow };
-        if (actor.Hp < gait.Hp - .5) gait.HurtAt = feelNow; gait.Hp = actor.Hp;
+        if (actor.Hp < gait.Hp - .5 - (actor.BleedDamage ?? 0)) gait.HurtAt = feelNow; gait.Hp = actor.Hp;
         var passed = feelNow - gait.At;
         if (passed > 0)
         {
@@ -65,7 +65,7 @@ public sealed partial class NativeViewport
         var walks = Has("walk") && gait.Speed < WalksBelow;
         var life = Beasts.LifeOf(Beasts.KindOf(beast)); // One round of its gait carries so far: the paws keep to the ground.
         var size = BeastSize(actor); var hurt = Has("hurt") && actor.Action is "idle" or "stagger" && blow is null && feelNow - gait.HurtAt < .45;
-        var clip = actor.Action == "dead" ? "death" : hurt ? "hurt" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 && (walks || Has("run")) ? walks ? "walk" : "run"
+        var clip = actor.Action == "dead" || actor.Down == true ? "death" : hurt ? "hurt" : blow is not null ? "attack" : actor.Moving && gait.Speed > .1 && (walks || Has("run")) ? walks ? "walk" : "run"
             : actor.Mood switch { GameWorld.Sleeps when Has("sleep") => "sleep", GameWorld.Howls when Has("howl") => "howl", GameWorld.Howls when Has("guard") => "guard", GameWorld.Snarls when Has("guard") => "guard", GameWorld.Eats when Has("eat") => "eat", GameWorld.Alert when Has("alert") => "alert", _ => Has("idle") ? "idle" : "howl:0" };
         if (gait.Clip != clip) { gait.Clip = clip; gait.Since = feelNow; if (clip == "death") gait.Since -= Math.Min(600, actor.ActionTime); }
         var still = clip.EndsWith(":0", StringComparison.Ordinal); if (!beastSheets.TryGetValue(beast + "_" + (still ? clip[..^2] : clip), out var sheet)) return false;

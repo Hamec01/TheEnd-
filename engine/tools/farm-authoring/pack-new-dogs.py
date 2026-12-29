@@ -1,4 +1,4 @@
-"""Pack complete new dog identities at one camera scale, preserving accepted art."""
+"""Pack complete new animal identities at one camera scale, preserving accepted art."""
 from pathlib import Path
 from PIL import Image
 import json,re,statistics,hashlib,copy,subprocess,shutil,concurrent.futures,os,argparse
@@ -6,7 +6,7 @@ ffmpeg=shutil.which('ffmpeg')
 if not ffmpeg:
     import imageio_ffmpeg
     ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
-parser=argparse.ArgumentParser();parser.add_argument('--species',nargs='+',default=['dog_shepherd','dog_hound']);parser.add_argument('--source',default='continuation-20261229');parser.add_argument('--review',default='farm-continuation-20261229')
+parser=argparse.ArgumentParser();parser.add_argument('--species',nargs='+',default=['dog_shepherd','dog_hound']);parser.add_argument('--source',default='continuation-20261229');parser.add_argument('--review',default='farm-continuation-20261229');parser.add_argument('--batch',default='20261229-dogs')
 args=parser.parse_args()
 engine=Path(__file__).resolve().parents[2];here=Path(__file__).parent/args.source
 pack=engine/'assets/chibi-farm-v1';review=engine/'art-reviews'/args.review
@@ -47,7 +47,7 @@ for key in args.species:
             frame=review/'frames'/f'{key}_{action}-right-{i}.png'
             vf=f'crop={w}:{h}:{x+c["cellOrigin"][0]}:{y+c["cellOrigin"][1]},format=gbrap,premultiply=inplace=1,scale={tw}:{th}:flags=lanczos,unpremultiply=inplace=1,format=rgba,pad=512:384:{px}:{py}:color=0x00000000'
             jobs.append((src,vf,frame));packing.append(dict(id=key,action=action,frame=i,source=src.as_posix(),scale=scale,crop=[x+c['cellOrigin'][0],y+c['cellOrigin'][1],w,h],placement=[px,py,tw,th]))
-        a=copy.deepcopy(baseMotions[action]);a.update(id=key+'_'+action,beast=key,pixelsPerMetre=spec['pixelsPerMetre'],authoringBatch='20261229-dogs')
+        a=copy.deepcopy(baseMotions[action]);a.update(id=key+'_'+action,beast=key,pixelsPerMetre=spec['pixelsPerMetre'],authoringBatch=args.batch)
         a.pop('variantOf',None);records.append(a)
     def render(job):
         src,vf,frame=job;subprocess.run([ffmpeg,'-v','error','-y','-i',str(src),'-vf',vf,'-frames:v','1',str(frame)],check=True)
@@ -75,7 +75,7 @@ for key in args.species:
     for folder in [pack,public]:
         (folder/'sources').mkdir(parents=True,exist_ok=True)
         for action in actions:shutil.copy2(here/(key+'-'+action+'.png'),folder/'sources'/(key+'-'+action+'.png'))
-    new=copy.deepcopy(base);new.update({k:spec[k]for k in ['id','name','pixelsPerMetre','heightMetres','lengthMetres','kind','description']});new.update(actions=actions,plannedActions=actions,authoringBatch='20261229-dogs')
+    new=copy.deepcopy(base);new.update({k:spec[k]for k in ['id','name','pixelsPerMetre','heightMetres','lengthMetres','kind','description']});new.update(actions=actions,plannedActions=actions,openActions=actions,bones=base['bones']if spec['kind']=='dog'else 'bones_pile',authoringBatch=args.batch)
     m['species']=[s for s in m['species']if s['id']!=key]+[new];m['calibration'][key]=dict(scale=camera,medianSourceBounds=[rw,rh],method='one fixed camera for all actions; normalized by source width')
     finished.append(key)
 if finished:

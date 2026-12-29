@@ -1,0 +1,1528 @@
+{
+  "prepared": [
+    "goose_white"
+  ],
+  "pending": [],
+  "frames": [
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        94,
+        58,
+        248,
+        339
+      ],
+      "placement": [
+        155,
+        68,
+        196,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        536,
+        51,
+        252,
+        346
+      ],
+      "placement": [
+        155,
+        63,
+        199,
+        273
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        978,
+        43,
+        256,
+        354
+      ],
+      "placement": [
+        153,
+        56,
+        202,
+        280
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        1421,
+        42,
+        263,
+        355
+      ],
+      "placement": [
+        153,
+        56,
+        208,
+        280
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        91,
+        487,
+        263,
+        354
+      ],
+      "placement": [
+        153,
+        56,
+        208,
+        280
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        538,
+        498,
+        250,
+        343
+      ],
+      "placement": [
+        156,
+        65,
+        197,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        981,
+        502,
+        247,
+        339
+      ],
+      "placement": [
+        156,
+        68,
+        195,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "idle",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-idle.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        1424,
+        502,
+        248,
+        339
+      ],
+      "placement": [
+        155,
+        68,
+        196,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        93,
+        55,
+        249,
+        341
+      ],
+      "placement": [
+        154,
+        67,
+        196,
+        269
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        536,
+        51,
+        252,
+        346
+      ],
+      "placement": [
+        154,
+        63,
+        199,
+        273
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        980,
+        44,
+        256,
+        352
+      ],
+      "placement": [
+        155,
+        58,
+        202,
+        278
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1424,
+        43,
+        260,
+        349
+      ],
+      "placement": [
+        155,
+        61,
+        205,
+        275
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        92,
+        489,
+        265,
+        348
+      ],
+      "placement": [
+        153,
+        61,
+        209,
+        275
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        539,
+        497,
+        251,
+        339
+      ],
+      "placement": [
+        156,
+        68,
+        198,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        979,
+        501,
+        252,
+        339
+      ],
+      "placement": [
+        154,
+        68,
+        199,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "walk",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-walk.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1424,
+        501,
+        252,
+        339
+      ],
+      "placement": [
+        155,
+        68,
+        199,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        95,
+        70,
+        251,
+        321
+      ],
+      "placement": [
+        156,
+        83,
+        198,
+        253
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        533,
+        66,
+        261,
+        320
+      ],
+      "placement": [
+        151,
+        83,
+        206,
+        253
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        973,
+        57,
+        273,
+        312
+      ],
+      "placement": [
+        149,
+        76,
+        215,
+        246
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1412,
+        48,
+        276,
+        295
+      ],
+      "placement": [
+        146,
+        103,
+        218,
+        233
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        78,
+        501,
+        276,
+        322
+      ],
+      "placement": [
+        142,
+        82,
+        218,
+        254
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        530,
+        509,
+        260,
+        318
+      ],
+      "placement": [
+        149,
+        73,
+        205,
+        251
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        979,
+        512,
+        255,
+        319
+      ],
+      "placement": [
+        154,
+        84,
+        201,
+        252
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "run",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-run.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1423,
+        513,
+        253,
+        322
+      ],
+      "placement": [
+        154,
+        82,
+        200,
+        254
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        90,
+        53,
+        255,
+        344
+      ],
+      "placement": [
+        152,
+        65,
+        201,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        524,
+        103,
+        316,
+        294
+      ],
+      "placement": [
+        144,
+        104,
+        249,
+        232
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        957,
+        187,
+        333,
+        210
+      ],
+      "placement": [
+        136,
+        170,
+        263,
+        166
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1402,
+        208,
+        302,
+        198
+      ],
+      "placement": [
+        138,
+        180,
+        238,
+        156
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        79,
+        651,
+        288,
+        200
+      ],
+      "placement": [
+        143,
+        178,
+        227,
+        158
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        523,
+        649,
+        323,
+        192
+      ],
+      "placement": [
+        144,
+        184,
+        255,
+        152
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        958,
+        528,
+        283,
+        313
+      ],
+      "placement": [
+        137,
+        89,
+        223,
+        247
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "eat",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-eat.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1407,
+        496,
+        256,
+        343
+      ],
+      "placement": [
+        142,
+        65,
+        202,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        80,
+        129,
+        295,
+        224
+      ],
+      "placement": [
+        144,
+        159,
+        233,
+        177
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        522,
+        126,
+        297,
+        227
+      ],
+      "placement": [
+        143,
+        157,
+        234,
+        179
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        964,
+        119,
+        299,
+        234
+      ],
+      "placement": [
+        142,
+        151,
+        236,
+        185
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1406,
+        114,
+        302,
+        238
+      ],
+      "placement": [
+        141,
+        148,
+        238,
+        188
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        77,
+        558,
+        299,
+        237
+      ],
+      "placement": [
+        142,
+        149,
+        236,
+        187
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        523,
+        570,
+        296,
+        225
+      ],
+      "placement": [
+        144,
+        158,
+        234,
+        178
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        968,
+        574,
+        294,
+        221
+      ],
+      "placement": [
+        145,
+        162,
+        232,
+        174
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "sleep",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-sleep.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1411,
+        575,
+        296,
+        220
+      ],
+      "placement": [
+        145,
+        162,
+        234,
+        174
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        92,
+        55,
+        253,
+        343
+      ],
+      "placement": [
+        153,
+        65,
+        200,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        531,
+        56,
+        236,
+        342
+      ],
+      "placement": [
+        150,
+        66,
+        186,
+        270
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        959,
+        92,
+        233,
+        308
+      ],
+      "placement": [
+        138,
+        93,
+        184,
+        243
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1396,
+        84,
+        240,
+        315
+      ],
+      "placement": [
+        133,
+        87,
+        189,
+        249
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        91,
+        497,
+        238,
+        345
+      ],
+      "placement": [
+        153,
+        64,
+        188,
+        272
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        537,
+        497,
+        242,
+        345
+      ],
+      "placement": [
+        155,
+        64,
+        191,
+        272
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        981,
+        498,
+        241,
+        344
+      ],
+      "placement": [
+        155,
+        65,
+        190,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "hurt",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-hurt.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1425,
+        498,
+        241,
+        344
+      ],
+      "placement": [
+        156,
+        65,
+        190,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        95,
+        69,
+        256,
+        339
+      ],
+      "placement": [
+        156,
+        68,
+        202,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        512,
+        90,
+        283,
+        317
+      ],
+      "placement": [
+        136,
+        86,
+        223,
+        250
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        935,
+        131,
+        312,
+        273
+      ],
+      "placement": [
+        119,
+        120,
+        246,
+        216
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        1340,
+        217,
+        376,
+        190
+      ],
+      "placement": [
+        89,
+        186,
+        297,
+        150
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        47,
+        654,
+        375,
+        156
+      ],
+      "placement": [
+        118,
+        213,
+        296,
+        123
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        480,
+        655,
+        384,
+        157
+      ],
+      "placement": [
+        110,
+        212,
+        303,
+        124
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        914,
+        654,
+        387,
+        158
+      ],
+      "placement": [
+        103,
+        211,
+        306,
+        125
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "death",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-death.png",
+      "scale": 0.7895500725689405,
+      "crop": [
+        1349,
+        654,
+        390,
+        158
+      ],
+      "placement": [
+        96,
+        211,
+        308,
+        125
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        93,
+        57,
+        250,
+        340
+      ],
+      "placement": [
+        154,
+        68,
+        197,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        512,
+        81,
+        310,
+        313
+      ],
+      "placement": [
+        135,
+        89,
+        245,
+        247
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        927,
+        106,
+        382,
+        288
+      ],
+      "placement": [
+        113,
+        109,
+        301,
+        227
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1353,
+        127,
+        394,
+        267
+      ],
+      "placement": [
+        99,
+        125,
+        311,
+        211
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        28,
+        567,
+        393,
+        271
+      ],
+      "placement": [
+        103,
+        122,
+        310,
+        214
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        472,
+        549,
+        376,
+        289
+      ],
+      "placement": [
+        103,
+        108,
+        297,
+        228
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        939,
+        525,
+        329,
+        314
+      ],
+      "placement": [
+        122,
+        88,
+        260,
+        248
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "guard",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-guard.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1406,
+        500,
+        265,
+        339
+      ],
+      "placement": [
+        141,
+        68,
+        209,
+        268
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        88,
+        54,
+        275,
+        344
+      ],
+      "placement": [
+        150,
+        65,
+        217,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        509,
+        84,
+        335,
+        312
+      ],
+      "placement": [
+        133,
+        90,
+        264,
+        246
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        915,
+        118,
+        400,
+        276
+      ],
+      "placement": [
+        103,
+        118,
+        316,
+        218
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1342,
+        156,
+        412,
+        236
+      ],
+      "placement": [
+        90,
+        150,
+        325,
+        186
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        20,
+        583,
+        415,
+        253
+      ],
+      "placement": [
+        97,
+        136,
+        327,
+        200
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        472,
+        537,
+        377,
+        299
+      ],
+      "placement": [
+        103,
+        100,
+        297,
+        236
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        943,
+        512,
+        311,
+        327
+      ],
+      "placement": [
+        125,
+        78,
+        245,
+        258
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "attack",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-attack.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1389,
+        497,
+        275,
+        344
+      ],
+      "placement": [
+        127,
+        65,
+        217,
+        271
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        94,
+        57,
+        249,
+        341
+      ],
+      "placement": [
+        155,
+        67,
+        196,
+        269
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        537,
+        45,
+        254,
+        353
+      ],
+      "placement": [
+        155,
+        57,
+        200,
+        279
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        978,
+        34,
+        263,
+        364
+      ],
+      "placement": [
+        153,
+        49,
+        208,
+        287
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1422,
+        17,
+        267,
+        381
+      ],
+      "placement": [
+        153,
+        35,
+        211,
+        301
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        93,
+        479,
+        265,
+        363
+      ],
+      "placement": [
+        154,
+        50,
+        209,
+        286
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        537,
+        493,
+        252,
+        349
+      ],
+      "placement": [
+        155,
+        61,
+        199,
+        275
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        981,
+        501,
+        248,
+        341
+      ],
+      "placement": [
+        155,
+        67,
+        196,
+        269
+      ]
+    },
+    {
+      "id": "goose_white",
+      "action": "voice",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/goose_white-voice.png",
+      "scale": 0.7891050048842906,
+      "crop": [
+        1424,
+        501,
+        249,
+        341
+      ],
+      "placement": [
+        155,
+        67,
+        196,
+        269
+      ]
+    }
+  ]
+}

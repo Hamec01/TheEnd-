@@ -154,6 +154,51 @@
       "radius": 154,
       "playback": "once",
       "sha256": "c98612e243267c803464ad4ade46d5ac566bdfb72ebbe3e6aefbf92f692f0710"
+    },
+    {
+      "id": "shield_slam_wave",
+      "file": "shield_slam_wave.png",
+      "cellWidth": 640,
+      "cellHeight": 640,
+      "frames": 9,
+      "fps": 24,
+      "pivot": [
+        320,
+        320
+      ],
+      "radius": 288,
+      "playback": "once",
+      "sha256": "a3df015a46223bff6b2e7b5969592410ad5bfd91f329a0cbd85d3f4c4fd0afbb"
+    },
+    {
+      "id": "shield_hold_dust",
+      "file": "shield_hold_dust.png",
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "frames": 8,
+      "fps": 12,
+      "pivot": [
+        128,
+        192
+      ],
+      "radius": 96,
+      "playback": "loop",
+      "sha256": "7eb9cb0e9045b24527b2b28f2f3cde4f3b18ffb579e27a096f9759bc04c8001d"
+    },
+    {
+      "id": "spear_flurry",
+      "file": "spear_flurry.png",
+      "cellWidth": 320,
+      "cellHeight": 96,
+      "frames": 4,
+      "fps": 24,
+      "pivot": [
+        8,
+        48
+      ],
+      "radius": 312,
+      "playback": "once",
+      "sha256": "0fe3b72f35c0f6c1c1419145c83307c5e2a86198013065b00633bc13760750a6"
     }
   ]
 }

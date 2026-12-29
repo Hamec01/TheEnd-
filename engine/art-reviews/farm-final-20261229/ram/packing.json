@@ -1,0 +1,1528 @@
+{
+  "prepared": [
+    "ram_white"
+  ],
+  "pending": [],
+  "frames": [
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        47,
+        73,
+        350,
+        298
+      ],
+      "placement": [
+        131,
+        123,
+        250,
+        213
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        492,
+        69,
+        349,
+        302
+      ],
+      "placement": [
+        132,
+        120,
+        249,
+        216
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        935,
+        59,
+        347,
+        312
+      ],
+      "placement": [
+        132,
+        113,
+        248,
+        223
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1378,
+        73,
+        349,
+        298
+      ],
+      "placement": [
+        132,
+        123,
+        249,
+        213
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        48,
+        521,
+        350,
+        293
+      ],
+      "placement": [
+        132,
+        127,
+        250,
+        209
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        492,
+        524,
+        350,
+        290
+      ],
+      "placement": [
+        132,
+        129,
+        250,
+        207
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        935,
+        524,
+        350,
+        290
+      ],
+      "placement": [
+        132,
+        129,
+        250,
+        207
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "idle",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-idle.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1378,
+        525,
+        351,
+        289
+      ],
+      "placement": [
+        132,
+        129,
+        251,
+        207
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        42,
+        73,
+        357,
+        301
+      ],
+      "placement": [
+        127,
+        121,
+        255,
+        215
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        489,
+        69,
+        353,
+        304
+      ],
+      "placement": [
+        130,
+        119,
+        252,
+        217
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        936,
+        59,
+        348,
+        315
+      ],
+      "placement": [
+        133,
+        111,
+        249,
+        225
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1374,
+        73,
+        355,
+        301
+      ],
+      "placement": [
+        129,
+        121,
+        254,
+        215
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        42,
+        521,
+        357,
+        295
+      ],
+      "placement": [
+        127,
+        125,
+        255,
+        211
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        489,
+        523,
+        353,
+        294
+      ],
+      "placement": [
+        130,
+        126,
+        252,
+        210
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        928,
+        525,
+        358,
+        294
+      ],
+      "placement": [
+        127,
+        126,
+        256,
+        210
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "walk",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-walk.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1374,
+        525,
+        356,
+        293
+      ],
+      "placement": [
+        129,
+        127,
+        254,
+        209
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        46,
+        88,
+        354,
+        290
+      ],
+      "placement": [
+        130,
+        129,
+        253,
+        207
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        486,
+        74,
+        355,
+        304
+      ],
+      "placement": [
+        128,
+        119,
+        254,
+        217
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        921,
+        60,
+        365,
+        312
+      ],
+      "placement": [
+        122,
+        99,
+        261,
+        223
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1342,
+        72,
+        418,
+        285
+      ],
+      "placement": [
+        106,
+        132,
+        299,
+        204
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        35,
+        521,
+        377,
+        286
+      ],
+      "placement": [
+        122,
+        132,
+        269,
+        204
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        488,
+        525,
+        357,
+        298
+      ],
+      "placement": [
+        129,
+        111,
+        255,
+        213
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        933,
+        526,
+        354,
+        296
+      ],
+      "placement": [
+        131,
+        124,
+        253,
+        212
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "run",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-run.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1377,
+        531,
+        354,
+        291
+      ],
+      "placement": [
+        131,
+        128,
+        253,
+        208
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        47,
+        73,
+        353,
+        299
+      ],
+      "placement": [
+        131,
+        122,
+        252,
+        214
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        489,
+        124,
+        357,
+        249
+      ],
+      "placement": [
+        130,
+        158,
+        255,
+        178
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        933,
+        147,
+        358,
+        233
+      ],
+      "placement": [
+        131,
+        169,
+        256,
+        167
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1376,
+        150,
+        354,
+        233
+      ],
+      "placement": [
+        130,
+        169,
+        253,
+        167
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        46,
+        591,
+        353,
+        237
+      ],
+      "placement": [
+        130,
+        167,
+        252,
+        169
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        490,
+        590,
+        358,
+        234
+      ],
+      "placement": [
+        131,
+        169,
+        256,
+        167
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        933,
+        564,
+        358,
+        253
+      ],
+      "placement": [
+        131,
+        155,
+        256,
+        181
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "eat",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-eat.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1378,
+        518,
+        352,
+        298
+      ],
+      "placement": [
+        132,
+        123,
+        252,
+        213
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        37,
+        133,
+        368,
+        228
+      ],
+      "placement": [
+        124,
+        173,
+        263,
+        163
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        480,
+        129,
+        368,
+        232
+      ],
+      "placement": [
+        123,
+        170,
+        263,
+        166
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        924,
+        124,
+        368,
+        237
+      ],
+      "placement": [
+        124,
+        167,
+        263,
+        169
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1369,
+        123,
+        366,
+        238
+      ],
+      "placement": [
+        125,
+        166,
+        262,
+        170
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        37,
+        568,
+        368,
+        237
+      ],
+      "placement": [
+        124,
+        167,
+        263,
+        169
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        480,
+        579,
+        369,
+        226
+      ],
+      "placement": [
+        123,
+        174,
+        264,
+        162
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        925,
+        581,
+        367,
+        224
+      ],
+      "placement": [
+        125,
+        176,
+        262,
+        160
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "sleep",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-sleep.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1369,
+        584,
+        367,
+        221
+      ],
+      "placement": [
+        125,
+        178,
+        262,
+        158
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        46,
+        75,
+        351,
+        298
+      ],
+      "placement": [
+        130,
+        123,
+        251,
+        213
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        476,
+        69,
+        343,
+        304
+      ],
+      "placement": [
+        121,
+        119,
+        245,
+        217
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        927,
+        61,
+        325,
+        312
+      ],
+      "placement": [
+        126,
+        113,
+        232,
+        223
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1364,
+        72,
+        332,
+        302
+      ],
+      "placement": [
+        122,
+        120,
+        237,
+        216
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        43,
+        521,
+        345,
+        296
+      ],
+      "placement": [
+        128,
+        124,
+        247,
+        212
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        486,
+        522,
+        348,
+        295
+      ],
+      "placement": [
+        128,
+        125,
+        249,
+        211
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        930,
+        525,
+        349,
+        292
+      ],
+      "placement": [
+        128,
+        127,
+        249,
+        209
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "hurt",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-hurt.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1371,
+        524,
+        354,
+        293
+      ],
+      "placement": [
+        127,
+        127,
+        253,
+        209
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        45,
+        72,
+        353,
+        302
+      ],
+      "placement": [
+        129,
+        120,
+        252,
+        216
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        479,
+        94,
+        362,
+        284
+      ],
+      "placement": [
+        123,
+        133,
+        259,
+        203
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        918,
+        117,
+        363,
+        271
+      ],
+      "placement": [
+        120,
+        142,
+        259,
+        194
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1342,
+        167,
+        379,
+        223
+      ],
+      "placement": [
+        106,
+        177,
+        271,
+        159
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        22,
+        624,
+        394,
+        189
+      ],
+      "placement": [
+        113,
+        201,
+        282,
+        135
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        465,
+        630,
+        394,
+        183
+      ],
+      "placement": [
+        113,
+        205,
+        282,
+        131
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        909,
+        630,
+        394,
+        183
+      ],
+      "placement": [
+        113,
+        205,
+        282,
+        131
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "death",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-death.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1352,
+        631,
+        395,
+        182
+      ],
+      "placement": [
+        113,
+        206,
+        282,
+        130
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        47,
+        72,
+        352,
+        301
+      ],
+      "placement": [
+        131,
+        121,
+        252,
+        215
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        484,
+        93,
+        360,
+        280
+      ],
+      "placement": [
+        126,
+        136,
+        257,
+        200
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        926,
+        108,
+        357,
+        265
+      ],
+      "placement": [
+        126,
+        147,
+        255,
+        189
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1371,
+        141,
+        358,
+        236
+      ],
+      "placement": [
+        127,
+        167,
+        256,
+        169
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        38,
+        586,
+        361,
+        234
+      ],
+      "placement": [
+        124,
+        169,
+        258,
+        167
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        482,
+        573,
+        357,
+        246
+      ],
+      "placement": [
+        125,
+        160,
+        255,
+        176
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        927,
+        541,
+        355,
+        278
+      ],
+      "placement": [
+        126,
+        137,
+        254,
+        199
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "guard",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-guard.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1372,
+        517,
+        353,
+        302
+      ],
+      "placement": [
+        127,
+        120,
+        252,
+        216
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        45,
+        73,
+        353,
+        300
+      ],
+      "placement": [
+        129,
+        122,
+        252,
+        214
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        478,
+        104,
+        367,
+        269
+      ],
+      "placement": [
+        122,
+        144,
+        262,
+        192
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        904,
+        106,
+        391,
+        267
+      ],
+      "placement": [
+        110,
+        145,
+        279,
+        191
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1339,
+        129,
+        411,
+        244
+      ],
+      "placement": [
+        104,
+        162,
+        294,
+        174
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        23,
+        580,
+        400,
+        237
+      ],
+      "placement": [
+        114,
+        167,
+        286,
+        169
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        476,
+        553,
+        373,
+        264
+      ],
+      "placement": [
+        121,
+        147,
+        267,
+        189
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        923,
+        530,
+        361,
+        287
+      ],
+      "placement": [
+        123,
+        131,
+        258,
+        205
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "attack",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-attack.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1374,
+        525,
+        354,
+        291
+      ],
+      "placement": [
+        129,
+        128,
+        253,
+        208
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 0,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        47,
+        75,
+        351,
+        296
+      ],
+      "placement": [
+        131,
+        124,
+        251,
+        212
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 1,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        490,
+        61,
+        351,
+        311
+      ],
+      "placement": [
+        131,
+        114,
+        251,
+        222
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 2,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        930,
+        57,
+        353,
+        314
+      ],
+      "placement": [
+        128,
+        112,
+        252,
+        224
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 3,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1374,
+        57,
+        350,
+        314
+      ],
+      "placement": [
+        129,
+        112,
+        250,
+        224
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 4,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        44,
+        503,
+        350,
+        311
+      ],
+      "placement": [
+        129,
+        114,
+        250,
+        222
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 5,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        490,
+        518,
+        352,
+        297
+      ],
+      "placement": [
+        131,
+        124,
+        252,
+        212
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 6,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        932,
+        518,
+        355,
+        297
+      ],
+      "placement": [
+        130,
+        124,
+        254,
+        212
+      ]
+    },
+    {
+      "id": "ram_white",
+      "action": "voice",
+      "frame": 7,
+      "source": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/ram_white-voice.png",
+      "scale": 0.7147208121827412,
+      "crop": [
+        1379,
+        520,
+        353,
+        295
+      ],
+      "placement": [
+        132,
+        125,
+        252,
+        211
+      ]
+    }
+  ]
+}

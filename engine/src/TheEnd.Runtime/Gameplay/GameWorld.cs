@@ -45,6 +45,12 @@ public sealed partial class GameWorld
         public double StunFor;
         /// <summary>Flies back from a blow of a shield: no steps until it stops.</summary>
         public bool Thrown;
+        /// <summary>The last tick this one stood in a talk.</summary>
+        public long Stood;
+        /// <summary>This stagger is a fall: they lie until it is over (GameWorld.Slam).</summary>
+        public bool Down;
+        /// <summary>Open wounds: how long they bleed yet, how much they take in a second, whose work they are.</summary>
+        public double BleedLeft, BleedRate; public string? BleedBy;
         /// <summary>A beast: what it is at (asleep, howling, snarling, eating) and for how long yet; the painted land it belongs to, how far it has grown (1 is grown up), how hungry it is.</summary>
         public string? Mood; public double MoodFor; public string? HabitatId; public double Growth = 1, Hunger; public bool Leader; public Band? Band;
         /// <summary>Whom a beast hunts, or which beast a person keeps off: these two may harm each other whatever their teams.</summary>
@@ -353,7 +359,7 @@ public sealed partial class GameWorld
                 if (CannotCast(skills[skillId]) is { } cannot) { Event("error", cannot); return; }
                 CancelWindup(player); player.Heavy = false;
                 if (!CombatMode) { CombatMode = true; Event("info", "Оружие наготове."); }
-                StartCast(player, skillId, cx, cz); player.Held = input.Held == true && (skills[skillId].Shape == Leap || SkillBlow.Gathers(skills[skillId])); if (skills[skillId].Shape != Leap && !struck) PayStamina(skills[skillId]);
+                StartCast(player, skillId, cx, cz); player.Held = input.Held == true && (skills[skillId].Shape is Leap or Slam || SkillBlow.Gathers(skills[skillId])); if (skills[skillId].Shape is not (Leap or Slam) && !struck) PayStamina(skills[skillId]);
                 if (!struck || player.Order is not ("move" or "attack")) player.Order = "none"; // A blow does not stop who walks or fights.
                 break;
             case "stop" when carrying is not null: player.Order = "none"; PutDown(); break;
@@ -430,7 +436,7 @@ public sealed partial class GameWorld
         if (++part < PartsPerTick) return false;
         part = 0;
         MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
-        UpdateBodies(TickSeconds);
+        UpdateBodies(TickSeconds); UpdateBleeding(TickSeconds);
         UpdateLaw(TickSeconds); UpdateMending(TickSeconds);
         UpdateWeather();
         UpdateArena(TickSeconds);
@@ -461,7 +467,7 @@ public sealed partial class GameWorld
             if (actor.Id == PlayerId && Hopping(actor, dt)) { SpendSprint(actor, false, dt); continue; }
             if (actor.GuardQueued && actor.Action == "idle") { actor.GuardQueued = false; Guard(actor, actor.GuardX, actor.GuardZ); }
             if (actor.Thrown && (actor.Thrown = actor.PushX != 0 || actor.PushZ != 0)) continue;
-            if (Leaps(actor)) continue; // In a crouch or in the air: no steps.
+            if (Leaps(actor) || Slams(actor)) continue; // In a crouch or in the air: no steps.
             if (actor.Id == PlayerId) { var runs = MayRun(actor); PlayerOrders(actor, dt); SpendSprint(actor, runs, dt); } else { if (actor.Team == "hostile" || IsBeast(actor)) Sense(actor, dt); Brain(actor, dt); }
         }
     }
@@ -524,6 +530,8 @@ public sealed partial class GameWorld
             else if (actor.LastTargetId is not null) { actor.LastTargetId = null; actor.Engaged = false; actor.BackOff = actor.Wait = 0; }
             else if ((thefts.Count > 0 || actor.JobId == TheftJob) && npcStates.ContainsKey(actor.Id) && AccuserBrain(actor, dt)) return;
             else if (Attends(actor)) { StandAndWait(actor); return; }
+            // Who talks stands and talks: the affairs wait. Walked by them and turned by the talk, people trembled on the spot.
+            else if (Talking(actor.Id)) { actor.Work = null; actor.Stood = Tick; return; }
             else if (HoldsFights(actor.CharacterId)) { if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .5) GoTo(actor, actor.HomeX, actor.HomeZ, dt); return; }
             else if (DrinkBrain(actor, dt)) return;
             else if (IsCarpenter(actor)) CarpenterBrain(actor, dt);
@@ -607,6 +615,7 @@ public sealed partial class GameWorld
         {
             var skill = skills[casting];
             if (skill.Shape == Leap) { AdvanceLeap(actor, skill, dt); return; }
+            if (skill.Shape == Slam) { AdvanceSlam(actor, skill, dt); return; }
             if (SkillBlow.Is(skill)) { AdvanceBlow(actor, skill, dt); return; }
             actor.ActionTime += dt;
             if (actor.Action == "windup" && actor.ActionTime >= skill.WindupMs / 1000) { Release(actor, skill); actor.Action = "recovery"; actor.ActionTime = 0; }
@@ -788,7 +797,7 @@ public sealed partial class GameWorld
 
     private void Die(Actor actor)
     {
-        actor.Action = "dead"; actor.ActionTime = 0; actor.Order = "none";
+        actor.Action = "dead"; actor.ActionTime = 0; actor.Order = "none"; Staunch(actor);
         if (actor.Id == PlayerId) { PlayerDefeated(); return; }
         var character = characters[actor.CharacterId];
         Event("death", $"{character.Name} повержен.", actor.X, actor.Z);
@@ -1123,7 +1132,7 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId, OrderStackIndex = a.OrderStack,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, Mends = a.Alive ? a.Mends : null, Work = a.Alive ? a.Work : null, WorkBed = a.Alive && a.Work is not null && AtBed(a) ? a.JobId![4..] : null, WorkShare = a.Alive && a.Work is not null && a.WorkTakes > 0 ? Math.Clamp(a.WorkDone / a.WorkTakes, 0, 1) : null, Load = a.Load > 0 ? a.Load : null, LoadItem = a.Load > 0 ? a.LoadItem : a.Hauling, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Down = Lies(a) ? true : null, BleedSeconds = a.BleedLeft > 0 ? a.BleedLeft : null, BleedDamage = a.BleedLeft > 0 ? a.BleedRate : null, BleedById = a.BleedLeft > 0 ? a.BleedBy : null, Mood = a.Alive ? a.Mood : null, Mends = a.Alive ? a.Mends : null, Work = a.Alive ? a.Work : null, WorkBed = a.Alive && a.Work is not null && AtBed(a) ? a.JobId![4..] : null, WorkShare = a.Alive && a.Work is not null && a.WorkTakes > 0 ? Math.Clamp(a.WorkDone / a.WorkTakes, 0, 1) : null, Load = a.Load > 0 ? a.Load : null, LoadItem = a.Load > 0 ? a.LoadItem : a.Hauling, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
         Melee = MeleeCounters
     };
@@ -1148,7 +1157,7 @@ public sealed partial class GameWorld
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
                 OrderTargetId = a.OrderTargetId, OrderStack = a.OrderStackIndex, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, Load = a.Load ?? 0, LoadItem = a.Load > 0 ? a.LoadItem : null, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, Load = a.Load ?? 0, LoadItem = a.Load > 0 ? a.LoadItem : null, StunFor = a.StunSeconds ?? 0, Down = a.Down == true, BleedLeft = a.BleedSeconds ?? 0, BleedRate = a.BleedDamage ?? 0, BleedBy = a.BleedById, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
         }
         foreach (var a in state.Actors)

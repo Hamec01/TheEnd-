@@ -41,6 +41,7 @@ public static class GameplayRules
                 Error($"items[{item.Id}].linkedQuestId", $"Квестовый предмет «{item.Name}» ссылается на неизвестный квест «{item.LinkedQuestId}».");
         }
         foreach (var s in p.Skills.Where(s => s.Shape == GameWorld.Leap && (s.Radius <= 0 || s.Range <= 0))) Error($"skills[{s.Id}].radius", $"Прыжку «{s.Name}» нужны дальность и круг удара больше нуля.");
+        foreach (var s in p.Skills.Where(s => s.Shape == GameWorld.Slam && (s.Radius <= 0 || s.Range <= 0))) Error($"skills[{s.Id}].radius", $"Удару «{s.Name}» нужны дальность и круг удара больше нуля.");
         foreach (var s in p.Skills.Where(s => SkillRules.IsPassive(s) && s is not ({ RunSpeed: > 0 } or { RunSaving: > 0 } or { EveryShot: > 1, ShotFactor: > 1 }))) Warn($"skills[{s.Id}]", $"Пассивное умение «{s.Name}» ничего не меняет.");
         foreach (var c in p.Characters)
         {

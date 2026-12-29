@@ -42,9 +42,9 @@ public static class CoverRoots
         ["nature_v1_stump"] = new(.5, .8, .3), ["nature_v1_old_stump"] = new(.5, .82, .3), ["nature_v2_fern_stump"] = new(.5, .83, .28)
     };
     /// <summary>A new picture without a line here gets an ordinary trunk in the middle.</summary>
-    public static CoverBase Of(string id, string group) => id.Contains("_scree_", StringComparison.Ordinal) ? new(.5, .15, 0) /* lies flat: one walks over it, never behind it */ : Drawn.TryGetValue(id, out var own) ? own : Trunks.TryGetValue(id, out var known) ? known : group switch
+    public static CoverBase Of(string id, string group) => id.Contains("_scree_", StringComparison.Ordinal) || group == TerrainCovers.Flat ? new(.5, .15, 0) /* lies flat: one walks over it, never behind it */ : Drawn.TryGetValue(id, out var own) ? own : Trunks.TryGetValue(id, out var known) ? known : group switch
     {
-        "trees" => new(.5, .85, .12), "bushes" => new(.5, .94, .22), "props" when CoverPlant.YieldOf(id) is not null || id.Contains("reeds", StringComparison.Ordinal) => new(.5, .95, .25), _ => Whole
+        "trees" when id.StartsWith("pic_", StringComparison.Ordinal) => new(.5, .965, .1), "stones" or "cactus" => new(.5, .94, 0), "trees" => new(.5, .85, .12), "bushes" => new(.5, .94, .22), "props" when CoverPlant.YieldOf(id) is not null || id.Contains("reeds", StringComparison.Ordinal) => new(.5, .95, .25), _ => Whole
     };
 
     /// <summary>Cuts the roots off a picture (straight alpha, any order of colours) and lays a shadow at the foot.</summary>

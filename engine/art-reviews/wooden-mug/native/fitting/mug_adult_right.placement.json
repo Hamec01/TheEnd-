@@ -1,0 +1,61 @@
+{
+  "id": "mug_adult_right",
+  "camera": {
+    "x": -133.39999999999998,
+    "y": -241.95599999999996,
+    "size": 266.79999999999995
+  },
+  "visuals": [
+    {
+      "id": "part__token_head",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        -142
+      ],
+      "bounds": {
+        "minX": -67,
+        "minY": -220,
+        "maxX": 67,
+        "maxY": -64
+      }
+    },
+    {
+      "id": "slot__token_main__wooden_mug_fit__wooden_mug_fit_part",
+      "matrix": [
+        0.65,
+        0,
+        0,
+        0.65,
+        21,
+        -43
+      ],
+      "bounds": {
+        "minX": 21,
+        "minY": -43,
+        "maxX": 62.6,
+        "maxY": -1.3999999999999986
+      }
+    },
+    {
+      "id": "slot__token_main__wooden_mug_fit__mug_existing_grip",
+      "matrix": [
+        0.22,
+        0,
+        0,
+        0.22,
+        43.92,
+        -38.519999999999996
+      ],
+      "bounds": {
+        "minX": 43.92,
+        "minY": -38.519999999999996,
+        "maxX": 72.08,
+        "maxY": -10.359999999999996
+      }
+    }
+  ]
+}

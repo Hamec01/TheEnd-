@@ -1,0 +1,28 @@
+[
+  {
+    "id": "wooden_mug",
+    "prompt": "Use case: stylized-concept. A single hand-painted wooden drinking mug game sprite for THE END, matching the reference wooden dough bowl's warm worn wood grain, painterly details, thin dark contours, warm upper-left light and slightly top-down side camera. Upright short stout wooden tankard, RIGHT handle (open handle hole), TWO dark iron hoops around the wooden staves, oval opening with a little still dark bluish water visibly INSIDE. Entire mug fully visible, handle attached plausibly and big enough for a chibi hand. Designed to read when reduced to 64 pixels. Mature medieval fantasy game inventory/handheld object, detailed painted wood, no cartoon smile, no extra props, no labels, no text, no ground or cast shadow. Genuine transparent RGBA background, zero alpha around object AND inside handle hole. One isolated mug, centered with generous empty transparent margins. This is a new object; reference only defines material and art style.",
+    "references": [
+      "D:/TheEnd/engine/assets/market-v1/dough_bowl.png"
+    ],
+    "transparent": true
+  },
+  {
+    "id": "goose_white-idle",
+    "animal": "goose_white",
+    "name": "Белый гусь",
+    "kind": "goose",
+    "pixelsPerMetre": 320,
+    "heightMetres": 0.85,
+    "lengthMetres": 0.8,
+    "description": "White domestic goose, long upright S-curved neck, sturdy full feathered body, orange broad goose bill and two orange webbed feet, short pointed tail, dark alert eyes. Recognizably goose, not chicken, duck, swan or human. Slightly enlarged chibi head, mature believable anatomy, serious temperament.",
+    "action": "idle",
+    "fps": 6,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI farm animal animation sprite sheet. Reference is STYLE/CAMERA ONLY: same fine painted feather detail, upper-left warm light, thin crisp contour and mature animal character. NEW species: WHITE DOMESTIC GOOSE, long upright S-curved neck, stout feathered body, orange broad goose bill, TWO orange WEBBED feet, short pointed tail, dark alert eyes. Recognizably goose, not hen/duck/swan. Slightly enlarged serious chibi head, realistic anatomy. Eight sequential IDLE cels in exactly FOUR columns by TWO rows of equal square cells, reading order left-to-right then next row. Stand in RIGHT-facing side profile, both webbed feet planted, subtle breathing and neck/head turns, tiny folded-wing shifts, first/final join seamlessly. SAME individual, neck length, head/body proportions and physical size in ALL cels. Entire goose inside central 65% of each cell, generous TRANSPARENT margins; head, bill, tail and all feet fully inside. Genuine transparent RGBA PNG: ZERO alpha outside the painted animal. No rear view, grass, ground, shadows, background, checkerboard, frame, text, letters, props or watermark. Rich painted texture, not flat vector, not toy/plush/baby, no smile. Full-resolution eight-cel sheet.",
+    "references": [
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/hen_brown-idle.png"
+    ],
+    "transparent": true
+  }
+]

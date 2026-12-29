@@ -19,7 +19,9 @@ public static class SkillRules
 
     /// <summary>What must be in the hands for this skill and is not; null when all is there.</summary>
     public static string? Lacks(SkillDefinition skill, ItemDefinition? main, ItemDefinition? off) =>
-        skill.Shape == Bash && !IsShield(off) ? "нужен щит"
+        skill.Shape == GameWorld.Slam && main?.Polearm != true ? "нужно копьё под одну руку"
+        : skill.Shape == GameWorld.Slam && off?.TallShield != true ? "нужен большой щит"
+        : skill.Shape == Bash && !IsShield(off) ? "нужен щит"
         : (skill.Shape == GameWorld.Leap || SkillBlow.Is(skill)) && !IsMelee(main) ? "нужно оружие ближнего боя"
         : CountsShots(skill) && !IsBow(main) ? "нужен лук" : null;
 
@@ -61,6 +63,17 @@ public static class SkillRules
             }
             if (s.Damage > 0) yield return $"Урон сверх оружия: {s.Damage:0}";
             if (s.StaminaCost is > 0 and var spent) yield return SkillBlow.Gathers(s) && s.HeldCost is { } held ? $"Стамина: {spent:0}, {(s.Shape == SkillBlow.Spin ? "за два оборота" : "полный выпад")} {held:0}" : $"Стамина: {spent:0}";
+            if (s.CooldownMs > 0) yield return $"Перезарядка: {s.CooldownMs / 1000:0.#} с";
+            yield break;
+        }
+        if (s.Shape == GameWorld.Slam)
+        {
+            yield return $"Щит об землю: урон {s.Damage:0}, поднятый {GameWorld.SlamFullSeconds(s):0.#} с: {s.Damage * (s.HeldFactor ?? GameWorld.SlamHeldFactor):0}";
+            if (s.StunMs is > 0 and var lies) yield return $"Сбивает с ног всех в {s.Radius:0.#} м, лежат {lies / 1000:0.#} с";
+            yield return $"Потом {GameWorld.SlamStabs} укола, каждый: {s.WeaponFactor ?? GameWorld.StabFactor:0.##} удара оружием";
+            if (s.BleedDamage is > 0 and var blood) yield return $"Каждый укол: кровотечение {blood:0.#} в секунду, {(s.BleedMs ?? 5000) / 1000:0.#} с. Раны складываются";
+            if (s.StaminaCost is > 0 and var strength) yield return s.HeldCost is { } more ? $"Стамина: {strength:0}, полный удар {more:0}" : $"Стамина: {strength:0}";
+            if (s.PrepareGuard is > 0 and var covered) yield return $"Со щитом наверху урон по вам меньше на {covered * 100:0}%";
             if (s.CooldownMs > 0) yield return $"Перезарядка: {s.CooldownMs / 1000:0.#} с";
             yield break;
         }

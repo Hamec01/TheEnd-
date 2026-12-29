@@ -71,7 +71,7 @@ public sealed class SoundCues
             else if (e.Kind == "break") Near("guard_break", .8, x, z);
             else if (e.Kind == "block") Near("clang", .6, x, z);
             // What came through a guard has already sounded on it.
-            else if (e.Kind == "hit" && e.SourceId is not null && !(i > 0 && now.Log[i - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.Tick == e.Tick))
+            else if (e.Kind == "hit" && e.Bleeding != true && e.SourceId is not null && !(i > 0 && now.Log[i - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.Tick == e.Tick))
                 Near(e.Shot == true ? "arrow_hit" : e.Blunt == true ? "punch" : e.Heavy == true ? "hit_heavy" : "hit", e.Heavy == true ? .95 : .7, x, z);
         }
     }

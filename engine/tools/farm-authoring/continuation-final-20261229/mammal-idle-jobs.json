@@ -1,0 +1,38 @@
+[
+  {
+    "id": "bull_black-idle",
+    "name": "Чёрный бык",
+    "kind": "bull",
+    "pixelsPerMetre": 128,
+    "heightMetres": 1.7,
+    "lengthMetres": 2.8,
+    "description": "Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png",
+    "animal": "bull_black",
+    "action": "idle",
+    "fps": 6,
+    "loop": true,
+    "references": [
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/cow_spotted-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END mature painted CHIBI farm animal sprites. The reference is STYLE/CAMERA only; create this distinct new individual: Massive black domestic bull with muscular humped withers, very thick neck, broad powerful bovine muzzle, wide swept ivory horns and one small worn brass nose ring. Four cloven hooves, long tufted tail. Male, no udder, no neck bell or leather collar. Large serious mature chibi head, formidable living animal. Eight sequential IDLE cels, exactly FOUR columns by TWO rows of equal square cells, reading order left-to-right then next row. Stand in RIGHT-facing side profile, four hooves planted on a common baseline, subtle breathing and slight head, ear, tail changes, seamless first/final join. Same individual, markings, head/body lengths and physical size in every cel. Keep whole animal inside central 65% of each cell with generous empty transparent margins around all horns, tail and hoof tips. Real painted fur/wool, tiny irregular brushwork, warm upper-left lighting, crisp thin contour, earthy mature fantasy game palette. No rear view, grass, ground, scenery, cast shadow, glow, checkered background, text, frame or watermark. Genuine transparent RGBA PNG, ZERO alpha outside the opaque painted animal. Not simplified vector or plush/toy/cute/baby. One full-resolution eight-cel sheet."
+  },
+  {
+    "id": "ram_white-idle",
+    "name": "Белый баран",
+    "kind": "ram",
+    "pixelsPerMetre": 192,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.5,
+    "description": "Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell.",
+    "reference": "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png",
+    "animal": "ram_white",
+    "action": "idle",
+    "fps": 6,
+    "loop": true,
+    "references": [
+      "D:/TheEnd/engine/assets/chibi-farm-v1/sources/sheep_white-idle.png"
+    ],
+    "prompt": "Use case: stylized-concept. THE END mature painted CHIBI farm animal sprites. The reference is STYLE/CAMERA only; create this distinct new individual: Powerful male domestic ram, thick shaggy cream-white wool, charcoal face and lower legs, heavy neck, four cloven hooves and short tail. Two substantial natural spiral horns curving beside both ears; near horn fully readable, far horn partly visible. Bigger and sturdier than a ewe, serious proud chibi head, not goat, no beard or bell. Eight sequential IDLE cels, exactly FOUR columns by TWO rows of equal square cells, reading order left-to-right then next row. Stand in RIGHT-facing side profile, four hooves planted on a common baseline, subtle breathing and slight head, ear, tail changes, seamless first/final join. Same individual, markings, head/body lengths and physical size in every cel. Keep whole animal inside central 65% of each cell with generous empty transparent margins around all horns, tail and hoof tips. Real painted fur/wool, tiny irregular brushwork, warm upper-left lighting, crisp thin contour, earthy mature fantasy game palette. No rear view, grass, ground, scenery, cast shadow, glow, checkered background, text, frame or watermark. Genuine transparent RGBA PNG, ZERO alpha outside the opaque painted animal. Not simplified vector or plush/toy/cute/baby. One full-resolution eight-cel sheet."
+  }
+]

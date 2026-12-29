@@ -140,11 +140,11 @@ public sealed partial class GameWorld
         return null;
     }
     /// <summary>A blow with a shield needs a shield: an enemy without one does not try it.</summary>
-    private bool HasFor(Actor actor, SkillDefinition skill) => skill.Shape != SkillRules.Bash || HasShield(actor);
+    private bool HasFor(Actor actor, SkillDefinition skill) => skill.Shape == Slam ? SkillRules.Lacks(skill, Held(characters[actor.CharacterId].WeaponItemId), WornBy(actor, EquipmentSlots.OffHand)) is null : skill.Shape != SkillRules.Bash || HasShield(actor);
     /// <summary>From how far an enemy tries a skill: a whirl and a double blow from where its weapon reaches, a shield from where it meets a body.</summary>
     private double SkillReach(Actor actor, Actor target, SkillDefinition skill) => skill.Shape switch
     {
-        SkillBlow.Spin or SkillBlow.Double => Math.Max(skill.Range, Reach(actor) + BodyRadius(target) - ActorRadius * .5), SkillRules.Bash => skill.Range + ActorRadius,
+        SkillBlow.Spin or SkillBlow.Double => Math.Max(skill.Range, Reach(actor) + BodyRadius(target) - ActorRadius * .5), SkillRules.Bash => skill.Range + ActorRadius, Slam => skill.Radius * .8,
         "area" => skill.Range + skill.Radius * .5, _ => skill.Range
     };
     /// <summary>The weapon already reaches, the shield does not yet: with its blow ready an enemy comes that step nearer.</summary>

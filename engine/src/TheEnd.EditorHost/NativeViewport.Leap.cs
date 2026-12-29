@@ -18,6 +18,7 @@ public sealed partial class NativeViewport
     /// <summary>The button of the leap being held, until it is really let go; its skill.</summary>
     private int? leapKey; private string? leapSkill; private bool cursorHidden;
     private readonly Dictionary<string, (double Born, float X, float Z, float Radius, string Look)> craters = [];
+    private readonly Dictionary<string, (double Born, XPoint At, float Radius)> slams = [];
     private const double CraterSeconds = 6;
     private Matrix playMatrix = Matrix.Identity;
 
@@ -137,11 +138,13 @@ public sealed partial class NativeViewport
     private void DrawCraters(GameWorldState world, ProjectDocument project)
     {
         foreach (var effect in world.Effects)
-            if (effect.Kind == "impact" && !craters.ContainsKey(effect.Id) && project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is { Shape: GameWorld.Leap } skill)
+            if (effect.Kind == "impact" && !craters.ContainsKey(effect.Id) && project.Skills.FirstOrDefault(s => s.Id == effect.SkillId) is { Shape: GameWorld.Leap or GameWorld.Slam } skill)
             {
-                craters[effect.Id] = (feelNow - effect.Time, (float)effect.X, (float)effect.Z, (float)skill.Radius, GroundUnder(project, effect.X, effect.Z));
+                if (skill.Shape == GameWorld.Slam) slams[effect.Id] = (feelNow - effect.Time, new((float)effect.X, (float)effect.Z), (float)skill.Radius);
+                craters[effect.Id] = (feelNow - effect.Time, (float)effect.X, (float)effect.Z, (float)(skill.Shape == GameWorld.Slam ? skill.Radius * .6 : skill.Radius), GroundUnder(project, effect.X, effect.Z));
                 if (Math.Abs(effect.X - world.Actors[0].X) < 12 && Math.Abs(effect.Z - world.Actors[0].Z) < 12) feel.Stomp(feelNow);
             }
+        foreach (var actor in world.Actors) if (actor.CastSkillId is not null && SlamOf(actor, project) is { } held) DrawHoldDust(actor, held);
         foreach (var (id, crater) in craters.ToList())
         {
             var age = feelNow - crater.Born; if (age > CraterSeconds || age < -1) { craters.Remove(id); continue; }
@@ -158,6 +161,7 @@ public sealed partial class NativeViewport
             if (fxSheets?.GetValueOrDefault(Picture("ground_burst")) is { } burst && (int)(Math.Max(0, age) * burst.Fps) is var frame && frame < burst.Frames)
                 batch!.Draw(burst.Texture, at, new(frame * burst.Width, 0, burst.Width, burst.Height), XColor.White, 0, burst.Pivot, burst.Metres * size, SpriteEffects.None, 0);
         }
+        foreach (var (id, slam) in slams.ToList()) if (feelNow - slam.Born > 1 || feelNow < slam.Born - 1) slams.Remove(id); else DrawSlamWave(slam.At, slam.Radius, feelNow - slam.Born);
     }
     /// <summary>What the ground is at a place, for the pictures of blows into it.</summary>
     private string GroundUnder(ProjectDocument project, double x, double z) =>

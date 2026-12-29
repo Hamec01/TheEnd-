@@ -1,0 +1,13 @@
+{
+  "id": "wooden_mug",
+  "prompt": "Use case: stylized-concept. A single hand-painted wooden drinking mug game sprite for THE END, matching the reference wooden dough bowl's warm worn wood grain, painterly details, thin dark contours, warm upper-left light and slightly top-down side camera. Upright short stout wooden tankard, RIGHT handle (open handle hole), TWO dark iron hoops around the wooden staves, oval opening with a little still dark bluish water visibly INSIDE. Entire mug fully visible, handle attached plausibly and big enough for a chibi hand. Designed to read when reduced to 64 pixels. Mature medieval fantasy game inventory/handheld object, detailed painted wood, no cartoon smile, no extra props, no labels, no text, no ground or cast shadow. Genuine transparent RGBA background, zero alpha around object AND inside handle hole. One isolated mug, centered with generous empty transparent margins. This is a new object; reference only defines material and art style.",
+  "references": [
+    "D:/TheEnd/engine/assets/market-v1/dough_bowl.png"
+  ],
+  "transparent": true,
+  "source": "C:\\Users\\ham\\.codex\\generated_images\\01a2a2a9-acb0-7fc3-8d38-6478aa257441\\exec-99bdeea4-7215-4a29-a4c9-a738a1918ac1.png",
+  "portableSource": "D:/TheEnd/engine/tools/farm-authoring/continuation-final-20261229/wooden_mug.png",
+  "mode": "built-in image_gen",
+  "status": "artist-reviewed-installed-author-approval-pending",
+  "nativeReview": "engine/art-reviews/wooden-mug/native/asset-composer-project.json"
+}

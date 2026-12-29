@@ -1,0 +1,450 @@
+[
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1746
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1596
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1729
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1795
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1741
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1563
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1445
+  },
+  {
+    "id": "pig_spotted",
+    "action": "idle",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1493
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1800
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1799
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1728
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1904
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1599
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1553
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1553
+  },
+  {
+    "id": "pig_spotted",
+    "action": "death",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1553
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 2615
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 2795
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 2502
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 2283
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 2434
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 2612
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 2220
+  },
+  {
+    "id": "pig_spotted",
+    "action": "run",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 2112
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1454
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1426
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1459
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1289
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1237
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1383
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1299
+  },
+  {
+    "id": "pig_spotted",
+    "action": "eat",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1433
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1410
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1210
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1209
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1329
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1232
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1308
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1277
+  },
+  {
+    "id": "pig_spotted",
+    "action": "walk",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1195
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1091
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1144
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1219
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1315
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1063
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1063
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1127
+  },
+  {
+    "id": "pig_spotted",
+    "action": "sleep",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1071
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1541
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1346
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1327
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1331
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1465
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1402
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1272
+  },
+  {
+    "id": "pig_spotted",
+    "action": "hurt",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1267
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 0,
+    "earNotch": null,
+    "markingPixels": 1522
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 1,
+    "earNotch": null,
+    "markingPixels": 1683
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 2,
+    "earNotch": null,
+    "markingPixels": 1534
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 3,
+    "earNotch": null,
+    "markingPixels": 1707
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 4,
+    "earNotch": null,
+    "markingPixels": 1552
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 5,
+    "earNotch": null,
+    "markingPixels": 1562
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 6,
+    "earNotch": null,
+    "markingPixels": 1573
+  },
+  {
+    "id": "pig_spotted",
+    "action": "voice",
+    "frame": 7,
+    "earNotch": null,
+    "markingPixels": 1525
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "idle",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "death",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "walk",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "eat",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "run",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "sleep",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "hurt",
+    "frame": 7,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 0,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 1,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 2,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 3,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 4,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 5,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 6,
+    "earNotch": null
+  },
+  {
+    "id": "cow_brown",
+    "action": "voice",
+    "frame": 7,
+    "earNotch": null
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "id": "mug-scale-board",
+  "camera": {
+    "x": -260.4,
+    "y": -544.256,
+    "size": 556.8
+  },
+  "visuals": [
+    {
+      "id": "part__mug_1",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -190,
+        -160
+      ],
+      "bounds": {
+        "minX": -222,
+        "minY": -192,
+        "maxX": -158,
+        "maxY": -128
+      }
+    },
+    {
+      "id": "part__mug_2",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -65,
+        -160
+      ],
+      "bounds": {
+        "minX": -129,
+        "minY": -224,
+        "maxX": -1,
+        "maxY": -96
+      }
+    },
+    {
+      "id": "part__mug_4",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        130,
+        -160
+      ],
+      "bounds": {
+        "minX": 2,
+        "minY": -288,
+        "maxX": 258,
+        "maxY": -32
+      }
+    }
+  ]
+}
