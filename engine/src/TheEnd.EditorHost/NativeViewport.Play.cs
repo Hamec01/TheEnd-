@@ -169,6 +169,7 @@ public sealed partial class NativeViewport
             DrawPuddles(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight);
             DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, false);
         }
+        if (room is null) DrawDrift(hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, world.Rain ?? 0);
         if (world.Arena is { } arena) DrawRing(new((float)arena.CenterX, (float)arena.CenterZ), (float)arena.Radius, Math.Max(px * 3, .06f), new XColor(230, 170, 70, 220));
         playMatrix = camera; DrawSpots(); DrawCraters(world, attachment.Project); foreach (var fallen in world.Effects) if (OnGround(fallen)) DrawArrow(fallen);
         // On a wall the marks lie on the wall, so they are drawn after it.
@@ -222,6 +223,7 @@ public sealed partial class NativeViewport
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0; PaceEnd(3);
+        if (room is null) DrawBlown(hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight, storm, hero.Z, false);
         BeginVeils();
         foreach (var (_, index, isActor) in playDrawables)
         {
@@ -241,6 +243,7 @@ public sealed partial class NativeViewport
             }
         }
         StoneDone(); if (hero.Up is not null) Marks();
+        if (room is null) DrawBlown(hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight, storm, hero.Z, true);
         foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();
         DrawPieces(attachment.Project, true, Visible); DrawFlying(attachment.Project); DrawThrowAim(attachment.Project, world, ScreenToWorld(mouse, camera), px);
         DrawFeel(); DrawDoorHover(attachment.Project, room, ScreenToWorld(mouse, camera), px);

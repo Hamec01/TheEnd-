@@ -42,6 +42,14 @@ public static class CoverChecks
         check(deserts.Select(Main).Distinct().Count() == deserts.Length && first.Values.All(v => v.Count > 100), $"covers: no two deserts look alike ({string.Join(", ", deserts.Select(Main))})");
         check(first["forest_dunes"].All(i => i.Footprint is null) && first["forest_stones"].Where(i => i.Plant.Group == "stones").All(i => i.Footprint is not null) && first["forest_cactus"].Any(i => i.Plant.Group == "cactus" && i.Footprint is not null), "covers: one walks over dunes, not through rocks and cacti");
 
+        // The wind of the desert: gusts and quiet, nothing in the rain, and a tumbleweed keeps to the sand.
+        var blows = Enumerable.Range(0, 900).Select(i => DesertWind.Blow(1000 + i % 30 * 7, 2000, i * .5)).ToList();
+        check(blows.Any(b => b > .6) && blows.Count(b => b < .08) > 90 && blows.All(b => b is >= 0 and <= 1) && DesertWind.Blow(1000, 2000, 40, .5) == 0, "wind: the desert has strong gusts and quiet, and wet sand does not fly");
+        var rolling = Enumerable.Range(0, 40).SelectMany(i => DesertWind.Tumbleweeds(0, 0, 200, 200, i * 2, (x, _) => x > 100)).ToList();
+        check(rolling.Count > 0 && rolling.All(b => b.X > 100) && !DesertWind.Tumbleweeds(0, 0, 200, 200, 4, (_, _) => true, .5).Any(), "wind: a tumbleweed rolls only where all its way is sand, and not in the rain");
+        TheEnd.Runtime.Library.Tumbleweed? Nearest(Tumbleweed b, double time) => DesertWind.Tumbleweeds(-50, -50, 300, 300, time, (_, _) => true).Where(o => o.Size == b.Size).Cast<Tumbleweed?>().FirstOrDefault();
+        check(DesertWind.Tumbleweeds(0, 0, 200, 200, 50, (_, _) => true).Where(b => b.Alpha == 1).All(b => Nearest(b, 50.02) is { } o && Math.Abs(o.X - b.X) < .3 && Math.Abs(o.Z - b.Z) < .1), "wind: a tumbleweed moves smoothly, without jumps");
+
         // Baked from afar: neighbouring squares join, and the picture is asked only for what is there.
         var dot = new byte[64 * 64 * 4]; for (var i = 0; i < dot.Length; i += 4) { dot[i] = 10; dot[i + 1] = 200; dot[i + 2] = 30; dot[i + 3] = 255; }
         var picture = CoverPicture.Make(dot, 64, 64, 64);
