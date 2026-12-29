@@ -20,7 +20,7 @@ public sealed partial class GameWorld
     public const string LawTalk = "law";
     private long lawLevel, lawFine; private double lawLeft, lawGrace, lawDeaf; private string? lawGuard; private bool lawRefused;
 
-    private bool IsGuard(Actor actor) => actor.Id != PlayerId && actor.ArenaRunId is null && characters[actor.CharacterId] is { SocialRole: "guard" } who && TeamOf(who) != "hostile";
+    private bool IsGuard(Actor actor) => actor.Id != PlayerId && actor.ArenaRunId is null && characters[actor.CharacterId] is { SocialRole: "guard" } who && TeamOf(who) != "hostile" && !HoldsFights(who.Id);
     /// <summary>A guard now after the hero.</summary>
     private bool Chases(Actor actor) => actor.Team == "hostile" && IsGuard(actor);
     private bool Witnesses(Actor guard, double? sight = null)

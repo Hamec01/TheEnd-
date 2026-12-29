@@ -36,8 +36,8 @@ public sealed partial class GameWorld
         }
     }
 
-    private IEnumerable<SkillDefinition> Passives(Actor actor) => actor.Id != PlayerId ? []
-        : characters[actor.CharacterId].SkillIds.Select(id => skills.GetValueOrDefault(id)).OfType<SkillDefinition>().Where(SkillRules.IsPassive);
+    private IEnumerable<SkillDefinition> Passives(Actor actor) =>
+        characters[actor.CharacterId].SkillIds.Select(id => skills.GetValueOrDefault(id)).OfType<SkillDefinition>().Where(SkillRules.IsPassive);
     /// <summary>How much faster the hero runs and which share of the stamina it costs now.</summary>
     private (double Speed, double Cost) RunNow(Actor hero)
     {
@@ -55,6 +55,7 @@ public sealed partial class GameWorld
     private SkillDefinition? StrongShot(Actor archer)
     {
         if (Passives(archer).FirstOrDefault(SkillRules.CountsShots) is not { } skill) return null;
+        if (archer.Id != PlayerId) return Roll(archer.ActionId, archer, 5) * skill.EveryShot < 100 ? skill : null; // Nobody counts an enemy's arrows: one of so many is strong.
         if (shots < skill.EveryShot - 1) { shots++; return null; }
         if (Stamina < (skill.StaminaCost ?? 0)) return null;
         shots = 0; PayStamina(skill); return skill;

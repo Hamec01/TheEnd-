@@ -46,6 +46,7 @@ public static class GameplayRules
         {
             if (c.Role == "hostile" && c.RewardXp > 0 && c.Level is null) Warn($"characters[{c.Id}].level", $"У врага «{c.Name}» не задан уровень: он считается врагом 1 уровня, и опыт за него падает, как только герой вырастет.");
             if (c.WeaponItemId is { Length: > 0 } weapon) ItemRef($"characters[{c.Id}].weaponItemId", weapon, "weapon");
+            foreach (var worn in c.WornItemIds) { ItemRef($"characters[{c.Id}].wornItemIds", worn); if (items.TryGetValue(worn, out var on) && EquipmentSlots.Of(on) is null or EquipmentSlots.MainHand) Warn($"characters[{c.Id}].wornItemIds", $"«{on.Name}» нельзя надеть на «{c.Name}»: у вещи нет места на теле."); }
             foreach (var loot in c.LootItemIds) ItemRef($"characters[{c.Id}].lootItemIds", loot);
             foreach (var skill in c.SkillIds)
                 if (!p.Skills.Any(s => s.Id == skill)) Error($"characters[{c.Id}].skillIds", $"У «{c.Name}» неизвестное умение «{skill}».");
@@ -78,6 +79,7 @@ public static class GameplayRules
                 if (!characters.TryGetValue(wave.CharacterId, out var c)) Error($"arenas[{a.Id}].waves", $"Арена «{a.Name}»: персонаж «{wave.CharacterId}» не существует.");
                 else if (c.Role != "hostile") Error($"arenas[{a.Id}].waves", $"Арена «{a.Name}»: «{c.Name}» не враг (роль {c.Role}).");
             foreach (var item in a.RewardItemIds) ItemRef($"arenas[{a.Id}].rewardItemIds", item);
+            if (a.MasterId is { } master && !characters.ContainsKey(master)) Error($"arenas[{a.Id}].masterId", $"Арена «{a.Name}»: распорядителя «{master}» не существует.");
         }
         // Placement links give definitions a body in the world.
         var placedCharacters = new HashSet<string>(); var placedArenas = new HashSet<string>();
@@ -749,7 +751,7 @@ public static class GameplayRules
         foreach (var i in p.Items)
             if (i.LinkedQuestId == id || i.Attacks.Any(a => a.AmmoItemId == id) || i.Composition is { } made && made.Parts.Any(part => part.MaterialId == id)) result.Add("предмет " + i.Name);
         foreach (var c in p.Characters)
-            if (c.WeaponItemId == id || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id) || c.ArchetypeId == id || c.SettlementId == id || c.DialogueIds.Contains(id)) result.Add("персонаж " + c.Name);
+            if (c.WeaponItemId == id || c.WornItemIds.Contains(id) || c.LootItemIds.Contains(id) || c.SkillIds.Contains(id) || c.ArchetypeId == id || c.SettlementId == id || c.DialogueIds.Contains(id)) result.Add("персонаж " + c.Name);
         foreach (var dlg in p.Dialogues)
             if (dlg.NpcCharacterId == id || dlg.Nodes.Any(n => n.SpeakerCharacterId == id)) result.Add("диалог " + dlg.Name);
         foreach (var st in p.Settlements)
@@ -759,7 +761,7 @@ public static class GameplayRules
         foreach (var h in p.Habitats)
             if (h.Members.Any(m => m.CharacterId == id)) result.Add("ареал " + h.Name);
         foreach (var a in p.Arenas)
-            if (a.Waves.Any(w => w.CharacterId == id) || a.RewardItemIds.Contains(id)) result.Add("арена " + a.Name);
+            if (a.Waves.Any(w => w.CharacterId == id) || a.MasterId == id || a.RewardItemIds.Contains(id)) result.Add("арена " + a.Name);
         foreach (var q in p.Quests)
             if (q.GiverCharacterId == id || q.Objectives.Concat(q.Steps.SelectMany(s => s.Objectives)).Any(o => o.TargetId == id) || q.RewardItemIds.Contains(id)
                 || q.Triggers.Any(t => t.TargetId == id) || q.Conditions.Any(c => c.TargetId == id) || q.Dependencies.Any(d => d.TargetId == id)

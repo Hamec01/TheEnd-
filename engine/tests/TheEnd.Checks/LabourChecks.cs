@@ -75,6 +75,8 @@ static class LabourChecks
             if (!day.CanStand(x, z)) continue; tries++; var w = StoreChecks.Hero(p, day, x, z, s => With(s, (Goods.Flour, 2))); w.Input(new() { Type = "workYard", TargetId = table.Owner, ItemId = Goods.Bread }); var turns = 0; double last = 0, was = x;
             if (Until(w, 45, s => Has(s, Goods.Bread) > 0, s => { var step = s.Actors[0].X - was; was = s.Actors[0].X; if (Math.Abs(step) < .02) return; if (last * step < 0) turns++; last = step; })) baked++; most = Math.Max(most, turns);
         }
+        var night = StoreChecks.AtHour(p, 22); var late = night.State(); check(late.YardStacks.Count(y => y.Id == Goods.Table) == 1 && !late.YardStacks.Any(y => Goods.Baked.Contains(y.Id)), "labour: at night the baker's table stands where it was, the wares are taken in");
+        var baker = StoreChecks.Hero(p, night, oven.X, foot + 4, s => With(s, (Goods.Flour, 2))); baker.Input(new() { Type = "workYard", TargetId = table.Owner, ItemId = Goods.Bread }); check(Until(baker, 45, s => Has(s, Goods.Bread) > 0), "labour: one can bake at night too");
         check(blocked && tries >= 3 && baked == tries && most <= 4, $"labour: at a wide oven the hero bakes from wherever they come ({baked} of {tries}, {most} turns, {(blocked ? "wide" : "narrow")})");
     }
 

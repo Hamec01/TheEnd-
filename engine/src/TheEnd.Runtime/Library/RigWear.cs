@@ -34,7 +34,7 @@ public static class RigWear
             if (armed) { Wear(Visual(hero!.MainHand)); Wear(Visual(hero.OffHand)); }
             Wear(Visual(hero?.Body)); Wear(Visual(hero?.Head));
         }
-        else Wear(Visual(character.WeaponItemId));
+        else { Wear(Visual(character.WeaponItemId)); foreach (var worn in character.WornItemIds) Wear(Visual(worn)); }
         // The weapon and armour above win over the template's slots.
         if (Variations.LookOf(project, character) is { } variant)
             foreach (var module in variant.Modules.Values)

@@ -51,10 +51,12 @@ public sealed partial class GameWorld
     /// <summary>What a shop shows: the wares of a stall in two rows, the store of a bakery round its table. At night all of it is behind the door.</summary>
     private IEnumerable<YardStack> ShopHeaps(Village village, NpcSocialState who)
     {
+        // The table stands there day and night, whoever comes may bake at it; the wares are taken in for the night.
+        if (who.CurrentRole == Trades.Baker) { var (tx, tz) = BakehouseOf(village).Table; yield return new() { Id = Goods.Table, Owner = who.NpcId, X = tx, Z = tz, Quantity = 1 }; }
         if (WorldHour is < 6 or >= 20) yield break; var things = new[] { Goods.Bread, Goods.Flatbread, Goods.Vatrushka, Goods.BerryPie, Goods.ApplePie, Goods.MushroomPie, Goods.Apple, Goods.Berries, Goods.Mushrooms, Goods.Flour }; YardStack At(string item, double x, double z, long many) => new() { Id = item, Owner = who.NpcId, X = x, Z = z, Quantity = many };
         if (who.CurrentRole == Trades.Baker)
         {
-            var house = BakehouseOf(village); yield return At(Goods.Table, house.Table.X, house.Table.Z, 1);
+            var house = BakehouseOf(village);
             foreach (var item in things) if (Stored(who, item) is > 0 and var many) if (village.Bakery is not { } bakery) yield return At(item, house.Places[item].X, house.Places[item].Z, many); else if (ShelfOf(bakery, item) is { } shelf) yield return At(item, shelf.X, shelf.Z, many);
         }
         else if (StallOf(who) is { } stall && WorldHour is >= 7 and < 19) // In the evening the wares are taken in.

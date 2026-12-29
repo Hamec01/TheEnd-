@@ -161,7 +161,8 @@ public sealed partial class NativeViewport
         // A weapon held away from the camera is behind the body: drawn first, the figure covers it. One held towards the camera is drawn after
         // every figure, so a blade crossing an enemy is seen over it.
         var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && (blow.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot ? (actor.AttackFacingZ ?? actor.FacingZ) < -.6 : WieldedHandZ(actor, blow) < actor.Z));
-        var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId, playWorld.EquippedHandsId) : null;
+        var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId, playWorld.EquippedHandsId)
+            : character.WornItemIds.Count > 0 ? character.WornItemIds.Select(id => RigWear.Glove(project, null, id)).FirstOrDefault(g => g is not null) ?? character.WornItemIds.Select(id => RigWear.Glove(project, id)).FirstOrDefault(g => g is not null) : null;
         var hands = HandsOf(look.Skin, glove, position, left); var carries = actor.Id == playWorld?.PlayerId && playWorld.Carrying is not null; if (carries) raisedHands = (hands, tint);
         if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, recoil, hands);
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.

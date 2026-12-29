@@ -692,7 +692,7 @@ public sealed partial class NativeViewport
             if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
             if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && BodyAt(world, at) is { } lying) { SearchedBody = lying.Id; Send(new() { Type = "interact", TargetId = lying.Id }); return true; }
             if (!world.CombatMode && GateAt(attachment.Project, world, ScreenToWorld(point, camera), leaves: false) is { } leaf) { Send(new() { Type = "useGate", TargetId = leaf }); return true; }
-            if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && HeapAt(world, at) is { } goods) { heapMenu = (goods.Owner!, goods.Id, point); return true; }
+            if (!world.CombatMode && FigureAt(world, at, hostileOnly: false) is null && HeapUnder(attachment.Project, world, at) is { } goods) { heapMenu = (goods.Owner!, goods.Id, point); return true; }
             if (!world.CombatMode && PlantAt(attachment.Project, world, at) is { } bush) { Send(new() { Type = "pickPlant", TargetId = bush.Id }); return true; }
             // Only the left button: with the right one the hero walks through the field.
             if (!world.CombatMode && LabourWords.Bed(world, at.X, at.Y) is { Works: true }) { Send(new() { Type = "workBed", X = at.X, Z = at.Y }); return true; }
@@ -735,7 +735,7 @@ public sealed partial class NativeViewport
             if (BodyAt(world, target) is { } body) { SearchedBody = body.Id; Send(new() { Type = "interact", TargetId = body.Id }); return true; }
             if (PouchAt(world, target) is { } pouch) { Send(new() { Type = "takeAll", TargetId = pouch.Id }); return true; }
             if (DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
-            if (!world.CombatMode && HeapAt(world, target) is { } heap) { heapMenu = (heap.Owner!, heap.Id, point); return true; }
+            if (!world.CombatMode && HeapUnder(attachment.Project, world, target) is { } heap) { heapMenu = (heap.Owner!, heap.Id, point); return true; }
             if (!world.CombatMode && PlantAt(attachment.Project, world, target) is { } plant) { Send(new() { Type = "pickPlant", TargetId = plant.Id }); return true; }
             var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
                 .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))

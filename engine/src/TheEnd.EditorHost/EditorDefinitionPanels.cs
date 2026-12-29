@@ -321,6 +321,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
 
         var gear = new GroupBox { Header = "Снаряжение и умения" }; var g = new StackPanel(); gear.Content = g; f.Children.Add(gear);
         var weapon = Choice(g, "Оружие", project.Items.Where(i => i.Kind == "weapon").Select(i => (i.Id, i.Name)), c.WeaponItemId, "Без оружия (обычная атака)");
+        var worn = c.Role == "player" ? null : ManyField(g, "Надето (щит, броня, шлем, перчатки)", project.Items.Where(i => EquipmentSlots.Of(i) is not (null or EquipmentSlots.MainHand)).Select(i => (i.Id, i.Name)).ToList(), c.WornItemIds, 8);
         var skills = ManyField(g, c.Role == "player" ? "Умения и навыки (что на какой кнопке, решает игрок)" : "Умения", project.Skills.Select(x => (x.Id, x.Name)).ToList(), c.SkillIds, 64);
         var loot = ManyField(g, "Добыча (лежит на теле)", project.Items.Select(i => (i.Id, i.Name)).ToList(), c.LootItemIds);
         var dialogue = Field(f, "Реплика без квеста", c.Dialogue, true);
@@ -576,7 +577,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
             MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
             MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000), Mass = Clamped(mass, c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass, .1, 1000000) is var kg && kg == TheEnd.Runtime.Library.MatterLaw.ManMass ? null : kg,
-            RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Level = (long)Clamped(level, c.Level ?? 0, 0, HeroRules.MaxLevel) is > 0 and var lvl ? lvl : null, Attack = attack(), WeaponItemId = weapon.Value,
+            RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Level = (long)Clamped(level, c.Level ?? 0, 0, HeroRules.MaxLevel) is > 0 and var lvl ? lvl : null, Attack = attack(), WeaponItemId = weapon.Value, WornItemIds = worn?.Invoke() ?? c.WornItemIds,
             Stats = ownStats.Count == 0 ? c.Stats : ownStats.Aggregate(c.Stats ?? HeroRules.None, (sum, own) => HeroRules.With(sum, own.Stat, (long)Clamped(own.Box, HeroRules.Get(c.Stats, own.Stat), 0, 1000))) is var made && HeroRules.Total(made) > 0 ? made : null,
             Nature = aggression is null || appetite is null ? c.Nature : new() { Aggression = (long)Clamped(aggression, Beasts.AggressionOf(c), 0, 100), Appetite = (long)Clamped(appetite, c.Nature?.Appetite ?? 100, 0, 1000) },
             SkillIds = skills(), LootItemIds = loot(), Dialogue = Optional(dialogue),

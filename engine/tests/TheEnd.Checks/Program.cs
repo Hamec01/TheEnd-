@@ -17,6 +17,7 @@ if (args is ["--beasts"]) { BeastChecks.Run((ok, name) => Console.WriteLine((ok 
 if (args is ["--doors"]) { DoorChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), (_, _) => { }); return; }
 if (args is ["--castle"]) { CastleChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--walls", ..]) { WallChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), args.ElementAtOrDefault(1)); return; }
+if (args is ["--arena"]) { ArenaChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--blows"]) { SkillBlowChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--paths"]) { PathChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--bag"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); InventoryWorldChecks.Run(Say); HeroChecks.Run(Say); ShopChecks.Run(Say); return; }
@@ -93,7 +94,7 @@ Action[] suites =
     () => SceneAuthoringChecks.Run(Check, Reject),
     () => LibraryChecks.Run(Check),
     () => GameplayChecks.Run(Check, Reject),
-    () => SkillChecks.Run(Check), () => SkillBlowChecks.Run(Check),
+    () => SkillChecks.Run(Check), () => SkillBlowChecks.Run(Check), () => ArenaChecks.Run(Check),
     () => ZoneQuestChecks.Run(Check),
     () => BehavioralCoverageChecks.Run(Check),
     () => NpcDialogueSocialChecks.Run(Check, Reject),

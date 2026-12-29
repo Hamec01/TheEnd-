@@ -57,6 +57,19 @@ public sealed partial class NativeViewport
     private long doorSheaves;
     private static bool IsBarn(ProjectDocument project, string placement) => project.Placements.Find(p => p.Id == placement) is { } p && Stores.IsBarn(p.PrefabId);
     private static YardStack? HeapAt(GameWorldState world, XPoint at) => world.YardStacks.Where(s => s.Owner is not null && Math.Abs(s.X - at.X) < (Goods.Heap(s.Id) is not null && s.Id is not (Goods.Table or Goods.Sheaf or Goods.Straw or Goods.Grain or Goods.Flour) ? .4 : .8) && at.Y > s.Z - 1 && at.Y < s.Z + .25).MinBy(s => Math.Abs(s.X - at.X));
+    /// <summary>What a click on the ground or on a picture means: a heap itself, or the baker's oven and flour store, which stand for the table and the flour.</summary>
+    private YardStack? HeapUnder(ProjectDocument project, GameWorldState world, XPoint at)
+    {
+        if (HeapAt(world, at) is { } heap) return heap; if (drawList is null || !world.YardStacks.Any(s => s.Id == Goods.Table)) return null;
+        foreach (var placement in project.Placements.Where(p => Math.Abs(p.X - at.X) < 6 && Math.Abs(p.Z - at.Y) < 6))
+        {
+            var what = placement.PrefabId ?? ""; var store = what.EndsWith("_flour_store", StringComparison.Ordinal); if (!store && !what.EndsWith("_oven", StringComparison.Ordinal)) continue;
+            if (spriteById.GetValueOrDefault(placement.Id) is not { } sprite || !Hit(sprite, at)) continue;
+            double Far(YardStack s) => Math.Max(Math.Abs(s.X - placement.X), Math.Abs(s.Z - placement.Z)); var near = world.YardStacks.Where(s => Far(s) < 16).OrderBy(Far).ToList();
+            var table = near.Find(s => s.Id == Goods.Table); return store && near.Find(s => s.Id == Goods.Flour && s.Owner == table?.Owner) is { } flour ? flour : table;
+        }
+        return null;
+    }
     private List<(PlayerHud.Box Box, long? Count, string Text, string? Work)> HeapMenuRows(GameWorldState world, int width, int height)
     {
         if (heapMenu is not { } menu || world.YardStacks.Find(s => s.Owner == menu.Owner && s.Id == menu.Item) is not { } heap) return [];
@@ -77,7 +90,7 @@ public sealed partial class NativeViewport
     private void DrawHeapWords(int width, int height, GameWorldState world, XPoint at)
     {
         var rows = HeapMenuRows(world, width, height); if (rows.Count == 0) heapMenu = null; if (rows.Count == 0 && (world.CombatMode || guarding || charging || throwing || passage is not null || hoveredThing is not null )) return;
-        var heap = heapMenu is { } menu ? world.YardStacks.Find(s => s.Owner == menu.Owner && s.Id == menu.Item) : HeapAt(world, at); 
+        var heap = heapMenu is { } menu ? world.YardStacks.Find(s => s.Owner == menu.Owner && s.Id == menu.Item) : play is { } shown ? HeapUnder(shown.Project, world, at) : null; 
         if (heap is null && heapMenu is null && play?.Project is { } playing && FigureAt(world, at, hostileOnly: false) is null && PlantAt(playing, world, at) is { } plant)
         {
             batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone); Words($"{Goods.Heap(plant.Item)}: {plant.Left} · собрать", 15, mouse + new XPoint(0, -22), XColor.White); batch.End(); return;

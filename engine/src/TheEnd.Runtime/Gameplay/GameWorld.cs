@@ -519,6 +519,7 @@ public sealed partial class GameWorld
             else if (actor.LastTargetId is not null) { actor.LastTargetId = null; actor.Engaged = false; actor.BackOff = actor.Wait = 0; }
             else if ((thefts.Count > 0 || actor.JobId == TheftJob) && npcStates.ContainsKey(actor.Id) && AccuserBrain(actor, dt)) return;
             else if (Attends(actor)) { StandAndWait(actor); return; }
+            else if (HoldsFights(actor.CharacterId)) { if (actor.Action == "idle" && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) > .5) GoTo(actor, actor.HomeX, actor.HomeZ, dt); return; }
             else if (IsCarpenter(actor)) CarpenterBrain(actor, dt);
             else if (TradeBrain(actor, dt)) return;
             else if (IsFarmer(actor)) FarmerBrain(actor, dt);
@@ -557,8 +558,8 @@ public sealed partial class GameWorld
     private void Fight(Actor actor, CharacterDefinition character, Actor target, double dt)
     {
         // Enemies use their skills too, with the same visible windup the hero can dodge.
-        if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && !SkillRules.IsPassive(s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
-                && Distance(actor, target) <= s.Range + (s.Shape == "area" ? s.Radius * .5 : 0) && Distance(actor, target) > Reach(actor) * .6) is { } ready)
+        if (actor.Action == "idle" && character.SkillIds.FirstOrDefault(id => skills.TryGetValue(id, out var s) && !SkillRules.IsPassive(s) && HasFor(actor, s) && actor.Cooldowns.GetValueOrDefault(id) <= 0
+                && Distance(actor, target) <= SkillReach(actor, target, s) && Distance(actor, target) > Reach(actor) * .6) is { } ready)
         { StartCast(actor, ready, target.X, target.Z); return; }
         if (Lunges(actor)) { if (actor.Action == "windup" && !actor.Heavy) Face(actor, target.X, target.Z); return; } // Fully drawn back it goes where it points: time to step aside.
         if (Whirls(actor)) { if (actor.Action == "active" && Distance(actor, target) > Reach(actor) * .7) MoveToward(actor, target.X, target.Z, dt); return; }
@@ -578,11 +579,12 @@ public sealed partial class GameWorld
         if (fences && Fence(actor, target, dt)) return;
         if (!fences && Shoots(actor) && !InReach(actor, target) && FindShot(actor, target, dt)) return;
         if (!InReach(actor, target)) { if (actor.Action == "idle") GoTo(actor, target.X, target.Z, dt); }
+        else if (actor.Action == "idle" && StepsInToBash(actor, character, target)) GoTo(actor, target.X, target.Z, dt);
         else StartAttack(actor, target);
     }
 
     private double Armor(Actor actor) => characters[actor.CharacterId].Armor +
-        (actor.Id == PlayerId ? WornItems.Sum(id => items.TryGetValue(id, out var item) ? item.Armor ?? 0 : 0) : 0);
+        (actor.Id == PlayerId ? WornItems : characters[actor.CharacterId].WornItemIds).Sum(id => items.TryGetValue(id, out var item) ? item.Armor ?? 0 : 0);
 
     private void StartAttack(Actor actor, Actor target)
     {
@@ -772,7 +774,9 @@ public sealed partial class GameWorld
     private static bool Peaceful(Actor actor) => actor.Team == "neutral";
     /// <summary>Whether a blade or an arrow of the one hurts the other.</summary>
     private bool Harms(Actor a, Actor b) => Hostile(a, b) || a.Id == PlayerId && Peaceful(b) && (b.Id == aimedPeaceful || CombatMode && a.Order == "attack" && a.OrderTargetId == b.Id);
-    private static bool Hostile(Actor a, Actor b) => a.Quarry == b.Id || b.Quarry == a.Id || (a.Team == "hostile" ? b.Team is "player" or "ally" : b.Team == "hostile" && a.Team is "player" or "ally");
+    /// <summary>Who fights in a ring and who does not are no business of each other: a wolf from the wood does not join in.</summary>
+    private static bool Hostile(Actor a, Actor b) => a.ArenaRunId == b.ArenaRunId && Foes(a, b);
+    private static bool Foes(Actor a, Actor b) => a.Quarry == b.Id || b.Quarry == a.Id || (a.Team == "hostile" ? b.Team is "player" or "ally" : b.Team == "hostile" && a.Team is "player" or "ally");
     private string Name(Actor actor) => actor.Id == PlayerId ? "Вы" : characters[actor.CharacterId].Name;
 
     private void Die(Actor actor)
@@ -817,6 +821,7 @@ public sealed partial class GameWorld
         // The quarrel is over with the win: who only answered a blow goes home and does not come after the hero again.
         foreach (var foe in actors) if (foe.LastAttackerId == PlayerId && foe.Alive) foe.LastAttackerId = null;
         foreach (var band in bands.Values) if (band.ArenaRunId is null && band.TargetId == PlayerId) { Forgive(band, Player); Calm(band); }
+        if (Spared()) return;
         var player = Player;
         DropLoad(); StandUp();
         QuestsOnHeroDefeat();
@@ -842,6 +847,7 @@ public sealed partial class GameWorld
             if (Hostile(Player, npc)) { Event("error", "Враг не будет разговаривать."); return; }
             if (IsBeast(npc)) return;
             DiscoverFactsAboutSubject(npc.CharacterId, "discovery");
+            if (OfferFights(npc)) return;
             if (IsVillager(npc) && (OpenStall(npc) || OfferWork(npc) || Remark(npc))) return;
             Talk(characters[npc.CharacterId]);
             // A trader with nothing else to say shows the goods, unless the shop is shut for the night.
@@ -855,7 +861,11 @@ public sealed partial class GameWorld
             return;
         }
         var (placement, components) = placements[id];
-        if (arenaOf((placement, components)) is { } definition) { StartArena(placement, definition); return; }
+        if (arenaOf((placement, components)) is { } definition)
+        {
+            if (definition.MasterId is { } master && characters.TryGetValue(master, out var host)) Event("info", $"Бои здесь ведёт {host.Name}. Поговорите с ним."); else StartArena(placement, definition);
+            return;
+        }
         var handled = QuestEvent("inspect", placement.Id) | QuestEvent("interact", placement.Id);
         if (TryTriggerQuestInteraction("object_interact", placement.Id)) return;
         if (components.Links?.DefinitionId is { } defId)
@@ -866,64 +876,6 @@ public sealed partial class GameWorld
         }
         if (handled) return;
         Event("info", components.Interaction?.Prompt is { Length: > 0 } prompt ? $"{placement.Name ?? "Объект"}: {prompt}" : $"{placement.Name ?? "Объект"}: ничего интересного.");
-    }
-    private void StartArena(WorldPlacement placement, ArenaDefinition definition)
-    {
-        if (arena is not null) { Event("error", "Бой на арене уже идёт."); return; }
-        foreach (var dead in actors.Where(a => a.ArenaRunId is not null && a.Id != PlayerId && !a.Alive).ToList()) RemoveActor(dead);
-        var player = Player;
-        arena = new() { Id = "arena-run-" + (++serial), ArenaId = definition.Id, PlacementId = placement.Id, Wave = 0, CenterX = placement.X, CenterZ = placement.Z,
-            Radius = definition.Radius, ReturnX = player.X, ReturnZ = player.Z, NextWaveIn = 0 };
-        // Enter the ring on the near side so the fight starts inside its border.
-        var (dx, dz) = Direction(placement.X, placement.Z, player.X, player.Z);
-        player.X = placement.X + dx * definition.Radius * .5; player.Z = placement.Z + dz * definition.Radius * .5;
-        if (!CanStand(player, player.X, player.Z)) { player.X = placement.X; player.Z = placement.Z; }
-        player.ArenaRunId = arena.Id; player.Order = "none"; CombatMode = true;
-        Event("arena", $"Арена «{definition.Name}»: бой начался! Волн: {definition.Waves.Count}.");
-        SpawnWave(definition, 0);
-    }
-    private void SpawnWave(ArenaDefinition definition, int wave)
-    {
-        var run = arena!; var player = Player;
-        var count = (int)definition.Waves[wave].Count; var character = characters[definition.Waves[wave].CharacterId];
-        var baseAngle = Math.Atan2(player.Z - run.CenterZ, player.X - run.CenterX) + Math.PI;
-        for (var i = 0; i < count; i++)
-        {
-            var angle = baseAngle + (i - (count - 1) / 2.0) * Math.Min(.6, Math.PI * 1.4 / Math.Max(1, count));
-            var x = Math.Clamp(run.CenterX + Math.Cos(angle) * run.Radius * .6, 0, Width); var z = Math.Clamp(run.CenterZ + Math.Sin(angle) * run.Radius * .6, 0, Depth);
-            AddActor(new Actor { Id = $"{run.Id}-w{wave}-{i}", CharacterId = character.Id, Team = "hostile", X = x, Z = z, HomeX = x, HomeZ = z,
-                Hp = MaxHpOf(character), MaxHp = MaxHpOf(character), ArenaRunId = run.Id, FacingX = -Math.Cos(angle), FacingZ = -Math.Sin(angle) });
-        }
-        Event("arena", $"Волна {wave + 1}/{definition.Waves.Count}: {character.Name} × {count}.");
-    }
-    private void UpdateArena(double dt)
-    {
-        if (arena is not { } run) return;
-        var definition = arenas[run.ArenaId];
-        if (actors.Any(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive)) return;
-        if (run.Wave + 1 < definition.Waves.Count)
-        {
-            if (run.NextWaveIn <= 0) { arena = run with { NextWaveIn = 2 }; Event("arena", "Волна отбита! Следующая через 2 секунды."); return; }
-            var left = run.NextWaveIn - dt;
-            if (left > 0) { arena = run with { NextWaveIn = left }; return; }
-            arena = run with { Wave = run.Wave + 1, NextWaveIn = 0 };
-            SpawnWave(definition, (int)run.Wave + 1); return;
-        }
-        // An arena can be fought again and again, so it teaches as its strongest fighter does.
-        var levels = definition.Waves.Select(w => characters[w.CharacterId].Level).ToList();
-        var learned = (long)Math.Round(definition.RewardXp * HeroRules.XpFactor(Level, levels.Max(l => l ?? 1)), MidpointRounding.AwayFromZero);
-        Gold += definition.RewardGold;
-        Event("arena", $"Победа на арене «{definition.Name}»! +{definition.RewardGold} золота, +{learned} опыта."); GainXp(learned);
-        foreach (var item in definition.RewardItemIds) AddItem(item);
-        EndArena();
-        QuestEvent("winArena", definition.Id);
-    }
-    private void EndArena()
-    {
-        if (arena is not { } run) return;
-        // The fallen stay on the sand; only fighters still standing leave with the arena.
-        foreach (var standing in actors.Where(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive).ToList()) RemoveActor(standing);
-        Player.ArenaRunId = null; arena = null;
     }
 
     // ---------- Shop ----------

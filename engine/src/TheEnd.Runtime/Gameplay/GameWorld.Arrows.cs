@@ -34,6 +34,7 @@ public sealed partial class GameWorld
     {
         bool Protects(ItemDefinition item) => item.Kind == "armor" && item.Slot == EquipmentSlots.Head && item.Armor is > 0;
         if (actor.Id == PlayerId && EquippedHeadId is { } worn && items.TryGetValue(worn, out var own)) return Protects(own);
+        if (actor.Id != PlayerId && WornBy(actor, EquipmentSlots.Head) is { } helmet) return Protects(helmet);
         var character = characters[actor.CharacterId]; var look = Variations.LookOf(project, character);
         return TheEnd.Runtime.Library.ChibiRig.LookOf(look?.MotionSet ?? character.MotionSet) is { } known && HelmetLooks.Contains(known)
             || look is not null && look.Modules.Values.Any(m => items.Values.Any(i => i.VisualModuleId == m && Protects(i)));

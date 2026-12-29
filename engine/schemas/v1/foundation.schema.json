@@ -2348,6 +2348,16 @@
         "attack": {
           "$ref": "#/$defs/AttackProfile"
         },
+        "wornItemIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 8
+        },
         "weaponItemId": {
           "type": "string",
           "maxLength": 100
@@ -2565,6 +2575,9 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 50
+        },
+        "together": {
+          "type": "boolean"
         }
       }
     },
@@ -2613,6 +2626,17 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1000000000
+        },
+        "masterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
         },
         "rewardItemIds": {
           "type": "array",
