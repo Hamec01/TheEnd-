@@ -8,7 +8,7 @@ static class LabourChecks
     const int Hour = 900;
     public static void Run(Action<bool, string> check)
     {
-        var parts = new Action<Action<bool, string>>[] { Own, Hired, Mill, Corner }; var said = new List<(bool, string)>[parts.Length];
+        var parts = new Action<Action<bool, string>>[] { Own, Hired, Mill, Oven, Corner }; var said = new List<(bool, string)>[parts.Length];
         Parallel.For(0, parts.Length, new ParallelOptions { MaxDegreeOfParallelism = 3 }, i => { var mine = said[i] = []; try { parts[i]((ok, text) => mine.Add((ok, text))); } catch (Exception e) { mine.Add((false, $"labour: part {i} broke: {e}")); } });
         foreach (var (ok, text) in said.SelectMany(s => s)) check(ok, text);
     }
@@ -63,6 +63,19 @@ static class LabourChecks
         var day = StoreChecks.AtHour(p, 9); var table = day.State().YardStacks.First(y => y.Id == Goods.Table); day = StoreChecks.Hero(p, day, table.X + 2, table.Z + 1.5, s => Packed(s, Stack(Goods.Flour, 4) with { StolenFrom = "barn" })); seen.Clear(); check(LabourWords.At(day.State(), Goods.Table).Any(r => r.What == Goods.Bread), "labour: at the baker's table one is offered what there is flour for");
         day.Input(new() { Type = "workYard", TargetId = table.Owner, ItemId = Goods.Bread }); var baked = Until(day, 60, s => Has(s, Goods.Bread) >= 4, See); check(baked && Has(day.State(), Goods.Flour) == 0 && Has(day.State(), Goods.Bread, true) == 4 && seen.SetEquals([GameWorld.Kneads, GameWorld.Bakes]), $"labour: the hero kneads and bakes, and of stolen flour comes a stolen loaf ({Has(day.State(), Goods.Bread)})");
         var trader = day.State().NpcSocialStates.First(n => n.CurrentRole == Trades.Trader); check(Goods.Tools.All(t => trader.Stock.Any(i => i.Id == t && i.Quantity > 0)) && Goods.Tools.All(t => Goods.FileOf(Goods.PictureOf(t)!) is not null), "labour: the trader has a hoe, a scythe and a flail, each with its picture");
+    }
+
+    /// <summary>An oven drawn wider than an arm is long: the hero gets to it from every side and does not run to and fro before it.</summary>
+    static void Oven(Action<bool, string> check)
+    {
+        var p = StoreChecks.World(); p = p with { Prefabs = [.. p.Prefabs.Select(q => q.Id.EndsWith("_oven", StringComparison.Ordinal) ? q with { Components = q.Components with { Physics = new() { Shape = "box", Solid = true, Width = 2.45, Depth = 1.1, Radius = 1.22 } } } : q)] }; var day = StoreChecks.AtHour(p, 9); var table = day.State().YardStacks.First(y => y.Id == Goods.Table); var oven = p.Placements.First(q => q.Id == "oven"); var foot = oven.Z + oven.Height / 2;
+        var (tries, baked, most) = (0, 0, 0); var blocked = !day.CanStand(oven.X - 1.35, foot + .35) && !day.CanStand(oven.X + 1.35, foot + .35);
+        foreach (var (x, z) in new[] { (oven.X - 4, foot + 1), (oven.X + 4, foot + 1), (oven.X, foot + 4), (oven.X - 1, foot - 3.5) })
+        {
+            if (!day.CanStand(x, z)) continue; tries++; var w = StoreChecks.Hero(p, day, x, z, s => With(s, (Goods.Flour, 2))); w.Input(new() { Type = "workYard", TargetId = table.Owner, ItemId = Goods.Bread }); var turns = 0; double last = 0, was = x;
+            if (Until(w, 45, s => Has(s, Goods.Bread) > 0, s => { var step = s.Actors[0].X - was; was = s.Actors[0].X; if (Math.Abs(step) < .02) return; if (last * step < 0) turns++; last = step; })) baked++; most = Math.Max(most, turns);
+        }
+        check(blocked && tries >= 3 && baked == tries && most <= 4, $"labour: at a wide oven the hero bakes from wherever they come ({baked} of {tries}, {most} turns, {(blocked ? "wide" : "narrow")})");
     }
 
     /// <summary>The outer side of a blunt bend of a palisade: everybody who has to get inside does, and does not tread there.</summary>

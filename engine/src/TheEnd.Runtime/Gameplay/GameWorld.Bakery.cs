@@ -131,7 +131,7 @@ public sealed partial class GameWorld
         var house = BakehouseOf(village); var recipe = Goods.Recipes.First(r => r.Makes == actor.JobId![(kneads ? KneadJob : BakeJob).Length..]); var task = kneads ? Kneads : Bakes; var middle = kneads ? house.Table : house.Oven;
         if (actor.Work != task)
         {
-            var side = kneads ? actor.X < middle.X ? -1 : 1 : -1; var far = kneads ? 1.05 : 1.35; var down = kneads ? .12 : .35; if (!CanStand(actor, middle.X + side * far, middle.Z + down)) side = -side; var (x, z) = (middle.X + side * far, middle.Z + down);
+            var side = kneads ? actor.X < middle.X ? -1 : 1 : -1; var far = kneads ? 1.05 : 1.35; var down = kneads ? .12 : .35; var (x, z) = Beside(actor, middle.X, middle.Z, side, far, down) ?? Beside(actor, middle.X, middle.Z, -side, far, down) ?? (middle.X + side * far, middle.Z + down);
             if (Distance(actor.X, actor.Z, x, z) > .15)
             {
                 actor.Work = null; if (GoTo(actor, x, z, dt)) return true;

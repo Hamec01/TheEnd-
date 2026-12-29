@@ -17,7 +17,7 @@ public sealed partial class GameWorld
     public const double KeptPloughed = 1, KeptRipe = 4;
     private const double NextBedWithin = 4.6;
     /// <summary>What the hero is at. A thing worked at in a yard has the owner of the yard, a bed has its place.</summary>
-    private sealed class Toil { public required string Task; public (long X, long Z)? Bed; public string? Yard; public Recipe? Makes; public bool Told; }
+    private sealed class Toil { public required string Task; public (long X, long Z)? Bed; public string? Yard; public Recipe? Makes; public bool Told; public (double X, double Z)? Spot; }
     private Toil? toil; private long owed;
 
     /// <summary>What a bed asks for now, for the rules and for the eye; null while the wheat grows.</summary>
@@ -95,8 +95,15 @@ public sealed partial class GameWorld
                     hero.Work = null; hero.JobId = null; if (Distance(hero.X, hero.Z, x, z) > 2.6) GoTo(hero, x, z + 2, dt); return;
                 }
             }
-            var side = hero.X < x ? -1 : 1; if (hero.WorkDone == 0 && (!CanStand(hero, x + side * far, z + down) || taken.Any(a => Math.Abs(a.X - x - side * far) < .6 && Math.Abs(a.Z - z) < 1))) side = -side;
-            (sx, sz) = hero.WorkDone > 0 ? (hero.X, hero.Z) : (x + side * far, z + down);
+            // The place is chosen once: chosen anew at every step, it jumped from side to side as the hero passed the middle, and they ran to and fro.
+            bool Taken((double X, double Z) at) => taken.Any(a => Math.Abs(a.X - at.X) < .6 && Math.Abs(a.Z - at.Z) < 1);
+            if (hero.WorkDone == 0 && (work.Spot is null || Taken(work.Spot.Value)))
+            {
+                var side = hero.X < x ? -1 : 1; var (near, other) = (Beside(hero, x, z, side, far, down), Beside(hero, x, z, -side, far, down));
+                work.Spot = near is { } a && !Taken(a) ? a : other is { } b && !Taken(b) ? b : work.Spot ?? near ?? other;
+            }
+            if (hero.WorkDone == 0 && work.Spot is null) { Rest(hero); Event("error", "Не подойти: путь перекрыт."); return; }
+            (sx, sz) = hero.WorkDone > 0 ? (hero.X, hero.Z) : work.Spot!.Value;
         }
         if (hero.WorkDone == 0 && Distance(hero.X, hero.Z, sx, sz) > .12)
         {
@@ -112,8 +119,15 @@ public sealed partial class GameWorld
         if ((hero.WorkDone += dt) < hero.WorkTakes) return;
         hero.WorkDone = 0; hero.Work = null; hero.JobId = null; hero.Hauling = null; Done(hero, work);
     }
+    /// <summary>Where one stands at a thing on the given side of it: as near as its width lets, for an oven may be drawn wider than an arm is long.</summary>
+    private (double X, double Z)? Beside(Actor actor, double x, double z, int side, double far, double down)
+    {
+        for (var more = 0.0; more <= 1.2; more += .1) if (CanStand(actor, x + side * (far + more), z + down)) return (x + side * (far + more), z + down);
+        return null;
+    }
     private void Done(Actor hero, Toil work)
     {
+        work.Spot = null;
         if (work.Bed is { } bed) { if (TillBed(hero, work.Task, bed) && NextFor(hero, work.Task, bed) is { } next) toil = new() { Task = work.Task, Bed = next }; else Rest(hero); return; }
         if (work.Task == Kneads) { work.Task = Bakes; return; }
         if (work.Task == Bakes)
