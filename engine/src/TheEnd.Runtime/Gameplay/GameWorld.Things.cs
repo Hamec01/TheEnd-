@@ -34,9 +34,9 @@ public sealed partial class GameWorld
 
     // ---------- Orders ----------
     /// <summary>Everything the hands or the legs are needed for is refused with a barrel over the head.</summary>
-    private bool HandsBusy(string type) => carrying is not null && type is "strike" or "charge" or "cast" or "guard" or "attack" or "toggleCombat" or "jump" or "liftThing" or "smashThing" or "sitThing" or "takeItem" or "takeAll";
+    private bool HandsBusy(string type) => carrying is not null && type is "strike" or "charge" or "cast" or "guard" or "attack" or "toggleCombat" or "jump" or "liftThing" or "smashThing" or "sitThing" or "takeItem" or "takeAll" or "takeStock";
     private static bool NeedsLegs(string type) => type is "moveTo" or "strike" or "charge" or "cast" or "guard" or "attack" or "jump" or "approach" or "interact" or "openDoor" or "knockDoor" or "leaveRoom" or "takeItem" or "takeAll" or "stop"
-        or "lookThing" or "sitThing" or "readThing" or "liftThing" or "smashThing";
+        or "lookThing" or "sitThing" or "readThing" or "liftThing" or "smashThing" or "takeStock";
     private void OrderThing(Actor hero, string order, string? id, bool held = false)
     {
         if (!hero.Alive) return;

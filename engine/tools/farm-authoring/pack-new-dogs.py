@@ -1,9 +1,15 @@
 """Pack complete new dog identities at one camera scale, preserving accepted art."""
 from pathlib import Path
 from PIL import Image
-import json,re,statistics,hashlib,copy,subprocess,shutil,concurrent.futures,os
-engine=Path(__file__).resolve().parents[2];here=Path(__file__).parent/'continuation-20261229'
-pack=engine/'assets/chibi-farm-v1';review=engine/'art-reviews/farm-continuation-20261229'
+import json,re,statistics,hashlib,copy,subprocess,shutil,concurrent.futures,os,argparse
+ffmpeg=shutil.which('ffmpeg')
+if not ffmpeg:
+    import imageio_ffmpeg
+    ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
+parser=argparse.ArgumentParser();parser.add_argument('--species',nargs='+',default=['dog_shepherd','dog_hound']);parser.add_argument('--source',default='continuation-20261229');parser.add_argument('--review',default='farm-continuation-20261229')
+args=parser.parse_args()
+engine=Path(__file__).resolve().parents[2];here=Path(__file__).parent/args.source
+pack=engine/'assets/chibi-farm-v1';review=engine/'art-reviews'/args.review
 public=Path(os.environ.get('THEEND_ASSET_COMPOSER_ROOT','D:/asset-composer/artifacts/asset-composer'))/'public/asset-packs/chibi-farm-v1'
 for p in [review,review/'frames']:p.mkdir(parents=True,exist_ok=True)
 page=engine/'docs/materials/index.html';html=page.read_text('utf-8');m=json.loads((pack/'manifest.json').read_text('utf-8'))
@@ -21,7 +27,7 @@ def cells(path):
         result.append(dict(cellOrigin=[x,y],cellSize=list(cell.size),bounds=b))
     return im.size,result
 
-for key in ['dog_shepherd','dog_hound']:
+for key in args.species:
     actions=re.findall(r'^\[[ x]\] \| '+key+r'_(\w+) \|',html,re.M)
     missing=[a for a in actions if not(here/(key+'-'+a+'.png')).exists()or not(here/(key+'-'+a+'.json')).exists()]
     if missing:pending.append(dict(id=key,missing=missing));continue
@@ -44,16 +50,16 @@ for key in ['dog_shepherd','dog_hound']:
         a=copy.deepcopy(baseMotions[action]);a.update(id=key+'_'+action,beast=key,pixelsPerMetre=spec['pixelsPerMetre'],authoringBatch='20261229-dogs')
         a.pop('variantOf',None);records.append(a)
     def render(job):
-        src,vf,frame=job;subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-vf',vf,'-frames:v','1',str(frame)],check=True)
+        src,vf,frame=job;subprocess.run([ffmpeg,'-v','error','-y','-i',str(src),'-vf',vf,'-frames:v','1',str(frame)],check=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4)as pool:list(pool.map(render,jobs))
     if 'death'in actions:
         for i in [6,7]:shutil.copy2(review/'frames'/f'{key}_death-right-5.png',review/'frames'/f'{key}_death-right-{i}.png')
     def make_strips(a):
         action=a['action']
-        subprocess.run(['ffmpeg','-v','error','-y','-framerate','8','-start_number','0','-i',str(review/'frames'/f'{key}_{action}-right-%d.png'),'-vf','hflip','-pix_fmt','rgba','-frames:v','8','-start_number','0',str(review/'frames'/f'{key}_{action}-left-%d.png')],check=True)
+        subprocess.run([ffmpeg,'-v','error','-y','-framerate','8','-start_number','0','-i',str(review/'frames'/f'{key}_{action}-right-%d.png'),'-vf','hflip','-pix_fmt','rgba','-frames:v','8','-start_number','0',str(review/'frames'/f'{key}_{action}-left-%d.png')],check=True)
         for d in ['right','left']:
             file=f'{key}_{action}-{d}.png'
-            subprocess.run(['ffmpeg','-v','error','-y','-framerate','8','-start_number','0','-i',str(review/'frames'/f'{key}_{action}-{d}-%d.png'),'-vf','tile=8x1','-frames:v','1',str(review/file)],check=True)
+            subprocess.run([ffmpeg,'-v','error','-y','-framerate','8','-start_number','0','-i',str(review/'frames'/f'{key}_{action}-{d}-%d.png'),'-vf','tile=8x1','-frames:v','1',str(review/file)],check=True)
         return a
     with concurrent.futures.ThreadPoolExecutor(max_workers=4)as pool:list(pool.map(make_strips,records))
     # Register only after every action of this identity passed preparation.
@@ -66,7 +72,9 @@ for key in ['dog_shepherd','dog_hound']:
             for i in range(8):
                 for d in ['right','left']:
                     file=f'{a["id"]}-{d}-{i}.png';shutil.copy2(review/'frames'/file,folder/'frames'/file)
-    for action in actions:shutil.copy2(here/(key+'-'+action+'.png'),pack/'sources'/(key+'-'+action+'.png'))
+    for folder in [pack,public]:
+        (folder/'sources').mkdir(parents=True,exist_ok=True)
+        for action in actions:shutil.copy2(here/(key+'-'+action+'.png'),folder/'sources'/(key+'-'+action+'.png'))
     new=copy.deepcopy(base);new.update({k:spec[k]for k in ['id','name','pixelsPerMetre','heightMetres','lengthMetres','kind','description']});new.update(actions=actions,plannedActions=actions,authoringBatch='20261229-dogs')
     m['species']=[s for s in m['species']if s['id']!=key]+[new];m['calibration'][key]=dict(scale=camera,medianSourceBounds=[rw,rh],method='one fixed camera for all actions; normalized by source width')
     finished.append(key)

@@ -12,7 +12,7 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     private const int PortraitSize = 320; private const double PortraitEvery = .5;
-    private sealed class Face { public readonly WriteableBitmap Picture = new(PortraitSize, PortraitSize, 96, 96, PixelFormats.Bgra32, null); public double At = double.NegativeInfinity; }
+    private sealed class Face { public readonly WriteableBitmap Picture = new(PortraitSize, PortraitSize, 96, 96, PixelFormats.Bgra32, null); public double At = double.NegativeInfinity; public string? Whose; }
     private readonly Dictionary<string, Face> faces = new(StringComparer.Ordinal);
     private RenderTarget2D? faceTarget;
 
@@ -26,10 +26,11 @@ public sealed partial class NativeViewport
         if (world.ActiveDialogue is not { } talk) return;
         foreach (var id in talk.Participants.Prepend(GameWorld.PlayerId))
         {
-            var face = FaceOf(id); if (feelNow - face.At < PortraitEvery && feelNow >= face.At) continue;
-            var hero = world.Actors[0];
+            var face = FaceOf(id); var hero = world.Actors[0];
             // One who only joins with words may not stand on the map: then the face as the character is made.
-            var who = id == GameWorld.PlayerId ? hero : world.Actors.FirstOrDefault(a => a.CharacterId == id && a.Action != "dead") ?? hero with { Id = "face-" + id, CharacterId = id, Action = "idle" };
+            var who = id == GameWorld.PlayerId ? hero : world.Actors.Where(a => a.CharacterId == id && a.Action != "dead").MinBy(a => Math.Pow(a.X - hero.X, 2) + Math.Pow(a.Z - hero.Z, 2)) ?? hero with { Id = "face-" + id, CharacterId = id, Look = null, Action = "idle" };
+            // Neighbours of one kind have faces of their own: another one to talk with is painted at once.
+            if (face.Whose == who.Id && feelNow - face.At < PortraitEvery && feelNow >= face.At) continue;
             faceTarget ??= new(device!, PortraitSize, PortraitSize, false, SurfaceFormat.Color, DepthFormat.None);
             device!.SetRenderTarget(faceTarget); device.Clear(new XColor(58, 66, 60));
             var done = DrawPortrait(new(0, 0, PortraitSize, PortraitSize), attachment, who);
@@ -37,7 +38,7 @@ public sealed partial class NativeViewport
             if (!done) continue; // Its pictures are still being read; the next frame asks again.
             var pixels = new byte[PortraitSize * PortraitSize * 4]; faceTarget.GetData(pixels);
             for (var i = 0; i < pixels.Length; i += 4) { (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]); pixels[i + 3] = 255; }
-            face.Picture.WritePixels(new Int32Rect(0, 0, PortraitSize, PortraitSize), pixels, PortraitSize * 4, 0); face.At = feelNow;
+            face.Picture.WritePixels(new Int32Rect(0, 0, PortraitSize, PortraitSize), pixels, PortraitSize * 4, 0); face.At = feelNow; face.Whose = who.Id;
         }
     }
     private void ClearPortraits() { faceTarget?.Dispose(); faceTarget = null; faces.Clear(); }

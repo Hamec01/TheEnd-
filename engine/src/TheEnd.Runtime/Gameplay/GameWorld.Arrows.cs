@@ -25,7 +25,7 @@ public sealed partial class GameWorld
     /// <summary>What a helmet leaves of the added harm.</summary>
     public const double HelmetLeaves = .25;
     /// <summary>Ready-made looks drawn with an iron helmet on: who is seen in one has it (Composer's chibi pack; a check compares them).</summary>
-    public static readonly IReadOnlySet<string> HelmetLooks = new HashSet<string>(StringComparer.Ordinal) { "knight", "viking", "paladin" };
+    public static readonly IReadOnlySet<string> HelmetLooks = new HashSet<string>(StringComparer.Ordinal) { "knight", "viking", "paladin", "artalon_warrior", "artalon_wind_guard", "telfaren_mage" };
 
     /// <summary>Whether the arrow goes into the head: the same in every replay, and the same for the hero and for everybody else.</summary>
     public static bool InHead(string arrowId, string targetId, bool fullyDrawn) => Chance(StableHash(arrowId), StableHash(targetId), 11) < (fullyDrawn ? HeadFullPercent : HeadPercent);

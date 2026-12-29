@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "id": "market-v1",
+  "name": "THE END · Рынок и пекарня",
+  "pixelsPerMetre": 200,
+  "assets": [
+    {
+      "id": "market_v1_oven",
+      "name": "Хлебная печь",
+      "category": "building",
+      "group": "settlement",
+      "file": "oven.png",
+      "imageWidth": 448,
+      "imageHeight": 567,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        551
+      ],
+      "pivot": [
+        216.0,
+        551
+      ],
+      "composerHeight": 400,
+      "worldWidth": 3.14,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_03-2.png",
+      "sha256": "c9fc56343390c7bdad74839d83508eff7e74c9d47178c51c1ff822301e785543"
+    },
+    {
+      "id": "market_v1_wood_shed",
+      "name": "Дровяной навес",
+      "category": "building",
+      "group": "settlement",
+      "file": "wood_shed.png",
+      "imageWidth": 425,
+      "imageHeight": 479,
+      "sourceRect": [
+        8,
+        8,
+        409,
+        463
+      ],
+      "pivot": [
+        204.5,
+        463
+      ],
+      "composerHeight": 360,
+      "worldWidth": 3.18,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_03-2.png",
+      "sha256": "41c8ceed5ddf404024430feeafcd27cd163cc294ec1910072cac069bca64c53a"
+    },
+    {
+      "id": "market_v1_flour_store",
+      "name": "Навес с мукой",
+      "category": "building",
+      "group": "settlement",
+      "file": "flour_store.png",
+      "imageWidth": 382,
+      "imageHeight": 497,
+      "sourceRect": [
+        8,
+        8,
+        366,
+        481
+      ],
+      "pivot": [
+        183.0,
+        481
+      ],
+      "composerHeight": 380,
+      "worldWidth": 2.89,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_03-2.png",
+      "sha256": "c6e616d652581d159be68f6f2ed554bbd779d0d41b054718df3914997570a4d4"
+    },
+    {
+      "id": "market_v1_water_jar",
+      "name": "Кувшин с водой",
+      "category": "environment",
+      "group": "props",
+      "file": "water_jar.png",
+      "imageWidth": 341,
+      "imageHeight": 353,
+      "sourceRect": [
+        8,
+        8,
+        325,
+        337
+      ],
+      "pivot": [
+        162.5,
+        337
+      ],
+      "composerHeight": 200,
+      "worldWidth": 1.93,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_03-2.png",
+      "sha256": "6f8a0099a753ba6d5e0d2953cc5a212c1f54a0d4567b5705b711445bc9bd51d4"
+    },
+    {
+      "id": "market_v1_bread_stall",
+      "name": "Прилавок с навесом",
+      "category": "building",
+      "group": "shops",
+      "file": "bread_stall.png",
+      "imageWidth": 424,
+      "imageHeight": 418,
+      "sourceRect": [
+        8,
+        8,
+        408,
+        402
+      ],
+      "pivot": [
+        204.0,
+        402
+      ],
+      "composerHeight": 440,
+      "worldWidth": 4.47,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_03-2.png",
+      "sha256": "b2d78cd9e7c12a163015bd2b4fb136b52545ed2d113355feb93165c22979a7f2"
+    },
+    {
+      "id": "market_v1_canopy_stall",
+      "name": "Навес торговца",
+      "category": "building",
+      "group": "shops",
+      "file": "canopy_stall.png",
+      "imageWidth": 505,
+      "imageHeight": 330,
+      "sourceRect": [
+        8,
+        8,
+        489,
+        314
+      ],
+      "pivot": [
+        244.5,
+        314
+      ],
+      "composerHeight": 380,
+      "worldWidth": 5.92,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/image-gen-2(20260924-222849).png",
+      "sha256": "16fdf0f62a8b74399e3c773e3d64eec144bcf8fde5fe23a9fe682c197a2dfb56"
+    },
+    {
+      "id": "market_v1_fruit_shed",
+      "name": "Фруктовая лавка",
+      "category": "building",
+      "group": "shops",
+      "file": "fruit_shed.png",
+      "imageWidth": 401,
+      "imageHeight": 322,
+      "sourceRect": [
+        8,
+        8,
+        385,
+        306
+      ],
+      "pivot": [
+        192.5,
+        306
+      ],
+      "composerHeight": 420,
+      "worldWidth": 5.28,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/image-gen-2(20260924-222849).png",
+      "sha256": "cc551bfebd4173fad6360e928c6912fe6b5425298f84b56befeb722b7e3fce76"
+    },
+    {
+      "id": "market_v1_apple_tree",
+      "name": "Яблоня",
+      "category": "environment",
+      "group": "orchard",
+      "file": "apple_tree.png",
+      "imageWidth": 552,
+      "imageHeight": 539,
+      "sourceRect": [
+        8,
+        8,
+        536,
+        523
+      ],
+      "pivot": [
+        268.0,
+        523
+      ],
+      "composerHeight": 660,
+      "worldWidth": 6.76,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/image-gen-1(20260924-222847).png",
+      "sha256": "91aa239bff69af5adb20d12e2086983fb0f359603ed64b0b5eb347ed467c20ec"
+    },
+    {
+      "id": "market_v1_scarecrow",
+      "name": "Пугало",
+      "category": "environment",
+      "group": "props",
+      "file": "scarecrow.png",
+      "imageWidth": 146,
+      "imageHeight": 188,
+      "sourceRect": [
+        8,
+        8,
+        130,
+        172
+      ],
+      "pivot": [
+        65.0,
+        172
+      ],
+      "composerHeight": 260,
+      "worldWidth": 1.97,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 22_02_17.png",
+      "sha256": "ca0065eb2e391c0d1994f9559c14950e3490c0150d45bb78099c0db407bb79d2"
+    },
+    {
+      "id": "market_v1_ladder",
+      "name": "Садовая лестница",
+      "category": "environment",
+      "group": "props",
+      "file": "ladder.png",
+      "imageWidth": 302,
+      "imageHeight": 451,
+      "sourceRect": [
+        8,
+        8,
+        286,
+        435
+      ],
+      "pivot": [
+        143.0,
+        435
+      ],
+      "composerHeight": 280,
+      "worldWidth": 1.84,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/image-gen-2(20260924-222849).png",
+      "sha256": "82a54e29985792df502b8283435cdcd79dacdbbb0e765e40ffeba44b9a3cd847"
+    },
+    {
+      "id": "market_v1_granary",
+      "name": "Амбар",
+      "category": "building",
+      "group": "settlement",
+      "file": "granary.png",
+      "imageWidth": 893,
+      "imageHeight": 916,
+      "sourceRect": [
+        8,
+        8,
+        877,
+        900
+      ],
+      "pivot": [
+        438.5,
+        900
+      ],
+      "composerHeight": 950,
+      "worldWidth": 9.26,
+      "collisionRadius": 1,
+      "library": true,
+      "source": "Planetki/Assets/buildings/foraging/extracted/seed_store.png",
+      "sha256": "9d33d541f01c1f847aed0e673a4c3c728dad73921c9d2ad65f4d37fc88dba61e"
+    },
+    {
+      "id": "dough_table",
+      "name": "Стол для теста",
+      "file": "dough_table.png",
+      "width": 348,
+      "height": 254,
+      "metres": 1.7,
+      "pivot": [
+        174.0,
+        250
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_03-2.png",
+      "sha256": "215a36a4448167ca901f43bb9958606a1f0d11fffbfb7db409fb72d3eb59079a"
+    },
+    {
+      "id": "basket_loaves",
+      "name": "Корзина хлеба",
+      "file": "basket_loaves.png",
+      "width": 132,
+      "height": 132,
+      "metres": 0.62,
+      "pivot": [
+        66.0,
+        128
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "65c5fb91925a83b732286bb2a93da3d4d44e846ba6d5a91f5d91aa90c2671b52"
+    },
+    {
+      "id": "basket_long",
+      "name": "Корзина батонов",
+      "file": "basket_long.png",
+      "width": 140,
+      "height": 139,
+      "metres": 0.66,
+      "pivot": [
+        70.0,
+        135
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "3180cc240f38f8db37fc55caffa7ef2fb89fb4ea48b7e4d8c92f4cfa614944de"
+    },
+    {
+      "id": "tray_loaves",
+      "name": "Лоток хлеба",
+      "file": "tray_loaves.png",
+      "width": 178,
+      "height": 136,
+      "metres": 0.85,
+      "pivot": [
+        89.0,
+        132
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "b1565ec9ba1c685afce5dd5d2d3d7656f95e8ff981793b731e587741a30d2c12"
+    },
+    {
+      "id": "tray_buns",
+      "name": "Лоток булок",
+      "file": "tray_buns.png",
+      "width": 168,
+      "height": 135,
+      "metres": 0.8,
+      "pivot": [
+        84.0,
+        131
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "ed8014219d436c3275b3ec66566c3260b3554e757c35f0080f7a28d6caa4e964"
+    },
+    {
+      "id": "basket_apples",
+      "name": "Корзина яблок",
+      "file": "basket_apples.png",
+      "width": 152,
+      "height": 114,
+      "metres": 0.72,
+      "pivot": [
+        76.0,
+        110
+      ],
+      "source": "Planetki/Assets/buildings/foraging/image-gen-2(20260924-222849).png",
+      "sha256": "636c7fe3331faab2fc98071adc919c3d1e23b51bb76e4614d4f4570e4f0251a4"
+    },
+    {
+      "id": "crate_apples",
+      "name": "Ящик яблок",
+      "file": "crate_apples.png",
+      "width": 152,
+      "height": 142,
+      "metres": 0.72,
+      "pivot": [
+        76.0,
+        138
+      ],
+      "source": "Planetki/Assets/buildings/foraging/image-gen-2(20260924-222849).png",
+      "sha256": "1d620a8ab277baabe04bdc918ce27dfedadc533eb1bc7b6263309adc94f42e33"
+    },
+    {
+      "id": "basket_empty",
+      "name": "Корзина",
+      "file": "basket_empty.png",
+      "width": 91,
+      "height": 106,
+      "metres": 0.5,
+      "pivot": [
+        45.5,
+        102
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 22_02_17.png",
+      "sha256": "f941ca01936105e77cc977ca68719340bff4584db0c63fde57e1d6d154fb00c8"
+    },
+    {
+      "id": "peel",
+      "name": "Хлебная лопата",
+      "file": "peel.png",
+      "width": 298,
+      "height": 196,
+      "metres": 1.45,
+      "pivot": [
+        149.0,
+        192
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "2109e266d3c0ae7fd62eaa584380828034d682ffb85316344f28671756fb9218"
+    },
+    {
+      "id": "dough_bowl",
+      "name": "Миска теста",
+      "file": "dough_bowl.png",
+      "width": 92,
+      "height": 70,
+      "metres": 0.42,
+      "pivot": [
+        46.0,
+        66
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "8325684f517657a4d0d1bc5d937f0c6928cf6421e19a6e66bf7a2358d48b4762"
+    },
+    {
+      "id": "apple",
+      "name": "Яблоко",
+      "file": "apple.png",
+      "width": 56,
+      "height": 61,
+      "metres": 0.24,
+      "pivot": [
+        28.0,
+        57
+      ],
+      "source": "Planetki/Assets/buildings/foraging/image-gen-1(20260924-222847).png",
+      "sha256": "b2431dade9f1e824155c2c3144bad51b58131136d30b4368b09922b3549101ea"
+    },
+    {
+      "id": "flatbread",
+      "name": "Лепёшка",
+      "file": "flatbread.png",
+      "width": 92,
+      "height": 58,
+      "metres": 0.42,
+      "pivot": [
+        46.0,
+        54
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "57858fb08bc543ccf25ac1354e42a4d154b9349c31b9838e8513ee631804a274"
+    },
+    {
+      "id": "stack_flatbread",
+      "name": "Стопка лепёшек",
+      "file": "stack_flatbread.png",
+      "width": 100,
+      "height": 94,
+      "metres": 0.46,
+      "pivot": [
+        50.0,
+        90
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "af9fed1cfac5f121080b897fa587711edfa67113d49d64abcafbdb2e1d6837c1"
+    },
+    {
+      "id": "loaf",
+      "name": "Хлеб",
+      "file": "loaf.png",
+      "width": 88,
+      "height": 65,
+      "metres": 0.4,
+      "pivot": [
+        44.0,
+        61
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
+      "sha256": "ace5ac3c46b888c7caa7fc7907db44b104c0db6653200449a5b85c9608f834bc"
+    },
+    {
+      "id": "pie_berry",
+      "name": "Ягодный пирог",
+      "file": "pie_berry.png",
+      "width": 112,
+      "height": 78,
+      "metres": 0.52,
+      "pivot": [
+        56.0,
+        74
+      ],
+      "source": "нарисовано программой, ждёт художника",
+      "sha256": "6de5a6833728404618d7c64987ae4c13eee27f8e95714b1b498af1b2141dca00",
+      "temporary": true
+    },
+    {
+      "id": "pie_apple",
+      "name": "Яблочный пирог",
+      "file": "pie_apple.png",
+      "width": 112,
+      "height": 78,
+      "metres": 0.52,
+      "pivot": [
+        56.0,
+        74
+      ],
+      "source": "нарисовано программой, ждёт художника",
+      "sha256": "c32ed408ee31aa36d863bd8a4114545a187159dc2d90aef2c0f852e0353cced4",
+      "temporary": true
+    },
+    {
+      "id": "pie_mushroom",
+      "name": "Грибной пирог",
+      "file": "pie_mushroom.png",
+      "width": 112,
+      "height": 78,
+      "metres": 0.52,
+      "pivot": [
+        56.0,
+        74
+      ],
+      "source": "нарисовано программой, ждёт художника",
+      "sha256": "002a4567a18367305e31aef3cbf4d72f41c0e688e0fd94792b139242bc61b6ef",
+      "temporary": true
+    },
+    {
+      "id": "vatrushka",
+      "name": "Ватрушка",
+      "file": "vatrushka.png",
+      "width": 84,
+      "height": 54,
+      "metres": 0.38,
+      "pivot": [
+        42.0,
+        50
+      ],
+      "source": "нарисовано программой, ждёт художника",
+      "sha256": "004d08f17f9817df1b3d9176838bca9c1b15944d73a63d456ab459883ac522fe",
+      "temporary": true
+    },
+    {
+      "id": "basket_berries",
+      "name": "Корзина: berries",
+      "file": "basket_berries.png",
+      "width": 91,
+      "height": 106,
+      "metres": 0.5,
+      "pivot": [
+        45.5,
+        102
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 22_02_17.png",
+      "sha256": "5e2282d54fcd0f5d7d41024fe0bc39fa5db44a988c9b29378eacd6f185c4ab5a"
+    },
+    {
+      "id": "basket_mushrooms",
+      "name": "Корзина: mushrooms",
+      "file": "basket_mushrooms.png",
+      "width": 91,
+      "height": 106,
+      "metres": 0.5,
+      "pivot": [
+        45.5,
+        102
+      ],
+      "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 22_02_17.png",
+      "sha256": "42f1e1a6aaa8d890463968304bebd1a4aad5997c64d160916dafe7bc76870cb5"
+    }
+  ]
+}

@@ -51,7 +51,7 @@ public static class WorldLaw
         {
             ("surface", _) or ("vfx", _) or ("character", _) => null,
             (_, "roads" or "signs" or "smoke") => null,
-            (_, "trees") => Circle(Math.Clamp(width * .07, .2, .8)),
+            (_, "trees" or "orchard") => Circle(Math.Clamp(width * .07, .2, .8)),
             (_, "bushes") => Circle(width * .3),
             (_, "mountains") => Box(width * .8, width * .25),
             (_, "props") => Circle(width * .3),

@@ -1,0 +1,17 @@
+{
+  "id": "face",
+  "columns": 3,
+  "rows": 2,
+  "parts": [
+    "ear_near",
+    "ear_far",
+    "eye",
+    "eyelid",
+    "mane",
+    "forelock"
+  ],
+  "request": "EXACTLY6 isolated pieces in3columns2rows. Row1: LEFT one pointed near ear (bay brown outside, dark inner), MIDDLE one pointed far ear (same shape slightly darker), RIGHT one tiny calm HORSE eye with a fine brown eyelid surround (not oversized human eyeball; amber-brown/dark). Row2 LEFT closed horse eyelid stroke on a tiny matching brown coat patch, MIDDLE one flowing charcoal-black horse MANE as a long tapered wavy lock descending diagonally DOWN-LEFT along the back of an arched neck, maximum width near top and tapered hairs below, NO neck or coat attached, RIGHT a short separate charcoal FORELOCK draping down-right. All parts isolated, clean no haze.",
+  "prompt": "Use case: precise-object-edit. Make production PAINTED anatomical components for the SAME bay horse in the reference, for native Asset Composer skeletal animation. Preserve reddish brown smooth short coat, soft subtle volumes and charcoal black lower legs/hair; no bodybuilder muscle balls, toy joints or harsh edge highlights. Upper-left diffuse light. Strict RIGHT-facing side view; limb segments oriented vertically for rigging. Each requested piece centered IN ITS OWN EQUAL CELL with at least15% EMPTY margin on all sides. Fully isolated PNG RGBA. Outside silhouettes MUST be actual alpha0, NO coloured haze, NO shadows, glow or semi-transparent brown canvas. Painted material opaque. No text, labels, frame, divider, ground or body parts beyond requested. A cut end has a smooth soft matching-colour overlap zone, NOT dark outlines, sliced flat edges or circular socket rings. EXACTLY6 isolated pieces in3columns2rows. Row1: LEFT one pointed near ear (bay brown outside, dark inner), MIDDLE one pointed far ear (same shape slightly darker), RIGHT one tiny calm HORSE eye with a fine brown eyelid surround (not oversized human eyeball; amber-brown/dark). Row2 LEFT closed horse eyelid stroke on a tiny matching brown coat patch, MIDDLE one flowing charcoal-black horse MANE as a long tapered wavy lock descending diagonally DOWN-LEFT along the back of an arched neck, maximum width near top and tapered hairs below, NO neck or coat attached, RIGHT a short separate charcoal FORELOCK draping down-right. All parts isolated, clean no haze.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-01ec7f58-42ce-45e7-84d0-1515af94530b.png",
+  "portableSource": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png"
+}

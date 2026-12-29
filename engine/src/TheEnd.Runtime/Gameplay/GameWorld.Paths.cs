@@ -33,6 +33,12 @@ public sealed partial class GameWorld
     private long pathTick = -1; private int pathsFound;
 
     /// <summary>Walks to a place, round whatever is in between. False when there is no way on.</summary>
+    /// <summary>To the nearest free place, for one who stands inside something.</summary>
+    private bool OutOfThings(Actor actor)
+    {
+        for (var far = .4; far <= 6; far += .4) for (var i = 0; i < 16; i++) if ((actor.X + Math.Cos(i * Math.Tau / 16) * far, actor.Z + Math.Sin(i * Math.Tau / 16) * far) is var (x, z) && CanStand(actor, x, z)) { (actor.X, actor.Z) = (x, z); actor.Way = null; return true; }
+        return false;
+    }
     private bool GoTo(Actor actor, double tx, double tz, double dt)
     {
         if (actor.Way is { } old)
@@ -56,7 +62,8 @@ public sealed partial class GameWorld
         }
         if (actor.Way is { } way)
         {
-            while (way.Next < way.Points.Count && Distance(actor.X, actor.Z, way.Points[way.Next].X, way.Points[way.Next].Z) < .05) way.Next++;
+            // To the very corner: the next piece was found clear from there, and from five centimetres aside it may graze the wall.
+            while (way.Next < way.Points.Count && Distance(actor.X, actor.Z, way.Points[way.Next].X, way.Points[way.Next].Z) < .001) way.Next++;
             if (way.Next < way.Points.Count && way.Points[way.Next] is { Climb: true } inside)
             {
                 // In at one door of the tower and out at the other.
@@ -65,19 +72,19 @@ public sealed partial class GameWorld
             if (way.Next < way.Points.Count)
             {
                 // Sliding too: a way that keeps close to a rock may graze it.
-                if (Walk(actor, way.Points[way.Next].X, way.Points[way.Next].Z, dt) || MoveToward(actor, way.Points[way.Next].X, way.Points[way.Next].Z, dt)) return true;
+                if (Walk(actor, way.Points[way.Next].X, way.Points[way.Next].Z, dt) || Skim(actor, way.Points[way.Next].X, way.Points[way.Next].Z, dt) || MoveToward(actor, way.Points[way.Next].X, way.Points[way.Next].Z, dt)) return true;
                 actor.Way = null; actor.NextWay = Math.Max(actor.NextWay, Tick + PathAgain); // Something new stands there.
             }
             else if (way.Nearest && Distance(way.GoalX, way.GoalZ, tx, tz) <= 1) return false;
             else actor.Way = null;
         }
         // Under a wall one is not on it: straight to the place only when it is on the same floor.
-        if (Math.Abs(GoalUp(actor, tx, tz) - actor.Up) < Stride && Walk(actor, tx, tz, dt)) return true;
+        if (Math.Abs(GoalUp(actor, tx, tz) - actor.Up) < Stride && (Walk(actor, tx, tz, dt) || Distance(actor.X, actor.Z, tx, tz) < 40 && WalkClear(actor, actor.X, actor.Z, actor.Up, tx, tz, out _) && Skim(actor, tx, tz, dt))) return true;
         if (Refused(actor, tx, tz)) return MoveToward(actor, tx, tz, dt); // Sent back at a gate: the hero stops there and reads why, not looks for a hole in the fence.
         if (Tick >= actor.NextWay && FindWay(actor, tx, tz) is { } found)
         {
             actor.Way = found;
-            if (found.Points.Count > 0 && (Walk(actor, found.Points[0].X, found.Points[0].Z, dt) || MoveToward(actor, found.Points[0].X, found.Points[0].Z, dt))) return true;
+            if (found.Points.Count > 0 && (Walk(actor, found.Points[0].X, found.Points[0].Z, dt) || Skim(actor, found.Points[0].X, found.Points[0].Z, dt) || MoveToward(actor, found.Points[0].X, found.Points[0].Z, dt))) return true;
         }
         return MoveToward(actor, tx, tz, dt);
     }
@@ -88,6 +95,23 @@ public sealed partial class GameWorld
         return ActiveZonesAt(actor.X + dx * .3, actor.Z + dz * .3).Any(zone => !Contains(zone, actor.X, actor.Z) && EntryRefusal(zone) is not null);
     }
     private bool Walk(Actor actor, double tx, double tz, double dt) => MoveToward(actor, tx, tz, dt, straight: true);
+
+    /// <summary>
+    /// The line was found free, yet the foot falls a hair's breadth into a corner the line only grazes: one steps a little aside, always nearer to the
+    /// place, and keeps the way. Without this people beside a bend of a palisade gave up a good way over and over and trod there for hours.
+    /// </summary>
+    private bool Skim(Actor actor, double tx, double tz, double dt)
+    {
+        var far = Distance(actor.X, actor.Z, tx, tz); if (far < .05) return false; var (fx, fz) = ((tx - actor.X) / far, (tz - actor.Z) / far);
+        foreach (var degrees in (ReadOnlySpan<double>)[15, -15, 35, -35, 55, -55, 75, -75])
+        {
+            var (sin, cos) = Math.SinCos(degrees * Math.PI / 180); double ax = actor.X + (fx * cos - fz * sin) * far, az = actor.Z + (fx * sin + fz * cos) * far;
+            var (wasX, wasZ) = (actor.X, actor.Z); if (!Walk(actor, ax, az, dt)) continue;
+            if (Distance(actor.X, actor.Z, tx, tz) < far) { actor.FacingX = fx; actor.FacingZ = fz; return true; }
+            (actor.X, actor.Z) = (wasX, wasZ);
+        }
+        return false;
+    }
 
     /// <summary>Whether a person can walk the straight line, and how high they are at its end.</summary>
     private bool WalkClear(Actor actor, double ax, double az, double up, double bx, double bz, out double end)

@@ -1,0 +1,54 @@
+{
+  "frames": {
+    "board_tree_4_dark_idle_000": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "animations": {},
+  "clipsMeta": {},
+  "meta": {
+    "app": "Asset Composer",
+    "version": "1.0",
+    "image": "board_tree_4_dark.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 512,
+      "h": 512
+    },
+    "scale": "1",
+    "entity": {
+      "id": "board_tree_4_dark",
+      "name": "board_tree_4_dark"
+    },
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    }
+  }
+}

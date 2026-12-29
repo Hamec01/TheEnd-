@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "id": "horse-bay-retry-v2",
+  "name": "THE END · Гнедая · повторная проба",
+  "status": "draft-needs-visual-review",
+  "unitsPerMetre": 100,
+  "parts": {
+    "chest": {
+      "file": "parts/chest.png",
+      "width": 679,
+      "height": 369,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png",
+      "sourceRect": [
+        61,
+        70,
+        740,
+        439
+      ],
+      "nativeMask": [
+        0.4,
+        0,
+        0.6,
+        1
+      ],
+      "farShade": false,
+      "sha256": "647e5c7f7327c886ca310784edef99f534d3a03aed480b1a8ac18bc32d8c5ae0"
+    },
+    "rump": {
+      "file": "parts/rump.png",
+      "width": 679,
+      "height": 369,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png",
+      "sourceRect": [
+        61,
+        70,
+        740,
+        439
+      ],
+      "nativeMask": [
+        0,
+        0,
+        0.6,
+        1
+      ],
+      "farShade": false,
+      "sha256": "444cf1acfaca5cacf99b6cd1c4c2e517f156aae43000ec03b4bcdb162d2cad99"
+    },
+    "neck_lower": {
+      "file": "parts/neck_lower.png",
+      "width": 414,
+      "height": 451,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png",
+      "sourceRect": [
+        961,
+        40,
+        1375,
+        491
+      ],
+      "nativeMask": [
+        0,
+        0.42,
+        1,
+        0.58
+      ],
+      "farShade": false,
+      "sha256": "df56b5e19a69d13d58913f6b87cd74e60b2b7e1d188b6cb5f4eebeb3d46aed63"
+    },
+    "neck_upper": {
+      "file": "parts/neck_upper.png",
+      "width": 414,
+      "height": 451,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png",
+      "sourceRect": [
+        961,
+        40,
+        1375,
+        491
+      ],
+      "nativeMask": [
+        0,
+        0,
+        1,
+        0.72
+      ],
+      "farShade": false,
+      "sha256": "df56b5e19a69d13d58913f6b87cd74e60b2b7e1d188b6cb5f4eebeb3d46aed63"
+    },
+    "head": {
+      "file": "parts/head.png",
+      "width": 473,
+      "height": 412,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png",
+      "sourceRect": [
+        163,
+        569,
+        636,
+        981
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "bd1d96f07d3290fff3753d602db641a0242d0059c044e91612c952caae7ff8af"
+    },
+    "jaw": {
+      "file": "parts/jaw.png",
+      "width": 473,
+      "height": 412,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png",
+      "sourceRect": [
+        163,
+        569,
+        636,
+        981
+      ],
+      "nativeMask": [
+        0.42,
+        0.82,
+        0.58,
+        0.18
+      ],
+      "farShade": false,
+      "sha256": "d4a84629692953b8bea0eb5c32854a7a991dd2593c6948a50ce24e941558a6f1"
+    },
+    "front_upper_near": {
+      "file": "parts/front_upper_near.png",
+      "width": 154,
+      "height": 393,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        153,
+        30,
+        307,
+        423
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "44a9c8b07c2b77fb1d074eec87715fe9bc22846833996a36e0a68a1d9b31a672"
+    },
+    "front_upper_far": {
+      "file": "parts/front_upper_far.png",
+      "width": 154,
+      "height": 393,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        153,
+        30,
+        307,
+        423
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "014fb740a3a8e19b07fa0eb5dd106fe760f3887e191b31686fce8a5aebb2a3a8"
+    },
+    "front_lower_near": {
+      "file": "parts/front_lower_near.png",
+      "width": 106,
+      "height": 391,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        613,
+        31,
+        719,
+        422
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "7514c6f75df67202ea93cbaa47338cff3184ad7118088b595af8928841fddba2"
+    },
+    "front_lower_far": {
+      "file": "parts/front_lower_far.png",
+      "width": 106,
+      "height": 391,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        613,
+        31,
+        719,
+        422
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "8e3a5019f6311e227f33921f520006665511aa10cce65cec6cd33131a5579210"
+    },
+    "front_pastern_near": {
+      "file": "parts/front_pastern_near.png",
+      "width": 130,
+      "height": 249,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1045,
+        108,
+        1175,
+        357
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "4ceca6a0ff54126b1f0e50b5953fadff45be7cf395ed70b3ffcc9481e280a4b8"
+    },
+    "front_pastern_far": {
+      "file": "parts/front_pastern_far.png",
+      "width": 130,
+      "height": 249,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1045,
+        108,
+        1175,
+        357
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "13e0a05c636d57b9052e5e99a2a5eccda606cb40c0bceb72f0aaabe3a3d9fa07"
+    },
+    "front_hoof_near": {
+      "file": "parts/front_hoof_near.png",
+      "width": 230,
+      "height": 133,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1437,
+        190,
+        1667,
+        323
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "c4221e9e0cd34a2142678cbf1c56001815d9436993a041b33c4d7d67db45af12"
+    },
+    "front_hoof_far": {
+      "file": "parts/front_hoof_far.png",
+      "width": 230,
+      "height": 133,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1437,
+        190,
+        1667,
+        323
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "b0cf22614fcb107d1716630e3c4967a2ae0f43e50c0eb93f773b491efc655667"
+    },
+    "hind_upper_near": {
+      "file": "parts/hind_upper_near.png",
+      "width": 207,
+      "height": 380,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        126,
+        479,
+        333,
+        859
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "1e92fba13d7e1c1d24b0e1d97ca9a583a85e6e813eb1c98355dd430093e80a98"
+    },
+    "hind_upper_far": {
+      "file": "parts/hind_upper_far.png",
+      "width": 207,
+      "height": 380,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        126,
+        479,
+        333,
+        859
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "b2100dd17084e76bc943a793c2c5d18adc7bebf97e8b41fbdefccf4de3ff498b"
+    },
+    "hind_lower_near": {
+      "file": "parts/hind_lower_near.png",
+      "width": 134,
+      "height": 400,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        596,
+        466,
+        730,
+        866
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "2b03c01216b5eaf217f37349d7a35d2e84278470bbc926eef20638babac4109f"
+    },
+    "hind_lower_far": {
+      "file": "parts/hind_lower_far.png",
+      "width": 134,
+      "height": 400,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        596,
+        466,
+        730,
+        866
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "1d17a3f3537400fcecd02a736e366847e3c0fec910db8e57807de8934c422b49"
+    },
+    "hind_pastern_near": {
+      "file": "parts/hind_pastern_near.png",
+      "width": 95,
+      "height": 389,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1061,
+        470,
+        1156,
+        859
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "cdf93386c9b6cac8aeaa3c7bde032ffd35017a69b1a81078995c5be34af9f57d"
+    },
+    "hind_pastern_far": {
+      "file": "parts/hind_pastern_far.png",
+      "width": 95,
+      "height": 389,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1061,
+        470,
+        1156,
+        859
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "4d147558af2f3e495368bc2067b2784ba750057678b86a4bf9b7ea9b27d6d7cd"
+    },
+    "hind_hoof_near": {
+      "file": "parts/hind_hoof_near.png",
+      "width": 238,
+      "height": 149,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1440,
+        620,
+        1678,
+        769
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "b78458c9d74508e222181975b2eb582da34e64a263bbb00b2b39fb148d7ab7ee"
+    },
+    "hind_hoof_far": {
+      "file": "parts/hind_hoof_far.png",
+      "width": 238,
+      "height": 149,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png",
+      "sourceRect": [
+        1440,
+        620,
+        1678,
+        769
+      ],
+      "nativeMask": null,
+      "farShade": true,
+      "sha256": "830b6165bde68d26ab7cd20c6e272e5a5c88cc226e938960ab2b8c1760a40206"
+    },
+    "ear_near": {
+      "file": "parts/ear_near.png",
+      "width": 211,
+      "height": 386,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png",
+      "sourceRect": [
+        145,
+        56,
+        356,
+        442
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "6affcb1c566ceec0ecfbc069e377e018b511cee240567ec6037cb5d1c065face"
+    },
+    "ear_far": {
+      "file": "parts/ear_far.png",
+      "width": 204,
+      "height": 381,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png",
+      "sourceRect": [
+        659,
+        56,
+        863,
+        437
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "dd9cf903a97ee11735f3105d67b26242c004c8998aefa815335c80d2821df95b"
+    },
+    "eye": {
+      "file": "parts/eye.png",
+      "width": 248,
+      "height": 181,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png",
+      "sourceRect": [
+        1162,
+        173,
+        1410,
+        354
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "b702eeb8598c168874ba5c0f03a3151a9c2f451f207a7bc3f515ded38f28c7c7"
+    },
+    "eyelid": {
+      "file": "parts/eyelid.png",
+      "width": 230,
+      "height": 169,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png",
+      "sourceRect": [
+        144,
+        674,
+        374,
+        843
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "3892561244eca462cd5dedba8eac1fc6c80b63ecb6908996d6e7c3f50af60f78"
+    },
+    "mane": {
+      "file": "parts/mane.png",
+      "width": 401,
+      "height": 429,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png",
+      "sourceRect": [
+        562,
+        553,
+        963,
+        982
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "3fa64636b1318ede8bd38196865f82992e53fb352b52d37e00ffa3a9f241ab10"
+    },
+    "forelock": {
+      "file": "parts/forelock.png",
+      "width": 269,
+      "height": 245,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/face.png",
+      "sourceRect": [
+        1160,
+        655,
+        1429,
+        900
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "957750192f71dd3130777d470606d88ee040a9dd26844d0ae2eb997f8536076c"
+    },
+    "tail_base": {
+      "file": "parts/tail_base.png",
+      "width": 500,
+      "height": 620,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/tail.png",
+      "sourceRect": [
+        141,
+        53,
+        641,
+        673
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "63149eaaaad61750cd406ae5a5108f50742819d0ef790022ff680867ca76fd50"
+    },
+    "tail_middle": {
+      "file": "parts/tail_middle.png",
+      "width": 320,
+      "height": 662,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/tail.png",
+      "sourceRect": [
+        921,
+        31,
+        1241,
+        693
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "6e9d762856000fef4fe7df5b859c731be996de99565958b355976eb224ded7b9"
+    },
+    "tail_tip": {
+      "file": "parts/tail_tip.png",
+      "width": 213,
+      "height": 620,
+      "source": "C:/theend/engine/art-reviews/horse-retry-v2/sources/tail.png",
+      "sourceRect": [
+        1702,
+        25,
+        1915,
+        645
+      ],
+      "nativeMask": null,
+      "farShade": false,
+      "sha256": "7e0673055a87a761c049caaa28397e56fe3b26c408672980c39b54b367b10d78"
+    }
+  }
+}

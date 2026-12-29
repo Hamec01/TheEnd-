@@ -106,7 +106,7 @@ public sealed partial class GameWorld
         Remember(speech); var (names, women) = WordsFor(a, b, third);
         conversations.Add(new(one.Id, two.Id, [.. speech.Lines.Select(l => (l.StartsWith("а:", StringComparison.Ordinal), Talks.Fill(l[2..].Trim(), names, women)))]) { At = Tick + 6 });
     }
-    private bool Free(Actor actor) => actor.Action == "idle" && !actor.Scared && actor.Quarry is null && !Indoors(actor) && actor.Mends is null && !Talking(actor.Id) && !(activeDialogue is not null && Distance(actor, Player) < InteractDistance + 1);
+    private bool Free(Actor actor) => actor.Action == "idle" && !actor.Scared && actor.Quarry is null && !Indoors(actor) && actor.Mends is null && actor.Work is null && !Talking(actor.Id) && !(activeDialogue is not null && Distance(actor, Player) < InteractDistance + 1);
     private void KeepTalks()
     {
         for (var i = conversations.Count - 1; i >= 0; i--)

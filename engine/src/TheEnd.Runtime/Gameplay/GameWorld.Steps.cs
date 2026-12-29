@@ -67,7 +67,7 @@ public sealed partial class GameWorld
     private void Approach(Actor hero, double dt)
     {
         if (Find(hero.OrderTargetId!) is not { Alive: true } other) { hero.Order = "none"; return; }
-        if (SameFloor(hero, other) && Distance(hero, other) <= BesideDistance + BodyRadius(other) - ActorRadius) { hero.Order = "none"; Face(hero, other.X, other.Z); return; }
+        if (SameFloor(hero, other) && Distance(hero, other) <= BesideDistance + BodyRadius(other) - ActorRadius) { hero.Order = "none"; Call(other.Id, WaitsAfter); Face(hero, other.X, other.Z); return; }
         if (hero.Action == "idle" && !GoTo(hero, other.X, other.Z, dt)) { hero.Order = "none"; Event("error", "Не подойти: путь перекрыт."); }
     }
 }

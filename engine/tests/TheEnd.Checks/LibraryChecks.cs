@@ -69,7 +69,7 @@ static class LibraryChecks
     public static void Run(Action<bool, string> check)
     {
         var missing = new ComposerPackLibrary(Path.Combine(Path.GetTempPath(), "theend-no-packs-" + Guid.NewGuid().ToString("N"))).Index();
-        check(missing.Entries.Count(e => e.Pack == "nature-brush-v2") == 72 && missing.Entries.Count(e => e.Pack == "matter-fire-v1") == 58 && missing.Entries.Count(e => e.Pack == MountainKit.Pack) == 32 && missing.Entries.Count(e => e.Pack == "inventory-v1") == 3 && missing.Entries.Count(e => e.Pack == "interiors-v1") == 23 && missing.Entries.Count(e => e.Pack != "materials-page") == 188 &&
+        check(missing.Entries.Count(e => e.Pack == "nature-brush-v2") == 72 && missing.Entries.Count(e => e.Pack == "matter-fire-v1") == 58 && missing.Entries.Count(e => e.Pack == MountainKit.Pack) == 32 && missing.Entries.Count(e => e.Pack == "inventory-v1") == 3 && missing.Entries.Count(e => e.Pack == "interiors-v1") == 23 && missing.Entries.Count(e => e.Pack != "materials-page") == 199 && missing.Entries.Count(e => e.Pack == ComposerPackLibrary.MarketPack) == 11 &&
             missing.Diagnostics.Any(d => d.Code == "library.root_missing"), "the shipped brush and matter packs are indexed without external Composer packs");
         const string variable = "THEEND_ASSET_COMPOSER_ROOT"; var told = Environment.GetEnvironmentVariable(variable);
         try
@@ -87,10 +87,10 @@ static class LibraryChecks
         check(timer.ElapsedMilliseconds < 2000, $"Composer packs indexed from disk in {timer.ElapsedMilliseconds} ms");
         var problems = index.Diagnostics.Where(d => d.Code != "library.pack_not_connected").ToList();
         check(problems.Count == 0, "all known Composer pack manifests read: " + string.Join("; ", problems.Select(d => d.Path + ": " + d.Message)));
-        // A hat with a feather (helmets_7) is no helmet; every other head cover of a ready-made look is one for the rules too.
+        // A hat with a feather (helmets_7), a turban, a keffiyeh, a hood and a captain's hat are no helmets; every other head cover of a ready-made look is one for the rules too.
         if (library.Rig is { } people)
         {
-            var covered = people.Looks.Values.Where(l => l.Slots.TryGetValue("token_headgear", out var cover) && cover != "helmets_7").Select(l => l.Id).Order(StringComparer.Ordinal).ToList();
+            var covered = people.Looks.Values.Where(l => l.Slots.TryGetValue("token_headgear", out var cover) && cover is not ("helmets_7" or "telfaren_headgear_0" or "telfaren_headgear_1" or "telfaren_headgear_5" or "telfaren_headgear_6")).Select(l => l.Id).Order(StringComparer.Ordinal).ToList();
             check(covered.SequenceEqual(TheEnd.Runtime.Gameplay.GameWorld.HelmetLooks.Order(StringComparer.Ordinal)), "who is drawn in a helmet has one for the rules too: " + string.Join(", ", covered));
         }
         check(index.Entries.Count >= 100, $"library lists {index.Entries.Count} ready sprites without Composer running");

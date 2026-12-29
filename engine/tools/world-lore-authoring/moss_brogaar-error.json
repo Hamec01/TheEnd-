@@ -1,0 +1,16 @@
+{
+  "id": "moss_brogaar",
+  "size": 256,
+  "material": "brogaar",
+  "kind": "мир",
+  "description": "растение целиком на месте роста: тёплый рыжий мох на камне",
+  "section": "# 4. Позже: остальное в мире",
+  "prompt": "Use case: stylized-concept. THE END mature hand-painted 2D fantasy RPG world sprite. The attached images are painting/material/lighting references ONLY; do not copy their subject, outline or any background. Match their fine painted texture, crisp narrow irregular dark contours, warm light from upper left, restrained natural shadows and believable weight. Slightly elevated front/side view for the fixed game camera, matching the existing world sprites. Not a photograph, plastic 3D render, flat vector, cute toy or inventory badge. Requested sprite moss_brogaar, final long side 256px. Exact subject in Russian: «растение целиком на месте роста: тёплый рыжий мох на камне». ONE complete coherent in-world plant, bush, cactus, moss colony or mushroom exactly as requested; a plant at its growing position without a soil patch or pot. Realistic stems and botanical structure, painted leaf/flower shapes, readable clusters, no floating loose ingredients.  One isolated complete object, large readable silhouette, generous empty transparent margins on every side, nothing cropped. No terrain patch, ground plane, pedestal, cast ground shadow, background, checkerboard, labels, letters, border, watermark, aura, bloom or rim light. True RGBA transparent PNG: alpha ZERO outside the object and in every real gap; solid painted material fully opaque, only a narrow antialiased edge. Any magical light stays strictly within the painted silhouette, no outside glow. Keep the requested colours and species/material features exact. Full resolution original; later packaging handles the final game size.",
+  "references": [
+    "C:/theend/engine/assets/materials-v1/plant_woad.png",
+    "C:/theend/engine/assets/materials-v1/plant_lorinara.png"
+  ],
+  "status": "error",
+  "mode": "built-in image_gen",
+  "error": "image generation failed: http 429 Too Many Requests: Some(\"{\\\"error\\\":{\\\"type\\\":\\\"usage_limit_reached\\\",\\\"message\\\":\\\"The usage limit has been reached\\\",\\\"plan_type\\\":\\\"plus\\\",\\\"resets_at\\\":1798548621,\\\"eligible_promo\\\":null,\\\"limit_window_minutes\\\":300,\\\"resets_in_seconds\\\":7658}}\")"
+}

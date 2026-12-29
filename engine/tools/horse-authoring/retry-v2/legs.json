@@ -1,0 +1,19 @@
+{
+  "id": "legs",
+  "columns": 4,
+  "rows": 2,
+  "parts": [
+    "front_upper_near",
+    "front_lower_near",
+    "front_pastern_near",
+    "front_hoof_near",
+    "hind_upper_near",
+    "hind_lower_near",
+    "hind_pastern_near",
+    "hind_hoof_near"
+  ],
+  "request": "EXACTLY8 distinct isolated anatomical pieces in4columns2rows. Row1 FRONT leg: column1 tapered reddish-brown upper forelimb from shoulder to carpus, LONG smooth simple cylinder with very subtle volume, NO bulb at either end; column2 slender cannon/shin, dark-brown at top fading to charcoal black bottom; column3 short black pastern/fetlock connector, clean gently tapered not fur-ball; column4 single compact charcoal solid front hoof, toe RIGHT, side view. Row2 HIND leg: column1 brown upper thigh from hip to stifle, compact tapered wedge with subtle muscle NOT a round ball; column2 long slender gaskin from stifle to hock, reddish-brown upper fading dark at lower; column3 black long cannon/pastern connector, straight slender tube (longer than front pastern); column4 single solid hind hoof, toeRIGHT. Both ends of every fleshy segment smoothly rounded with a broad same-color fully painted overlap zone; no outline across cut ends. Black joints should match each other. Exactly TWOhooves inlastcolumn, not4complete legs. Vertical proximal end TOP for all6limb segments. No white hair or socks.",
+  "prompt": "Use case: precise-object-edit. Make production PAINTED anatomical components for the SAME bay horse in the reference, for native Asset Composer skeletal animation. Preserve reddish brown smooth short coat, soft subtle volumes and charcoal black lower legs/hair; no bodybuilder muscle balls, toy joints or harsh edge highlights. Upper-left diffuse light. Strict RIGHT-facing side view; limb segments oriented vertically for rigging. Each requested piece centered IN ITS OWN EQUAL CELL with at least15% EMPTY margin on all sides. Fully isolated PNG RGBA. Outside silhouettes MUST be actual alpha0, NO coloured haze, NO shadows, glow or semi-transparent brown canvas. Painted material opaque. No text, labels, frame, divider, ground or body parts beyond requested. A cut end has a smooth soft matching-colour overlap zone, NOT dark outlines, sliced flat edges or circular socket rings. EXACTLY8 distinct isolated anatomical pieces in4columns2rows. Row1 FRONT leg: column1 tapered reddish-brown upper forelimb from shoulder to carpus, LONG smooth simple cylinder with very subtle volume, NO bulb at either end; column2 slender cannon/shin, dark-brown at top fading to charcoal black bottom; column3 short black pastern/fetlock connector, clean gently tapered not fur-ball; column4 single compact charcoal solid front hoof, toe RIGHT, side view. Row2 HIND leg: column1 brown upper thigh from hip to stifle, compact tapered wedge with subtle muscle NOT a round ball; column2 long slender gaskin from stifle to hock, reddish-brown upper fading dark at lower; column3 black long cannon/pastern connector, straight slender tube (longer than front pastern); column4 single solid hind hoof, toeRIGHT. Both ends of every fleshy segment smoothly rounded with a broad same-color fully painted overlap zone; no outline across cut ends. Black joints should match each other. Exactly TWOhooves inlastcolumn, not4complete legs. Vertical proximal end TOP for all6limb segments. No white hair or socks.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-14ef17f0-ef01-45d8-9a51-aa8b8c2613a0.png",
+  "portableSource": "C:/theend/engine/art-reviews/horse-retry-v2/sources/legs.png"
+}

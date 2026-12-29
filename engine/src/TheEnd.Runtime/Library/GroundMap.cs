@@ -31,14 +31,15 @@ public sealed class GroundMap
     {
         CheckSize(width, height);
         if (rgba.Length != width * height * 4) throw new InvalidDataException("Карта земли: размер картинки не совпадает.");
-        var all = TerrainMaterials.All.Where(m => covers ? m.IsCover : m.Kind == "paint").ToList(); var used = new Dictionary<TerrainMaterial, byte>(); var known = new Dictionary<int, byte>();
+        var all = TerrainMaterials.All.Where(m => covers ? m.IsCover : m.Kind == "paint" && m.Id != TerrainMaterials.Field).ToList(); var used = new Dictionary<TerrainMaterial, byte>(); var known = new Dictionary<int, byte>();
         var numbers = new byte[width * height];
         for (var i = 0; i < numbers.Length; i++)
         {
             int r = rgba[i * 4], g = rgba[i * 4 + 1], b = rgba[i * 4 + 2]; var color = r << 16 | g << 8 | b;
             if (!known.TryGetValue(color, out var number))
             {
-                var nearest = all.MinBy(m => (m.Base.R - r) * (m.Base.R - r) + (m.Base.G - g) * (m.Base.G - g) + (m.Base.B - b) * (m.Base.B - b))!;
+                // A field only by its exact colour: brown land of an old picture must not turn into ploughed land.
+                var nearest = !covers && TerrainMaterials.Find(TerrainMaterials.Field) is { } field && field.Base == ((byte)r, (byte)g, (byte)b) ? field : all.MinBy(m => (m.Base.R - r) * (m.Base.R - r) + (m.Base.G - g) * (m.Base.G - g) + (m.Base.B - b) * (m.Base.B - b))!;
                 if (!used.TryGetValue(nearest, out number)) used[nearest] = number = (byte)used.Count;
                 known[color] = number;
             }

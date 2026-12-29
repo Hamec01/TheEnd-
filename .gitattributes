@@ -1,0 +1,2 @@
+# The world copy is checked by hashes: git must not touch its line ends.
+engine/worlds/** -text

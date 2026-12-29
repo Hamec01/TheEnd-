@@ -86,7 +86,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
     {
         var result = new List<(PackageRigFile, string)>();
         if (library?.Rig is not { } rig) return result;
-        var looks = project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().Distinct(StringComparer.Ordinal).ToList();
+        var looks = project.Characters.Select(c => ChibiRig.LookOf(c.MotionSet)).OfType<string>().Concat(VillageLooks.Needed(project)).Distinct(StringComparer.Ordinal).ToList();
         if (looks.Count == 0) return result;
         var worn = project.Items.Select(i => i.VisualModuleId).OfType<string>().Concat(project.VariationTemplates.Where(t => t.Kind == "character").SelectMany(t => t.Slots).SelectMany(s => s.Parts).Select(x => x.Module).OfType<string>());
         foreach (var path in rig.FilesFor(looks, worn))

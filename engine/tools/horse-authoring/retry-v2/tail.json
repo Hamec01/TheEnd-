@@ -1,0 +1,14 @@
+{
+  "id": "tail",
+  "columns": 3,
+  "rows": 1,
+  "parts": [
+    "tail_base",
+    "tail_middle",
+    "tail_tip"
+  ],
+  "request": "EXACTLY3 isolated charcoal-black tail segments, 3columns1row. LEFT upper tail base/root, broad at top with black/brown subtle root and long sleek black strands curving down-left; MIDDLE middle-tail long flowing black lock broad at both ends for overlap, vertical with slight left bend; RIGHT lower-tail tip tapering to long separated fine points downward, not a tassel. Three complementary consecutive segments of ONE long sleek horse tail, same texture and colour. NO flesh, legs or hooves.",
+  "prompt": "Use case: precise-object-edit. Make production PAINTED anatomical components for the SAME bay horse in the reference, for native Asset Composer skeletal animation. Preserve reddish brown smooth short coat, soft subtle volumes and charcoal black lower legs/hair; no bodybuilder muscle balls, toy joints or harsh edge highlights. Upper-left diffuse light. Strict RIGHT-facing side view; limb segments oriented vertically for rigging. Each requested piece centered IN ITS OWN EQUAL CELL with at least15% EMPTY margin on all sides. Fully isolated PNG RGBA. Outside silhouettes MUST be actual alpha0, NO coloured haze, NO shadows, glow or semi-transparent brown canvas. Painted material opaque. No text, labels, frame, divider, ground or body parts beyond requested. A cut end has a smooth soft matching-colour overlap zone, NOT dark outlines, sliced flat edges or circular socket rings. EXACTLY3 isolated charcoal-black tail segments, 3columns1row. LEFT upper tail base/root, broad at top with black/brown subtle root and long sleek black strands curving down-left; MIDDLE middle-tail long flowing black lock broad at both ends for overlap, vertical with slight left bend; RIGHT lower-tail tip tapering to long separated fine points downward, not a tassel. Three complementary consecutive segments of ONE long sleek horse tail, same texture and colour. NO flesh, legs or hooves.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-e43a2c20-41c7-4fe0-8c1a-1d969e369db0.png",
+  "portableSource": "C:/theend/engine/art-reviews/horse-retry-v2/sources/tail.png"
+}

@@ -70,7 +70,7 @@ public sealed partial class NativeViewport
     }
     /// <summary>Sheets kept in video memory: those the fight shows today.</summary>
     private static readonly HashSet<string> FxUsed = ["parry_sparks", "block_sparks", "hit_flash", "blood_spray", "blood_drops", "blood_ground", "stun_stars", "step_dust", "charge_glint", "heavy_impact", "guard_break"];
-    private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; ClearBeasts(); ClearWalls(); ClearRemains(); }
+    private void ClearFeel() { foreach (var sheet in fxSheets?.Values ?? Enumerable.Empty<FxSheet>()) sheet.Texture.Dispose(); fxSheets = null; ClearBeasts(); ClearWalls(); ClearRemains(); ClearFields(); }
 
     /// <summary>One moment of a sheet standing by its pivot. The last frames thin out, so an effect goes and does not blink off.</summary>
     private void DrawFx(string id, double age, XPoint at, float angle, float size = 1, double hold = 0)

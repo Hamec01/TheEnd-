@@ -1,0 +1,970 @@
+[
+  {
+    "id": "vein_miridian",
+    "size": 256,
+    "material": "miridian",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_kelerit",
+    "size": 256,
+    "material": "kelerit",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_mithril",
+    "size": 256,
+    "material": "mithril",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_sangrit",
+    "size": 256,
+    "material": "sangrit",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_lead",
+    "size": 256,
+    "material": "lead",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_mute_ore",
+    "size": 256,
+    "material": "mute_ore",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_bone_iron",
+    "size": 256,
+    "material": "bone_iron",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "vein_rust_stone",
+    "size": 256,
+    "material": "rust_stone",
+    "kind": "мир",
+    "description": "выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_snow_sentinel",
+    "size": 450,
+    "material": "snow_sentinel",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_steelleaf",
+    "size": 450,
+    "material": "steelleaf",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: толстые листья цвета стали",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_mountain_guard",
+    "size": 450,
+    "material": "mountain_guard",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: высокий, мощный, толстая кора",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_gnome_heart",
+    "size": 450,
+    "material": "gnome_heart",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: низкое, толстое, грубая кора",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_sand_lord",
+    "size": 450,
+    "material": "sand_lord",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_sahara_shade",
+    "size": 450,
+    "material": "sahara_shade",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: витой ствол, крона-зонт в песке",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_sunflame",
+    "size": 450,
+    "material": "sunflame",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_thorntrunk",
+    "size": 450,
+    "material": "thorntrunk",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_blood_root",
+    "size": 450,
+    "material": "blood_root",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_rain_palm",
+    "size": 450,
+    "material": "rain_palm",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: высокая, листья веером, капли",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_forest_star",
+    "size": 450,
+    "material": "forest_star",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_stonewood",
+    "size": 450,
+    "material": "stonewood",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: серый каменный ствол с трещинами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_green_whisper",
+    "size": 450,
+    "material": "green_whisper",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_elven_song",
+    "size": 450,
+    "material": "elven_song",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: тонкие изогнутые ветви",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_ingalad",
+    "size": 450,
+    "material": "ingalad",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_golden_reaper",
+    "size": 450,
+    "material": "golden_reaper",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: золотые плоды",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_royal_doll",
+    "size": 450,
+    "material": "royal_doll",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_tirsillin",
+    "size": 450,
+    "material": "tirsillin",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_flame_vortex",
+    "size": 450,
+    "material": "flame_vortex",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_feralas_dance",
+    "size": 450,
+    "material": "feralas_dance",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_tarhol_fire",
+    "size": 450,
+    "material": "tarhol_fire",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_luna_wind",
+    "size": 450,
+    "material": "luna_wind",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_terragon",
+    "size": 450,
+    "material": "terragon",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: огромные каменные корни, древо бога земли",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_ivandres",
+    "size": 450,
+    "material": "ivandres",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_aurelia",
+    "size": 450,
+    "material": "aurelia",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: стройное дерево с янтарной смолой",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_yew",
+    "size": 450,
+    "material": "yew",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: тёмная хвоя, красные ягоды",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_ebony",
+    "size": 450,
+    "material": "ebony",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: тонкий чёрный ствол",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_bamboo",
+    "size": 450,
+    "material": "bamboo",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: пучок стеблей",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_iron_boxwood",
+    "size": 450,
+    "material": "iron_boxwood",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_weeper",
+    "size": 450,
+    "material": "weeper",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: повислые бледные ветви",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_mushroom_trunk",
+    "size": 450,
+    "material": "mushroom_trunk",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "tree_dead_oak",
+    "size": 450,
+    "material": "dead_oak",
+    "kind": "мир",
+    "description": "дерево целиком, без корней и земли: обугленный расколотый дуб",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_rock",
+    "size": 256,
+    "material": "rock",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: серый обломок камня",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_hard_rock",
+    "size": 256,
+    "material": "hard_rock",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: плотный тёмно-серый обломок",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_granite",
+    "size": 256,
+    "material": "granite",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: розово-серый с крапинами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_basalt",
+    "size": 256,
+    "material": "basalt",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: чёрный ровный камень",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_flint",
+    "size": 256,
+    "material": "flint",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: тёмный скол с острым краем",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_marble",
+    "size": 256,
+    "material": "marble",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: белый с прожилками",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_sandstone",
+    "size": 256,
+    "material": "sandstone",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: жёлтый слоистый",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_limestone",
+    "size": 256,
+    "material": "limestone",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: светло-серый",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_clay",
+    "size": 256,
+    "material": "clay",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: ком рыжей глины",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_inseralite",
+    "size": 256,
+    "material": "inseralite",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: серебристый кристалл с холодным сиянием",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_pirraxite",
+    "size": 256,
+    "material": "pirraxite",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: тёмно-красный камень, искрит как лава",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_glass_spar",
+    "size": 256,
+    "material": "glass_spar",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: прозрачные осколки с радугой",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_aurishel",
+    "size": 256,
+    "material": "aurishel",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: золотисто-белые кристаллы, как соль",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_dust_onyx",
+    "size": 256,
+    "material": "dust_onyx",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: матовый чёрный камень",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_kvarrilite",
+    "size": 256,
+    "material": "kvarrilite",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: кварц с золотистым песком внутри",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_ash_crystal",
+    "size": 256,
+    "material": "ash_crystal",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: серый с красной сердцевиной",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_fire_heart",
+    "size": 256,
+    "material": "fire_heart",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: красно-оранжевый, светится изнутри",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_frost_crystal",
+    "size": 256,
+    "material": "frost_crystal",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: голубые ледяные иглы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_frost_core",
+    "size": 256,
+    "material": "frost_core",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: плотный синий шар во льду",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_wind_crystal",
+    "size": 256,
+    "material": "wind_crystal",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: лёгкий бирюзовый, с полостями",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_night_glass",
+    "size": 256,
+    "material": "night_glass",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: тёмно-фиолетовый острый осколок",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_luna_shard",
+    "size": 256,
+    "material": "luna_shard",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: прозрачная веточка-осколок",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_venom_crystal",
+    "size": 256,
+    "material": "venom_crystal",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: зелёный мутный",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_light_shard",
+    "size": 256,
+    "material": "light_shard",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: тёплый белый осколок",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_life_crystal",
+    "size": 256,
+    "material": "life_crystal",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: мягкий зелёно-голубой",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_death_obsidian",
+    "size": 256,
+    "material": "death_obsidian",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: чёрное стекло с белёсым дымом внутри",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_gravity_tear",
+    "size": 256,
+    "material": "gravity_tear",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: тяжёлая тёмная капля с искрами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_black_flame_glass",
+    "size": 256,
+    "material": "black_flame_glass",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_moss_stone",
+    "size": 256,
+    "material": "moss_stone",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: камень в светящемся мхе",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_rune_stone",
+    "size": 256,
+    "material": "rune_stone",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: гладкий камень с одной руной",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_terragon_root_stone",
+    "size": 256,
+    "material": "terragon_root_stone",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: камень, оплетённый каменным корнем",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_lumeari_tear",
+    "size": 256,
+    "material": "lumeari_tear",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: голубая капля в камне",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_nocturne_eye",
+    "size": 256,
+    "material": "nocturne_eye",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: чёрная сфера с узким зрачком света",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "node_mist_stone",
+    "size": 256,
+    "material": "mist_stone",
+    "kind": "мир",
+    "description": "месторождение около метра, видно: серо-синий валун с трещинами-рунами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_albos",
+    "size": 256,
+    "material": "albos",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: шесть синих лепестков, белые мясистые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_kalendra",
+    "size": 256,
+    "material": "kalendra",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_feinora",
+    "size": 256,
+    "material": "feinora",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: светло-голубые цветы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_artanvaar",
+    "size": 256,
+    "material": "artanvaar",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: пурпурные лепестки, золотая середина",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_lorfennis",
+    "size": 256,
+    "material": "lorfennis",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: зелёная лиана с мелкими листьями",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_nargullis",
+    "size": 256,
+    "material": "nargullis",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: болотный куст с ягодами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_morduun",
+    "size": 256,
+    "material": "morduun",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: восковые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_fialaran",
+    "size": 256,
+    "material": "fialaran",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: винные ягоды",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_galindras",
+    "size": 256,
+    "material": "galindras",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: пурпурные цветы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_aelinsur",
+    "size": 256,
+    "material": "aelinsur",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: белые лепестки",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_silidora",
+    "size": 256,
+    "material": "silidora",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: сухие пряные стебли (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_arfellan",
+    "size": 256,
+    "material": "arfellan",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: светло-розовый цветок",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_dunagalad",
+    "size": 256,
+    "material": "dunagalad",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: ягоды, светящиеся в темноте",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_firkales",
+    "size": 256,
+    "material": "firkales",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: кристаллические листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_lamiannor",
+    "size": 256,
+    "material": "lamiannor",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: пушистый цветок в снегу (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_aiefellon",
+    "size": 256,
+    "material": "aiefellon",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: бледный цветок с дымкой (вид предложен)",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_selinar",
+    "size": 256,
+    "material": "selinar",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: серебристые цветы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_galtana",
+    "size": 256,
+    "material": "galtana",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: сухой куст с тёмными семенами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_braigol_whisper",
+    "size": 256,
+    "material": "braigol_whisper",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: тонкие полые стебли",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_lumeari_light",
+    "size": 256,
+    "material": "lumeari_light",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: крупный светящийся цветок",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_mordakar_shade",
+    "size": 256,
+    "material": "mordakar_shade",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: чёрные матовые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_leortar_flower",
+    "size": 256,
+    "material": "leortar_flower",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: цветок из каменных лепестков",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "cactus_pozhen_cactus",
+    "size": 256,
+    "material": "pozhen_cactus",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: приземистый красноватый кактус",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_mirakar_drops",
+    "size": 256,
+    "material": "mirakar_drops",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: капли-бусины на стеклянном стебле",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "moss_brogaar",
+    "size": 256,
+    "material": "brogaar",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: тёплый рыжий мох на камне",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "moss_silamar",
+    "size": 256,
+    "material": "silamar",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: светящийся мох",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "mushroom_belgalad",
+    "size": 256,
+    "material": "belgalad",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: бледный лесной гриб",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "mushroom_fainkad",
+    "size": 256,
+    "material": "fainkad",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: коренастый бурый гриб",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_stoneleaf",
+    "size": 256,
+    "material": "stoneleaf",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: твёрдые серые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_flameseed",
+    "size": 256,
+    "material": "flameseed",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: серые ветви, огненно-красные семена",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "cactus_moon_cactus",
+    "size": 256,
+    "material": "moon_cactus",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_stjohnswort",
+    "size": 256,
+    "material": "stjohnswort",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: жёлтые цветы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_plantain",
+    "size": 256,
+    "material": "plantain",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: широкие листья розеткой",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_thyme",
+    "size": 256,
+    "material": "thyme",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: низкий кустик с лиловыми цветами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_aconite",
+    "size": 256,
+    "material": "aconite",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: синие цветы-шлемы",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_garlic",
+    "size": 256,
+    "material": "garlic",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: головка чеснока",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "bush_belladonna",
+    "size": 256,
+    "material": "belladonna",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: чёрные блестящие ягоды",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_hemlock",
+    "size": 256,
+    "material": "hemlock",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: белые зонтики, пятнистый стебель",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_mandrake",
+    "size": 256,
+    "material": "mandrake",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: корень, похожий на человечка",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_nettle",
+    "size": 256,
+    "material": "nettle",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: зубчатые листья",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_hemp",
+    "size": 256,
+    "material": "hemp",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: высокие стебли, волокно",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_valerian",
+    "size": 256,
+    "material": "valerian",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: розовые мелкие соцветия",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_cinderwort",
+    "size": 256,
+    "material": "cinderwort",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: серый пушистый стебель",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_forge_fern",
+    "size": 256,
+    "material": "forge_fern",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: папоротник с ржавым краем листьев",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_weep_grass",
+    "size": 256,
+    "material": "weep_grass",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: тонкая трава с каплями",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "moss_star_lichen",
+    "size": 256,
+    "material": "star_lichen",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: лишайник с точками-искрами",
+    "section": "# 4. Позже: остальное в мире"
+  },
+  {
+    "id": "plant_hush_root",
+    "size": 256,
+    "material": "hush_root",
+    "kind": "мир",
+    "description": "растение целиком на месте роста: узловатый тёмный корень",
+    "section": "# 4. Позже: остальное в мире"
+  }
+]

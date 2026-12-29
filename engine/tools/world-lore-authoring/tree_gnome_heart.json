@@ -1,0 +1,25 @@
+{
+  "id": "tree_gnome_heart",
+  "size": 450,
+  "material": "gnome_heart",
+  "kind": "мир",
+  "description": "дерево целиком, без корней и земли: низкое, толстое, грубая кора",
+  "section": "# 4. Позже: остальное в мире",
+  "prompt": "Use case: stylized-concept. THE END mature hand-painted 2D fantasy RPG world sprite. The attached images are painting/material/lighting references ONLY; do not copy their subject, outline or any background. Match their fine painted texture, crisp narrow irregular dark contours, warm light from upper left, restrained natural shadows and believable weight. Slightly elevated front/side view for the fixed game camera, matching the existing world sprites. Not a photograph, plastic 3D render, flat vector, cute toy or inventory badge. Requested sprite tree_gnome_heart, final long side 450px. Exact subject in Russian: «дерево целиком, без корней и земли: низкое, толстое, грубая кора». ONE entire distinct tree. Preserve a clear trunk base for placement, no soil, grass, spreading roots or ground shadow. Transparent holes between branches and foliage. Paint the outermost 2-4 contour pixels darker than the interior, no white fringe; snow/frost edges are blue-grey, flower edges shaded. Recognisable unique silhouette, trunk structure and crown demanded by this species.  One isolated complete object, large readable silhouette, generous empty transparent margins on every side, nothing cropped. No terrain patch, ground plane, pedestal, cast ground shadow, background, checkerboard, labels, letters, border, watermark, aura, bloom or rim light. True RGBA transparent PNG: alpha ZERO outside the object and in every real gap; solid painted material fully opaque, only a narrow antialiased edge. Any magical light stays strictly within the painted silhouette, no outside glow. Keep the requested colours and species/material features exact. Full resolution original; later packaging handles the final game size.",
+  "references": [
+    "C:/theend/engine/assets/materials-v1/tree_ash.png",
+    "C:/theend/engine/assets/materials-v1/tree_walnut.png"
+  ],
+  "status": "draft",
+  "mode": "built-in image_gen",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-0752f936-1a4f-41a2-abba-653cc3f44c30.png",
+  "portableSource": "C:/theend/engine/art-reviews/world-lore-v1/sources/tree_gnome_heart.png",
+  "initialSource": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-6f15fafe-ed1d-48b5-a111-c0ba9aca46c7.png",
+  "correctionPrompt": "BACKGROUND EXTRACTION / CLEAN CUTOUT ONLY. Isolate the exact painted tree from this image. ALL the yellow-green-brown haze around it is unwanted BACKGROUND, not foliage or light, and must be completely removed. Clear the haze from every interior opening between branches as well. There must be ZERO faint coloured mist pixels and ZERO ground-shadow pixels anywhere outside the actual opaque bark and leaves. Return TRUE RGBA transparent PNG, alpha zero empty space, fully opaque material. Keep the tree's branch structure, very thick rough trunk, green leaf clusters and existing painted colours unchanged, no flowers or fruit. Place the ENTIRE tree on an expanded canvas with 10 percent EMPTY TRANSPARENT padding on ALL four sides. The highest leaves currently touch the top edge: restore their complete tips and provide empty headroom. Scale the whole tree uniformly smaller to leave padding, do NOT stretch, crop, enlarge or add a background. No rim light, glow, grass, soil, roots, shadow, text or frame. One complete low broad tree only.",
+  "corrections": [
+    {
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-c75e1c8c-f76a-4d28-8519-a0400ef2e976.png",
+      "prompt": "Correct this tree sprite for THE END. Keep the existing broad low stocky tree structure and mature fine painted bark/foliage style. It is Gnome Heart, a lore NAME, not literal heart-shaped botany. Remove EVERY pink heart flower, hanging pink ornament, blossom or fruit. It must be a squat thick tree with very coarse old rough bark and a dense low green crown. Remove ALL yellow haze, coloured background, ground shadow and aura; the outside and all real gaps between branches/foliage must be completely alpha-zero transparent. Painted bark/leaves completely opaque. No soil, grass, ground, long roots or cast shadows. Warm upper-left light only on the materials, darker thin outer contours, no white or yellow rim light. Give the complete silhouette a generous empty transparent margin all around; do not crop the canopy. One complete tree on genuine RGBA transparent PNG."
+    }
+  ]
+}

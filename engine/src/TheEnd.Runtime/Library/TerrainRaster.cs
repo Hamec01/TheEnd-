@@ -59,6 +59,7 @@ public static class TerrainRaster
         {
             "snow" => Snow(tile),
             "mud" => Tone(tile, .55, .5, .45, 1.25),
+            "field" => Tone(tile, .86, .8, .74, 1.1),
             "road" => Road(tile, packTile("terrain_v1_gravel") is { } gravel ? Resample(Seamless(gravel), tile.Size) : null),
             "swamp" => Swamp(tile, packTile("terrain_v1_water_shallow") is { } water ? Resample(Seamless(water), tile.Size) : null),
             _ => material.Water ? Even(tile) : tile

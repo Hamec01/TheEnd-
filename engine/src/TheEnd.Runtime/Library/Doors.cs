@@ -50,8 +50,14 @@ public static class Doors
         ["village_v1_thatch_cottage"] = Mark(.308, .615, .103, .215, "round", "left"),
         ["village_v1_timber_home"] = Mark(.555, .737, .087, .152, "round", "left"),
         ["village_v1_town_library"] = Mark(.56, .66, .125, .25, "round", "none"),
+        ["market_v1_granary"] = Mark(.187, .405, .14, .3, "flat", "left"),
         ["interiors_v1_cave_entrance"] = Mark(.27, .27, .45, .73, "round", "none"),
         ["interiors_v1_door_in"] = Mark(.08, .03, .84, .95, "round", "right"),
+        ["telfaren_v1_telfaren_sandstone_house"] = Mark(.285, .575, .12, .225, "round", "left"),
+        ["telfaren_v1_telfaren_oasis_caravanserai"] = Mark(.15, .6, .15, .2, "round", "none"),
+        ["telfaren_v1_telfaren_mud_hut"] = Mark(.17, .53, .125, .315, "round", "left"),
+        ["telfaren_v1_telfaren_nomad_tent"] = Mark(.245, .42, .2, .36, "round", "none"),
+        ["telfaren_v1_artalon_forge_citadel"] = Mark(.268, .565, .132, .215, "round", "left"),
         ["village_v1_weaver_home"] = Mark(.278, .69, .084, .185, "round", "left"),
     };
 

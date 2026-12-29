@@ -50,7 +50,7 @@ public sealed record InventoryRules
     public static ItemStack Make(ItemDefinition item, long quantity, Func<string, ItemDefinition?> find) =>
         new() { ItemId = item.Id, Quantity = quantity, MassGrams = Math.Min(1000000, MassOf(item, find)), Parts = [.. item.Composition?.Parts ?? []] };
     /// <summary>Only things alike in everything lie together.</summary>
-    public static bool Same(ItemStack a, ItemStack b) => a.ItemId == b.ItemId && a.MassGrams == b.MassGrams && a.Quality == b.Quality && a.Parts.SequenceEqual(b.Parts);
+    public static bool Same(ItemStack a, ItemStack b) => a.ItemId == b.ItemId && a.MassGrams == b.MassGrams && a.Quality == b.Quality && a.StolenFrom == b.StolenFrom && a.Parts.SequenceEqual(b.Parts);
     public static void Put(List<ItemStack> into, ItemStack stack, long limit = long.MaxValue)
     {
         var left = stack.Quantity;

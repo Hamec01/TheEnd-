@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-desert-v1",
+  "name": "THE END · Тел’фарен · Пустыня, дюны и флора",
+  "assets": [
+    {
+      "id": "telfaren_desert_v1_cactus_saguaro",
+      "key": "cactus_saguaro",
+      "name": "Кактус сагуаро с цветами",
+      "group": "flora",
+      "file": "cactus_saguaro.png",
+      "imageWidth": 214,
+      "imageHeight": 330,
+      "sourceRect": [
+        8,
+        8,
+        198,
+        314
+      ],
+      "pivot": [
+        99.0,
+        295.2
+      ],
+      "composerHeight": 420,
+      "worldWidth": 2.0,
+      "collisionRadius": 0.45,
+      "touchesCanvasEdge": false,
+      "sha256": "7323a70a829adc84694335167affcde62aa5ee263dd13e0b690fd87929de7ae9"
+    },
+    {
+      "id": "telfaren_desert_v1_cactus_columnar",
+      "key": "cactus_columnar",
+      "name": "Колонновидный кактус",
+      "group": "flora",
+      "file": "cactus_columnar.png",
+      "imageWidth": 210,
+      "imageHeight": 303,
+      "sourceRect": [
+        8,
+        8,
+        194,
+        287
+      ],
+      "pivot": [
+        97.0,
+        269.8
+      ],
+      "composerHeight": 360,
+      "worldWidth": 1.8,
+      "collisionRadius": 0.45,
+      "touchesCanvasEdge": false,
+      "sha256": "60a8f49c08409dab05dd380efc4230f5249ce921e1e33ac691d5ca14e29927bf"
+    },
+    {
+      "id": "telfaren_desert_v1_cactus_pricklypear",
+      "key": "cactus_pricklypear",
+      "name": "Кактус опунция",
+      "group": "flora",
+      "file": "cactus_pricklypear.png",
+      "imageWidth": 326,
+      "imageHeight": 291,
+      "sourceRect": [
+        8,
+        8,
+        310,
+        275
+      ],
+      "pivot": [
+        155.0,
+        258.5
+      ],
+      "composerHeight": 280,
+      "worldWidth": 1.9,
+      "collisionRadius": 0.4,
+      "touchesCanvasEdge": false,
+      "sha256": "f1d4b14461bd4c30b1a808ccd6be7b990386ca1cd45935ce0e0fb08f5a269366"
+    },
+    {
+      "id": "telfaren_desert_v1_cactus_barrel",
+      "key": "cactus_barrel",
+      "name": "Шаровидные кактусы",
+      "group": "flora",
+      "file": "cactus_barrel.png",
+      "imageWidth": 281,
+      "imageHeight": 266,
+      "sourceRect": [
+        8,
+        8,
+        265,
+        250
+      ],
+      "pivot": [
+        132.5,
+        235.0
+      ],
+      "composerHeight": 220,
+      "worldWidth": 1.5,
+      "collisionRadius": 0.35,
+      "touchesCanvasEdge": false,
+      "sha256": "83277c16c44ef5a60a6409bdbe777ea504638d54fce8e0fb306b825055cced29"
+    },
+    {
+      "id": "telfaren_desert_v1_desert_agave",
+      "key": "desert_agave",
+      "name": "Пустынная агава",
+      "group": "flora",
+      "file": "desert_agave.png",
+      "imageWidth": 335,
+      "imageHeight": 290,
+      "sourceRect": [
+        8,
+        8,
+        319,
+        274
+      ],
+      "pivot": [
+        159.5,
+        257.6
+      ],
+      "composerHeight": 240,
+      "worldWidth": 1.6,
+      "collisionRadius": 0.35,
+      "touchesCanvasEdge": false,
+      "sha256": "eb523fcb2b9e694eb0afac2bbb859025eeb389e468e76c6f62ac278fafc48ec3"
+    },
+    {
+      "id": "telfaren_desert_v1_desert_scrub",
+      "key": "desert_scrub",
+      "name": "Сухой пустынный куст",
+      "group": "flora",
+      "file": "desert_scrub.png",
+      "imageWidth": 326,
+      "imageHeight": 273,
+      "sourceRect": [
+        8,
+        8,
+        310,
+        257
+      ],
+      "pivot": [
+        155.0,
+        241.6
+      ],
+      "composerHeight": 260,
+      "worldWidth": 1.8,
+      "collisionRadius": 0.3,
+      "touchesCanvasEdge": false,
+      "sha256": "b8714fa132d758c74895bb7b91366753fffff0c413e1dc56b4a6dbccc3e8e00b"
+    },
+    {
+      "id": "telfaren_desert_v1_dune_crescent",
+      "key": "dune_crescent",
+      "name": "Бархан-полумесяц",
+      "group": "dunes",
+      "file": "dune_crescent.png",
+      "imageWidth": 536,
+      "imageHeight": 217,
+      "sourceRect": [
+        8,
+        8,
+        520,
+        201
+      ],
+      "pivot": [
+        260.0,
+        110.6
+      ],
+      "composerHeight": 520,
+      "worldWidth": 9.0,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "b64909b2e4e016a51606317d06edcfa87a32e50969f634a2342dea4dd58a6a15"
+    },
+    {
+      "id": "telfaren_desert_v1_dune_ridge_s",
+      "key": "dune_ridge_s",
+      "name": "Волнистый гребень дюны",
+      "group": "dunes",
+      "file": "dune_ridge_s.png",
+      "imageWidth": 564,
+      "imageHeight": 199,
+      "sourceRect": [
+        8,
+        8,
+        548,
+        183
+      ],
+      "pivot": [
+        274.0,
+        100.7
+      ],
+      "composerHeight": 480,
+      "worldWidth": 9.5,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "74a7d7b6588bbb537e4f2e4b5ca8fbc18957b8b01ad89b3fa64ac4dc141d34fa"
+    },
+    {
+      "id": "telfaren_desert_v1_dune_mound",
+      "key": "dune_mound",
+      "name": "Крутой песчаный нанос",
+      "group": "dunes",
+      "file": "dune_mound.png",
+      "imageWidth": 476,
+      "imageHeight": 233,
+      "sourceRect": [
+        8,
+        8,
+        460,
+        217
+      ],
+      "pivot": [
+        230.0,
+        119.4
+      ],
+      "composerHeight": 460,
+      "worldWidth": 6.5,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "874680a00c74d430936c87b17119df6776a5c3f60ca457f21922a14ccc82ae20"
+    },
+    {
+      "id": "telfaren_desert_v1_dune_twin_wave",
+      "key": "dune_twin_wave",
+      "name": "Двойная песчаная волна",
+      "group": "dunes",
+      "file": "dune_twin_wave.png",
+      "imageWidth": 546,
+      "imageHeight": 186,
+      "sourceRect": [
+        8,
+        8,
+        530,
+        170
+      ],
+      "pivot": [
+        265.0,
+        93.5
+      ],
+      "composerHeight": 440,
+      "worldWidth": 8.5,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "7ca852d2638f84421f22dd17dae315b60fac9b61846d8a8192f24896bc2aef86"
+    },
+    {
+      "id": "telfaren_desert_v1_sand_ripples",
+      "key": "sand_ripples",
+      "name": "Ветровая песчаная рябь",
+      "group": "decals",
+      "file": "sand_ripples.png",
+      "imageWidth": 380,
+      "imageHeight": 295,
+      "sourceRect": [
+        8,
+        8,
+        364,
+        279
+      ],
+      "pivot": [
+        182.0,
+        153.5
+      ],
+      "composerHeight": 320,
+      "worldWidth": 4.5,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "8c97f6088aa5d9ff1e9c6aecfcc9a39e610d557d59ade3b202469101847f7826"
+    },
+    {
+      "id": "telfaren_desert_v1_sand_cracked_clay",
+      "key": "sand_cracked_clay",
+      "name": "Потрескавшаяся сухая глина",
+      "group": "decals",
+      "file": "sand_cracked_clay.png",
+      "imageWidth": 381,
+      "imageHeight": 295,
+      "sourceRect": [
+        8,
+        8,
+        365,
+        279
+      ],
+      "pivot": [
+        182.5,
+        153.5
+      ],
+      "composerHeight": 320,
+      "worldWidth": 4.2,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "4c8b3c3592a0b2f1b0f7218f92950d715d7d2ea7a1aed1b838cb482dae8c070e"
+    },
+    {
+      "id": "telfaren_desert_v1_sand_pebbles",
+      "key": "sand_pebbles",
+      "name": "Песчаниковая россыпь",
+      "group": "decals",
+      "file": "sand_pebbles.png",
+      "imageWidth": 372,
+      "imageHeight": 268,
+      "sourceRect": [
+        8,
+        8,
+        356,
+        252
+      ],
+      "pivot": [
+        178.0,
+        138.6
+      ],
+      "composerHeight": 300,
+      "worldWidth": 3.8,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "2e0635cfdc5a868446437c65de6667d80d56e2096996e030a0ca50d037c7a190"
+    },
+    {
+      "id": "telfaren_desert_v1_sand_beast_bones",
+      "key": "sand_beast_bones",
+      "name": "Выбеленные кости в песке",
+      "group": "decals",
+      "file": "sand_beast_bones.png",
+      "imageWidth": 387,
+      "imageHeight": 248,
+      "sourceRect": [
+        8,
+        8,
+        371,
+        232
+      ],
+      "pivot": [
+        185.5,
+        127.6
+      ],
+      "composerHeight": 280,
+      "worldWidth": 3.2,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "c45e16d8e58e81407914bc3fa7c0949acbcc2adab8bade29cdf913d9649ac065"
+    },
+    {
+      "id": "telfaren_desert_v1_sand_broken_pots",
+      "key": "sand_broken_pots",
+      "name": "Засыпанные обломки кувшинов",
+      "group": "decals",
+      "file": "sand_broken_pots.png",
+      "imageWidth": 388,
+      "imageHeight": 250,
+      "sourceRect": [
+        8,
+        8,
+        372,
+        234
+      ],
+      "pivot": [
+        186.0,
+        128.7
+      ],
+      "composerHeight": 260,
+      "worldWidth": 2.8,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "b4bbfb2643a3dc7c4105eeb2bc88f2b0e93144f5ca6aecb46b549877e7b643ca"
+    },
+    {
+      "id": "telfaren_desert_v1_sand_dry_grass",
+      "key": "sand_dry_grass",
+      "name": "Пучок сухой пустынной травы",
+      "group": "decals",
+      "file": "sand_dry_grass.png",
+      "imageWidth": 371,
+      "imageHeight": 272,
+      "sourceRect": [
+        8,
+        8,
+        355,
+        256
+      ],
+      "pivot": [
+        177.5,
+        140.8
+      ],
+      "composerHeight": 260,
+      "worldWidth": 2.6,
+      "collisionRadius": 0.0,
+      "touchesCanvasEdge": false,
+      "sha256": "b88e602d7d342e1d5eb4f3e30fe76d158f644891bf848207ed2f2b4fea7fdd5f"
+    }
+  ]
+}

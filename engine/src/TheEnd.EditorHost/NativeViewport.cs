@@ -229,14 +229,14 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private void ClearTextureCache()
     {
         foreach (var texture in textures.Values) texture.Dispose();
-        textures.Clear(); solidParts.Clear(); veils.Clear(); croppedFrames.Clear(); stillTextures.Clear(); warmedTextures.Clear(); pendingPreloads.Clear(); oversizedTextures.Clear(); textureSignatures.Clear();
+        textures.Clear(); solidParts.Clear(); houseFeet.Clear(); veils.Clear(); croppedFrames.Clear(); stillTextures.Clear(); warmedTextures.Clear(); pendingPreloads.Clear(); oversizedTextures.Clear(); textureSignatures.Clear();
         loadingTextures.Clear(); failedTextures.Clear();
     }
     private void InvalidateTexture(string id)
     {
         loadingTextures.Remove(id); failedTextures.Remove(id);
         if (textures.Remove(id, out var texture)) texture.Dispose();
-        oversizedTextures.Remove(id); stillTextures.Remove(id); solidParts.Remove(id); warmedTextures.Remove(id);
+        oversizedTextures.Remove(id); stillTextures.Remove(id); solidParts.Remove(id); houseFeet.Remove(id); warmedTextures.Remove(id);
         foreach (var key in croppedFrames.Keys.Where(key => key.TextureId == id).ToList()) croppedFrames.Remove(key);
     }
     private string SourcePath(DrawTexture spec, string uri)

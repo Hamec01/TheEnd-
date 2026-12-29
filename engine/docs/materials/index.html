@@ -2,8 +2,11 @@
 <!--
 THE END: один файл для агентов.
 Рисует сейчас один Кодекс. У Gemini заданий нет: всё, что он не доделал, передано Кодексу.
+Набор Тел'фарена и Арталона (одежда, броня, шапки, оружие, волосы, глаза, носы, губы, три дома) Gemini уже нарисовал, он в игре: заново не рисовать.
 Кодексу: раздел <template id="task-art"> ниже, список картинок в <script type="text/plain" id="pictures"> и список стен в <script type="text/plain" id="pictures-walls">. Общие правила для стен — const GEM_RULES в скрипте внизу.
+Кодексу, прежде чем рисовать: строки с [x] готовы, их заново не делать, брать только [ ]. Стены готовы все 18. Где остановились с животными — конец пункта 10 в task-art. Проверить очередь: python -X utf8 engine/tools/art-queue-audit.py --open
 Gemini: СТОП, рисовать нечего. Список стен в <script type="text/plain" id="pictures-walls"> не твой, его не брать.
+Вкладка «Каталог» собирается сама из списков этого файла; руками её не писать. Блок <script id="extra"> обновляет engine/tools/materials-catalog.py.
 Программисту: раздел <template id="task-code"> ниже и данные в <script type="application/json" id="data">.
 -->
 <html lang="ru">
@@ -48,6 +51,14 @@ a.l{color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-off
 .bar i b{display:block;height:100%;background:var(--acc)}
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,Consolas,monospace;margin:4px 0}
 .done{color:var(--ok);font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cat{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px;font-size:14px;min-width:0;border-radius:10px;content-visibility:auto;contain-intrinsic-size:auto 230px}
+.cat:hover{border-color:var(--acc)}.cat b{font:600 16px/1.25 Georgia,serif}
+.pics{display:flex;gap:6px;height:120px;align-items:center;justify-content:center}
+.pics img{flex:0 1 auto;min-width:0;max-width:100%;max-height:120px;object-fit:contain}
+.st{align-self:flex-start;display:inline-block;font-size:12px;border-radius:6px;padding:1px 6px;background:var(--accbg)}.st.todo{background:var(--line)}
+button .n{opacity:.7;font-variant-numeric:tabular-nums}.sub button{font-size:13px;padding:4px 8px}
+.big{margin:12px 0}.big img{display:block;max-width:100%;max-height:340px}.big figcaption{font-size:13px;overflow-wrap:anywhere;margin-top:4px}
 .art{max-width:96px;max-height:96px;display:block}
 progress{width:100%;height:10px;accent-color:var(--acc)}
 </style>
@@ -270,6 +281,14 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 </ul>
 <p><b>Кости</b> у кошки, собаки и петуха свои, они готовы. Остальным видам отдельно не рисовать: нужна одна общая груда <code>bones_pile</code>, холст как в пункте 6: игра сама подгонит её под длину животного, от кошки до коровы. Детёнышей отдельно не рисовать: игра уменьшает взрослых. Осёл — в пункте 11, вместе с лошадьми.</p>
 <p><b>Порядок:</b> дворняга, полосатая кошка, курица, петух, пятнистая корова, свинья, овца; их показать автору, потом остальных. Список — раздел 1.10.</p>
+<p><b>Где остановились 29 декабря 2026. Готовое заново не рисовать:</b></p>
+<ul>
+<li><b>Готовы целиком:</b> первая семёрка, рыжая и чёрная кошки, пастушья собака и гончая. Ленты и кадры лежат в <code>engine/assets/chibi-farm-v1</code>, строки отмечены.</li>
+<li><b>Курица белая — исправить перекраску, не рисовать.</b> Все 9 движений уже сделаны из <code>hen_brown</code>, но на части кадров гребень, клюв и лапы побелели, а низ туловища остался коричневой полосой (хуже всего <code>eat</code>, <code>sleep</code>, <code>sit</code>, <code>death</code>, <code>run</code>). Исправлять <code>engine/tools/farm-authoring/recolor-white-hen.py</code>: заново получить кадры, осмотреть каждый, заменить ленты и кадры и только потом ставить галочки.</li>
+<li><b>Сторожевой пёс — начат.</b> Исходный лист <code>idle</code> есть: <code>engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png</code> и <code>.json</code> рядом. Осмотреть его и продолжать с него; остальные 11 движений не нарисованы.</li>
+<li><b>Ещё не начаты:</b> <code>pig_spotted</code>, <code>goose_white</code>, <code>cow_brown</code>, <code>bull_black</code>, <code>ram_white</code>. Перекраска готового животного годится, где отличается только окрас, как у кошек.</li>
+<li><b>Верная копия — в THE END.</b> На этом компьютере в Asset Composer (<code>E:/vectoreditor/artifacts/asset-composer</code>) пока нет обеих новых кошек, пастушьей собаки, гончей и белой курицы. Это не значит, что их надо рисовать. По той же причине <code>verify-pack.py</code>, который сверяет две копии, здесь пока не пройдёт. Скриптам указывать этот путь через <code>THEEND_ASSET_COMPOSER_ROOT</code>.</li>
+</ul>
 <h3>11. Лошади: породы, сбруя, броня, верховая езда</h3>
 <p><b>Самое подробное задание: чиби будут на них ездить.</b> Поэтому лошадь не рисовать лентами, а собрать из частей в Asset Composer, как собраны сами чиби. Тогда движения делаются один раз, а броня надевается на любую лошадь того же сложения и двигается вместе с ней.</p>
 <p>В Composer уже есть скелет четвероногого <code>quadruped_side_v1</code>, его движения (<code>src/data/presetAnimations.ts</code>) и несколько сёдел (<code>src/data/items.ts</code>). Это основа, качество поднять до уровня чиби.</p>
@@ -1031,42 +1050,42 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | dog_mutt_guard | 4096 | dog | мир | дворняга: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_guard-right.png
 [x] | dog_mutt_attack | 4096 | dog | мир | дворняга: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_attack-right.png
 [x] | dog_mutt_voice | 4096 | dog | мир | дворняга: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mutt_voice-right.png
-[ ] | dog_shepherd_idle | 4096 | dog | мир | пастушья собака: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_walk | 4096 | dog | мир | пастушья собака: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_run | 4096 | dog | мир | пастушья собака: бежит; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_eat | 4096 | dog | мир | пастушья собака: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_sleep | 4096 | dog | мир | пастушья собака: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_hurt | 4096 | dog | мир | пастушья собака: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_death | 4096 | dog | мир | пастушья собака: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_sit | 4096 | dog | мир | пастушья собака: сидит; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_alert | 4096 | dog | мир | пастушья собака: настороже, уши торчком; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_guard | 4096 | dog | мир | пастушья собака: грозит; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_attack | 4096 | dog | мир | пастушья собака: бьёт; лента из 8 кадров, вправо и влево
-[ ] | dog_shepherd_voice | 4096 | dog | мир | пастушья собака: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_idle | 4096 | dog | мир | гончая: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_walk | 4096 | dog | мир | гончая: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_run | 4096 | dog | мир | гончая: бежит; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_eat | 4096 | dog | мир | гончая: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_sleep | 4096 | dog | мир | гончая: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_hurt | 4096 | dog | мир | гончая: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_death | 4096 | dog | мир | гончая: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_sit | 4096 | dog | мир | гончая: сидит; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_alert | 4096 | dog | мир | гончая: настороже, уши торчком; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_guard | 4096 | dog | мир | гончая: грозит; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_attack | 4096 | dog | мир | гончая: бьёт; лента из 8 кадров, вправо и влево
-[ ] | dog_hound_voice | 4096 | dog | мир | гончая: подаёт голос; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_idle | 4096 | dog | мир | сторожевой пёс: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_walk | 4096 | dog | мир | сторожевой пёс: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_run | 4096 | dog | мир | сторожевой пёс: бежит; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_eat | 4096 | dog | мир | сторожевой пёс: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_sleep | 4096 | dog | мир | сторожевой пёс: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_hurt | 4096 | dog | мир | сторожевой пёс: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_death | 4096 | dog | мир | сторожевой пёс: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_sit | 4096 | dog | мир | сторожевой пёс: сидит; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_alert | 4096 | dog | мир | сторожевой пёс: настороже, уши торчком; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_guard | 4096 | dog | мир | сторожевой пёс: грозит; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_attack | 4096 | dog | мир | сторожевой пёс: бьёт; лента из 8 кадров, вправо и влево
-[ ] | dog_mastiff_voice | 4096 | dog | мир | сторожевой пёс: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | dog_shepherd_idle | 4096 | dog | мир | пастушья собака: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_idle-right.png
+[x] | dog_shepherd_walk | 4096 | dog | мир | пастушья собака: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_walk-right.png
+[x] | dog_shepherd_run | 4096 | dog | мир | пастушья собака: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_run-right.png
+[x] | dog_shepherd_eat | 4096 | dog | мир | пастушья собака: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_eat-right.png
+[x] | dog_shepherd_sleep | 4096 | dog | мир | пастушья собака: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_sleep-right.png
+[x] | dog_shepherd_hurt | 4096 | dog | мир | пастушья собака: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_hurt-right.png
+[x] | dog_shepherd_death | 4096 | dog | мир | пастушья собака: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_death-right.png
+[x] | dog_shepherd_sit | 4096 | dog | мир | пастушья собака: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_sit-right.png
+[x] | dog_shepherd_alert | 4096 | dog | мир | пастушья собака: настороже, уши торчком; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_alert-right.png
+[x] | dog_shepherd_guard | 4096 | dog | мир | пастушья собака: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_guard-right.png
+[x] | dog_shepherd_attack | 4096 | dog | мир | пастушья собака: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_attack-right.png
+[x] | dog_shepherd_voice | 4096 | dog | мир | пастушья собака: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_shepherd_voice-right.png
+[x] | dog_hound_idle | 4096 | dog | мир | гончая: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_idle-right.png
+[x] | dog_hound_walk | 4096 | dog | мир | гончая: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_walk-right.png
+[x] | dog_hound_run | 4096 | dog | мир | гончая: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_run-right.png
+[x] | dog_hound_eat | 4096 | dog | мир | гончая: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_eat-right.png
+[x] | dog_hound_sleep | 4096 | dog | мир | гончая: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_sleep-right.png
+[x] | dog_hound_hurt | 4096 | dog | мир | гончая: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_hurt-right.png
+[x] | dog_hound_death | 4096 | dog | мир | гончая: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_death-right.png
+[x] | dog_hound_sit | 4096 | dog | мир | гончая: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_sit-right.png
+[x] | dog_hound_alert | 4096 | dog | мир | гончая: настороже, уши торчком; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_alert-right.png
+[x] | dog_hound_guard | 4096 | dog | мир | гончая: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_guard-right.png
+[x] | dog_hound_attack | 4096 | dog | мир | гончая: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_attack-right.png
+[x] | dog_hound_voice | 4096 | dog | мир | гончая: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_hound_voice-right.png
+[x] | dog_mastiff_idle | 4096 | dog | мир | сторожевой пёс: спокойно стоит; лента из 8 кадров, вправо и влево (исходный лист уже нарисован: пункт 10) | engine/assets/chibi-farm-v1/dog_mastiff_idle-right.png
+[x] | dog_mastiff_walk | 4096 | dog | мир | сторожевой пёс: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_walk-right.png
+[x] | dog_mastiff_run | 4096 | dog | мир | сторожевой пёс: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_run-right.png
+[x] | dog_mastiff_eat | 4096 | dog | мир | сторожевой пёс: ест, голова у земли; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_eat-right.png
+[x] | dog_mastiff_sleep | 4096 | dog | мир | сторожевой пёс: спит лёжа; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_sleep-right.png
+[x] | dog_mastiff_hurt | 4096 | dog | мир | сторожевой пёс: вздрагивает от удара; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_hurt-right.png
+[x] | dog_mastiff_death | 4096 | dog | мир | сторожевой пёс: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_death-right.png
+[x] | dog_mastiff_sit | 4096 | dog | мир | сторожевой пёс: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_sit-right.png
+[x] | dog_mastiff_alert | 4096 | dog | мир | сторожевой пёс: настороже, уши торчком; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_alert-right.png
+[x] | dog_mastiff_guard | 4096 | dog | мир | сторожевой пёс: грозит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_guard-right.png
+[x] | dog_mastiff_attack | 4096 | dog | мир | сторожевой пёс: бьёт; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_attack-right.png
+[x] | dog_mastiff_voice | 4096 | dog | мир | сторожевой пёс: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/dog_mastiff_voice-right.png
 [x] | pig_pink_idle | 4096 | pig | мир | свинья розовая: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_idle-right.png
 [x] | pig_pink_walk | 4096 | pig | мир | свинья розовая: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_walk-right.png
 [x] | pig_pink_run | 4096 | pig | мир | свинья розовая: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/pig_pink_run-right.png
@@ -1092,15 +1111,15 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | hen_brown_death | 4096 | hen | мир | курица рыжая: падает на бок и лежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_death-right.png
 [x] | hen_brown_sit | 4096 | hen | мир | курица рыжая: сидит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_sit-right.png
 [x] | hen_brown_voice | 4096 | hen | мир | курица рыжая: подаёт голос; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/hen_brown_voice-right.png
-[ ] | hen_white_idle | 4096 | hen | мир | курица белая: спокойно стоит; лента из 8 кадров, вправо и влево
-[ ] | hen_white_walk | 4096 | hen | мир | курица белая: идёт шагом; лента из 8 кадров, вправо и влево
-[ ] | hen_white_run | 4096 | hen | мир | курица белая: бежит; лента из 8 кадров, вправо и влево
-[ ] | hen_white_eat | 4096 | hen | мир | курица белая: ест, голова у земли; лента из 8 кадров, вправо и влево
-[ ] | hen_white_sleep | 4096 | hen | мир | курица белая: спит лёжа; лента из 8 кадров, вправо и влево
-[ ] | hen_white_hurt | 4096 | hen | мир | курица белая: вздрагивает от удара; лента из 8 кадров, вправо и влево
-[ ] | hen_white_death | 4096 | hen | мир | курица белая: падает на бок и лежит; лента из 8 кадров, вправо и влево
-[ ] | hen_white_sit | 4096 | hen | мир | курица белая: сидит; лента из 8 кадров, вправо и влево
-[ ] | hen_white_voice | 4096 | hen | мир | курица белая: подаёт голос; лента из 8 кадров, вправо и влево
+[x] | hen_white_idle | 4096 | hen | мир | курица белая: спокойно стоит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_idle-right.png
+[x] | hen_white_walk | 4096 | hen | мир | курица белая: идёт шагом; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_walk-right.png
+[x] | hen_white_run | 4096 | hen | мир | курица белая: бежит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_run-right.png
+[x] | hen_white_eat | 4096 | hen | мир | курица белая: ест, голова у земли; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_eat-right.png
+[x] | hen_white_sleep | 4096 | hen | мир | курица белая: спит лёжа; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_sleep-right.png
+[x] | hen_white_hurt | 4096 | hen | мир | курица белая: вздрагивает от удара; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_hurt-right.png
+[x] | hen_white_death | 4096 | hen | мир | курица белая: падает на бок и лежит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_death-right.png
+[x] | hen_white_sit | 4096 | hen | мир | курица белая: сидит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_sit-right.png
+[x] | hen_white_voice | 4096 | hen | мир | курица белая: подаёт голос; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10) | engine/assets/chibi-farm-v1/hen_white_voice-right.png
 [x] | rooster_red_idle | 4096 | rooster | мир | петух: спокойно стоит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_idle-right.png
 [x] | rooster_red_walk | 4096 | rooster | мир | петух: идёт шагом; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_walk-right.png
 [x] | rooster_red_run | 4096 | rooster | мир | петух: бежит; лента из 8 кадров, вправо и влево | engine/assets/chibi-farm-v1/rooster_red_run-right.png
@@ -1456,131 +1475,131 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 # 4. Позже: остальное в мире
 [x] | vein_felendar | 256 | felendar | мир | выход породы высотой около метра с хорошо видной жилой: чёрно-красный, будто внутри тлеет жар | engine/assets/materials-v1/vein_felendar.png
 [x] | vein_luminium | 256 | luminium | мир | выход породы высотой около метра с хорошо видной жилой: молочно-белый, чистый светлый блеск | engine/assets/materials-v1/vein_luminium.png
-[ ] | vein_miridian | 256 | miridian | мир | выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен)
-[ ] | vein_kelerit | 256 | kelerit | мир | выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен)
+[x] | vein_miridian | 256 | miridian | мир | выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен) | engine/assets/materials-v1/vein_miridian.png
+[x] | vein_kelerit | 256 | kelerit | мир | выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен) | engine/assets/materials-v1/vein_kelerit.png
 [x] | vein_astarion | 256 | astarion | мир | выход породы высотой около метра с хорошо видной жилой: чёрный метеорит с искрами-звёздами | engine/assets/materials-v1/vein_astarion.png
-[ ] | vein_mithril | 256 | mithril | мир | выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом
-[ ] | vein_sangrit | 256 | sangrit | мир | выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая
-[ ] | vein_lead | 256 | lead | мир | выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый
+[x] | vein_mithril | 256 | mithril | мир | выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом | engine/assets/materials-v1/vein_mithril.png
+[x] | vein_sangrit | 256 | sangrit | мир | выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая | engine/assets/materials-v1/vein_sangrit.png
+[x] | vein_lead | 256 | lead | мир | выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый | engine/assets/materials-v1/vein_lead.png
 [x] | vein_platinum | 256 | platinum | мир | выход породы высотой около метра с хорошо видной жилой: плотный белый, холодный блеск | engine/assets/materials-v1/vein_platinum.png
 [x] | vein_meteoric | 256 | meteoric | мир | оплавленный тёмный метеорит в небольшой воронке | engine/assets/materials-v1/vein_meteoric.png
 [x] | vein_storm_copper | 256 | storm_copper | мир | выход породы высотой около метра с хорошо видной жилой: медь с синими прожилками-молниями | engine/assets/materials-v1/vein_storm_copper.png
-[ ] | vein_mute_ore | 256 | mute_ore | мир | выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет
-[ ] | vein_bone_iron | 256 | bone_iron | мир | выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость
-[ ] | vein_rust_stone | 256 | rust_stone | мир | выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками
-[ ] | tree_snow_sentinel | 450 | snow_sentinel | мир | дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее
-[ ] | tree_steelleaf | 450 | steelleaf | мир | дерево целиком, без корней и земли: толстые листья цвета стали
-[ ] | tree_mountain_guard | 450 | mountain_guard | мир | дерево целиком, без корней и земли: высокий, мощный, толстая кора
-[ ] | tree_gnome_heart | 450 | gnome_heart | мир | дерево целиком, без корней и земли: низкое, толстое, грубая кора
-[ ] | tree_sand_lord | 450 | sand_lord | мир | дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья
-[ ] | tree_sahara_shade | 450 | sahara_shade | мир | дерево целиком, без корней и земли: витой ствол, крона-зонт в песке
-[ ] | tree_sunflame | 450 | sunflame | мир | дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре
-[ ] | tree_thorntrunk | 450 | thorntrunk | мир | дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев
-[ ] | tree_blood_root | 450 | blood_root | мир | дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона
-[ ] | tree_rain_palm | 450 | rain_palm | мир | дерево целиком, без корней и земли: высокая, листья веером, капли
-[ ] | tree_forest_star | 450 | forest_star | мир | дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен)
-[ ] | tree_stonewood | 450 | stonewood | мир | дерево целиком, без корней и земли: серый каменный ствол с трещинами
-[ ] | tree_green_whisper | 450 | green_whisper | мир | дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного
-[ ] | tree_elven_song | 450 | elven_song | мир | дерево целиком, без корней и земли: тонкие изогнутые ветви
-[ ] | tree_ingalad | 450 | ingalad | мир | дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен)
-[ ] | tree_golden_reaper | 450 | golden_reaper | мир | дерево целиком, без корней и земли: золотые плоды
-[ ] | tree_royal_doll | 450 | royal_doll | мир | дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы
-[ ] | tree_tirsillin | 450 | tirsillin | мир | дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен)
-[ ] | tree_flame_vortex | 450 | flame_vortex | мир | дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья
-[ ] | tree_feralas_dance | 450 | feralas_dance | мир | дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами)
-[ ] | tree_tarhol_fire | 450 | tarhol_fire | мир | дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями
-[ ] | tree_luna_wind | 450 | luna_wind | мир | дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви
-[ ] | tree_terragon | 450 | terragon | мир | дерево целиком, без корней и земли: огромные каменные корни, древо бога земли
-[ ] | tree_ivandres | 450 | ivandres | мир | дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом
-[ ] | tree_aurelia | 450 | aurelia | мир | дерево целиком, без корней и земли: стройное дерево с янтарной смолой
-[ ] | tree_yew | 450 | yew | мир | дерево целиком, без корней и земли: тёмная хвоя, красные ягоды
-[ ] | tree_ebony | 450 | ebony | мир | дерево целиком, без корней и земли: тонкий чёрный ствол
-[ ] | tree_bamboo | 450 | bamboo | мир | дерево целиком, без корней и земли: пучок стеблей
-[ ] | tree_iron_boxwood | 450 | iron_boxwood | мир | дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья
-[ ] | tree_weeper | 450 | weeper | мир | дерево целиком, без корней и земли: повислые бледные ветви
-[ ] | tree_mushroom_trunk | 450 | mushroom_trunk | мир | дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой
-[ ] | tree_dead_oak | 450 | dead_oak | мир | дерево целиком, без корней и земли: обугленный расколотый дуб
-[ ] | node_rock | 256 | rock | мир | месторождение около метра, видно: серый обломок камня
-[ ] | node_hard_rock | 256 | hard_rock | мир | месторождение около метра, видно: плотный тёмно-серый обломок
-[ ] | node_granite | 256 | granite | мир | месторождение около метра, видно: розово-серый с крапинами
-[ ] | node_basalt | 256 | basalt | мир | месторождение около метра, видно: чёрный ровный камень
-[ ] | node_flint | 256 | flint | мир | месторождение около метра, видно: тёмный скол с острым краем
-[ ] | node_marble | 256 | marble | мир | месторождение около метра, видно: белый с прожилками
-[ ] | node_sandstone | 256 | sandstone | мир | месторождение около метра, видно: жёлтый слоистый
-[ ] | node_limestone | 256 | limestone | мир | месторождение около метра, видно: светло-серый
-[ ] | node_clay | 256 | clay | мир | месторождение около метра, видно: ком рыжей глины
-[ ] | node_inseralite | 256 | inseralite | мир | месторождение около метра, видно: серебристый кристалл с холодным сиянием
-[ ] | node_pirraxite | 256 | pirraxite | мир | месторождение около метра, видно: тёмно-красный камень, искрит как лава
-[ ] | node_glass_spar | 256 | glass_spar | мир | месторождение около метра, видно: прозрачные осколки с радугой
-[ ] | node_aurishel | 256 | aurishel | мир | месторождение около метра, видно: золотисто-белые кристаллы, как соль
-[ ] | node_dust_onyx | 256 | dust_onyx | мир | месторождение около метра, видно: матовый чёрный камень
-[ ] | node_kvarrilite | 256 | kvarrilite | мир | месторождение около метра, видно: кварц с золотистым песком внутри
-[ ] | node_ash_crystal | 256 | ash_crystal | мир | месторождение около метра, видно: серый с красной сердцевиной
-[ ] | node_fire_heart | 256 | fire_heart | мир | месторождение около метра, видно: красно-оранжевый, светится изнутри
-[ ] | node_frost_crystal | 256 | frost_crystal | мир | месторождение около метра, видно: голубые ледяные иглы
-[ ] | node_frost_core | 256 | frost_core | мир | месторождение около метра, видно: плотный синий шар во льду
-[ ] | node_wind_crystal | 256 | wind_crystal | мир | месторождение около метра, видно: лёгкий бирюзовый, с полостями
-[ ] | node_night_glass | 256 | night_glass | мир | месторождение около метра, видно: тёмно-фиолетовый острый осколок
-[ ] | node_luna_shard | 256 | luna_shard | мир | месторождение около метра, видно: прозрачная веточка-осколок
-[ ] | node_venom_crystal | 256 | venom_crystal | мир | месторождение около метра, видно: зелёный мутный
-[ ] | node_light_shard | 256 | light_shard | мир | месторождение около метра, видно: тёплый белый осколок
-[ ] | node_life_crystal | 256 | life_crystal | мир | месторождение около метра, видно: мягкий зелёно-голубой
-[ ] | node_death_obsidian | 256 | death_obsidian | мир | месторождение около метра, видно: чёрное стекло с белёсым дымом внутри
-[ ] | node_gravity_tear | 256 | gravity_tear | мир | месторождение около метра, видно: тяжёлая тёмная капля с искрами
-[ ] | node_black_flame_glass | 256 | black_flame_glass | мир | месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри
-[ ] | node_moss_stone | 256 | moss_stone | мир | месторождение около метра, видно: камень в светящемся мхе
-[ ] | node_rune_stone | 256 | rune_stone | мир | месторождение около метра, видно: гладкий камень с одной руной
-[ ] | node_terragon_root_stone | 256 | terragon_root_stone | мир | месторождение около метра, видно: камень, оплетённый каменным корнем
-[ ] | node_lumeari_tear | 256 | lumeari_tear | мир | месторождение около метра, видно: голубая капля в камне
-[ ] | node_nocturne_eye | 256 | nocturne_eye | мир | месторождение около метра, видно: чёрная сфера с узким зрачком света
-[ ] | node_mist_stone | 256 | mist_stone | мир | месторождение около метра, видно: серо-синий валун с трещинами-рунами
-[ ] | plant_albos | 256 | albos | мир | растение целиком на месте роста: шесть синих лепестков, белые мясистые листья
-[ ] | plant_kalendra | 256 | kalendra | мир | растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья
-[ ] | bush_feinora | 256 | feinora | мир | растение целиком на месте роста: светло-голубые цветы
-[ ] | plant_artanvaar | 256 | artanvaar | мир | растение целиком на месте роста: пурпурные лепестки, золотая середина
-[ ] | plant_lorfennis | 256 | lorfennis | мир | растение целиком на месте роста: зелёная лиана с мелкими листьями
-[ ] | bush_nargullis | 256 | nargullis | мир | растение целиком на месте роста: болотный куст с ягодами
-[ ] | plant_morduun | 256 | morduun | мир | растение целиком на месте роста: восковые листья
-[ ] | bush_fialaran | 256 | fialaran | мир | растение целиком на месте роста: винные ягоды
-[ ] | plant_galindras | 256 | galindras | мир | растение целиком на месте роста: пурпурные цветы
-[ ] | plant_aelinsur | 256 | aelinsur | мир | растение целиком на месте роста: белые лепестки
-[ ] | plant_silidora | 256 | silidora | мир | растение целиком на месте роста: сухие пряные стебли (вид предложен)
-[ ] | plant_arfellan | 256 | arfellan | мир | растение целиком на месте роста: светло-розовый цветок
-[ ] | bush_dunagalad | 256 | dunagalad | мир | растение целиком на месте роста: ягоды, светящиеся в темноте
-[ ] | plant_firkales | 256 | firkales | мир | растение целиком на месте роста: кристаллические листья
-[ ] | plant_lamiannor | 256 | lamiannor | мир | растение целиком на месте роста: пушистый цветок в снегу (вид предложен)
-[ ] | plant_aiefellon | 256 | aiefellon | мир | растение целиком на месте роста: бледный цветок с дымкой (вид предложен)
-[ ] | plant_selinar | 256 | selinar | мир | растение целиком на месте роста: серебристые цветы
-[ ] | plant_galtana | 256 | galtana | мир | растение целиком на месте роста: сухой куст с тёмными семенами
-[ ] | plant_braigol_whisper | 256 | braigol_whisper | мир | растение целиком на месте роста: тонкие полые стебли
-[ ] | plant_lumeari_light | 256 | lumeari_light | мир | растение целиком на месте роста: крупный светящийся цветок
-[ ] | plant_mordakar_shade | 256 | mordakar_shade | мир | растение целиком на месте роста: чёрные матовые листья
-[ ] | plant_leortar_flower | 256 | leortar_flower | мир | растение целиком на месте роста: цветок из каменных лепестков
-[ ] | cactus_pozhen_cactus | 256 | pozhen_cactus | мир | растение целиком на месте роста: приземистый красноватый кактус
-[ ] | plant_mirakar_drops | 256 | mirakar_drops | мир | растение целиком на месте роста: капли-бусины на стеклянном стебле
-[ ] | moss_brogaar | 256 | brogaar | мир | растение целиком на месте роста: тёплый рыжий мох на камне
-[ ] | moss_silamar | 256 | silamar | мир | растение целиком на месте роста: светящийся мох
-[ ] | mushroom_belgalad | 256 | belgalad | мир | растение целиком на месте роста: бледный лесной гриб
-[ ] | mushroom_fainkad | 256 | fainkad | мир | растение целиком на месте роста: коренастый бурый гриб
-[ ] | bush_stoneleaf | 256 | stoneleaf | мир | растение целиком на месте роста: твёрдые серые листья
-[ ] | bush_flameseed | 256 | flameseed | мир | растение целиком на месте роста: серые ветви, огненно-красные семена
-[ ] | cactus_moon_cactus | 256 | moon_cactus | мир | растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды
-[ ] | plant_stjohnswort | 256 | stjohnswort | мир | растение целиком на месте роста: жёлтые цветы
-[ ] | plant_plantain | 256 | plantain | мир | растение целиком на месте роста: широкие листья розеткой
-[ ] | plant_thyme | 256 | thyme | мир | растение целиком на месте роста: низкий кустик с лиловыми цветами
-[ ] | plant_aconite | 256 | aconite | мир | растение целиком на месте роста: синие цветы-шлемы
-[ ] | plant_garlic | 256 | garlic | мир | растение целиком на месте роста: головка чеснока
-[ ] | bush_belladonna | 256 | belladonna | мир | растение целиком на месте роста: чёрные блестящие ягоды
-[ ] | plant_hemlock | 256 | hemlock | мир | растение целиком на месте роста: белые зонтики, пятнистый стебель
-[ ] | plant_mandrake | 256 | mandrake | мир | растение целиком на месте роста: корень, похожий на человечка
-[ ] | plant_nettle | 256 | nettle | мир | растение целиком на месте роста: зубчатые листья
-[ ] | plant_hemp | 256 | hemp | мир | растение целиком на месте роста: высокие стебли, волокно
-[ ] | plant_valerian | 256 | valerian | мир | растение целиком на месте роста: розовые мелкие соцветия
-[ ] | plant_cinderwort | 256 | cinderwort | мир | растение целиком на месте роста: серый пушистый стебель
-[ ] | plant_forge_fern | 256 | forge_fern | мир | растение целиком на месте роста: папоротник с ржавым краем листьев
-[ ] | plant_weep_grass | 256 | weep_grass | мир | растение целиком на месте роста: тонкая трава с каплями
-[ ] | moss_star_lichen | 256 | star_lichen | мир | растение целиком на месте роста: лишайник с точками-искрами
-[ ] | plant_hush_root | 256 | hush_root | мир | растение целиком на месте роста: узловатый тёмный корень
+[x] | vein_mute_ore | 256 | mute_ore | мир | выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет | engine/assets/materials-v1/vein_mute_ore.png
+[x] | vein_bone_iron | 256 | bone_iron | мир | выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость | engine/assets/materials-v1/vein_bone_iron.png
+[x] | vein_rust_stone | 256 | rust_stone | мир | выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками | engine/assets/materials-v1/vein_rust_stone.png
+[x] | tree_snow_sentinel | 450 | snow_sentinel | мир | дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее | engine/assets/materials-v1/tree_snow_sentinel.png
+[x] | tree_steelleaf | 450 | steelleaf | мир | дерево целиком, без корней и земли: толстые листья цвета стали | engine/assets/materials-v1/tree_steelleaf.png
+[x] | tree_mountain_guard | 450 | mountain_guard | мир | дерево целиком, без корней и земли: высокий, мощный, толстая кора | engine/assets/materials-v1/tree_mountain_guard.png
+[x] | tree_gnome_heart | 450 | gnome_heart | мир | дерево целиком, без корней и земли: низкое, толстое, грубая кора | engine/assets/materials-v1/tree_gnome_heart.png
+[x] | tree_sand_lord | 450 | sand_lord | мир | дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья | engine/assets/materials-v1/tree_sand_lord.png
+[x] | tree_sahara_shade | 450 | sahara_shade | мир | дерево целиком, без корней и земли: витой ствол, крона-зонт в песке | engine/assets/materials-v1/tree_sahara_shade.png
+[x] | tree_sunflame | 450 | sunflame | мир | дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре | engine/assets/materials-v1/tree_sunflame.png
+[x] | tree_thorntrunk | 450 | thorntrunk | мир | дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев | engine/assets/materials-v1/tree_thorntrunk.png
+[x] | tree_blood_root | 450 | blood_root | мир | дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона | engine/assets/materials-v1/tree_blood_root.png
+[x] | tree_rain_palm | 450 | rain_palm | мир | дерево целиком, без корней и земли: высокая, листья веером, капли | engine/assets/materials-v1/tree_rain_palm.png
+[x] | tree_forest_star | 450 | forest_star | мир | дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен) | engine/assets/materials-v1/tree_forest_star.png
+[x] | tree_stonewood | 450 | stonewood | мир | дерево целиком, без корней и земли: серый каменный ствол с трещинами | engine/assets/materials-v1/tree_stonewood.png
+[x] | tree_green_whisper | 450 | green_whisper | мир | дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного | engine/assets/materials-v1/tree_green_whisper.png
+[x] | tree_elven_song | 450 | elven_song | мир | дерево целиком, без корней и земли: тонкие изогнутые ветви | engine/assets/materials-v1/tree_elven_song.png
+[x] | tree_ingalad | 450 | ingalad | мир | дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен) | engine/assets/materials-v1/tree_ingalad.png
+[x] | tree_golden_reaper | 450 | golden_reaper | мир | дерево целиком, без корней и земли: золотые плоды | engine/assets/materials-v1/tree_golden_reaper.png
+[x] | tree_royal_doll | 450 | royal_doll | мир | дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы | engine/assets/materials-v1/tree_royal_doll.png
+[x] | tree_tirsillin | 450 | tirsillin | мир | дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен) | engine/assets/materials-v1/tree_tirsillin.png
+[x] | tree_flame_vortex | 450 | flame_vortex | мир | дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья | engine/assets/materials-v1/tree_flame_vortex.png
+[x] | tree_feralas_dance | 450 | feralas_dance | мир | дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами) | engine/assets/materials-v1/tree_feralas_dance.png
+[x] | tree_tarhol_fire | 450 | tarhol_fire | мир | дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями | engine/assets/materials-v1/tree_tarhol_fire.png
+[x] | tree_luna_wind | 450 | luna_wind | мир | дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви | engine/assets/materials-v1/tree_luna_wind.png
+[x] | tree_terragon | 450 | terragon | мир | дерево целиком, без корней и земли: огромные каменные корни, древо бога земли | engine/assets/materials-v1/tree_terragon.png
+[x] | tree_ivandres | 450 | ivandres | мир | дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом | engine/assets/materials-v1/tree_ivandres.png
+[x] | tree_aurelia | 450 | aurelia | мир | дерево целиком, без корней и земли: стройное дерево с янтарной смолой | engine/assets/materials-v1/tree_aurelia.png
+[x] | tree_yew | 450 | yew | мир | дерево целиком, без корней и земли: тёмная хвоя, красные ягоды | engine/assets/materials-v1/tree_yew.png
+[x] | tree_ebony | 450 | ebony | мир | дерево целиком, без корней и земли: тонкий чёрный ствол | engine/assets/materials-v1/tree_ebony.png
+[x] | tree_bamboo | 450 | bamboo | мир | дерево целиком, без корней и земли: пучок стеблей | engine/assets/materials-v1/tree_bamboo.png
+[x] | tree_iron_boxwood | 450 | iron_boxwood | мир | дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья | engine/assets/materials-v1/tree_iron_boxwood.png
+[x] | tree_weeper | 450 | weeper | мир | дерево целиком, без корней и земли: повислые бледные ветви | engine/assets/materials-v1/tree_weeper.png
+[x] | tree_mushroom_trunk | 450 | mushroom_trunk | мир | дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой | engine/assets/materials-v1/tree_mushroom_trunk.png
+[x] | tree_dead_oak | 450 | dead_oak | мир | дерево целиком, без корней и земли: обугленный расколотый дуб | engine/assets/materials-v1/tree_dead_oak.png
+[x] | node_rock | 256 | rock | мир | месторождение около метра, видно: серый обломок камня | engine/assets/materials-v1/node_rock.png
+[x] | node_hard_rock | 256 | hard_rock | мир | месторождение около метра, видно: плотный тёмно-серый обломок | engine/assets/materials-v1/node_hard_rock.png
+[x] | node_granite | 256 | granite | мир | месторождение около метра, видно: розово-серый с крапинами | engine/assets/materials-v1/node_granite.png
+[x] | node_basalt | 256 | basalt | мир | месторождение около метра, видно: чёрный ровный камень | engine/assets/materials-v1/node_basalt.png
+[x] | node_flint | 256 | flint | мир | месторождение около метра, видно: тёмный скол с острым краем | engine/assets/materials-v1/node_flint.png
+[x] | node_marble | 256 | marble | мир | месторождение около метра, видно: белый с прожилками | engine/assets/materials-v1/node_marble.png
+[x] | node_sandstone | 256 | sandstone | мир | месторождение около метра, видно: жёлтый слоистый | engine/assets/materials-v1/node_sandstone.png
+[x] | node_limestone | 256 | limestone | мир | месторождение около метра, видно: светло-серый | engine/assets/materials-v1/node_limestone.png
+[x] | node_clay | 256 | clay | мир | месторождение около метра, видно: ком рыжей глины | engine/assets/materials-v1/node_clay.png
+[x] | node_inseralite | 256 | inseralite | мир | месторождение около метра, видно: серебристый кристалл с холодным сиянием | engine/assets/materials-v1/node_inseralite.png
+[x] | node_pirraxite | 256 | pirraxite | мир | месторождение около метра, видно: тёмно-красный камень, искрит как лава | engine/assets/materials-v1/node_pirraxite.png
+[x] | node_glass_spar | 256 | glass_spar | мир | месторождение около метра, видно: прозрачные осколки с радугой | engine/assets/materials-v1/node_glass_spar.png
+[x] | node_aurishel | 256 | aurishel | мир | месторождение около метра, видно: золотисто-белые кристаллы, как соль | engine/assets/materials-v1/node_aurishel.png
+[x] | node_dust_onyx | 256 | dust_onyx | мир | месторождение около метра, видно: матовый чёрный камень | engine/assets/materials-v1/node_dust_onyx.png
+[x] | node_kvarrilite | 256 | kvarrilite | мир | месторождение около метра, видно: кварц с золотистым песком внутри | engine/assets/materials-v1/node_kvarrilite.png
+[x] | node_ash_crystal | 256 | ash_crystal | мир | месторождение около метра, видно: серый с красной сердцевиной | engine/assets/materials-v1/node_ash_crystal.png
+[x] | node_fire_heart | 256 | fire_heart | мир | месторождение около метра, видно: красно-оранжевый, светится изнутри | engine/assets/materials-v1/node_fire_heart.png
+[x] | node_frost_crystal | 256 | frost_crystal | мир | месторождение около метра, видно: голубые ледяные иглы | engine/assets/materials-v1/node_frost_crystal.png
+[x] | node_frost_core | 256 | frost_core | мир | месторождение около метра, видно: плотный синий шар во льду | engine/assets/materials-v1/node_frost_core.png
+[x] | node_wind_crystal | 256 | wind_crystal | мир | месторождение около метра, видно: лёгкий бирюзовый, с полостями | engine/assets/materials-v1/node_wind_crystal.png
+[x] | node_night_glass | 256 | night_glass | мир | месторождение около метра, видно: тёмно-фиолетовый острый осколок | engine/assets/materials-v1/node_night_glass.png
+[x] | node_luna_shard | 256 | luna_shard | мир | месторождение около метра, видно: прозрачная веточка-осколок | engine/assets/materials-v1/node_luna_shard.png
+[x] | node_venom_crystal | 256 | venom_crystal | мир | месторождение около метра, видно: зелёный мутный | engine/assets/materials-v1/node_venom_crystal.png
+[x] | node_light_shard | 256 | light_shard | мир | месторождение около метра, видно: тёплый белый осколок | engine/assets/materials-v1/node_light_shard.png
+[x] | node_life_crystal | 256 | life_crystal | мир | месторождение около метра, видно: мягкий зелёно-голубой | engine/assets/materials-v1/node_life_crystal.png
+[x] | node_death_obsidian | 256 | death_obsidian | мир | месторождение около метра, видно: чёрное стекло с белёсым дымом внутри | engine/assets/materials-v1/node_death_obsidian.png
+[x] | node_gravity_tear | 256 | gravity_tear | мир | месторождение около метра, видно: тяжёлая тёмная капля с искрами | engine/assets/materials-v1/node_gravity_tear.png
+[x] | node_black_flame_glass | 256 | black_flame_glass | мир | месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри | engine/assets/materials-v1/node_black_flame_glass.png
+[x] | node_moss_stone | 256 | moss_stone | мир | месторождение около метра, видно: камень в светящемся мхе | engine/assets/materials-v1/node_moss_stone.png
+[x] | node_rune_stone | 256 | rune_stone | мир | месторождение около метра, видно: гладкий камень с одной руной | engine/assets/materials-v1/node_rune_stone.png
+[x] | node_terragon_root_stone | 256 | terragon_root_stone | мир | месторождение около метра, видно: камень, оплетённый каменным корнем | engine/assets/materials-v1/node_terragon_root_stone.png
+[x] | node_lumeari_tear | 256 | lumeari_tear | мир | месторождение около метра, видно: голубая капля в камне | engine/assets/materials-v1/node_lumeari_tear.png
+[x] | node_nocturne_eye | 256 | nocturne_eye | мир | месторождение около метра, видно: чёрная сфера с узким зрачком света | engine/assets/materials-v1/node_nocturne_eye.png
+[x] | node_mist_stone | 256 | mist_stone | мир | месторождение около метра, видно: серо-синий валун с трещинами-рунами | engine/assets/materials-v1/node_mist_stone.png
+[x] | plant_albos | 256 | albos | мир | растение целиком на месте роста: шесть синих лепестков, белые мясистые листья | engine/assets/materials-v1/plant_albos.png
+[x] | plant_kalendra | 256 | kalendra | мир | растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья | engine/assets/materials-v1/plant_kalendra.png
+[x] | bush_feinora | 256 | feinora | мир | растение целиком на месте роста: светло-голубые цветы | engine/assets/materials-v1/bush_feinora.png
+[x] | plant_artanvaar | 256 | artanvaar | мир | растение целиком на месте роста: пурпурные лепестки, золотая середина | engine/assets/materials-v1/plant_artanvaar.png
+[x] | plant_lorfennis | 256 | lorfennis | мир | растение целиком на месте роста: зелёная лиана с мелкими листьями | engine/assets/materials-v1/plant_lorfennis.png
+[x] | bush_nargullis | 256 | nargullis | мир | растение целиком на месте роста: болотный куст с ягодами | engine/assets/materials-v1/bush_nargullis.png
+[x] | plant_morduun | 256 | morduun | мир | растение целиком на месте роста: восковые листья | engine/assets/materials-v1/plant_morduun.png
+[x] | bush_fialaran | 256 | fialaran | мир | растение целиком на месте роста: винные ягоды | engine/assets/materials-v1/bush_fialaran.png
+[x] | plant_galindras | 256 | galindras | мир | растение целиком на месте роста: пурпурные цветы | engine/assets/materials-v1/plant_galindras.png
+[x] | plant_aelinsur | 256 | aelinsur | мир | растение целиком на месте роста: белые лепестки | engine/assets/materials-v1/plant_aelinsur.png
+[x] | plant_silidora | 256 | silidora | мир | растение целиком на месте роста: сухие пряные стебли (вид предложен) | engine/assets/materials-v1/plant_silidora.png
+[x] | plant_arfellan | 256 | arfellan | мир | растение целиком на месте роста: светло-розовый цветок | engine/assets/materials-v1/plant_arfellan.png
+[x] | bush_dunagalad | 256 | dunagalad | мир | растение целиком на месте роста: ягоды, светящиеся в темноте | engine/assets/materials-v1/bush_dunagalad.png
+[x] | plant_firkales | 256 | firkales | мир | растение целиком на месте роста: кристаллические листья | engine/assets/materials-v1/plant_firkales.png
+[x] | plant_lamiannor | 256 | lamiannor | мир | растение целиком на месте роста: пушистый цветок в снегу (вид предложен) | engine/assets/materials-v1/plant_lamiannor.png
+[x] | plant_aiefellon | 256 | aiefellon | мир | растение целиком на месте роста: бледный цветок с дымкой (вид предложен) | engine/assets/materials-v1/plant_aiefellon.png
+[x] | plant_selinar | 256 | selinar | мир | растение целиком на месте роста: серебристые цветы | engine/assets/materials-v1/plant_selinar.png
+[x] | plant_galtana | 256 | galtana | мир | растение целиком на месте роста: сухой куст с тёмными семенами | engine/assets/materials-v1/plant_galtana.png
+[x] | plant_braigol_whisper | 256 | braigol_whisper | мир | растение целиком на месте роста: тонкие полые стебли | engine/assets/materials-v1/plant_braigol_whisper.png
+[x] | plant_lumeari_light | 256 | lumeari_light | мир | растение целиком на месте роста: крупный светящийся цветок | engine/assets/materials-v1/plant_lumeari_light.png
+[x] | plant_mordakar_shade | 256 | mordakar_shade | мир | растение целиком на месте роста: чёрные матовые листья | engine/assets/materials-v1/plant_mordakar_shade.png
+[x] | plant_leortar_flower | 256 | leortar_flower | мир | растение целиком на месте роста: цветок из каменных лепестков | engine/assets/materials-v1/plant_leortar_flower.png
+[x] | cactus_pozhen_cactus | 256 | pozhen_cactus | мир | растение целиком на месте роста: приземистый красноватый кактус | engine/assets/materials-v1/cactus_pozhen_cactus.png
+[x] | plant_mirakar_drops | 256 | mirakar_drops | мир | растение целиком на месте роста: капли-бусины на стеклянном стебле | engine/assets/materials-v1/plant_mirakar_drops.png
+[x] | moss_brogaar | 256 | brogaar | мир | растение целиком на месте роста: тёплый рыжий мох на камне | engine/assets/materials-v1/moss_brogaar.png
+[x] | moss_silamar | 256 | silamar | мир | растение целиком на месте роста: светящийся мох | engine/assets/materials-v1/moss_silamar.png
+[x] | mushroom_belgalad | 256 | belgalad | мир | растение целиком на месте роста: бледный лесной гриб | engine/assets/materials-v1/mushroom_belgalad.png
+[x] | mushroom_fainkad | 256 | fainkad | мир | растение целиком на месте роста: коренастый бурый гриб | engine/assets/materials-v1/mushroom_fainkad.png
+[x] | bush_stoneleaf | 256 | stoneleaf | мир | растение целиком на месте роста: твёрдые серые листья | engine/assets/materials-v1/bush_stoneleaf.png
+[x] | bush_flameseed | 256 | flameseed | мир | растение целиком на месте роста: серые ветви, огненно-красные семена | engine/assets/materials-v1/bush_flameseed.png
+[x] | cactus_moon_cactus | 256 | moon_cactus | мир | растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды | engine/assets/materials-v1/cactus_moon_cactus.png
+[x] | plant_stjohnswort | 256 | stjohnswort | мир | растение целиком на месте роста: жёлтые цветы | engine/assets/materials-v1/plant_stjohnswort.png
+[x] | plant_plantain | 256 | plantain | мир | растение целиком на месте роста: широкие листья розеткой | engine/assets/materials-v1/plant_plantain.png
+[x] | plant_thyme | 256 | thyme | мир | растение целиком на месте роста: низкий кустик с лиловыми цветами | engine/assets/materials-v1/plant_thyme.png
+[x] | plant_aconite | 256 | aconite | мир | растение целиком на месте роста: синие цветы-шлемы | engine/assets/materials-v1/plant_aconite.png
+[x] | plant_garlic | 256 | garlic | мир | растение целиком на месте роста: головка чеснока | engine/assets/materials-v1/plant_garlic.png
+[x] | bush_belladonna | 256 | belladonna | мир | растение целиком на месте роста: чёрные блестящие ягоды | engine/assets/materials-v1/bush_belladonna.png
+[x] | plant_hemlock | 256 | hemlock | мир | растение целиком на месте роста: белые зонтики, пятнистый стебель | engine/assets/materials-v1/plant_hemlock.png
+[x] | plant_mandrake | 256 | mandrake | мир | растение целиком на месте роста: корень, похожий на человечка | engine/assets/materials-v1/plant_mandrake.png
+[x] | plant_nettle | 256 | nettle | мир | растение целиком на месте роста: зубчатые листья | engine/assets/materials-v1/plant_nettle.png
+[x] | plant_hemp | 256 | hemp | мир | растение целиком на месте роста: высокие стебли, волокно | engine/assets/materials-v1/plant_hemp.png
+[x] | plant_valerian | 256 | valerian | мир | растение целиком на месте роста: розовые мелкие соцветия | engine/assets/materials-v1/plant_valerian.png
+[x] | plant_cinderwort | 256 | cinderwort | мир | растение целиком на месте роста: серый пушистый стебель | engine/assets/materials-v1/plant_cinderwort.png
+[x] | plant_forge_fern | 256 | forge_fern | мир | растение целиком на месте роста: папоротник с ржавым краем листьев | engine/assets/materials-v1/plant_forge_fern.png
+[x] | plant_weep_grass | 256 | weep_grass | мир | растение целиком на месте роста: тонкая трава с каплями | engine/assets/materials-v1/plant_weep_grass.png
+[x] | moss_star_lichen | 256 | star_lichen | мир | растение целиком на месте роста: лишайник с точками-искрами | engine/assets/materials-v1/moss_star_lichen.png
+[x] | plant_hush_root | 256 | hush_root | мир | растение целиком на месте роста: узловатый тёмный корень | engine/assets/materials-v1/plant_hush_root.png
 [x] | vein_zeptirit | 256 | zeptirit | мир | выход породы высотой около метра с хорошо видной жилой: тяжёлый, тусклый жёлтый блеск | engine/assets/matter-fire-v1/vein_zeptirit.png
 [x] | vein_vintarion | 256 | vintarion | мир | выход породы высотой около метра с хорошо видной жилой: тёмно-серебристый, мягкий звёздный блеск | engine/assets/matter-fire-v1/vein_vintarion.png
 [x] | vein_akvarion | 256 | akvarion | мир | выход породы высотой около метра с хорошо видной жилой: светло-синий, влажный блеск | engine/assets/matter-fire-v1/vein_akvarion.png
@@ -1700,6 +1719,316 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [ ] | horse_armor_heavy | Латы коня |  | riding, heavy
 [ ] | horse_emblem_sun | Знак «всадник на фоне солнца» |  | накладка на попону
 </script>
+<script type="application/json" id="extra">
+{"animals":{"hare_grey": "Серый заяц", "bear_brown": "Бурый медведь", "fox_red": "Рыжая лиса", "deer_stag": "Олень с рогами", "deer_doe": "Олениха", "boar_brown": "Бурый вепрь", "dog_mutt": "Дворняга", "cat_tabby": "Полосатая кошка", "hen_brown": "Рыжая курица", "rooster_red": "Рыжий петух", "cow_spotted": "Пятнистая корова", "pig_pink": "Розовая свинья", "sheep_white": "Белая овца", "cat_ginger": "Рыжая кошка", "cat_black": "Чёрная кошка", "dog_shepherd": "Пастушья собака", "dog_hound": "Гончая", "hen_white": "Белая курица", "dog_mastiff": "Сторожевой пёс", "wolf_grey": "Серый волк", "wolf_black": "Чёрный волк", "wolf_white": "Белый волк"},
+"actions":{"hare_grey": ["idle", "walk", "run", "death", "hurt", "alert", "eat", "sleep"], "bear_brown": ["idle", "walk", "run", "attack", "guard", "howl", "death", "hurt", "eat", "sleep"], "fox_red": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "deer_stag": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "deer_doe": ["idle", "walk", "run", "death", "hurt", "alert", "eat", "sleep"], "boar_brown": ["idle", "walk", "run", "attack", "guard", "death", "hurt", "eat", "sleep"], "dog_mutt": ["idle", "death", "run", "walk", "eat", "sleep", "hurt", "guard", "attack", "sit", "alert", "voice"], "cat_tabby": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "hen_brown": ["idle", "death", "eat", "run", "walk", "sleep", "hurt", "sit", "voice"], "rooster_red": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "guard", "attack", "voice"], "cow_spotted": ["idle", "death", "walk", "eat", "run", "sleep", "hurt", "voice"], "pig_pink": ["idle", "death", "run", "eat", "walk", "sleep", "hurt", "voice"], "sheep_white": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "voice"], "cat_ginger": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "cat_black": ["idle", "death", "run", "walk", "eat", "hurt", "sleep", "guard", "attack", "sit", "alert", "voice"], "dog_shepherd": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "dog_hound": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "hen_white": ["idle", "death", "eat", "run", "walk", "sleep", "hurt", "sit", "voice"], "dog_mastiff": ["idle", "walk", "run", "eat", "sleep", "hurt", "death", "sit", "alert", "guard", "attack", "voice"], "wolf_grey": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"], "wolf_black": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"], "wolf_white": ["run", "sleep", "attack", "guard", "howl", "death", "idle", "walk", "hurt", "eat"]},
+"list":[
+{"s": "trees", "n": "Старый раскидистый дуб", "d": "Толстый ствол и широкая крона. Главное дерево старого леса.", "p": "engine/assets/nature-brush-v2/oak_ancient.png", "w": 8.9},
+{"s": "trees", "n": "Молодой развилистый дуб", "d": "Ствол делится надвое. Для опушек и рощ.", "p": "engine/assets/nature-brush-v2/oak_young.png", "w": 3.8},
+{"s": "trees", "n": "Каштан с ярусной кроной", "d": "Густая крона ярусами. Для тёплых лиственных лесов.", "p": "engine/assets/nature-brush-v2/chestnut_shaggy.png", "w": 6.5},
+{"s": "trees", "n": "Двухствольная берёза", "d": "Два белых ствола из одного корня. Для светлых рощ.", "p": "engine/assets/nature-brush-v2/birch_forked.png", "w": 4.6},
+{"s": "trees", "n": "Двухствольный бук", "d": "Два гладких ствола рядом. Для густого тенистого леса.", "p": "engine/assets/nature-brush-v2/beech_twins.png", "w": 6.9},
+{"s": "trees", "n": "Алый клён", "d": "Ярко-красная листва. Осенний акцент.", "p": "engine/assets/nature-brush-v2/maple_scarlet.png", "w": 7.1},
+{"s": "trees", "n": "Золотая осина", "d": "Жёлтая осенняя листва, тонкий ствол.", "p": "engine/assets/nature-brush-v2/aspen_gold.png", "w": 5.0},
+{"s": "trees", "n": "Круглокронная липа", "d": "Ровная круглая крона. Для деревень и дорог.", "p": "engine/assets/nature-brush-v2/linden_round.png", "w": 6.3},
+{"s": "trees", "n": "Высокая сосна", "d": "Прямой ствол, крона наверху. Для песчаного бора.", "p": "engine/assets/nature-brush-v2/pine_scots.png", "w": 7.0},
+{"s": "trees", "n": "Сосна на ветру", "d": "Наклонена ветром. Для берегов и обрывов.", "p": "engine/assets/nature-brush-v2/pine_leaning.png", "w": 5.5},
+{"s": "trees", "n": "Голубая ель", "d": "Сизая плотная хвоя. Для холодного леса.", "p": "engine/assets/nature-brush-v2/spruce_blue.png", "w": 5.3},
+{"s": "trees", "n": "Серебристая пихта", "d": "Светлая серебристая хвоя. Для предгорий.", "p": "engine/assets/nature-brush-v2/fir_silver.png", "w": 4.5},
+{"s": "trees", "n": "Редкокронная лиственница", "d": "Редкая прозрачная крона. Для болот и тундры.", "p": "engine/assets/nature-brush-v2/tamarack.png", "w": 5.1},
+{"s": "trees", "n": "Золотая лиственница", "d": "Хвоя осенью жёлтая. Для северного леса.", "p": "engine/assets/nature-brush-v2/larch_gold.png", "w": 5.7},
+{"s": "trees", "n": "Кедр с широкой кроной", "d": "Ветви широкими полками. Для южных гор.", "p": "engine/assets/nature-brush-v2/cedar_atlas.png", "w": 7.0},
+{"s": "trees", "n": "Высокий кипарис", "d": "Узкая высокая свеча. Для юга, садов и кладбищ.", "p": "engine/assets/nature-brush-v2/cypress_spire.png", "w": 2.4},
+{"s": "trees", "n": "Ель под снегом", "d": "Лапы согнуты тяжёлым снегом. Для зимнего леса.", "p": "engine/assets/nature-brush-v2/spruce_snow_heavy.png", "w": 5.3},
+{"s": "trees", "n": "Высокая заснеженная пихта", "d": "Высокая, вся в снегу. Для зимних склонов.", "p": "engine/assets/nature-brush-v2/fir_snow.png", "w": 3.5},
+{"s": "trees", "n": "Инеистая карликовая берёза", "d": "Низкая, в инее. Для тундры.", "p": "engine/assets/nature-brush-v2/birch_tundra.png", "w": 3.9},
+{"s": "trees", "n": "Кривая сосна под снегом", "d": "Кривой ствол под снегом. Для ветреных склонов.", "p": "engine/assets/nature-brush-v2/pine_snow.png", "w": 5.1},
+{"s": "trees", "n": "Болотная ольха", "d": "Стоит у воды. Для болот и сырых низин.", "p": "engine/assets/nature-brush-v2/alder_swamp.png", "w": 5.1},
+{"s": "trees", "n": "Наклонённая плакучая ива", "d": "Ветви свисают до земли. Для берегов.", "p": "engine/assets/nature-brush-v2/willow_leaning.png", "w": 5.8},
+{"s": "trees", "n": "Сухостой с открытыми корнями", "d": "Мёртвый ствол, корни наружу. Для топей.", "p": "engine/assets/nature-brush-v2/snag_swamp.png", "w": 4.1},
+{"s": "trees", "n": "Двухствольный тополь", "d": "Два высоких узких ствола. Для дорог и полей.", "p": "engine/assets/nature-brush-v2/poplar_twins.png", "w": 3.8},
+{"s": "trees", "n": "Розовая цветущая вишня", "d": "Вся в розовом цвету. Для садов.", "p": "engine/assets/nature-brush-v2/cherry_pink.png", "w": 5.5},
+{"s": "trees", "n": "Белый цветущий боярышник", "d": "Невысокое, в белом цвету. Для опушек.", "p": "engine/assets/nature-brush-v2/hawthorn_white.png", "w": 5.0},
+{"s": "trees", "n": "Яблоня в цвету", "d": "Садовое дерево весной, в бело-розовом цвету.", "p": "engine/assets/nature-brush-v2/apple_bloom.png", "w": 5.0},
+{"s": "trees", "n": "Янтарная рябина с ягодами", "d": "Гроздья янтарных ягод.", "p": "engine/assets/nature-brush-v2/rowan_amber.png", "w": 5.5},
+{"s": "trees", "n": "Узловатая олива", "d": "Старый скрученный ствол. Для сухого юга.", "p": "engine/assets/nature-brush-v2/olive_gnarled.png", "w": 5.1},
+{"s": "trees", "n": "Зонтичная акация", "d": "Плоская крона зонтом. Для саванны.", "p": "engine/assets/nature-brush-v2/acacia_umbrella.png", "w": 6.4},
+{"s": "trees", "n": "Кривой можжевельник", "d": "Кривой ствол, жёсткая хвоя. Для скал и сухих склонов.", "p": "engine/assets/nature-brush-v2/juniper_crooked.png", "w": 5.2},
+{"s": "trees", "n": "Искривлённое сухое дерево", "d": "Голые кривые ветви. Для пустошей.", "p": "engine/assets/nature-brush-v2/tree_dead_dry.png", "w": 4.0},
+{"s": "bushes", "n": "Куст боярышника", "d": "Колючий куст. Для опушек и живых изгородей.", "p": "engine/assets/nature-brush-v2/hawthorn_bush.png", "w": 1.9},
+{"s": "bushes", "n": "Куст дикой розы", "d": "Куст в розовых цветах.", "p": "engine/assets/nature-brush-v2/wild_rose.png", "w": 1.8},
+{"s": "bushes", "n": "Куст черники", "d": "Низкий ягодный куст лесной подстилки.", "p": "engine/assets/nature-brush-v2/bilberry_bush.png", "w": 1.3},
+{"s": "bushes", "n": "Раскидистый папоротник", "d": "Широкие листья. Для тени под деревьями.", "p": "engine/assets/nature-brush-v2/fern_spreading.png", "w": 1.6},
+{"s": "bushes", "n": "Пурпурный вереск", "d": "Низкие лиловые кустики. Для пустошей и холмов.", "p": "engine/assets/nature-brush-v2/heather_purple.png", "w": 1.2},
+{"s": "bushes", "n": "Заснеженный куст можжевельника", "d": "Хвойный куст под снегом.", "p": "engine/assets/nature-brush-v2/juniper_snow.png", "w": 2.0},
+{"s": "bushes", "n": "Серебристая полынь", "d": "Серебристый сухой куст. Для степи.", "p": "engine/assets/nature-brush-v2/sagebrush.png", "w": 1.5},
+{"s": "bushes", "n": "Пучок болотной осоки", "d": "Жёсткая болотная трава пучком.", "p": "engine/assets/nature-brush-v2/sedge_marsh.png", "w": 1.2},
+{"s": "mountains", "n": "Двойные снежные пики", "d": "Две острые вершины в снегу.", "p": "engine/assets/nature-brush-v2/snow_twin_spires.png", "w": 14.6},
+{"s": "mountains", "n": "Массив со складчатым ледником", "d": "Гора, по которой сползает ледник.", "p": "engine/assets/nature-brush-v2/glacier_folded.png", "w": 15.8},
+{"s": "mountains", "n": "Острый снежный гребень", "d": "Узкий острый хребет в снегу.", "p": "engine/assets/nature-brush-v2/snow_knife_ridge.png", "w": 14.3},
+{"s": "mountains", "n": "Гранитный рог", "d": "Одинокая острая гранитная вершина.", "p": "engine/assets/nature-brush-v2/granite_horn.png", "w": 16.9},
+{"s": "mountains", "n": "Рассечённый известняк", "d": "Светлая гора с глубокой трещиной.", "p": "engine/assets/nature-brush-v2/limestone_split.png", "w": 16.8},
+{"s": "mountains", "n": "Столбчатый базальтовый массив", "d": "Тёмные каменные столбы.", "p": "engine/assets/nature-brush-v2/basalt_columns.png", "w": 14.9},
+{"s": "mountains", "n": "Зелёные альпийские склоны", "d": "Пологие склоны в траве.", "p": "engine/assets/nature-brush-v2/alpine_shoulders.png", "w": 15.4},
+{"s": "mountains", "n": "Хребет с лесными подножиями", "d": "Хребет, снизу заросший лесом.", "p": "engine/assets/nature-brush-v2/forested_foothills.png", "w": 15.0},
+{"s": "mountains", "n": "Низкое мшистое нагорье", "d": "Невысокие зелёные холмы, мох на камне.", "p": "engine/assets/nature-brush-v2/moss_highlands.png", "w": 20.5},
+{"s": "mountains", "n": "Каменные иглы песчаника", "d": "Тонкие столбы песчаника. Для пустыни.", "p": "engine/assets/nature-brush-v2/sandstone_needles.png", "w": 10.2},
+{"s": "mountains", "n": "Красный наклонный хребет", "d": "Красные пласты с наклоном в одну сторону.", "p": "engine/assets/nature-brush-v2/red_cuestas.png", "w": 14.1},
+{"s": "mountains", "n": "Охристый гребень", "d": "Размытый охристый гребень. Для сухих земель.", "p": "engine/assets/nature-brush-v2/ochre_badlands.png", "w": 13.8},
+{"s": "mountains", "n": "Протяжённое ступенчатое плато", "d": "Длинная гора с плоским верхом и ступенями.", "p": "engine/assets/nature-brush-v2/mesa_long.png", "w": 15.0},
+{"s": "mountains", "n": "Двухъярусная столовая гора", "d": "Столовая гора в два яруса.", "p": "engine/assets/nature-brush-v2/mesa_butte.png", "w": 12.2},
+{"s": "mountains", "n": "Кольцо красных столовых гор", "d": "Красные столовые горы кольцом.", "p": "engine/assets/nature-brush-v2/mesa_ring.png", "w": 14.1},
+{"s": "mountains", "n": "Вулкан с обвалившейся кальдерой", "d": "Вулкан с провалившейся вершиной.", "p": "engine/assets/nature-brush-v2/volcano_caldera.png", "w": 15.0},
+{"s": "mountains", "n": "Острый вулканический конус", "d": "Острый правильный конус вулкана.", "p": "engine/assets/nature-brush-v2/volcano_cone.png", "w": 16.2},
+{"s": "mountains", "n": "Снежный купол с острыми отрогами", "d": "Круглая снежная вершина с отрогами.", "p": "engine/assets/nature-brush-v2/snow_dome.png", "w": 14.9},
+{"s": "mountains", "n": "Зелёные карстовые уступы", "d": "Крутые зелёные уступы известняка.", "p": "engine/assets/nature-brush-v2/green_karst.png", "w": 11.9},
+{"s": "mountains", "n": "Парные вулканические кратеры", "d": "Два кратера рядом.", "p": "engine/assets/nature-brush-v2/volcano_twins.png", "w": 15.3},
+{"s": "ground", "n": "Замшелая ветка с трутовиками", "d": "Упавшая ветка, мох и грибы-трутовики.", "p": "engine/assets/nature-brush-v2/moss_branch.png", "w": 1.0},
+{"s": "ground", "n": "Полое берёзовое бревно", "d": "Пустой внутри берёзовый ствол на земле.", "p": "engine/assets/nature-brush-v2/hollow_birch_log.png", "w": 1.1},
+{"s": "ground", "n": "Расколотый пень с папоротником", "d": "Расколотый пень, из него растёт папоротник.", "p": "engine/assets/nature-brush-v2/fern_stump.png", "w": 1.1},
+{"s": "ground", "n": "Серые моховые валуны", "d": "Серые валуны, поросшие мхом.", "p": "engine/assets/nature-brush-v2/moss_boulders.png", "w": 1.4},
+{"s": "flowers", "n": "Россыпь жёлтых примул", "d": "Мелкие жёлтые весенние цветы.", "p": "engine/assets/nature-brush-v2/primrose_flowers.png", "w": 0.6},
+{"s": "flowers", "n": "Куртина дикой лаванды", "d": "Лиловые душистые колоски куртиной.", "p": "engine/assets/nature-brush-v2/lavender_flowers.png", "w": 0.8},
+{"s": "flowers", "n": "Группа лисичек", "d": "Рыжие съедобные грибы.", "p": "engine/assets/nature-brush-v2/chanterelle_mushrooms.png", "w": 0.5},
+{"s": "ground", "n": "Шишки и опавшая хвоя", "d": "Подстилка соснового леса.", "p": "engine/assets/nature-brush-v2/pine_needles.png", "w": 0.5},
+{"s": "flowers", "n": "Куртина рогоза", "d": "Высокие стебли с бурыми початками. Для берегов.", "p": "engine/assets/nature-brush-v2/cattail_reeds.png", "w": 1.2},
+{"s": "flowers", "n": "Куртина камыша", "d": "Заросли у воды.", "p": "engine/assets/nature-brush-v2/bulrush_reeds.png", "w": 1.2},
+{"s": "flowers", "n": "Пучок сухой степной травы", "d": "Сухая жёлтая трава пучком.", "p": "engine/assets/nature-brush-v2/steppe_grass.png", "w": 0.9},
+{"s": "flowers", "n": "Куртина синего люпина", "d": "Высокие синие свечи цветов.", "p": "engine/assets/nature-brush-v2/lupine_flowers.png", "w": 0.7},
+{"s": "trees", "n": "Вяз", "d": "Высокое лиственное дерево смешанного леса.", "p": "engine/assets/nature-expansion-v1/elm.png", "w": 2.8},
+{"s": "trees", "n": "Клён", "d": "Зелёный клён. Для лесов и деревень.", "p": "engine/assets/nature-expansion-v1/maple.png", "w": 2.8},
+{"s": "trees", "n": "Осенний клён", "d": "Клён в осенней листве.", "p": "engine/assets/nature-expansion-v1/maple_autumn.png", "w": 2.8},
+{"s": "trees", "n": "Осина", "d": "Тонкий ствол, лёгкая листва.", "p": "engine/assets/nature-expansion-v1/aspen.png", "w": 2.8},
+{"s": "trees", "n": "Ива", "d": "Плакучая крона. Для берегов.", "p": "engine/assets/nature-expansion-v1/willow.png", "w": 2.8},
+{"s": "trees", "n": "Тополь", "d": "Высокий и узкий. Для дорог и полей.", "p": "engine/assets/nature-expansion-v1/poplar.png", "w": 2.8},
+{"s": "trees", "n": "Ольха", "d": "Дерево сырых мест и берегов.", "p": "engine/assets/nature-expansion-v1/alder.png", "w": 2.8},
+{"s": "trees", "n": "Рябина", "d": "Невысокая, с гроздьями ягод.", "p": "engine/assets/nature-expansion-v1/rowan.png", "w": 2.8},
+{"s": "trees", "n": "Каштан", "d": "Крепкое дерево с густой кроной.", "p": "engine/assets/nature-expansion-v1/chestnut.png", "w": 2.8},
+{"s": "trees", "n": "Яблоня", "d": "Плодовое дерево для садов.", "p": "engine/assets/nature-expansion-v1/apple.png", "w": 2.8},
+{"s": "trees", "n": "Цветущая вишня", "d": "Садовое дерево в цвету.", "p": "engine/assets/nature-expansion-v1/cherry.png", "w": 2.8},
+{"s": "trees", "n": "Ель", "d": "Обычная зелёная ель.", "p": "engine/assets/nature-expansion-v1/spruce.png", "w": 2.8},
+{"s": "trees", "n": "Пихта", "d": "Ровная тёмная пихта.", "p": "engine/assets/nature-expansion-v1/fir.png", "w": 2.8},
+{"s": "trees", "n": "Лиственница", "d": "Хвойное дерево северного леса.", "p": "engine/assets/nature-expansion-v1/larch.png", "w": 2.8},
+{"s": "trees", "n": "Кедр", "d": "Крупное хвойное дерево предгорий.", "p": "engine/assets/nature-expansion-v1/cedar.png", "w": 2.8},
+{"s": "trees", "n": "Древовидный можжевельник", "d": "Плотный можжевельник высотой с дерево.", "p": "engine/assets/nature-expansion-v1/juniper_tree.png", "w": 2.8},
+{"s": "trees", "n": "Сухое дерево", "d": "Засохшее дерево без листьев.", "p": "engine/assets/nature-expansion-v1/dead_tree.png", "w": 2.8},
+{"s": "trees", "n": "Заснеженная ель", "d": "Ель в снегу. Для зимних мест.", "p": "engine/assets/nature-expansion-v1/snow_spruce.png", "w": 2.8},
+{"s": "bushes", "n": "Орешник", "d": "Лесной куст с орехами.", "p": "engine/assets/nature-expansion-v1/hazel.png", "w": 1.1},
+{"s": "bushes", "n": "Шиповник", "d": "Колючий куст с красными плодами.", "p": "engine/assets/nature-expansion-v1/rosehip.png", "w": 1.1},
+{"s": "bushes", "n": "Ежевика", "d": "Колючие заросли с тёмными ягодами.", "p": "engine/assets/nature-expansion-v1/blackberry.png", "w": 1.1},
+{"s": "bushes", "n": "Малина", "d": "Куст с красными ягодами.", "p": "engine/assets/nature-expansion-v1/raspberry.png", "w": 1.1},
+{"s": "bushes", "n": "Черника", "d": "Низкий куст с синими ягодами.", "p": "engine/assets/nature-expansion-v1/blueberry.png", "w": 1.1},
+{"s": "bushes", "n": "Смородина", "d": "Садовый и лесной ягодный куст.", "p": "engine/assets/nature-expansion-v1/currant.png", "w": 1.1},
+{"s": "bushes", "n": "Бузина", "d": "Высокий куст с гроздьями.", "p": "engine/assets/nature-expansion-v1/elder.png", "w": 1.1},
+{"s": "bushes", "n": "Можжевельник", "d": "Низкий хвойный куст.", "p": "engine/assets/nature-expansion-v1/juniper_bush.png", "w": 1.1},
+{"s": "bushes", "n": "Папоротник", "d": "Папоротник для лесной тени.", "p": "engine/assets/nature-expansion-v1/fern.png", "w": 1.1},
+{"s": "bushes", "n": "Вереск", "d": "Низкий цветущий кустик пустошей.", "p": "engine/assets/nature-expansion-v1/heather.png", "w": 1.1},
+{"s": "bushes", "n": "Сухой кустарник", "d": "Сухие ветки. Для степи и пустыни.", "p": "engine/assets/nature-expansion-v1/dry_scrub.png", "w": 1.1},
+{"s": "bushes", "n": "Заснеженный куст", "d": "Куст под снегом.", "p": "engine/assets/nature-expansion-v1/snow_bush.png", "w": 1.1},
+{"s": "ground", "n": "Гранитный валун", "d": "Крупный серый камень.", "p": "engine/assets/nature-expansion-v1/granite.png", "w": 0.8},
+{"s": "ground", "n": "Мшистые валуны", "d": "Камни, поросшие мхом.", "p": "engine/assets/nature-expansion-v1/moss_boulders.png", "w": 0.8},
+{"s": "ground", "n": "Сланцевые камни", "d": "Плоские слоистые камни.", "p": "engine/assets/nature-expansion-v1/slate.png", "w": 0.8},
+{"s": "ground", "n": "Песчаник", "d": "Камень песочного цвета.", "p": "engine/assets/nature-expansion-v1/sandstone.png", "w": 0.8},
+{"s": "ground", "n": "Россыпь гальки", "d": "Мелкие гладкие камешки.", "p": "engine/assets/nature-expansion-v1/pebbles.png", "w": 0.8},
+{"s": "flowers", "n": "Кристаллическая жила", "d": "Кристаллы, торчащие из камня.", "p": "engine/assets/nature-expansion-v1/crystal.png", "w": 0.8},
+{"s": "ground", "n": "Поваленный ствол", "d": "Упавшее дерево.", "p": "engine/assets/nature-expansion-v1/fallen_log.png", "w": 0.8},
+{"s": "ground", "n": "Мшистое бревно", "d": "Старое бревно во мху.", "p": "engine/assets/nature-expansion-v1/moss_log.png", "w": 0.8},
+{"s": "ground", "n": "Полое бревно", "d": "Бревно, пустое внутри.", "p": "engine/assets/nature-expansion-v1/hollow_log.png", "w": 0.8},
+{"s": "ground", "n": "Берёзовый ствол", "d": "Упавший белый ствол берёзы.", "p": "engine/assets/nature-expansion-v1/birch_log.png", "w": 0.8},
+{"s": "ground", "n": "Пень", "d": "Остаток срубленного дерева.", "p": "engine/assets/nature-expansion-v1/stump.png", "w": 0.8},
+{"s": "ground", "n": "Старый пень", "d": "Старый подгнивший пень.", "p": "engine/assets/nature-expansion-v1/old_stump.png", "w": 0.8},
+{"s": "ground", "n": "Сухие ветки", "d": "Упавшие сухие ветки.", "p": "engine/assets/nature-expansion-v1/branches.png", "w": 0.8},
+{"s": "flowers", "n": "Ромашки", "d": "Белые луговые цветы.", "p": "engine/assets/nature-expansion-v1/daisies.png", "w": 0.8},
+{"s": "flowers", "n": "Маки", "d": "Красные полевые цветы.", "p": "engine/assets/nature-expansion-v1/poppies.png", "w": 0.8},
+{"s": "flowers", "n": "Васильки", "d": "Синие полевые цветы.", "p": "engine/assets/nature-expansion-v1/cornflowers.png", "w": 0.8},
+{"s": "flowers", "n": "Луговые цветы", "d": "Разноцветная луговая смесь.", "p": "engine/assets/nature-expansion-v1/wildflowers.png", "w": 0.8},
+{"s": "flowers", "n": "Лесные грибы", "d": "Обычные лесные грибы группой.", "p": "engine/assets/nature-expansion-v1/mushrooms.png", "w": 0.8},
+{"s": "flowers", "n": "Мухоморы", "d": "Красные ядовитые грибы.", "p": "engine/assets/nature-expansion-v1/fly_agaric.png", "w": 0.8},
+{"s": "flowers", "n": "Камыш", "d": "Заросли у воды.", "p": "engine/assets/nature-expansion-v1/reeds.png", "w": 0.8},
+{"s": "mountains", "n": "Гранитный массив", "d": "Серые гранитные горы целиком.", "p": "engine/assets/nature-expansion-v1/granite_range.png", "w": 12},
+{"s": "mountains", "n": "Снежный хребет", "d": "Горы под снегом.", "p": "engine/assets/nature-expansion-v1/snow_range.png", "w": 12},
+{"s": "mountains", "n": "Базальтовый массив", "d": "Тёмные горы из базальта.", "p": "engine/assets/nature-expansion-v1/basalt_range.png", "w": 12},
+{"s": "mountains", "n": "Песчаниковые горы", "d": "Горы песочного цвета.", "p": "engine/assets/nature-expansion-v1/sandstone_range.png", "w": 12},
+{"s": "mountains", "n": "Зелёные горы", "d": "Горы, поросшие травой.", "p": "engine/assets/nature-expansion-v1/green_range.png", "w": 12},
+{"s": "mountains", "n": "Ледниковый массив", "d": "Горы во льду.", "p": "engine/assets/nature-expansion-v1/glacier_range.png", "w": 12},
+{"s": "mountains", "n": "Столовые горы", "d": "Горы с плоскими вершинами.", "p": "engine/assets/nature-expansion-v1/mesa_range.png", "w": 12},
+{"s": "mountains", "n": "Вулканический массив", "d": "Тёмные вулканические горы.", "p": "engine/assets/nature-expansion-v1/volcanic_range.png", "w": 12},
+{"s": "mountains", "n": "Известняковые горы", "d": "Светлые известняковые горы.", "p": "engine/assets/nature-expansion-v1/limestone_range.png", "w": 12},
+{"s": "mountains", "n": "Лесистый хребет", "d": "Горы, заросшие лесом.", "p": "engine/assets/nature-expansion-v1/forest_range.png", "w": 12},
+{"s": "houses", "n": "Дом с соломенной крышей", "d": "Простой деревенский дом.", "p": "engine/assets/fantasy-village-v1/thatch_cottage.png", "w": 6},
+{"s": "houses", "n": "Фахверковый дом", "d": "Дом из балок со светлыми стенами.", "p": "engine/assets/fantasy-village-v1/timber_home.png", "w": 6},
+{"s": "houses", "n": "Каменный дом", "d": "Крепкий дом из камня. Образец для стен.", "p": "engine/assets/fantasy-village-v1/stone_home.png", "w": 6},
+{"s": "houses", "n": "Дом гнома", "d": "Маленький дом гномьей работы.", "p": "engine/assets/fantasy-village-v1/gnome_home.png", "w": 6},
+{"s": "houses", "n": "Эльфийский дом", "d": "Лёгкий дом эльфов.", "p": "engine/assets/fantasy-village-v1/elf_home.png", "w": 6},
+{"s": "houses", "n": "Дом дворфа", "d": "Приземистый дом дворфов.", "p": "engine/assets/fantasy-village-v1/dwarven_home.png", "w": 6},
+{"s": "houses", "n": "Дом рыбака", "d": "Жильё у воды.", "p": "engine/assets/fantasy-village-v1/fisher_home.png", "w": 6},
+{"s": "houses", "n": "Дом садовника", "d": "Дом при саде.", "p": "engine/assets/fantasy-village-v1/orchard_home.png", "w": 6},
+{"s": "houses", "n": "Дом ткача", "d": "Дом мастера тканей.", "p": "engine/assets/fantasy-village-v1/weaver_home.png", "w": 6},
+{"s": "houses", "n": "Дом учёного", "d": "Жильё человека книг.", "p": "engine/assets/fantasy-village-v1/scholar_home.png", "w": 6},
+{"s": "houses", "n": "Дом купца", "d": "Богатый городской дом.", "p": "engine/assets/fantasy-village-v1/merchant_home.png", "w": 6},
+{"s": "houses", "n": "Гостевой домик", "d": "Небольшой дом для приезжих.", "p": "engine/assets/fantasy-village-v1/guest_cottage.png", "w": 6},
+{"s": "houses", "n": "Лавка всякой всячины", "d": "Магазин, где продают всё понемногу.", "p": "engine/assets/fantasy-village-v1/general_store.png", "w": 6},
+{"s": "houses", "n": "Лавка зелий", "d": "Здесь продают зелья.", "p": "engine/assets/fantasy-village-v1/potion_shop.png", "w": 6},
+{"s": "houses", "n": "Книжная лавка", "d": "Здесь продают книги.", "p": "engine/assets/fantasy-village-v1/bookshop.png", "w": 6},
+{"s": "houses", "n": "Чайная лавка", "d": "Чай и отдых.", "p": "engine/assets/fantasy-village-v1/tea_house.png", "w": 6},
+{"s": "houses", "n": "Лавка травника", "d": "Здесь покупают и продают травы.", "p": "engine/assets/fantasy-village-v1/herbalist_shop.png", "w": 6},
+{"s": "houses", "n": "Лавка портного", "d": "Одежда и ткани.", "p": "engine/assets/fantasy-village-v1/tailor_shop.png", "w": 6},
+{"s": "houses", "n": "Ювелирная лавка", "d": "Кольца, амулеты и камни.", "p": "engine/assets/fantasy-village-v1/jeweler_shop.png", "w": 6},
+{"s": "houses", "n": "Овощная лавка", "d": "Овощи и другая еда.", "p": "engine/assets/fantasy-village-v1/produce_shop.png", "w": 6},
+{"s": "houses", "n": "Небольшой трактир", "d": "Еда и ночлег.", "p": "engine/assets/fantasy-village-v1/small_inn.png", "w": 8},
+{"s": "houses", "n": "Дом гильдии", "d": "Большой дом для собраний гильдии.", "p": "engine/assets/fantasy-village-v1/guild_hall.png", "w": 8},
+{"s": "houses", "n": "Городская библиотека", "d": "Большое здание с книгами.", "p": "engine/assets/fantasy-village-v1/town_library.png", "w": 8},
+{"s": "houses", "n": "Банный дом", "d": "Городская баня.", "p": "engine/assets/fantasy-village-v1/bath_house.png", "w": 8},
+{"s": "yard", "n": "Фонарный столб", "d": "Свет на улице ночью.", "p": "engine/assets/fantasy-village-v1/lantern_post.png", "w": 1.5},
+{"s": "yard", "n": "Цветочная кадка", "d": "Кадка с цветами для улицы.", "p": "engine/assets/fantasy-village-v1/flower_planter.png", "w": 1.5},
+{"s": "yard", "n": "Резная скамья", "d": "Скамья: на ней сидят жители.", "p": "engine/assets/fantasy-village-v1/carved_bench.png", "w": 1.5},
+{"s": "yard", "n": "Доска объявлений", "d": "Доска для новостей и поручений.", "p": "engine/assets/fantasy-village-v1/notice_board.png", "w": 1.5},
+{"s": "yard", "n": "Торговая тележка", "d": "Тележка торговца.", "p": "engine/assets/fantasy-village-v1/market_cart.png", "w": 1.5},
+{"s": "yard", "n": "Бочка для дождевой воды", "d": "Собирает воду с крыши.", "p": "engine/assets/fantasy-village-v1/rain_barrel.png", "w": 1.5},
+{"s": "yard", "n": "Садовая калитка", "d": "Вход в сад или двор.", "p": "engine/assets/fantasy-village-v1/garden_gate.png", "w": 1.5},
+{"s": "yard", "n": "Колодец с крышей", "d": "Колодец под навесом.", "p": "engine/assets/fantasy-village-v1/well_pavilion.png", "w": 1.5},
+{"s": "yard", "n": "Кронштейн вывески", "d": "Железный крюк, на который вешают вывеску.", "p": "engine/assets/fantasy-village-v1/sign_bracket.png", "w": 1.5},
+{"s": "yard", "n": "Вывеска общей лавки", "d": "Знак общей лавки.", "p": "engine/assets/fantasy-village-v1/sign_general.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска алхимика", "d": "Знак лавки зелий.", "p": "engine/assets/fantasy-village-v1/sign_potion.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска книжной лавки", "d": "Знак книжной лавки.", "p": "engine/assets/fantasy-village-v1/sign_books.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска трактира", "d": "Знак трактира.", "p": "engine/assets/fantasy-village-v1/sign_inn.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска чайной", "d": "Знак чайной.", "p": "engine/assets/fantasy-village-v1/sign_tea.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска портного", "d": "Знак портного.", "p": "engine/assets/fantasy-village-v1/sign_tailor.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска ювелира", "d": "Знак ювелира.", "p": "engine/assets/fantasy-village-v1/sign_jeweler.png", "w": 0.7},
+{"s": "yard", "n": "Вывеска травника", "d": "Знак травника.", "p": "engine/assets/fantasy-village-v1/sign_herbs.png", "w": 0.7},
+{"s": "houses", "n": "Дом Тел’фарена из песчаника", "d": "Городской дом юга из песчаника.", "p": "engine/assets/telfaren-buildings-v1/telfaren_sandstone_house.png", "w": 6},
+{"s": "houses", "n": "Караван-сарай Оазиса Жизни", "d": "Постоялый двор для караванов у оазиса.", "p": "engine/assets/telfaren-buildings-v1/telfaren_oasis_caravanserai.png", "w": 8},
+{"s": "houses", "n": "Кузница-бастион Арталона", "d": "Укреплённая кузница Арталона.", "p": "engine/assets/telfaren-buildings-v1/artalon_forge_citadel.png", "w": 7.5},
+{"s": "houses", "n": "Глинобитная хижина Тел’фарена", "d": "Бедное жильё из глины.", "p": "engine/assets/telfaren-buildings-v1/telfaren_mud_hut.png", "w": 5.0},
+{"s": "houses", "n": "Шатёр кочевников Ликериана", "d": "Переносной дом кочевников.", "p": "engine/assets/telfaren-buildings-v1/telfaren_nomad_tent.png", "w": 5.5},
+{"s": "flowers", "n": "Кактус сагуаро с цветами", "d": "Высокий кактус с рыжими цветами на макушке.", "p": "engine/assets/telfaren-desert-v1/cactus_saguaro.png", "w": 2.0},
+{"s": "flowers", "n": "Колонновидный кактус", "d": "Три ребристых ствола столбами.", "p": "engine/assets/telfaren-desert-v1/cactus_columnar.png", "w": 1.8},
+{"s": "flowers", "n": "Кактус опунция", "d": "Плоские лепёшки с красными плодами.", "p": "engine/assets/telfaren-desert-v1/cactus_pricklypear.png", "w": 1.9},
+{"s": "flowers", "n": "Шаровидные кактусы", "d": "Три круглых колючих шара.", "p": "engine/assets/telfaren-desert-v1/cactus_barrel.png", "w": 1.5},
+{"s": "flowers", "n": "Пустынная агава", "d": "Сизая розетка жёстких острых листьев.", "p": "engine/assets/telfaren-desert-v1/desert_agave.png", "w": 1.6},
+{"s": "bushes", "n": "Сухой пустынный куст", "d": "Голый колючий куст без листьев.", "p": "engine/assets/telfaren-desert-v1/desert_scrub.png", "w": 1.8},
+{"s": "ground", "n": "Бархан-полумесяц", "d": "Дюна, выгнутая ветром полумесяцем.", "p": "engine/assets/telfaren-desert-v1/dune_crescent.png", "w": 9.0},
+{"s": "ground", "n": "Волнистый гребень дюны", "d": "Длинный извилистый песчаный гребень.", "p": "engine/assets/telfaren-desert-v1/dune_ridge_s.png", "w": 9.5},
+{"s": "ground", "n": "Крутой песчаный нанос", "d": "Высокая песчаная горка с острым верхом.", "p": "engine/assets/telfaren-desert-v1/dune_mound.png", "w": 6.5},
+{"s": "ground", "n": "Двойная песчаная волна", "d": "Две дюны одна за другой.", "p": "engine/assets/telfaren-desert-v1/dune_twin_wave.png", "w": 8.5},
+{"s": "ground", "n": "Ветровая песчаная рябь", "d": "Мелкие волны на песке от ветра.", "p": "engine/assets/telfaren-desert-v1/sand_ripples.png", "w": 4.5},
+{"s": "ground", "n": "Потрескавшаяся сухая глина", "d": "Дно высохшей лужи.", "p": "engine/assets/telfaren-desert-v1/sand_cracked_clay.png", "w": 4.2},
+{"s": "ground", "n": "Песчаниковая россыпь", "d": "Обломки песчаника на песке.", "p": "engine/assets/telfaren-desert-v1/sand_pebbles.png", "w": 3.8},
+{"s": "ground", "n": "Выбеленные кости в песке", "d": "Череп и рёбра рогатого зверя.", "p": "engine/assets/telfaren-desert-v1/sand_beast_bones.png", "w": 3.2},
+{"s": "ground", "n": "Засыпанные обломки кувшинов", "d": "Разбитые кувшины и доски, занесённые песком.", "p": "engine/assets/telfaren-desert-v1/sand_broken_pots.png", "w": 2.8},
+{"s": "ground", "n": "Пучок сухой пустынной травы", "d": "Жёсткая сухая трава на песке.", "p": "engine/assets/telfaren-desert-v1/sand_dry_grass.png", "w": 2.6},
+{"s": "market", "n": "Хлебная печь", "d": "Печь, в которой пекут хлеб и пироги.", "p": "engine/assets/market-v1/oven.png", "w": 3.1},
+{"s": "market", "n": "Дровяной навес", "d": "Навес для дров у пекарни.", "p": "engine/assets/market-v1/wood_shed.png", "w": 3.2},
+{"s": "market", "n": "Навес с мукой", "d": "Навес, где хранят муку.", "p": "engine/assets/market-v1/flour_store.png", "w": 2.9},
+{"s": "market", "n": "Кувшин с водой", "d": "Кувшин воды для теста.", "p": "engine/assets/market-v1/water_jar.png", "w": 1.9},
+{"s": "market", "n": "Прилавок с навесом", "d": "Прилавок пекаря.", "p": "engine/assets/market-v1/bread_stall.png", "w": 4.5},
+{"s": "market", "n": "Навес торговца", "d": "Торговое место под навесом.", "p": "engine/assets/market-v1/canopy_stall.png", "w": 5.9},
+{"s": "market", "n": "Фруктовая лавка", "d": "Место торговли фруктами.", "p": "engine/assets/market-v1/fruit_shed.png", "w": 5.3},
+{"s": "market", "n": "Яблоня", "d": "Яблоня для сада при рынке.", "p": "engine/assets/market-v1/apple_tree.png", "w": 6.8},
+{"s": "market", "n": "Пугало", "d": "Стоит в поле и пугает птиц.", "p": "engine/assets/market-v1/scarecrow.png", "w": 2.0},
+{"s": "market", "n": "Садовая лестница", "d": "Лестница для сбора яблок.", "p": "engine/assets/market-v1/ladder.png", "w": 1.8},
+{"s": "market", "n": "Амбар", "d": "Общий амбар деревни: снопы, зерно и мука под крышей.", "p": "engine/assets/market-v1/granary.png", "w": 9.3},
+{"s": "market", "n": "Стол для теста", "d": "Стол, на котором месят тесто.", "p": "engine/assets/market-v1/dough_table.png", "w": 1.7},
+{"s": "market", "n": "Корзина хлеба", "d": "Корзина с готовым хлебом.", "p": "engine/assets/market-v1/basket_loaves.png", "w": 0.6},
+{"s": "market", "n": "Корзина батонов", "d": "Корзина с длинным хлебом.", "p": "engine/assets/market-v1/basket_long.png", "w": 0.7},
+{"s": "market", "n": "Лоток хлеба", "d": "Хлеб на лотке, для прилавка.", "p": "engine/assets/market-v1/tray_loaves.png", "w": 0.8},
+{"s": "market", "n": "Лоток булок", "d": "Булки на лотке, для прилавка.", "p": "engine/assets/market-v1/tray_buns.png", "w": 0.8},
+{"s": "market", "n": "Корзина яблок", "d": "Собранные яблоки в корзине.", "p": "engine/assets/market-v1/basket_apples.png", "w": 0.7},
+{"s": "market", "n": "Ящик яблок", "d": "Яблоки в ящике, для лавки.", "p": "engine/assets/market-v1/crate_apples.png", "w": 0.7},
+{"s": "market", "n": "Корзина", "d": "Пустая корзина для сбора.", "p": "engine/assets/market-v1/basket_empty.png", "w": 0.5},
+{"s": "market", "n": "Хлебная лопата", "d": "Ею сажают хлеб в печь.", "p": "engine/assets/market-v1/peel.png", "w": 1.4},
+{"s": "market", "n": "Миска теста", "d": "Тесто перед выпечкой.", "p": "engine/assets/market-v1/dough_bowl.png", "w": 0.4},
+{"s": "market", "n": "Яблоко", "d": "Одно яблоко: еда и начинка.", "p": "engine/assets/market-v1/apple.png", "w": 0.2},
+{"s": "market", "n": "Лепёшка", "d": "Простая плоская еда из муки и воды.", "p": "engine/assets/market-v1/flatbread.png", "w": 0.4},
+{"s": "market", "n": "Стопка лепёшек", "d": "Лепёшки стопкой, для прилавка.", "p": "engine/assets/market-v1/stack_flatbread.png", "w": 0.5},
+{"s": "market", "n": "Хлеб", "d": "Буханка хлеба.", "p": "engine/assets/market-v1/loaf.png", "w": 0.4},
+{"s": "market", "n": "Ягодный пирог", "d": "Пирог с ягодами.", "p": "engine/assets/market-v1/pie_berry.png", "w": 0.5},
+{"s": "market", "n": "Яблочный пирог", "d": "Пирог с яблоками.", "p": "engine/assets/market-v1/pie_apple.png", "w": 0.5},
+{"s": "market", "n": "Грибной пирог", "d": "Пирог с грибами.", "p": "engine/assets/market-v1/pie_mushroom.png", "w": 0.5},
+{"s": "market", "n": "Ватрушка", "d": "Сладкая круглая выпечка с творогом.", "p": "engine/assets/market-v1/vatrushka.png", "w": 0.4},
+{"s": "market", "n": "Корзина ягод", "d": "Собранные ягоды в корзине.", "p": "engine/assets/market-v1/basket_berries.png", "w": 0.5},
+{"s": "market", "n": "Корзина грибов", "d": "Собранные грибы в корзине.", "p": "engine/assets/market-v1/basket_mushrooms.png", "w": 0.5},
+{"s": "field", "n": "Всходы", "d": "Пшеница, ступень 1: первые ростки.", "p": "engine/assets/field-v1/wheat_1.png", "w": 0.3},
+{"s": "field", "n": "Зелень", "d": "Пшеница, ступень 2: зелёная трава.", "p": "engine/assets/field-v1/wheat_2.png", "w": 0.5},
+{"s": "field", "n": "Пшеница в рост", "d": "Пшеница, ступень 3: выросла, ещё зелёная.", "p": "engine/assets/field-v1/wheat_3.png", "w": 0.8},
+{"s": "field", "n": "Колос наливается", "d": "Пшеница, ступень 4: колос набирает зерно.", "p": "engine/assets/field-v1/wheat_4.png", "w": 1.0},
+{"s": "field", "n": "Спелая пшеница", "d": "Пшеница, ступень 5: пора жать.", "p": "engine/assets/field-v1/wheat_5.png", "w": 1.1},
+{"s": "field", "n": "Стерня", "d": "Пшеница, ступень 6: что остаётся после жатвы.", "p": "engine/assets/field-v1/wheat_6.png", "w": 0.4},
+{"s": "field", "n": "Сноп пшеницы", "d": "Сжатая пшеница, связанная в сноп.", "p": "engine/assets/field-v1/sheaf.png", "w": 0.7},
+{"s": "field", "n": "Рукоять цепа", "d": "Длинная часть цепа, которым молотят.", "p": "engine/assets/field-v1/flail_handle.png", "w": 0.2},
+{"s": "field", "n": "Било цепа", "d": "Короткая часть цепа, бьёт по снопу.", "p": "engine/assets/field-v1/flail_beater.png", "w": 0.2},
+{"s": "field", "n": "Ручной жернов", "d": "Каменные жернова: мелют зерно в муку.", "p": "engine/assets/field-v1/quern.png", "w": 0.9},
+{"s": "field", "n": "Рукоять жернова", "d": "Ручка, за которую крутят жернов.", "p": "engine/assets/field-v1/quern_handle.png", "w": 0.1},
+{"s": "field", "n": "Мешок зерна", "d": "Обмолоченное зерно в мешке.", "p": "engine/assets/field-v1/sack_grain.png", "w": 0.5},
+{"s": "field", "n": "Мешок муки", "d": "Готовая мука в мешке.", "p": "engine/assets/field-v1/sack_flour.png", "w": 0.5},
+{"s": "field", "n": "Копна соломы", "d": "Остаётся после молотьбы.", "p": "engine/assets/field-v1/straw.png", "w": 1.5},
+{"s": "field", "n": "Мотыга", "d": "Рыхлить землю под посев.", "p": "engine/assets/field-v1/hoe.png", "w": 0.5},
+{"s": "field", "n": "Коса", "d": "Косить спелую пшеницу.", "p": "engine/assets/field-v1/scythe.png", "w": 0.9},
+{"s": "field", "n": "Цеп", "d": "Выбивать зерно из снопов.", "p": "engine/assets/field-v1/flail.png", "w": 0.9},
+{"s": "field", "n": "Вспаханная грядка", "d": "Земля, готовая к посеву.", "p": "engine/assets/field-v1/bed_plowed.png", "w": 2.2},
+{"s": "yard", "n": "Жила · Уголь", "d": "Чёрная жила угля в породе.", "p": "engine/assets/matter-fire-v1/vein_coal.png", "w": 1.1, "m": "coal"},
+{"s": "yard", "n": "Выработанная жила", "d": "Что остаётся, когда всю руду выбрали.", "p": "engine/assets/matter-fire-v1/vein_empty.png", "w": 0.9},
+{"s": "yard", "n": "Кусок руды · Уголь", "d": "Кусок каменного угля.", "p": "engine/assets/matter-fire-v1/ore_coal.png", "w": 0.1, "m": "coal"},
+{"s": "yard", "n": "Ящик", "d": "Деревянный ящик, его можно разбить.", "p": "engine/assets/matter-fire-v1/crate.png", "w": 0.7},
+{"s": "yard", "n": "Ящик · сломано", "d": "Обломки ящика.", "p": "engine/assets/matter-fire-v1/crate_broken.png", "w": 0.8},
+{"s": "yard", "n": "Бочка", "d": "Бочка, её можно разбить.", "p": "engine/assets/matter-fire-v1/barrel.png", "w": 0.7},
+{"s": "yard", "n": "Бочка · сломано", "d": "Обломки бочки.", "p": "engine/assets/matter-fire-v1/barrel_broken.png", "w": 0.9},
+{"s": "yard", "n": "Сломанная скамья", "d": "Скамья после удара.", "p": "engine/assets/matter-fire-v1/bench_broken.png", "w": 2.5},
+{"s": "yard", "n": "Сломанная доска объявлений", "d": "Доска объявлений после удара.", "p": "engine/assets/matter-fire-v1/notice_board_broken.png", "w": 2.5},
+{"s": "yard", "n": "Сломанная повозка", "d": "Тележка после удара.", "p": "engine/assets/matter-fire-v1/market_cart_broken.png", "w": 2.5},
+{"s": "yard", "n": "Глиняный горшок", "d": "Хрупкий глиняный горшок.", "p": "engine/assets/matter-fire-v1/pot.png", "w": 0.4},
+{"s": "yard", "n": "Глиняный горшок · сломано", "d": "Черепки горшка.", "p": "engine/assets/matter-fire-v1/pot_broken.png", "w": 0.5},
+{"s": "yard", "n": "Мешок с зерном", "d": "Мешок с зерном, его можно порвать.", "p": "engine/assets/matter-fire-v1/sack.png", "w": 0.5},
+{"s": "yard", "n": "Мешок с зерном · сломано", "d": "Порванный мешок, зерно рассыпано.", "p": "engine/assets/matter-fire-v1/sack_broken.png", "w": 0.6},
+{"s": "yard", "n": "Плетёная корзина", "d": "Плетёная корзина.", "p": "engine/assets/matter-fire-v1/basket.png", "w": 0.4},
+{"s": "yard", "n": "Плетёная корзина · сломано", "d": "Сломанная корзина.", "p": "engine/assets/matter-fire-v1/basket_broken.png", "w": 0.5},
+{"s": "yard", "n": "Звено плетня", "d": "Кусок плетёной ограды.", "p": "engine/assets/matter-fire-v1/fence.png", "w": 1.0},
+{"s": "yard", "n": "Звено плетня · сломано", "d": "Поваленная ограда.", "p": "engine/assets/matter-fire-v1/fence_broken.png", "w": 1.1},
+{"s": "yard", "n": "Штабель досок", "d": "Сложенные доски.", "p": "engine/assets/matter-fire-v1/plank_pile.png", "w": 0.4},
+{"s": "yard", "n": "Штабель досок · сломано", "d": "Рассыпанные доски.", "p": "engine/assets/matter-fire-v1/plank_pile_broken.png", "w": 0.4},
+{"s": "yard", "n": "Сложенный костёр", "d": "Костёр, который ещё не зажгли.", "p": "engine/assets/matter-fire-v1/campfire_unlit.png", "w": 0.5},
+{"s": "yard", "n": "Угли и зола", "d": "Погасший костёр.", "p": "engine/assets/matter-fire-v1/campfire_coals.png", "w": 0.5},
+{"s": "yard", "n": "Факел на столбе", "d": "Факел, который стоит на земле.", "p": "engine/assets/matter-fire-v1/torch_post.png", "w": 0.5},
+{"s": "yard", "n": "Настенный факел", "d": "Факел, который висит на стене.", "p": "engine/assets/matter-fire-v1/torch_wall.png", "w": 0.4},
+{"s": "yard", "n": "Жаровня", "d": "Чаша с углями: свет и тепло.", "p": "engine/assets/matter-fire-v1/brazier.png", "w": 0.8},
+{"s": "yard", "n": "Ягоды", "d": "Значок для сумки: собранные ягоды.", "p": "engine/assets/matter-fire-v1/icon_berries.png", "w": 0.2},
+{"s": "yard", "n": "Цветы", "d": "Значок для сумки: собранные цветы.", "p": "engine/assets/matter-fire-v1/icon_flowers.png", "w": 0.2},
+{"s": "yard", "n": "Грибы", "d": "Значок для сумки: собранные грибы.", "p": "engine/assets/matter-fire-v1/icon_mushrooms.png", "w": 0.2},
+{"s": "yard", "n": "Дрова", "d": "Значок для сумки: дрова.", "p": "engine/assets/matter-fire-v1/icon_wood.png", "w": 0.2},
+{"s": "weapon", "n": "Сабля Тел'фарена", "d": "Лёгкий изогнутый клинок южных всадников. Урон 12, цена 95.", "p": "engine/docs/materials/art/south_w_telfaren_sabre.png", "lore": 1},
+{"s": "weapon", "n": "Меч «Рок Гор»", "d": "Широкий двуручный меч мастеров Арталона. Урон 24, цена 240.", "p": "engine/docs/materials/art/south_w_rok_gor.png", "lore": 1},
+{"s": "weapon", "n": "Копьё Южных Ветров", "d": "Длинное копьё с бронзовым листом и красной лентой. Урон 15, цена 110.", "p": "engine/docs/materials/art/south_w_southern_spear.png", "lore": 1},
+{"s": "weapon", "n": "Клевец Драккенхольма", "d": "Гномья работа: с одной стороны молот, с другой клюв. Урон 17, цена 120.", "p": "engine/docs/materials/art/south_w_drakken_pick.png", "lore": 1},
+{"s": "weapon", "n": "Ятаган Ликериана", "d": "Тяжёлый кривой клинок следопытов. Урон 13, цена 105.", "p": "engine/docs/materials/art/south_w_yatagan.png", "lore": 1},
+{"s": "magic", "n": "Посох Четырёх Ветров", "d": "Резной посох с синим кристаллом. Бьёт тем сильнее, чем умнее хозяин. Урон 13, цена 190.", "p": "engine/docs/materials/art/south_w_four_winds_staff.png", "lore": 1},
+{"s": "weapon", "n": "Джамбия кочевника", "d": "Кривой кинжал. Короткий, зато быстрый. Урон 8, цена 65.", "p": "engine/docs/materials/art/south_w_jambiya.png", "lore": 1},
+{"s": "weapon", "n": "Абордажная сабля Харроуделла", "d": "Короткая морская сабля с закрытой гардой. Урон 12, цена 90.", "p": "engine/docs/materials/art/south_w_harrow_cutlass.png", "lore": 1},
+{"s": "armor", "n": "Броня стража Гильденфорта", "d": "Стальная кираса с красным шарфом. Защита 15, цена 220.", "p": "engine/docs/materials/art/south_b_guildenfort_guard.png", "lore": 1},
+{"s": "armor", "n": "Ламелляр Южных Ветров", "d": "Бронзовые чешуйки на плотной ткани. Защита 12, цена 170.", "p": "engine/docs/materials/art/south_b_southern_lamellar.png", "lore": 1},
+{"s": "armor", "n": "Кираса кузниц Драккенхольма", "d": "Тёмное железо с медными накладками. Защита 16, цена 230.", "p": "engine/docs/materials/art/south_b_drakken_cuirass.png", "lore": 1},
+{"s": "armor", "n": "Кольчуга воина Тел'фарена", "d": "Кольчуга под песочной накидкой. Защита 12, цена 165.", "p": "engine/docs/materials/art/south_b_telfaren_mail.png", "lore": 1},
+{"s": "armor", "n": "Латы Железного Сердца", "d": "Парадные латы с золотой отделкой. Защита 18, цена 320.", "p": "engine/docs/materials/art/south_b_iron_heart.png", "lore": 1},
+{"s": "armor", "n": "Бригантина наёмника Ликериана", "d": "Толстая кожа на заклёпках. Защита 9, цена 110.", "p": "engine/docs/materials/art/south_b_likerian_brigandine.png", "lore": 1},
+{"s": "armor", "n": "Морская кираса Харроуделла", "d": "Стальной нагрудник поверх синего плаща. Защита 14, цена 200.", "p": "engine/docs/materials/art/south_b_harrow_cuirass.png", "lore": 1},
+{"s": "armor", "n": "Чешуя Храма Драконьего Клыка", "d": "Красно-золотая чешуя храмовых воинов. Защита 16, цена 300.", "p": "engine/docs/materials/art/south_b_dragon_fang.png", "lore": 1},
+{"s": "clothes", "n": "Одеяние кочевника Тел'фарена", "d": "Лёгкая ткань от солнца и бирюзовый шарф. Защита 2, цена 35.", "p": "engine/docs/materials/art/south_b_nomad_robe.png", "lore": 1},
+{"s": "clothes", "n": "Туника караванщика Оазиса", "d": "Рубаха, жилет и ремни для поклажи. Защита 3, цена 40.", "p": "engine/docs/materials/art/south_b_caravan_tunic.png", "lore": 1},
+{"s": "clothes", "n": "Кафтан купца Харроуделла", "d": "Расшитый кафтан богатого человека. Защита 2, цена 90.", "p": "engine/docs/materials/art/south_b_merchant_kaftan.png", "lore": 1},
+{"s": "clothes", "n": "Плащ следопыта Ликериана", "d": "Плотный плащ цвета песка. Защита 3, цена 45.", "p": "engine/docs/materials/art/south_b_tracker_cloak.png", "lore": 1},
+{"s": "clothes", "n": "Мантия мага Четырёх Ветров", "d": "Мантия с золотым узором ветра. Защита 2, цена 120.", "p": "engine/docs/materials/art/south_b_four_winds_robe.png", "lore": 1},
+{"s": "clothes", "n": "Туника ремесленника Гильденфорта", "d": "Кожаный фартук, которому не страшны искры. Защита 4, цена 45.", "p": "engine/docs/materials/art/south_b_guilden_apron.png", "lore": 1},
+{"s": "clothes", "n": "Куртка моряка Арин'Тала", "d": "Синяя куртка и полосатая рубаха. Защита 2, цена 40.", "p": "engine/docs/materials/art/south_b_arintal_jacket.png", "lore": 1},
+{"s": "clothes", "n": "Камзол знати Арталона", "d": "Красный камзол с золотыми застёжками. Защита 3, цена 110.", "p": "engine/docs/materials/art/south_b_artalon_doublet.png", "lore": 1},
+{"s": "helmet", "n": "Тюрбан Тел'фарена", "d": "Спасает от солнца. Спереди брошь. Защита 1, цена 30.", "p": "engine/docs/materials/art/south_h_turban.png", "lore": 1},
+{"s": "helmet", "n": "Куфия кочевника Ликериана", "d": "Клетчатый платок с чёрным жгутом. Защита 1, цена 18.", "p": "engine/docs/materials/art/south_h_keffiyeh.png", "lore": 1},
+{"s": "helmet", "n": "Шишак стража Гильденфорта", "d": "Стальной шлем с наносником и шипом. Защита 5, цена 95.", "p": "engine/docs/materials/art/south_h_guilden_shishak.png", "lore": 1},
+{"s": "helmet", "n": "Бронзовый шлем Южных Ветров", "d": "Бронзовый шлем с тканью от солнца. Защита 4, цена 85.", "p": "engine/docs/materials/art/south_h_wind_helm.png", "lore": 1},
+{"s": "helmet", "n": "Гномий шлем Драккенхольма", "d": "Тяжёлый шлем с медным гребнем. Защита 6, цена 110.", "p": "engine/docs/materials/art/south_h_drakken_helm.png", "lore": 1},
+{"s": "helmet", "n": "Капюшон Оазиса Жизни", "d": "Мягкий капюшон с расшитым краем. Защита 1, цена 28.", "p": "engine/docs/materials/art/south_h_oasis_hood.png", "lore": 1},
+{"s": "helmet", "n": "Шляпа капитана Харроуделла", "d": "Её видели во всех портах. Защита 1, цена 60.", "p": "engine/docs/materials/art/south_h_captain_hat.png", "lore": 1},
+{"s": "helmet", "n": "Венец мага Четырёх Ветров", "d": "Крылатый венец с синим камнем. Защита 3, цена 180.", "p": "engine/docs/materials/art/south_h_four_winds_crown.png", "lore": 1}
+]}
+</script>
 <script>
 const C=JSON.parse(document.getElementById('data').textContent),DONE={},PICS=[];
 let section='';
@@ -1797,8 +2126,8 @@ function open_(id){
   $('#side').innerHTML=h;$('#side').scrollTop=0;$('#dlg').classList.add('on');
 }
 
-let tab='tasks',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',section:''};
-const TABS={tasks:'Кодексу',gem:'Gemini',code:'Программисту',basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Картинки'};
+let tab='cat',f={q:'',group:'',biome:'',rar:'',src:'',sort:'',dir:1},sq={kind:'',state:'todo',section:''};
+const TABS={cat:'Каталог',tasks:'Кодексу',gem:'Gemini',code:'Программисту',basic:'Рецепты вещей',mat:'Материалы',make:'Предметы и зелья',map:'Где добывать',spr:'Картинки'};
 
 function select(key,label,opts,cur){return `<select data-f="${key}" aria-label="${label}"><option value="">${label}: все</option>${opts.map(([v,t])=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${esc(t)}</option>`).join('')}</select>`}
 const groupOpts=Object.entries(GROUP),biomes=[...new Set(C.materials.map(m=>m.biome))];
@@ -1836,7 +2165,94 @@ function needs(b){const set=new Set();
 const KIND=b=>b.id.startsWith('w_')?'Оружие':b.id.startsWith('s_')?'Щиты':b.id.startsWith('g_')?'Перчатки':'Броня';
 const stockBy={};C.stock.forEach(e=>stockBy[e.id]=e);
 const equipTable=()=>`<p><b>Есть модель: ${EQUIP.filter(e=>e.done).length} из ${EQUIP.length}. Сделать: ${EQUIP.filter(e=>!e.done).map(e=>esc(e.name.toLowerCase())).join(', ')}.</b></p><div class="scroll"><table><thead><tr><th></th><th>Вещь</th><th>Модель</th><th>Примечание</th></tr></thead><tbody>${EQUIP.map((e,i)=>(i===0||EQUIP[i-1].kind!==e.kind?`<tr><td colspan="4" class="mute">${esc(e.kind)}</td></tr>`:'')+`<tr><td>${e.done?pic(thumb(e.module)):''}</td><td>${esc(e.name)}</td><td>${e.done?`<span class="done">✓</span> <code>${esc(e.module)}</code>`:'сделать'}</td><td>${esc(e.note)}</td></tr>`).join('')}</tbody></table></div>`;
+// Каталог: всё нарисованное по разделам. Собирается сам из списков этой страницы; блок extra пишет engine/tools/materials-catalog.py.
+const EXTRA=JSON.parse(document.getElementById('extra').textContent);
+const LORE='engine/art-reviews/world-lore-v1/';
+const CGROUP={
+  gear:['Оружие и снаряжение',{weapon:'Оружие',bow:'Луки и стрелы',magic:'Посохи и магия',shield:'Щиты',armor:'Броня',helmet:'Шлемы и шапки',gloves:'Перчатки',clothes:'Одежда',jewel:'Украшения',tool:'Инструменты',horse:'Лошади и сбруя'}],
+  mat:['Материалы',{...GROUP,potion:'Зелья и составы'}],
+  nature:['Природа',{trees:'Обычные деревья',bushes:'Кусты',flowers:'Цветы, грибы и трава',ground:'Камни, пни и ветки',mountains:'Горы'}],
+  build:['Постройки и быт',{houses:'Дома и лавки',walls:'Стены и башни',rooms:'Комнаты',cave:'Пещеры',yard:'Двор, улица и огонь',market:'Рынок и еда',field:'Поле'}],
+  beast:['Звери',{wild:'Дикие звери',farm:'Домашние животные',bones:'Скелеты'}],
+  fx:['Умения',{skill:'Значки умений',leap:'Удар по земле'}]};
+const STATE={ready:'Готово',draft:'Эскиз, ещё проверяется',todo:'Ещё не нарисовано'};
+const CAT=[];
+// Короткие имена там, где в списке только длинное описание.
+const CNAME={castle_face:'Замок: лицо стены',castle_merlon_front:'Замок: зубец спереди',castle_merlon_side:'Замок: зубец сбоку',castle_tower:'Замок: круглая башня',castle_gatehouse:'Замок: ворота без створок',castle_gate_leaf:'Замок: створка ворот',castle_walkway:'Замок: ход по стене',tower_floor:'Башня: пол внутри',tower_jamb:'Башня: столбик у выхода',castle_door:'Башня: дверь',castle_stairs_side:'Замок: лестница вбок',castle_stairs_front:'Замок: лестница вверх',tower_ladder:'Башня: лестница к люку',tower_hatch:'Башня: люк',palisade_stakes:'Частокол: колья',palisade_post:'Частокол: угловой столб',palisade_gate_frame:'Частокол: калитка',palisade_gate_leaf:'Частокол: створка калитки',palisade_watchtower:'Частокол: вышка',wall_face:'Каменная стена: лицо',wall_top:'Каменная стена: верх',wall_tower:'Каменная стена: башенка',wall_gate_frame:'Каменная стена: ворота',wall_gate_leaf:'Каменная стена: створка',stone_foot:'Низ каменной стены',stone_marks:'Мох, плющ и трещины для стен',bones_human:'Скелет человека',bones_wolf:'Скелет волка',bones_pile:'Груда старых костей',icon_meat:'Сырое мясо',icon_antler:'Олений рог',icon_tusk:'Клык вепря',icon_claw:'Медвежий коготь'};
+{
+  const put=(s,n,d,imgs,state,more={})=>CAT.push({s,n,d,imgs,state,...more});
+  // Картинка: name — файл, src — где искать по порядку.
+  const picOf=s=>DONE[s.name]&&DONE[s.name]!=='-'?{name:s.name,src:[DONE[s.name]],look:s.look}:s.section.startsWith('4.')?{name:s.name,src:[LORE+'drafts/'+s.name+'.png',LORE+'sources/'+s.name+'.png'],look:s.look,draft:1}:null;
+  const stateOf=(list,pics)=>pics.some(p=>p.draft)?'draft':pics.length?(pics.length<list.length?'draft':'ready'):'todo';
+  const cap=t=>t?t[0].toUpperCase()+t.slice(1):'';
+  const dot=t=>t&&!/[.!?]$/.test(t)?t+'.':t||'';
+  // Снаряжение игры, затем виды вещей, которых среди него нет.
+  const slot={w:'weapon',s:'shield',h:'helmet',b:'armor',g:'gloves'},taken=new Set();
+  C.basic.forEach(b=>{taken.add(b.name);const kg=b.parts.reduce((a,p)=>a+p.kg,0);
+    put(/bow/.test(b.id)?'bow':slot[b.id[0]],b.name,`${b.damage!==undefined?'Урон '+b.damage:'Защита '+b.armor}, цена ${b.price}, вес ${kg.toFixed(1).replace('.',',')} кг. Из чего: ${[...new Set(b.parts.map(p=>p.what))].join(', ')}.`,b.img?[{name:b.id,src:[b.img]}]:[],b.img?'ready':'todo')});
+  const itemSlot=i=>({'Оружие':'weapon','Луки':'bow','Магия':'magic','Щиты':'shield','Украшения':'jewel','Инструменты':'tool','Сумки':'tool'})[i.cat]||(/helm/.test(i.id)?'helmet':/gloves/.test(i.id)?'gloves':'armor');
+  C.items.forEach(i=>{if(taken.has(i.name))return;const e=EQUIP.find(x=>x.id===i.id),own=sprites.filter(s=>s.ownerId===i.id),pics=own.map(picOf).filter(Boolean);
+    if(e&&e.module)pics.unshift({name:thumb(e.module),src:[DONE[thumb(e.module)]]});
+    put(itemSlot(i),i.name,(i.base==='защита'?'Даёт защиту.':dot(cap(i.base)))+` Из чего: ${i.parts.map(([p])=>p[0]==='@'?CLS[p]||p:by[p].name.toLowerCase()).join(', ')}.`+(e&&e.note&&!/Composer|палитра|work_tools/.test(e.note)?' '+dot(cap(e.note)):''),pics,pics.length?'ready':'todo',{id:i.id})});
+  EQUIP.filter(e=>/^Лошади/.test(e.kind)).forEach(e=>put('horse',e.name,`Собирается из частей. ${dot(cap(e.note))}`,[],e.done?'ready':'todo',{key:e.id}));
+  // Материалы: одна карточка на материал, на ней все его картинки. Первой та, что стоит в мире.
+  C.materials.forEach(m=>{const own=sprites.filter(s=>s.ownerId===m.id),pics=own.map(picOf).filter(Boolean).sort((a,b)=>/^(icon|log|ingot|ore)_/.test(a.name)-/^(icon|log|ingot|ore)_/.test(b.name));
+    EXTRA.list.filter(e=>e.m===m.id).forEach(e=>{if(!pics.some(p=>p.src[0]===e.p))pics.push({name:e.p.split('/').pop().slice(0,-4),src:[e.p]})});
+    put(m.group,m.name,dot(cap(m.nrav||m.note)),pics,stateOf(own,pics),{id:m.id,where:m.where,biome:m.biome,rar:m.rar,lore:m.src==='Л'?1:0,view:own.map(s=>s.look.split(': ')).filter(a=>a[1]).map(a=>a.slice(1).join(': ').replace(/ \(вид предложен\)/,''))[0]||'',look:own.map(s=>s.look).join(' ')})});
+  C.potions.forEach(p=>{const own=sprites.filter(s=>s.ownerId===p.id),pics=own.map(picOf).filter(Boolean);put('potion',p.name,dot(cap(p.effect)),pics,stateOf(own,pics),{id:p.id})});
+  // Готовые паки: то, чего нет в списках Кодекса.
+  const listed=new Set(Object.values(DONE));
+  EXTRA.list.forEach(e=>{if(!e.m&&!listed.has(e.p))put(e.s,e.n,e.d+(e.w?` Ширина ${String(e.w).replace('.',',')} м.`:''),[{name:e.p.split('/').pop().slice(0,-4),src:[e.p]}],'ready',{lore:e.lore||0})});
+  GEM.forEach(g=>{const dir=g.who==='gemini'?'gemini-walls':'codex-walls';
+    put('walls',CNAME[g.name]||g.name,dot(cap(g.look)),g.done?[{name:g.name,src:[`engine/docs/materials/art/wall_${g.name}.png`,`engine/art-reviews/${dir}/${g.name}.png`]}]:[],g.done?'ready':'todo')});
+  // Остальные картинки из списка: комнаты, пещеры, умения, скелеты, сломанное.
+  const ACT={idle:'стоит',walk:'идёт',run:'бежит',eat:'ест',sleep:'спит',hurt:'ранен',death:'умирает',sit:'сидит',alert:'настороже',guard:'угрожает',attack:'нападает',voice:'подаёт голос',howl:'рычит или воет'},beasts={};
+  const GROUND={'':'Земля',grass:'Трава',sand:'Песок',stone:'Камень',snow:'Снег'};
+  sprites.forEach(s=>{if(owner[s.ownerId])return;
+    const a=s.name.match(/^(.+)_([a-z]+)$/);
+    if(a&&ACT[a[2]]&&s.size===4096){(beasts[a[1]]??=[]).push([a[2],s]);return}
+    const p=picOf(s),pics=p?[p]:[],st=p?(p.draft?'draft':'ready'):'todo',q=s.look.match(/^«([^»]+)»: (.*)$/);
+    if(q)put('skill',q[1],dot(cap(q[2])),pics,st);
+    else if(/^ground_(crack|burst)/.test(s.name)){const g=s.name.split('_')[2]||'';put('leap',`${GROUND[g]}: ${s.name.includes('crack')?'трещины':'выброс'}`,dot(cap(s.look.split(': ')[1])),pics,st)}
+    else if(/^bones_/.test(s.name))put('bones',CNAME[s.name]||cap(s.look.split(/[,:]/)[0]),dot(cap(s.look)),pics,st);
+    else if(/_broken$/.test(s.name))put('yard',(EXTRA.list.find(e=>e.p.endsWith('/'+s.name+'.png'))||{n:s.ownerId}).n,dot(cap(s.look)),pics,st);
+    else if(/interiors-v1/.test(s.section))put(s.section.startsWith('1.2')?'cave':'rooms',s.ownerId,dot(cap(s.look)),pics,st);
+    else put(/^1\.8/.test(s.section)?'creature':'ritual',CNAME[s.name]||cap(s.look.split(/[,:]/)[0]),dot(cap(s.look)),pics,st)});
+  for(const id in beasts){const all=beasts[id],ok=all.filter(([,s])=>DONE[s.name]),pics=[];
+    const base=all[0][1],farm=base.section.startsWith('1.10');
+    if(ok.length){const first=ok.find(([a])=>a==='idle')||ok[0],p=DONE[first[1].name],i=p.lastIndexOf('/');pics.push({name:id,src:[p.slice(0,i)+'/frames'+p.slice(i).replace('.png','-0.png')]})}
+    put(farm?'farm':'wild',EXTRA.animals[id]||cap(base.look.split(':')[0]),((ok.length?`Движения: ${[...new Set([...ok.map(([a])=>a),...(EXTRA.actions[id]||[])])].map(a=>ACT[a]||a).join(', ')}.`:'')+(ok.length<all.length?` Осталось нарисовать движений: ${all.length-ok.length} из ${all.length}.`:'')).trim(),pics,!ok.length?'todo':ok.length<all.length?'draft':'ready',{key:id})}
+  const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[’`]/g,"'");
+  const order={};let n=0;for(const g in CGROUP)for(const s in CGROUP[g][1])order[s]=[n++,g,CGROUP[g][1][s]];
+  CAT.forEach(c=>{c.g=order[c.s][1];c.part=order[c.s][2];c.text=norm([c.n,c.d,c.where,c.biome,c.look,c.part,c.imgs.map(p=>p.name+' '+(p.look||'')).join(' '),c.key].filter(Boolean).join(' '))});
+  CAT.sort((a,b)=>order[a.s][0]-order[b.s][0]);CAT.forEach((c,i)=>c.i=i);CAT.norm=norm;
+  // Окончания не важны: «синие лепестки» находит «синих лепестков».
+  CAT.words=q=>norm(q).split(/\s+/).filter(Boolean).map(w=>/^[а-я]{4,}$/.test(w)?w.slice(0,w.length>4?-2:-1):w);
+}
+const cf={q:'',g:'',s:'',state:'',biome:'',rar:'',lore:''};
+// Не нашлась картинка: пробуем следующую, потом пишем об этом.
+function nextImg(el){const rest=JSON.parse(el.dataset.next||'[]');if(rest.length){el.src='../../../'+rest.shift();el.dataset.next=JSON.stringify(rest)}else el.replaceWith(Object.assign(document.createElement('span'),{className:'mute',textContent:'файл не найден'}))}
+const catImg=p=>`<img loading="lazy" decoding="async" alt="" src="../../../${esc(p.src[0])}" data-next="${esc(JSON.stringify(p.src.slice(1)))}" onerror="nextImg(this)">`;
+const badge=c=>c.state==='ready'?'':`<span class="st ${c.state}">${c.g==='beast'&&c.state==='draft'?'Готово частично':STATE[c.state]}</span>`;
+const catHit=(c,skip)=>(skip==='g'||!cf.g||c.g===cf.g)&&(skip==='g'||skip==='s'||!cf.s||c.s===cf.s)&&(!cf.state||c.state===cf.state)&&(!cf.biome||c.biome===cf.biome)&&(!cf.rar||c.rar==cf.rar)&&(!cf.lore||c.lore)&&CAT.words(cf.q).every(w=>c.text.includes(w));
+const catCard=c=>`<button class="cat" data-cat="${c.i}"><span class="pics">${c.imgs.slice(0,3).map(catImg).join('')||'<span class="mute">нет рисунка</span>'}</span><b>${esc(c.n)}</b>${badge(c)}<span>${esc(c.d)}</span>${c.view?`<span>Вид: ${esc(c.view)}.</span>`:''}${c.where?`<span class="mute">Где: ${esc(c.where)}</span>`:''}</button>`;
+function catList(){
+  const a=CAT.filter(c=>catHit(c)),count=(k,v,skip)=>CAT.filter(c=>c[k]===v&&catHit(c,skip)).length;
+  const chip=(k,v,t,n)=>`<button class="${cf[k]===v?'on':''}" aria-pressed="${cf[k]===v}" data-c="${k}" data-v="${v}">${esc(t)} <span class="n">${n}</span></button>`;
+  let h=`<div class="row">${chip('g','','Всё',CAT.filter(c=>catHit(c,'g')).length)}${Object.entries(CGROUP).map(([g,[t]])=>chip('g',g,t,count('g',g,'g'))).join('')}</div>`;
+  if(cf.g)h+=`<div class="row sub">${chip('s','','Все разделы',count('g',cf.g,'s'))}${Object.entries(CGROUP[cf.g][1]).map(([s,t])=>chip('s',s,t,count('s',s,'s'))).join('')}</div>`;
+  h+=`<p class="mute" role="status">Найдено: ${a.length}${cf.q||cf.state||cf.biome||cf.rar||cf.lore||cf.g?' <button data-creset>Сбросить фильтры</button>':''}</p>`;
+  if(!a.length)return h+'<p>Ничего не нашлось. Попробуйте другое слово или сбросьте фильтры.</p>';
+  for(const s of new Set(a.map(c=>c.s))){const x=a.filter(c=>c.s===s);h+=`<h2>${esc(x[0].part)} <span class="mute">${x.length}</span></h2><div class="cats">${x.map(catCard).join('')}</div>`}
+  return h}
+function catView(){const sel=(k,t,opts)=>`<select data-cs="${k}" aria-label="${t}"><option value="">${t}</option>${opts.map(([v,n])=>`<option value="${v}"${String(cf[k])===String(v)?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+  return `<div class="row"><input type="search" id="cq" aria-label="Поиск по каталогу" placeholder="Поиск: название, место, вид, имя файла" value="${esc(cf.q)}">${sel('state','Любое состояние',Object.entries(STATE))}${sel('biome','Любая местность',biomes.map(b=>[b,b]))}${sel('rar','Любая редкость',[1,2,3,4,5,6].map(r=>[r,'Редкость '+ROM[r]]))}${sel('lore','Лор и не лор',[['1','Только из лора']])}</div><div id="cats">${catList()}</div>`}
+function openCat(c){
+  if(c.id){open_(c.id);const h=[...$('#side').querySelectorAll('h3')].find(x=>x.textContent==='Картинки');while(h&&h.nextSibling)h.nextSibling.remove();h?.remove()}else{$('#side').innerHTML=`<div class="row"><button data-close>Закрыть</button></div><h2>${esc(c.n)}</h2><p class="mute">${esc(CGROUP[c.g][0])} · ${esc(c.part)}</p>`;$('#side').scrollTop=0;$('#dlg').classList.add('on')}
+  const big=`${badge(c)}${c.id?'':`<p>${esc(c.d)}</p>`}${c.imgs.map(p=>`<figure class="big">${catImg(p)}<figcaption><code>${esc(p.name)}</code>${p.look?' · '+esc(p.look):''}<br><span class="mute">${esc(p.src[0])}</span></figcaption></figure>`).join('')||'<p class="mute">Рисунка ещё нет.</p>'}`;
+  $('#side h2').insertAdjacentHTML('afterend',big);$('#side [data-close]').focus()}
 const VIEW={
+  cat:catView,
   tasks:()=>$('#task-art').innerHTML.replace('<!--walls-list-->',()=>gemList('walls')).replace('<!--equipment-->',()=>equipTable())+`<p><b>Готово ${sprites.filter(s=>DONE[s.name]).length} из ${sprites.length}.</b> Из первой очереди не хватает: ${sprites.filter(s=>s.section.startsWith('1.')&&!DONE[s.name]).map(s=>`<code>${s.name}</code>`).join(', ')||'ничего'}.</p>`,
   gem:()=>$('#task-gemini').innerHTML.replace('<!--gemini-list-->',()=>gemList('gemini')),
   code:()=>$('#task-code').innerHTML+`<div class="scroll"><table><thead><tr><th></th><th>id</th><th>Название</th><th class="n">кг</th><th>Из чего (выход)</th></tr></thead><tbody>${C.stock.map(e=>`<tr><td>${pic(e.icon)}</td><td><code>${e.id}</code></td><td>${esc(e.name)}</td><td class="n">${e.kg}</td><td>${e.recipe?e.recipe.map(([i,n])=>`${esc(stockBy[i].name)} ×${n}`).join(', ')+` (${e.out})`:'<span class="mute">добывается</span>'}</td></tr>`).join('')}</tbody></table></div>`,
@@ -1862,6 +2278,9 @@ function render(){
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);btn.textContent='Скопировано'}catch(e){btn.insertAdjacentHTML('afterend',`<pre>${esc(text)}</pre>`)}}
 document.addEventListener('click',e=>{
   const t=e.target,el=s=>t.closest(s);
+  if(el('[data-cat]')){openCat(CAT[el('[data-cat]').dataset.cat]);return}
+  if(el('[data-creset]')){for(const k in cf)cf[k]='';render();$('#cq').focus();return}
+  if(el('[data-c]')){const {c,v}=el('[data-c]').dataset;cf[c]=v;if(c==='g')cf.s='';$('#cats').innerHTML=catList();document.querySelector(`[data-c="${c}"][data-v="${v}"]`).focus();return}
   if(el('[data-jump]')){document.getElementById(el('[data-jump]').dataset.jump).scrollIntoView();return}
   if(el('[data-close]')||t.id==='dlg'){$('#dlg').classList.remove('on');return}
   if(el('[data-tab]')){tab=el('[data-tab]').dataset.tab;render();return}
@@ -1871,8 +2290,9 @@ document.addEventListener('click',e=>{
   if(el('[data-sort]')){const k=el('[data-sort]').dataset.sort;f.dir=f.sort===k?-f.dir:(k==='name'?1:-1);f.sort=k;$('#rows').innerHTML=matTable();return}
   if(el('tr[data-id],a[data-id]'))open_(el('[data-id]').dataset.id);
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;$('#rows').innerHTML=matTable()}});
+document.addEventListener('input',e=>{if(e.target.id==='cq'){cf.q=e.target.value;$('#cats').innerHTML=catList()}if(e.target.id==='q'){f.q=e.target.value;$('#rows').innerHTML=matTable()}});
 document.addEventListener('change',e=>{const d=e.target.dataset;
+  if(d.cs){cf[d.cs]=e.target.value;$('#cats').innerHTML=catList()}
   if(d.f){f[d.f]=e.target.value;$('#rows').innerHTML=matTable()}
   if(d.s){sq[d.s]=e.target.value;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').classList.remove('on')});

@@ -2838,470 +2838,506 @@
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_idle",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "пастушья собака: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_walk",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: идёт шагом; лента из 8 кадров, вправо и влево"
+          "пастушья собака: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_run",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: бежит; лента из 8 кадров, вправо и влево"
+          "пастушья собака: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_eat",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "пастушья собака: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_sleep",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: спит лёжа; лента из 8 кадров, вправо и влево"
+          "пастушья собака: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_hurt",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "пастушья собака: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_death",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "пастушья собака: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_sit",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_sit",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: сидит; лента из 8 кадров, вправо и влево"
+          "пастушья собака: сидит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_sit-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_alert",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_alert",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: настороже, уши торчком; лента из 8 кадров, вправо и влево"
+          "пастушья собака: настороже, уши торчком; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_alert-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_guard",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: грозит; лента из 8 кадров, вправо и влево"
+          "пастушья собака: грозит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_guard-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_attack",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_attack",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: бьёт; лента из 8 кадров, вправо и влево"
+          "пастушья собака: бьёт; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_attack-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_shepherd_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_shepherd_voice",
           "4096",
           "dog",
           "мир",
-          "пастушья собака: подаёт голос; лента из 8 кадров, вправо и влево"
+          "пастушья собака: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_shepherd_voice-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_idle",
           "4096",
           "dog",
           "мир",
-          "гончая: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "гончая: спокойно стоит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_walk",
           "4096",
           "dog",
           "мир",
-          "гончая: идёт шагом; лента из 8 кадров, вправо и влево"
+          "гончая: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_run",
           "4096",
           "dog",
           "мир",
-          "гончая: бежит; лента из 8 кадров, вправо и влево"
+          "гончая: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_eat",
           "4096",
           "dog",
           "мир",
-          "гончая: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "гончая: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_sleep",
           "4096",
           "dog",
           "мир",
-          "гончая: спит лёжа; лента из 8 кадров, вправо и влево"
+          "гончая: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_hurt",
           "4096",
           "dog",
           "мир",
-          "гончая: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "гончая: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_death",
           "4096",
           "dog",
           "мир",
-          "гончая: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "гончая: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_sit",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_sit",
           "4096",
           "dog",
           "мир",
-          "гончая: сидит; лента из 8 кадров, вправо и влево"
+          "гончая: сидит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_sit-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_alert",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_alert",
           "4096",
           "dog",
           "мир",
-          "гончая: настороже, уши торчком; лента из 8 кадров, вправо и влево"
+          "гончая: настороже, уши торчком; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_alert-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_guard",
           "4096",
           "dog",
           "мир",
-          "гончая: грозит; лента из 8 кадров, вправо и влево"
+          "гончая: грозит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_guard-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_attack",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_attack",
           "4096",
           "dog",
           "мир",
-          "гончая: бьёт; лента из 8 кадров, вправо и влево"
+          "гончая: бьёт; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_attack-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_hound_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_hound_voice",
           "4096",
           "dog",
           "мир",
-          "гончая: подаёт голос; лента из 8 кадров, вправо и влево"
+          "гончая: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_hound_voice-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_idle",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: спокойно стоит; лента из 8 кадров, вправо и влево (исходный лист уже нарисован: пункт 10)",
+          "engine/assets/chibi-farm-v1/dog_mastiff_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_walk",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: идёт шагом; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: идёт шагом; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_run",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: бежит; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: бежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_eat",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: ест, голова у земли; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_sleep",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: спит лёжа; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: спит лёжа; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_hurt",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: вздрагивает от удара; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_death",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: падает на бок и лежит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_sit",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_sit",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: сидит; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: сидит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_sit-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_alert",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_alert",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: настороже, уши торчком; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: настороже, уши торчком; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_alert-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_guard",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: грозит; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: грозит; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_guard-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_attack",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_attack",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: бьёт; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: бьёт; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_attack-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "dog_mastiff_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "dog_mastiff_voice",
           "4096",
           "dog",
           "мир",
-          "сторожевой пёс: подаёт голос; лента из 8 кадров, вправо и влево"
+          "сторожевой пёс: подаёт голос; лента из 8 кадров, вправо и влево",
+          "engine/assets/chibi-farm-v1/dog_mastiff_voice-right.png"
         ]
       },
       {
@@ -3648,119 +3684,128 @@
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_idle",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_idle",
           "4096",
           "hen",
           "мир",
-          "курица белая: спокойно стоит; лента из 8 кадров, вправо и влево"
+          "курица белая: спокойно стоит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_idle-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_walk",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_walk",
           "4096",
           "hen",
           "мир",
-          "курица белая: идёт шагом; лента из 8 кадров, вправо и влево"
+          "курица белая: идёт шагом; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_walk-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_run",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_run",
           "4096",
           "hen",
           "мир",
-          "курица белая: бежит; лента из 8 кадров, вправо и влево"
+          "курица белая: бежит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_run-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_eat",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_eat",
           "4096",
           "hen",
           "мир",
-          "курица белая: ест, голова у земли; лента из 8 кадров, вправо и влево"
+          "курица белая: ест, голова у земли; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_eat-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_sleep",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_sleep",
           "4096",
           "hen",
           "мир",
-          "курица белая: спит лёжа; лента из 8 кадров, вправо и влево"
+          "курица белая: спит лёжа; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_sleep-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_hurt",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_hurt",
           "4096",
           "hen",
           "мир",
-          "курица белая: вздрагивает от удара; лента из 8 кадров, вправо и влево"
+          "курица белая: вздрагивает от удара; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_hurt-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_death",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_death",
           "4096",
           "hen",
           "мир",
-          "курица белая: падает на бок и лежит; лента из 8 кадров, вправо и влево"
+          "курица белая: падает на бок и лежит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_death-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_sit",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_sit",
           "4096",
           "hen",
           "мир",
-          "курица белая: сидит; лента из 8 кадров, вправо и влево"
+          "курица белая: сидит; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_sit-right.png"
         ]
       },
       {
         "section": "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)",
-        "done": false,
+        "done": true,
         "id": "hen_white_voice",
         "columns": [
-          "[ ]",
+          "[x]",
           "hen_white_voice",
           "4096",
           "hen",
           "мир",
-          "курица белая: подаёт голос; лента из 8 кадров, вправо и влево"
+          "курица белая: подаёт голос; лента из 8 кадров, вправо и влево (движение готово, исправить только перекраску: пункт 10)",
+          "engine/assets/chibi-farm-v1/hen_white_voice-right.png"
         ]
       },
       {
@@ -8612,28 +8657,30 @@
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_miridian",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_miridian",
           "256",
           "miridian",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен)"
+          "выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен)",
+          "engine/assets/materials-v1/vein_miridian.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_kelerit",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_kelerit",
           "256",
           "kelerit",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен)"
+          "выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен)",
+          "engine/assets/materials-v1/vein_kelerit.png"
         ]
       },
       {
@@ -8652,41 +8699,44 @@
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_mithril",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_mithril",
           "256",
           "mithril",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом"
+          "выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом",
+          "engine/assets/materials-v1/vein_mithril.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_sangrit",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_sangrit",
           "256",
           "sangrit",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая"
+          "выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая",
+          "engine/assets/materials-v1/vein_sangrit.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_lead",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_lead",
           "256",
           "lead",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый"
+          "выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый",
+          "engine/assets/materials-v1/vein_lead.png"
         ]
       },
       {
@@ -8733,1510 +8783,1626 @@
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_mute_ore",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_mute_ore",
           "256",
           "mute_ore",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет"
+          "выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет",
+          "engine/assets/materials-v1/vein_mute_ore.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_bone_iron",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_bone_iron",
           "256",
           "bone_iron",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость"
+          "выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость",
+          "engine/assets/materials-v1/vein_bone_iron.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "vein_rust_stone",
         "columns": [
-          "[ ]",
+          "[x]",
           "vein_rust_stone",
           "256",
           "rust_stone",
           "мир",
-          "выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками"
+          "выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками",
+          "engine/assets/materials-v1/vein_rust_stone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_snow_sentinel",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_snow_sentinel",
           "450",
           "snow_sentinel",
           "мир",
-          "дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее"
+          "дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее",
+          "engine/assets/materials-v1/tree_snow_sentinel.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_steelleaf",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_steelleaf",
           "450",
           "steelleaf",
           "мир",
-          "дерево целиком, без корней и земли: толстые листья цвета стали"
+          "дерево целиком, без корней и земли: толстые листья цвета стали",
+          "engine/assets/materials-v1/tree_steelleaf.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_mountain_guard",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_mountain_guard",
           "450",
           "mountain_guard",
           "мир",
-          "дерево целиком, без корней и земли: высокий, мощный, толстая кора"
+          "дерево целиком, без корней и земли: высокий, мощный, толстая кора",
+          "engine/assets/materials-v1/tree_mountain_guard.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_gnome_heart",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_gnome_heart",
           "450",
           "gnome_heart",
           "мир",
-          "дерево целиком, без корней и земли: низкое, толстое, грубая кора"
+          "дерево целиком, без корней и земли: низкое, толстое, грубая кора",
+          "engine/assets/materials-v1/tree_gnome_heart.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_sand_lord",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_sand_lord",
           "450",
           "sand_lord",
           "мир",
-          "дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья"
+          "дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья",
+          "engine/assets/materials-v1/tree_sand_lord.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_sahara_shade",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_sahara_shade",
           "450",
           "sahara_shade",
           "мир",
-          "дерево целиком, без корней и земли: витой ствол, крона-зонт в песке"
+          "дерево целиком, без корней и земли: витой ствол, крона-зонт в песке",
+          "engine/assets/materials-v1/tree_sahara_shade.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_sunflame",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_sunflame",
           "450",
           "sunflame",
           "мир",
-          "дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре"
+          "дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре",
+          "engine/assets/materials-v1/tree_sunflame.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_thorntrunk",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_thorntrunk",
           "450",
           "thorntrunk",
           "мир",
-          "дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев"
+          "дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев",
+          "engine/assets/materials-v1/tree_thorntrunk.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_blood_root",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_blood_root",
           "450",
           "blood_root",
           "мир",
-          "дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона"
+          "дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона",
+          "engine/assets/materials-v1/tree_blood_root.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_rain_palm",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_rain_palm",
           "450",
           "rain_palm",
           "мир",
-          "дерево целиком, без корней и земли: высокая, листья веером, капли"
+          "дерево целиком, без корней и земли: высокая, листья веером, капли",
+          "engine/assets/materials-v1/tree_rain_palm.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_forest_star",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_forest_star",
           "450",
           "forest_star",
           "мир",
-          "дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен)"
+          "дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен)",
+          "engine/assets/materials-v1/tree_forest_star.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_stonewood",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_stonewood",
           "450",
           "stonewood",
           "мир",
-          "дерево целиком, без корней и земли: серый каменный ствол с трещинами"
+          "дерево целиком, без корней и земли: серый каменный ствол с трещинами",
+          "engine/assets/materials-v1/tree_stonewood.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_green_whisper",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_green_whisper",
           "450",
           "green_whisper",
           "мир",
-          "дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного"
+          "дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного",
+          "engine/assets/materials-v1/tree_green_whisper.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_elven_song",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_elven_song",
           "450",
           "elven_song",
           "мир",
-          "дерево целиком, без корней и земли: тонкие изогнутые ветви"
+          "дерево целиком, без корней и земли: тонкие изогнутые ветви",
+          "engine/assets/materials-v1/tree_elven_song.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_ingalad",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_ingalad",
           "450",
           "ingalad",
           "мир",
-          "дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен)"
+          "дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен)",
+          "engine/assets/materials-v1/tree_ingalad.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_golden_reaper",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_golden_reaper",
           "450",
           "golden_reaper",
           "мир",
-          "дерево целиком, без корней и земли: золотые плоды"
+          "дерево целиком, без корней и земли: золотые плоды",
+          "engine/assets/materials-v1/tree_golden_reaper.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_royal_doll",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_royal_doll",
           "450",
           "royal_doll",
           "мир",
-          "дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы"
+          "дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы",
+          "engine/assets/materials-v1/tree_royal_doll.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_tirsillin",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_tirsillin",
           "450",
           "tirsillin",
           "мир",
-          "дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен)"
+          "дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен)",
+          "engine/assets/materials-v1/tree_tirsillin.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_flame_vortex",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_flame_vortex",
           "450",
           "flame_vortex",
           "мир",
-          "дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья"
+          "дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья",
+          "engine/assets/materials-v1/tree_flame_vortex.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_feralas_dance",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_feralas_dance",
           "450",
           "feralas_dance",
           "мир",
-          "дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами)"
+          "дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами)",
+          "engine/assets/materials-v1/tree_feralas_dance.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_tarhol_fire",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_tarhol_fire",
           "450",
           "tarhol_fire",
           "мир",
-          "дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями"
+          "дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями",
+          "engine/assets/materials-v1/tree_tarhol_fire.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_luna_wind",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_luna_wind",
           "450",
           "luna_wind",
           "мир",
-          "дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви"
+          "дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви",
+          "engine/assets/materials-v1/tree_luna_wind.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_terragon",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_terragon",
           "450",
           "terragon",
           "мир",
-          "дерево целиком, без корней и земли: огромные каменные корни, древо бога земли"
+          "дерево целиком, без корней и земли: огромные каменные корни, древо бога земли",
+          "engine/assets/materials-v1/tree_terragon.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_ivandres",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_ivandres",
           "450",
           "ivandres",
           "мир",
-          "дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом"
+          "дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом",
+          "engine/assets/materials-v1/tree_ivandres.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_aurelia",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_aurelia",
           "450",
           "aurelia",
           "мир",
-          "дерево целиком, без корней и земли: стройное дерево с янтарной смолой"
+          "дерево целиком, без корней и земли: стройное дерево с янтарной смолой",
+          "engine/assets/materials-v1/tree_aurelia.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_yew",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_yew",
           "450",
           "yew",
           "мир",
-          "дерево целиком, без корней и земли: тёмная хвоя, красные ягоды"
+          "дерево целиком, без корней и земли: тёмная хвоя, красные ягоды",
+          "engine/assets/materials-v1/tree_yew.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_ebony",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_ebony",
           "450",
           "ebony",
           "мир",
-          "дерево целиком, без корней и земли: тонкий чёрный ствол"
+          "дерево целиком, без корней и земли: тонкий чёрный ствол",
+          "engine/assets/materials-v1/tree_ebony.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_bamboo",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_bamboo",
           "450",
           "bamboo",
           "мир",
-          "дерево целиком, без корней и земли: пучок стеблей"
+          "дерево целиком, без корней и земли: пучок стеблей",
+          "engine/assets/materials-v1/tree_bamboo.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_iron_boxwood",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_iron_boxwood",
           "450",
           "iron_boxwood",
           "мир",
-          "дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья"
+          "дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья",
+          "engine/assets/materials-v1/tree_iron_boxwood.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_weeper",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_weeper",
           "450",
           "weeper",
           "мир",
-          "дерево целиком, без корней и земли: повислые бледные ветви"
+          "дерево целиком, без корней и земли: повислые бледные ветви",
+          "engine/assets/materials-v1/tree_weeper.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_mushroom_trunk",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_mushroom_trunk",
           "450",
           "mushroom_trunk",
           "мир",
-          "дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой"
+          "дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой",
+          "engine/assets/materials-v1/tree_mushroom_trunk.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "tree_dead_oak",
         "columns": [
-          "[ ]",
+          "[x]",
           "tree_dead_oak",
           "450",
           "dead_oak",
           "мир",
-          "дерево целиком, без корней и земли: обугленный расколотый дуб"
+          "дерево целиком, без корней и земли: обугленный расколотый дуб",
+          "engine/assets/materials-v1/tree_dead_oak.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_rock",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_rock",
           "256",
           "rock",
           "мир",
-          "месторождение около метра, видно: серый обломок камня"
+          "месторождение около метра, видно: серый обломок камня",
+          "engine/assets/materials-v1/node_rock.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_hard_rock",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_hard_rock",
           "256",
           "hard_rock",
           "мир",
-          "месторождение около метра, видно: плотный тёмно-серый обломок"
+          "месторождение около метра, видно: плотный тёмно-серый обломок",
+          "engine/assets/materials-v1/node_hard_rock.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_granite",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_granite",
           "256",
           "granite",
           "мир",
-          "месторождение около метра, видно: розово-серый с крапинами"
+          "месторождение около метра, видно: розово-серый с крапинами",
+          "engine/assets/materials-v1/node_granite.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_basalt",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_basalt",
           "256",
           "basalt",
           "мир",
-          "месторождение около метра, видно: чёрный ровный камень"
+          "месторождение около метра, видно: чёрный ровный камень",
+          "engine/assets/materials-v1/node_basalt.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_flint",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_flint",
           "256",
           "flint",
           "мир",
-          "месторождение около метра, видно: тёмный скол с острым краем"
+          "месторождение около метра, видно: тёмный скол с острым краем",
+          "engine/assets/materials-v1/node_flint.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_marble",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_marble",
           "256",
           "marble",
           "мир",
-          "месторождение около метра, видно: белый с прожилками"
+          "месторождение около метра, видно: белый с прожилками",
+          "engine/assets/materials-v1/node_marble.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_sandstone",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_sandstone",
           "256",
           "sandstone",
           "мир",
-          "месторождение около метра, видно: жёлтый слоистый"
+          "месторождение около метра, видно: жёлтый слоистый",
+          "engine/assets/materials-v1/node_sandstone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_limestone",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_limestone",
           "256",
           "limestone",
           "мир",
-          "месторождение около метра, видно: светло-серый"
+          "месторождение около метра, видно: светло-серый",
+          "engine/assets/materials-v1/node_limestone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_clay",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_clay",
           "256",
           "clay",
           "мир",
-          "месторождение около метра, видно: ком рыжей глины"
+          "месторождение около метра, видно: ком рыжей глины",
+          "engine/assets/materials-v1/node_clay.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_inseralite",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_inseralite",
           "256",
           "inseralite",
           "мир",
-          "месторождение около метра, видно: серебристый кристалл с холодным сиянием"
+          "месторождение около метра, видно: серебристый кристалл с холодным сиянием",
+          "engine/assets/materials-v1/node_inseralite.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_pirraxite",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_pirraxite",
           "256",
           "pirraxite",
           "мир",
-          "месторождение около метра, видно: тёмно-красный камень, искрит как лава"
+          "месторождение около метра, видно: тёмно-красный камень, искрит как лава",
+          "engine/assets/materials-v1/node_pirraxite.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_glass_spar",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_glass_spar",
           "256",
           "glass_spar",
           "мир",
-          "месторождение около метра, видно: прозрачные осколки с радугой"
+          "месторождение около метра, видно: прозрачные осколки с радугой",
+          "engine/assets/materials-v1/node_glass_spar.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_aurishel",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_aurishel",
           "256",
           "aurishel",
           "мир",
-          "месторождение около метра, видно: золотисто-белые кристаллы, как соль"
+          "месторождение около метра, видно: золотисто-белые кристаллы, как соль",
+          "engine/assets/materials-v1/node_aurishel.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_dust_onyx",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_dust_onyx",
           "256",
           "dust_onyx",
           "мир",
-          "месторождение около метра, видно: матовый чёрный камень"
+          "месторождение около метра, видно: матовый чёрный камень",
+          "engine/assets/materials-v1/node_dust_onyx.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_kvarrilite",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_kvarrilite",
           "256",
           "kvarrilite",
           "мир",
-          "месторождение около метра, видно: кварц с золотистым песком внутри"
+          "месторождение около метра, видно: кварц с золотистым песком внутри",
+          "engine/assets/materials-v1/node_kvarrilite.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_ash_crystal",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_ash_crystal",
           "256",
           "ash_crystal",
           "мир",
-          "месторождение около метра, видно: серый с красной сердцевиной"
+          "месторождение около метра, видно: серый с красной сердцевиной",
+          "engine/assets/materials-v1/node_ash_crystal.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_fire_heart",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_fire_heart",
           "256",
           "fire_heart",
           "мир",
-          "месторождение около метра, видно: красно-оранжевый, светится изнутри"
+          "месторождение около метра, видно: красно-оранжевый, светится изнутри",
+          "engine/assets/materials-v1/node_fire_heart.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_frost_crystal",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_frost_crystal",
           "256",
           "frost_crystal",
           "мир",
-          "месторождение около метра, видно: голубые ледяные иглы"
+          "месторождение около метра, видно: голубые ледяные иглы",
+          "engine/assets/materials-v1/node_frost_crystal.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_frost_core",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_frost_core",
           "256",
           "frost_core",
           "мир",
-          "месторождение около метра, видно: плотный синий шар во льду"
+          "месторождение около метра, видно: плотный синий шар во льду",
+          "engine/assets/materials-v1/node_frost_core.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_wind_crystal",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_wind_crystal",
           "256",
           "wind_crystal",
           "мир",
-          "месторождение около метра, видно: лёгкий бирюзовый, с полостями"
+          "месторождение около метра, видно: лёгкий бирюзовый, с полостями",
+          "engine/assets/materials-v1/node_wind_crystal.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_night_glass",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_night_glass",
           "256",
           "night_glass",
           "мир",
-          "месторождение около метра, видно: тёмно-фиолетовый острый осколок"
+          "месторождение около метра, видно: тёмно-фиолетовый острый осколок",
+          "engine/assets/materials-v1/node_night_glass.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_luna_shard",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_luna_shard",
           "256",
           "luna_shard",
           "мир",
-          "месторождение около метра, видно: прозрачная веточка-осколок"
+          "месторождение около метра, видно: прозрачная веточка-осколок",
+          "engine/assets/materials-v1/node_luna_shard.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_venom_crystal",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_venom_crystal",
           "256",
           "venom_crystal",
           "мир",
-          "месторождение около метра, видно: зелёный мутный"
+          "месторождение около метра, видно: зелёный мутный",
+          "engine/assets/materials-v1/node_venom_crystal.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_light_shard",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_light_shard",
           "256",
           "light_shard",
           "мир",
-          "месторождение около метра, видно: тёплый белый осколок"
+          "месторождение около метра, видно: тёплый белый осколок",
+          "engine/assets/materials-v1/node_light_shard.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_life_crystal",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_life_crystal",
           "256",
           "life_crystal",
           "мир",
-          "месторождение около метра, видно: мягкий зелёно-голубой"
+          "месторождение около метра, видно: мягкий зелёно-голубой",
+          "engine/assets/materials-v1/node_life_crystal.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_death_obsidian",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_death_obsidian",
           "256",
           "death_obsidian",
           "мир",
-          "месторождение около метра, видно: чёрное стекло с белёсым дымом внутри"
+          "месторождение около метра, видно: чёрное стекло с белёсым дымом внутри",
+          "engine/assets/materials-v1/node_death_obsidian.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_gravity_tear",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_gravity_tear",
           "256",
           "gravity_tear",
           "мир",
-          "месторождение около метра, видно: тяжёлая тёмная капля с искрами"
+          "месторождение около метра, видно: тяжёлая тёмная капля с искрами",
+          "engine/assets/materials-v1/node_gravity_tear.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_black_flame_glass",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_black_flame_glass",
           "256",
           "black_flame_glass",
           "мир",
-          "месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри"
+          "месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри",
+          "engine/assets/materials-v1/node_black_flame_glass.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_moss_stone",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_moss_stone",
           "256",
           "moss_stone",
           "мир",
-          "месторождение около метра, видно: камень в светящемся мхе"
+          "месторождение около метра, видно: камень в светящемся мхе",
+          "engine/assets/materials-v1/node_moss_stone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_rune_stone",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_rune_stone",
           "256",
           "rune_stone",
           "мир",
-          "месторождение около метра, видно: гладкий камень с одной руной"
+          "месторождение около метра, видно: гладкий камень с одной руной",
+          "engine/assets/materials-v1/node_rune_stone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_terragon_root_stone",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_terragon_root_stone",
           "256",
           "terragon_root_stone",
           "мир",
-          "месторождение около метра, видно: камень, оплетённый каменным корнем"
+          "месторождение около метра, видно: камень, оплетённый каменным корнем",
+          "engine/assets/materials-v1/node_terragon_root_stone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_lumeari_tear",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_lumeari_tear",
           "256",
           "lumeari_tear",
           "мир",
-          "месторождение около метра, видно: голубая капля в камне"
+          "месторождение около метра, видно: голубая капля в камне",
+          "engine/assets/materials-v1/node_lumeari_tear.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_nocturne_eye",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_nocturne_eye",
           "256",
           "nocturne_eye",
           "мир",
-          "месторождение около метра, видно: чёрная сфера с узким зрачком света"
+          "месторождение около метра, видно: чёрная сфера с узким зрачком света",
+          "engine/assets/materials-v1/node_nocturne_eye.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "node_mist_stone",
         "columns": [
-          "[ ]",
+          "[x]",
           "node_mist_stone",
           "256",
           "mist_stone",
           "мир",
-          "месторождение около метра, видно: серо-синий валун с трещинами-рунами"
+          "месторождение около метра, видно: серо-синий валун с трещинами-рунами",
+          "engine/assets/materials-v1/node_mist_stone.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_albos",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_albos",
           "256",
           "albos",
           "мир",
-          "растение целиком на месте роста: шесть синих лепестков, белые мясистые листья"
+          "растение целиком на месте роста: шесть синих лепестков, белые мясистые листья",
+          "engine/assets/materials-v1/plant_albos.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_kalendra",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_kalendra",
           "256",
           "kalendra",
           "мир",
-          "растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья"
+          "растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья",
+          "engine/assets/materials-v1/plant_kalendra.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_feinora",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_feinora",
           "256",
           "feinora",
           "мир",
-          "растение целиком на месте роста: светло-голубые цветы"
+          "растение целиком на месте роста: светло-голубые цветы",
+          "engine/assets/materials-v1/bush_feinora.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_artanvaar",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_artanvaar",
           "256",
           "artanvaar",
           "мир",
-          "растение целиком на месте роста: пурпурные лепестки, золотая середина"
+          "растение целиком на месте роста: пурпурные лепестки, золотая середина",
+          "engine/assets/materials-v1/plant_artanvaar.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_lorfennis",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_lorfennis",
           "256",
           "lorfennis",
           "мир",
-          "растение целиком на месте роста: зелёная лиана с мелкими листьями"
+          "растение целиком на месте роста: зелёная лиана с мелкими листьями",
+          "engine/assets/materials-v1/plant_lorfennis.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_nargullis",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_nargullis",
           "256",
           "nargullis",
           "мир",
-          "растение целиком на месте роста: болотный куст с ягодами"
+          "растение целиком на месте роста: болотный куст с ягодами",
+          "engine/assets/materials-v1/bush_nargullis.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_morduun",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_morduun",
           "256",
           "morduun",
           "мир",
-          "растение целиком на месте роста: восковые листья"
+          "растение целиком на месте роста: восковые листья",
+          "engine/assets/materials-v1/plant_morduun.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_fialaran",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_fialaran",
           "256",
           "fialaran",
           "мир",
-          "растение целиком на месте роста: винные ягоды"
+          "растение целиком на месте роста: винные ягоды",
+          "engine/assets/materials-v1/bush_fialaran.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_galindras",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_galindras",
           "256",
           "galindras",
           "мир",
-          "растение целиком на месте роста: пурпурные цветы"
+          "растение целиком на месте роста: пурпурные цветы",
+          "engine/assets/materials-v1/plant_galindras.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_aelinsur",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_aelinsur",
           "256",
           "aelinsur",
           "мир",
-          "растение целиком на месте роста: белые лепестки"
+          "растение целиком на месте роста: белые лепестки",
+          "engine/assets/materials-v1/plant_aelinsur.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_silidora",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_silidora",
           "256",
           "silidora",
           "мир",
-          "растение целиком на месте роста: сухие пряные стебли (вид предложен)"
+          "растение целиком на месте роста: сухие пряные стебли (вид предложен)",
+          "engine/assets/materials-v1/plant_silidora.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_arfellan",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_arfellan",
           "256",
           "arfellan",
           "мир",
-          "растение целиком на месте роста: светло-розовый цветок"
+          "растение целиком на месте роста: светло-розовый цветок",
+          "engine/assets/materials-v1/plant_arfellan.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_dunagalad",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_dunagalad",
           "256",
           "dunagalad",
           "мир",
-          "растение целиком на месте роста: ягоды, светящиеся в темноте"
+          "растение целиком на месте роста: ягоды, светящиеся в темноте",
+          "engine/assets/materials-v1/bush_dunagalad.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_firkales",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_firkales",
           "256",
           "firkales",
           "мир",
-          "растение целиком на месте роста: кристаллические листья"
+          "растение целиком на месте роста: кристаллические листья",
+          "engine/assets/materials-v1/plant_firkales.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_lamiannor",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_lamiannor",
           "256",
           "lamiannor",
           "мир",
-          "растение целиком на месте роста: пушистый цветок в снегу (вид предложен)"
+          "растение целиком на месте роста: пушистый цветок в снегу (вид предложен)",
+          "engine/assets/materials-v1/plant_lamiannor.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_aiefellon",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_aiefellon",
           "256",
           "aiefellon",
           "мир",
-          "растение целиком на месте роста: бледный цветок с дымкой (вид предложен)"
+          "растение целиком на месте роста: бледный цветок с дымкой (вид предложен)",
+          "engine/assets/materials-v1/plant_aiefellon.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_selinar",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_selinar",
           "256",
           "selinar",
           "мир",
-          "растение целиком на месте роста: серебристые цветы"
+          "растение целиком на месте роста: серебристые цветы",
+          "engine/assets/materials-v1/plant_selinar.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_galtana",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_galtana",
           "256",
           "galtana",
           "мир",
-          "растение целиком на месте роста: сухой куст с тёмными семенами"
+          "растение целиком на месте роста: сухой куст с тёмными семенами",
+          "engine/assets/materials-v1/plant_galtana.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_braigol_whisper",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_braigol_whisper",
           "256",
           "braigol_whisper",
           "мир",
-          "растение целиком на месте роста: тонкие полые стебли"
+          "растение целиком на месте роста: тонкие полые стебли",
+          "engine/assets/materials-v1/plant_braigol_whisper.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_lumeari_light",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_lumeari_light",
           "256",
           "lumeari_light",
           "мир",
-          "растение целиком на месте роста: крупный светящийся цветок"
+          "растение целиком на месте роста: крупный светящийся цветок",
+          "engine/assets/materials-v1/plant_lumeari_light.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_mordakar_shade",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_mordakar_shade",
           "256",
           "mordakar_shade",
           "мир",
-          "растение целиком на месте роста: чёрные матовые листья"
+          "растение целиком на месте роста: чёрные матовые листья",
+          "engine/assets/materials-v1/plant_mordakar_shade.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_leortar_flower",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_leortar_flower",
           "256",
           "leortar_flower",
           "мир",
-          "растение целиком на месте роста: цветок из каменных лепестков"
+          "растение целиком на месте роста: цветок из каменных лепестков",
+          "engine/assets/materials-v1/plant_leortar_flower.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "cactus_pozhen_cactus",
         "columns": [
-          "[ ]",
+          "[x]",
           "cactus_pozhen_cactus",
           "256",
           "pozhen_cactus",
           "мир",
-          "растение целиком на месте роста: приземистый красноватый кактус"
+          "растение целиком на месте роста: приземистый красноватый кактус",
+          "engine/assets/materials-v1/cactus_pozhen_cactus.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_mirakar_drops",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_mirakar_drops",
           "256",
           "mirakar_drops",
           "мир",
-          "растение целиком на месте роста: капли-бусины на стеклянном стебле"
+          "растение целиком на месте роста: капли-бусины на стеклянном стебле",
+          "engine/assets/materials-v1/plant_mirakar_drops.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "moss_brogaar",
         "columns": [
-          "[ ]",
+          "[x]",
           "moss_brogaar",
           "256",
           "brogaar",
           "мир",
-          "растение целиком на месте роста: тёплый рыжий мох на камне"
+          "растение целиком на месте роста: тёплый рыжий мох на камне",
+          "engine/assets/materials-v1/moss_brogaar.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "moss_silamar",
         "columns": [
-          "[ ]",
+          "[x]",
           "moss_silamar",
           "256",
           "silamar",
           "мир",
-          "растение целиком на месте роста: светящийся мох"
+          "растение целиком на месте роста: светящийся мох",
+          "engine/assets/materials-v1/moss_silamar.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "mushroom_belgalad",
         "columns": [
-          "[ ]",
+          "[x]",
           "mushroom_belgalad",
           "256",
           "belgalad",
           "мир",
-          "растение целиком на месте роста: бледный лесной гриб"
+          "растение целиком на месте роста: бледный лесной гриб",
+          "engine/assets/materials-v1/mushroom_belgalad.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "mushroom_fainkad",
         "columns": [
-          "[ ]",
+          "[x]",
           "mushroom_fainkad",
           "256",
           "fainkad",
           "мир",
-          "растение целиком на месте роста: коренастый бурый гриб"
+          "растение целиком на месте роста: коренастый бурый гриб",
+          "engine/assets/materials-v1/mushroom_fainkad.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_stoneleaf",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_stoneleaf",
           "256",
           "stoneleaf",
           "мир",
-          "растение целиком на месте роста: твёрдые серые листья"
+          "растение целиком на месте роста: твёрдые серые листья",
+          "engine/assets/materials-v1/bush_stoneleaf.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_flameseed",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_flameseed",
           "256",
           "flameseed",
           "мир",
-          "растение целиком на месте роста: серые ветви, огненно-красные семена"
+          "растение целиком на месте роста: серые ветви, огненно-красные семена",
+          "engine/assets/materials-v1/bush_flameseed.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "cactus_moon_cactus",
         "columns": [
-          "[ ]",
+          "[x]",
           "cactus_moon_cactus",
           "256",
           "moon_cactus",
           "мир",
-          "растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды"
+          "растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды",
+          "engine/assets/materials-v1/cactus_moon_cactus.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_stjohnswort",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_stjohnswort",
           "256",
           "stjohnswort",
           "мир",
-          "растение целиком на месте роста: жёлтые цветы"
+          "растение целиком на месте роста: жёлтые цветы",
+          "engine/assets/materials-v1/plant_stjohnswort.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_plantain",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_plantain",
           "256",
           "plantain",
           "мир",
-          "растение целиком на месте роста: широкие листья розеткой"
+          "растение целиком на месте роста: широкие листья розеткой",
+          "engine/assets/materials-v1/plant_plantain.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_thyme",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_thyme",
           "256",
           "thyme",
           "мир",
-          "растение целиком на месте роста: низкий кустик с лиловыми цветами"
+          "растение целиком на месте роста: низкий кустик с лиловыми цветами",
+          "engine/assets/materials-v1/plant_thyme.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_aconite",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_aconite",
           "256",
           "aconite",
           "мир",
-          "растение целиком на месте роста: синие цветы-шлемы"
+          "растение целиком на месте роста: синие цветы-шлемы",
+          "engine/assets/materials-v1/plant_aconite.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_garlic",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_garlic",
           "256",
           "garlic",
           "мир",
-          "растение целиком на месте роста: головка чеснока"
+          "растение целиком на месте роста: головка чеснока",
+          "engine/assets/materials-v1/plant_garlic.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "bush_belladonna",
         "columns": [
-          "[ ]",
+          "[x]",
           "bush_belladonna",
           "256",
           "belladonna",
           "мир",
-          "растение целиком на месте роста: чёрные блестящие ягоды"
+          "растение целиком на месте роста: чёрные блестящие ягоды",
+          "engine/assets/materials-v1/bush_belladonna.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_hemlock",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_hemlock",
           "256",
           "hemlock",
           "мир",
-          "растение целиком на месте роста: белые зонтики, пятнистый стебель"
+          "растение целиком на месте роста: белые зонтики, пятнистый стебель",
+          "engine/assets/materials-v1/plant_hemlock.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_mandrake",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_mandrake",
           "256",
           "mandrake",
           "мир",
-          "растение целиком на месте роста: корень, похожий на человечка"
+          "растение целиком на месте роста: корень, похожий на человечка",
+          "engine/assets/materials-v1/plant_mandrake.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_nettle",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_nettle",
           "256",
           "nettle",
           "мир",
-          "растение целиком на месте роста: зубчатые листья"
+          "растение целиком на месте роста: зубчатые листья",
+          "engine/assets/materials-v1/plant_nettle.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_hemp",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_hemp",
           "256",
           "hemp",
           "мир",
-          "растение целиком на месте роста: высокие стебли, волокно"
+          "растение целиком на месте роста: высокие стебли, волокно",
+          "engine/assets/materials-v1/plant_hemp.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_valerian",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_valerian",
           "256",
           "valerian",
           "мир",
-          "растение целиком на месте роста: розовые мелкие соцветия"
+          "растение целиком на месте роста: розовые мелкие соцветия",
+          "engine/assets/materials-v1/plant_valerian.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_cinderwort",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_cinderwort",
           "256",
           "cinderwort",
           "мир",
-          "растение целиком на месте роста: серый пушистый стебель"
+          "растение целиком на месте роста: серый пушистый стебель",
+          "engine/assets/materials-v1/plant_cinderwort.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_forge_fern",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_forge_fern",
           "256",
           "forge_fern",
           "мир",
-          "растение целиком на месте роста: папоротник с ржавым краем листьев"
+          "растение целиком на месте роста: папоротник с ржавым краем листьев",
+          "engine/assets/materials-v1/plant_forge_fern.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_weep_grass",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_weep_grass",
           "256",
           "weep_grass",
           "мир",
-          "растение целиком на месте роста: тонкая трава с каплями"
+          "растение целиком на месте роста: тонкая трава с каплями",
+          "engine/assets/materials-v1/plant_weep_grass.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "moss_star_lichen",
         "columns": [
-          "[ ]",
+          "[x]",
           "moss_star_lichen",
           "256",
           "star_lichen",
           "мир",
-          "растение целиком на месте роста: лишайник с точками-искрами"
+          "растение целиком на месте роста: лишайник с точками-искрами",
+          "engine/assets/materials-v1/moss_star_lichen.png"
         ]
       },
       {
         "section": "# 4. Позже: остальное в мире",
-        "done": false,
+        "done": true,
         "id": "plant_hush_root",
         "columns": [
-          "[ ]",
+          "[x]",
           "plant_hush_root",
           "256",
           "hush_root",
           "мир",
-          "растение целиком на месте роста: узловатый тёмный корень"
+          "растение целиком на месте роста: узловатый тёмный корень",
+          "engine/assets/materials-v1/plant_hush_root.png"
         ]
       },
       {
@@ -10466,9 +10632,8 @@
     ],
     "openBySection": {
       "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)": 7,
-      "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)": 91,
-      "# 3. Позже: значки остальных материалов, вещей и зелий": 1,
-      "# 4. Позже: остальное в мире": 121
+      "# 1.10. Домашние животные (как рисовать — в разделе «Художнику», пункт 10; класть в engine/assets/chibi-farm-v1, кости — в engine/assets/remains-v1)": 46,
+      "# 3. Позже: значки остальных материалов, вещей и зелий": 1
     },
     "checkedMissingFiles": []
   },

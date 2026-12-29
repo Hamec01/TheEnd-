@@ -193,6 +193,7 @@ public sealed partial class NativeViewport
     {
         if (doorMenu is not { } menu) return [];
         const double w = 178, h = 34; double x = Math.Clamp(menu.At.X - w / 2, 4, Math.Max(4, width - w - 4)), y = Math.Clamp(menu.At.Y + 10, 34, Math.Max(34, height - h * 2 - 8));
+        if (doorSheaves > 0) return [(new(x, y, w, h), "openDoor", "Войти"), (new(x, y + h, w, h), "giveSheaves", $"Сдать снопы ({doorSheaves})")];
         return [(new(x, y, w, h), "openDoor", "Открыть"), (new(x, y + h, w, h), "knockDoor", "Постучаться")];
     }
     /// <summary>A click on a door or on the way out. True when it was one.</summary>
@@ -201,8 +202,8 @@ public sealed partial class NativeViewport
         var hero = world.Actors[0];
         if (ExitAt(Rooms.At(attachment.Project, hero.X, hero.Z), at)) { chosenTargetId = null; send(new() { Type = "leaveRoom" }); return true; }
         if (DoorAt(attachment.Project, at) is not { } door) return false;
-        chosenTargetId = null;
-        if (door.Open) send(new() { Type = "openDoor", TargetId = door.PlacementId }); else doorMenu = (door.PlacementId, point);
+        chosenTargetId = null; doorSheaves = IsBarn(attachment.Project, door.PlacementId) ? world.BagStacks.Where(s => s.ItemId == Goods.Sheaf && s.StolenFrom is null).Sum(s => s.Quantity) : 0; if (doorSheaves > 0 && world.HelpOwed is > 0 and var due) doorSheaves = Math.Min(doorSheaves, due);
+        if (door.Open && doorSheaves == 0) send(new() { Type = "openDoor", TargetId = door.PlacementId }); else doorMenu = (door.PlacementId, point);
         return true;
     }
     /// <summary>An edge of light round the door under the cursor, so it is seen that it can be used.</summary>

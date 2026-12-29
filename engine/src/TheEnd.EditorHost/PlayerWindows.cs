@@ -178,7 +178,12 @@ public sealed class PlayerWindows
         if (item.Description is { Length: > 0 } about) to.Children.Add(Ui.Label(about, true));
         var stack = pickedWorn ? now.WornStacks.FirstOrDefault(s => s.ItemId == item.Id) : now.BagStacks.ElementAtOrDefault(pickedAt);
         if (stack is not null) to.Children.Add(Ui.Label("Вес: " + PouchWindow.Weighs(stack)));
-        if (item.Heal is > 0 and var heal) to.Children.Add(Ui.Label($"Лечит {heal:0.#} здоровья"));
+        if (stack is not null && GameWorld.StolenAt(now, of, stack) is { } taken)
+        {
+            to.Children.Add(new TextBlock { Text = "Украдено: " + taken, Foreground = Ui.Bad, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
+            to.Children.Add(Ui.Label("Там её могут узнать при обыске или в лавке. Где о краже не слышали, это просто вещь.", true, 11));
+        }
+        if (item.Heal is > 0 and var heal) to.Children.Add(Ui.Label($"Лечит {heal:0.#} здоровья" + (item.EatSeconds is > 0 and var chews ? $" за {chews:0} с; удар прерывает еду" : "")));
         if (item.Attacks.Count > 1) to.Children.Add(Ui.Label("Удары: " + string.Join(", ", item.Attacks.Select(a => $"{a.Name ?? (a.Type switch { "slash" => "рубящий", "thrust" => "колющий", _ => "выстрел" })} {a.Damage:0.#}")) + " (без ваших характеристик)", true, 11));
         foreach (var need in HeroRules.Needs(item, now.SpentPoints)) to.Children.Add(new TextBlock { Text = $"{(need.Met ? "✓" : "✗")} Нужно: {HeroRules.Name(need.Stat)} {need.Needed}, у вас {need.Have}", Foreground = need.Met ? Ui.Good : Ui.Bad, Margin = new Thickness(0, 2, 0, 0) });
         if (slot is not null && !pickedWorn)

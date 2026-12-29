@@ -488,28 +488,15 @@ public sealed partial class GameWorld
 
             var actor = ResolveNpcActor(state);
             if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null || IsBeast(actor)) continue; // An animal lives by its own ways.
-            if (Indoors(actor) || Talking(actor.Id) || actor.JobId is not null || actor.GoesHome && IsCarpenter(actor)) continue; // Away at work, or on their own way back.
+            if (Indoors(actor) || Attends(actor) || Talking(actor.Id) || actor.JobId is not null || actor.GoesHome && (IsCarpenter(actor) || IsGuard(actor))) continue; // Away at work, or on their own way back.
             var dist = Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ);
             if (dist > 0.35)
             {
-                if (isDistant)
-                {
-                    // Distant NPCs steadily advance toward their schedule target at walking speed without teleportation
-                    var dx = actor.HomeX - actor.X;
-                    var dz = actor.HomeZ - actor.Z;
-                    var len = Math.Sqrt(dx * dx + dz * dz);
-                    if (len > 0.001)
-                    {
-                        var speed = characters.TryGetValue(state.CharacterId, out var cDef) ? cDef.MoveSpeed : 3.0;
-                        var step = Math.Min(len, speed * effectiveDt);
-                        actor.X += (dx / len) * step;
-                        actor.Z += (dz / len) * step;
-                    }
-                }
-                else
-                {
-                    GoTo(actor, actor.HomeX, actor.HomeZ, effectiveDt);
-                }
+                // Out of a wall or a stall one has got into: such people stood there for ever.
+                if (!CanStand(actor, actor.X, actor.Z) && !OutOfThings(actor)) continue;
+                // Far from the hero they go straight on, as long as nothing stands in the way; round it by the ordinary way.
+                var step = Math.Min(dist, (characters.TryGetValue(state.CharacterId, out var cDef) ? cDef.MoveSpeed : 3.0) * effectiveDt); double nx = actor.X + (actor.HomeX - actor.X) / dist * step, nz = actor.Z + (actor.HomeZ - actor.Z) / dist * step;
+                if (isDistant && actor.Way is null && actor.Look is null && CanStand(actor, nx, nz)) (actor.X, actor.Z) = (nx, nz); else GoTo(actor, actor.HomeX, actor.HomeZ, effectiveDt);
             }
         }
     }
@@ -1552,6 +1539,8 @@ public sealed partial class GameWorld
         if (activeDialogue is null || string.IsNullOrEmpty(choiceId)) return;
         if (!string.IsNullOrEmpty(dialogueId) && activeDialogue.DialogueId != dialogueId) return;
         if (activeDialogue.DialogueId == LawTalk) { AnswerLaw(choiceId); return; }
+        if (activeDialogue.DialogueId == TheftTalk) { AnswerTheft(choiceId); return; } if (activeDialogue.DialogueId == HelpTalk) { AnswerWork(choiceId); return; }
+        if (activeDialogue.DialogueId == SearchTalk) { AnswerSearch(choiceId); return; }
         if (!dialogues.TryGetValue(activeDialogue.DialogueId, out var dlg)) { activeDialogue = null; return; }
         var node = dlg.Nodes.FirstOrDefault(n => n.Id == activeDialogue.NodeId);
         if (choiceId == NextLine && node is { Choices.Count: 0 })

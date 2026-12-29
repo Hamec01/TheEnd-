@@ -1,0 +1,24 @@
+{
+  "id": "dog_mastiff",
+  "name": "Сторожевой пёс",
+  "pixelsPerMetre": 256,
+  "heightMetres": 1.1,
+  "lengthMetres": 1.7,
+  "kind": "dog",
+  "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+  "action": "attack",
+  "fps": 12,
+  "loop": false,
+  "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. ATTACK:1ready,2crouching windup,3-5clear fast forward BITE/lunge, jaws open then close at impact,6follows through,7-8recovers ready stance. All four paws stay within own cell, no target/food/blood/effects. Same physical size in everyphase. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+  "references": [
+    "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+  ],
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-6ebe01c1-8193-46d4-b7fc-2475b71f9f16.png",
+  "mode": "built-in image_gen",
+  "status": "native-reviewed",
+  "holdLast": true,
+  "installed": {
+    "right": "dog_mastiff_attack-right.png",
+    "left": "dog_mastiff_attack-left.png"
+  }
+}

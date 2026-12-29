@@ -149,21 +149,23 @@ public sealed class ConversationOverlay
     private static (string Seller, List<ItemDefinition> Goods, string Signature)? Shop(GameWorldState world, ProjectDocument project, string shopId)
     {
         if (world.Actors.FirstOrDefault(a => a.Id == shopId) is not { } trader || project.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is not { } seller) return null;
+        if (world.ShopPurse is { } purse) return (world.NpcSocialStates.FirstOrDefault(n => n.NpcId == shopId)?.Name ?? seller.Name, [], $"{shopId}|{purse}|{world.ShopDearth}|{world.Gold}|{string.Join(",", world.ShopOffers.Concat(world.ShopBids).Select(o => o.Id + o.Quantity + ":" + o.Price))}|{string.Join(",", world.BagStacks.Select(s => s.ItemId + s.Quantity + s.StolenFrom))}");
         var goods = seller.ShopItemIds.Select(id => project.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>().ToList();
         var worn = string.Join(",", new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId, world.EquippedHandsId });
-        return (seller.Name, goods, $"{shopId}|{world.Gold}|{string.Join(",", world.Bag)}|{worn}");
+        return (seller.Name, goods, $"{shopId}|{world.ShopMarkup}|{string.Join(",", world.BagStacks.Select(s => s.ItemId + s.Quantity + s.StolenFrom))}|{world.Gold}|{string.Join(",", world.Bag)}|{worn}");
     }
     private void BuildShop(GameWorldState world, ProjectDocument project, string seller, List<ItemDefinition> goods)
     {
         body.Children.Clear();
+        if (world.ShopPurse is not null) { BuildStall(world, project, seller); return; }
         Title($"⚒ Лавка: {seller}");
-        Words($"Золото: {world.Gold}. Купленное можно сразу надеть.");
+        Words($"Золото: {world.Gold}. Купленное можно сразу надеть." + (world.ShopMarkup is > 0 and var more ? $" Вам здесь не доверяют: цены выше на {more}%." : ""));
         var worn = new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId, world.EquippedHandsId };
         var list = new WrapPanel();
         foreach (var item in goods)
         {
             // What is not worn is bought again and again; arrows by the bundle.
-            var id = item.Id; var goesOn = EquipmentSlots.Of(item) is not null; var many = InventoryRules.SoldBy(project, item); var cost = item.Price * many; var have = world.Bag.Count(b => b == id); var owned = goesOn && (worn.Contains(id) || have > 0);
+            var id = item.Id; var goesOn = EquipmentSlots.Of(item) is not null; var many = InventoryRules.SoldBy(project, item); var cost = GameWorld.Marked(item.Price * many, world.ShopMarkup); var have = world.Bag.Count(b => b == id); var owned = goesOn && (worn.Contains(id) || have > 0);
             var slot = !goesOn ? have > 0 ? $"в сумке: {have}" : many > 1 ? $"связка: {many} шт." : "в сумку" : item.Slot switch { "offHand" => "левая рука", "head" => "голова", "hands" => "руки", "body" => "тело", _ => item.TwoHanded == true ? "обе руки" : "правая рука" };
             var traits = item.Attacks.Count > 0 ? "урон " + string.Join("/", item.Attacks.Select(a => a.Damage.ToString("0.#"))) : item.Attack is { } at ? $"урон {at.Damage:0.#}" : item.Armor is > 0 ? $"броня {item.Armor:0.#}" : "";
             var (text, enabled, input) = worn.Contains(id) ? ($"✓ {item.Name} — надето", false, (PlayerInput?)null)
@@ -185,7 +187,48 @@ public sealed class ConversationOverlay
             list.Children.Add(button);
         }
         body.Children.Add(new ScrollViewer { Content = list, MaxHeight = Math.Max(200, target.ActualHeight * .6), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        // What the hero can sell: everything in the bag that is not for a quest. Stolen things are marked: here somebody may know whose they are.
+        var sold = world.BagStacks.Where(s => project.Items.FirstOrDefault(i => i.Id == s.ItemId) is { } i && (i.CanSell ?? i.Kind != "quest")).GroupBy(s => s.ItemId).ToList();
+        if (sold.Count > 0)
+        {
+            Words("Продать по одной штуке:"); var shelf = new WrapPanel();
+            foreach (var kind in sold)
+            {
+                var item = project.Items.First(i => i.Id == kind.Key); var hot = kind.Any(s => s.StolenFrom is not null); var name = $"{item.Name} ×{kind.Sum(s => s.Quantity)}{(hot ? " (краденое)" : "")} — {item.Price} зол.";
+                var button = Ui.Button(name, () => { send(new PlayerInput { Type = "sellItem", ItemId = kind.Key }); returnFocus(); }); button.Margin = new Thickness(0, 0, 6, 6); System.Windows.Automation.AutomationProperties.SetName(button, "Продать: " + name); shelf.Children.Add(button);
+            }
+            body.Children.Add(new ScrollViewer { Content = shelf, MaxHeight = 120, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        }
         Answer("Закрыть лавку (Esc)", true, null, () => send(new PlayerInput { Type = "closeShop" }));
+    }
+
+    /// <summary>A stall of the village: so much of everything as there really is, and what this one takes from the hero while there are coins in the purse.</summary>
+    private void BuildStall(GameWorldState world, ProjectDocument project, string seller)
+    {
+        Title($"Торгует {seller}"); Words($"Ваше золото: {world.Gold}. В кошельке у продавца: {world.ShopPurse}." + (world.ShopMarkup is > 0 and var more ? $" Вам здесь не доверяют: цены выше на {more}%." : "") + (world.ShopDearth is > 0 and var dearth ? $" В амбаре пустовато: мука и хлеб дороже на {dearth}%." : ""));
+        WrapPanel Shelf(IEnumerable<ShopOffer> offers, bool buys)
+        {
+            var list = new WrapPanel();
+            foreach (var offer in offers)
+            {
+                if (project.Items.FirstOrDefault(i => i.Id == offer.Id) is not { } item) continue; var able = buys ? world.Gold >= offer.Price : offer.Quantity > 0; var have = world.BagStacks.Where(s => s.ItemId == offer.Id).ToList(); var hot = !buys && have.Any(s => s.StolenFrom is not null);
+                var many = buys ? $"есть {offer.Quantity}" : $"у вас {have.Sum(s => s.Quantity)}" + (hot ? ", краденое" : ""); var does = item.Heal is > 0 and var heal ? $" · лечит {heal:0}" : "";
+                var button = Ui.Button(item.Name, () => { send(new PlayerInput { Type = buys ? "buyItem" : "sellItem", ItemId = offer.Id, Quantity = buys ? 1 : null }); returnFocus(); });
+                var words = new StackPanel { Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Children =
+                {
+                    new TextBlock { Text = item.Name, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold }, new TextBlock { Text = many + does, TextWrapping = TextWrapping.Wrap, Foreground = hot ? Ui.Bad : Ui.Muted, FontSize = 11 },
+                    new TextBlock { Text = (buys ? "Купить: " : "Продать: ") + offer.Price + " зол.", FontWeight = FontWeights.SemiBold, Foreground = able ? Ui.Accent : Ui.Bad, FontSize = 12 }
+                } };
+                var card = new DockPanel { Width = 187, HorizontalAlignment = HorizontalAlignment.Left }; var picture = pictures.Of(item, 48, faint: !able); DockPanel.SetDock(picture, Dock.Left); card.Children.Add(picture); card.Children.Add(words); button.Content = card;
+                button.IsEnabled = able; button.Width = 205; button.Padding = new Thickness(8, 4, 8, 4); button.HorizontalContentAlignment = HorizontalAlignment.Stretch; button.Margin = new Thickness(0, 0, 6, 6);
+                System.Windows.Automation.AutomationProperties.SetName(button, $"{(buys ? "Купить" : "Продать")}: {item.Name}, {many}, {offer.Price} зол."); list.Children.Add(button);
+            }
+            return list;
+        }
+        void Show(WrapPanel list, double share) => body.Children.Add(new ScrollViewer { Content = list, MaxHeight = Math.Max(110, target.ActualHeight * share), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        if (world.ShopOffers.Count > 0) Show(Shelf(world.ShopOffers, true), .4); else Words("Всё распродано. Приходите позже.");
+        if (world.ShopBids.Count > 0) { Words("Возьмёт у вас:"); Show(Shelf(world.ShopBids, false), .22); }
+        Answer("Отойти от прилавка (Esc)", true, null, () => send(new PlayerInput { Type = "closeShop" }));
     }
 
     private void Title(string text) => body.Children.Add(new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, Margin = new Thickness(0, 0, 0, 4) });

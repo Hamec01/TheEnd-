@@ -2,6 +2,10 @@
 from pathlib import Path
 from PIL import Image,ImageChops,ImageOps
 import json,copy,hashlib,subprocess,shutil,concurrent.futures,os,sys
+ffmpeg=shutil.which('ffmpeg')
+if not ffmpeg:
+    import imageio_ffmpeg
+    ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
 engine=Path(__file__).resolve().parents[2];out=Path(sys.argv[1])if len(sys.argv)>1 else engine/'art-reviews/cat-palette-variants';pack=engine/'assets/chibi-farm-v1'
 public=Path(os.environ.get('THEEND_ASSET_COMPOSER_ROOT','D:/asset-composer/artifacts/asset-composer'))/'public/asset-packs/chibi-farm-v1'
 m=json.loads((pack/'manifest.json').read_text('utf-8'));palette=json.loads((out/'palette.json').read_text('utf-8'));baseId=next(iter(palette.values())).get('baseId','cat_tabby');motions=[a for a in m['animations']if a['beast']==baseId]
@@ -9,7 +13,7 @@ base=next(s for s in m['species']if s['id']==baseId);hashes=json.loads((out/'sou
 for path,sha in hashes.items():assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==sha
 def mirror(args):
     key,action=args
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','8','-start_number','0','-i',str(out/'frames'/f'{key}_{action}-right-%d.png'),'-vf','hflip','-pix_fmt','rgba','-frames:v','8','-start_number','0',str(out/'frames'/f'{key}_{action}-left-%d.png')],check=True)
+    subprocess.run([ffmpeg,'-v','error','-y','-framerate','8','-start_number','0','-i',str(out/'frames'/f'{key}_{action}-right-%d.png'),'-vf','hflip','-pix_fmt','rgba','-frames:v','8','-start_number','0',str(out/'frames'/f'{key}_{action}-left-%d.png')],check=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=4)as pool:list(pool.map(mirror,[(key,a['action'])for key in palette for a in motions]))
 validation=[]
 for key in palette:
@@ -29,7 +33,7 @@ for key in palette:
 
 def strips(args):
     key,action,direction=args;name=f'{key}_{action}-{direction}.png'
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','8','-start_number','0','-i',str(out/'frames'/f'{key}_{action}-{direction}-%d.png'),'-vf','tile=8x1','-frames:v','1',str(out/name)],check=True)
+    subprocess.run([ffmpeg,'-v','error','-y','-framerate','8','-start_number','0','-i',str(out/'frames'/f'{key}_{action}-{direction}-%d.png'),'-vf','tile=8x1','-frames:v','1',str(out/name)],check=True)
     assert Image.open(out/name).size==(4096,384)
     return name
 tasks=[(key,a['action'],d)for key in palette for a in motions for d in ['right','left']]

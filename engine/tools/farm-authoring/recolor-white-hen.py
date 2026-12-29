@@ -15,14 +15,29 @@ for motion in motions:
         for y in range(b[1],b[3]):
             for x in range(b[0],b[2]):
                 r,g,blue,a=px[x,y]
-                if a<180:continue
+                if a<8:continue
                 hue,sat,value=colorsys.rgb_to_hsv(r/255,g/255,blue/255)
                 rx=(x-b[0])/(b[2]-b[0]);ry=(y-b[1])/(b[3]-b[1])
                 # Track red skin by hue, and thin appendages by the actual silhouette,
                 # so the comb/raised feet keep their colour while pecking or running.
-                skin=(hue<.025 or hue>.975)and sat>.18 and value>.12
-                legs=ry>.45 and thick[x,y]<128
-                beak=.075<hue<.18 and sat>.3 and rx>.75 and thick[x,y]<128
+                # Comb/wattle reds also include their warm painted highlights.
+                # Keep the skin only near the head, not reddish body shadows.
+                skin=(hue<.036 or hue>.975)and sat>.28 and value>.10 and rx>.52
+                # A bounding-box fraction alone included an entire strip of
+                # belly plumage. Feet are anatomical exceptions per pose:
+                # sitting/sleeping hens have no exposed legs, fallen hens
+                # expose them behind the folded wing rather than below it.
+                action=motion['action']
+                if action in ['sleep','sit']:
+                    legs=False
+                elif action=='death' and i>=3:
+                    legs=x<205 and y>299
+                else:
+                    legs=y>=310
+                    if action=='run':legs=ry>.72 and thick[x,y]<128
+                # The beak is at the extreme right of the head, including
+                # its shaded lower half. Do not select the orange neck.
+                beak=.035<hue<.18 and sat>.18 and rx>.94 and value>.08
                 if skin or legs or beak:rects.append(f'<rect x="{x}" y="{y}" width="1" height="1"/>')
         mask='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="384">'+''.join(rects)+'</svg>'
         uri='data:image/png;base64,'+base64.b64encode(raw).decode();maskUri='data:image/svg+xml;base64,'+base64.b64encode(mask.encode()).decode()

@@ -1,0 +1,15 @@
+{
+  "id": "body",
+  "columns": 2,
+  "rows": 2,
+  "parts": [
+    "torso",
+    "neck",
+    "head",
+    "jaw"
+  ],
+  "request": "EXACTLY 4 pieces in a 2column2row grid: topLEFT a complete continuous barrel/torso from rounded rump LEFT to strong shoulder RIGHT, including withers, chest and underbelly but NO neck, legs, head or tail. One seamless torso, not separated muscle balls. TopRIGHT one complete clean long arched NECK from a broad rounded chest attachment at lowerLEFT to narrow poll attachment at upperRIGHT, NO head, ears or mane. Neck diagonal gently curving up-right, smooth coat, broad base and matching warm brown midtone. BottomLEFT horse HEAD skull and muzzle only facing RIGHT, no ears, mane, forelock, neck or lower jaw, no eye (small plain coat for separate eye), well defined nostril; no circular cheek plate. BottomRIGHT narrow LOWER JAW strip facing right including lower muzzle/lip and long smooth upper overlap zone, no head or teeth. All4drawings match one animal exactly.",
+  "prompt": "Use case: precise-object-edit. Make production PAINTED anatomical components for the SAME bay horse in the reference, for native Asset Composer skeletal animation. Preserve reddish brown smooth short coat, soft subtle volumes and charcoal black lower legs/hair; no bodybuilder muscle balls, toy joints or harsh edge highlights. Upper-left diffuse light. Strict RIGHT-facing side view; limb segments oriented vertically for rigging. Each requested piece centered IN ITS OWN EQUAL CELL with at least15% EMPTY margin on all sides. Fully isolated PNG RGBA. Outside silhouettes MUST be actual alpha0, NO coloured haze, NO shadows, glow or semi-transparent brown canvas. Painted material opaque. No text, labels, frame, divider, ground or body parts beyond requested. A cut end has a smooth soft matching-colour overlap zone, NOT dark outlines, sliced flat edges or circular socket rings. EXACTLY 4 pieces in a 2column2row grid: topLEFT a complete continuous barrel/torso from rounded rump LEFT to strong shoulder RIGHT, including withers, chest and underbelly but NO neck, legs, head or tail. One seamless torso, not separated muscle balls. TopRIGHT one complete clean long arched NECK from a broad rounded chest attachment at lowerLEFT to narrow poll attachment at upperRIGHT, NO head, ears or mane. Neck diagonal gently curving up-right, smooth coat, broad base and matching warm brown midtone. BottomLEFT horse HEAD skull and muzzle only facing RIGHT, no ears, mane, forelock, neck or lower jaw, no eye (small plain coat for separate eye), well defined nostril; no circular cheek plate. BottomRIGHT narrow LOWER JAW strip facing right including lower muzzle/lip and long smooth upper overlap zone, no head or teeth. All4drawings match one animal exactly.",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-b8d2c7e1-5622-4a9c-b9d1-0e9cd12f8444.png",
+  "portableSource": "C:/theend/engine/art-reviews/horse-retry-v2/sources/body.png"
+}

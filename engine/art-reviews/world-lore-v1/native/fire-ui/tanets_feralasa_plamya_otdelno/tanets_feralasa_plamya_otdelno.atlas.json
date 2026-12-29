@@ -1,0 +1,244 @@
+{
+  "frames": {
+    "tanets_feralasa_plamya_otdelno_flame_loop_000": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_001": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_002": {
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_003": {
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_004": {
+      "frame": {
+        "x": 512,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_005": {
+      "frame": {
+        "x": 1024,
+        "y": 512,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_006": {
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "tanets_feralasa_plamya_otdelno_flame_loop_007": {
+      "frame": {
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "animations": {
+    "flame_loop": [
+      "tanets_feralasa_plamya_otdelno_flame_loop_000",
+      "tanets_feralasa_plamya_otdelno_flame_loop_001",
+      "tanets_feralasa_plamya_otdelno_flame_loop_002",
+      "tanets_feralasa_plamya_otdelno_flame_loop_003",
+      "tanets_feralasa_plamya_otdelno_flame_loop_004",
+      "tanets_feralasa_plamya_otdelno_flame_loop_005",
+      "tanets_feralasa_plamya_otdelno_flame_loop_006",
+      "tanets_feralasa_plamya_otdelno_flame_loop_007"
+    ]
+  },
+  "clipsMeta": {
+    "flame_loop": {
+      "fps": 16,
+      "durationMs": 500,
+      "loops": true,
+      "frameCount": 8,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "Asset Composer",
+    "version": "1.0",
+    "image": "tanets_feralasa_plamya_otdelno.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1536,
+      "h": 1536
+    },
+    "scale": "1",
+    "entity": {
+      "id": "tree_feralas_dance_animated",
+      "name": "Танец Фераласа · пламя отдельно"
+    },
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    }
+  }
+}

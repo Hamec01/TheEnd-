@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+const composer=process.env.THEEND_ASSET_COMPOSER_ROOT||'E:/vectoreditor/artifacts/asset-composer';
+const require=createRequire(resolve(composer,'package.json'));
+const {Resvg}=require('@resvg/resvg-js');
+const root=resolve(process.argv[2]);
+const jobs=JSON.parse(fs.readFileSync(resolve(root,'packing.json'),'utf8'));
+for(const j of jobs)fs.writeFileSync(j.png,new Resvg(fs.readFileSync(j.svg)).render().asPng());
+console.log(`Rendered ${jobs.length} framed original paintings through native SVG rasterizer`);

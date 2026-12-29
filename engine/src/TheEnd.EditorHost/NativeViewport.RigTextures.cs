@@ -105,8 +105,12 @@ public sealed partial class NativeViewport
         // The handle is the narrow part at the bottom: the fist closes a little above its end, round the middle of what is drawn there.
         float Middle(int y)
         {
-            var xs = Enumerable.Range(0, w).Where(x => Solid(x, y)).ToList();
-            return xs.Count == 0 ? w / 2f : (xs.Min() + xs.Max()) / 2f;
+            // The widest piece in this row is the handle: a sabre's guard runs beside it as a thin bow, with air between.
+            int from = 0, wide = 0, start = -1;
+            for (var x = 0; x <= w; x++)
+                if (x < w && Solid(x, y)) { if (start < 0) start = x; }
+                else if (start >= 0) { if (x - start > wide) (from, wide) = (start, x - start); start = -1; }
+            return wide == 0 ? w / 2f : from + (wide - 1) / 2f;
         }
         var height = bottom - top;
         var gripY = bottom - height * .1f;

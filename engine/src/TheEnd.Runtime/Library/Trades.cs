@@ -5,6 +5,9 @@ namespace TheEnd.Runtime.Library;
 /// <summary>A trade of a village: what it is called, how many hands a village wants for it, and what character leans to it.</summary>
 public sealed record Trade(string Id, string Name, string Woman, int Hands, double Need, Func<NpcPersonalityProfile, double> Leans)
 {
+    /// <summary>The hours of the trade: a ploughman is up before the sun, a trader waits for those who come after their own work.</summary>
+    public double From { get; init; } = 7;
+    public double To { get; init; } = 17.5;
     public string Call(bool woman) => woman ? Woman : Name;
 }
 
@@ -14,18 +17,19 @@ public sealed record Trade(string Id, string Name, string Woman, int Hands, doub
 /// </summary>
 public static class Trades
 {
-    public const string Farmer = "farmer", Herder = "herder", Baker = "baker", Woodcutter = "woodcutter", Herbalist = "herbalist", Fisher = "fisher", Smith = "smith", Bath = "bathkeeper", Trader = "trader", Mender = "carpenter";
+    public const string Farmer = "farmer", Herder = "herder", Baker = "baker", Woodcutter = "woodcutter", Herbalist = "herbalist", Fisher = "fisher", Smith = "smith", Bath = "bathkeeper", Trader = "trader", Mender = "carpenter", Gatherer = "gatherer";
     public static readonly IReadOnlyList<Trade> All =
     [
-        new(Farmer, "Пахарь", "Пахарка", 3, 1.3, p => .6 * p.Industriousness + .3 * p.Loyalty - .2 * p.Curiosity),
+        new(Farmer, "Пахарь", "Пахарка", 3, 1.3, p => .6 * p.Industriousness + .3 * p.Loyalty - .2 * p.Curiosity) { From = 5, To = 13 },
         new(Herder, "Скотник", "Скотница", 2, 1.2, p => .7 * Kind(p) + .2 * p.Industriousness - .1 * p.Greed),
-        new(Baker, "Пекарь", "Пекарь", 1, 1.1, p => .4 * p.Sociability + .3 * Kind(p) + .2 * p.Industriousness),
+        new(Baker, "Пекарь", "Пекарь", 1, 1.1, p => .4 * p.Sociability + .3 * Kind(p) + .2 * p.Industriousness) { From = 7, To = 15 },
         new(Woodcutter, "Лесоруб", "Лесоруб", 2, 1, p => .4 * p.Courage + .3 * p.Industriousness - .4 * p.Sociability),
         new(Herbalist, "Травник", "Травница", 1, .8, p => .6 * p.Curiosity + .4 * Kind(p)),
         new(Fisher, "Рыбак", "Рыбачка", 2, .9, p => -.5 * p.Sociability - .3 * p.Industriousness - .3 * Temper(p)),
         new(Smith, "Кузнец", "Кузнец", 1, .9, p => .4 * p.Industriousness + .3 * Temper(p) + .3 * p.Courage),
         new(Bath, "Банщик", "Банщица", 1, .5, p => .5 * p.Sociability - .3 * p.Industriousness + .2 * Kind(p)),
-        new(Trader, "Торговец", "Торговка", 1, .6, p => .6 * p.Greed + .4 * p.Sociability - .1 * p.Honesty),
+        new(Trader, "Торговец", "Торговка", 1, .6, p => .6 * p.Greed + .4 * p.Sociability - .1 * p.Honesty) { From = 8, To = 18 },
+        new(Gatherer, "Собиратель", "Собирательница", 2, 1.1, p => .4 * p.Curiosity + .3 * Kind(p) + .2 * p.Industriousness - .3 * p.Sociability) { From = 6, To = 14 },
         new(Mender, "Плотник", "Плотница", 1, .8, p => .5 * p.Industriousness + .3 * p.Curiosity + .1 * p.Honesty),
     ];
     private static double Kind(NpcPersonalityProfile p) => p.Kindness ?? 0;

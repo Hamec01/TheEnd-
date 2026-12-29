@@ -1,0 +1,15 @@
+{
+  "species": "hen_white",
+  "action": "hurt",
+  "fps": 16,
+  "durationMs": 500,
+  "loop": false,
+  "profiles": [
+    "right",
+    "left"
+  ],
+  "xray": {
+    "supported": false,
+    "reason": "Full painted cels contain one root bone; anatomical rig colors, depth and skeleton review are unsupported by the shared buildAnimationReview."
+  }
+}

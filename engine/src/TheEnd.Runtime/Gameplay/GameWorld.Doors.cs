@@ -68,7 +68,7 @@ public sealed partial class GameWorld
             if (Distance(player.X, player.Z, x, z) > ReachDoor) { player.Order = "none"; Event("error", "Не подойти к двери: путь перекрыт."); return; }
         }
         var order = player.Order; player.Order = "none"; player.OrderTargetId = null;
-        if (order == "leave") Leave(player, room!); else if (order == "knock") Knock(door!); else Open(player, door!);
+        if (order == "leave") Leave(player, room!); else if (order == "knock") Knock(door!); else if (order == "deliver") { if (BarnShut(door!.PlacementId)) Event("locked", "Амбар на ночь заперт.", door.Foot.X, door.Foot.Z); else Deliver(door.PlacementId); } else Open(player, door!);
     }
     private void Knock(WorldDoor door)
     {
@@ -77,6 +77,7 @@ public sealed partial class GameWorld
     private void Open(Actor player, WorldDoor door)
     {
         if (player.ArenaRunId is null && TowerWay(player, door)) return;
+        if (BarnShut(door.PlacementId)) { Event("locked", "Амбар на ночь заперт.", door.Foot.X, door.Foot.Z); return; }
         if (!door.Open || project.Rooms.Find(r => r.Id == door.RoomId) is not { } room) { Event("locked", "Заперто.", door.Foot.X, door.Foot.Z); return; }
         if (player.ArenaRunId is not null) { Event("error", "Сначала закончите бой на арене."); return; }
         var (x, z) = Rooms.Exit(room); enteredDoorId = door.PlacementId; MoveHero(player, x, z - .9, 0, -1);

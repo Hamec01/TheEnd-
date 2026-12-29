@@ -1,0 +1,1832 @@
+{
+  "prepared": [
+    "dog_mastiff"
+  ],
+  "pending": [],
+  "frames": [
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        51,
+        101,
+        336,
+        279
+      ],
+      "placement": [
+        84,
+        56,
+        337,
+        280
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        493,
+        98,
+        337,
+        282
+      ],
+      "placement": [
+        83,
+        53,
+        338,
+        283
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        933,
+        94,
+        340,
+        286
+      ],
+      "placement": [
+        80,
+        49,
+        341,
+        287
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1376,
+        94,
+        341,
+        286
+      ],
+      "placement": [
+        79,
+        49,
+        342,
+        287
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        45,
+        539,
+        342,
+        284
+      ],
+      "placement": [
+        78,
+        51,
+        343,
+        285
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        486,
+        546,
+        344,
+        277
+      ],
+      "placement": [
+        76,
+        58,
+        345,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        930,
+        546,
+        344,
+        277
+      ],
+      "placement": [
+        77,
+        58,
+        345,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "idle",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-idle.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1376,
+        546,
+        341,
+        277
+      ],
+      "placement": [
+        79,
+        58,
+        342,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        47,
+        105,
+        342,
+        276
+      ],
+      "placement": [
+        80,
+        59,
+        343,
+        277
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        485,
+        104,
+        348,
+        277
+      ],
+      "placement": [
+        75,
+        58,
+        349,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        925,
+        105,
+        352,
+        276
+      ],
+      "placement": [
+        72,
+        59,
+        353,
+        277
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1365,
+        102,
+        355,
+        279
+      ],
+      "placement": [
+        68,
+        56,
+        356,
+        280
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        36,
+        544,
+        354,
+        281
+      ],
+      "placement": [
+        69,
+        54,
+        355,
+        282
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        486,
+        547,
+        347,
+        275
+      ],
+      "placement": [
+        76,
+        60,
+        348,
+        276
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        925,
+        548,
+        352,
+        277
+      ],
+      "placement": [
+        72,
+        58,
+        353,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "walk",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-walk.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1375,
+        549,
+        344,
+        275
+      ],
+      "placement": [
+        78,
+        60,
+        345,
+        276
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        58,
+        117,
+        336,
+        259
+      ],
+      "placement": [
+        91,
+        76,
+        337,
+        260
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        478,
+        110,
+        365,
+        262
+      ],
+      "placement": [
+        68,
+        73,
+        366,
+        263
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        907,
+        106,
+        384,
+        251
+      ],
+      "placement": [
+        54,
+        70,
+        386,
+        252
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1352,
+        102,
+        391,
+        216
+      ],
+      "placement": [
+        55,
+        119,
+        393,
+        217
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        37,
+        550,
+        375,
+        237
+      ],
+      "placement": [
+        70,
+        98,
+        376,
+        238
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        480,
+        558,
+        363,
+        255
+      ],
+      "placement": [
+        70,
+        68,
+        364,
+        256
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        928,
+        562,
+        359,
+        256
+      ],
+      "placement": [
+        75,
+        79,
+        360,
+        257
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "run",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-run.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1387,
+        562,
+        337,
+        258
+      ],
+      "placement": [
+        90,
+        77,
+        338,
+        259
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        49,
+        98,
+        339,
+        283
+      ],
+      "placement": [
+        82,
+        52,
+        340,
+        284
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        492,
+        138,
+        357,
+        243
+      ],
+      "placement": [
+        82,
+        92,
+        358,
+        244
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        935,
+        166,
+        354,
+        215
+      ],
+      "placement": [
+        82,
+        120,
+        355,
+        216
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1379,
+        179,
+        348,
+        202
+      ],
+      "placement": [
+        82,
+        133,
+        349,
+        203
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        49,
+        620,
+        354,
+        205
+      ],
+      "placement": [
+        82,
+        130,
+        355,
+        206
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        492,
+        618,
+        356,
+        207
+      ],
+      "placement": [
+        82,
+        128,
+        357,
+        208
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        935,
+        619,
+        358,
+        206
+      ],
+      "placement": [
+        82,
+        129,
+        359,
+        207
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "eat",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-eat.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1380,
+        542,
+        339,
+        283
+      ],
+      "placement": [
+        83,
+        52,
+        340,
+        284
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        31,
+        164,
+        388,
+        180
+      ],
+      "placement": [
+        64,
+        155,
+        390,
+        181
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        474,
+        162,
+        389,
+        182
+      ],
+      "placement": [
+        64,
+        153,
+        391,
+        183
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        917,
+        157,
+        390,
+        187
+      ],
+      "placement": [
+        64,
+        148,
+        392,
+        188
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1361,
+        149,
+        384,
+        195
+      ],
+      "placement": [
+        64,
+        140,
+        386,
+        196
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        31,
+        597,
+        387,
+        191
+      ],
+      "placement": [
+        64,
+        144,
+        389,
+        192
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        474,
+        608,
+        389,
+        180
+      ],
+      "placement": [
+        64,
+        155,
+        391,
+        181
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        917,
+        610,
+        389,
+        178
+      ],
+      "placement": [
+        64,
+        157,
+        391,
+        179
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sleep",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sleep.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1361,
+        612,
+        389,
+        176
+      ],
+      "placement": [
+        64,
+        159,
+        391,
+        177
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        50,
+        100,
+        338,
+        281
+      ],
+      "placement": [
+        83,
+        54,
+        339,
+        282
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        491,
+        115,
+        363,
+        268
+      ],
+      "placement": [
+        81,
+        67,
+        364,
+        269
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        931,
+        87,
+        336,
+        294
+      ],
+      "placement": [
+        78,
+        41,
+        337,
+        295
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1373,
+        143,
+        355,
+        239
+      ],
+      "placement": [
+        76,
+        96,
+        356,
+        240
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        46,
+        551,
+        349,
+        274
+      ],
+      "placement": [
+        79,
+        61,
+        350,
+        275
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        486,
+        542,
+        347,
+        283
+      ],
+      "placement": [
+        76,
+        52,
+        348,
+        284
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        932,
+        542,
+        343,
+        282
+      ],
+      "placement": [
+        79,
+        53,
+        344,
+        283
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "hurt",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-hurt.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1377,
+        542,
+        342,
+        282
+      ],
+      "placement": [
+        80,
+        53,
+        343,
+        283
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        49,
+        101,
+        338,
+        280
+      ],
+      "placement": [
+        82,
+        55,
+        339,
+        281
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        484,
+        115,
+        349,
+        269
+      ],
+      "placement": [
+        74,
+        66,
+        350,
+        270
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        913,
+        149,
+        361,
+        241
+      ],
+      "placement": [
+        60,
+        94,
+        362,
+        242
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1352,
+        238,
+        401,
+        156
+      ],
+      "placement": [
+        55,
+        179,
+        403,
+        157
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        22,
+        645,
+        401,
+        156
+      ],
+      "placement": [
+        55,
+        179,
+        403,
+        157
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        465,
+        645,
+        402,
+        156
+      ],
+      "placement": [
+        55,
+        179,
+        404,
+        157
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        909,
+        645,
+        401,
+        156
+      ],
+      "placement": [
+        56,
+        179,
+        403,
+        157
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "death",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-death.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1352,
+        645,
+        401,
+        156
+      ],
+      "placement": [
+        55,
+        179,
+        403,
+        157
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        52,
+        66,
+        334,
+        327
+      ],
+      "placement": [
+        85,
+        8,
+        335,
+        328
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        499,
+        65,
+        332,
+        328
+      ],
+      "placement": [
+        89,
+        7,
+        333,
+        329
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        938,
+        66,
+        336,
+        327
+      ],
+      "placement": [
+        85,
+        8,
+        337,
+        328
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1371,
+        66,
+        347,
+        327
+      ],
+      "placement": [
+        74,
+        8,
+        348,
+        328
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        50,
+        510,
+        337,
+        327
+      ],
+      "placement": [
+        83,
+        8,
+        338,
+        328
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        493,
+        510,
+        338,
+        326
+      ],
+      "placement": [
+        83,
+        9,
+        339,
+        327
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        933,
+        510,
+        341,
+        326
+      ],
+      "placement": [
+        80,
+        9,
+        342,
+        327
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "sit",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-sit.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1377,
+        510,
+        341,
+        327
+      ],
+      "placement": [
+        80,
+        8,
+        342,
+        328
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        51,
+        112,
+        339,
+        269
+      ],
+      "placement": [
+        84,
+        66,
+        340,
+        270
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        493,
+        105,
+        336,
+        276
+      ],
+      "placement": [
+        83,
+        59,
+        337,
+        277
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        936,
+        97,
+        337,
+        284
+      ],
+      "placement": [
+        83,
+        51,
+        338,
+        285
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1379,
+        88,
+        338,
+        293
+      ],
+      "placement": [
+        82,
+        42,
+        339,
+        294
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        49,
+        532,
+        337,
+        293
+      ],
+      "placement": [
+        82,
+        42,
+        338,
+        294
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        493,
+        542,
+        336,
+        283
+      ],
+      "placement": [
+        83,
+        52,
+        337,
+        284
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        937,
+        544,
+        336,
+        281
+      ],
+      "placement": [
+        84,
+        54,
+        337,
+        282
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "alert",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-alert.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1379,
+        548,
+        340,
+        277
+      ],
+      "placement": [
+        82,
+        58,
+        341,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        37,
+        120,
+        351,
+        262
+      ],
+      "placement": [
+        70,
+        73,
+        352,
+        263
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        481,
+        120,
+        358,
+        262
+      ],
+      "placement": [
+        71,
+        73,
+        359,
+        263
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        923,
+        122,
+        363,
+        260
+      ],
+      "placement": [
+        70,
+        75,
+        364,
+        261
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1365,
+        123,
+        369,
+        259
+      ],
+      "placement": [
+        68,
+        76,
+        370,
+        260
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        34,
+        568,
+        368,
+        258
+      ],
+      "placement": [
+        67,
+        77,
+        369,
+        259
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        480,
+        567,
+        360,
+        259
+      ],
+      "placement": [
+        70,
+        76,
+        361,
+        260
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        925,
+        566,
+        357,
+        260
+      ],
+      "placement": [
+        72,
+        75,
+        358,
+        261
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "guard",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-guard.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1369,
+        565,
+        354,
+        261
+      ],
+      "placement": [
+        72,
+        74,
+        355,
+        262
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        54,
+        110,
+        322,
+        270
+      ],
+      "placement": [
+        87,
+        65,
+        323,
+        271
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        486,
+        153,
+        352,
+        227
+      ],
+      "placement": [
+        76,
+        108,
+        353,
+        228
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        923,
+        134,
+        377,
+        243
+      ],
+      "placement": [
+        70,
+        92,
+        378,
+        244
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1354,
+        157,
+        393,
+        220
+      ],
+      "placement": [
+        57,
+        115,
+        395,
+        221
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        30,
+        576,
+        378,
+        245
+      ],
+      "placement": [
+        63,
+        90,
+        379,
+        246
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        476,
+        567,
+        354,
+        255
+      ],
+      "placement": [
+        66,
+        80,
+        355,
+        256
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        927,
+        557,
+        338,
+        267
+      ],
+      "placement": [
+        74,
+        68,
+        339,
+        268
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "attack",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-attack.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1386,
+        554,
+        321,
+        270
+      ],
+      "placement": [
+        89,
+        65,
+        322,
+        271
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 0,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        50,
+        104,
+        336,
+        277
+      ],
+      "placement": [
+        83,
+        58,
+        337,
+        278
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 1,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        494,
+        94,
+        337,
+        286
+      ],
+      "placement": [
+        84,
+        49,
+        338,
+        287
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 2,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        938,
+        89,
+        336,
+        291
+      ],
+      "placement": [
+        85,
+        44,
+        337,
+        292
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 3,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1379,
+        86,
+        339,
+        294
+      ],
+      "placement": [
+        82,
+        41,
+        340,
+        295
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 4,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        50,
+        536,
+        337,
+        289
+      ],
+      "placement": [
+        83,
+        46,
+        338,
+        290
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 5,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        494,
+        545,
+        337,
+        280
+      ],
+      "placement": [
+        84,
+        55,
+        338,
+        281
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 6,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        938,
+        547,
+        335,
+        278
+      ],
+      "placement": [
+        85,
+        57,
+        336,
+        279
+      ]
+    },
+    {
+      "id": "dog_mastiff",
+      "action": "voice",
+      "frame": 7,
+      "source": "C:/theend/engine/tools/farm-authoring/continuation-current/dog_mastiff-voice.png",
+      "scale": 1.003921568627451,
+      "crop": [
+        1382,
+        548,
+        335,
+        277
+      ],
+      "placement": [
+        85,
+        58,
+        336,
+        278
+      ]
+    }
+  ]
+}

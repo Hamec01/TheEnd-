@@ -275,8 +275,8 @@ public sealed class CoverField
             TerrainStroke[] Near(IReadOnlyList<TerrainStroke> all, double more) => [.. all.Where(s => TerrainRaster.Reaches(s, x0 - more, z0 - more, x1 + more, z1 + more))];
             rocks = Near(field.rocks, around); woods = Near(field.woods, around); ground = Near(field.ground, Math.Max(around * 1.5, (x1 - x0) / 4 + Math.Max(field.Wide, field.Tall)));
             var more = Math.Max(around * 1.5, 1); Wet = ground.Any(Bars); if (Wet || field.land is null) return;
-            var under = new HashSet<string>(StringComparer.Ordinal); field.land.Collect(x0 - more, z0 - more, x1 + more, z1 + more, under); Wet = under.Any(id => id == "road" || TerrainMaterials.Find(id)?.Water == true);
-            static bool Bars(TerrainStroke s) => s.Material == "road" || TerrainMaterials.Find(s.Material)?.Water == true;
+            var under = new HashSet<string>(StringComparer.Ordinal); field.land.Collect(x0 - more, z0 - more, x1 + more, z1 + more, under); Wet = under.Any(id => TerrainMaterials.Kept(id) || TerrainMaterials.Find(id)?.Water == true);
+            static bool Bars(TerrainStroke s) => TerrainMaterials.Kept(s.Material) || TerrainMaterials.Find(s.Material)?.Water == true;
         }
         /// <summary>There may be water or a road here or near.</summary>
         internal bool Wet { get; }
@@ -288,7 +288,7 @@ public sealed class CoverField
                 double step = 2.5 * scale; int wide = (int)Math.Ceiling(item.Width * .92 / step), tall = (int)Math.Ceiling(item.Height / step);
                 for (var v = 0; v <= tall; v++)
                     for (var u = 0; u <= wide; u++)
-                        if (GroundAt(item.X + item.Width * .92 * ((double)u / wide - .5), item.Bottom - item.Height * v / tall) is { } here && (here.Id == "road" || here.Water && v * step < item.Height * .4)) return false;
+                        if (GroundAt(item.X + item.Width * .92 * ((double)u / wide - .5), item.Bottom - item.Height * v / tall) is { } here && (TerrainMaterials.Kept(here.Id) || here.Water && v * step < item.Height * .4)) return false;
             }
             foreach (var free in field.clearings.Near(item.X, item.Z, 0))
                 if (Math.Abs(free.X - item.X) < item.Width / 2 + free.Radius && free.Z < item.Bottom + free.Radius && free.Z > item.Top - free.Radius) return false;
@@ -349,11 +349,11 @@ public sealed class CoverField
         }
         private bool Free(in CoverItem item)
         {
-            if (GroundAt(item.X, item.Z) is { } here && (here.Water || here.Id == "road")) return false;
+            if (GroundAt(item.X, item.Z) is { } here && (here.Water || TerrainMaterials.Kept(here.Id))) return false;
             if (item.Plant.Mountain)
             {
                 // A road through the mountains is a pass: nothing stands on it nor hides it.
-                for (var up = 0; up < 5; up++) for (var across = -2; across <= 2; across++) if (GroundAt(item.X + item.Width * across * .2, item.Z - item.Height * up * .2)?.Id == "road") return false;
+                for (var up = 0; up < 5; up++) for (var across = -2; across <= 2; across++) if (TerrainMaterials.Kept(GroundAt(item.X + item.Width * across * .2, item.Z - item.Height * up * .2)?.Id)) return false;
             }
             else if (item.Plant.Group == "trees" && Glade(item.X, item.Z)) return false;
             if (item.Plant.Mountain) foreach (var side in new[] { -.4, -.2, .2, .4 }) if (GroundAt(item.X + item.Width * side, item.Z - item.Width * .1) is { Water: true }) return false;
@@ -383,7 +383,7 @@ public sealed class CoverField
             massifs[key] = here = peaks.Length == 0 ? null : (new Region(this, x0, z0, x0 + side, z0 + side), peaks);
         }
         if (here is not { } massif) return false;
-        foreach (var peak in massif.Peaks) if (peak.Covers(x, z)) return massif.Near.GroundAt(x, z)?.Id != "road";
+        foreach (var peak in massif.Peaks) if (peak.Covers(x, z)) return !TerrainMaterials.Kept(massif.Near.GroundAt(x, z)?.Id);
         return false;
     }
     /// <summary>The ground drawn at a point; null where nothing is.</summary>

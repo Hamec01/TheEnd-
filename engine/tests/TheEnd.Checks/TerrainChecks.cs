@@ -8,7 +8,11 @@ static class TerrainChecks
     public static void Run(Action<bool, string> check)
     {
         // Every material the brush offers is one the schema accepts, and every paint material has a texture even without the pack.
-        var schemaMaterials = new[] { "grass", "dirt", "sand", "water", "road", "erase", "swamp", "blocked", "walkable", "danger", "meadow", "steppe", "gravel", "rock", "desert", "snow", "mud", "shallow", "deepwater", "height_raise", "height_lower", "height_flat", "height_smooth", "height_cliff", "height_cliff_high" };
+        TerrainStroke Rule(string material, double radius, params double[] xs) => TerrainMaterials.Stroke("s" + material + radius + xs[0], "world-main", material, radius, [.. xs.Select(x => new WorldPoint { X = x, Z = 50 })]);
+        double Area(params TerrainStroke[] all) => TerrainMasks.Shown(all).Sum(m => m.Width * m.Depth); var passage = Rule("walkable", 2, 50); var alone = Area(passage);
+        check(Math.Abs(alone - Math.PI * 4) < .4 && Area(passage, Rule("erase", 3, 50)) == 0 && Area(passage, Rule("steppe", 3, 50)) == 0 && Area(Rule("grass", 3, 50), passage) == alone
+            && Area(passage, Rule("erase", 2, 52)) is var part && part > 1 && part < alone - 1 && Area(passage, Rule("forest_leaf", 3, 50)) == alone, "terrain: an erased or overpainted rule is shown no more, half erased by half");
+        var schemaMaterials = new[] { "grass", "dirt", "sand", "water", "road", "erase", "swamp", "field", "blocked", "walkable", "danger", "meadow", "steppe", "gravel", "rock", "desert", "snow", "mud", "shallow", "deepwater", "height_raise", "height_lower", "height_flat", "height_smooth", "height_cliff", "height_cliff_high" };
         check(TerrainMaterials.All.Where(m => !m.IsCover).All(m => schemaMaterials.Contains(m.Id)) && TerrainMaterials.All.Select(m => m.Id).Distinct().Count() == TerrainMaterials.All.Count,
             "terrain: every brush material is a schema material, each once");
         var textures = TerrainMaterials.All.Where(m => m.Kind == "paint").ToDictionary(m => m.Id, m => TerrainRaster.Texture(m, _ => null));

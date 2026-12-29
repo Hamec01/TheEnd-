@@ -1,0 +1,46 @@
+{
+  "accepted": 121,
+  "byFamily": {
+    "vein": 8,
+    "tree": 32,
+    "node": 34,
+    "plant": 33,
+    "bush": 7,
+    "cactus": 2,
+    "moss": 3,
+    "mushroom": 2
+  },
+  "nativeUIExports": {
+    "veins": {
+      "sheets": 3,
+      "frames": 3
+    },
+    "tree": {
+      "sheets": 12,
+      "frames": 12
+    },
+    "node": {
+      "sheets": 9,
+      "frames": 9
+    },
+    "flora": {
+      "sheets": 21,
+      "frames": 21
+    },
+    "fire": {
+      "sheets": 1,
+      "frames": 8
+    }
+  },
+  "treeTrunks": 32,
+  "separateFlameFrames": 8,
+  "gameSpriteBytes": 18266523,
+  "checks": [
+    "all selected rows accepted",
+    "all native UI atlas frames nonempty",
+    "tree anchors normalized",
+    "separate wood and eight distinct flame frames",
+    "animation source hashes",
+    "preserved attachment camera"
+  ]
+}

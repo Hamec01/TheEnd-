@@ -26,7 +26,7 @@ public sealed record TargetCard(string Name, string About, string Hint, double S
         if (young) mood = "детёныш, " + mood;
         // Somebody of a village has a name, a trade and something they are at.
         if (person is { CurrentGoal: GameWorld.VillageLife } && !enemy)
-            mood = (Trades.Of(person.CurrentRole)?.Call(character.SocialRole == GameWorld.VillageWomanRole).ToLowerInvariant() ?? "без дела") + person.CurrentActivity switch { "work" => " · за работой", "eat" => " · ест", "socialize" => " · отдыхает с людьми", "sleep" => " · идёт спать", "wander" => " · гуляет", _ => " · отдыхает" };
+            mood = (Trades.Of(person.CurrentRole)?.Call(character.SocialRole == GameWorld.VillageWomanRole).ToLowerInvariant() ?? "без дела") + (actor.Work switch { "plough" => " · пашет", "sow" => " · сеет", "reap" => " · косит", "carry" => " · несёт снопы", "thresh" => " · молотит", "grind" => " · мелет муку", _ => null } ?? person.CurrentActivity switch { "work" => " · за работой", "eat" => " · ест", "socialize" => " · отдыхает с людьми", "sleep" => " · идёт спать", "wander" => " · гуляет", _ => " · отдыхает" });
         return new(person?.Name ?? character.Name, character.Level is { } level ? $"ур. {level} · {mood}" : mood, beast && !enemy ? "" : enemy || beast ? armed ? "" : "Z — достать оружие" : "ПКМ ещё раз — поговорить",
             Math.Clamp(actor.Hp / Math.Max(1, actor.MaxHp), 0, 1), $"{Math.Ceiling(actor.Hp):0} / {actor.MaxHp:0}", !enemy && !beast);
     }

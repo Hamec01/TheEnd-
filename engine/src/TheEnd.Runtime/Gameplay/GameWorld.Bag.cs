@@ -42,7 +42,7 @@ public sealed partial class GameWorld
     }
     private long Liftable(ItemStack stack) => stack.MassGrams == 0 ? stack.Quantity : Math.Max(0, (carry.HardGrams(SpentPoints) - CarriedGrams) / stack.MassGrams);
     private string WhyNot(ItemStack stack) => Liftable(stack) == 0 ? "слишком тяжело" : "нет места в сумке";
-    private string Told(ItemStack stack) => (ItemOf(stack.ItemId)?.Name ?? stack.ItemId) + (stack.Quantity > 1 ? $" ×{stack.Quantity}" : "");
+    private string Told(ItemStack stack) => (ItemOf(stack.ItemId)?.Name ?? stack.ItemId) + (stack.StolenFrom is not null ? " (краденое)" : "") + (stack.Quantity > 1 ? $" ×{stack.Quantity}" : "");
 
     // ---------- Getting and losing ----------
     /// <summary>Takes as many as the hero can carry; returns how many. The caller says what becomes of the rest.</summary>
@@ -115,7 +115,9 @@ public sealed partial class GameWorld
         QuestEvent("useItem", id);
         TryTriggerQuestInteraction("item_use", id);
         if (item.Kind == "quest") { Event("item", $"Использовано: {item.Name}."); return; }
+        if (item.EatSeconds > 0 && meal is not null) { Event("info", "Вы ещё жуёте."); return; }
         if ((at = StackAt(id, index)) >= 0) InventoryRules.Take(bag, at, 1); // a quest may have taken it meanwhile
+        if (item.EatSeconds > 0) { Eat(item); return; }
         var healed = Math.Min(player.MaxHp - player.Hp, item.Heal ?? 0); player.Hp += healed;
         Event("item", $"{item.Name}: +{healed:0} здоровья.");
     }
@@ -132,6 +134,8 @@ public sealed partial class GameWorld
     {
         if (StackAt(id, null) < 0 || !items.TryGetValue(id, out var item)) return;
         if (!(item.CanSell ?? (item.Kind != "quest"))) { Event("error", $"Квестовый предмет «{item.Name}» нельзя продать."); return; }
+        if (ShopNpcId is { } shop && Find(shop) is { } trader && bag[StackAt(id, null)] is { StolenFrom: not null } hot && Wonders(trader, hot, out var theft)) { CatchSeller(trader, theft!); return; }
+        if (ShopNpcId is { } stall && Dealer(Find(stall)) is { } dealer) { SellAt(dealer, id); return; }
         RemoveItem(id);
         Gold += item.Price;
         Event("item", $"Продано: {item.Name} (+{item.Price} золота).");

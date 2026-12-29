@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "id": "field-v1",
+  "name": "THE END · Поле",
+  "pixelsPerMetre": 200,
+  "assets": [
+    {
+      "id": "wheat_1",
+      "name": "Всходы",
+      "file": "wheat_1.png",
+      "width": 61,
+      "height": 56,
+      "metres": 0.305,
+      "pivot": [
+        30.5,
+        52
+      ],
+      "source": "Planetki/Assets/buildings/foraging/extracted/wheat_field_stage_1.png",
+      "sha256": "1b6f271ee590bf30ad1002d37d87e4b0d96445e7b5f51ea501017c93d9745a40"
+    },
+    {
+      "id": "wheat_2",
+      "name": "Зелень",
+      "file": "wheat_2.png",
+      "width": 103,
+      "height": 100,
+      "metres": 0.515,
+      "pivot": [
+        51.5,
+        96
+      ],
+      "source": "Planetki/Assets/buildings/foraging/extracted/wheat_field_stage_2.png",
+      "sha256": "377efd07b7eb3a44de79d3fa5806232100a7e7b3e4e556348b69f1fb08f8bdf1"
+    },
+    {
+      "id": "wheat_3",
+      "name": "Пшеница в рост",
+      "file": "wheat_3.png",
+      "width": 159,
+      "height": 144,
+      "metres": 0.795,
+      "pivot": [
+        79.5,
+        140
+      ],
+      "source": "Planetki/Assets/buildings/foraging/extracted/wheat_field_stage_3.png",
+      "sha256": "3cc9c3369de6325ccfd6c496a9f54bc952653eac719a12513f248fbbbc994d42"
+    },
+    {
+      "id": "wheat_4",
+      "name": "Колос наливается",
+      "file": "wheat_4.png",
+      "width": 192,
+      "height": 184,
+      "metres": 0.96,
+      "pivot": [
+        96.0,
+        180
+      ],
+      "source": "Planetki/Assets/buildings/foraging/extracted/wheat_field_stage_4.png",
+      "sha256": "0410e5ba90fd9313452ecb07ddb0d19557b0858fc5cf9e01e63a306fa9b31fcf"
+    },
+    {
+      "id": "wheat_5",
+      "name": "Спелая пшеница",
+      "file": "wheat_5.png",
+      "width": 216,
+      "height": 200,
+      "metres": 1.08,
+      "pivot": [
+        108.0,
+        196
+      ],
+      "source": "Planetki/Assets/buildings/foraging/extracted/wheat_field_stage_5.png",
+      "sha256": "54abd86cbf59f4c311f64d468beeed749977c9c02403f6d326cc5970b87c54fc"
+    },
+    {
+      "id": "wheat_6",
+      "name": "Стерня",
+      "file": "wheat_6.png",
+      "width": 85,
+      "height": 68,
+      "metres": 0.425,
+      "pivot": [
+        42.5,
+        64
+      ],
+      "source": "Planetki/Assets/buildings/foraging/extracted/wheat_field_stage_6.png",
+      "sha256": "c459bd1b354248d002c071de624bd78b7e6b8e36c30b2b5dec8cf2e43b8bee8f"
+    },
+    {
+      "id": "sheaf",
+      "name": "Сноп пшеницы",
+      "file": "sheaf.png",
+      "width": 148,
+      "height": 180,
+      "metres": 0.74,
+      "pivot": [
+        74.0,
+        174
+      ],
+      "source": "chibi-tokens-v1/work_tools_7",
+      "sha256": "a4268e9c085b4784f20401f5b2a9761166e3ce65457afd374baeaad0ebbe079b"
+    },
+    {
+      "id": "flail_handle",
+      "name": "Рукоять цепа",
+      "file": "flail_handle.png",
+      "width": 33,
+      "height": 230,
+      "metres": 0.165,
+      "pivot": [
+        16.5,
+        207.0
+      ],
+      "source": "Planetki/farm_tools",
+      "sha256": "d0bf4df5bf08703af70f93df73373b715d4a84ddffa9eb32720fcbdda9ca7e18"
+    },
+    {
+      "id": "flail_beater",
+      "name": "Било цепа",
+      "file": "flail_beater.png",
+      "width": 33,
+      "height": 144,
+      "metres": 0.165,
+      "pivot": [
+        16.5,
+        4
+      ],
+      "source": "Planetki/farm_tools",
+      "sha256": "373149aa8b25ca92792c6326bcf35699fb525b2156f24b3b835f3a04fcd0e913"
+    },
+    {
+      "id": "quern",
+      "name": "Ручной жернов",
+      "file": "quern.png",
+      "width": 190,
+      "height": 162,
+      "metres": 0.95,
+      "pivot": [
+        95,
+        148
+      ],
+      "source": "chibi-tokens-v1/work_stations_4",
+      "sha256": "c8921ed6aacf064b792554b37a53a1e7ed5d243118ea5f46b79533b7e3c67d96"
+    },
+    {
+      "id": "quern_handle",
+      "name": "Рукоять жернова",
+      "file": "quern_handle.png",
+      "width": 28,
+      "height": 70,
+      "metres": 0.14,
+      "pivot": [
+        14.0,
+        66
+      ],
+      "source": "chibi-tokens-v1/work_stations_4",
+      "sha256": "f0c9a25f33a9749167584ac058839b0a7f4c345c309c420247aa6e898cd31acf"
+    },
+    {
+      "id": "sack_grain",
+      "name": "Мешок зерна",
+      "file": "sack_grain.png",
+      "width": 104,
+      "height": 124,
+      "metres": 0.52,
+      "pivot": [
+        52.0,
+        119
+      ],
+      "source": "matter-fire-v1/sack",
+      "sha256": "944428ab436e3d592ff2c17cdf04155f55699000b168fa6ef868fd8354f81fc8"
+    },
+    {
+      "id": "sack_flour",
+      "name": "Мешок муки",
+      "file": "sack_flour.png",
+      "width": 104,
+      "height": 124,
+      "metres": 0.52,
+      "pivot": [
+        52.0,
+        119
+      ],
+      "source": "matter-fire-v1/sack",
+      "sha256": "101acd700acfb7e8f4af284815fc0759eca7d37af31fc8a56fea4e38b868304e"
+    },
+    {
+      "id": "straw",
+      "name": "Копна соломы",
+      "file": "straw.png",
+      "width": 294,
+      "height": 131,
+      "metres": 1.47,
+      "pivot": [
+        147.0,
+        119
+      ],
+      "source": "нарисовано по цветам chibi-tokens-v1/work_tools_7",
+      "sha256": "9db468145718fc5f45bddd2129e8fdcdd8c24941418769ee2ff17f1d8df6d213"
+    },
+    {
+      "id": "hoe",
+      "name": "Мотыга",
+      "file": "hoe.png",
+      "width": 92,
+      "height": 240,
+      "metres": 0.46,
+      "pivot": [
+        46.0,
+        236
+      ],
+      "source": "chibi-tokens-v1/props_3",
+      "sha256": "a4644d5eebc93a5abe7ed1697361eef7466e25ead51526569fc4eff8a5f75abb"
+    },
+    {
+      "id": "scythe",
+      "name": "Коса",
+      "file": "scythe.png",
+      "width": 185,
+      "height": 240,
+      "metres": 0.925,
+      "pivot": [
+        92.5,
+        236
+      ],
+      "source": "chibi-tokens-v1/work_tools_6",
+      "sha256": "e8563d1c0c1e963eb08b1344eaf44b2867a17429f63c7b0f08d876c9f9614872"
+    },
+    {
+      "id": "flail",
+      "name": "Цеп",
+      "file": "flail.png",
+      "width": 177,
+      "height": 217,
+      "metres": 0.885,
+      "pivot": [
+        88.5,
+        213
+      ],
+      "source": "chibi farm_tools.png",
+      "sha256": "dc070243e31726127c85c3ed0c037575bd7548ad026e7d87c24f16cbfe195e1e"
+    },
+    {
+      "id": "bed_plowed",
+      "name": "Вспаханная грядка",
+      "file": "bed_plowed.png",
+      "width": 288,
+      "height": 288,
+      "metres": 2.25,
+      "pivot": [
+        144.0,
+        144.0
+      ],
+      "source": "terrain-pack-v1/terrain_v1_earth",
+      "sha256": "78935658a3b79006dddbc23877587dd8adad9f57989c97ba50371644fbbbded8"
+    }
+  ]
+}

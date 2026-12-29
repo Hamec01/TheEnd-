@@ -22,6 +22,8 @@ public sealed partial class NativeViewport
     public ItemPictures ItemPictures => itemPictures ??= new(item =>
     {
         if (play is not { } attachment) return null;
+        // What people make themselves has its picture with the field.
+        if (item is { IconAssetId: null, PictureId: null } && Goods.PictureOf(item.Id) is { } goods && Goods.FileOf(goods) is { } made) return (made, new ItemPicture(null, null, null));
         // Gloves are a pair of the very hands they give.
         if (item.IconAssetId is null && item.HandsLook is { } look && TheEnd.Runtime.Gameplay.EquipmentSlots.Of(item) == TheEnd.Runtime.Gameplay.EquipmentSlots.Hands && Path.Combine(AppContext.BaseDirectory, "asset-packs", "inventory-v1", $"gloves_{look}.png") is var pair && File.Exists(pair)) return (pair, new ItemPicture(null, null, null));
         if (ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture)
@@ -84,11 +86,19 @@ public sealed partial class NativeViewport
         return known;
     }
 
+    /// <summary>The look of this very person, when the package has it; else that of the character.</summary>
+    private string? LookIdOf(ActorState actor, CharacterDefinition character) => actor.Look is { } own && (rig is null || rig.Looks.ContainsKey(own)) ? own : ChibiRig.LookOf(character.MotionSet);
     private bool DrawRig(string lookId, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
     {
         if (play is not { } attachment || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
         var (overrides, wornKey) = RigOverrides(loaded, actor, character, project);
         var main = overrides is not null && overrides.TryGetValue("token_main", out var held) ? held : look.Slots.GetValueOrDefault("token_main");
+        // In the field: the hoe, the bag or the scythe instead of what is usually held.
+        var fields = AtFieldWork(actor); var bundled = actor.Action == "idle" && actor.Work == TheEnd.Runtime.Gameplay.GameWorld.CarriesSheaves && actor.Load > 0 || actor.Action == "idle" && actor.Work == TheEnd.Runtime.Gameplay.GameWorld.Hauls && actor.LoadItem is not null; var tool = ToolCarried(actor);
+        if (fields || bundled || tool is not null)
+        {
+            main = fields || bundled ? null : tool; overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = main, ["token_off"] = null }; wornKey += ";field:" + main;
+        }
         // During a blade blow the weapon leaves the side-view picture and is drawn where the game's blade is (DrawWielded): what is seen is what hits.
         // The dead let go of what they held: no weapon standing upright beside a body.
         if (actor.Action == "dead" && main is not null)
@@ -132,6 +142,8 @@ public sealed partial class NativeViewport
         // The carpenter at work: the body bends to the hammer, both by the same clock.
         float? stroke = actor.Mends is not null && actor.Action == "idle" && !actor.Moving ? StrokeOf(actor.Id) : null;
         if (stroke is { } blowing && loaded.Clip(look.Age, "anvil_hammer") is { } bending) { clip = bending; elapsed = blowing * bending.DurationMs * .999; }
+        else if (fields && loaded.Clip(look.Age, FieldMotion.ClipOf(actor.Work)!) is { } tilling) { clip = tilling; elapsed = FieldMotion.StrokeAt(actor.Work, actor.WorkShare ?? 0).Share * tilling.DurationMs * .999; }
+        else if (bundled && actor.Moving && loaded.Clip(look.Age, "carry") is { } bearing) clip = bearing;
         var frame = ChibiRig.FrameAt(clip, elapsed);
         var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);
@@ -155,6 +167,7 @@ public sealed partial class NativeViewport
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.
         RigModule? InHand(string? id) => id is not null && loaded.Modules.TryGetValue(id, out var known) && known.Local is not null ? known : null;
         var inMain = InHand(main); var inOff = inMain?.TwoHanded == true ? null : InHand(off);
+        DrawSheaves(actor, position, tint, hands, lean, front: false);
         var marked = feel.Body.Any(actor.Id); bool IsChest(in RigQuad quad) => quad.Module == "body" || loaded.Modules.TryGetValue(quad.Module, out var part) && part.Slot == "token_torso";
         foreach (var quad in quads)
         {
@@ -167,7 +180,10 @@ public sealed partial class NativeViewport
             if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint, quads.Any(q => q.Module == ChibiRig.UnderHead));
             else if (IsChest(quad)) DrawWounds(actor.Id, quad, false, left, position, lean, tint);
         }
-        if (actor.Action != "dead" && !carries) DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt, blow, actor, position, tint, hands, lean, stroke);
+        if (fields) DrawFieldWork(attachment, loaded, actor, position, tint, hands, lean);
+        else if (bundled && actor.LoadItem is not null) DrawBurden(actor, position, tint, hands, lean);
+        else if (bundled) DrawSheaves(actor, position, tint, hands, lean, front: true);
+        else if (actor.Action != "dead" && !carries) DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt, blow, actor, position, tint, hands, lean, stroke);
         if (leapt is not null) DrawLeapBlade(attachment, loaded, leapt, actor, leap!, position, tint, hands);
         // Over the hands and what they hold: a hero must see how many arrows stand in whom.
         if (marked) foreach (var quad in quads)

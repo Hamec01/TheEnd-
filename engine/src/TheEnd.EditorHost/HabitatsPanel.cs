@@ -93,17 +93,19 @@ public sealed class HabitatsPanel : ContentControl
         void Add(string id) => Save(habitat with { Members = [.. habitat.Members, Settler(project.Characters.First(c => c.Id == id))] }, "Поселены в ареале.");
         if (free.Count > 0 && habitat.Members.Count < 20) { var who = new RefCombo(free, null, "Поселить…"); who.SelectionChanged += (_, _) => { if (who.Value is { } id) Add(id); }; stack.Children.Add(who); }
         // People: with a character, a trade and a day of their own.
-        stack.Children.Add(Ui.Button("＋ Жители деревни", () =>
+        void Settle(IEnumerable<(Func<ProjectDocument, CharacterDefinition> Who, long Many)> people)
         {
             var p = project; var operations = new List<EditOperation>(); var members = habitat.Members.ToList();
-            foreach (var (person, many) in ContentAuthoring.VillagePeople.Zip([2, 2, 3]))
+            foreach (var (person, many) in people)
             {
-                var who = ContentAuthoring.Villager(p, person);
+                var who = person(p);
                 if (p.Characters.All(c => c.Id != who.Id)) { operations.Add(EditorSession.Op("character.upsert") with { Character = who }); p = p with { Characters = [.. p.Characters, who] }; }
                 if (members.All(m => m.CharacterId != who.Id)) members.Add(new() { CharacterId = who.Id, Count = many });
             }
             session.Apply([.. operations, EditorSession.Op("habitat.upsert") with { Habitat = habitat with { Members = members } }], "Поселены жители: у каждого своё имя и характер, дело выберут сами.");
-        }, "Семеро жителей. Нарисуйте землю так, чтобы дома были внутри неё, а поле, загон, вода или лес рядом: от этого зависит, какие дела им доступны"));
+        }
+        stack.Children.Add(Ui.Button("＋ Жители деревни", () => Settle(ContentAuthoring.VillagePeople.Zip([2, 2, 3], (person, many) => ((Func<ProjectDocument, CharacterDefinition>)(p => ContentAuthoring.Villager(p, person)), (long)many))), "Семеро жителей. Нарисуйте землю так, чтобы дома были внутри неё, а поле, загон, вода или лес рядом: от этого зависит, какие дела им доступны"));
+        stack.Children.Add(Ui.Button("＋ Жители Тел'фарена", () => Settle(SouthernKit.Villagers.Select(v => ((Func<ProjectDocument, CharacterDefinition>)(p => SouthernKit.Villager(p, v)), v.Many))), "Десять южан, все разные: кочевник, караванщик, купец, следопыт, ремесленник и пять женщин"));
         // Animals this world does not have yet.
         var unknown = Beasts.All.Where(b => project.Characters.All(c => c.MotionSet != b.MotionSet)).ToList();
         if (unknown.Count > 0) stack.Children.Add(Ui.Row([.. unknown.Select(b => Ui.Button("＋ " + b.Name, () =>

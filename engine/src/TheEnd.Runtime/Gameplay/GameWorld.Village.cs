@@ -20,7 +20,7 @@ public sealed partial class GameWorld
 
     private sealed class Village
     {
-        public required Land Land; public List<WorldDoor> Homes = []; public (double X, double Z) Square;
+        public required Land Land; public List<WorldDoor> Homes = []; public HashSet<string> Dwellings = []; public List<(long X, long Z)> Beds = []; public (double X, double Z) Square; public string? Barn, Bakery; public List<Bearer> Bearers = []; public List<(double X, double Z)> Ovens = []; public List<Stall> Stalls = [];
         /// <summary>Where each trade is done here; a trade without a place is not open.</summary>
         public Dictionary<string, List<(double X, double Z)>> Work = new(StringComparer.Ordinal);
     }
@@ -30,6 +30,17 @@ public sealed partial class GameWorld
 
     private bool IsVillager(Actor actor) => actor.Id != PlayerId && actor.HabitatId is not null && characters[actor.CharacterId].SocialRole is VillagerRole or VillageWomanRole;
     private bool IsWoman(string characterId) => characters.TryGetValue(characterId, out var who) && who.SocialRole == VillageWomanRole;
+    /// <summary>Nobody else in the village, and none of the people the author has put there, looks the same.</summary>
+    private string? LookFor(Village village, Actor actor)
+    {
+        var town = village.Land.Habitat.Id; var (cx, cz) = village.Square; var taken = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var other in actors)
+        {
+            if (other == actor || !other.Alive || other.Id == PlayerId || IsBeast(other) || IsVillager(other) && (other.HabitatId != town || other.Looks is null) || !IsVillager(other) && (other.HabitatId is not null || Distance(other.X, other.Z, cx, cz) > 90)) continue;
+            if ((other.Looks ?? ChibiRig.LookOf(characters[other.CharacterId].MotionSet)) is { } look) taken[look] = taken.GetValueOrDefault(look) + 1;
+        }
+        return VillageLooks.Choose(ChibiRig.LookOf(characters[actor.CharacterId].MotionSet), IsWoman(actor.CharacterId), taken, npcStates[actor.Id].Seed);
+    }
     private static bool Indoors(Actor actor) => actor.X <= IndoorsX / 2;
     private double Whim(NpcSocialState who, int salt) => Chance((long)(who.Seed % 1000003), (int)(who.Seed >> 20), salt) / 99.0;
 
@@ -39,18 +50,20 @@ public sealed partial class GameWorld
     {
         var range = land.Range.Empty ? land.Den : land.Range; var village = new Village { Land = land, Square = range.Middle() }; var works = village.Work;
         void Open(string trade, double x, double z) { if (!works.TryGetValue(trade, out var list)) works[trade] = list = []; if (list.Count < 60) list.Add((x, z)); }
-        var squares = new List<(double X, double Z)>(); static bool Has(string id, params string[] parts) => parts.Any(p => id.Contains(p, StringComparison.Ordinal));
+        var squares = new List<(double X, double Z)>(); var built = new List<(double X, double Z, double Width)>(); static bool Has(string id, params string[] parts) => parts.Any(p => id.Contains(p, StringComparison.Ordinal));
         foreach (var (placement, components) in placements.Values)
         {
             if (placement.Kind is "npc" or "spawn" || !range.Near(placement.X, placement.Z, VillageReach) || NightLights.LibraryId(project, placement, components) is not { } id) continue;
             var foot = placement.Z + placement.Height / 2;
+            if (Stores.IsBarn(id)) village.Barn ??= placement.Id; if (Has(id, "bakery")) village.Bakery ??= placement.Id;
+            if (Has(id, "_oven")) village.Ovens.Add((placement.X, foot)); if (Has(id, "_stall", "market_cart", "produce_shop", "fruit_shed")) built.Add((placement.X, foot, placement.Width));
             if (Has(id, "notice_board", "_well", "campfire", "fountain")) squares.Add((placement.X, foot + 1.5));
             if (Has(id, "steppe", "wheat", "garden", "crop", "field")) Open(Trades.Farmer, placement.X, placement.Z);
-            else if (Has(id, "bakery", "windmill", "watermill")) Open(Trades.Baker, placement.X, foot + 1);
+            else if (Has(id, "bakery", "windmill", "watermill", "_oven")) Open(Trades.Baker, placement.X, foot + 1);
             else if (Has(id, "smith", "forge")) Open(Trades.Smith, placement.X, foot + 1);
             else if (Has(id, "potion", "apothecary", "herbal")) Open(Trades.Herbalist, placement.X, foot + 1);
             else if (Has(id, "bath_house")) Open(Trades.Bath, placement.X, foot + 1);
-            else if (Has(id, "merchant", "market", "shop_")) Open(Trades.Trader, placement.X, foot + 1);
+            else if (Has(id, "merchant", "market_cart", "produce_shop", "_stall", "fruit_shed", "shop_", "caravanserai")) Open(Trades.Trader, placement.X, foot + 1);
         }
         foreach (var other in lands.Values)
             if (other != land && other.Habitat.Members.Any(m => characters.TryGetValue(m.CharacterId, out var c) && Beasts.BeastOf(c.MotionSet) is { } b && Beasts.LifeOf(Beasts.KindOf(b)).Tame) && other.Range.Middle() is var pen && !other.Range.Empty && range.Near(pen.X, pen.Z, VillageReach)) Open(Trades.Herder, pen.X, pen.Z);
@@ -59,7 +72,8 @@ public sealed partial class GameWorld
             if (x > 0 && z > 0 && x < Width && z < Depth && range.Near(x, z, VillageReach) && covers.GroundAt(x, z) is { Water: true } && CanStand(x, z)) Open(Trades.Fisher, x, z);
         if (!covers.Empty)
             foreach (var tree in covers.Items(range.Left - 10, range.Top - 10, range.Right + 10, range.Bottom + 10).Where(i => i.Plant.Group == "trees" && range.Near(i.X, i.Z, 10)).Take(40)) Open(Trades.Woodcutter, tree.X, tree.Z + .9);
-        foreach (var door in DoorsById.Values) if (range.Near(door.Foot.X, door.Foot.Z, 8) && door.Foot.X >= 0) { village.Homes.Add(door); Open(Trades.Mender, door.Foot.X, door.Foot.Z + 1.5); }
+        foreach (var door in DoorsById.Values) if (range.Near(door.Foot.X, door.Foot.Z, 8) && door.Foot.X >= 0 && door.PlacementId != village.Barn) { village.Homes.Add(door); Open(Trades.Mender, door.Foot.X, door.Foot.Z + 1.5); }
+        FindBeds(village, range); if (village.Beds.Count > 0) for (var i = 0; i < 12; i++) { var bed = MiddleOf(village.Beds[village.Beds.Count * i / 12]); Open(Trades.Farmer, bed.X, bed.Z); }
         // Bare land gives work too: a kitchen garden in the middle, herbs at the edge.
         if (works.Count < 3)
         {
@@ -70,15 +84,25 @@ public sealed partial class GameWorld
                 var edge = range.At(i % 2 == 0 ? i : range.Cells - 1 - i); if (herbs && CanStand(edge.X, edge.Z)) Open(Trades.Herbalist, edge.X, edge.Z);
             }
         }
-        village.Homes = [.. village.Homes.OrderBy(d => placements.TryGetValue(d.PlacementId, out var p) && NightLights.LibraryId(project, p.Placement, p.Components) is { } id && Has(id, "cottage", "home", "hut", "house") && !Has(id, "bath", "shop") ? 0 : 1).ThenBy(d => d.PlacementId, StringComparer.Ordinal)];
+        village.Dwellings = [.. village.Homes.Where(d => placements.TryGetValue(d.PlacementId, out var p) && NightLights.LibraryId(project, p.Placement, p.Components) is { } id && Has(id, "cottage", "home", "hut", "house") && !Has(id, "bath", "shop")).Select(d => d.PlacementId)];
+        village.Homes = [.. village.Homes.OrderBy(d => village.Dwellings.Contains(d.PlacementId) ? 0 : 1).ThenBy(d => d.PlacementId, StringComparer.Ordinal)];
         if (squares.Count > 0) village.Square = squares.MinBy(s => Distance(s.X, s.Z, village.Square.X, village.Square.Z));
+        FindBearers(village, range);
+        // Where bread is baked somebody sells it, if only from the ground; and where there is somebody to sell to, one goes for berries.
+        if (works.ContainsKey(Trades.Baker) && !works.ContainsKey(Trades.Trader)) Open(Trades.Trader, village.Square.X, village.Square.Z);
+        if (works.ContainsKey(Trades.Baker) || works.ContainsKey(Trades.Trader)) { FindStalls(village, built); if (village.Stalls.Count > 0) works[Trades.Trader] = [village.Stalls[0].Seller]; foreach (var plant in village.Bearers.Take(20)) Open(Trades.Gatherer, plant.X, plant.Z + .5); }
         return village;
     }
 
     // ---------- Who they are ----------
     private void Enroll(Village village, Actor actor)
     {
-        if (npcStates.TryGetValue(actor.Id, out var known) && known.CurrentGoal == VillageLife) return;
+        if (npcStates.TryGetValue(actor.Id, out var known) && known.CurrentGoal == VillageLife)
+        {
+            // Out of a save older than purses: a home by the size of the houses, and money to begin with.
+            if (known.Purse is null) npcStates[actor.Id] = known with { HomePlacementId = HomeFor(village, IsWoman(actor.CharacterId)), Purse = FirstPurse(known) };
+            return;
+        }
         var index = npcStates.Values.Count(s => s.SettlementId == village.Land.Habitat.Id);
         var state = CreateNpcSocialState(actor.Id, actor, characters[actor.CharacterId], actor.Id, index + 1); var woman = IsWoman(actor.CharacterId); var pool = woman ? Talks.Women : Talks.Men;
         var taken = npcStates.Values.Select(s => s.Name).ToHashSet(); var at = (int)(state.Seed % pool.Count); var name = Enumerable.Range(0, pool.Count).Select(i => pool[(at + i) % pool.Count]).FirstOrDefault(n => !taken.Contains(n)) ?? pool[at];
@@ -93,16 +117,16 @@ public sealed partial class GameWorld
         npcStates[actor.Id] = state with
         {
             Name = name, SettlementId = village.Land.Habitat.Id, Personality = soul, CurrentGoal = VillageLife, CurrentRole = "", AssignmentMode = "voluntary", MortalityPolicy = "permanent_death", SpawnSourceId = null,
-            HomePlacementId = village.Homes.Count > 0 ? village.Homes[index % village.Homes.Count].PlacementId : null, PreferredJobs = [heart[0].Id, heart[1].Id], DislikedJobs = [heart[^1].Id, heart[^2].Id, heart[^3].Id]
+            HomePlacementId = HomeFor(village, woman), Purse = FirstPurse(state), PreferredJobs = [heart[0].Id, heart[1].Id], DislikedJobs = [heart[^1].Id, heart[^2].Id, heart[^3].Id]
         };
-        npcActorCache[actor.Id] = actor; TakeTrade(village, actor.Id);
+        npcActorCache[actor.Id] = actor; TakeTrade(village, actor.Id); FirstStock(actor.Id);
     }
     private void TakeTrade(Village village, string npcId)
     {
         var who = npcStates[npcId]; var day = (int)WorldDay; var others = npcStates.Values.Where(s => s.Alive && s.SettlementId == who.SettlementId && s.NpcId != npcId).GroupBy(s => s.CurrentRole).ToDictionary(g => g.Key, g => g.Count());
         var left = (memoriesByNpc.GetValueOrDefault(npcId) ?? []).Where(m => m.Kind == "left_trade").Select(m => m.SubjectId).ToHashSet();
         var trade = Trades.Choose(who.Personality, village.Work.Keys, id => others.GetValueOrDefault(id), left.Contains, id => Whim(who, 100 + day * 16 + Trades.All.ToList().FindIndex(t => t.Id == id)) * 2 - 1);
-        npcStates[npcId] = who with { CurrentRole = trade?.Id ?? "", CurrentActivity = "idle", Needs = who.Needs with { JobSatisfaction = 65 } }; spots.Remove(npcId);
+        npcStates[npcId] = who with { CurrentRole = trade?.Id ?? "", CurrentActivity = "idle", Needs = who.Needs with { JobSatisfaction = 65 } }; spots.Remove(npcId); LeaveHarvest(village, npcId);
     }
     /// <summary>Every morning each asks themselves whether this is their life.</summary>
     private void Morning(Village village, NpcSocialState who)
@@ -124,16 +148,20 @@ public sealed partial class GameWorld
         var soul = who.Personality; var clock = ((Tick + hourOffsetTicks) % (24 * TicksPerHour) + 24 * TicksPerHour) % (24 * TicksPerHour) / (double)TicksPerHour; var day = (int)WorldDay;
         double early = (Whim(who, 21) - .5) * 1.4 + soul.Industriousness * .004, hour = clock + (clock < 12 ? early : -(Whim(who, 22) - .5) * 1.2);
         var afraid = Knows(who.NpcId, "stock_killed") || Knows(who.NpcId, "man_killed");
-        if (hour < 6 || hour >= (afraid ? 19.7 : 21.5 + soul.Sociability * .008)) return ("sleep", "home");
-        if (hour < 7) return ("idle", "home");
-        if (hour is >= 12 and < 13) return ("eat", soul.Sociability > -20 ? "square" : "home");
-        if (hour < 17.5)
+        var trade = Trades.Of(who.CurrentRole); double from = trade?.From ?? 7, to = trade?.To ?? 17.5;
+        if (hour < Math.Min(6, from - .5) || hour >= (afraid ? 19.7 : 21.5 + soul.Sociability * .008)) return ("sleep", "home");
+        if (hour < from) return ("idle", "home");
+        if (GoesToMarket(who, clock)) return ("market", "market");
+        if (hour is >= 12 and < 13 && to > 14) return ("eat", soul.Sociability > -20 ? "square" : "home");
+        if (hour < to)
         {
             // One day in thirty for the steady, one in three for the odd.
             if (Skips(who, day)) return Whim(who, 3000 + day) switch { < .4 => ("rest", "home"), < .7 => ("socialize", "square"), _ => ("wander", "wander") };
             return who.CurrentRole.Length > 0 ? ("work", "work") : ("wander", "wander");
         }
-        if (hour < 18.2) return ("eat", "home");
+        if (hour < to + .7) return ("eat", "home");
+        // Who is done early has the afternoon to themselves.
+        if (hour < 17.5) return Whim(who, 6000 + day * 12 + (int)(hour / 2)) switch { < .35 => ("rest", "home"), < .7 => ("socialize", "square"), _ => ("wander", "wander") };
         return soul.Sociability + (Whim(who, 4000 + day) - .5) * 80 > -25 ? ("socialize", "square") : ("rest", "home");
     }
     private bool Skips(NpcSocialState who, int day) => Whim(who, 2000 + day) < .03 + (who.Personality.Whim ?? 0) * .003 + Math.Max(0, -who.Personality.Industriousness) * .001;
@@ -141,10 +169,12 @@ public sealed partial class GameWorld
     {
         var slot = (Tick + hourOffsetTicks) / (TicksPerHour / 2); var key = place is "home" ? "home" : $"{place}:{slot / (place == "square" ? 4 : 1)}";
         if (spots.TryGetValue(who.NpcId, out var known) && known.Key == key) return (known.X, known.Z);
+        if (place == "work" && who.CurrentRole == Trades.Trader && village.Stalls.Count > 0) { spots[who.NpcId] = (key, village.Stalls[0].Seller.X, village.Stalls[0].Seller.Z); return village.Stalls[0].Seller; }
         var salt = 5000 + (int)(slot % 100000) * 7; (double X, double Z) middle; var wide = 1.2;
         var door = who.HomePlacementId is { } home ? village.Homes.Find(d => d.PlacementId == home) : null;
         if (place == "work" && village.Work.TryGetValue(who.CurrentRole, out var work)) middle = work[Math.Min(work.Count - 1, (int)(Whim(who, salt) * work.Count))];
         else if (place == "square") (middle, wide) = (village.Square, 3.2);
+        else if (place == "market") { var stall = village.Stalls[(int)(Whim(who, salt) * 2.99) % village.Stalls.Count]; (middle, wide) = ((stall.Wares.X, stall.Wares.Z + 2.6), 1.8); }
         else if (place == "wander") { var area = village.Land.Range.Empty ? village.Land.Den : village.Land.Range; middle = area.At(Math.Min(area.Cells - 1, (long)(Whim(who, salt) * area.Cells))); }
         else (middle, wide) = door is not null ? (StepOf(door), activity == "sleep" ? .1 : 1.6) : ((actor.HomeX, actor.HomeZ), .1);
         var found = middle;
@@ -158,26 +188,29 @@ public sealed partial class GameWorld
 
     private void UpdateVillages()
     {
-        KeepTalks(); if (Tick % 15 != 1 || Villages.Count == 0) return;
+        KeepTalks(); if (Tick % 900 == 1) yardStates = null; if (Tick % 30 == 1) { MissThings(); SearchForThief(); } if (Tick % 15 != 1 || Villages.Count == 0) return;
         var morning = (Tick + hourOffsetTicks) / TicksPerHour % 24 == 5 && (Tick + hourOffsetTicks) % TicksPerHour < 15;
         foreach (var village in Villages)
         {
             foreach (var gone in npcStates.Values.Where(s => s.Alive && s.SettlementId == village.Land.Habitat.Id && Find(s.NpcId) is not { Alive: true }).ToList()) npcStates[gone.NpcId] = gone with { Alive = false, CurrentActivity = "dead", CurrentGoal = "dead", SimulationTier = "paused" };
+            var tilled = false;
             foreach (var actor in actors)
             {
                 if (!actor.Alive || actor.HabitatId != village.Land.Habitat.Id || !IsVillager(actor)) continue;
-                Enroll(village, actor); if (morning) Morning(village, npcStates[actor.Id]);
-                var who = npcStates[actor.Id]; var (activity, place) = DayOf(who); if (who.CurrentActivity != activity) npcStates[actor.Id] = who = who with { CurrentActivity = activity };
+                Enroll(village, actor); actor.Looks ??= LookFor(village, actor); if (morning) Morning(village, npcStates[actor.Id]); tilled |= npcStates[actor.Id].CurrentRole == Trades.Farmer;
+                var who = npcStates[actor.Id]; var (activity, place) = DayOf(who); if (who.CurrentActivity != activity) { npcStates[actor.Id] = who = who with { CurrentActivity = activity }; if (activity == "eat") { Dine(actor.Id); who = npcStates[actor.Id]; } }
                 var door = who.HomePlacementId is { } home ? village.Homes.Find(d => d.PlacementId == home) : null;
                 if (Indoors(actor))
                 {
                     if (activity == "sleep") continue;
                     (actor.X, actor.Z) = door is null ? village.Square : StepOf(door); actor.Way = null;
                 }
+                if (actor.Action == "idle" && !CanStand(actor, actor.X, actor.Z)) OutOfThings(actor);
                 (actor.HomeX, actor.HomeZ) = SpotOf(village, who, actor, activity, place);
                 // Home for the night: behind the door nobody sees or reaches them.
-                if (activity == "sleep" && door is not null && !actor.Scared && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) < 1.2) { actor.X = actor.HomeX = IndoorsX; actor.Z = actor.HomeZ = 100; actor.Way = null; actor.Hp = actor.MaxHp; }
+                if (activity == "sleep" && door is not null && !actor.Scared && !Attends(actor) && Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ) < 1.2) { PutDown(actor); actor.X = actor.HomeX = IndoorsX; actor.Z = actor.HomeZ = 100; actor.Way = null; actor.Hp = actor.MaxHp; }
             }
+            if (!tilled) FindFarmer(village); if (Tick % 150 == 1) FindHands(village); PayWages(village); SellToCity(village);
             Rounds(village);
         }
         if (Tick % 150 == 1) LookRound();
@@ -186,10 +219,12 @@ public sealed partial class GameWorld
     private void Rounds(Village village)
     {
         var range = village.Land.Range.Empty ? village.Land.Den : village.Land.Range;
+        var watch = 0; var many = Math.Max(1, actors.Count(a => a.Alive && a.PlacementId is not null && IsGuard(a) && HomeTown(a) == village.Land.Habitat.Id));
         foreach (var guard in actors)
         {
-            if (!guard.Alive || guard.PlacementId is not { } post || !IsGuard(guard) || guard.Team == "hostile" || guard.GoesHome || guard.Quarry is not null || lawLevel > 1 || !placements.TryGetValue(post, out var own) || !range.Near(own.Placement.X, own.Placement.Z, 10)) continue;
+            if (!guard.Alive || guard.PlacementId is not { } post || !IsGuard(guard) || guard.Team == "hostile" || guard.GoesHome || guard.Quarry is not null || searches.TryGetValue(guard.Id, out var busy) && busy.Stage != LetsBe || lawLevel > 1 || !placements.TryGetValue(post, out var own) || !range.Near(own.Placement.X, own.Placement.Z, 10)) continue;
             if ((ResolveNpcState(guard.Id) ?? ResolveNpcState(guard.CharacterId)) is { } state && GetScheduleFor(state).Count > 0) continue;
+            var nth = watch++; var uneasy = KnowsAny(guard, "stock_stolen") || KnowsAny(guard, "hero_stole"); if (uneasy) LookAbout(guard);
             var slot = (Tick + hourOffsetTicks) / (TicksPerHour / 2); var key = "round:" + slot; if (spots.TryGetValue(guard.Id, out var known) && known.Key == key) continue;
             var roll = Chance(slot, StableHash(guard.Id), 61); (double X, double Z) to = (own.Placement.X, own.Placement.Z);
             if (roll >= 45)
@@ -199,6 +234,10 @@ public sealed partial class GameWorld
                 var goal = pen ? pens![0] : range.At(Chance(slot, StableHash(guard.Id), 62) * range.Cells / 100);
                 for (var i = 0; i < 12; i++) { var turn = i * Math.Tau / 12 + roll; double far = pen ? 6 : 1 + i * .3, x = goal.X + Math.Cos(turn) * far, z = goal.Z + Math.Sin(turn) * far; if (x >= 0 && CanStand(x, z)) { to = (x, z); break; } }
             }
+            // Where things go missing one looks who goes out: for an hour at one edge of the village, then on to another place; and not all at the same one.
+            if (uneasy && Chance(slot / 2, StableHash(guard.Id), 63) < 70 && EdgeOf(village, (Chance(slot / 2, StableHash(village.Land.Habitat.Id), 64) / 100.0 + (double)nth / many) * Math.Tau) is { } edge) to = edge;
+            // One keeps an eye on the barn for two days after something went out of it.
+            if (nth == 0 && village.Barn is { } barn && thefts.Any(t => t.Owner == barn && t.Stage is not (Hidden or Settled) && Clock - t.At < 48 * TicksPerHour) && StepTo(barn) is var step && CanStand(step.X + 1.6, step.Z + .6)) to = (step.X + 1.6, step.Z + .6);
             spots[guard.Id] = (key, to.X, to.Z); (guard.HomeX, guard.HomeZ) = to;
         }
     }

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-buildings-v1",
+  "name": "THE END · Тел’фарен и Арталон · Постройки",
+  "assets": [
+    {
+      "id": "telfaren_v1_telfaren_sandstone_house",
+      "key": "telfaren_sandstone_house",
+      "name": "Дом Тел’фарена из песчаника",
+      "group": "buildings",
+      "file": "telfaren_sandstone_house.png",
+      "imageWidth": 861,
+      "imageHeight": 875,
+      "sourceRect": [
+        8,
+        8,
+        845,
+        859
+      ],
+      "pivot": [
+        422.5,
+        859
+      ],
+      "composerHeight": 1450,
+      "worldWidth": 6,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false,
+      "sha256": "b980d3dcf6409d5ae3d9ef89c90b0a3b06f15e86a1189da7730ea702de98da87"
+    },
+    {
+      "id": "telfaren_v1_telfaren_oasis_caravanserai",
+      "key": "telfaren_oasis_caravanserai",
+      "name": "Караван-сарай Оазиса Жизни",
+      "group": "buildings",
+      "file": "telfaren_oasis_caravanserai.png",
+      "imageWidth": 942,
+      "imageHeight": 897,
+      "sourceRect": [
+        8,
+        8,
+        926,
+        881
+      ],
+      "pivot": [
+        463.0,
+        881
+      ],
+      "composerHeight": 1850,
+      "worldWidth": 8,
+      "collisionRadius": 2.4,
+      "touchesCanvasEdge": false,
+      "sha256": "1f5916f542f7acb88fbe8bdf30021c3be123a74fb8b1b34b3b83dc38a26642ca"
+    },
+    {
+      "id": "telfaren_v1_artalon_forge_citadel",
+      "key": "artalon_forge_citadel",
+      "name": "Кузница-бастион Арталона",
+      "group": "buildings",
+      "file": "artalon_forge_citadel.png",
+      "imageWidth": 868,
+      "imageHeight": 861,
+      "sourceRect": [
+        8,
+        8,
+        852,
+        845
+      ],
+      "pivot": [
+        426.0,
+        845
+      ],
+      "composerHeight": 1800,
+      "worldWidth": 7.5,
+      "collisionRadius": 2.3,
+      "touchesCanvasEdge": false,
+      "sha256": "fd3641572b845c18503208380c1b82c3d500cf2911418bd9af6738ef9f8cd6c9"
+    },
+    {
+      "id": "telfaren_v1_telfaren_mud_hut",
+      "key": "telfaren_mud_hut",
+      "name": "Глинобитная хижина Тел’фарена",
+      "group": "buildings",
+      "file": "telfaren_mud_hut.png",
+      "imageWidth": 824,
+      "imageHeight": 727,
+      "sourceRect": [
+        8,
+        8,
+        808,
+        711
+      ],
+      "pivot": [
+        404.0,
+        711
+      ],
+      "composerHeight": 1150,
+      "worldWidth": 5.0,
+      "collisionRadius": 1.5,
+      "touchesCanvasEdge": false,
+      "sha256": "77b0cd1eb5ce0a6f6209add1d21e996880f40067cca0453b1b629f5a6108c738"
+    },
+    {
+      "id": "telfaren_v1_telfaren_nomad_tent",
+      "key": "telfaren_nomad_tent",
+      "name": "Шатёр кочевников Ликериана",
+      "group": "buildings",
+      "file": "telfaren_nomad_tent.png",
+      "imageWidth": 990,
+      "imageHeight": 762,
+      "sourceRect": [
+        8,
+        8,
+        974,
+        746
+      ],
+      "pivot": [
+        487.0,
+        746
+      ],
+      "composerHeight": 1200,
+      "worldWidth": 5.5,
+      "collisionRadius": 1.6,
+      "touchesCanvasEdge": false,
+      "sha256": "dd656742154e88218f7beb5132af999f18fffeefbe4f2426107b79a4ccea3acf"
+    }
+  ]
+}

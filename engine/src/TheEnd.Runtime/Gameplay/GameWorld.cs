@@ -27,6 +27,8 @@ public sealed partial class GameWorld
     private sealed class Actor
     {
         public required string Id; public required string CharacterId; public string? PlacementId; public required string Team;
+        /// <summary>The face and clothes of this one, when they are not those of the character: neighbours differ.</summary>
+        public string? Looks;
         public double X, Z, HomeX, HomeZ, FacingX = 1, FacingZ, Hp, MaxHp, ActionTime, PushX, PushZ;
         public string Action = "idle"; public long ActionId; public double AttackFacingX = 1, AttackFacingZ;
         /// <summary>A charged blow: the weapon stays raised at the end of the windup until the player lets go.</summary>
@@ -49,6 +51,8 @@ public sealed partial class GameWorld
         public string? Quarry;
         /// <summary>A carpenter: the thing taken on, and the one under the hammer now.</summary>
         public string? JobId, Mends;
+        /// <summary>A ploughman: what they do to the bed now, how long they have been at it and how long it takes, and the sheaves in their arms (GameWorld.Fields).</summary>
+        public string? Work; public double WorkDone, WorkTakes; public long Load; public string? LoadItem, Hauling;
         /// <summary>A beast in a fight (GameWorld.Pack): stepping aside and where to, pretending an attack, having just done so, how long it has looked for its moment, the last blow it has seen coming.</summary>
         public double Dodge, DodgeX, DodgeZ, Feint, Patience; public bool Pretended; public long SeenId;
         /// <summary>Running away: how long yet and from where; how much of its breath it has spent. A person runs from beasts.</summary>
@@ -203,7 +207,7 @@ public sealed partial class GameWorld
     {
         groundLayer = groundMap?.Over(project.Spaces[0].Width, project.Spaces[0].Depth);
         relief = new(heightMap, project.TerrainStrokes, project.Spaces[0].Width, project.Spaces[0].Depth);
-        this.project = project = TheEnd.Runtime.Library.WallTops.Housed(project); tops = new(project.Walls); this.seed = seed; carry = InventoryRules.Of(project);
+        this.project = project = TheEnd.Runtime.Library.Goods.Known(TheEnd.Runtime.Library.WallTops.Housed(project)); tops = new(project.Walls); this.seed = seed; carry = InventoryRules.Of(project);
         obstacles = new(project.Spaces[0].ChunkSize);
         foreach (var item in project.Items) items[item.Id] = item;
         foreach (var character in project.Characters) characters[character.Id] = character;
@@ -234,7 +238,8 @@ public sealed partial class GameWorld
             }
         }
         BuildWalls();
-        ground = project.Spaces[0].Ground is { } groundId ? TheEnd.Runtime.Library.TerrainMaterials.Find(groundId) : null;
+        // The whole land is never one field: villages would plough as far as they can walk. It is bare earth then.
+        ground = project.Spaces[0].Ground is { } groundId ? TheEnd.Runtime.Library.TerrainMaterials.Find(groundId == TheEnd.Runtime.Library.TerrainMaterials.Field ? "dirt" : groundId) : null;
         foreach (var stroke in project.TerrainStrokes)
         {
             if (TheEnd.Runtime.Library.TerrainMaterials.Find(stroke.Material) is { IsCover: true } or { IsHeight: true }) continue; // forests and heights lie over the ground, they do not change it
@@ -311,7 +316,7 @@ public sealed partial class GameWorld
             case "approach" when input.TargetId is { } near:
                 if (!player.Alive) return;
                 if (near == PlayerId || Find(near) is not { Alive: true }) { Event("error", "К этой цели не подойти."); return; }
-                player.Order = "approach"; player.OrderTargetId = near; CancelWindup(player);
+                player.Order = "approach"; player.OrderTargetId = near; CancelWindup(player); Call(near, WaitsFor);
                 if (player.Action == "recovery") { player.Action = "idle"; player.ActionTime = 0; player.Attack = null; player.CastSkillId = null; }
                 break;
             case "attack" when input.TargetId is { } target:
@@ -323,11 +328,16 @@ public sealed partial class GameWorld
             case "interact" when input.TargetId is { } other:
                 if (!player.Alive) return;
                 if (Find(other) is null && !placements.ContainsKey(other) && !zones.ContainsKey(other)) { Event("error", "Объект не найден."); return; }
-                player.Order = "interact"; player.OrderTargetId = other; CancelWindup(player); break;
+                player.Order = "interact"; player.OrderTargetId = other; CancelWindup(player); Call(other, WaitsFor); break;
             case "openDoor": OrderDoor(player, input.TargetId, "door"); break;
             case "knockDoor": OrderDoor(player, input.TargetId, "knock"); break;
+            case "giveSheaves": OrderDoor(player, input.TargetId, "deliver"); break;
+            case "workBed" when input.X is { } bx && input.Z is { } bz: OrderBed(player, bx, bz); break;
+            case "workYard": OrderYard(player, input.TargetId, input.ItemId); break;
             case "leaveRoom": OrderDoor(player, null, "leave"); break;
             case "useGate": OrderGate(player, input.TargetId); break;
+            case "pickPlant": OrderPick(player, input.TargetId); break;
+            case "takeStock": OrderStock(player, input.TargetId, input.ItemId, input.Quantity); break;
             case "cast" when input.SkillId is { } skillId && input.X is { } cx && input.Z is { } cz:
                 if (!player.Alive) return;
                 if (!characters[player.CharacterId].SkillIds.Contains(skillId) || !skills.ContainsKey(skillId)) { Event("error", "Это умение не изучено."); return; }
@@ -379,7 +389,7 @@ public sealed partial class GameWorld
             case "triggerWorldEvent" when input.EventType is { } ev: TriggerWorldEvent(ev, input.SubjectId ?? "world", input.TargetId); break;
             case "startDialogue": StartDialogue(input.TargetId, input.DialogueId); break;
             case "chooseDialogue": ChooseDialogue(input.DialogueId, input.ChoiceId); break;
-            case "closeDialogue": if (lawGuard is null) activeDialogue = null; break; // A guard waits for an answer.
+            case "closeDialogue": if (activeDialogue?.DialogueId == TheftTalk) AnswerTheft("refuse"); else if (activeDialogue?.DialogueId == SearchTalk) AnswerSearch("refuse"); else if (lawGuard is null) activeDialogue = null; break; // A guard waits for an answer.
             case "setWeather" when input.TargetId is { } weather: OrderWeather(weather, 0); break;
             case "setWorldHour" when input.WorldHour is { } wh: SetWorldHour(wh); break;
             case "wait" when input.Hours is not null || input.WorldHour is not null: Wait(input.Hours, input.WorldHour); break;
@@ -409,7 +419,7 @@ public sealed partial class GameWorld
     /// <summary>One part of a tick: everyone walks and fights. The last part also does the rest of the world. True when the tick is over.</summary>
     public bool StepPart()
     {
-        if (part == 0) { Tick++; KeepShop(); KeepTalk(); UpdateBands(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
+        if (part == 0) { Tick++; KeepShop(); Chew(TickSeconds); KeepTalk(); UpdateBands(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
         StepActors(PartSeconds); if (!tops.Empty) foreach (var actor in actors) Settle(actor);
         UpdateEffects(PartSeconds); UpdateHands(PartSeconds);
         if (++part < PartsPerTick) return false;
@@ -453,6 +463,7 @@ public sealed partial class GameWorld
 
     private void PlayerOrders(Actor player, double dt)
     {
+        CallInSheaves(); if (player.Order != Labours && (toil is not null || player.Work is not null)) Rest(player);
         switch (player.Order)
         {
             case "move":
@@ -477,8 +488,11 @@ public sealed partial class GameWorld
             case "approach": Approach(player, dt); break;
             case "pickup": Pickup(player, dt); break;
             case "look" or "sit" or "read" or "lift" or "smash": ThingOrders(player, dt); break;
-            case "door" or "knock" or "leave": DoorOrders(player, dt); break;
+            case "door" or "knock" or "leave" or "deliver": DoorOrders(player, dt); break;
             case "gate": GateOrders(player, dt); break;
+            case "stock": StockOrders(player, dt); break;
+            case Labours: LabourOrders(player, dt); break;
+            case "pick": PickOrders(player, dt); break;
         }
     }
     private ArenaDefinition? arenaOf((WorldPlacement Placement, PrefabComponents Components) p) =>
@@ -491,6 +505,7 @@ public sealed partial class GameWorld
         if (IsBeast(actor)) { BeastBrain(actor, dt); return; }
         var character = characters[actor.CharacterId];
         if (IsGuard(actor) && GuardBrain(actor, character, dt)) return;
+        if (actor.Team == "hostile" && thefts.Count > 0 && !IsGuard(actor) && AccuserBrain(actor, dt)) return;
         if (actor.Team != "hostile")
         {
             if (actor.Fright > 0) { actor.Fright -= dt; actor.Scared = true; actor.LastTargetId = null; Away(actor, actor.FrightX, actor.FrightZ, dt * 1.2); return; }
@@ -502,7 +517,12 @@ public sealed partial class GameWorld
                 else Fight(actor, character, beast, dt);
             }
             else if (actor.LastTargetId is not null) { actor.LastTargetId = null; actor.Engaged = false; actor.BackOff = actor.Wait = 0; }
+            else if ((thefts.Count > 0 || actor.JobId == TheftJob) && npcStates.ContainsKey(actor.Id) && AccuserBrain(actor, dt)) return;
+            else if (Attends(actor)) { StandAndWait(actor); return; }
             else if (IsCarpenter(actor)) CarpenterBrain(actor, dt);
+            else if (TradeBrain(actor, dt)) return;
+            else if (IsFarmer(actor)) FarmerBrain(actor, dt);
+            else if (actor.Work is not null || AtBed(actor) || AtYard(actor)) DropField(actor);
             return;
         }
         var player = Player;
@@ -613,6 +633,7 @@ public sealed partial class GameWorld
         if (!target.Alive) return;
         var damage = Math.Max(1, amount * 100 / (100 + Armor(target)) * (target.Id == PlayerId ? 1 - HeroRules.Weight(BodyWeight).Absorb : 1) * (1 - PreparedGuard(target)));
         
+        if (thefts.Count > 0 && EndsBrawl(attacker, target, damage)) return;
         if (AsksInstead(attacker, target, damage))
         {
             if (lawGuard is not null) return;
@@ -633,7 +654,7 @@ public sealed partial class GameWorld
             if (offence) Wrong(target, attacker);
             return;
         }
-        target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
+        if (target.Id == PlayerId && damage > 0) { SpoilMeal(); if (toil is not null) Rest(target); } target.Hp = Math.Max(0, target.Hp - damage); target.LastAttackerId = attacker.Id;
         log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(attacker)}{(skillName is null ? "" : " · " + skillName)} → {Name(target)}{(head ? ", в голову" : "")}: −{damage:0.#}", X = target.X, Z = target.Z - target.Up, Amount = damage, Heavy = heavy ? true : null, Shot = shot ? true : null, Headshot = head ? true : null, Blunt = blunt || skillName is null && !shot && BareHands(attacker) ? true : null, ContactX = atX, ContactZ = atZ, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
         if (attacker.Id == PlayerId) { LearnFrom(target, harmBefore); Realize(target); }
         if (target.Hp <= 0) Die(target);
@@ -788,7 +809,7 @@ public sealed partial class GameWorld
     }
     private void Revive(Actor actor)
     {
-        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Mood = actor.JobId = actor.Mends = null; actor.Quarry = null; actor.Decay = 0; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0; actor.Way = null; if (Chases(actor)) { actor.Team = TeamOf(characters[actor.CharacterId]); actor.GoesHome = false; }
+        actor.Action = "idle"; actor.Hp = actor.MaxHp; actor.X = actor.HomeX; actor.Z = actor.HomeZ; actor.PushX = actor.PushZ = 0; actor.Mood = actor.JobId = actor.Mends = actor.Work = null; actor.Load = 0; actor.LoadItem = actor.Hauling = null; actor.Quarry = null; actor.Decay = 0; actor.Respawn = 0; actor.LastAttackerId = null; actor.HeroDamage = 0; actor.Way = null; if (Chases(actor)) { actor.Team = TeamOf(characters[actor.CharacterId]); actor.GoesHome = false; }
         if (actor.Id == PlayerId) { Stamina = MaxStamina; winded = false; }
     }
     private void PlayerDefeated()
@@ -800,6 +821,7 @@ public sealed partial class GameWorld
         DropLoad(); StandUp();
         QuestsOnHeroDefeat();
         if (arena is not null) { Event("arena", "Поражение на арене. Вещи сохранены, можно попробовать снова."); EndArena(); }
+        else if (lawLevel == 2 && thefts.Any(t => t.Proven == true && t.Stage != Settled)) { Event("death", "Вы пали. Возвращение к точке появления; стража забрала краденое, остальное при вас."); SettleThefts(); }
         else Event("death", "Вы пали. Возвращение к точке появления; вещи сохранены.");
         player.Action = "idle"; player.Hp = player.MaxHp; player.X = spawnX; player.Z = spawnZ; player.PushX = player.PushZ = 0; player.Order = "none"; player.ArenaRunId = null; player.Way = null;
         foreach (var enemy in actors.Where(a => a.Team == "hostile" && a.ArenaRunId is null)) { enemy.Hp = enemy.MaxHp; enemy.X = enemy.HomeX; enemy.Z = enemy.HomeZ; if (enemy.Alive) enemy.Action = "idle"; }
@@ -816,10 +838,11 @@ public sealed partial class GameWorld
                 DiscoverFactsAboutSubject(npc.CharacterId, "discovery");
                 return;
             }
+            if (Chases(npc)) { Parley(npc); return; }
             if (Hostile(Player, npc)) { Event("error", "Враг не будет разговаривать."); return; }
             if (IsBeast(npc)) return;
             DiscoverFactsAboutSubject(npc.CharacterId, "discovery");
-            if (IsVillager(npc) && Remark(npc)) return;
+            if (IsVillager(npc) && (OpenStall(npc) || OfferWork(npc) || Remark(npc))) return;
             Talk(characters[npc.CharacterId]);
             // A trader with nothing else to say shows the goods, unless the shop is shut for the night.
             if (activeDialogue is null && characters[npc.CharacterId].ShopItemIds.Count > 0 && (ResolveNpcState(npc.Id) is not { } trading || IsNpcShopOpen(trading, out _))) OpenShop(npc);
@@ -906,7 +929,7 @@ public sealed partial class GameWorld
     // ---------- Shop ----------
     /// <summary>What the open shop sells, in the trader's order.</summary>
     public IReadOnlyList<ItemDefinition> ShopGoods() =>
-        ShopNpcId is { } npc && Find(npc) is { } trader ? [.. characters[trader.CharacterId].ShopItemIds.Where(items.ContainsKey).Select(id => items[id])] : [];
+        ShopNpcId is { } npc && Find(npc) is { } trader ? Dealer(trader) is { } dealer ? [.. Offers(dealer).Select(o => items[o.Id])] : [.. characters[trader.CharacterId].ShopItemIds.Where(items.ContainsKey).Select(id => items[id])] : [];
     private void OpenShop(Actor trader)
     {
         var character = characters[trader.CharacterId];
@@ -918,8 +941,9 @@ public sealed partial class GameWorld
     private void Buy(string id, long quantity)
     {
         if (ShopNpcId is not { } npc || Find(npc) is not { Alive: true } trader) { ShopNpcId = null; Event("error", "Лавка закрыта."); return; }
+        if (Dealer(trader) is { } dealer) { BuyAt(dealer, id, quantity); return; }
         if (!characters[trader.CharacterId].ShopItemIds.Contains(id) || !items.TryGetValue(id, out var item)) { Event("error", "Такого товара здесь нет."); return; }
-        var bought = Make(item, Math.Clamp(quantity, 1, 1000)); var price = item.Price * bought.Quantity;
+        var bought = Make(item, Math.Clamp(quantity, 1, 1000)); var price = Marked(item.Price * bought.Quantity, MarkupOf(trader));
         if (Gold < price) { Event("error", $"Не хватает золота: {Told(bought)} стоит {price}, у вас {Gold}."); return; }
         if (Fits(bought) < bought.Quantity) { Event("error", $"Не купить «{item.Name}»: {WhyNot(bought)}."); return; }
         Gold -= price; TakeIn(bought, $"Куплено за {price} золота");
@@ -1130,16 +1154,17 @@ public sealed partial class GameWorld
         SpawnLedgers = [.. spawnLedgers.Values],
         PermanentDeadNpcIds = [.. permanentDeadNpcIds],
         GatheredPlants = [.. gathered], TurnedGateIds = [.. turnedGates.Order(StringComparer.Ordinal)], MovedThings = MovedThings(), Carrying = carrying, Sitting = sitting, BoardId = boardId, Law = LawNow(), Habitats = HabitatStates(),
+        Beds = BedStates(), YardStacks = YardStates(), Thefts = [.. thefts], Searches = [.. searches.Values.OrderBy(s => s.GuardId, StringComparer.Ordinal)], ShopMarkup = ShopMarkup(), ShopOffers = Dealer(Find(ShopNpcId ?? "")) is { } selling ? [.. Offers(selling)] : [], ShopBids = Dealer(Find(ShopNpcId ?? "")) is { } buying ? [.. Bids(buying)] : [], ShopPurse = Dealer(Find(ShopNpcId ?? ""))?.Purse, ShopDearth = Dealer(Find(ShopNpcId ?? "")) is { } dear && VillageOf(dear) is { } wants && DearthOf(wants) is >= .1 and var want ? (long)Math.Round(want * DearthMost) : null, CityTrades = [.. cityDays.OrderBy(c => c.Key, StringComparer.Ordinal).Select(c => new TownDay { Id = c.Key, Day = c.Value })], HelpOwed = owed > 0 ? owed : null, HelpDay = helpDay, PickedPlants = PickedStates(), Meal = meal,
         Rain = Rain > 0 ? Rain : null, Wetness = Wetness > 0 ? Wetness : null, WeatherOrder = weatherOrder, WeatherOrderUntil = weatherOrderUntil > 0 ? weatherOrderUntil : null,
         Actors = actors.Select(a => new ActorState
         {
-            Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, Up = a.Up > 0 ? a.Up : null, HomeX = a.HomeX, HomeZ = a.HomeZ,
+            Id = a.Id, CharacterId = a.CharacterId, Look = a.Looks, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, Up = a.Up > 0 ? a.Up : null, HomeX = a.HomeX, HomeZ = a.HomeZ,
             FacingX = Math.Clamp(a.FacingX, -1, 1), FacingZ = Math.Clamp(a.FacingZ, -1, 1), Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = Math.Min(a.ActionTime, 100000),
             ActionId = a.ActionId, AttackFacingX = Math.Clamp(a.AttackFacingX, -1, 1), AttackFacingZ = Math.Clamp(a.AttackFacingZ, -1, 1), HitIds = [.. a.HitIds],
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId, OrderStackIndex = a.OrderStack,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, Mends = a.Alive ? a.Mends : null, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Mood = a.Alive ? a.Mood : null, Mends = a.Alive ? a.Mends : null, Work = a.Alive ? a.Work : null, WorkBed = a.Alive && a.Work is not null && AtBed(a) ? a.JobId![4..] : null, WorkShare = a.Alive && a.Work is not null && a.WorkTakes > 0 ? Math.Clamp(a.WorkDone / a.WorkTakes, 0, 1) : null, Load = a.Load > 0 ? a.Load : null, LoadItem = a.Load > 0 ? a.LoadItem : a.Hauling, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
         Melee = MeleeCounters
     };
@@ -1159,12 +1184,12 @@ public sealed partial class GameWorld
         {
             world.AddActor(new Actor
             {
-                Id = a.Id, CharacterId = a.CharacterId, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, Up = a.Up ?? 0, HomeUp = a.PlacementId is { } where && world.placements[where].Placement.Overrides?.OnWall == true, HomeX = a.HomeX, HomeZ = a.HomeZ,
+                Id = a.Id, CharacterId = a.CharacterId, Looks = a.Look, PlacementId = a.PlacementId, Team = a.Team, X = a.X, Z = a.Z, Up = a.Up ?? 0, HomeUp = a.PlacementId is { } where && world.placements[where].Placement.Overrides?.OnWall == true, HomeX = a.HomeX, HomeZ = a.HomeZ,
                 FacingX = a.FacingX, FacingZ = a.FacingZ, Hp = a.Hp, MaxHp = a.MaxHp, Action = a.Action, ActionTime = a.ActionTime, ActionId = a.ActionId,
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
                 OrderTargetId = a.OrderTargetId, OrderStack = a.OrderStackIndex, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, Load = a.Load ?? 0, LoadItem = a.Load > 0 ? a.LoadItem : null, StunFor = a.StunSeconds ?? 0, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
         }
         foreach (var a in state.Actors)
@@ -1180,8 +1205,8 @@ public sealed partial class GameWorld
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;
         world.RestoreQuests(state);
         world.RestoreP3State(state);
-        world.RestoreWeather(state); world.RestoreBodies(state); world.RestoreThings(state); world.RestoreLaw(state);
-        world.gathered.Clear(); world.gatheredIds.Clear(); foreach (var id in state.GatheredPlants) world.Remember(id);
+        world.RestoreWeather(state); world.RestoreBodies(state); world.RestoreThings(state); world.RestoreLaw(state); world.RestoreFields(state); world.RestoreThefts(state);
+        world.gathered.Clear(); world.gatheredIds.Clear(); foreach (var id in state.GatheredPlants) world.Remember(id); foreach (var plant in state.PickedPlants) world.picked[plant.Id] = plant; world.meal = state.Meal; world.helpDay = state.HelpDay; world.owed = state.HelpOwed ?? 0; foreach (var town in state.CityTrades) world.cityDays[town.Id] = town.Day;
         world.discoveredZones.Clear(); world.discoveredZones.UnionWith(state.DiscoveredZoneIds);
         world.flags.Clear(); world.flags.UnionWith(state.Flags);
         world.currentZones.Clear(); world.currentZones.UnionWith(state.ZoneIds.Where(id => world.zones.ContainsKey(id)));

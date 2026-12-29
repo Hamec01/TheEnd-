@@ -1,0 +1,268 @@
+[
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "death",
+    "fps": 10,
+    "loop": false,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. DEATH, a CLEAR FALL ONTO NEAR FLANK:1neutral standing,2legs buckle,3shoulder drops and ribs start rolling towardviewer,4body falls fully onto SIDE with limbs protruding SIDEWAYS beside pale underside,5settles,6-8identical motionless side-lying corpse, cheek flat on ground atRIGHT, eyes fullyCLOSED, neck slack, all four limbs visible together beside belly. NOT belly-down sleeping crouch, NOT upright head or tucked paws. Maintain exact physical size across collapse, no zoom. No blood/gore/bones/symbols. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-5dcda8f9-9002-4eac-9b05-5d4ac6eaf9e2.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": true,
+    "installed": {
+      "right": "dog_mastiff_death-right.png",
+      "left": "dog_mastiff_death-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "run",
+    "fps": 12,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. RUN in place: powerful anatomically credible bounds, distinct gathering and extension phases, feet fully airborne in at least one middle frame. Fixed head/ribcage/limb physical sizes. Compact stride so ALL appendages remain inside cells. First/final join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-ffce909b-2391-41d3-9e41-5cc4a06c6be2.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "installed": {
+      "right": "dog_mastiff_run-right.png",
+      "left": "dog_mastiff_run-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "walk",
+    "fps": 8,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. WALK in place: natural unhurried four-beat gait, feet step in sequence, calm head nod, slight tail sway. No sliding all feet together; each of four legs visible. First/final pose join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-d375c15b-ae7e-4785-ab81-fc38d0d9427d.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "installed": {
+      "right": "dog_mastiff_walk-right.png",
+      "left": "dog_mastiff_walk-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "eat",
+    "fps": 6,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. EAT: head lowers to ground, sniffs then chews in repeated small jaw motions, body stays on four feet. Do NOT draw food, grass, bowl or prey. First/final join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-b5fc1bb2-4563-427d-b98f-86f514a1db55.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "originalSource": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-8f4ca5db-58c9-4682-bea5-00c5942fc66f.png",
+    "correctionPrompt": "Clean transparency ONLY on this exact eight-cel mastiff eating sheet. Keep all eight dogs, every pose, the collar, brushwork, dark coat, framing and scale exactly unchanged. Clear all stray isolated pixels in the transparent gutters and outer margins, especially the single faint pixel at the left edge around the horizontal middle of the sheet. No background, no ground, no shadow. Entire opaque dog interiors preserved. Eight equally sized cells in four columns and two rows. Genuine RGBA, alpha zero in empty regions. Do not add, remove, resize or restyle any animal.",
+    "installed": {
+      "right": "dog_mastiff_eat-right.png",
+      "left": "dog_mastiff_eat-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "sleep",
+    "fps": 4,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. SLEEP: lies naturally with legs TUCKED beneath belly and relaxed head resting, eyesclosed throughout, subtle slow breathing. Alive, peaceful, not a corpse, noZletters. First/final join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-27cbc63b-3936-4474-8755-26365f13b35f.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "installed": {
+      "right": "dog_mastiff_sleep-right.png",
+      "left": "dog_mastiff_sleep-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "hurt",
+    "fps": 16,
+    "loop": false,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. HURT: frame1 neutral,2flinches sharply from impact on side,3head recoils/ears pullback,4compresses stance,5-6regains balance,7-8returns to neutral. No blood/gore or impact icon. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-66684d0d-c6c9-4757-825a-544f43b9de08.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": true,
+    "installed": {
+      "right": "dog_mastiff_hurt-right.png",
+      "left": "dog_mastiff_hurt-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "sit",
+    "fps": 6,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. SIT: hindquarters planted, front legs/paws naturally extended straight below shoulders; head quietly watches, small ear/tail motions. No human hands/legs. First/final join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-6b504139-e179-4842-945a-afddd08f8345.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "installed": {
+      "right": "dog_mastiff_sit-right.png",
+      "left": "dog_mastiff_sit-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "alert",
+    "fps": 6,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. ALERT: still on four feet, head raises and turns slightly to listen, attentive ears/eyes, tail restrained, tense poised stance but no aggression or exposedteeth. First/final join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-9cafcd8a-b18f-4d6a-b17d-f121b8570edd.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "installed": {
+      "right": "dog_mastiff_alert-right.png",
+      "left": "dog_mastiff_alert-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "guard",
+    "fps": 8,
+    "loop": true,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. GUARD/THREAT: low tense stance, weight braced on feet, fur slightly bristles, ears laid back, lips snarl to reveal teeth. No forward attack or blood. First/final join. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-7e0e1861-9390-46d8-a460-beb3730cf5f8.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": false,
+    "installed": {
+      "right": "dog_mastiff_guard-right.png",
+      "left": "dog_mastiff_guard-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "attack",
+    "fps": 12,
+    "loop": false,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. ATTACK:1ready,2crouching windup,3-5clear fast forward BITE/lunge, jaws open then close at impact,6follows through,7-8recovers ready stance. All four paws stay within own cell, no target/food/blood/effects. Same physical size in everyphase. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-6ebe01c1-8193-46d4-b7fc-2475b71f9f16.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": true,
+    "installed": {
+      "right": "dog_mastiff_attack-right.png",
+      "left": "dog_mastiff_attack-left.png"
+    }
+  },
+  {
+    "id": "dog_mastiff",
+    "name": "Сторожевой пёс",
+    "pixelsPerMetre": 256,
+    "heightMetres": 1.1,
+    "lengthMetres": 1.7,
+    "kind": "dog",
+    "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
+    "action": "voice",
+    "fps": 10,
+    "loop": false,
+    "prompt": "Use case: stylized-concept. THE END painted CHIBI animal animation. The reference is the EXACT mastiff identity, anatomy, dark charcoal coat, heavy square muzzle, floppy ears and worn brown LEATHER COLLAR. Keep this same individual. VOICE:1neutral,2head lifts,3-5mouth opens and closes with natural call/jaw movement,6calms,7-8neutral. Animal stays in place. No speech bubbles, letters, music marks or effects. Eight sequential cels in exactly FOUR columns by TWO rows of equal square cells, reading left to right then next row. RIGHT-facing side profile. Entire animal inside central 70% of each cell, generous transparent margins; all tail, paws and ears inside. Exactly same physical size/head/body lengths across all cels and actions. No per-frame zoom or anatomy changes. Rich painted short fur, warm upper-left light, thin crisp contour, mature fantasy game style, serious not plush/toy/cute. Genuine transparent RGBA PNG, zero alpha outside the opaque animal. No scenery, ground, grass, cast shadow, glow, effects, text, frame or watermark. Keep the leather collar in every cel. One full-resolution eight-cel sheet.",
+    "references": [
+      "C:/theend/engine/tools/farm-authoring/continuation-20261229/dog_mastiff-idle.png"
+    ],
+    "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-32a12467-5a1f-4f1b-888d-01ae76629f4f.png",
+    "mode": "built-in image_gen",
+    "status": "native-reviewed",
+    "holdLast": true,
+    "installed": {
+      "right": "dog_mastiff_voice-right.png",
+      "left": "dog_mastiff_voice-left.png"
+    }
+  }
+]

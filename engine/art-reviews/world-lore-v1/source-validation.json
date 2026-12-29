@@ -1,0 +1,884 @@
+[
+  {
+    "id": "vein_miridian",
+    "size": [
+      1301,
+      1209
+    ],
+    "bounds": [
+      56,
+      34,
+      1239,
+      1158
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_kelerit",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      76,
+      29,
+      1237,
+      1125
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_mithril",
+    "size": [
+      1536,
+      1024
+    ],
+    "bounds": [
+      104,
+      27,
+      1386,
+      972
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_sangrit",
+    "size": [
+      1303,
+      1207
+    ],
+    "bounds": [
+      21,
+      12,
+      1281,
+      1198
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_lead",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      70,
+      95,
+      1241,
+      1065
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_mute_ore",
+    "size": [
+      1292,
+      1218
+    ],
+    "bounds": [
+      56,
+      20,
+      1243,
+      1205
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_bone_iron",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      106,
+      37,
+      1210,
+      1122
+    ],
+    "valid": true
+  },
+  {
+    "id": "vein_rust_stone",
+    "size": [
+      1360,
+      1157
+    ],
+    "bounds": [
+      33,
+      43,
+      1317,
+      1120
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_snow_sentinel",
+    "size": [
+      1194,
+      1317
+    ],
+    "bounds": [
+      14,
+      12,
+      1181,
+      1302
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_steelleaf",
+    "size": [
+      1327,
+      1185
+    ],
+    "bounds": [
+      21,
+      15,
+      1310,
+      1165
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_mountain_guard",
+    "size": [
+      1111,
+      1416
+    ],
+    "bounds": [
+      9,
+      6,
+      1105,
+      1409
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_gnome_heart",
+    "size": [
+      1536,
+      1024
+    ],
+    "bounds": [
+      53,
+      0,
+      1480,
+      991
+    ],
+    "valid": false
+  },
+  {
+    "id": "tree_sand_lord",
+    "size": [
+      1286,
+      1223
+    ],
+    "bounds": [
+      8,
+      8,
+      1277,
+      1216
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_sahara_shade",
+    "size": [
+      1536,
+      1024
+    ],
+    "bounds": [
+      10,
+      8,
+      1525,
+      1013
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_sunflame",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      6,
+      8,
+      1302,
+      1188
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_thorntrunk",
+    "size": [
+      1024,
+      1536
+    ],
+    "bounds": [
+      20,
+      9,
+      1005,
+      1516
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_blood_root",
+    "size": [
+      1115,
+      1411
+    ],
+    "bounds": [
+      18,
+      39,
+      1097,
+      1375
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_rain_palm",
+    "size": [
+      1024,
+      1536
+    ],
+    "bounds": [
+      13,
+      14,
+      1007,
+      1519
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_forest_star",
+    "size": [
+      1199,
+      1312
+    ],
+    "bounds": [
+      13,
+      7,
+      1190,
+      1303
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_stonewood",
+    "size": [
+      1199,
+      1312
+    ],
+    "bounds": [
+      13,
+      8,
+      1189,
+      1304
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_green_whisper",
+    "size": [
+      1268,
+      1240
+    ],
+    "bounds": [
+      10,
+      12,
+      1265,
+      1232
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_elven_song",
+    "size": [
+      1282,
+      1227
+    ],
+    "bounds": [
+      20,
+      17,
+      1263,
+      1207
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_ingalad",
+    "size": [
+      1160,
+      1355
+    ],
+    "bounds": [
+      12,
+      11,
+      1151,
+      1339
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_golden_reaper",
+    "size": [
+      1278,
+      1230
+    ],
+    "bounds": [
+      21,
+      13,
+      1257,
+      1212
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_royal_doll",
+    "size": [
+      1278,
+      1230
+    ],
+    "bounds": [
+      11,
+      9,
+      1267,
+      1214
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_tirsillin",
+    "size": [
+      1313,
+      1198
+    ],
+    "bounds": [
+      24,
+      14,
+      1290,
+      1173
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_flame_vortex",
+    "size": [
+      1145,
+      1374
+    ],
+    "bounds": [
+      18,
+      15,
+      1130,
+      1360
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_feralas_dance",
+    "size": [
+      1125,
+      1398
+    ],
+    "bounds": [
+      10,
+      15,
+      1111,
+      1377
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_tarhol_fire",
+    "size": [
+      1217,
+      1293
+    ],
+    "bounds": [
+      5,
+      5,
+      1212,
+      1283
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_luna_wind",
+    "size": [
+      1090,
+      1443
+    ],
+    "bounds": [
+      12,
+      8,
+      1083,
+      1421
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_terragon",
+    "size": [
+      1322,
+      1190
+    ],
+    "bounds": [
+      12,
+      17,
+      1316,
+      1172
+    ],
+    "valid": true
+  },
+  {
+    "id": "tree_aurelia",
+    "size": [
+      1044,
+      1507
+    ],
+    "bounds": [
+      48,
+      11,
+      991,
+      1491
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_rock",
+    "size": [
+      1400,
+      1123
+    ],
+    "bounds": [
+      281,
+      179,
+      1103,
+      893
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_hard_rock",
+    "size": [
+      1278,
+      1230
+    ],
+    "bounds": [
+      90,
+      55,
+      1186,
+      1162
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_granite",
+    "size": [
+      1316,
+      1195
+    ],
+    "bounds": [
+      106,
+      58,
+      1203,
+      1100
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_basalt",
+    "size": [
+      1303,
+      1207
+    ],
+    "bounds": [
+      141,
+      96,
+      1167,
+      1029
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_flint",
+    "size": [
+      1290,
+      1219
+    ],
+    "bounds": [
+      174,
+      91,
+      1100,
+      1034
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_marble",
+    "size": [
+      1315,
+      1196
+    ],
+    "bounds": [
+      119,
+      58,
+      1186,
+      1102
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_sandstone",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      154,
+      76,
+      1151,
+      1058
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_limestone",
+    "size": [
+      1302,
+      1208
+    ],
+    "bounds": [
+      101,
+      87,
+      1201,
+      1081
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_clay",
+    "size": [
+      1349,
+      1166
+    ],
+    "bounds": [
+      81,
+      35,
+      1256,
+      1075
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_pirraxite",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      101,
+      71,
+      1209,
+      1054
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_glass_spar",
+    "size": [
+      1296,
+      1214
+    ],
+    "bounds": [
+      31,
+      16,
+      1270,
+      1200
+    ],
+    "valid": true
+  },
+  {
+    "id": "node_aurishel",
+    "size": [
+      1328,
+      1184
+    ],
+    "bounds": [
+      143,
+      32,
+      1171,
+      1043
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_albos",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      234,
+      74,
+      1060,
+      1120
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_kalendra",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      126,
+      33,
+      1181,
+      1163
+    ],
+    "valid": true
+  },
+  {
+    "id": "bush_feinora",
+    "size": [
+      1341,
+      1173
+    ],
+    "bounds": [
+      171,
+      26,
+      1171,
+      1145
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_artanvaar",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      155,
+      24,
+      1144,
+      1157
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_lorfennis",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      271,
+      27,
+      1074,
+      1148
+    ],
+    "valid": true
+  },
+  {
+    "id": "bush_nargullis",
+    "size": [
+      1295,
+      1214
+    ],
+    "bounds": [
+      51,
+      41,
+      1246,
+      1113
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_morduun",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      145,
+      67,
+      1193,
+      1120
+    ],
+    "valid": true
+  },
+  {
+    "id": "bush_fialaran",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      25,
+      35,
+      1290,
+      1122
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_galindras",
+    "size": [
+      1314,
+      1197
+    ],
+    "bounds": [
+      208,
+      25,
+      1107,
+      1171
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_aelinsur",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      208,
+      12,
+      1112,
+      1170
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_silidora",
+    "size": [
+      1263,
+      1246
+    ],
+    "bounds": [
+      215,
+      24,
+      1021,
+      1212
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_arfellan",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      156,
+      23,
+      1140,
+      1174
+    ],
+    "valid": true
+  },
+  {
+    "id": "bush_dunagalad",
+    "size": [
+      1536,
+      1024
+    ],
+    "bounds": [
+      263,
+      9,
+      1266,
+      995
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_firkales",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      179,
+      41,
+      1118,
+      1174
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_aiefellon",
+    "size": [
+      1275,
+      1233
+    ],
+    "bounds": [
+      175,
+      19,
+      1112,
+      1217
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_selinar",
+    "size": [
+      1199,
+      1312
+    ],
+    "bounds": [
+      131,
+      19,
+      1075,
+      1234
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_galtana",
+    "size": [
+      1312,
+      1199
+    ],
+    "bounds": [
+      63,
+      44,
+      1253,
+      1147
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_braigol_whisper",
+    "size": [
+      1290,
+      1219
+    ],
+    "bounds": [
+      231,
+      15,
+      1057,
+      1205
+    ],
+    "valid": true
+  },
+  {
+    "id": "plant_lumeari_light",
+    "size": [
+      1278,
+      1230
+    ],
+    "bounds": [
+      185,
+      12,
+      1031,
+      1219
+    ],
+    "valid": true
+  }
+]

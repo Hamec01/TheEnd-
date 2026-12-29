@@ -6,6 +6,12 @@ if (args is ["--determinism-hash"]) { Console.Write(WorldPartitionChecks.Determi
 if (args is ["--shop"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ShopChecks.Run(Say); MeleeChecks.Run(Say); ArrowChecks.Run(Say); TacticsChecks.Run(Say); return; }
 if (args is ["--steps"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); StepsChecks.Run(Say); SensesChecks.Run(Say); return; }
 if (args is ["--things"]) { ThingsChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--fields"]) { HouseChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); FieldChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); TheftChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--south"]) { SouthernChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }); return; }
+if (args is ["--labour"]) { LabourChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--stores"]) { StoreChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--market"]) { MarketChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--theft"]) { TheftChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--village"]) { LivingVillageChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--beasts"]) { BeastChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--doors"]) { DoorChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), (_, _) => { }); return; }
@@ -114,6 +120,13 @@ Action[] suites =
     () => SmartBrushChecks.Run(Check),
     () => KeyMapChecks.Run(Check),
     () => LivingVillageChecks.Run(Check),
+    () => FieldChecks.Run(Check),
+    () => MarketChecks.Run(Check),
+    () => StoreChecks.Run(Check),
+    () => LabourChecks.Run(Check),
+    () => TheftChecks.Run(Check),
+    () => SouthernChecks.Run(Check, TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }),
+    () => HouseChecks.Run(Check),
     Benchmark
 ];
 for (var i = 0; i < suites.Length; i++) if (i % part[1] == part[0] - 1) suites[i]();

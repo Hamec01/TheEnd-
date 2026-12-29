@@ -1,0 +1,17 @@
+{
+  "id": "node_wind_crystal",
+  "size": 256,
+  "material": "wind_crystal",
+  "kind": "мир",
+  "description": "месторождение около метра, видно: лёгкий бирюзовый, с полостями",
+  "section": "# 4. Позже: остальное в мире",
+  "prompt": "Use case: stylized-concept. THE END mature hand-painted 2D fantasy RPG world sprite. The attached images are painting/material/lighting references ONLY; do not copy their subject, outline or any background. Match their fine painted texture, crisp narrow irregular dark contours, warm light from upper left, restrained natural shadows and believable weight. Slightly elevated front/side view for the fixed game camera, matching the existing world sprites. Not a photograph, plastic 3D render, flat vector, cute toy or inventory badge. Requested sprite node_wind_crystal, final long side 256px. Exact subject in Russian: «месторождение около метра, видно: лёгкий бирюзовый, с полостями». ONE coherent in-world resource deposit about one metre tall, not an inventory nugget, gemstone icon or pile of disconnected examples. The requested material is physically exposed and readable in the rock, with an original irregular shape appropriate to it.  One isolated complete object, large readable silhouette, generous empty transparent margins on every side, nothing cropped. No terrain patch, ground plane, pedestal, cast ground shadow, background, checkerboard, labels, letters, border, watermark, aura, bloom or rim light. True RGBA transparent PNG: alpha ZERO outside the object and in every real gap; solid painted material fully opaque, only a narrow antialiased edge. Any magical light stays strictly within the painted silhouette, no outside glow. Keep the requested colours and species/material features exact. Full resolution original; later packaging handles the final game size.",
+  "references": [
+    "C:/theend/engine/assets/materials-v1/vein_tin.png",
+    "C:/theend/engine/assets/materials-v1/vein_platinum.png"
+  ],
+  "status": "draft",
+  "mode": "built-in image_gen",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-b4dc6129-2b2f-415c-883c-267a5e037150.png",
+  "portableSource": "C:/theend/engine/art-reviews/world-lore-v1/sources/node_wind_crystal.png"
+}

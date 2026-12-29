@@ -276,11 +276,17 @@ public sealed partial class NativeViewport
         foreach (var stroke in drawList.TerrainStrokes)
         {
             var kind = TerrainMaterials.Find(stroke.Material)?.Kind;
-            if (!(terrainTextures is null && kind == "paint") && !(editor && kind == "mask")) continue;
+            if (terrainTextures is not null || kind != "paint") continue;
             if (!stroke.Points.Any(p => p.X + stroke.Radius + 100 > left && p.X - stroke.Radius - 100 < right && p.Z + stroke.Radius + 100 > top && p.Z - stroke.Radius - 100 < bottom)) continue;
-            DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material) * (kind == "mask" ? .45f : 1f));
+            DrawStroke(stroke.Points.Select(p => new XPoint((float)p.X, (float)p.Z)).ToList(), stroke.Radius, TerrainColor(stroke.Material));
         }
+        if (!editor) return;
+        // Rules are shown only where they still hold: not where they were erased or painted over.
+        if (!ReferenceEquals(masksOf, drawList.TerrainStrokes)) { masksOf = drawList.TerrainStrokes; masks = TerrainMasks.Shown(drawList.TerrainStrokes); }
+        foreach (var m in masks)
+            if (m.X < right && m.X + m.Width > left && m.Z < bottom && m.Z + m.Depth > top) batch!.Draw(whitePixel!, new XPoint((float)m.X, (float)m.Z), null, TerrainColor(m.Material) * .45f, 0, XPoint.Zero, new XPoint((float)m.Width, (float)m.Depth), SpriteEffects.None, 0);
     }
+    private object? masksOf; private List<TerrainMasks.Piece> masks = [];
 
     private bool terrainWaits; // squares of this zoom are still being painted, and finer ones stand in for them
     /// <summary>After zooming out, the finer pictures just on screen stand in for a square until its own is ready: the view never goes blurred.</summary>

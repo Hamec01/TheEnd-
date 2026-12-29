@@ -33,7 +33,7 @@ public sealed partial class NativeViewport
         for (var i = 0; i < world.Actors.Count; i++)
         {
             var actor = world.Actors[i];
-            if (actor.Z >= depth || Math.Abs(actor.X - sprite.X) > sprite.Width / 2 + .4 || i > 0 && (actor.Team != "hostile" || actor.Action == "dead" || Math.Abs(actor.X - hero.X) > VeilFoes || Math.Abs(actor.Z - hero.Z) > VeilFoes)) continue;
+            if (actor.Z >= depth || BeforeHouse(sprite.Id, actor.X, actor.Z) || Math.Abs(actor.X - sprite.X) > sprite.Width / 2 + .4 || i > 0 && (actor.Team != "hostile" || actor.Action == "dead" || Math.Abs(actor.X - hero.X) > VeilFoes || Math.Abs(actor.Z - hero.Z) > VeilFoes)) continue;
             // The face, the chest and the shoulders: a corner over a sleeve hides nobody.
             var hidden = 0;
             foreach (var (dx, up) in (ReadOnlySpan<(double, double)>)[(0, 1.7), (-.4, 1.4), (.4, 1.4), (0, 1), (0, .4)]) if (Solid(sprite, actor.X + dx, actor.Z - up)) hidden++;

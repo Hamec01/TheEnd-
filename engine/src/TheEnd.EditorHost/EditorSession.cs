@@ -416,6 +416,13 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
         if (add.Count == 0) { Say("Все материалы и рецепты уже в проекте."); return; }
         Apply([.. add.Select(item => Op("item.upsert") with { Item = item })], $"Добавлено: материалов {add.Count(i => i.Kind == "material")}, рецептов {add.Count(i => i.Kind != "material")}.");
     }
+    /// <summary>Weapons, armour, clothes and headgear of Tel'faren and Artalon with their recipes, two guards and an armourer, as one command.</summary>
+    public void AddSouthern()
+    {
+        if (Project is not { } p) return; var (items, people) = TheEnd.Runtime.Library.SouthernKit.Missing(p);
+        if (items.Count + people.Count == 0) { Say("Вещи и воины Тел'фарена и Арталона уже в проекте."); return; }
+        Apply([.. items.Select(i => Op("item.upsert") with { Item = i }), .. people.Select(c => Op("character.upsert") with { Character = c })], $"Тел'фарен и Арталон: вещей {items.Count(i => i.Kind != "material")}, материалов {items.Count(i => i.Kind == "material")}, персонажей {people.Count}. Ctrl+Z отменит.");
+    }
     /// <summary>Brush that stands a character on the map: a click places it, more clicks place copies of the same definition.</summary>
     public void StartPlacing(CharacterDefinition character, bool spawnPoint)
     {

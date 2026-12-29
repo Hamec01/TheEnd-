@@ -23,6 +23,11 @@ public static class TerrainMaterials
 {
     public const string TerrainPack = "terrain-pack-v1";
 
+    /// <summary>Land for crops: a village near it ploughs and sows it (GameWorld.Fields).</summary>
+    public const string Field = "field";
+    /// <summary>Nothing wild grows here: roads and fields.</summary>
+    public static bool Kept(string? id) => id is "road" or Field;
+
     public static readonly IReadOnlyList<TerrainMaterial> All =
     [
         new("grass", "Трава", "paint", "walkable", null, "terrain_v1_meadow_short", null, (52, 84, 38), (98, 132, 58), (150, 170, 74)),
@@ -36,6 +41,7 @@ public static class TerrainMaterials
         new("desert", "Пустыня", "paint", "sand", .85, "terrain_v1_desert_sand", null, (180, 130, 70), (214, 168, 100), (236, 204, 140), 5),
         new("snow", "Снег", "paint", "walkable", .8, "terrain_v1_desert_sand", "snow", (176, 192, 214), (222, 230, 240), (252, 252, 255), 5),
         new("mud", "Грязь", "paint", "swamp", .7, "terrain_v1_earth", "mud", (50, 36, 24), (80, 60, 40), (110, 88, 62)),
+        new("field", "Пашня", "paint", "walkable", .9, "terrain_v1_earth", "field", (66, 44, 28), (112, 76, 48), (146, 106, 70)),
         new("swamp", "Болото", "paint", "swamp", .55, "terrain_v1_meadow_short", "swamp", (34, 52, 36), (58, 82, 52), (96, 112, 70), 8),
         new("shallow", "Мелководье", "paint", "swamp", .6, "terrain_v1_water_shallow", null, (60, 140, 160), (96, 176, 186), (170, 220, 220), 5, Water: true),
         new("water", "Вода", "paint", "water", .45, "terrain_v1_water_river", null, (30, 90, 140), (53, 117, 170), (140, 200, 230), 5, Water: true),

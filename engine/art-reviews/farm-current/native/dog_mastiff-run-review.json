@@ -1,0 +1,15 @@
+{
+  "species": "dog_mastiff",
+  "action": "run",
+  "fps": 12,
+  "durationMs": 666.6666666666666,
+  "loop": true,
+  "profiles": [
+    "right",
+    "left"
+  ],
+  "xray": {
+    "supported": false,
+    "reason": "Full painted cels contain one root bone; anatomical rig colors, depth and skeleton review are unsupported by the shared buildAnimationReview."
+  }
+}

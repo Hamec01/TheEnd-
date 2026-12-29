@@ -36,7 +36,7 @@ public static class LedgeKit
     /// <summary>The ledge of each ground. Water falls over it; roads and the ground under mountains have none: a road makes a way up.</summary>
     public static string? Biome(TerrainMaterial? ground) => ground?.Id switch
     {
-        "grass" or "meadow" or "dirt" => "earth",
+        "grass" or "meadow" or "dirt" or "field" => "earth",
         "steppe" => "clay",
         "rock" or "gravel" => "stone",
         "sand" or "desert" => "sandstone",

@@ -5671,6 +5671,3031 @@
       "collisionRadius": 0,
       "sha256": "7bab3421a03b06b34c726983c1cd0ae2a187b0523bc57589286127de9b121883",
       "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_miridian",
+      "name": "Жила: Миридиан",
+      "description": "выход породы высотой около метра с хорошо видной жилой: полупрозрачный перламутровый (вид предложен)",
+      "group": "materials",
+      "file": "vein_miridian.png",
+      "imageWidth": 256,
+      "imageHeight": 244,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        236
+      ],
+      "pivot": [
+        124.0,
+        236
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.051,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b0215f81f863d6e7d39b9e8b558654d092c24ba97ab74cbea98810be290dd5e2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_kelerit",
+      "name": "Жила: Келерит",
+      "description": "выход породы высотой около метра с хорошо видной жилой: текучий сине-стальной (вид предложен)",
+      "group": "materials",
+      "file": "vein_kelerit.png",
+      "imageWidth": 256,
+      "imageHeight": 242,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        234
+      ],
+      "pivot": [
+        124.0,
+        234
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.06,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b2f60870915ba698154f476f87fa563677b5626327c6746908676c4047da5e62",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_mithril",
+      "name": "Жила: Мифрил",
+      "description": "выход породы высотой около метра с хорошо видной жилой: очень светлое серебро с голубым отливом",
+      "group": "materials",
+      "file": "vein_mithril.png",
+      "imageWidth": 256,
+      "imageHeight": 191,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        183
+      ],
+      "pivot": [
+        124.0,
+        183
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.355,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b47a5e64782d81773c5c5a883e16e1ebe3cf21d2422a1545e9552ab7cbc1f5a9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_sangrit",
+      "name": "Жила: Сангрит",
+      "description": "выход породы высотой около метра с хорошо видной жилой: тёмно-алый, поверхность как живая",
+      "group": "materials",
+      "file": "vein_sangrit.png",
+      "imageWidth": 256,
+      "imageHeight": 241,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        233
+      ],
+      "pivot": [
+        124.0,
+        233
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.064,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c4849f954bfe37cf50f8045d73a702e5a0d17228b5f96d017e22ef81bd6e879b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_lead",
+      "name": "Жила: Свинец",
+      "description": "выход породы высотой около метра с хорошо видной жилой: тяжёлый матовый сине-серый",
+      "group": "materials",
+      "file": "vein_lead.png",
+      "imageWidth": 256,
+      "imageHeight": 214,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        206
+      ],
+      "pivot": [
+        124.0,
+        206
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.204,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b879de3ad317c09068827c9556d4a3aceb90fcc6bb48f6aaddb9e093d4f527c5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_mute_ore",
+      "name": "Жила: Немая руда",
+      "description": "выход породы высотой около метра с хорошо видной жилой: матовый чёрно-серый, не отражает свет",
+      "group": "materials",
+      "file": "vein_mute_ore.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        248
+      ],
+      "pivot": [
+        124.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7b6e71dde9cb85713c8a7df4f447d3c307accc1cd383fdcbd1ff5edd04441d37",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_bone_iron",
+      "name": "Жила: Костяное железо",
+      "description": "выход породы высотой около метра с хорошо видной жилой: бурое железо с белыми прожилками, как кость",
+      "group": "materials",
+      "file": "vein_bone_iron.png",
+      "imageWidth": 256,
+      "imageHeight": 252,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        244
+      ],
+      "pivot": [
+        124.0,
+        244
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.016,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "236ae1a40d6d0e358fa0c271ad69c434ff66b7e4b1c9e21c95d76f588168e04c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "vein_rust_stone",
+      "name": "Жила: Ржавь-камень",
+      "description": "выход породы высотой около метра с хорошо видной жилой: пористый ржаво-бурый ком с дырочками",
+      "group": "materials",
+      "file": "vein_rust_stone.png",
+      "imageWidth": 256,
+      "imageHeight": 216,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        208
+      ],
+      "pivot": [
+        124.0,
+        208
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.192,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "de400c27567e6bc970ac7cc2bc6474522f8b66b0ef63078768e2aed21ab34384",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_snow_sentinel",
+      "name": "Дерево: Снежный Дозорник",
+      "description": "дерево целиком, без корней и земли: толстая белая кора, хрупкие ветви в инее",
+      "group": "trees",
+      "file": "tree_snow_sentinel.png",
+      "imageWidth": 408,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        400,
+        442
+      ],
+      "pivot": [
+        194.0,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.525,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "06aeb79ec467f04b37433808c485876b229c0b02aa094f1941177b73024b4521",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_steelleaf",
+      "name": "Дерево: Сталелист",
+      "description": "дерево целиком, без корней и земли: толстые листья цвета стали",
+      "group": "trees",
+      "file": "tree_steelleaf.png",
+      "imageWidth": 450,
+      "imageHeight": 402,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        394
+      ],
+      "pivot": [
+        201.0,
+        393
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.609,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "01d3d5b20987f3b997af574da96516b33ba9fd0668b8869f2fc5097cc3b80f81",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_mountain_guard",
+      "name": "Дерево: Горный Страж",
+      "description": "дерево целиком, без корней и земли: высокий, мощный, толстая кора",
+      "group": "trees",
+      "file": "tree_mountain_guard.png",
+      "imageWidth": 354,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        346,
+        442
+      ],
+      "pivot": [
+        161.0,
+        441
+      ],
+      "composerHeight": 700,
+      "worldWidth": 5.48,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "d69b3147f2e8a2f317d308bbfc662601a41ac80d063730154d2b78f5a06f3376",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_sand_lord",
+      "name": "Дерево: Песчаный Властелин",
+      "description": "дерево целиком, без корней и земли: серо-бурая кора, узкие восковые листья",
+      "group": "trees",
+      "file": "tree_sand_lord.png",
+      "imageWidth": 450,
+      "imageHeight": 429,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        421
+      ],
+      "pivot": [
+        205.0,
+        420
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.249,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "8e6ad23b15aef5c7508ad697e065fdfc0c289d8c6d05b2e61edf8305c5db497e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_sahara_shade",
+      "name": "Дерево: Тень Сахары",
+      "description": "дерево целиком, без корней и земли: витой ствол, крона-зонт в песке",
+      "group": "trees",
+      "file": "tree_sahara_shade.png",
+      "imageWidth": 450,
+      "imageHeight": 302,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        294
+      ],
+      "pivot": [
+        203.0,
+        293
+      ],
+      "composerHeight": 500,
+      "worldWidth": 7.517,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "14d4a068217b5484318cd8aa9cce8585d236a160b55f685b37456f794dcc02b2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_sunflame",
+      "name": "Дерево: Солнцепламень",
+      "description": "дерево целиком, без корней и земли: толстые ветви, чёрные кристаллы на коре",
+      "group": "trees",
+      "file": "tree_sunflame.png",
+      "imageWidth": 450,
+      "imageHeight": 411,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        403
+      ],
+      "pivot": [
+        201.0,
+        402
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.484,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "80de7839e62baa1082b1129f03d3f7e6cc1e2e8e574394db4e4df8e669f6f45a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_thorntrunk",
+      "name": "Дерево: Песчаный Шипоствол",
+      "description": "дерево целиком, без корней и земли: толстый ствол в шипах, почти без листьев",
+      "group": "trees",
+      "file": "tree_thorntrunk.png",
+      "imageWidth": 297,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        289,
+        442
+      ],
+      "pivot": [
+        138.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.269,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "3a2c4e149bd0dd036392da5adf5fbce55849de93afb4ce72501c90cc40caf4cb",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_blood_root",
+      "name": "Дерево: Кровавый Корнедрев",
+      "description": "дерево целиком, без корней и земли: тёмно-серый ствол, красные прожилки, сухая крона",
+      "group": "trees",
+      "file": "tree_blood_root.png",
+      "imageWidth": 365,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        357,
+        442
+      ],
+      "pivot": [
+        165.0,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.038,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "c0e21f402c0ca9c87b1a342abc2d27c614b78a84dcaaf71a56bb2371bd17890f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_rain_palm",
+      "name": "Дерево: Дождепадная Пальма",
+      "description": "дерево целиком, без корней и земли: высокая, листья веером, капли",
+      "group": "trees",
+      "file": "tree_rain_palm.png",
+      "imageWidth": 300,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        292,
+        442
+      ],
+      "pivot": [
+        146.0,
+        441
+      ],
+      "composerHeight": 700,
+      "worldWidth": 4.624,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "7f781cbce5f73a66fcaba8a93ce33784efa9aa213abcccbecda95e94d27326ac",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_forest_star",
+      "name": "Дерево: Лесная Звезда",
+      "description": "дерево целиком, без корней и земли: звёздчатая тёмная крона (вид предложен)",
+      "group": "trees",
+      "file": "tree_forest_star.png",
+      "imageWidth": 410,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        402,
+        442
+      ],
+      "pivot": [
+        192.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.548,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "506b6faa9a5112af420bbce067fb210aaa66d25b131c773acfda2f5d97b2449e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_stonewood",
+      "name": "Дерево: Окаменелое дерево Мор'дакара",
+      "description": "дерево целиком, без корней и земли: серый каменный ствол с трещинами",
+      "group": "trees",
+      "file": "tree_stonewood.png",
+      "imageWidth": 409,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        401,
+        442
+      ],
+      "pivot": [
+        180.0,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.536,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "652d2b8fc03440a4e1edf27a5242206446c7206fe29fce6d3026c13f6bf3d4de",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_green_whisper",
+      "name": "Дерево: Зелёный Шёпот",
+      "description": "дерево целиком, без корней и земли: гибкие ветви, много оттенков зелёного",
+      "group": "trees",
+      "file": "tree_green_whisper.png",
+      "imageWidth": 450,
+      "imageHeight": 438,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        430
+      ],
+      "pivot": [
+        191.5,
+        429
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.14,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "d04075b8efcd0c353098b441fff1fcf71eca936b812496c92bea75ab581cb5ed",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_elven_song",
+      "name": "Дерево: Эльфийская Песнь",
+      "description": "дерево целиком, без корней и земли: тонкие изогнутые ветви",
+      "group": "trees",
+      "file": "tree_elven_song.png",
+      "imageWidth": 450,
+      "imageHeight": 431,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        423
+      ],
+      "pivot": [
+        209.5,
+        422
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.225,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "6461d40ced2b3e3fb8ea4cd6d71637eea9334d691e82afb669b07f9bb8eacd49",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_ingalad",
+      "name": "Дерево: Ин'галад",
+      "description": "дерево целиком, без корней и земли: светлый ствол, бодрая яркая листва (вид предложен)",
+      "group": "trees",
+      "file": "tree_ingalad.png",
+      "imageWidth": 387,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        379,
+        442
+      ],
+      "pivot": [
+        181.0,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.287,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "e8f274a50bc58f42d91d0b887256e1d3fa0846586476c5e03c4acd28e5b64bec",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_golden_reaper",
+      "name": "Дерево: Золотой Жнец",
+      "description": "дерево целиком, без корней и земли: золотые плоды",
+      "group": "trees",
+      "file": "tree_golden_reaper.png",
+      "imageWidth": 450,
+      "imageHeight": 437,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        429
+      ],
+      "pivot": [
+        208.5,
+        428
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.152,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "e958b4237de29783fa9d822c70afd3376393305544bb7d8415c27e511e515359",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_royal_doll",
+      "name": "Дерево: Королевская Куколка",
+      "description": "дерево целиком, без корней и земли: пышная крона куполом, крупные яркие цветы",
+      "group": "trees",
+      "file": "tree_royal_doll.png",
+      "imageWidth": 450,
+      "imageHeight": 432,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        424
+      ],
+      "pivot": [
+        203.0,
+        423
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.212,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "7e95f9f618c4cf7d2b295bc47967672ee25f6ffb5da91a9da734bed2c6097b1f",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_tirsillin",
+      "name": "Дерево: Тир'силлин",
+      "description": "дерево целиком, без корней и земли: куст-дерево с ягодами (вид предложен)",
+      "group": "trees",
+      "file": "tree_tirsillin.png",
+      "imageWidth": 450,
+      "imageHeight": 413,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        405
+      ],
+      "pivot": [
+        210.0,
+        404
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.457,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "87e8e11e75975a0a4b66dfadddb6c2426726ed8bb556cc5c6ad365f4d6a1c4ba",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_flame_vortex",
+      "name": "Дерево: Пламенный Вихрь",
+      "description": "дерево целиком, без корней и земли: закрученный ствол, красно-оранжевые листья",
+      "group": "trees",
+      "file": "tree_flame_vortex.png",
+      "imageWidth": 374,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        366,
+        442
+      ],
+      "pivot": [
+        175.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.14,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "923156516615154ade08a90c822fb93e027fd3c8d2000721e8d02b18463d1944",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_feralas_dance",
+      "name": "Дерево: Танец Фераласа",
+      "description": "дерево целиком, без корней и земли: чёрный ствол, языки пламени вместо листьев (пламя отдельными кадрами)",
+      "group": "trees",
+      "file": "tree_feralas_dance.png",
+      "imageWidth": 450,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        442
+      ],
+      "pivot": [
+        221,
+        442
+      ],
+      "composerHeight": 500,
+      "worldWidth": 5.0,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "db61bbe4d19e97f8b439ccb1e9520e40d93557cde4238457897a9f750a0dc496",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_tarhol_fire",
+      "name": "Дерево: Огонь Тар'хола",
+      "description": "дерево целиком, без корней и земли: огромное дерево с красными и оранжевыми листьями",
+      "group": "trees",
+      "file": "tree_tarhol_fire.png",
+      "imageWidth": 426,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        418,
+        442
+      ],
+      "pivot": [
+        194.0,
+        441
+      ],
+      "composerHeight": 1000,
+      "worldWidth": 9.457,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "21ae66be57c3cdc0077de422b1874621fe2eada00c619679289691209d005523",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_luna_wind",
+      "name": "Дерево: Ветры Луна'ана",
+      "description": "дерево целиком, без корней и земли: кристаллическое дерево, стеклянные ветви",
+      "group": "trees",
+      "file": "tree_luna_wind.png",
+      "imageWidth": 343,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        335,
+        442
+      ],
+      "pivot": [
+        156.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.79,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "26b36ee5800ee825e62e2b504cf6af6fc071dcfa49f4129a875c9d92f085ffb0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_terragon",
+      "name": "Дерево: Каменный корень гор: Террагон",
+      "description": "дерево целиком, без корней и земли: огромные каменные корни, древо бога земли",
+      "group": "trees",
+      "file": "tree_terragon.png",
+      "imageWidth": 450,
+      "imageHeight": 400,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        392
+      ],
+      "pivot": [
+        207.0,
+        391
+      ],
+      "composerHeight": 1000,
+      "worldWidth": 11.276,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "eede2210ddf9610585ac0307acbe34c5f6198709a9863f986714caca4c3ae5ec",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_aurelia",
+      "name": "Дерево: Аурелия",
+      "description": "дерево целиком, без корней и земли: стройное дерево с янтарной смолой",
+      "group": "trees",
+      "file": "tree_aurelia.png",
+      "imageWidth": 290,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        282,
+        442
+      ],
+      "pivot": [
+        139.0,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.19,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "07d20b3186b0e04c23df97c1cce4d87208af718308602d7811450c650fd0ee81",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_rock",
+      "name": "Месторождение: Камень",
+      "description": "месторождение около метра, видно: серый обломок камня",
+      "group": "materials",
+      "file": "node_rock.png",
+      "imageWidth": 256,
+      "imageHeight": 224,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        216
+      ],
+      "pivot": [
+        124.0,
+        216
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.148,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1cb9cbd2b18f446f153ea9a47b11c7916f923949c0fc0d9bc987097ec6813c4c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_hard_rock",
+      "name": "Месторождение: Твёрдый камень",
+      "description": "месторождение около метра, видно: плотный тёмно-серый обломок",
+      "group": "materials",
+      "file": "node_hard_rock.png",
+      "imageWidth": 254,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        246,
+        248
+      ],
+      "pivot": [
+        123.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.992,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "530d8ef816b80a2f7b6b473ab7f7ee695e9fd503b927fb4d34f973bc990c6577",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_granite",
+      "name": "Месторождение: Гранит",
+      "description": "месторождение около метра, видно: розово-серый с крапинами",
+      "group": "materials",
+      "file": "node_granite.png",
+      "imageWidth": 256,
+      "imageHeight": 244,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        236
+      ],
+      "pivot": [
+        124.0,
+        236
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.051,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6ea37e2276c152fc9b3ad24ba624712a6c68dc9c2c81e424df52d2809f4bb5a9",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_basalt",
+      "name": "Месторождение: Чёрный базальт",
+      "description": "месторождение около метра, видно: чёрный ровный камень",
+      "group": "materials",
+      "file": "node_basalt.png",
+      "imageWidth": 256,
+      "imageHeight": 234,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        226
+      ],
+      "pivot": [
+        124.0,
+        226
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.097,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3c6826e0f940af43ee5e3df45e7a12c4ea8e65ecb5aa1f709bd656827b97447d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_flint",
+      "name": "Месторождение: Кремень",
+      "description": "месторождение около метра, видно: тёмный скол с острым краем",
+      "group": "materials",
+      "file": "node_flint.png",
+      "imageWidth": 252,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        244,
+        248
+      ],
+      "pivot": [
+        122.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.984,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "04693dcf0486d8e9179ae9928b3c73f867639e0d86f9507f0904c685648a5a9b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_marble",
+      "name": "Месторождение: Мрамор",
+      "description": "месторождение около метра, видно: белый с прожилками",
+      "group": "materials",
+      "file": "node_marble.png",
+      "imageWidth": 256,
+      "imageHeight": 251,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        243
+      ],
+      "pivot": [
+        124.0,
+        243
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.021,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e7782597ff0f38e398782d18c27df249bc5cb22c6655ca5ef71849efd5a3dd78",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_sandstone",
+      "name": "Месторождение: Песчаник",
+      "description": "месторождение около метра, видно: жёлтый слоистый",
+      "group": "materials",
+      "file": "node_sandstone.png",
+      "imageWidth": 256,
+      "imageHeight": 252,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        244
+      ],
+      "pivot": [
+        124.0,
+        244
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.016,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "d6cbdd8c64fd2610d5b455bbd81cd0d1225f50e25e5ad2af73e2903418ab5cf4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_limestone",
+      "name": "Месторождение: Известняк",
+      "description": "месторождение около метра, видно: светло-серый",
+      "group": "materials",
+      "file": "node_limestone.png",
+      "imageWidth": 256,
+      "imageHeight": 232,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        224
+      ],
+      "pivot": [
+        124.0,
+        224
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.107,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ca761313a4e15dd6ae41b202700e393703198066e282498bdd2bd02a389c865d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_clay",
+      "name": "Месторождение: Глина",
+      "description": "месторождение около метра, видно: ком рыжей глины",
+      "group": "materials",
+      "file": "node_clay.png",
+      "imageWidth": 256,
+      "imageHeight": 228,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        220
+      ],
+      "pivot": [
+        124.0,
+        220
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.127,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f3769249f224fafcc95dd53aadb5eb9d40ff4254b8b9516eee17bff35da4be05",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_inseralite",
+      "name": "Месторождение: Инсералит",
+      "description": "месторождение около метра, видно: серебристый кристалл с холодным сиянием",
+      "group": "materials",
+      "file": "node_inseralite.png",
+      "imageWidth": 254,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        246,
+        248
+      ],
+      "pivot": [
+        123.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.992,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e7f6d47cc7fdd8e6b60129cd5686a18ce5f873ea1698aaf5274a7daea635566c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_pirraxite",
+      "name": "Месторождение: Пирраксит",
+      "description": "месторождение около метра, видно: тёмно-красный камень, искрит как лава",
+      "group": "materials",
+      "file": "node_pirraxite.png",
+      "imageWidth": 256,
+      "imageHeight": 228,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        220
+      ],
+      "pivot": [
+        124.0,
+        220
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.127,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "be0894e7385878b23a8e4acdae8d29e0dd8bdaf32adc43d2e483a589a790ca0b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_glass_spar",
+      "name": "Месторождение: Стеклошпат",
+      "description": "месторождение около метра, видно: прозрачные осколки с радугой",
+      "group": "materials",
+      "file": "node_glass_spar.png",
+      "imageWidth": 256,
+      "imageHeight": 245,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        237
+      ],
+      "pivot": [
+        124.0,
+        237
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.046,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "30fa109ac9e19a0fedab1ee0d9096fa298e3e86a87d7c615392d3757305d911c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_aurishel",
+      "name": "Месторождение: Аури'шель",
+      "description": "месторождение около метра, видно: золотисто-белые кристаллы, как соль",
+      "group": "materials",
+      "file": "node_aurishel.png",
+      "imageWidth": 256,
+      "imageHeight": 252,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        244
+      ],
+      "pivot": [
+        124.0,
+        244
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.016,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c649b97704bff469377488e61228a257de3020a0f67872ccd5ac12e23f88a5ae",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_albos",
+      "name": "Растение: Мертвящий Альбос",
+      "description": "растение целиком на месте роста: шесть синих лепестков, белые мясистые листья",
+      "group": "materials",
+      "file": "plant_albos.png",
+      "imageWidth": 204,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        196,
+        248
+      ],
+      "pivot": [
+        98.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.553,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ac5c5bc240746732e8b57e5f84da33ba0935ae3d2e7ff05b7f8132bc9274648c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_kalendra",
+      "name": "Растение: Календра",
+      "description": "растение целиком на месте роста: оранжевые лепестки, тёмные глянцевые листья",
+      "group": "materials",
+      "file": "plant_kalendra.png",
+      "imageWidth": 240,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        232,
+        248
+      ],
+      "pivot": [
+        116.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.655,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "07fba6bc83e74f1c230652eb42dc6d8b034c91e0eba7cd19c667dfa1b0e911b3",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_feinora",
+      "name": "Куст: Феин'ора",
+      "description": "растение целиком на месте роста: светло-голубые цветы",
+      "group": "bushes",
+      "file": "bush_feinora.png",
+      "imageWidth": 230,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        222,
+        248
+      ],
+      "pivot": [
+        111.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.627,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "54d0e96ffc116d6f9d69c450ca17c91559e9bfa3a2ea9779729bfff2d7b5d4bd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_artanvaar",
+      "name": "Растение: Артан'ваар",
+      "description": "растение целиком на месте роста: пурпурные лепестки, золотая середина",
+      "group": "materials",
+      "file": "plant_artanvaar.png",
+      "imageWidth": 225,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        217,
+        248
+      ],
+      "pivot": [
+        108.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.612,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "babc40b095e2b7ec27da54ab7c1ffd5d41d4c91eb9830d478014d5ecc2eb5fa7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_lorfennis",
+      "name": "Растение: Лор'феннис",
+      "description": "растение целиком на месте роста: зелёная лиана с мелкими листьями",
+      "group": "materials",
+      "file": "plant_lorfennis.png",
+      "imageWidth": 186,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        178,
+        248
+      ],
+      "pivot": [
+        89.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.502,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "60192442cd4a0609c7eb1a1b1d80ee9f249a10b0a6f5c242a6e69a1992a6b6b2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_nargullis",
+      "name": "Куст: Нар'гуллис",
+      "description": "растение целиком на месте роста: болотный куст с ягодами",
+      "group": "bushes",
+      "file": "bush_nargullis.png",
+      "imageWidth": 256,
+      "imageHeight": 231,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        223
+      ],
+      "pivot": [
+        124.0,
+        223
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.778,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "68aa3066decfd63b0e3b4185274f729bfc3904d2f2ee9faf6ce512b9c8fa7983",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_morduun",
+      "name": "Растение: Мор'дуун",
+      "description": "растение целиком на месте роста: восковые листья",
+      "group": "materials",
+      "file": "plant_morduun.png",
+      "imageWidth": 255,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        247,
+        248
+      ],
+      "pivot": [
+        123.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.697,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f0361faffc21597191005fc64b51984db69db051d0df020b4903db0c6eb23838",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_fialaran",
+      "name": "Куст: Фиал'аран",
+      "description": "растение целиком на месте роста: винные ягоды",
+      "group": "bushes",
+      "file": "bush_fialaran.png",
+      "imageWidth": 256,
+      "imageHeight": 221,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        213
+      ],
+      "pivot": [
+        124.0,
+        213
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.815,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "0d137741576b2d841770585b5835400d1bb314432d8ee216273fde00ea0d840a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_galindras",
+      "name": "Растение: Галин'драс",
+      "description": "растение целиком на месте роста: пурпурные цветы",
+      "group": "materials",
+      "file": "plant_galindras.png",
+      "imageWidth": 203,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        195,
+        248
+      ],
+      "pivot": [
+        97.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.55,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "49f685bff38469cfd6ec4d140aac7f4710ef1c858d3b2b1dc879d7471965552e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_aelinsur",
+      "name": "Растение: Аэлин'сур",
+      "description": "растение целиком на месте роста: белые лепестки",
+      "group": "materials",
+      "file": "plant_aelinsur.png",
+      "imageWidth": 202,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        194,
+        248
+      ],
+      "pivot": [
+        97.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.548,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "66937f02c1ceba4fdb11e05bbb7c5a643851d5ccfabad0aaeea1bc53ef52086e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_silidora",
+      "name": "Растение: Сили'дора",
+      "description": "растение целиком на месте роста: сухие пряные стебли (вид предложен)",
+      "group": "materials",
+      "file": "plant_silidora.png",
+      "imageWidth": 177,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        169,
+        248
+      ],
+      "pivot": [
+        84.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.477,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f26e0809f82810ff27ce834d73996525fcd3e4c46d6bddecb9bab1abd86dd5aa",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_arfellan",
+      "name": "Растение: Ар'феллан",
+      "description": "растение целиком на месте роста: светло-розовый цветок",
+      "group": "materials",
+      "file": "plant_arfellan.png",
+      "imageWidth": 220,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        212,
+        248
+      ],
+      "pivot": [
+        106.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.598,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b51a4f533c0dd8c643369e28f67e75d5c6afcec92623f4669360e90bf3ef33d6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_dunagalad",
+      "name": "Куст: Дуна'галад",
+      "description": "растение целиком на месте роста: ягоды, светящиеся в темноте",
+      "group": "bushes",
+      "file": "bush_dunagalad.png",
+      "imageWidth": 256,
+      "imageHeight": 252,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        244
+      ],
+      "pivot": [
+        124.0,
+        244
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.711,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "907d5aa413a305ae71a40c02aae0cf8bb60121c14ba098ab9e1aa724d4c669fd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_firkales",
+      "name": "Растение: Фир'калес",
+      "description": "растение целиком на месте роста: кристаллические листья",
+      "group": "materials",
+      "file": "plant_firkales.png",
+      "imageWidth": 214,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        206,
+        248
+      ],
+      "pivot": [
+        103.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.581,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e7ae349d8c8344b5437e332c0060c28fc14c57752fe1654ce71c94ca96f32dd4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_aiefellon",
+      "name": "Растение: Айэ'феллон",
+      "description": "растение целиком на месте роста: бледный цветок с дымкой (вид предложен)",
+      "group": "materials",
+      "file": "plant_aiefellon.png",
+      "imageWidth": 202,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        194,
+        248
+      ],
+      "pivot": [
+        97.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.548,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "827e4f62a37e261ad4c8fbbae9a0564e69fd4bfd1555819b3ec41cb36c3b4d0e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_selinar",
+      "name": "Растение: Сели'нар",
+      "description": "растение целиком на месте роста: серебристые цветы",
+      "group": "materials",
+      "file": "plant_selinar.png",
+      "imageWidth": 201,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        193,
+        248
+      ],
+      "pivot": [
+        96.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.545,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "57aa8420f6033de959f9af224cb497ddb6a967e4265ed2dcc260668a834c9493",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_galtana",
+      "name": "Растение: Гал'тана",
+      "description": "растение целиком на месте роста: сухой куст с тёмными семенами",
+      "group": "materials",
+      "file": "plant_galtana.png",
+      "imageWidth": 256,
+      "imageHeight": 238,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        230
+      ],
+      "pivot": [
+        124.0,
+        230
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.755,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "1ceb70082f4239bc32772227aaf19833dfe38b9d69e657e00d22cfc3576b5a48",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_braigol_whisper",
+      "name": "Растение: Шепот Брай'гола",
+      "description": "растение целиком на месте роста: тонкие полые стебли",
+      "group": "materials",
+      "file": "plant_braigol_whisper.png",
+      "imageWidth": 180,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        172,
+        248
+      ],
+      "pivot": [
+        86.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.485,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ae77afefea1c590b851a55b0ade062354bdd8c5fa554ce3e67ff9f0f85ffdfd7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_lumeari_light",
+      "name": "Растение: Свет Люмиари",
+      "description": "растение целиком на месте роста: крупный светящийся цветок",
+      "group": "materials",
+      "file": "plant_lumeari_light.png",
+      "imageWidth": 182,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        174,
+        248
+      ],
+      "pivot": [
+        87.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.491,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "43daff3472c931d530eed321fce753a906a7cdbdf67c17db6d9d1e80b91c493b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_dust_onyx",
+      "name": "Месторождение: Пыльный Оникс",
+      "description": "месторождение около метра, видно: матовый чёрный камень",
+      "group": "materials",
+      "file": "node_dust_onyx.png",
+      "imageWidth": 256,
+      "imageHeight": 240,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        232
+      ],
+      "pivot": [
+        124.0,
+        232
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.069,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f7aa01ae5a00bcb13686daa81445e909918243ebda30c878dc83e1c3516b07e6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_kvarrilite",
+      "name": "Месторождение: Кваррилит",
+      "description": "месторождение около метра, видно: кварц с золотистым песком внутри",
+      "group": "materials",
+      "file": "node_kvarrilite.png",
+      "imageWidth": 256,
+      "imageHeight": 236,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        228
+      ],
+      "pivot": [
+        124.0,
+        228
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.088,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "180e28788a8d0444ffa9f78d009f562f435f98bfc190a62eeb3e5fe586202825",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_ash_crystal",
+      "name": "Месторождение: Пепельный кристалл",
+      "description": "месторождение около метра, видно: серый с красной сердцевиной",
+      "group": "materials",
+      "file": "node_ash_crystal.png",
+      "imageWidth": 256,
+      "imageHeight": 252,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        244
+      ],
+      "pivot": [
+        124.0,
+        244
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.016,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a031536b3165d91b25ab2417b6e34917feb2e99c104222cc7ae4d1f49294e38c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_fire_heart",
+      "name": "Месторождение: Кристалл огненного сердца",
+      "description": "месторождение около метра, видно: красно-оранжевый, светится изнутри",
+      "group": "materials",
+      "file": "node_fire_heart.png",
+      "imageWidth": 255,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        247,
+        248
+      ],
+      "pivot": [
+        123.5,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.996,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "9802f376fd64a14ab97ad942ba1b942f182c0dba2bb539ebc6ecb36a7e599035",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_frost_crystal",
+      "name": "Месторождение: Морозный кристалл",
+      "description": "месторождение около метра, видно: голубые ледяные иглы",
+      "group": "materials",
+      "file": "node_frost_crystal.png",
+      "imageWidth": 256,
+      "imageHeight": 251,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        243
+      ],
+      "pivot": [
+        124.0,
+        243
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.021,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4121994182447cfdab39ff6f6a370e4adcdfe904f44259674f947ace110834f2",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_frost_core",
+      "name": "Месторождение: Глубинное морозное ядро",
+      "description": "месторождение около метра, видно: плотный синий шар во льду",
+      "group": "materials",
+      "file": "node_frost_core.png",
+      "imageWidth": 248,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        240,
+        248
+      ],
+      "pivot": [
+        120.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.968,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "6259fc6b569e37e7061e8617b8967cfe18574d04ce72b62752cba8db6b7de6e7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_wind_crystal",
+      "name": "Месторождение: Кристалл ветрового резонанса",
+      "description": "месторождение около метра, видно: лёгкий бирюзовый, с полостями",
+      "group": "materials",
+      "file": "node_wind_crystal.png",
+      "imageWidth": 240,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        232,
+        248
+      ],
+      "pivot": [
+        116.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.935,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "a27a68e7f0b44aadb93619d677a0dd6de6745b592ffc41fae20473a1db4fef7e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_night_glass",
+      "name": "Месторождение: Осколок ночного стекла",
+      "description": "месторождение около метра, видно: тёмно-фиолетовый острый осколок",
+      "group": "materials",
+      "file": "node_night_glass.png",
+      "imageWidth": 254,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        246,
+        248
+      ],
+      "pivot": [
+        123.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.992,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7486c5c80ae250622f16f9d412ee1e707720c2e794d4a403c5d86aa9037768b1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_luna_shard",
+      "name": "Месторождение: Стеклянный осколок Луна'ан",
+      "description": "месторождение около метра, видно: прозрачная веточка-осколок",
+      "group": "materials",
+      "file": "node_luna_shard.png",
+      "imageWidth": 246,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        238,
+        248
+      ],
+      "pivot": [
+        119.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.96,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "36fcd3bcee82ada431ec98d511446b2004e65d098ee603ad8bba88349b10eca4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_venom_crystal",
+      "name": "Месторождение: Кристалл ядовитой жилы",
+      "description": "месторождение около метра, видно: зелёный мутный",
+      "group": "materials",
+      "file": "node_venom_crystal.png",
+      "imageWidth": 256,
+      "imageHeight": 246,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        238
+      ],
+      "pivot": [
+        124.0,
+        238
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.042,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f2a9e3e1e4ba0ec5285549c4222dce2fd2cf1a68dd959c2b8cbad1cfde92cee4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_light_shard",
+      "name": "Месторождение: Световой осколок",
+      "description": "месторождение около метра, видно: тёплый белый осколок",
+      "group": "materials",
+      "file": "node_light_shard.png",
+      "imageWidth": 256,
+      "imageHeight": 255,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        247
+      ],
+      "pivot": [
+        124.0,
+        247
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.004,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "ca7534a962fe5772669c31736db299de16a36d4f15f1fd6622052be0038a16f3",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_life_crystal",
+      "name": "Месторождение: Кристалл живого источника",
+      "description": "месторождение около метра, видно: мягкий зелёно-голубой",
+      "group": "materials",
+      "file": "node_life_crystal.png",
+      "imageWidth": 256,
+      "imageHeight": 255,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        247
+      ],
+      "pivot": [
+        124.0,
+        247
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.004,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "885d35689d93080bf6abf277a4dc85d6f9e37e84b2c67f17a3d74fdc931bcdad",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_death_obsidian",
+      "name": "Месторождение: Обсидиан смерти",
+      "description": "месторождение около метра, видно: чёрное стекло с белёсым дымом внутри",
+      "group": "materials",
+      "file": "node_death_obsidian.png",
+      "imageWidth": 256,
+      "imageHeight": 240,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        232
+      ],
+      "pivot": [
+        124.0,
+        232
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.069,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "9d8332c01d078c6216937f2147fce0341eef47bdeecd0d0c9582bec685ca92b0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_gravity_tear",
+      "name": "Месторождение: Кристалл гравитационной слезы",
+      "description": "месторождение около метра, видно: тяжёлая тёмная капля с искрами",
+      "group": "materials",
+      "file": "node_gravity_tear.png",
+      "imageWidth": 246,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        238,
+        248
+      ],
+      "pivot": [
+        119.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.96,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f2c9c0876b41a8a7b18ca52984d7554c8dbd4e2edfee85f89e31c04966661c25",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_black_flame_glass",
+      "name": "Месторождение: Стекло чёрного пламени",
+      "description": "месторождение около метра, видно: чёрное стекло с чёрным пламенем внутри",
+      "group": "materials",
+      "file": "node_black_flame_glass.png",
+      "imageWidth": 248,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        240,
+        248
+      ],
+      "pivot": [
+        120.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.968,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "0534d965c5cae9103e786f4fe86bce55b681927d6eb30c3037a1c2b69b614e38",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_moss_stone",
+      "name": "Месторождение: Светящийся мшистый камень",
+      "description": "месторождение около метра, видно: камень в светящемся мхе",
+      "group": "materials",
+      "file": "node_moss_stone.png",
+      "imageWidth": 256,
+      "imageHeight": 250,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        242
+      ],
+      "pivot": [
+        124.0,
+        242
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.025,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "76325cb69a9416926d1478ab456bcefa34fc7e28eec375f1d148c6953463ad2e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_rune_stone",
+      "name": "Месторождение: Малый цельный рунный камень",
+      "description": "месторождение около метра, видно: гладкий камень с одной руной",
+      "group": "materials",
+      "file": "node_rune_stone.png",
+      "imageWidth": 248,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        240,
+        248
+      ],
+      "pivot": [
+        120.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.968,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "43274ca221dbf02c750aecbb176cf173e7efe7efa6b092c0032893ae9d3d4bb7",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_terragon_root_stone",
+      "name": "Месторождение: Корневой камень Террагона",
+      "description": "месторождение около метра, видно: камень, оплетённый каменным корнем",
+      "group": "materials",
+      "file": "node_terragon_root_stone.png",
+      "imageWidth": 210,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        202,
+        248
+      ],
+      "pivot": [
+        101.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.815,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "bc2f9b9f5dad135bb9158eb4aa780b0e98b00c76a9d9286c11b805844c237e7d",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_lumeari_tear",
+      "name": "Месторождение: Слеза Люмеари",
+      "description": "месторождение около метра, видно: голубая капля в камне",
+      "group": "materials",
+      "file": "node_lumeari_tear.png",
+      "imageWidth": 250,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        242,
+        248
+      ],
+      "pivot": [
+        121.0,
+        248
+      ],
+      "composerHeight": 100,
+      "worldWidth": 0.976,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8d1577bd9e7029b2c98a59994af6dea57be34a040ee48e1b5e182e2c17c36a18",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_nocturne_eye",
+      "name": "Месторождение: Глубинное око Ноктюрны",
+      "description": "месторождение около метра, видно: чёрная сфера с узким зрачком света",
+      "group": "materials",
+      "file": "node_nocturne_eye.png",
+      "imageWidth": 256,
+      "imageHeight": 242,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        234
+      ],
+      "pivot": [
+        124.0,
+        234
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.06,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f91c99e9c3abf0a032885b5075c61c934280ddb7939182655f6b28714e527dff",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "node_mist_stone",
+      "name": "Месторождение: Камень тумана",
+      "description": "месторождение около метра, видно: серо-синий валун с трещинами-рунами",
+      "group": "materials",
+      "file": "node_mist_stone.png",
+      "imageWidth": 256,
+      "imageHeight": 242,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        234
+      ],
+      "pivot": [
+        124.0,
+        234
+      ],
+      "composerHeight": 100,
+      "worldWidth": 1.06,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e9296c947c72d8a6bec7d3ac09c40159cb6e80c00bb8e0204797acf4511bdd34",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_gnome_heart",
+      "name": "Дерево: Сердце Гнома",
+      "description": "дерево целиком, без корней и земли: низкое, толстое, грубая кора",
+      "group": "trees",
+      "file": "tree_gnome_heart.png",
+      "imageWidth": 450,
+      "imageHeight": 314,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        306
+      ],
+      "pivot": [
+        208.5,
+        305
+      ],
+      "composerHeight": 300,
+      "worldWidth": 4.333,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "60dfdce56c19a29480a99ffd0fd2403ad82ff93cbe6dfface6130451621d36b4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_ivandres",
+      "name": "Дерево: Ивандрес",
+      "description": "дерево целиком, без корней и земли: обломок светлого дерева с внутренним светом",
+      "group": "trees",
+      "file": "tree_ivandres.png",
+      "imageWidth": 332,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        324,
+        442
+      ],
+      "pivot": [
+        142.0,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.665,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "d206d938a819b4ab552bee6da3e96fc1752ea7ce0851c2ee0c33452cc86f92ca",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_yew",
+      "name": "Дерево: Тис",
+      "description": "дерево целиком, без корней и земли: тёмная хвоя, красные ягоды",
+      "group": "trees",
+      "file": "tree_yew.png",
+      "imageWidth": 413,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        405,
+        442
+      ],
+      "pivot": [
+        188.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 4.581,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "a369fc381f078fe3ddf5d1d5c2f40eb83476e3ca9d23b3d106db43ec5e3b26e5",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_ebony",
+      "name": "Дерево: Чёрное дерево",
+      "description": "дерево целиком, без корней и земли: тонкий чёрный ствол",
+      "group": "trees",
+      "file": "tree_ebony.png",
+      "imageWidth": 336,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        328,
+        442
+      ],
+      "pivot": [
+        155.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.71,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "5665fcade12acd36769a2cc7a83e0fac1049b59a678e11f584ac13a99912d5e1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_bamboo",
+      "name": "Дерево: Бамбук",
+      "description": "дерево целиком, без корней и земли: пучок стеблей",
+      "group": "trees",
+      "file": "tree_bamboo.png",
+      "imageWidth": 328,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        320,
+        442
+      ],
+      "pivot": [
+        153.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.62,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "61f5370491afef06951271ec3a6d5423048f25a7536aea28fbeb58b675e052e1",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_iron_boxwood",
+      "name": "Дерево: Железный самшит",
+      "description": "дерево целиком, без корней и земли: низкий плотный куст-дерево, мелкие листья",
+      "group": "trees",
+      "file": "tree_iron_boxwood.png",
+      "imageWidth": 450,
+      "imageHeight": 298,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        290
+      ],
+      "pivot": [
+        210.0,
+        289
+      ],
+      "composerHeight": 300,
+      "worldWidth": 4.572,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "2bf2ce976b6b003fcc64af635fd5fca0b80d7e588abc9ae6364b760eab241012",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_weeper",
+      "name": "Дерево: Дерево-плакальщик",
+      "description": "дерево целиком, без корней и земли: повислые бледные ветви",
+      "group": "trees",
+      "file": "tree_weeper.png",
+      "imageWidth": 358,
+      "imageHeight": 450,
+      "sourceRect": [
+        4,
+        4,
+        350,
+        442
+      ],
+      "pivot": [
+        149.5,
+        441
+      ],
+      "composerHeight": 500,
+      "worldWidth": 3.959,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "4a7be857cca079a1d707b31e4143c6157cce100e399a02eb19bd736513cabe69",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_mushroom_trunk",
+      "name": "Дерево: Грибной ствол Терамора",
+      "description": "дерево целиком, без корней и земли: толстый ствол-гриб с плоской шляпкой",
+      "group": "trees",
+      "file": "tree_mushroom_trunk.png",
+      "imageWidth": 450,
+      "imageHeight": 301,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        293
+      ],
+      "pivot": [
+        211.0,
+        292
+      ],
+      "composerHeight": 500,
+      "worldWidth": 7.543,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "0959deb29fe04138834dc2c81a4ccf06f38f4dd66e3d8bda6b9dccf8259af3cc",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tree_dead_oak",
+      "name": "Дерево: Мёртвый дуб",
+      "description": "дерево целиком, без корней и земли: обугленный расколотый дуб",
+      "group": "trees",
+      "file": "tree_dead_oak.png",
+      "imageWidth": 450,
+      "imageHeight": 339,
+      "sourceRect": [
+        4,
+        4,
+        442,
+        331
+      ],
+      "pivot": [
+        207.0,
+        330
+      ],
+      "composerHeight": 500,
+      "worldWidth": 6.677,
+      "propKind": "tree",
+      "collisionRadius": 0,
+      "sha256": "4a84f6610f0cebbf173119d5ab8d5374cac60e6a3dc3ff31e5067cd07127c2f6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_lamiannor",
+      "name": "Растение: Лам'ианнор",
+      "description": "растение целиком на месте роста: пушистый цветок в снегу (вид предложен)",
+      "group": "materials",
+      "file": "plant_lamiannor.png",
+      "imageWidth": 190,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        182,
+        248
+      ],
+      "pivot": [
+        91.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.514,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7b1d7caef136d5aaed880f5121a958de8fdf3ec4c0327109b06eb11cdf5ccaad",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_mordakar_shade",
+      "name": "Растение: Тени Мор'дакара",
+      "description": "растение целиком на месте роста: чёрные матовые листья",
+      "group": "materials",
+      "file": "plant_mordakar_shade.png",
+      "imageWidth": 231,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        223,
+        248
+      ],
+      "pivot": [
+        111.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.629,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4bdbe292c1c59989b75f9f98bde3181277b4c274605dc149bfb120dddf5185e4",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_leortar_flower",
+      "name": "Растение: Каменный Цветок Леор'тара",
+      "description": "растение целиком на месте роста: цветок из каменных лепестков",
+      "group": "materials",
+      "file": "plant_leortar_flower.png",
+      "imageWidth": 199,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        191,
+        248
+      ],
+      "pivot": [
+        95.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.539,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "b9f1b6bc6e3d74e2105f8f1f5a68177673449bca2170fef2b197c811b3b53576",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "cactus_pozhen_cactus",
+      "name": "Кактус: Пожень-Кактус",
+      "description": "растение целиком на месте роста: приземистый красноватый кактус",
+      "group": "materials",
+      "file": "cactus_pozhen_cactus.png",
+      "imageWidth": 256,
+      "imageHeight": 201,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        193
+      ],
+      "pivot": [
+        124.0,
+        193
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.899,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "86848175aa2470923c0a7ec8192c64324abdfe3bba74c92982f2534d56c228b6",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_mirakar_drops",
+      "name": "Растение: Капли Мир'акара",
+      "description": "растение целиком на месте роста: капли-бусины на стеклянном стебле",
+      "group": "materials",
+      "file": "plant_mirakar_drops.png",
+      "imageWidth": 215,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        207,
+        248
+      ],
+      "pivot": [
+        103.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.584,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5b5033823f8e1569021909b657bfec91b9beea0f8654f46388637fa8709fe8bc",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "moss_brogaar",
+      "name": "Мох: Брог'аар",
+      "description": "растение целиком на месте роста: тёплый рыжий мох на камне",
+      "group": "materials",
+      "file": "moss_brogaar.png",
+      "imageWidth": 256,
+      "imageHeight": 219,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        211
+      ],
+      "pivot": [
+        124.0,
+        211
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.823,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "f4dd9de3dce51101ff57602ef17adaf2616f28fdcba17324b4841aad105e9e14",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "moss_silamar",
+      "name": "Мох: Силь'амар",
+      "description": "растение целиком на месте роста: светящийся мох",
+      "group": "materials",
+      "file": "moss_silamar.png",
+      "imageWidth": 256,
+      "imageHeight": 174,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        166
+      ],
+      "pivot": [
+        124.0,
+        166
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 1.046,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "95937a3298b63b0ba8a2c359dc2afac165806cfdf33de84ef3e5ae5afd2c6b02",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mushroom_belgalad",
+      "name": "Гриб: Бел'галад",
+      "description": "растение целиком на месте роста: бледный лесной гриб",
+      "group": "materials",
+      "file": "mushroom_belgalad.png",
+      "imageWidth": 196,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        188,
+        248
+      ],
+      "pivot": [
+        94.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.531,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "9fbf15b7a3b4adf3073ca880e29408ef2fed9a48e042de098ade2c757dcbd4dd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mushroom_fainkad",
+      "name": "Гриб: Фаин'кад",
+      "description": "растение целиком на месте роста: коренастый бурый гриб",
+      "group": "materials",
+      "file": "mushroom_fainkad.png",
+      "imageWidth": 227,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        219,
+        248
+      ],
+      "pivot": [
+        109.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.618,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3a9f744c5590cd15120537357b189d85bb484d1066289d339ee1bec4d01b7a6e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_stoneleaf",
+      "name": "Куст: Камнелист",
+      "description": "растение целиком на месте роста: твёрдые серые листья",
+      "group": "bushes",
+      "file": "bush_stoneleaf.png",
+      "imageWidth": 254,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        246,
+        248
+      ],
+      "pivot": [
+        123.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.694,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "8cb2ede32d28b1f0784349251505d5a61c9f825db6ced44923a49781fa6a234e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_flameseed",
+      "name": "Куст: Пламесемя",
+      "description": "растение целиком на месте роста: серые ветви, огненно-красные семена",
+      "group": "bushes",
+      "file": "bush_flameseed.png",
+      "imageWidth": 251,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        243,
+        248
+      ],
+      "pivot": [
+        121.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.686,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "032cfb812b8a80f256a702368ee5e6a6773e8c42a0fcd4f06d63c12d99b267ce",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "cactus_moon_cactus",
+      "name": "Кактус: Лунный Кактус",
+      "description": "растение целиком на месте роста: серебристый, белые цветы, прозрачные ягоды",
+      "group": "materials",
+      "file": "cactus_moon_cactus.png",
+      "imageWidth": 250,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        242,
+        248
+      ],
+      "pivot": [
+        121.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.683,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4dbc4a7bf96c22b8a0b62fdfe4ad5aeb4cab1ecc170db4ea442129959e09298e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_stjohnswort",
+      "name": "Растение: Зверобой",
+      "description": "растение целиком на месте роста: жёлтые цветы",
+      "group": "materials",
+      "file": "plant_stjohnswort.png",
+      "imageWidth": 220,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        212,
+        248
+      ],
+      "pivot": [
+        106.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.598,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c47443dfbc7c0e023f0faacc28683ed21ea951e94c3a27da25182cc37d6ff26c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_plantain",
+      "name": "Растение: Подорожник",
+      "description": "растение целиком на месте роста: широкие листья розеткой",
+      "group": "materials",
+      "file": "plant_plantain.png",
+      "imageWidth": 227,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        219,
+        248
+      ],
+      "pivot": [
+        109.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.618,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c1afc209d9b1d2c6e55e7110fc8b6379bcd843f6acc6b6b9cbd1087ae38939c3",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_thyme",
+      "name": "Растение: Чабрец",
+      "description": "растение целиком на месте роста: низкий кустик с лиловыми цветами",
+      "group": "materials",
+      "file": "plant_thyme.png",
+      "imageWidth": 256,
+      "imageHeight": 213,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        205
+      ],
+      "pivot": [
+        124.0,
+        205
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.847,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3b952e300676d2b2d5f17dbac49ecacc26c4a2b395368dcab97044755731ecef",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_aconite",
+      "name": "Растение: Аконит",
+      "description": "растение целиком на месте роста: синие цветы-шлемы",
+      "group": "materials",
+      "file": "plant_aconite.png",
+      "imageWidth": 182,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        174,
+        248
+      ],
+      "pivot": [
+        87.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.491,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "2160903ffecbfef1d033e5f98df84da7adb75cc8b1805d8300eda070a3997a3b",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_garlic",
+      "name": "Растение: Чеснок",
+      "description": "растение целиком на месте роста: головка чеснока",
+      "group": "materials",
+      "file": "plant_garlic.png",
+      "imageWidth": 167,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        159,
+        248
+      ],
+      "pivot": [
+        79.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.449,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "8536f054e303399ba3f0b4637029f4eca44149c7695d70185617cf8675a7dc04",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bush_belladonna",
+      "name": "Куст: Белладонна",
+      "description": "растение целиком на месте роста: чёрные блестящие ягоды",
+      "group": "bushes",
+      "file": "bush_belladonna.png",
+      "imageWidth": 256,
+      "imageHeight": 253,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        245
+      ],
+      "pivot": [
+        124.0,
+        245
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.709,
+      "propKind": "bush",
+      "collisionRadius": 0,
+      "sha256": "cc208a4bf8611668f56b241fed8791b07ac63f9f87eba7f72da6bc6e3497281a",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_hemlock",
+      "name": "Растение: Болиголов",
+      "description": "растение целиком на месте роста: белые зонтики, пятнистый стебель",
+      "group": "materials",
+      "file": "plant_hemlock.png",
+      "imageWidth": 187,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        179,
+        248
+      ],
+      "pivot": [
+        89.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.505,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "2d75d15811133e9ac78c142843ce0fc89e92a4e132bd73421802f5e8cc0c8dd8",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_mandrake",
+      "name": "Растение: Мандрагора",
+      "description": "растение целиком на месте роста: корень, похожий на человечка",
+      "group": "materials",
+      "file": "plant_mandrake.png",
+      "imageWidth": 184,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        176,
+        248
+      ],
+      "pivot": [
+        88.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.497,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "9f3a02830f8dbe3c77fc70bcdf8e3f33169906694227a8c93dcef637a8e00d09",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_nettle",
+      "name": "Растение: Крапива",
+      "description": "растение целиком на месте роста: зубчатые листья",
+      "group": "materials",
+      "file": "plant_nettle.png",
+      "imageWidth": 194,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        186,
+        248
+      ],
+      "pivot": [
+        93.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.525,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "28a75fbbcbcd7cc1386b306623547ed241f6761fcfc996043d769f7844ef9576",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_hemp",
+      "name": "Растение: Конопля",
+      "description": "растение целиком на месте роста: высокие стебли, волокно",
+      "group": "materials",
+      "file": "plant_hemp.png",
+      "imageWidth": 192,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        248
+      ],
+      "pivot": [
+        92.0,
+        248
+      ],
+      "composerHeight": 150.0,
+      "worldWidth": 1.113,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "7ac496b8bece1169f291e8ed389708df9a0b69b82bb5c3f8792941d53e68c33c",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_valerian",
+      "name": "Растение: Валериана",
+      "description": "растение целиком на месте роста: розовые мелкие соцветия",
+      "group": "materials",
+      "file": "plant_valerian.png",
+      "imageWidth": 189,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        181,
+        248
+      ],
+      "pivot": [
+        90.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.511,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "feca8c455759c403afd83dcb9c669fadfd740b0021eef36ff4bc2bd376e95772",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_cinderwort",
+      "name": "Растение: Пепельник",
+      "description": "растение целиком на месте роста: серый пушистый стебель",
+      "group": "materials",
+      "file": "plant_cinderwort.png",
+      "imageWidth": 206,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        198,
+        248
+      ],
+      "pivot": [
+        99.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.559,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "2ec90556eeb2ceecd767ca64777634b2f22721b347230e92e35741af4f2583a3",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_forge_fern",
+      "name": "Растение: Кузнечный папоротник",
+      "description": "растение целиком на месте роста: папоротник с ржавым краем листьев",
+      "group": "materials",
+      "file": "plant_forge_fern.png",
+      "imageWidth": 256,
+      "imageHeight": 213,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        205
+      ],
+      "pivot": [
+        124.0,
+        205
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.847,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "346416b149283e0a23f33cee83c358b69e5f7eb59520b1c4f760cdac116358dd",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_weep_grass",
+      "name": "Растение: Плач-трава",
+      "description": "растение целиком на месте роста: тонкая трава с каплями",
+      "group": "materials",
+      "file": "plant_weep_grass.png",
+      "imageWidth": 217,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        209,
+        248
+      ],
+      "pivot": [
+        104.5,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.59,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "5da35b5461578cefd9aede9bc04f4b27c416b0d9154d01ed2abab7c7d00fc589",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "moss_star_lichen",
+      "name": "Мох: Звёздный лишайник",
+      "description": "растение целиком на месте роста: лишайник с точками-искрами",
+      "group": "materials",
+      "file": "moss_star_lichen.png",
+      "imageWidth": 256,
+      "imageHeight": 204,
+      "sourceRect": [
+        4,
+        4,
+        248,
+        196
+      ],
+      "pivot": [
+        124.0,
+        196
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.886,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "184fd192ab92f875ed8e754a3a4e4043b0882ebe48652bb3340d3740d18b09b0",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "plant_hush_root",
+      "name": "Растение: Корень-молчун",
+      "description": "растение целиком на месте роста: узловатый тёмный корень",
+      "group": "materials",
+      "file": "plant_hush_root.png",
+      "imageWidth": 180,
+      "imageHeight": 256,
+      "sourceRect": [
+        4,
+        4,
+        172,
+        248
+      ],
+      "pivot": [
+        86.0,
+        248
+      ],
+      "composerHeight": 70.0,
+      "worldWidth": 0.485,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "33f0403e3d7c1746bfe94e82b3a69a8ed05fb70ec6827e7187847f1b041d3945",
+      "touchesCanvasEdge": false
     }
   ]
 }

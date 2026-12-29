@@ -304,7 +304,8 @@
             "height_flat",
             "height_smooth",
             "height_cliff",
-            "height_cliff_high"
+            "height_cliff_high",
+            "field"
           ]
         },
         "radius": {
@@ -764,7 +765,8 @@
             "swamp",
             "shallow",
             "water",
-            "deepwater"
+            "deepwater",
+            "field"
           ]
         },
         "groundMapAssetId": {
@@ -1309,7 +1311,8 @@
             "swamp",
             "shallow",
             "water",
-            "deepwater"
+            "deepwater",
+            "field"
           ]
         },
         "room": {
@@ -1946,7 +1949,8 @@
             "swamp",
             "shallow",
             "water",
-            "deepwater"
+            "deepwater",
+            "field"
           ]
         },
         "groundMapUri": {
@@ -2174,6 +2178,11 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1000000
+        },
+        "eatSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
         },
         "iconAssetId": {
           "type": "string",
@@ -2935,6 +2944,12 @@
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$"
         },
+        "look": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
         "characterId": {
           "type": "string",
           "minLength": 1,
@@ -3054,7 +3069,11 @@
             "read",
             "lift",
             "smash",
-            "gate"
+            "gate",
+            "stock",
+            "pick",
+            "deliver",
+            "labor"
           ]
         },
         "orderX": {
@@ -3198,6 +3217,40 @@
           "type": "number",
           "minimum": 0,
           "maximum": 20
+        },
+        "work": {
+          "type": "string",
+          "enum": [
+            "plough",
+            "sow",
+            "reap",
+            "carry",
+            "thresh",
+            "grind",
+            "gather",
+            "knead",
+            "bake",
+            "haul"
+          ]
+        },
+        "workBed": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "workShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "load": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "loadItem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
         }
       }
     },
@@ -3913,6 +3966,90 @@
             "pattern": "^[a-zA-Z0-9_-]+$"
           },
           "maxItems": 1000
+        },
+        "beds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FieldBed"
+          },
+          "maxItems": 20000
+        },
+        "shopOffers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ShopOffer"
+          },
+          "maxItems": 200
+        },
+        "shopBids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ShopOffer"
+          },
+          "maxItems": 200
+        },
+        "shopDearth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "helpOwed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "helpDay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "cityTrades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TownDay"
+          },
+          "maxItems": 1000
+        },
+        "shopPurse": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "pickedPlants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PickedPlant"
+          },
+          "maxItems": 20000
+        },
+        "meal": {
+          "$ref": "#/$defs/Meal"
+        },
+        "shopMarkup": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "searches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BagSearch"
+          },
+          "maxItems": 200
+        },
+        "thefts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TheftCase"
+          },
+          "maxItems": 200
+        },
+        "yardStacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/YardStack"
+          },
+          "maxItems": 2000
         }
       }
     },
@@ -3988,7 +4125,12 @@
             "wait",
             "stopWait",
             "cheat",
-            "useGate"
+            "useGate",
+            "takeStock",
+            "pickPlant",
+            "workBed",
+            "workYard",
+            "giveSheaves"
           ]
         },
         "hours": {
@@ -7262,6 +7404,320 @@
         }
       }
     },
+    "StockEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "quantity"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "FieldBed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "z",
+        "stage",
+        "since"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "bare",
+            "plowed",
+            "sown",
+            "stubble"
+          ]
+        },
+        "mine": {
+          "type": "boolean"
+        },
+        "since": {
+          "type": "integer"
+        }
+      }
+    },
+    "BagSearch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guardId",
+        "stage",
+        "left"
+      ],
+      "properties": {
+        "guardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "notices",
+            "follows",
+            "asks",
+            "insists",
+            "rests"
+          ]
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      }
+    },
+    "ShopOffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "quantity",
+        "price"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "TownDay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "day"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "PickedPlant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "left",
+        "ripe"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "left": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "ripe": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Meal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemId",
+        "heal",
+        "left",
+        "seconds"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "heal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        }
+      }
+    },
+    "TheftCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "owner",
+        "settlementId",
+        "itemId",
+        "quantity",
+        "value",
+        "at",
+        "stage",
+        "left"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "settlementId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "hidden",
+            "missed",
+            "asks",
+            "fights",
+            "reports",
+            "tells",
+            "known",
+            "settled"
+          ]
+        },
+        "accuserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "proven": {
+          "type": "boolean"
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      }
+    },
+    "YardStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "z",
+        "quantity"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
     "NpcSocialState": {
       "type": "object",
       "additionalProperties": false,
@@ -7406,6 +7862,23 @@
             "maxLength": 100
           },
           "maxItems": 20
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "purse": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "stock": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StockEntry"
+          },
+          "maxItems": 200
         }
       }
     },
@@ -8535,6 +9008,12 @@
         "parts"
       ],
       "properties": {
+        "stolenFrom": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
         "itemId": {
           "type": "string",
           "minLength": 1,
@@ -9290,6 +9769,14 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000
+        },
+        "summons": {
+          "type": "boolean"
+        },
+        "deaf": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
         },
         "guardId": {
           "type": "string",

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "chest",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/chest.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/chest.png"
+  },
+  {
+    "id": "rump",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/rump.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/rump.png"
+  },
+  {
+    "id": "neck_lower",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/neck_lower.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/neck_lower.png"
+  },
+  {
+    "id": "neck_upper",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/neck_upper.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/neck_upper.png"
+  },
+  {
+    "id": "head",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/head.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/head.png"
+  },
+  {
+    "id": "jaw",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/jaw.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/jaw.png"
+  },
+  {
+    "id": "front_upper_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_upper_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_upper_near.png"
+  },
+  {
+    "id": "front_upper_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_upper_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_upper_far.png"
+  },
+  {
+    "id": "front_lower_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_lower_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_lower_near.png"
+  },
+  {
+    "id": "front_lower_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_lower_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_lower_far.png"
+  },
+  {
+    "id": "front_pastern_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_pastern_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_pastern_near.png"
+  },
+  {
+    "id": "front_pastern_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_pastern_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_pastern_far.png"
+  },
+  {
+    "id": "front_hoof_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_hoof_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_hoof_near.png"
+  },
+  {
+    "id": "front_hoof_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/front_hoof_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/front_hoof_far.png"
+  },
+  {
+    "id": "hind_upper_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_upper_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_upper_near.png"
+  },
+  {
+    "id": "hind_upper_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_upper_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_upper_far.png"
+  },
+  {
+    "id": "hind_lower_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_lower_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_lower_near.png"
+  },
+  {
+    "id": "hind_lower_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_lower_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_lower_far.png"
+  },
+  {
+    "id": "hind_pastern_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_pastern_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_pastern_near.png"
+  },
+  {
+    "id": "hind_pastern_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_pastern_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_pastern_far.png"
+  },
+  {
+    "id": "hind_hoof_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_hoof_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_hoof_near.png"
+  },
+  {
+    "id": "hind_hoof_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/hind_hoof_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/hind_hoof_far.png"
+  },
+  {
+    "id": "ear_near",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/ear_near.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/ear_near.png"
+  },
+  {
+    "id": "ear_far",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/ear_far.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/ear_far.png"
+  },
+  {
+    "id": "eye",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/eye.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/eye.png"
+  },
+  {
+    "id": "eyelid",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/eyelid.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/eyelid.png"
+  },
+  {
+    "id": "mane",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/mane.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/mane.png"
+  },
+  {
+    "id": "forelock",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/forelock.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/forelock.png"
+  },
+  {
+    "id": "tail_base",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/tail_base.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/tail_base.png"
+  },
+  {
+    "id": "tail_middle",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/tail_middle.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/tail_middle.png"
+  },
+  {
+    "id": "tail_tip",
+    "svg": "C:/theend/engine/art-reviews/horse-retry-v2/svg/tail_tip.svg",
+    "png": "C:/theend/engine/assets/horse-rig-v1/prototypes/bay-v2/parts/tail_tip.png"
+  }
+]

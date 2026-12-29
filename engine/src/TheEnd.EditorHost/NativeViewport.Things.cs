@@ -28,7 +28,7 @@ public sealed partial class NativeViewport
     private void ClearThings()
     {
         wasSitting = null; seatTurned = double.NegativeInfinity;
-        thingMenu = null; throwing = false; jailedAt = double.NegativeInfinity; smashedAt.Clear(); crackedAt.Clear(); chippedAt.Clear(); struckAt.Clear(); flightSeen.Clear(); bubbles.Clear(); thingPictures.Clear(); thingStates.Clear(); playThingsOf = null;
+        thingMenu = null; heapMenu = null; throwing = false; jailedAt = double.NegativeInfinity; smashedAt.Clear(); crackedAt.Clear(); chippedAt.Clear(); struckAt.Clear(); flightSeen.Clear(); bubbles.Clear(); thingPictures.Clear(); thingStates.Clear(); playThingsOf = null;
     }
     private void DisposeThings() { foreach (var picture in packPictures.Values) picture?.Dispose(); packPictures.Clear(); thingPictures.Clear(); }
     private Dictionary<string, PlayThing> PlayThings(ProjectDocument project)

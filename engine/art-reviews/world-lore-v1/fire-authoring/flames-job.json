@@ -1,0 +1,8 @@
+{
+  "id": "tree_feralas_dance_flames",
+  "prompt": "Use case: precise-object-edit. Turn this exact 4-column by 2-row eight-cell tree sheet into an isolated FLAME OVERLAY animation. Preserve exactly the same eight square cell boundaries and spatial placement of the reference. REMOVE ALL BLACK WOOD: no trunk, no branches, no bark, no solid black branch lines. Leave only the orange/gold flames where the reference crown is. The lower trunk region of every cell must be EMPTY TRANSPARENT. Keep the flames anchored at the same crown positions, not recentered or enlarged to fill the empty cells. Each cell represents a fixed 450x450 coordinate system; the unseen trunk base anchor is x225,y446. Paint 8 sequential subtle flicker phases: flames curl, shorten/lengthen and tongues sway naturally, while overall crown placement/width and physical scale remain constant. Seamless looping, frame 8 joins frame 1. Painterly 2D crisp flame shapes like the reference, hot gold core and orange red edges, no blurry glow, outside halo, smoke, loose sparks, scenery, ground, text, frame or watermark. Keep four pixels empty at every cell edge. Genuine RGBA alpha ZERO in the empty background and branch holes; opaque painted flame bodies with narrow antialiasing only. One complete eight-cel sheet, exactly FOUR columns and TWO rows.",
+  "references": [
+    "C:/theend/engine/art-reviews/world-lore-v1/fire-authoring/reference-eight.png"
+  ],
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-e7d4b17e-351c-4bdb-9e2f-83f05eb4ea07.png"
+}

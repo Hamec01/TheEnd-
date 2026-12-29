@@ -93,7 +93,7 @@ public sealed partial class GameWorld
         if (band.Stance == "raid" && (target is null || IsBeast(target) && Beasts.LifeOf(KindOf(target)!).Tame)) { Raiding(band, grown, target); return; }
         if (band.Fights)
         {
-            if (target is not { Alive: true } || target.ArenaRunId != band.ArenaRunId || InSafeZone(target)) { Calm(band); return; }
+            if (target is not { Alive: true } || target.ArenaRunId != band.ArenaRunId || InSafeZone(target)) { if (band.Stance == "attack" && target is not null && Standing(band, grown[0], target, 8) is { } next) { Set(band, next, "attack"); return; } Calm(band); return; }
             var pupsNear = band.Members.Count > grown.Count && Distance(target.X, target.Z, band.X, band.Z) < 15; var fallen = band.Strength - grown.Count;
             if (band.ArenaRunId is null && !pupsNear && (fallen > 0 && fallen * 2 >= band.Strength || band.Strength == 1 && grown[0].Hp < grown[0].MaxHp * .4 && band.Stance != "hunt"))
             {
@@ -123,7 +123,7 @@ public sealed partial class GameWorld
         Actor? warned = null;
         foreach (var person in actors)
         {
-            if (!person.Alive || person.Team == "hostile" || person.ArenaRunId is not null || IsBeast(person) || Distance(person.X, person.Z, band.X, band.Z) > 400) continue;
+            if (!person.Alive || Outlaw(person) || person.ArenaRunId is not null || IsBeast(person) || Distance(person.X, person.Z, band.X, band.Z) > 400) continue;
             var near = double.MaxValue; var seen = false;
             foreach (var one in grown) { var d = Distance(one, person); near = Math.Min(near, d); seen |= d <= SeesAt * (1 + Over(one, HeroRules.Perception) * .04) * (one.Mood == Sleeps ? AsleepSight : 1) && Knows(one, person); }
             if (InSafeZone(person) || !MayBeHarmed(person)) continue;
@@ -173,6 +173,27 @@ public sealed partial class GameWorld
     }
     /// <summary>One the author has made attack on sight (its aggro radius) sees this enemy.</summary>
     private bool OnSight(Band band, Actor person) => band.Members.Any(a => characters[a.CharacterId].AggroRadius is > 0 and var sight && Distance(a, person) <= sight * (a.Mood == Sleeps ? AsleepSight : 1) && Knows(a, person));
+    /// <summary>An enemy of people is no prey of the pack; a guard after the hero is a man like any other to it.</summary>
+    private bool Outlaw(Actor person) => person.Team == "hostile" && !IsGuard(person);
+    /// <summary>Somebody with a weapon, other than the one the pack is after, who stands this near to a beast; whom it holds already it leaves less gladly, and they do not all fall on one.</summary>
+    private Actor? Standing(Band band, Actor beast, Actor? except, double near)
+    {
+        Actor? best = null; var least = double.MaxValue;
+        foreach (var one in actors)
+        {
+            if (one == except || !one.Alive || one.ArenaRunId is not null || IsBeast(one) || Outlaw(one) || one.Id != PlayerId && !IsGuard(one) && characters[one.CharacterId].WeaponItemId is null) continue;
+            var far = Distance(beast, one); if (far > near || InSafeZone(one) || !MayBeHarmed(one)) continue;
+            far = Weight(band, beast, one, far); if (far < least) (best, least) = (one, far);
+        }
+        return best;
+    }
+    private static double Weight(Band band, Actor beast, Actor one, double far) => far - (beast.Quarry == one.Id ? 2 : 0) + 1.5 * band.Members.Count(m => m != beast && m.Alive && m.Quarry == one.Id);
+    /// <summary>Whom this one of the pack goes for: the one the pack is after, or an armed one who stands nearer to its teeth.</summary>
+    private Actor Victim(Band band, Actor beast, Actor target)
+    {
+        if (band.ArenaRunId is not null || band.Stance is not ("attack" or "raid") || IsBeast(target) || Standing(band, beast, target, 7) is not { } other) return target;
+        return Weight(band, beast, other, Distance(beast, other)) < Weight(band, beast, target, Distance(beast, target)) ? other : target;
+    }
     private bool MayBeHarmed(Actor person) => person.Id == PlayerId || !IsCharacterProtected(person.CharacterId, out _);
     private void Forgive(Band band, Actor who) => band.Known[who.Id] = new() { Seen = Now, Since = Now, Probe = Now + 12 };
     private void Calm(Band band)
@@ -212,7 +233,7 @@ public sealed partial class GameWorld
     private void Raid(Band band, List<Actor> grown, double hunger)
     {
         var rival = bands.Values.Where(b => b != band && b.ArenaRunId is null && b.Members.Count > 0 && b.Kind == band.Kind && Distance(b.X, b.Z, band.X, band.Z) <= RaidReach + 30).OrderBy(b => Distance(b.X, b.Z, band.X, band.Z)).FirstOrDefault();
-        var person = Night || hunger >= 95 ? actors.Where(a => a.Alive && a.Team != "hostile" && a.ArenaRunId is null && !IsBeast(a) && !InSafeZone(a) && MayBeHarmed(a) && RoomAt(a.X, a.Z) is null && Distance(a.X, a.Z, band.X, band.Z) <= RaidReach && Distance(a, Player) <= WildAwake).OrderBy(a => Distance(a, grown[0])).FirstOrDefault() : null;
+        var person = Night || hunger >= 95 ? actors.Where(a => a.Alive && !Outlaw(a) && a.ArenaRunId is null && !IsBeast(a) && !InSafeZone(a) && MayBeHarmed(a) && RoomAt(a.X, a.Z) is null && Distance(a.X, a.Z, band.X, band.Z) <= RaidReach && Distance(a, Player) <= WildAwake).OrderBy(a => Distance(a, grown[0])).FirstOrDefault() : null;
         if (rival is not null && (person is null || Chance(Tick, StableHash(band.Key), 47) < 50)) Set(band, rival.Members.OrderBy(a => Distance(a, grown[0])).First(), "raid");
         else if (person is not null) Set(band, person, "raid");
     }
@@ -266,7 +287,7 @@ public sealed partial class GameWorld
         // The young keep behind the others.
         if (!Grown(beast)) { AtPeace(beast); if (beast.Action == "idle" && Distance(beast, target) < 9) Away(beast, target.X, target.Z, dt); else { Face(beast, target.X, target.Z); beast.Mood = null; } return; }
         if (band.Stance == "hunt" && band.Members.Count(a => Grown(a) && a != beast && Distance(a, target) < Distance(beast, target)) >= 3) { AtPeace(beast); Rest(beast, band, dt); return; }
-        beast.Quarry = target.Id; beast.LastTargetId = target.Id;
+        target = Victim(band, beast, target); beast.Quarry = target.Id; beast.LastTargetId = target.Id;
         if (band.Stance == "hunt" || band.Stance == "raid" && IsBeast(target) && KindOf(target) != band.Kind) Chase(beast, target, dt); else Hound(beast, band, target, dt);
     }
     private static void AtPeace(Actor beast) { beast.Quarry = null; beast.LastTargetId = null; beast.Engaged = false; beast.BackOff = beast.Wait = beast.Feint = beast.Dodge = beast.MoodFor = 0; }
@@ -394,7 +415,7 @@ public sealed partial class GameWorld
         person.Scared = true;
         // Behind the back of somebody with a weapon when there is one near, else simply away.
         if (person.Action != "idle") return null;
-        var guard = actors.Where(a => a.Alive && a != person && !IsBeast(a) && a.Team != "hostile" && (a.Id == PlayerId || characters[a.CharacterId].WeaponItemId is not null) && Distance(a, person) < 25).OrderBy(a => Distance(a, person)).FirstOrDefault();
+        var guard = actors.Where(a => a.Alive && a != person && !IsBeast(a) && !Outlaw(a) && (a.Id == PlayerId || characters[a.CharacterId].WeaponItemId is not null) && Distance(a, person) < 25).OrderBy(a => Distance(a, person)).FirstOrDefault();
         if (guard is not null && Direction(person.X, person.Z, guard.X, guard.Z) is var (gx, gz) && Direction(person.X, person.Z, foe.X, foe.Z) is var (fx, fz) && (gx * fx + gz * fz < .5 || Distance(guard, person) < 4) && Direction(foe.X, foe.Z, guard.X, guard.Z) is var (bx, bz)) GoTo(person, guard.X + bx * 2, guard.Z + bz * 2, dt * 1.3);
         else Away(person, foe.X, foe.Z, dt * 1.3);
         return null;

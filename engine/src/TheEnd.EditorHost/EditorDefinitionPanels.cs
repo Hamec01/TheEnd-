@@ -215,6 +215,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
     protected override void Actions(WrapPanel row)
     {
         row.Children.Add(Ui.Button("＋ Новый персонаж", () => Create("neutral")));
+        row.Children.Add(Ui.Button("＋ Воины юга", Session.AddSouthern, "Воин Арталона, страж Южных Ветров и оружейник юга вместе с их вещами"));
         row.Children.Add(Ui.Button("＋ Новый враг", () => Create("hostile")));
         row.Children.Add(Ui.Button("＋ Новый волк", () => CreateBeast("beast:wolf_grey"), "Живёт стаей: в ареале (панель «Ареалы») или у места, где поставлен. Чужих на своей земле то пропустит, то прогонит, то нападёт. Окрас меняется в «Вид»."));
         var animals = new ContextMenu(); foreach (var (look, name) in Beasts.All) { var item = new MenuItem { Header = name }; item.Click += (_, _) => CreateBeast(look); animals.Items.Add(item); }
@@ -626,6 +627,7 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
                 if (Session.Apply([.. SaveOperations(value)], kind == "material" ? $"Создан: {value.Name}." : $"Создан: {value.Name}. Укажите рецепт: без него вещь не попадёт в игру.")) Select(value.Id);
             }));
         row.Children.Add(Ui.Button("Материалы и рецепты", Session.AddMaterials, "Добавляет материалы со страницы docs/materials и рецепты вещей, у которых их ещё нет"));
+        row.Children.Add(Ui.Button("＋ Тел'фарен и Арталон", Session.AddSouthern, "Оружие, броня, одежда и шапки юга с рецептами, два стражника и оружейник, который всё это продаёт. То, что уже есть, не меняется"));
         row.Children.Add(Ui.Button("Положить мешочком на карту", () => { if (SaveDraft() && Current is { } thing) _ = Session.StartPlacingPouch(thing); }, "Клик по карте кладёт мешочек с этой вещью"));
         row.Children.Add(Ui.Button("Дублировать", () =>
         {

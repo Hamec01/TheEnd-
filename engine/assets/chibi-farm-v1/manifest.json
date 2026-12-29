@@ -440,51 +440,6 @@
       "colourVariant": true
     },
     {
-      "id": "hen_white",
-      "name": "Белая курица",
-      "pixelsPerMetre": 384,
-      "heightMetres": 0.5,
-      "lengthMetres": 0.5,
-      "bones": "bones_hen",
-      "kind": "hen",
-      "description": "Белые рисованные перья, сохранены красный гребень, клюв и лапы; исходные движения hen_brown.",
-      "actions": [
-        "idle",
-        "death",
-        "eat",
-        "run",
-        "walk",
-        "sleep",
-        "hurt",
-        "sit",
-        "voice"
-      ],
-      "openActions": [
-        "idle",
-        "walk",
-        "run",
-        "eat",
-        "sleep",
-        "hurt",
-        "death",
-        "sit",
-        "voice"
-      ],
-      "plannedActions": [
-        "idle",
-        "death",
-        "eat",
-        "run",
-        "walk",
-        "sleep",
-        "hurt",
-        "sit",
-        "voice"
-      ],
-      "variantOf": "hen_brown",
-      "colourVariant": true
-    },
-    {
       "id": "dog_shepherd",
       "name": "Пастушья собака",
       "pixelsPerMetre": 256,
@@ -546,6 +501,104 @@
       "bones": "bones_dog",
       "kind": "dog",
       "description": "A lean hunting HOUND dog, long legs, short chestnut/brown coat, long soft drooping ears, deep narrow chest, lean flanks, strong elongated dogmuzzle and long straight low-carried tail. Four real paws and large serious chibihead. NO longfur, no white patches, no uprightwolfears, no curlytail.",
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "sit",
+        "alert",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "openActions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "sit",
+        "alert",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "plannedActions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "sit",
+        "alert",
+        "guard",
+        "attack",
+        "voice"
+      ],
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "hen_white",
+      "name": "Белая курица",
+      "pixelsPerMetre": 384,
+      "heightMetres": 0.5,
+      "lengthMetres": 0.5,
+      "bones": "bones_hen",
+      "kind": "hen",
+      "description": "Белые рисованные перья, сохранены красный гребень, клюв и лапы; исходные движения hen_brown.",
+      "actions": [
+        "idle",
+        "death",
+        "eat",
+        "run",
+        "walk",
+        "sleep",
+        "hurt",
+        "sit",
+        "voice"
+      ],
+      "openActions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death",
+        "sit",
+        "voice"
+      ],
+      "plannedActions": [
+        "idle",
+        "death",
+        "eat",
+        "run",
+        "walk",
+        "sleep",
+        "hurt",
+        "sit",
+        "voice"
+      ],
+      "variantOf": "hen_brown",
+      "colourVariant": true
+    },
+    {
+      "id": "dog_mastiff",
+      "name": "Сторожевой пёс",
+      "pixelsPerMetre": 256,
+      "heightMetres": 1.1,
+      "lengthMetres": 1.7,
+      "bones": "bones_dog",
+      "kind": "dog",
+      "description": "A heavy village guard MASTIFF, broad deepchest, bulky muscular body, thick neck, broad powerful square dogmuzzle andjowls, shortdarkcharcoal/blackcoat, folded shortears, medium low tail, simple worn brown LEATHER COLLAR. Large mature chibihead, four solid dogpaws. Not wolf, not bull, no curlytail, no whitepatches, no smiles.",
       "actions": [
         "idle",
         "walk",
@@ -688,6 +741,14 @@
       "medianSourceBounds": [
         348.0,
         256.0
+      ],
+      "method": "one fixed camera for all actions; normalized by source width"
+    },
+    "dog_mastiff": {
+      "scale": 1.003921568627451,
+      "medianSourceBounds": [
+        341.0,
+        280.5
       ],
       "method": "one fixed camera for all actions; normalized by source width"
     }
@@ -8305,781 +8366,6 @@
       "authoring": "native SVG palette transfer; original frame geometry/timing"
     },
     {
-      "id": "hen_white_idle",
-      "beast": "hen_white",
-      "action": "idle",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 6,
-      "durationMs": 1333.3333333333333,
-      "loop": true,
-      "holdLast": false,
-      "directions": {
-        "right": "hen_white_idle-right.png",
-        "left": "hen_white_idle-left.png"
-      },
-      "sha256": {
-        "right": "d3613607e80943052ead3675858c52667cd058870674ad664a2945acbaa3cf99",
-        "left": "5279728c6a7d2bb3b486a1d5f6e23730145373643b5eda246183003cd5e3985b"
-      },
-      "variantOf": "hen_brown_idle",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_death",
-      "beast": "hen_white",
-      "action": "death",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 10,
-      "durationMs": 800,
-      "loop": false,
-      "holdLast": true,
-      "directions": {
-        "right": "hen_white_death-right.png",
-        "left": "hen_white_death-left.png"
-      },
-      "sha256": {
-        "right": "329158a2d62636dd0d881df93a0e76485412aef20fd13c1e26e038b0f09b760b",
-        "left": "07c62c0f79f507a165fc8ef8ab6a1ec8e5632557a793816c779f80f9cfa8efa9"
-      },
-      "registration": [
-        {
-          "sourceFrame": 0,
-          "bounds": [
-            159,
-            142,
-            353,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 1,
-          "bounds": [
-            159,
-            155,
-            355,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 2,
-          "bounds": [
-            160,
-            169,
-            365,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 3,
-          "bounds": [
-            128,
-            219,
-            383,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 4,
-          "bounds": [
-            125,
-            218,
-            383,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 5,
-          "bounds": [
-            124,
-            218,
-            383,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 5,
-          "bounds": [
-            124,
-            218,
-            383,
-            336
-          ],
-          "scale": 0.7374517374517374
-        },
-        {
-          "sourceFrame": 5,
-          "bounds": [
-            124,
-            218,
-            383,
-            336
-          ],
-          "scale": 0.7374517374517374
-        }
-      ],
-      "variantOf": "hen_brown_death",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_eat",
-      "beast": "hen_white",
-      "action": "eat",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 6,
-      "durationMs": 1333.3333333333333,
-      "loop": true,
-      "holdLast": false,
-      "directions": {
-        "right": "hen_white_eat-right.png",
-        "left": "hen_white_eat-left.png"
-      },
-      "sha256": {
-        "right": "4fae364e0eef388e0a1dbc4904e69b86ec7921ceb895893d2e972fde89f10625",
-        "left": "b703e40261fe2f3ac313b14fa863817db5e3a78e5e82cacaae1bda5f05a148e2"
-      },
-      "variantOf": "hen_brown_eat",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_run",
-      "beast": "hen_white",
-      "action": "run",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 12,
-      "durationMs": 666.6666666666666,
-      "loop": true,
-      "holdLast": false,
-      "directions": {
-        "right": "hen_white_run-right.png",
-        "left": "hen_white_run-left.png"
-      },
-      "sha256": {
-        "right": "f91a214f0ad883e985af89b7d35f4951b42afb4f419b7d9c3adf7a3c277ac909",
-        "left": "f849daeacc869429cf600b497f197669ce04fe19285808d1442f458286b7f0ad"
-      },
-      "variantOf": "hen_brown_run",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_walk",
-      "beast": "hen_white",
-      "action": "walk",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 8,
-      "durationMs": 1000.0,
-      "loop": true,
-      "holdLast": false,
-      "directions": {
-        "right": "hen_white_walk-right.png",
-        "left": "hen_white_walk-left.png"
-      },
-      "sha256": {
-        "right": "fd75aabc6722112e9abbfbbea27f5248480336741e008175abd251e0f528c9b5",
-        "left": "8c527bd95275fdb99d7b15c399af5f9a4cf9fdecced7f38094fbdfacc9db6405"
-      },
-      "variantOf": "hen_brown_walk",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_sleep",
-      "beast": "hen_white",
-      "action": "sleep",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 4,
-      "durationMs": 2000.0,
-      "loop": true,
-      "holdLast": false,
-      "directions": {
-        "right": "hen_white_sleep-right.png",
-        "left": "hen_white_sleep-left.png"
-      },
-      "sha256": {
-        "right": "7fb4fce25323fbc58d6e0f66e795558fe8b6ee8a7e2cb327211edfec8b752e54",
-        "left": "f40b29949d76d8bff67fe8b833865bde9383c02b07e74f6c97db9879b4222a56"
-      },
-      "variantOf": "hen_brown_sleep",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_hurt",
-      "beast": "hen_white",
-      "action": "hurt",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 16,
-      "durationMs": 500.0,
-      "loop": false,
-      "holdLast": true,
-      "directions": {
-        "right": "hen_white_hurt-right.png",
-        "left": "hen_white_hurt-left.png"
-      },
-      "sha256": {
-        "right": "96119d54773f11ef7046e9644fe0faa11a40a99d8683fce31ba91acfe089f7f0",
-        "left": "a6349908f21cf5bae73e0d1ab9b2a6861603b8214f98f41dded56b1276b11040"
-      },
-      "variantOf": "hen_brown_hurt",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_sit",
-      "beast": "hen_white",
-      "action": "sit",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 6,
-      "durationMs": 1333.3333333333333,
-      "loop": true,
-      "holdLast": false,
-      "directions": {
-        "right": "hen_white_sit-right.png",
-        "left": "hen_white_sit-left.png"
-      },
-      "sha256": {
-        "right": "605e77f3dd4548e1d44181c0ba7aa7fdf9e818e9bb51daae17f32e336abc0650",
-        "left": "3c5ffb9ccec19245ac70b6f794ad38a03f4af8e7a5703131c44ea82686070ffd"
-      },
-      "variantOf": "hen_brown_sit",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
-      "id": "hen_white_voice",
-      "beast": "hen_white",
-      "action": "voice",
-      "frames": 8,
-      "frameWidth": 512,
-      "frameHeight": 384,
-      "sourceRects": [
-        [
-          0,
-          0,
-          512,
-          384
-        ],
-        [
-          512,
-          0,
-          512,
-          384
-        ],
-        [
-          1024,
-          0,
-          512,
-          384
-        ],
-        [
-          1536,
-          0,
-          512,
-          384
-        ],
-        [
-          2048,
-          0,
-          512,
-          384
-        ],
-        [
-          2560,
-          0,
-          512,
-          384
-        ],
-        [
-          3072,
-          0,
-          512,
-          384
-        ],
-        [
-          3584,
-          0,
-          512,
-          384
-        ]
-      ],
-      "pivot": [
-        256,
-        336
-      ],
-      "pixelsPerMetre": 384,
-      "fps": 10,
-      "durationMs": 800.0,
-      "loop": false,
-      "holdLast": true,
-      "directions": {
-        "right": "hen_white_voice-right.png",
-        "left": "hen_white_voice-left.png"
-      },
-      "sha256": {
-        "right": "916bcf57a102e9b62fbebad2d3321bef3aa7b13d5157cefa2a224016f3855459",
-        "left": "7531080074b246a3dd9da46f4b9e981e2d46004628d22c4934da118f18706c3f"
-      },
-      "variantOf": "hen_brown_voice",
-      "authoring": "native SVG palette transfer; original frame geometry/timing"
-    },
-    {
       "id": "dog_shepherd_idle",
       "beast": "dog_shepherd",
       "action": "idle",
@@ -11064,6 +10350,1775 @@
       "sha256": {
         "right": "3ecde05b61afcb89bf4de4018b946928f1409e3a38d730a36c9f443fc24aa12e",
         "left": "ba803cbf40b5b5674e9f106e2ea79fd7340ea0e8740b431c1a3e0f3dc38ebe68"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "hen_white_idle",
+      "beast": "hen_white",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "hen_white_idle-right.png",
+        "left": "hen_white_idle-left.png"
+      },
+      "sha256": {
+        "right": "87baf2a0236bf8b79631e00d4a4c9046cc5f5a4b2d2a9c0289ce1185300c2254",
+        "left": "f85ec66b00d56d8386d65e0e33ee2f863626c6da3811f0e0a6675678f7821cca"
+      },
+      "variantOf": "hen_brown_idle",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_death",
+      "beast": "hen_white",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "hen_white_death-right.png",
+        "left": "hen_white_death-left.png"
+      },
+      "sha256": {
+        "right": "764f1057052315d62ef71ce3cec07049bdca434bba7bc13e72c38cc95453790f",
+        "left": "288b8af876005b90bce81c382696939f730f47b701b934ed5a9793e321fca050"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            159,
+            142,
+            353,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            159,
+            155,
+            355,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            160,
+            169,
+            365,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            128,
+            219,
+            383,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            125,
+            218,
+            383,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            124,
+            218,
+            383,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            124,
+            218,
+            383,
+            336
+          ],
+          "scale": 0.7374517374517374
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            124,
+            218,
+            383,
+            336
+          ],
+          "scale": 0.7374517374517374
+        }
+      ],
+      "variantOf": "hen_brown_death",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_eat",
+      "beast": "hen_white",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "hen_white_eat-right.png",
+        "left": "hen_white_eat-left.png"
+      },
+      "sha256": {
+        "right": "48a193c01a3f2c90ea78d62a5060aa3ad43e2add0e3587af8940cb741f71fd25",
+        "left": "b92c156e7d220071ce3c01fe7c52554dd1e653d87670be57d036ffee2587a5ee"
+      },
+      "variantOf": "hen_brown_eat",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_run",
+      "beast": "hen_white",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "hen_white_run-right.png",
+        "left": "hen_white_run-left.png"
+      },
+      "sha256": {
+        "right": "f162cc5fe4d7f2cf051c67c6b358f79e42fb3808a425de298ee080c706924e75",
+        "left": "f847efedf1f2dc7186590c62899cf091790c628730cf622f7e8a092edcd0d35e"
+      },
+      "variantOf": "hen_brown_run",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_walk",
+      "beast": "hen_white",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "hen_white_walk-right.png",
+        "left": "hen_white_walk-left.png"
+      },
+      "sha256": {
+        "right": "04b69f234f7af01cf47ceae9694c44e4c9d8dca35a242d495ba8dffc4bf05f66",
+        "left": "68ace69c2f03fe5a08229739515dad9b845020d2a2c4cb22427c050ffd11b314"
+      },
+      "variantOf": "hen_brown_walk",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_sleep",
+      "beast": "hen_white",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "hen_white_sleep-right.png",
+        "left": "hen_white_sleep-left.png"
+      },
+      "sha256": {
+        "right": "d5a2e1f5f560569871efaa710627aed3361185accd66d6fcea0eff6e279267d9",
+        "left": "8cbb62fe932e4b50020eb9cf85196393ac2fb6cec1f95febf65d047d36c6fb20"
+      },
+      "variantOf": "hen_brown_sleep",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_hurt",
+      "beast": "hen_white",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "hen_white_hurt-right.png",
+        "left": "hen_white_hurt-left.png"
+      },
+      "sha256": {
+        "right": "6dc0149040d7b62ff8d8fcfe024ce729fe0b31a81af6398ce4357e5a0a5f244d",
+        "left": "51aa37fc1007f0288fda55f82715cfa2e6e98f5869d64cc0c8f6abddf70b07a3"
+      },
+      "variantOf": "hen_brown_hurt",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_sit",
+      "beast": "hen_white",
+      "action": "sit",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "hen_white_sit-right.png",
+        "left": "hen_white_sit-left.png"
+      },
+      "sha256": {
+        "right": "942c64bc0b3d78726a9d60064a51c3d79eb0ebc1fd373af795aa08063213b028",
+        "left": "e572e1c6edaa4fe8e21bc485a1e4ab083cefea31f101b9916d120d4a377ad8d1"
+      },
+      "variantOf": "hen_brown_sit",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "hen_white_voice",
+      "beast": "hen_white",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "hen_white_voice-right.png",
+        "left": "hen_white_voice-left.png"
+      },
+      "sha256": {
+        "right": "660a458f8b8b8df688975d47bc3aa96c5ba880d071c10b64b18591b1e8ccfb4e",
+        "left": "4440bc6a5ab117d33c11b819440c14d10d1739ad0aa69bf89b2834854035f73d"
+      },
+      "variantOf": "hen_brown_voice",
+      "authoring": "native SVG palette transfer; original frame geometry/timing"
+    },
+    {
+      "id": "dog_mastiff_idle",
+      "beast": "dog_mastiff",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_idle-right.png",
+        "left": "dog_mastiff_idle-left.png"
+      },
+      "sha256": {
+        "right": "5ef86154f65cbb26f9ca4f215cb285510aab908b047a7cc1de517665f57eb888",
+        "left": "d4ecbeead03e40bdd73ff92e2319736ab2a0f7603f5f45cf2cca2246749de476"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_walk",
+      "beast": "dog_mastiff",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_walk-right.png",
+        "left": "dog_mastiff_walk-left.png"
+      },
+      "sha256": {
+        "right": "95012bb8369005c498bb6e4c9c37d1d67831491d6a3539a84740765ea99f8ad5",
+        "left": "8c065f0d32d36641cdde986dc75f9b875258fa6279044bab90499588be2d2cc2"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_run",
+      "beast": "dog_mastiff",
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_run-right.png",
+        "left": "dog_mastiff_run-left.png"
+      },
+      "sha256": {
+        "right": "4ef82e8256d68585727579c7ae5a3c4c130f48d9bcb9b33e519d7595c4d59984",
+        "left": "145b36ed80c15d62bf6274e71162f8205acc0d7c7b3800a6f9e99e05a0170e12"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_eat",
+      "beast": "dog_mastiff",
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_eat-right.png",
+        "left": "dog_mastiff_eat-left.png"
+      },
+      "sha256": {
+        "right": "8cadbb68aac79700bb74610d955b2addcce211b7c3746edc983bb557c2eaf501",
+        "left": "db80deee313c6cc6323fd049695041d21cea97e9711b2d6c52e6bedcbf70a5d9"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_sleep",
+      "beast": "dog_mastiff",
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_sleep-right.png",
+        "left": "dog_mastiff_sleep-left.png"
+      },
+      "sha256": {
+        "right": "ea7e28ece6224f69380663dfbce1ac59aacb4883471618f35bdfb746d477db3e",
+        "left": "c3bf4843fb81e7e25eb43a5f2e4ca8ff57da48363ca6bdce88364712e72371e2"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_hurt",
+      "beast": "dog_mastiff",
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "dog_mastiff_hurt-right.png",
+        "left": "dog_mastiff_hurt-left.png"
+      },
+      "sha256": {
+        "right": "48890529dce50188ec97810ecaf4f6c78e782b5abc2d4c4524aa760dae4f4bf7",
+        "left": "21f3a11d873fb8d9b46521ea95c90a4db38d12ad9e8d0691e44877f95ee329eb"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_death",
+      "beast": "dog_mastiff",
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 10,
+      "durationMs": 800,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "dog_mastiff_death-right.png",
+        "left": "dog_mastiff_death-left.png"
+      },
+      "sha256": {
+        "right": "8f7458f4f4a9d7373c7d3e2451ead667ec4e163e908a825024f834e5fd65efe0",
+        "left": "55418aee25a2a5bc6553dd40eb38c76687261d57d8fa79e3bf1efeccc8c8a9b4"
+      },
+      "registration": [
+        {
+          "sourceFrame": 0,
+          "bounds": [
+            152,
+            137,
+            363,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 1,
+          "bounds": [
+            148,
+            158,
+            364,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 2,
+          "bounds": [
+            132,
+            179,
+            358,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 3,
+          "bounds": [
+            114,
+            224,
+            397,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 4,
+          "bounds": [
+            114,
+            225,
+            396,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        },
+        {
+          "sourceFrame": 5,
+          "bounds": [
+            114,
+            224,
+            395,
+            336
+          ],
+          "scale": 0.7247386759581882
+        }
+      ],
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_sit",
+      "beast": "dog_mastiff",
+      "action": "sit",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_sit-right.png",
+        "left": "dog_mastiff_sit-left.png"
+      },
+      "sha256": {
+        "right": "67b7cc0d4769e73974bea30d13114810cd8a48d33f7c643c6abd270bf9b93259",
+        "left": "beacd68f4dc19ef4c7c4b258d3730c7095f60c7a0ebf1d069be045eb610dca3f"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_alert",
+      "beast": "dog_mastiff",
+      "action": "alert",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 6,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_alert-right.png",
+        "left": "dog_mastiff_alert-left.png"
+      },
+      "sha256": {
+        "right": "cb9c6d6f256bd6bdb262fd37fdaa57ea8c28cd5ab90754e3c7c466ff44a43bc1",
+        "left": "5c182cbb55d4906ef96620cca9ff5d4140f9f3bd73ae616c9bc1a23e3fd8be7e"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_guard",
+      "beast": "dog_mastiff",
+      "action": "guard",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "dog_mastiff_guard-right.png",
+        "left": "dog_mastiff_guard-left.png"
+      },
+      "sha256": {
+        "right": "55b5758de8b0cf972907ad2cacf8375a633d086675d7ce1dd92806f4c0221f7f",
+        "left": "d0624a94e25234edad3ec28a7a1a90b8ee3994f841afbe2646fb03100ab3c81b"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_attack",
+      "beast": "dog_mastiff",
+      "action": "attack",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "dog_mastiff_attack-right.png",
+        "left": "dog_mastiff_attack-left.png"
+      },
+      "sha256": {
+        "right": "3ea981de9c01e3fb508590d12e803c4b8362f7cca66eef1764facff6e5b3b21f",
+        "left": "f75a02f6dd1efc1bced49fc47c33c23ca2070a9c8e6f0ba7d59912fc73893e21"
+      },
+      "authoringBatch": "20261229-dogs"
+    },
+    {
+      "id": "dog_mastiff_voice",
+      "beast": "dog_mastiff",
+      "action": "voice",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 256,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "dog_mastiff_voice-right.png",
+        "left": "dog_mastiff_voice-left.png"
+      },
+      "sha256": {
+        "right": "574b303c823ad2c23d9f6b64c8f2f7d53dd997922905b568557f3b6361b6fb9e",
+        "left": "39c464d7ff4e46861729562c5109a53ba660e403cb7a409b281038fdb4c167d1"
       },
       "authoringBatch": "20261229-dogs"
     }

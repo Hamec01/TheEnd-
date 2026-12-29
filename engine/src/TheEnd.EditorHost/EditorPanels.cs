@@ -782,7 +782,7 @@ public sealed class TerrainPanel : ContentControl
         toggle.Checked += (_, _) => { active = true; Push(); BrushOn?.Invoke(); }; toggle.Unchecked += (_, _) => { active = false; Push(); };
         stack.Children.Add(toggle);
         // The ground under the whole map: for a continent the sea. Land is painted over it, the eraser brings it back.
-        var grounds = TerrainMaterials.All.Where(m => m.Kind == "paint").ToList();
+        var grounds = TerrainMaterials.All.Where(m => m.Kind == "paint" && m.Id != TerrainMaterials.Field).ToList(); // a field is painted by a village, never the whole land
         var bottom = new ComboBox { Margin = new Thickness(2), ToolTip = "Лежит под всей картой. Рисуйте поверх; ластик возвращает её. Одна заливка — одно «Отменить»." };
         System.Windows.Automation.AutomationProperties.SetName(bottom, "Основа карты");
         bottom.Items.Add("нет"); foreach (var m in grounds) bottom.Items.Add(m.Name);
@@ -1059,7 +1059,7 @@ public sealed class PlayPanel : ContentControl
     public event Action? Started;
     private void Attach(PlaySnapshot play)
     {
-        session.PlaySessionId = play.Session.Id; playing = play.Package.Project;
+        session.PlaySessionId = play.Session.Id; playing = TheEnd.Runtime.Library.Goods.Known(play.Package.Project);
         viewport.AttachPlay(play.Session.Id, session.Sessions, play.Package, session.Library);
         start.IsEnabled = false; stop.IsEnabled = true; save.IsEnabled = true; timer.Start();
         Started?.Invoke();

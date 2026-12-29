@@ -1,0 +1,607 @@
+[
+  {
+    "id": "vein_miridian",
+    "interiorPixels": 37230,
+    "interiorAlphaAtLeast250": 0.9986569970453935
+  },
+  {
+    "id": "vein_kelerit",
+    "interiorPixels": 33413,
+    "interiorAlphaAtLeast250": 0.9993715021099572
+  },
+  {
+    "id": "vein_mithril",
+    "interiorPixels": 29208,
+    "interiorAlphaAtLeast250": 0.9995549164612435
+  },
+  {
+    "id": "vein_sangrit",
+    "interiorPixels": 36637,
+    "interiorAlphaAtLeast250": 0.9997270518874362
+  },
+  {
+    "id": "vein_lead",
+    "interiorPixels": 32305,
+    "interiorAlphaAtLeast250": 1.0
+  },
+  {
+    "id": "vein_mute_ore",
+    "interiorPixels": 38514,
+    "interiorAlphaAtLeast250": 0.9991691333021758
+  },
+  {
+    "id": "vein_bone_iron",
+    "interiorPixels": 38248,
+    "interiorAlphaAtLeast250": 0.9998431290524995
+  },
+  {
+    "id": "vein_rust_stone",
+    "interiorPixels": 33383,
+    "interiorAlphaAtLeast250": 0.9996405356019531
+  },
+  {
+    "id": "tree_snow_sentinel",
+    "interiorPixels": 22683,
+    "interiorAlphaAtLeast250": 0.7148525327337654
+  },
+  {
+    "id": "tree_steelleaf",
+    "interiorPixels": 68157,
+    "interiorAlphaAtLeast250": 0.9539445691565063
+  },
+  {
+    "id": "tree_mountain_guard",
+    "interiorPixels": 56063,
+    "interiorAlphaAtLeast250": 0.8996486095999143
+  },
+  {
+    "id": "tree_sand_lord",
+    "interiorPixels": 53204,
+    "interiorAlphaAtLeast250": 0.7143635816855876
+  },
+  {
+    "id": "tree_sahara_shade",
+    "interiorPixels": 35226,
+    "interiorAlphaAtLeast250": 0.8677681258161585
+  },
+  {
+    "id": "tree_sunflame",
+    "interiorPixels": 65014,
+    "interiorAlphaAtLeast250": 0.9631771618420648
+  },
+  {
+    "id": "tree_thorntrunk",
+    "interiorPixels": 18855,
+    "interiorAlphaAtLeast250": 0.998196764783877
+  },
+  {
+    "id": "tree_blood_root",
+    "interiorPixels": 19145,
+    "interiorAlphaAtLeast250": 0.9896056411595717
+  },
+  {
+    "id": "tree_rain_palm",
+    "interiorPixels": 32857,
+    "interiorAlphaAtLeast250": 0.9778129470128131
+  },
+  {
+    "id": "tree_forest_star",
+    "interiorPixels": 61454,
+    "interiorAlphaAtLeast250": 0.9568132261528949
+  },
+  {
+    "id": "tree_stonewood",
+    "interiorPixels": 53135,
+    "interiorAlphaAtLeast250": 0.8945327938270443
+  },
+  {
+    "id": "tree_green_whisper",
+    "interiorPixels": 52186,
+    "interiorAlphaAtLeast250": 0.8629517495113632
+  },
+  {
+    "id": "tree_elven_song",
+    "interiorPixels": 39716,
+    "interiorAlphaAtLeast250": 0.7257528452009265
+  },
+  {
+    "id": "tree_ingalad",
+    "interiorPixels": 51644,
+    "interiorAlphaAtLeast250": 0.8517349546897994
+  },
+  {
+    "id": "tree_golden_reaper",
+    "interiorPixels": 72281,
+    "interiorAlphaAtLeast250": 0.9108341057816024
+  },
+  {
+    "id": "tree_royal_doll",
+    "interiorPixels": 76658,
+    "interiorAlphaAtLeast250": 0.9729447676693888
+  },
+  {
+    "id": "tree_tirsillin",
+    "interiorPixels": 69119,
+    "interiorAlphaAtLeast250": 0.9746958144649084
+  },
+  {
+    "id": "tree_flame_vortex",
+    "interiorPixels": 49479,
+    "interiorAlphaAtLeast250": 0.973706016693951
+  },
+  {
+    "id": "tree_feralas_dance",
+    "interiorPixels": 54674,
+    "interiorAlphaAtLeast250": 0.998811135091634
+  },
+  {
+    "id": "tree_tarhol_fire",
+    "interiorPixels": 68005,
+    "interiorAlphaAtLeast250": 0.8962870377178148
+  },
+  {
+    "id": "tree_luna_wind",
+    "interiorPixels": 34127,
+    "interiorAlphaAtLeast250": 0.7928619568083922
+  },
+  {
+    "id": "tree_terragon",
+    "interiorPixels": 70942,
+    "interiorAlphaAtLeast250": 0.9442220405401596
+  },
+  {
+    "id": "tree_aurelia",
+    "interiorPixels": 34391,
+    "interiorAlphaAtLeast250": 0.9244569800238435
+  },
+  {
+    "id": "node_rock",
+    "interiorPixels": 34336,
+    "interiorAlphaAtLeast250": 0.9998543802423113
+  },
+  {
+    "id": "node_hard_rock",
+    "interiorPixels": 39596,
+    "interiorAlphaAtLeast250": 0.999772704313567
+  },
+  {
+    "id": "node_granite",
+    "interiorPixels": 36193,
+    "interiorAlphaAtLeast250": 0.9984803691321527
+  },
+  {
+    "id": "node_basalt",
+    "interiorPixels": 35907,
+    "interiorAlphaAtLeast250": 0.9992202077589328
+  },
+  {
+    "id": "node_flint",
+    "interiorPixels": 38858,
+    "interiorAlphaAtLeast250": 0.9999227958206804
+  },
+  {
+    "id": "node_marble",
+    "interiorPixels": 37939,
+    "interiorAlphaAtLeast250": 0.9998418513930256
+  },
+  {
+    "id": "node_sandstone",
+    "interiorPixels": 38866,
+    "interiorAlphaAtLeast250": 0.9999485411413574
+  },
+  {
+    "id": "node_limestone",
+    "interiorPixels": 34187,
+    "interiorAlphaAtLeast250": 0.9999414982303214
+  },
+  {
+    "id": "node_clay",
+    "interiorPixels": 32907,
+    "interiorAlphaAtLeast250": 0.9999088339866897
+  },
+  {
+    "id": "node_inseralite",
+    "interiorPixels": 38449,
+    "interiorAlphaAtLeast250": 0.9999219745637078
+  },
+  {
+    "id": "node_pirraxite",
+    "interiorPixels": 32561,
+    "interiorAlphaAtLeast250": 0.9999078652375541
+  },
+  {
+    "id": "node_glass_spar",
+    "interiorPixels": 36569,
+    "interiorAlphaAtLeast250": 0.9974295168038503
+  },
+  {
+    "id": "node_aurishel",
+    "interiorPixels": 38745,
+    "interiorAlphaAtLeast250": 0.9998193315266486
+  },
+  {
+    "id": "plant_albos",
+    "interiorPixels": 17160,
+    "interiorAlphaAtLeast250": 0.9986596736596737
+  },
+  {
+    "id": "plant_kalendra",
+    "interiorPixels": 18774,
+    "interiorAlphaAtLeast250": 0.9992010226909556
+  },
+  {
+    "id": "bush_feinora",
+    "interiorPixels": 15052,
+    "interiorAlphaAtLeast250": 0.9872442200372044
+  },
+  {
+    "id": "plant_artanvaar",
+    "interiorPixels": 18966,
+    "interiorAlphaAtLeast250": 0.9973637034693662
+  },
+  {
+    "id": "plant_lorfennis",
+    "interiorPixels": 2809,
+    "interiorAlphaAtLeast250": 0.9818440726237095
+  },
+  {
+    "id": "bush_nargullis",
+    "interiorPixels": 18961,
+    "interiorAlphaAtLeast250": 0.9939349190443542
+  },
+  {
+    "id": "plant_morduun",
+    "interiorPixels": 23691,
+    "interiorAlphaAtLeast250": 0.9949769954835169
+  },
+  {
+    "id": "bush_fialaran",
+    "interiorPixels": 19463,
+    "interiorAlphaAtLeast250": 0.9982530956173252
+  },
+  {
+    "id": "plant_galindras",
+    "interiorPixels": 13933,
+    "interiorAlphaAtLeast250": 0.9952630445704442
+  },
+  {
+    "id": "plant_aelinsur",
+    "interiorPixels": 13698,
+    "interiorAlphaAtLeast250": 0.9751788582274785
+  },
+  {
+    "id": "plant_silidora",
+    "interiorPixels": 7210,
+    "interiorAlphaAtLeast250": 0.9631067961165048
+  },
+  {
+    "id": "plant_arfellan",
+    "interiorPixels": 13128,
+    "interiorAlphaAtLeast250": 0.9830895795246801
+  },
+  {
+    "id": "bush_dunagalad",
+    "interiorPixels": 24579,
+    "interiorAlphaAtLeast250": 0.9978436877008828
+  },
+  {
+    "id": "plant_firkales",
+    "interiorPixels": 14814,
+    "interiorAlphaAtLeast250": 0.9873093020116106
+  },
+  {
+    "id": "plant_aiefellon",
+    "interiorPixels": 12265,
+    "interiorAlphaAtLeast250": 0.9691805951895638
+  },
+  {
+    "id": "plant_selinar",
+    "interiorPixels": 13913,
+    "interiorAlphaAtLeast250": 0.996334363544886
+  },
+  {
+    "id": "plant_galtana",
+    "interiorPixels": 7246,
+    "interiorAlphaAtLeast250": 0.950041402152912
+  },
+  {
+    "id": "plant_braigol_whisper",
+    "interiorPixels": 6990,
+    "interiorAlphaAtLeast250": 0.9879828326180258
+  },
+  {
+    "id": "plant_lumeari_light",
+    "interiorPixels": 15517,
+    "interiorAlphaAtLeast250": 1.0
+  },
+  {
+    "id": "node_dust_onyx",
+    "interiorPixels": 35360,
+    "interiorAlphaAtLeast250": 0.999802036199095
+  },
+  {
+    "id": "node_kvarrilite",
+    "interiorPixels": 34855,
+    "interiorAlphaAtLeast250": 0.9996557165399512
+  },
+  {
+    "id": "node_ash_crystal",
+    "interiorPixels": 36295,
+    "interiorAlphaAtLeast250": 0.9998622399779584
+  },
+  {
+    "id": "node_fire_heart",
+    "interiorPixels": 38044,
+    "interiorAlphaAtLeast250": 0.9999211439385974
+  },
+  {
+    "id": "node_frost_crystal",
+    "interiorPixels": 35699,
+    "interiorAlphaAtLeast250": 1.0
+  },
+  {
+    "id": "node_frost_core",
+    "interiorPixels": 39190,
+    "interiorAlphaAtLeast250": 0.9982903801990304
+  },
+  {
+    "id": "node_wind_crystal",
+    "interiorPixels": 34255,
+    "interiorAlphaAtLeast250": 0.9993869508101008
+  },
+  {
+    "id": "node_night_glass",
+    "interiorPixels": 38624,
+    "interiorAlphaAtLeast250": 0.999922328086164
+  },
+  {
+    "id": "node_luna_shard",
+    "interiorPixels": 36955,
+    "interiorAlphaAtLeast250": 0.9995941009335678
+  },
+  {
+    "id": "node_venom_crystal",
+    "interiorPixels": 37544,
+    "interiorAlphaAtLeast250": 0.9995738333688472
+  },
+  {
+    "id": "node_light_shard",
+    "interiorPixels": 39012,
+    "interiorAlphaAtLeast250": 0.9991541064287911
+  },
+  {
+    "id": "node_life_crystal",
+    "interiorPixels": 38272,
+    "interiorAlphaAtLeast250": 0.9997387123745819
+  },
+  {
+    "id": "node_death_obsidian",
+    "interiorPixels": 33646,
+    "interiorAlphaAtLeast250": 1.0
+  },
+  {
+    "id": "node_gravity_tear",
+    "interiorPixels": 37992,
+    "interiorAlphaAtLeast250": 0.9999210360075805
+  },
+  {
+    "id": "node_black_flame_glass",
+    "interiorPixels": 37451,
+    "interiorAlphaAtLeast250": 0.9997329844329924
+  },
+  {
+    "id": "node_moss_stone",
+    "interiorPixels": 39139,
+    "interiorAlphaAtLeast250": 0.9999744500370474
+  },
+  {
+    "id": "node_rune_stone",
+    "interiorPixels": 37879,
+    "interiorAlphaAtLeast250": 0.9997096016262309
+  },
+  {
+    "id": "node_terragon_root_stone",
+    "interiorPixels": 32228,
+    "interiorAlphaAtLeast250": 0.9999689710810475
+  },
+  {
+    "id": "node_lumeari_tear",
+    "interiorPixels": 39094,
+    "interiorAlphaAtLeast250": 0.9994628331713307
+  },
+  {
+    "id": "node_nocturne_eye",
+    "interiorPixels": 36380,
+    "interiorAlphaAtLeast250": 0.99978009895547
+  },
+  {
+    "id": "node_mist_stone",
+    "interiorPixels": 36043,
+    "interiorAlphaAtLeast250": 0.9997502982548623
+  },
+  {
+    "id": "tree_gnome_heart",
+    "interiorPixels": 68390,
+    "interiorAlphaAtLeast250": 0.9582248866793391
+  },
+  {
+    "id": "tree_ivandres",
+    "interiorPixels": 42255,
+    "interiorAlphaAtLeast250": 0.9455922376050172
+  },
+  {
+    "id": "tree_yew",
+    "interiorPixels": 61445,
+    "interiorAlphaAtLeast250": 0.817365123280983
+  },
+  {
+    "id": "tree_ebony",
+    "interiorPixels": 38556,
+    "interiorAlphaAtLeast250": 0.9834267040149393
+  },
+  {
+    "id": "tree_bamboo",
+    "interiorPixels": 40841,
+    "interiorAlphaAtLeast250": 0.8038245880365319
+  },
+  {
+    "id": "tree_iron_boxwood",
+    "interiorPixels": 56662,
+    "interiorAlphaAtLeast250": 0.954802160177897
+  },
+  {
+    "id": "tree_weeper",
+    "interiorPixels": 39291,
+    "interiorAlphaAtLeast250": 0.7678603242472831
+  },
+  {
+    "id": "tree_mushroom_trunk",
+    "interiorPixels": 47194,
+    "interiorAlphaAtLeast250": 0.9894901894308599
+  },
+  {
+    "id": "tree_dead_oak",
+    "interiorPixels": 39814,
+    "interiorAlphaAtLeast250": 0.9169889988446275
+  },
+  {
+    "id": "plant_lamiannor",
+    "interiorPixels": 16116,
+    "interiorAlphaAtLeast250": 0.9895755770662695
+  },
+  {
+    "id": "plant_mordakar_shade",
+    "interiorPixels": 19093,
+    "interiorAlphaAtLeast250": 0.9976954904938983
+  },
+  {
+    "id": "plant_leortar_flower",
+    "interiorPixels": 17011,
+    "interiorAlphaAtLeast250": 0.9988242901651873
+  },
+  {
+    "id": "cactus_pozhen_cactus",
+    "interiorPixels": 21883,
+    "interiorAlphaAtLeast250": 0.9992231412511996
+  },
+  {
+    "id": "plant_mirakar_drops",
+    "interiorPixels": 12813,
+    "interiorAlphaAtLeast250": 0.9933661125419496
+  },
+  {
+    "id": "moss_brogaar",
+    "interiorPixels": 31769,
+    "interiorAlphaAtLeast250": 0.9988982970820611
+  },
+  {
+    "id": "moss_silamar",
+    "interiorPixels": 14778,
+    "interiorAlphaAtLeast250": 0.9974286100960887
+  },
+  {
+    "id": "mushroom_belgalad",
+    "interiorPixels": 21967,
+    "interiorAlphaAtLeast250": 0.9971320617289571
+  },
+  {
+    "id": "mushroom_fainkad",
+    "interiorPixels": 32985,
+    "interiorAlphaAtLeast250": 0.9998484159466424
+  },
+  {
+    "id": "bush_stoneleaf",
+    "interiorPixels": 22782,
+    "interiorAlphaAtLeast250": 0.9832323764375384
+  },
+  {
+    "id": "bush_flameseed",
+    "interiorPixels": 20498,
+    "interiorAlphaAtLeast250": 0.9741926041565031
+  },
+  {
+    "id": "cactus_moon_cactus",
+    "interiorPixels": 25719,
+    "interiorAlphaAtLeast250": 0.9974726855632023
+  },
+  {
+    "id": "plant_stjohnswort",
+    "interiorPixels": 9796,
+    "interiorAlphaAtLeast250": 0.9821355655369539
+  },
+  {
+    "id": "plant_plantain",
+    "interiorPixels": 17038,
+    "interiorAlphaAtLeast250": 0.9997652306608756
+  },
+  {
+    "id": "plant_thyme",
+    "interiorPixels": 19373,
+    "interiorAlphaAtLeast250": 0.9541113921437051
+  },
+  {
+    "id": "plant_aconite",
+    "interiorPixels": 11810,
+    "interiorAlphaAtLeast250": 0.9927180355630821
+  },
+  {
+    "id": "plant_garlic",
+    "interiorPixels": 6809,
+    "interiorAlphaAtLeast250": 0.979585842267587
+  },
+  {
+    "id": "bush_belladonna",
+    "interiorPixels": 19654,
+    "interiorAlphaAtLeast250": 0.9952681388012619
+  },
+  {
+    "id": "plant_hemlock",
+    "interiorPixels": 8246,
+    "interiorAlphaAtLeast250": 0.9333009944215377
+  },
+  {
+    "id": "plant_mandrake",
+    "interiorPixels": 11081,
+    "interiorAlphaAtLeast250": 0.999097554372349
+  },
+  {
+    "id": "plant_nettle",
+    "interiorPixels": 11799,
+    "interiorAlphaAtLeast250": 0.983134163912196
+  },
+  {
+    "id": "plant_hemp",
+    "interiorPixels": 7787,
+    "interiorAlphaAtLeast250": 0.9414408629767561
+  },
+  {
+    "id": "plant_valerian",
+    "interiorPixels": 8913,
+    "interiorAlphaAtLeast250": 0.9638729945024123
+  },
+  {
+    "id": "plant_cinderwort",
+    "interiorPixels": 11935,
+    "interiorAlphaAtLeast250": 0.9872643485546712
+  },
+  {
+    "id": "plant_forge_fern",
+    "interiorPixels": 16777,
+    "interiorAlphaAtLeast250": 0.9877808905048578
+  },
+  {
+    "id": "plant_weep_grass",
+    "interiorPixels": 6206,
+    "interiorAlphaAtLeast250": 0.9767966484047695
+  },
+  {
+    "id": "moss_star_lichen",
+    "interiorPixels": 23633,
+    "interiorAlphaAtLeast250": 0.9997038040028773
+  },
+  {
+    "id": "plant_hush_root",
+    "interiorPixels": 8332,
+    "interiorAlphaAtLeast250": 0.9925588094095055
+  }
+]

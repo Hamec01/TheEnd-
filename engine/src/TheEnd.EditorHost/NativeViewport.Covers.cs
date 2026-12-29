@@ -143,11 +143,12 @@ public sealed partial class NativeViewport
         var standing = ShownSprites.Where(s => s.Layer >= 0); if (editRoom is not null) { DrawSprites(standing); return; }
         var trees = VisibleCovers(camera, width, height);
         var stakes = EditorWalls(camera, width, height); var stake = 0;
-        stoneCamera = camera; castleView = null;
-        if (trees.Count == 0 && stakes.Count == 0) { DrawSprites(standing); return; }
+        stoneCamera = camera; castleView = null; var back = Microsoft.Xna.Framework.Matrix.Invert(camera); var near = Microsoft.Xna.Framework.Vector2.Transform(Microsoft.Xna.Framework.Vector2.Zero, back); var far = Microsoft.Xna.Framework.Vector2.Transform(new(width, height), back);
+        GatherFronts(standing.Where(s => s.X + s.Width > near.X && s.X - s.Width < far.X && s.Z + s.Height > near.Y && s.Z - s.Height < far.Y));
+        if (trees.Count == 0 && stakes.Count == 0 && fronts.Count == 0) { DrawSprites(standing); return; }
         var seen = Seen(camera, width, height); var next = 0;
-        double Depth(DrawSprite s) => s.Layer > 0 ? double.MaxValue : WorldLaw.SortZ(s.Kind, s.Z, s.Height) + (onWall.Contains(s.Id) ? 5 + Walls.OnTop : 0);
-        if (onWall.Count > 0) standing = standing.OrderBy(Depth);
+        double Depth(DrawSprite s) => s.Layer > 0 ? double.MaxValue : HouseFront.Raise(fronts, s.X, WorldLaw.SortZ(s.Kind, s.Z, s.Height), WorldLaw.SortZ(s.Kind, s.Z, s.Height)) + (onWall.Contains(s.Id) ? 5 + Walls.OnTop : 0);
+        if (onWall.Count > 0 || fronts.Count > 0) standing = standing.OrderBy(Depth);
         foreach (var sprite in standing)
         {
             var z = Depth(sprite);

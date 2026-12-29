@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "tree_feralas_dance",
+  "frameWidth": 450,
+  "frameHeight": 450,
+  "frames": 8,
+  "fps": 16,
+  "loop": true,
+  "layout": "horizontal",
+  "pivot": [
+    225,
+    446
+  ],
+  "baseFile": "tree_feralas_dance_trunk.png",
+  "overlayFile": "tree_feralas_dance_flames.png",
+  "overlayLayer": "behind-wood",
+  "sha256": {
+    "tree_feralas_dance_trunk.png": "ecc202e518ba515a1d1b9d7a3704bf57c1b2c7f55d6bb926119eda3001d9c50a",
+    "tree_feralas_dance_flames.png": "5cfc6b60399a449856fd3eaa7ebae47de6bf593ffed73435db13ce990c5abf69"
+  },
+  "authoring": "Native SVG composition of generated painted wood and existing matter-fire-v1 flame cels; fixed phase offsets, no procedural painting"
+}

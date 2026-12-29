@@ -1,0 +1,17 @@
+{
+  "id": "tree_terragon",
+  "size": 450,
+  "material": "terragon",
+  "kind": "мир",
+  "description": "дерево целиком, без корней и земли: огромные каменные корни, древо бога земли",
+  "section": "# 4. Позже: остальное в мире",
+  "prompt": "Use case: stylized-concept. THE END mature hand-painted 2D fantasy RPG world sprite. The attached images are painting/material/lighting references ONLY; do not copy their subject, outline or any background. Match their fine painted texture, crisp narrow irregular dark contours, warm light from upper left, restrained natural shadows and believable weight. Slightly elevated front/side view for the fixed game camera, matching the existing world sprites. Not a photograph, plastic 3D render, flat vector, cute toy or inventory badge. Requested sprite tree_terragon, final long side 450px. Exact subject in Russian: «дерево целиком, без корней и земли: огромные каменные корни, древо бога земли». ONE entire distinct tree. Preserve a clear trunk base for placement, no soil, grass, spreading roots or ground shadow. Transparent holes between branches and foliage. Paint the outermost 2-4 contour pixels darker than the interior, no white fringe; snow/frost edges are blue-grey, flower edges shaded. Recognisable unique silhouette, trunk structure and crown demanded by this species.  One isolated complete object, large readable silhouette, generous empty transparent margins on every side, nothing cropped. No terrain patch, ground plane, pedestal, cast ground shadow, background, checkerboard, labels, letters, border, watermark, aura, bloom or rim light. True RGBA transparent PNG: alpha ZERO outside the object and in every real gap; solid painted material fully opaque, only a narrow antialiased edge. Any magical light stays strictly within the painted silhouette, no outside glow. Keep the requested colours and species/material features exact. Full resolution original; later packaging handles the final game size.",
+  "references": [
+    "C:/theend/engine/assets/materials-v1/tree_ash.png",
+    "C:/theend/engine/assets/materials-v1/tree_walnut.png"
+  ],
+  "status": "draft",
+  "mode": "built-in image_gen",
+  "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a27b84-511a-7bc0-9204-5d498a73d2ae\\exec-be30abb9-49e0-45a6-a702-f10aee6912f1.png",
+  "portableSource": "C:/theend/engine/art-reviews/world-lore-v1/sources/tree_terragon.png"
+}

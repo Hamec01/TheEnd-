@@ -68,7 +68,7 @@ public sealed partial class NativeViewport
     /// <summary>The hero as it is now: its helmet, its clothes, its wounds; head and shoulders, cut by the frame.</summary>
     private bool DrawPortrait(PlayerHud.Box at, PlayAttachment attachment, ActorState hero)
     {
-        if (!playCharacters.TryGetValue(hero.CharacterId, out var character) || ChibiRig.LookOf(character.MotionSet) is not { } lookId || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
+        if (!playCharacters.TryGetValue(hero.CharacterId, out var character) || LookIdOf(hero, character) is not { } lookId || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
         if (loaded.Clip(look.Age, "idle") is not { } clip) return false;
         var (overrides, key) = RigOverrides(loaded, hero, character, attachment.Project); var quads = loaded.ComposeCached(lookId, overrides, clip, 0, key);
         bool Shown(in RigQuad quad) => quad.Module is "head" or "body" or ChibiRig.UnderHead || loaded.Modules.TryGetValue(quad.Module, out var part) && part.Slot is "token_torso" or "token_headgear";
