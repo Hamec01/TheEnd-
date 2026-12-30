@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-river-v1",
+  "name": "THE END · Тел’фарен · Песчаная река",
+  "pixelsPerMetre": 48,
+  "assets": [
+    {
+      "id": "telfaren_river_v1_ground_sand_water",
+      "key": "ground_sand_water",
+      "name": "ground sand water",
+      "group": "terrain",
+      "file": "ground_sand_water.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "tile": true,
+      "part": "ground",
+      "sha256": "bb19ea4b60ad9f47437e8d9c6315c6adb49ce90f1d16ffa815dc42aba0bed827"
+    },
+    {
+      "id": "telfaren_river_v1_ground_sand_water_deep",
+      "key": "ground_sand_water_deep",
+      "name": "ground sand water deep",
+      "group": "terrain",
+      "file": "ground_sand_water_deep.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "tile": true,
+      "part": "ground",
+      "sha256": "79e7045643b008e951dd490d03b8ac746304bd4c568d5661810a8a8f8a500143"
+    },
+    {
+      "id": "telfaren_river_v1_ground_river_sand",
+      "key": "ground_river_sand",
+      "name": "ground river sand",
+      "group": "terrain",
+      "file": "ground_river_sand.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "tile": true,
+      "part": "ground",
+      "sha256": "00316f150078be5f754aa8080e88fb2e025d63319be81feb1f4d25d3ab146606"
+    },
+    {
+      "id": "telfaren_river_v1_ground_river_mud",
+      "key": "ground_river_mud",
+      "name": "ground river mud",
+      "group": "terrain",
+      "file": "ground_river_mud.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "tile": true,
+      "part": "ground",
+      "sha256": "27682f9d6a334e64159a7f65c34c050d216940789b3c96c36da5810958a58a82"
+    },
+    {
+      "id": "telfaren_river_v1_sandbar_1",
+      "key": "sandbar_1",
+      "name": "sandbar 1",
+      "group": "terrain",
+      "file": "sandbar_1.png",
+      "imageWidth": 512,
+      "imageHeight": 182,
+      "sourceRect": [
+        6,
+        6,
+        500,
+        170
+      ],
+      "pivot": [
+        250,
+        156.4
+      ],
+      "composerHeight": 379.167,
+      "worldWidth": 10.666667,
+      "worldHeight": 3.791667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "sandbar",
+      "sha256": "c9583b2299048e21bcbab9bfc1b7e18e239109b507f8f411a235836ccbc11cd2"
+    },
+    {
+      "id": "telfaren_river_v1_sandbar_2",
+      "key": "sandbar_2",
+      "name": "sandbar 2",
+      "group": "terrain",
+      "file": "sandbar_2.png",
+      "imageWidth": 486,
+      "imageHeight": 180,
+      "sourceRect": [
+        6,
+        6,
+        474,
+        168
+      ],
+      "pivot": [
+        237,
+        154.56
+      ],
+      "composerHeight": 375,
+      "worldWidth": 10.125,
+      "worldHeight": 3.75,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "sandbar",
+      "sha256": "fc1c0653db96285730b871336522b801c04dd9238f799f5f578a15dcd786fce3"
+    },
+    {
+      "id": "telfaren_river_v1_sandbar_3",
+      "key": "sandbar_3",
+      "name": "sandbar 3",
+      "group": "terrain",
+      "file": "sandbar_3.png",
+      "imageWidth": 462,
+      "imageHeight": 145,
+      "sourceRect": [
+        6,
+        7,
+        450,
+        131
+      ],
+      "pivot": [
+        225,
+        120.52000000000001
+      ],
+      "composerHeight": 302.083,
+      "worldWidth": 9.625,
+      "worldHeight": 3.020833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "sandbar",
+      "sha256": "a9b006c855d9652c7f095091b179a11ab00d8227b2a20c99c8481e8c55f6b01d"
+    },
+    {
+      "id": "telfaren_river_v1_sandbar_4",
+      "key": "sandbar_4",
+      "name": "sandbar 4",
+      "group": "terrain",
+      "file": "sandbar_4.png",
+      "imageWidth": 326,
+      "imageHeight": 134,
+      "sourceRect": [
+        6,
+        6,
+        314,
+        122
+      ],
+      "pivot": [
+        157,
+        112.24000000000001
+      ],
+      "composerHeight": 279.167,
+      "worldWidth": 6.791667,
+      "worldHeight": 2.791667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "sandbar",
+      "sha256": "d4187dea01f8d5d9614acafa3a703d708e390e236403f1f189cd62556932a1a8"
+    },
+    {
+      "id": "telfaren_river_v1_sandbar_5",
+      "key": "sandbar_5",
+      "name": "sandbar 5",
+      "group": "terrain",
+      "file": "sandbar_5.png",
+      "imageWidth": 284,
+      "imageHeight": 105,
+      "sourceRect": [
+        6,
+        6,
+        272,
+        93
+      ],
+      "pivot": [
+        136,
+        85.56
+      ],
+      "composerHeight": 218.75,
+      "worldWidth": 5.916667,
+      "worldHeight": 2.1875,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "sandbar",
+      "sha256": "02aa6e1877e7e94c14bbab15debe06f56d42358f47dd26b3bc6f179421eda8e4"
+    },
+    {
+      "id": "telfaren_river_v1_sandbar_6",
+      "key": "sandbar_6",
+      "name": "sandbar 6",
+      "group": "terrain",
+      "file": "sandbar_6.png",
+      "imageWidth": 348,
+      "imageHeight": 192,
+      "sourceRect": [
+        6,
+        6,
+        336,
+        180
+      ],
+      "pivot": [
+        168,
+        165.6
+      ],
+      "composerHeight": 400,
+      "worldWidth": 7.25,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "sandbar",
+      "sha256": "9cb20b99b92f000f3351cf6d3558e0dd933b3160f91af36091c17150de3662f2"
+    },
+    {
+      "id": "telfaren_river_v1_river_edge_1",
+      "key": "river_edge_1",
+      "name": "river edge 1",
+      "group": "terrain",
+      "file": "river_edge_1.png",
+      "imageWidth": 384,
+      "imageHeight": 76,
+      "sourceRect": [
+        6,
+        6,
+        372,
+        64
+      ],
+      "pivot": [
+        186,
+        58.88
+      ],
+      "composerHeight": 158.333,
+      "worldWidth": 8,
+      "worldHeight": 1.583333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_edge",
+      "sha256": "9e4e5875fcc20abf17da988551d40f5e5977c4c42e8e510679727d4f72823937"
+    },
+    {
+      "id": "telfaren_river_v1_river_edge_2",
+      "key": "river_edge_2",
+      "name": "river edge 2",
+      "group": "terrain",
+      "file": "river_edge_2.png",
+      "imageWidth": 384,
+      "imageHeight": 96,
+      "sourceRect": [
+        6,
+        6,
+        372,
+        84
+      ],
+      "pivot": [
+        186,
+        77.28
+      ],
+      "composerHeight": 200,
+      "worldWidth": 8,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_edge",
+      "sha256": "84f2a068862acdfc87d46b711b0395811abd2dd8ee59d104202833375f9c2030"
+    },
+    {
+      "id": "telfaren_river_v1_river_edge_3",
+      "key": "river_edge_3",
+      "name": "river edge 3",
+      "group": "terrain",
+      "file": "river_edge_3.png",
+      "imageWidth": 384,
+      "imageHeight": 84,
+      "sourceRect": [
+        6,
+        6,
+        372,
+        72
+      ],
+      "pivot": [
+        186,
+        66.24000000000001
+      ],
+      "composerHeight": 175,
+      "worldWidth": 8,
+      "worldHeight": 1.75,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_edge",
+      "sha256": "2bf4bf176d47ea8044867b4bcfc5631a5bde99fc8d86f402b95e3aaf2394dd17"
+    },
+    {
+      "id": "telfaren_river_v1_river_edge_4",
+      "key": "river_edge_4",
+      "name": "river edge 4",
+      "group": "terrain",
+      "file": "river_edge_4.png",
+      "imageWidth": 384,
+      "imageHeight": 100,
+      "sourceRect": [
+        6,
+        6,
+        372,
+        88
+      ],
+      "pivot": [
+        186,
+        80.96000000000001
+      ],
+      "composerHeight": 208.333,
+      "worldWidth": 8,
+      "worldHeight": 2.083333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_edge",
+      "sha256": "98ee508220a0de3d683fd3fcdc2bf49c534e2264e5e21e37a1ee43c49013ab46"
+    },
+    {
+      "id": "telfaren_river_v1_river_deadwood_1",
+      "key": "river_deadwood_1",
+      "name": "river deadwood 1",
+      "group": "terrain",
+      "file": "river_deadwood_1.png",
+      "imageWidth": 209,
+      "imageHeight": 168,
+      "sourceRect": [
+        6,
+        6,
+        197,
+        156
+      ],
+      "pivot": [
+        98.5,
+        143.52
+      ],
+      "composerHeight": 350,
+      "worldWidth": 4.354167,
+      "worldHeight": 3.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_deadwood",
+      "sha256": "0da257a637ac8ccbfab7394cd945f9a17e0dcda45df6684050204d23275ce7ae"
+    },
+    {
+      "id": "telfaren_river_v1_river_deadwood_2",
+      "key": "river_deadwood_2",
+      "name": "river deadwood 2",
+      "group": "terrain",
+      "file": "river_deadwood_2.png",
+      "imageWidth": 227,
+      "imageHeight": 168,
+      "sourceRect": [
+        6,
+        7,
+        215,
+        155
+      ],
+      "pivot": [
+        107.5,
+        142.6
+      ],
+      "composerHeight": 350,
+      "worldWidth": 4.729167,
+      "worldHeight": 3.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_deadwood",
+      "sha256": "5de9fe7053529c46059aead2a1b3b91a3fbcec3a1a240a7adf3e76e7d1671fae"
+    },
+    {
+      "id": "telfaren_river_v1_river_deadwood_3",
+      "key": "river_deadwood_3",
+      "name": "river deadwood 3",
+      "group": "terrain",
+      "file": "river_deadwood_3.png",
+      "imageWidth": 236,
+      "imageHeight": 157,
+      "sourceRect": [
+        6,
+        6,
+        224,
+        145
+      ],
+      "pivot": [
+        112,
+        133.4
+      ],
+      "composerHeight": 327.083,
+      "worldWidth": 4.916667,
+      "worldHeight": 3.270833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_deadwood",
+      "sha256": "737b505b8f0fd26d547ed5f99c23ac1a11aab80a0707a73f47d55560bef61662"
+    },
+    {
+      "id": "telfaren_river_v1_river_reed_dry_1",
+      "key": "river_reed_dry_1",
+      "name": "river reed dry 1",
+      "group": "terrain",
+      "file": "river_reed_dry_1.png",
+      "imageWidth": 197,
+      "imageHeight": 168,
+      "sourceRect": [
+        6,
+        7,
+        184,
+        155
+      ],
+      "pivot": [
+        92,
+        142.6
+      ],
+      "composerHeight": 350,
+      "worldWidth": 4.104167,
+      "worldHeight": 3.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_reed_dry",
+      "sha256": "67a238a3d9ddf93ce66951b016133d8b0662c77e796ee99e6a0352657247d3d7"
+    },
+    {
+      "id": "telfaren_river_v1_river_reed_dry_2",
+      "key": "river_reed_dry_2",
+      "name": "river reed dry 2",
+      "group": "terrain",
+      "file": "river_reed_dry_2.png",
+      "imageWidth": 175,
+      "imageHeight": 168,
+      "sourceRect": [
+        7,
+        6,
+        161,
+        156
+      ],
+      "pivot": [
+        80.5,
+        143.52
+      ],
+      "composerHeight": 350,
+      "worldWidth": 3.645833,
+      "worldHeight": 3.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_reed_dry",
+      "sha256": "9d9f0fd4f3130d7518f4880b098d9d69d99f22311a80842c07b684227715f416"
+    },
+    {
+      "id": "telfaren_river_v1_river_reed_dry_3",
+      "key": "river_reed_dry_3",
+      "name": "river reed dry 3",
+      "group": "terrain",
+      "file": "river_reed_dry_3.png",
+      "imageWidth": 236,
+      "imageHeight": 149,
+      "sourceRect": [
+        6,
+        6,
+        223,
+        137
+      ],
+      "pivot": [
+        111.5,
+        126.04
+      ],
+      "composerHeight": 310.417,
+      "worldWidth": 4.916667,
+      "worldHeight": 3.104167,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_reed_dry",
+      "sha256": "06cc163c349791a38580fdba9def76464fdc4590419a334d6569ba6c9ee49a8b"
+    },
+    {
+      "id": "telfaren_river_v1_river_bones_1",
+      "key": "river_bones_1",
+      "name": "river bones 1",
+      "group": "terrain",
+      "file": "river_bones_1.png",
+      "imageWidth": 236,
+      "imageHeight": 132,
+      "sourceRect": [
+        6,
+        6,
+        224,
+        120
+      ],
+      "pivot": [
+        112,
+        110.4
+      ],
+      "composerHeight": 275,
+      "worldWidth": 4.916667,
+      "worldHeight": 2.75,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_bones",
+      "sha256": "97141ffacf73189cc99e32c4b43e49c50b6f163cd84a65b754ff647ee2c3587c"
+    },
+    {
+      "id": "telfaren_river_v1_river_bones_2",
+      "key": "river_bones_2",
+      "name": "river bones 2",
+      "group": "terrain",
+      "file": "river_bones_2.png",
+      "imageWidth": 236,
+      "imageHeight": 130,
+      "sourceRect": [
+        6,
+        6,
+        223,
+        118
+      ],
+      "pivot": [
+        111.5,
+        108.56
+      ],
+      "composerHeight": 270.833,
+      "worldWidth": 4.916667,
+      "worldHeight": 2.708333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "river_bones",
+      "sha256": "f68f4c3dcf8e67312e14c523af35149a3b1943b4dea89a36773386eec6a0c318"
+    }
+  ]
+}

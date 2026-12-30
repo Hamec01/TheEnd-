@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mountain-kit-v1",
-  "name": "THE END · Составные горы · Гранит",
+  "name": "THE END · Составные горы · Гранит и песчаный хребет",
   "pixelsPerMetre": 48,
   "palettes": {
     "rock": {
@@ -23,6 +23,26 @@
         "#41444a",
         "#3d3d41"
       ]
+    },
+    "sand": {
+      "light": [
+        "#d9b98a",
+        "#c49a68",
+        "#b07f52",
+        "#9c6a48"
+      ],
+      "middle": [
+        "#8a5240",
+        "#744034",
+        "#61342f",
+        "#50302f"
+      ],
+      "shadow": [
+        "#43293a",
+        "#372331",
+        "#2b1c28",
+        "#1f151e"
+      ]
     }
   },
   "assets": [
@@ -42,12 +62,12 @@
         1152
       ],
       "pivot": [
-        768.0,
+        768,
         1059.8400000000001
       ],
-      "composerHeight": 2400.0,
-      "worldWidth": 32.0,
-      "worldHeight": 24.0,
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
       "pixelsPerMetre": 48,
       "foot": 0.92,
       "overlap": {
@@ -76,12 +96,12 @@
         1152
       ],
       "pivot": [
-        768.0,
+        768,
         1059.8400000000001
       ],
-      "composerHeight": 2400.0,
-      "worldWidth": 32.0,
-      "worldHeight": 24.0,
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
       "pixelsPerMetre": 48,
       "foot": 0.92,
       "overlap": {
@@ -110,12 +130,12 @@
         1152
       ],
       "pivot": [
-        768.0,
+        768,
         1059.8400000000001
       ],
-      "composerHeight": 2400.0,
-      "worldWidth": 32.0,
-      "worldHeight": 24.0,
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
       "pixelsPerMetre": 48,
       "foot": 0.92,
       "overlap": {
@@ -144,12 +164,12 @@
         1152
       ],
       "pivot": [
-        768.0,
+        768,
         1059.8400000000001
       ],
-      "composerHeight": 2400.0,
-      "worldWidth": 32.0,
-      "worldHeight": 24.0,
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
       "pixelsPerMetre": 48,
       "foot": 0.92,
       "overlap": {
@@ -178,12 +198,12 @@
         768
       ],
       "pivot": [
-        768.0,
+        768,
         691.2
       ],
-      "composerHeight": 1600.0,
-      "worldWidth": 32.0,
-      "worldHeight": 16.0,
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.9,
       "overlap": {
@@ -212,12 +232,12 @@
         768
       ],
       "pivot": [
-        768.0,
+        768,
         691.2
       ],
-      "composerHeight": 1600.0,
-      "worldWidth": 32.0,
-      "worldHeight": 16.0,
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.9,
       "overlap": {
@@ -246,12 +266,12 @@
         768
       ],
       "pivot": [
-        768.0,
+        768,
         691.2
       ],
-      "composerHeight": 1600.0,
-      "worldWidth": 32.0,
-      "worldHeight": 16.0,
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.9,
       "overlap": {
@@ -280,12 +300,12 @@
         768
       ],
       "pivot": [
-        768.0,
+        768,
         691.2
       ],
-      "composerHeight": 1600.0,
-      "worldWidth": 32.0,
-      "worldHeight": 16.0,
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.9,
       "overlap": {
@@ -314,12 +334,12 @@
         768
       ],
       "pivot": [
-        512.0,
+        512,
         683.52
       ],
-      "composerHeight": 1600.0,
+      "composerHeight": 1600,
       "worldWidth": 21.333333333333332,
-      "worldHeight": 16.0,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -348,12 +368,12 @@
         768
       ],
       "pivot": [
-        512.0,
+        512,
         683.52
       ],
-      "composerHeight": 1600.0,
+      "composerHeight": 1600,
       "worldWidth": 21.333333333333332,
-      "worldHeight": 16.0,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -382,12 +402,12 @@
         768
       ],
       "pivot": [
-        512.0,
+        512,
         683.52
       ],
-      "composerHeight": 1600.0,
+      "composerHeight": 1600,
       "worldWidth": 21.333333333333332,
-      "worldHeight": 16.0,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -416,12 +436,12 @@
         768
       ],
       "pivot": [
-        512.0,
+        512,
         683.52
       ],
-      "composerHeight": 1600.0,
+      "composerHeight": 1600,
       "worldWidth": 21.333333333333332,
-      "worldHeight": 16.0,
+      "worldHeight": 16,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -450,7 +470,7 @@
         512
       ],
       "pivot": [
-        512.0,
+        512,
         455.68
       ],
       "composerHeight": 1066.6666666666665,
@@ -484,7 +504,7 @@
         512
       ],
       "pivot": [
-        512.0,
+        512,
         455.68
       ],
       "composerHeight": 1066.6666666666665,
@@ -518,7 +538,7 @@
         512
       ],
       "pivot": [
-        512.0,
+        512,
         455.68
       ],
       "composerHeight": 1066.6666666666665,
@@ -552,7 +572,7 @@
         512
       ],
       "pivot": [
-        512.0,
+        512,
         455.68
       ],
       "composerHeight": 1066.6666666666665,
@@ -586,11 +606,11 @@
         512
       ],
       "pivot": [
-        384.0,
+        384,
         455.68
       ],
       "composerHeight": 1066.6666666666665,
-      "worldWidth": 16.0,
+      "worldWidth": 16,
       "worldHeight": 10.666666666666666,
       "pixelsPerMetre": 48,
       "foot": 0.89,
@@ -620,11 +640,11 @@
         512
       ],
       "pivot": [
-        384.0,
+        384,
         455.68
       ],
       "composerHeight": 1066.6666666666665,
-      "worldWidth": 16.0,
+      "worldWidth": 16,
       "worldHeight": 10.666666666666666,
       "pixelsPerMetre": 48,
       "foot": 0.89,
@@ -654,7 +674,7 @@
         256
       ],
       "pivot": [
-        512.0,
+        512,
         215.04
       ],
       "composerHeight": 533.3333333333333,
@@ -688,7 +708,7 @@
         256
       ],
       "pivot": [
-        512.0,
+        512,
         215.04
       ],
       "composerHeight": 533.3333333333333,
@@ -722,12 +742,12 @@
         384
       ],
       "pivot": [
-        256.0,
+        256,
         341.76
       ],
-      "composerHeight": 800.0,
+      "composerHeight": 800,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 8.0,
+      "worldHeight": 8,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -756,12 +776,12 @@
         384
       ],
       "pivot": [
-        256.0,
+        256,
         341.76
       ],
-      "composerHeight": 800.0,
+      "composerHeight": 800,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 8.0,
+      "worldHeight": 8,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -790,12 +810,12 @@
         384
       ],
       "pivot": [
-        256.0,
+        256,
         341.76
       ],
-      "composerHeight": 800.0,
+      "composerHeight": 800,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 8.0,
+      "worldHeight": 8,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -824,12 +844,12 @@
         384
       ],
       "pivot": [
-        256.0,
+        256,
         341.76
       ],
-      "composerHeight": 800.0,
+      "composerHeight": 800,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 8.0,
+      "worldHeight": 8,
       "pixelsPerMetre": 48,
       "foot": 0.89,
       "overlap": {
@@ -858,12 +878,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -892,12 +912,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -926,12 +946,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -960,12 +980,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -994,12 +1014,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -1028,12 +1048,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -1062,12 +1082,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -1096,12 +1116,12 @@
         192
       ],
       "pivot": [
-        256.0,
+        256,
         149.76
       ],
-      "composerHeight": 400.0,
+      "composerHeight": 400,
       "worldWidth": 10.666666666666666,
-      "worldHeight": 4.0,
+      "worldHeight": 4,
       "pixelsPerMetre": 48,
       "foot": 0.78,
       "overlap": {
@@ -1130,18 +1150,18 @@
         1024
       ],
       "pivot": [
-        512.0,
-        1024.0
+        512,
+        1024
       ],
       "composerHeight": 2133.333333333333,
       "worldWidth": 21.333333333333332,
       "worldHeight": 21.333333333333332,
       "pixelsPerMetre": 48,
-      "foot": 1.0,
+      "foot": 1,
       "overlap": {
-        "left": 0.0,
-        "right": 0.0,
-        "bottom": 0.0
+        "left": 0,
+        "right": 0,
+        "bottom": 0
       },
       "propKind": "mountain",
       "collisionRadius": 0,
@@ -1164,23 +1184,1247 @@
         1024
       ],
       "pivot": [
-        512.0,
-        1024.0
+        512,
+        1024
       ],
       "composerHeight": 2133.333333333333,
       "worldWidth": 21.333333333333332,
       "worldHeight": 21.333333333333332,
       "pixelsPerMetre": 48,
-      "foot": 1.0,
+      "foot": 1,
       "overlap": {
-        "left": 0.0,
-        "right": 0.0,
-        "bottom": 0.0
+        "left": 0,
+        "right": 0,
+        "bottom": 0
       },
       "propKind": "mountain",
       "collisionRadius": 0,
       "sha256": "2a0daf2f4013ce8cf37c21d2b3a370b3c023854405d40fa9fa5fb77122bad72d",
       "touchesCanvasEdge": true
+    },
+    {
+      "id": "mount_kit_v1_sand_peak_1",
+      "key": "sand_peak_1",
+      "name": "Песчаник · Вершина 1",
+      "group": "mountains",
+      "file": "sand_peak_1.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "peak",
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "d19b30e9620b420ea35bb41848bfe8d94fc3509dbb25992b9317b7bf57101321",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_peak_2",
+      "key": "sand_peak_2",
+      "name": "Песчаник · Вершина 2",
+      "group": "mountains",
+      "file": "sand_peak_2.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "peak",
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "4f981c977d5df45fc2230960a98435decea270d82107cbb9fc12b290cf72587e",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_peak_3",
+      "key": "sand_peak_3",
+      "name": "Песчаник · Вершина 3",
+      "group": "mountains",
+      "file": "sand_peak_3.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "peak",
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "cabe74c6d34e9f9d5a718dc861d9d1855de308ceeef240fb8cff201ae4d42ec3",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_peak_4",
+      "key": "sand_peak_4",
+      "name": "Песчаник · Вершина 4",
+      "group": "mountains",
+      "file": "sand_peak_4.png",
+      "imageWidth": 1536,
+      "imageHeight": 1152,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1152
+      ],
+      "pivot": [
+        768,
+        1059.8400000000001
+      ],
+      "composerHeight": 2400,
+      "worldWidth": 32,
+      "worldHeight": 24,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "peak",
+      "foot": 0.92,
+      "overlap": {
+        "left": 0.35,
+        "right": 0.35,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "28f67801543cd4b74eeb248a463abf8a5f66dd74844226bd6c2707ea83c9fc7f",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_ridge_1",
+      "key": "sand_ridge_1",
+      "name": "Песчаник · Хребет 1",
+      "group": "mountains",
+      "file": "sand_ridge_1.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "ridge",
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "sha256": "c87177262ecd0982171ef57588bb3095935d72d44aa41dcae0b090c049f02b00",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_ridge_2",
+      "key": "sand_ridge_2",
+      "name": "Песчаник · Хребет 2",
+      "group": "mountains",
+      "file": "sand_ridge_2.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "ridge",
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "sha256": "8f2dd05ae57b73e62ef07abaaf81a124e72c294fc11fe438b7fb3a5a06c6d909",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_ridge_3",
+      "key": "sand_ridge_3",
+      "name": "Песчаник · Хребет 3",
+      "group": "mountains",
+      "file": "sand_ridge_3.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "ridge",
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "sha256": "ef887f4da6b7845a5547c2852cf183c99c1b6c4e3fd8618eed8a4a0dcf87fcfc",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_ridge_4",
+      "key": "sand_ridge_4",
+      "name": "Песчаник · Хребет 4",
+      "group": "mountains",
+      "file": "sand_ridge_4.png",
+      "imageWidth": 1536,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "pivot": [
+        768,
+        691.2
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 32,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "ridge",
+      "foot": 0.9,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.43
+      },
+      "propKind": "mountain",
+      "sha256": "bb9a4df661aa18452d969b049193d0d8e4806856e00eaead8a51f4d69edbfeac",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_shoulder_1",
+      "key": "sand_shoulder_1",
+      "name": "Песчаник · Плечо 1",
+      "group": "mountains",
+      "file": "sand_shoulder_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "shoulder",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "sha256": "63505113410e3c3f3dbcd8b080f01c600a66aa6c6cbfbc626d745fe326384f1d",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_shoulder_2",
+      "key": "sand_shoulder_2",
+      "name": "Песчаник · Плечо 2",
+      "group": "mountains",
+      "file": "sand_shoulder_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "shoulder",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "sha256": "4a9ee085ca594e31f3f12d5180837c7b7cf5764b214990f59f0da365d4c799b5",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_shoulder_3",
+      "key": "sand_shoulder_3",
+      "name": "Песчаник · Плечо 3",
+      "group": "mountains",
+      "file": "sand_shoulder_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "shoulder",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "sha256": "cb4efed240671f188840fe539928744385eb72d3478ddaab3837049e080a8b37",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_shoulder_4",
+      "key": "sand_shoulder_4",
+      "name": "Песчаник · Плечо 4",
+      "group": "mountains",
+      "file": "sand_shoulder_4.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "pivot": [
+        512,
+        683.52
+      ],
+      "composerHeight": 1600,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 16,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "shoulder",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.44
+      },
+      "propKind": "mountain",
+      "sha256": "dd998bcf9f46b85a1c286c9446cc867470e1e73bbb8b25a70ee0e5e860560871",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_spur_1",
+      "key": "sand_spur_1",
+      "name": "Песчаник · Отрог 1",
+      "group": "mountains",
+      "file": "sand_spur_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "spur",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "sha256": "1a238e0e5f2319d4a5a88c28d2f36957e06cb73844cdd0c61b5221288429a416",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_spur_2",
+      "key": "sand_spur_2",
+      "name": "Песчаник · Отрог 2",
+      "group": "mountains",
+      "file": "sand_spur_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "spur",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "sha256": "776a8a799b3a2359d856da5cdc734c79e44737f5aa1088c28e89493315d8dcce",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_spur_3",
+      "key": "sand_spur_3",
+      "name": "Песчаник · Отрог 3",
+      "group": "mountains",
+      "file": "sand_spur_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "spur",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "sha256": "a5d8c168b819785451c6ef9649fe447f4e8899d2286a3d51ce26c1ede4ae5353",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_spur_4",
+      "key": "sand_spur_4",
+      "name": "Песчаник · Отрог 4",
+      "group": "mountains",
+      "file": "sand_spur_4.png",
+      "imageWidth": 1024,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        512
+      ],
+      "pivot": [
+        512,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "spur",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.43,
+        "right": 0.43,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "sha256": "8358434f3700f489057a9d3e1a95b4c5efb416b18f7ad2b62e3a464e1c9a47d0",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_end_1",
+      "key": "sand_end_1",
+      "name": "Песчаник · Конец массива 1",
+      "group": "mountains",
+      "file": "sand_end_1.png",
+      "imageWidth": 768,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "pivot": [
+        384,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 16,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "end",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.4,
+        "right": 0.4,
+        "bottom": 0.4
+      },
+      "propKind": "mountain",
+      "sha256": "d1d794a79a6ca3b11ca8d85bb07dd1c6467902126c9d77e844174ca455ffa951",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_end_2",
+      "key": "sand_end_2",
+      "name": "Песчаник · Конец массива 2",
+      "group": "mountains",
+      "file": "sand_end_2.png",
+      "imageWidth": 768,
+      "imageHeight": 512,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "pivot": [
+        384,
+        455.68
+      ],
+      "composerHeight": 1066.6666666666665,
+      "worldWidth": 16,
+      "worldHeight": 10.666666666666666,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "end",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.4,
+        "right": 0.4,
+        "bottom": 0.4
+      },
+      "propKind": "mountain",
+      "sha256": "884ac27f1b77ac29da4f11b5114b7d1d857dec1073952b08d4d8b4249ff3f082",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_back_1",
+      "key": "sand_back_1",
+      "name": "Песчаник · Дальний край 1",
+      "group": "mountains",
+      "file": "sand_back_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        215.04
+      ],
+      "composerHeight": 533.3333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 5.333333333333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "back",
+      "foot": 0.84,
+      "overlap": {
+        "left": 0.45,
+        "right": 0.45,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "sha256": "79dd288b16e2af87493d9c69618942554ee4f6a6381fb68e4f9572ae9b21d24c",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_back_2",
+      "key": "sand_back_2",
+      "name": "Песчаник · Дальний край 2",
+      "group": "mountains",
+      "file": "sand_back_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        215.04
+      ],
+      "composerHeight": 533.3333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 5.333333333333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "back",
+      "foot": 0.84,
+      "overlap": {
+        "left": 0.45,
+        "right": 0.45,
+        "bottom": 0.45
+      },
+      "propKind": "mountain",
+      "sha256": "3f81677f614dd66ea752788efad2e63055bee33033a8a2d644d37fded94b611e",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_crag_1",
+      "key": "sand_crag_1",
+      "name": "Песчаник · Скалка 1",
+      "group": "mountains",
+      "file": "sand_crag_1.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "composerHeight": 800,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "crag",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "2e7ea76f25a22d78be05220a95b31c9eafcb5d13cbb8ad5f708733264166ff14",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_crag_2",
+      "key": "sand_crag_2",
+      "name": "Песчаник · Скалка 2",
+      "group": "mountains",
+      "file": "sand_crag_2.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "composerHeight": 800,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "crag",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "9168c6fffd0d6bc046fbf33bbd5ba395e2165cebc8ed9b32f8ec5514f6a13e9c",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_crag_3",
+      "key": "sand_crag_3",
+      "name": "Песчаник · Скалка 3",
+      "group": "mountains",
+      "file": "sand_crag_3.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "composerHeight": 800,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "crag",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "d573bfdd32e88e0c9c4a6de32cbb79f13ab549f69605b02816a39e10bec89dfe",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_crag_4",
+      "key": "sand_crag_4",
+      "name": "Песчаник · Скалка 4",
+      "group": "mountains",
+      "file": "sand_crag_4.png",
+      "imageWidth": 512,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        341.76
+      ],
+      "composerHeight": 800,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "crag",
+      "foot": 0.89,
+      "overlap": {
+        "left": 0.38,
+        "right": 0.38,
+        "bottom": 0.39
+      },
+      "propKind": "mountain",
+      "sha256": "83309839612ea2dd701dff5c5a671a1fb7f976fe7a6e5a09dd7727bde2484e08",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_1",
+      "key": "sand_scree_1",
+      "name": "Песчаник · Осыпь 1",
+      "group": "mountains",
+      "file": "sand_scree_1.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "4e14dae81e1206c5c77ac8e54583bb8019bd7cf35be7ae8e1d5fded819931262",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_2",
+      "key": "sand_scree_2",
+      "name": "Песчаник · Осыпь 2",
+      "group": "mountains",
+      "file": "sand_scree_2.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "9217531871971cda369048dab644f095c514fde3f47ee86758417a1182492fbd",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_3",
+      "key": "sand_scree_3",
+      "name": "Песчаник · Осыпь 3",
+      "group": "mountains",
+      "file": "sand_scree_3.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "e38d1187b44890759fd8ee90c231981d732d9e77089103fb98926aa166222681",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_4",
+      "key": "sand_scree_4",
+      "name": "Песчаник · Осыпь 4",
+      "group": "mountains",
+      "file": "sand_scree_4.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "86ceb9926442e414eb2b9c5aa831be0579554d6825673ac431991ce114b45860",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_5",
+      "key": "sand_scree_5",
+      "name": "Песчаник · Осыпь 5",
+      "group": "mountains",
+      "file": "sand_scree_5.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "24b1ce4ce5d751825cc58e9142b4b8ba767a7da8340723b756dc4f62b362f1ac",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_6",
+      "key": "sand_scree_6",
+      "name": "Песчаник · Осыпь 6",
+      "group": "mountains",
+      "file": "sand_scree_6.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "be135b3be5d4a03701bf1561f04a7758102f8675626135a1c9aabc9400d97518",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_7",
+      "key": "sand_scree_7",
+      "name": "Песчаник · Осыпь 7",
+      "group": "mountains",
+      "file": "sand_scree_7.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "23acae7994fe3ebdb9bee5dab03028db5e09da62942eaa4034ccc2d51225c7e4",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_scree_8",
+      "key": "sand_scree_8",
+      "name": "Песчаник · Осыпь 8",
+      "group": "mountains",
+      "file": "sand_scree_8.png",
+      "imageWidth": 512,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        512,
+        192
+      ],
+      "pivot": [
+        256,
+        149.76
+      ],
+      "composerHeight": 400,
+      "worldWidth": 10.666666666666666,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "sand",
+      "role": "scree",
+      "foot": 0.78,
+      "overlap": {
+        "left": 0.5,
+        "right": 0.5,
+        "bottom": 0.5
+      },
+      "propKind": "mountain",
+      "sha256": "109f3786adcff3fb3f8eaf0538150fc3d54e42108c3ccd30efaeabfb0fbb6ada",
+      "tile": false
+    },
+    {
+      "id": "mount_kit_v1_sand_ground_base",
+      "key": "sand_ground_base",
+      "name": "Песчаник · Каменная земля base",
+      "group": "mountains",
+      "file": "sand_ground_base.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        1024
+      ],
+      "composerHeight": 2133.333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 21.333333333333332,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "biome": "sand",
+      "role": "ground",
+      "foot": 1,
+      "overlap": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "propKind": "mountain",
+      "sha256": "bd595f5a4306ced3870053f14995a76504da29bd09fc2244fbe2dedb580c332f",
+      "tile": true
+    },
+    {
+      "id": "mount_kit_v1_sand_ground_high",
+      "key": "sand_ground_high",
+      "name": "Песчаник · Каменная земля high",
+      "group": "mountains",
+      "file": "sand_ground_high.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        1024
+      ],
+      "composerHeight": 2133.333333333333,
+      "worldWidth": 21.333333333333332,
+      "worldHeight": 21.333333333333332,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "biome": "sand",
+      "role": "ground",
+      "foot": 1,
+      "overlap": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "propKind": "mountain",
+      "sha256": "6c3a7aa4809f09ed3b488dafaa77b2bb2134a074ff3d36f81255d9f5123721e9",
+      "tile": true
     }
   ]
 }

@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": 1,
+  "id": "pass-kit-v1",
+  "name": "THE END · Тел’фарен · Проходы",
+  "pixelsPerMetre": 48,
+  "assets": [
+    {
+      "id": "pass_kit_v1_sand_ramp_mid_1",
+      "key": "sand_ramp_mid_1",
+      "name": "sand ramp mid 1",
+      "group": "passes",
+      "file": "sand_ramp_mid_1.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_mid",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "5e28d8c91e764743012b539f7e9b9f77a64669de6abde38f496bc939bd199d0e"
+    },
+    {
+      "id": "pass_kit_v1_sand_mouth_left_1",
+      "key": "sand_mouth_left_1",
+      "name": "sand mouth left 1",
+      "group": "passes",
+      "file": "sand_mouth_left_1.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_left",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "0d2ac4b15f5e740ab62c98705d18c3f2000480e3f903152a829c847287ed4f61"
+    },
+    {
+      "id": "pass_kit_v1_sand_tread_1",
+      "key": "sand_tread_1",
+      "name": "sand tread 1",
+      "group": "passes",
+      "file": "sand_tread_1.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "30384b8b70cb384a0a11ee3f2a5537d84b7763dc03887cbd84650e1f4c253e71"
+    },
+    {
+      "id": "pass_kit_v1_sand_ramp_mid_2",
+      "key": "sand_ramp_mid_2",
+      "name": "sand ramp mid 2",
+      "group": "passes",
+      "file": "sand_ramp_mid_2.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_mid",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "459f38f7afe160802a49180b363f2a08564b40d67a50639fac17d688441e7490"
+    },
+    {
+      "id": "pass_kit_v1_sand_mouth_right_1",
+      "key": "sand_mouth_right_1",
+      "name": "sand mouth right 1",
+      "group": "passes",
+      "file": "sand_mouth_right_1.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_right",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "b71eab3a583229c64722502c10bc7c32dbd28d0f82ce5d740b6893859601b30a"
+    },
+    {
+      "id": "pass_kit_v1_sand_tread_2",
+      "key": "sand_tread_2",
+      "name": "sand tread 2",
+      "group": "passes",
+      "file": "sand_tread_2.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "8e9b391562349cd2db74aa7131bf61b6728e8971b503196932f5550495cd7b52"
+    },
+    {
+      "id": "pass_kit_v1_sand_ramp_high_1",
+      "key": "sand_ramp_high_1",
+      "name": "sand ramp high 1",
+      "group": "passes",
+      "file": "sand_ramp_high_1.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_high",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "674fa1cb85b815d154a77e58a6e10286e1d2fbeb9da61f593ffc8e9aaa5323a7"
+    },
+    {
+      "id": "pass_kit_v1_sand_mouth_left_2",
+      "key": "sand_mouth_left_2",
+      "name": "sand mouth left 2",
+      "group": "passes",
+      "file": "sand_mouth_left_2.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_left",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "69493b4baf2fe507e16107a7e31ff545fea354fafa5f18b1eb7873173023c37f"
+    },
+    {
+      "id": "pass_kit_v1_sand_tread_3",
+      "key": "sand_tread_3",
+      "name": "sand tread 3",
+      "group": "passes",
+      "file": "sand_tread_3.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "50b8e9b186d53ddf8707b1ba91e71678a80b70112e7011f69aa79cecadaba44b"
+    },
+    {
+      "id": "pass_kit_v1_sand_ramp_high_2",
+      "key": "sand_ramp_high_2",
+      "name": "sand ramp high 2",
+      "group": "passes",
+      "file": "sand_ramp_high_2.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_high",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "0950cc05112d2f837459cd0a1e47cc0367cac7b20c0a655f553ea6f1896ad186"
+    },
+    {
+      "id": "pass_kit_v1_sand_mouth_right_2",
+      "key": "sand_mouth_right_2",
+      "name": "sand mouth right 2",
+      "group": "passes",
+      "file": "sand_mouth_right_2.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_right",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "e52aafc1d4c4224f23644ba9a27ac228c46d401d3f210eb82846de15ac5ff2ae"
+    },
+    {
+      "id": "pass_kit_v1_sand_tread_4",
+      "key": "sand_tread_4",
+      "name": "sand tread 4",
+      "group": "passes",
+      "file": "sand_tread_4.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "a13943e5b73b5353902302a2b58799424b623015250455f9a8fc7fc139389d17"
+    },
+    {
+      "id": "pass_kit_v1_sand_fallen_1",
+      "key": "sand_fallen_1",
+      "name": "sand fallen 1",
+      "group": "passes",
+      "file": "sand_fallen_1.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "7ff15b4b58e00b030f5a8d2cb8043117b2f20fb1858a91b003968573c9bb5d26"
+    },
+    {
+      "id": "pass_kit_v1_sand_fallen_2",
+      "key": "sand_fallen_2",
+      "name": "sand fallen 2",
+      "group": "passes",
+      "file": "sand_fallen_2.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "bcb81953b6af83635bf306c71d1e996b12ed33333eb6432045f3d93d63fff986"
+    },
+    {
+      "id": "pass_kit_v1_sand_fallen_3",
+      "key": "sand_fallen_3",
+      "name": "sand fallen 3",
+      "group": "passes",
+      "file": "sand_fallen_3.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "8ef19a7a469b8472dcb75aba6e426da96c954f761b308ac56c74b4e7fc9b28e3"
+    },
+    {
+      "id": "pass_kit_v1_sand_side_1",
+      "key": "sand_side_1",
+      "name": "sand side 1",
+      "group": "passes",
+      "file": "sand_side_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "sand",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "81bf160aa897d7a261cc90f4e2842b0731220061c6937f08d1a246de62246636"
+    },
+    {
+      "id": "pass_kit_v1_sand_side_2",
+      "key": "sand_side_2",
+      "name": "sand side 2",
+      "group": "passes",
+      "file": "sand_side_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "sand",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "40b0bb787aef4f4330088ef682c3c61a8a6b3e281c49899bfdeb0dc1adfea307"
+    },
+    {
+      "id": "pass_kit_v1_sand_side_3",
+      "key": "sand_side_3",
+      "name": "sand side 3",
+      "group": "passes",
+      "file": "sand_side_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "sand",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "ee23c24aacdfaf8f9f5cf44c348bc03b02c71f1faaac59cad66e3566ca58b1eb"
+    },
+    {
+      "id": "pass_kit_v1_sand_marker_1",
+      "key": "sand_marker_1",
+      "name": "sand marker 1",
+      "group": "passes",
+      "file": "sand_marker_1.png",
+      "imageWidth": 96,
+      "imageHeight": 144,
+      "sourceRect": [
+        0,
+        0,
+        96,
+        144
+      ],
+      "pivot": [
+        48,
+        132.48000000000002
+      ],
+      "composerHeight": 300,
+      "worldWidth": 2,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "marker",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "9308a429d719af91f5f14958ebafef40dacb5519247e33921b068c3b6aa4ba49"
+    },
+    {
+      "id": "pass_kit_v1_sand_marker_2",
+      "key": "sand_marker_2",
+      "name": "sand marker 2",
+      "group": "passes",
+      "file": "sand_marker_2.png",
+      "imageWidth": 96,
+      "imageHeight": 144,
+      "sourceRect": [
+        0,
+        0,
+        96,
+        144
+      ],
+      "pivot": [
+        48,
+        132.48000000000002
+      ],
+      "composerHeight": 300,
+      "worldWidth": 2,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "marker",
+      "biome": "sand",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "0d0d9e76b8ffe5e9eabca6ee6922f4aaa3a9f252b2fad09a32875b1f8fce6bdc"
+    },
+    {
+      "id": "pass_kit_v1_rock_ramp_mid_1",
+      "key": "rock_ramp_mid_1",
+      "name": "rock ramp mid 1",
+      "group": "passes",
+      "file": "rock_ramp_mid_1.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_mid",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "ed1e161ec1fa1fb76c684a368e5984836a4195978069bbaeedee27ef3df451d6"
+    },
+    {
+      "id": "pass_kit_v1_rock_mouth_left_1",
+      "key": "rock_mouth_left_1",
+      "name": "rock mouth left 1",
+      "group": "passes",
+      "file": "rock_mouth_left_1.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_left",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "c480a1cbe589a1949829beaed37bc37518f6989098a93ddbd520700c97c86aef"
+    },
+    {
+      "id": "pass_kit_v1_rock_tread_1",
+      "key": "rock_tread_1",
+      "name": "rock tread 1",
+      "group": "passes",
+      "file": "rock_tread_1.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "00bc1d9b99c00e9035730e0a976e13d7cdeafdd1bcd486aa4481278707e0d498"
+    },
+    {
+      "id": "pass_kit_v1_rock_ramp_mid_2",
+      "key": "rock_ramp_mid_2",
+      "name": "rock ramp mid 2",
+      "group": "passes",
+      "file": "rock_ramp_mid_2.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_mid",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "62800e9751625a11813117804184270e96e6621cd76fd6b714f12ce3ccb9b65e"
+    },
+    {
+      "id": "pass_kit_v1_rock_mouth_right_1",
+      "key": "rock_mouth_right_1",
+      "name": "rock mouth right 1",
+      "group": "passes",
+      "file": "rock_mouth_right_1.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_right",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "3285dee38fa1c33106eb05dcbc98273d691be0b704849408954a41a42ab016f9"
+    },
+    {
+      "id": "pass_kit_v1_rock_tread_2",
+      "key": "rock_tread_2",
+      "name": "rock tread 2",
+      "group": "passes",
+      "file": "rock_tread_2.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "f28ae11322da5e20b92aa649de5d059d2c1dde943c174ca23f3a1705009b411c"
+    },
+    {
+      "id": "pass_kit_v1_rock_ramp_high_1",
+      "key": "rock_ramp_high_1",
+      "name": "rock ramp high 1",
+      "group": "passes",
+      "file": "rock_ramp_high_1.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_high",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "f24e86994594dc09f51ffc44bbf5ec53faddf6e41b8075c7126fd5cfcf68c1d9"
+    },
+    {
+      "id": "pass_kit_v1_rock_mouth_left_2",
+      "key": "rock_mouth_left_2",
+      "name": "rock mouth left 2",
+      "group": "passes",
+      "file": "rock_mouth_left_2.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_left",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "c95b9278dfb2a81aa3c1402f9359788a199c29da34a821508021ddac695f8e94"
+    },
+    {
+      "id": "pass_kit_v1_rock_tread_3",
+      "key": "rock_tread_3",
+      "name": "rock tread 3",
+      "group": "passes",
+      "file": "rock_tread_3.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "95e552b28441feac7ba3be1b9ab063ccb19cdcb9d0d47c7660413ba17d23d363"
+    },
+    {
+      "id": "pass_kit_v1_rock_ramp_high_2",
+      "key": "rock_ramp_high_2",
+      "name": "rock ramp high 2",
+      "group": "passes",
+      "file": "rock_ramp_high_2.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_high",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "411d7582f2efd985110377ed986f3cceff1486caaec1156461b7b3f45e290321"
+    },
+    {
+      "id": "pass_kit_v1_rock_mouth_right_2",
+      "key": "rock_mouth_right_2",
+      "name": "rock mouth right 2",
+      "group": "passes",
+      "file": "rock_mouth_right_2.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_right",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "71af42dcf8f6ed9d472eef83aeb13deb062d71d751a2bc453c3193feed3e9e34"
+    },
+    {
+      "id": "pass_kit_v1_rock_tread_4",
+      "key": "rock_tread_4",
+      "name": "rock tread 4",
+      "group": "passes",
+      "file": "rock_tread_4.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "615341508f4b1eb5a650c7c2626a267ee14945cba7726f9a342d67957edfef9b"
+    },
+    {
+      "id": "pass_kit_v1_rock_fallen_1",
+      "key": "rock_fallen_1",
+      "name": "rock fallen 1",
+      "group": "passes",
+      "file": "rock_fallen_1.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "12dba2674487f2b3ab8dd365fcd5e4a083399a6e01a7ebe41dd9153feb25e882"
+    },
+    {
+      "id": "pass_kit_v1_rock_fallen_2",
+      "key": "rock_fallen_2",
+      "name": "rock fallen 2",
+      "group": "passes",
+      "file": "rock_fallen_2.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "fc3f8d25ba3e9ee932dd28d247965b1997912186172b94bb6bb0f5806b50f031"
+    },
+    {
+      "id": "pass_kit_v1_rock_fallen_3",
+      "key": "rock_fallen_3",
+      "name": "rock fallen 3",
+      "group": "passes",
+      "file": "rock_fallen_3.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "d176e63972e0b772bf591a1315c96cc157a0ac603d37f0e6211145224aa0ee31"
+    },
+    {
+      "id": "pass_kit_v1_rock_side_1",
+      "key": "rock_side_1",
+      "name": "rock side 1",
+      "group": "passes",
+      "file": "rock_side_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "rock",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "881183791cc21c96a2229e1d25168ec50d36d149964d1780d0dd90727fae0334"
+    },
+    {
+      "id": "pass_kit_v1_rock_side_2",
+      "key": "rock_side_2",
+      "name": "rock side 2",
+      "group": "passes",
+      "file": "rock_side_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "rock",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "eb3483a89cabc5cea4e4059ebe4852723a9268e6208b0a1aa3e8e748eb73166c"
+    },
+    {
+      "id": "pass_kit_v1_rock_side_3",
+      "key": "rock_side_3",
+      "name": "rock side 3",
+      "group": "passes",
+      "file": "rock_side_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "rock",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "f0420e879e86b829f103430c8fa844be587ab014f59add1170cc0106de03bdf0"
+    },
+    {
+      "id": "pass_kit_v1_rock_marker_1",
+      "key": "rock_marker_1",
+      "name": "rock marker 1",
+      "group": "passes",
+      "file": "rock_marker_1.png",
+      "imageWidth": 96,
+      "imageHeight": 144,
+      "sourceRect": [
+        0,
+        0,
+        96,
+        144
+      ],
+      "pivot": [
+        48,
+        132.48000000000002
+      ],
+      "composerHeight": 300,
+      "worldWidth": 2,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "marker",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "bfd4ac8fad7b2b7d44bcc4bb83c5f2a31e430ec9a1fe9edda997ad2c305e38d9"
+    },
+    {
+      "id": "pass_kit_v1_rock_marker_2",
+      "key": "rock_marker_2",
+      "name": "rock marker 2",
+      "group": "passes",
+      "file": "rock_marker_2.png",
+      "imageWidth": 96,
+      "imageHeight": 144,
+      "sourceRect": [
+        0,
+        0,
+        96,
+        144
+      ],
+      "pivot": [
+        48,
+        132.48000000000002
+      ],
+      "composerHeight": 300,
+      "worldWidth": 2,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "marker",
+      "biome": "rock",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "1233f82e67618f2c114b8c1d0d67439fe51485ece1a1c9baf5a3ffbea7a62f0d"
+    },
+    {
+      "id": "pass_kit_v1_grass_ramp_mid_1",
+      "key": "grass_ramp_mid_1",
+      "name": "grass ramp mid 1",
+      "group": "passes",
+      "file": "grass_ramp_mid_1.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_mid",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "9321f0da69032706f640e0ac4ae49a508e676c48773c9ab673434b105c0c8fa1"
+    },
+    {
+      "id": "pass_kit_v1_grass_mouth_left_1",
+      "key": "grass_mouth_left_1",
+      "name": "grass mouth left 1",
+      "group": "passes",
+      "file": "grass_mouth_left_1.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_left",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "c480a1cbe589a1949829beaed37bc37518f6989098a93ddbd520700c97c86aef"
+    },
+    {
+      "id": "pass_kit_v1_grass_tread_1",
+      "key": "grass_tread_1",
+      "name": "grass tread 1",
+      "group": "passes",
+      "file": "grass_tread_1.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "4b1d4be09c79490d01e87c6d077468ca519c662d7f8f976d792c017733498d89"
+    },
+    {
+      "id": "pass_kit_v1_grass_ramp_mid_2",
+      "key": "grass_ramp_mid_2",
+      "name": "grass ramp mid 2",
+      "group": "passes",
+      "file": "grass_ramp_mid_2.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_mid",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "b585cb9f83c40305234bb52ab680b6c3b4344b332c717eabdd9ece43ecbe7e57"
+    },
+    {
+      "id": "pass_kit_v1_grass_mouth_right_1",
+      "key": "grass_mouth_right_1",
+      "name": "grass mouth right 1",
+      "group": "passes",
+      "file": "grass_mouth_right_1.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_right",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "3285dee38fa1c33106eb05dcbc98273d691be0b704849408954a41a42ab016f9"
+    },
+    {
+      "id": "pass_kit_v1_grass_tread_2",
+      "key": "grass_tread_2",
+      "name": "grass tread 2",
+      "group": "passes",
+      "file": "grass_tread_2.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "c23acfe1106a51b70cb2ae1eb819da01b4505b174ee8292f6ac016f4b50575ce"
+    },
+    {
+      "id": "pass_kit_v1_grass_ramp_high_1",
+      "key": "grass_ramp_high_1",
+      "name": "grass ramp high 1",
+      "group": "passes",
+      "file": "grass_ramp_high_1.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_high",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "f13f6a1bb5c4634426ea2f651be8b63305d3f672699c8b4cb56cc00983164edb"
+    },
+    {
+      "id": "pass_kit_v1_grass_mouth_left_2",
+      "key": "grass_mouth_left_2",
+      "name": "grass mouth left 2",
+      "group": "passes",
+      "file": "grass_mouth_left_2.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_left",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "c95b9278dfb2a81aa3c1402f9359788a199c29da34a821508021ddac695f8e94"
+    },
+    {
+      "id": "pass_kit_v1_grass_tread_3",
+      "key": "grass_tread_3",
+      "name": "grass tread 3",
+      "group": "passes",
+      "file": "grass_tread_3.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "bfb1720bede554f4e2ea59c4908907c68725a215df9f08b43d15886f62054cf9"
+    },
+    {
+      "id": "pass_kit_v1_grass_ramp_high_2",
+      "key": "grass_ramp_high_2",
+      "name": "grass ramp high 2",
+      "group": "passes",
+      "file": "grass_ramp_high_2.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_high",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "5338cff2f0897cac581851524dd020f6f7441917198cce246db3bee88bbe469b"
+    },
+    {
+      "id": "pass_kit_v1_grass_mouth_right_2",
+      "key": "grass_mouth_right_2",
+      "name": "grass mouth right 2",
+      "group": "passes",
+      "file": "grass_mouth_right_2.png",
+      "imageWidth": 288,
+      "imageHeight": 336,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        336
+      ],
+      "pivot": [
+        144,
+        309.12
+      ],
+      "composerHeight": 700,
+      "worldWidth": 6,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "mouth_right",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "71af42dcf8f6ed9d472eef83aeb13deb062d71d751a2bc453c3193feed3e9e34"
+    },
+    {
+      "id": "pass_kit_v1_grass_tread_4",
+      "key": "grass_tread_4",
+      "name": "grass tread 4",
+      "group": "passes",
+      "file": "grass_tread_4.png",
+      "imageWidth": 384,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        192
+      ],
+      "pivot": [
+        192,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 8,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "tread",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "e6e0fe971ad2af65dabe7bf86dba339a3c9ef7b60ebdbc2aba3ee96adc0f84ee"
+    },
+    {
+      "id": "pass_kit_v1_grass_fallen_1",
+      "key": "grass_fallen_1",
+      "name": "grass fallen 1",
+      "group": "passes",
+      "file": "grass_fallen_1.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "12dba2674487f2b3ab8dd365fcd5e4a083399a6e01a7ebe41dd9153feb25e882"
+    },
+    {
+      "id": "pass_kit_v1_grass_fallen_2",
+      "key": "grass_fallen_2",
+      "name": "grass fallen 2",
+      "group": "passes",
+      "file": "grass_fallen_2.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "fc3f8d25ba3e9ee932dd28d247965b1997912186172b94bb6bb0f5806b50f031"
+    },
+    {
+      "id": "pass_kit_v1_grass_fallen_3",
+      "key": "grass_fallen_3",
+      "name": "grass fallen 3",
+      "group": "passes",
+      "file": "grass_fallen_3.png",
+      "imageWidth": 192,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        192,
+        128
+      ],
+      "pivot": [
+        96,
+        117.76
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "fallen",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "d176e63972e0b772bf591a1315c96cc157a0ac603d37f0e6211145224aa0ee31"
+    },
+    {
+      "id": "pass_kit_v1_grass_side_1",
+      "key": "grass_side_1",
+      "name": "grass side 1",
+      "group": "passes",
+      "file": "grass_side_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "grass",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "45e64be63e29cf4f5aa102af7b68724d4ee25f04f26f530f59e7e9279e07fb8a"
+    },
+    {
+      "id": "pass_kit_v1_grass_side_2",
+      "key": "grass_side_2",
+      "name": "grass side 2",
+      "group": "passes",
+      "file": "grass_side_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "grass",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "d12cc80c6ce3a79c9d95960fdf1cde69f982685db2d1bd5b851480bfcb38410c"
+    },
+    {
+      "id": "pass_kit_v1_grass_side_3",
+      "key": "grass_side_3",
+      "name": "grass side 3",
+      "group": "passes",
+      "file": "grass_side_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        48
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "side",
+      "biome": "grass",
+      "tile": true,
+      "propKind": "rock",
+      "edge": 0.5,
+      "sha256": "eae5c3f01f4bd567c597a62e2f2b496c8ea8cdfa259e7db7921ae3185c36ecb5"
+    },
+    {
+      "id": "pass_kit_v1_grass_marker_1",
+      "key": "grass_marker_1",
+      "name": "grass marker 1",
+      "group": "passes",
+      "file": "grass_marker_1.png",
+      "imageWidth": 96,
+      "imageHeight": 144,
+      "sourceRect": [
+        0,
+        0,
+        96,
+        144
+      ],
+      "pivot": [
+        48,
+        132.48000000000002
+      ],
+      "composerHeight": 300,
+      "worldWidth": 2,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "marker",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "bfd4ac8fad7b2b7d44bcc4bb83c5f2a31e430ec9a1fe9edda997ad2c305e38d9"
+    },
+    {
+      "id": "pass_kit_v1_grass_marker_2",
+      "key": "grass_marker_2",
+      "name": "grass marker 2",
+      "group": "passes",
+      "file": "grass_marker_2.png",
+      "imageWidth": 96,
+      "imageHeight": 144,
+      "sourceRect": [
+        0,
+        0,
+        96,
+        144
+      ],
+      "pivot": [
+        48,
+        132.48000000000002
+      ],
+      "composerHeight": 300,
+      "worldWidth": 2,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "marker",
+      "biome": "grass",
+      "tile": false,
+      "propKind": "rock",
+      "sha256": "1233f82e67618f2c114b8c1d0d67439fe51485ece1a1c9baf5a3ffbea7a62f0d"
+    }
+  ],
+  "palettes": {
+    "sand": [
+      "#d08a5a",
+      "#a85a3a",
+      "#6e3127",
+      "#4b2325",
+      "#27151e"
+    ],
+    "rock": [
+      "#b3a08a",
+      "#877868",
+      "#5f554e",
+      "#433c3c",
+      "#1f1a20"
+    ],
+    "grass": [
+      "#b6a36f",
+      "#797356",
+      "#54544a",
+      "#393632",
+      "#18191b"
+    ]
+  }
+}

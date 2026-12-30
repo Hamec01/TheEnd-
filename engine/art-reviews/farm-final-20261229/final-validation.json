@@ -12,7 +12,7 @@
   "catalogSyncCheck": "pass",
   "typecheck": "pass",
   "theEndGameTests": 3,
-  "build": "pending",
+  "build": "pass",
   "uiReview": {
     "mug": "adult right with existing grip palm",
     "cow": "run",
@@ -20,5 +20,9 @@
     "bull": "attack",
     "ram": "attack and run"
   },
-  "allMotionSheetsReviewed": 76
+  "allMotionSheetsReviewed": 76,
+  "buildWarnings": [
+    "existing sourcemap notices in ui label/select/tooltip",
+    "existing static/dynamic skinning import and chunk-size notices"
+  ]
 }

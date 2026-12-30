@@ -15,9 +15,9 @@ public static class GroundLook
         null => Grass,
         { Water: true } => Water,
         { Id: "snow" or "forest_snow" or "mount_snow" } => Snow,
-        { Id: "sand" or "desert" or "forest_oasis" or "mount_sand" } => Sand,
-        { Id: "rock" or "gravel" or "mount_rock" or "mount_mesa" or "mount_volcano" } => Stone,
-        { Id: "dirt" or "field" or "road" or "mud" or "swamp" or "forest_swamp" or "walkable" } => Soil,
+        { Id: "sand" or "desert" or "bonesand" or "duskdesert" or "rocksand" or "forest_oasis" or "mount_sand" } => Sand,
+        { Id: "rock" or "gravel" or "redstone" or "ashstone" or "saltflat" or "basalt" or "mount_rock" or "mount_mesa" or "mount_volcano" } => Stone,
+        { Id: "dirt" or "redclay" or "field" or "road" or "mud" or "swamp" or "forest_swamp" or "walkable" } => Soil,
         _ => Grass
     };
     /// <summary>A cave and a forge are of stone; the floor of a house is taken for bare soil until it has a picture of its own.</summary>

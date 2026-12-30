@@ -54,10 +54,10 @@ public static class TerrainRaster
     {
         if (material.Kind != "paint") return null;
         var source = material.Tile is { } id ? packTile(id) : null;
-        var tile = source is null ? Painted(material) : Seamless(source);
+        var tile = source is null ? Painted(material) : material.Tile!.Contains('/') ? source : Seamless(source); // the grounds of a pack of their own are drawn without a seam
         return material.Recipe switch
         {
-            "snow" => Snow(tile),
+            "snow" => Snow(tile), "even" => Even(tile),
             "mud" => Tone(tile, .55, .5, .45, 1.25),
             "field" => Tone(tile, .86, .8, .74, 1.1),
             "road" => Road(tile, packTile("terrain_v1_gravel") is { } gravel ? Resample(Seamless(gravel), tile.Size) : null),
@@ -418,13 +418,9 @@ public static class TerrainRaster
         }
     }
 
-    /// <summary>A key that changes when anything drawn in the chunk changes: the strokes reaching it and the look version.</summary>
-    public static string Key(IReadOnlyList<TerrainStroke> touching, int lookVersion, string? ground = null)
-    {
-        var hash = new HashCode(); hash.Add(lookVersion); hash.Add(ground, StringComparer.Ordinal);
-        foreach (var stroke in touching) { hash.Add(stroke.Id, StringComparer.Ordinal); hash.Add(stroke.Material, StringComparer.Ordinal); hash.Add(stroke.Radius); hash.Add(stroke.Points.Count); }
-        return $"{touching.Count}:{hash.ToHashCode():x8}";
-    }
+    /// <summary>A key that changes when anything drawn in the chunk changes: the strokes reaching it and the look of the materials. The same in every run of the program.</summary>
+    public static string Key(IReadOnlyList<TerrainStroke> touching, string? look, string? ground = null) =>
+        $"{touching.Count}:{MapSquareStore.NameOf(string.Join('|', touching.Select(MapSquareStore.NameOf).Prepend(ground).Prepend(look)))}";
 
     // ---------- Helpers ----------
 

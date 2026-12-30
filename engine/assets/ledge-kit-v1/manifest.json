@@ -143,6 +143,26 @@
         "#0b546b",
         "#083e52"
       ]
+    },
+    "redrock": {
+      "light": [
+        "#d08a5a",
+        "#bd6f45",
+        "#a85a3a",
+        "#964a32"
+      ],
+      "middle": [
+        "#823c2b",
+        "#6e3127",
+        "#5c2925",
+        "#4b2325"
+      ],
+      "shadow": [
+        "#3d1f29",
+        "#321a24",
+        "#27151e",
+        "#1c1017"
+      ]
     }
   },
   "assets": [
@@ -161,10 +181,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -191,10 +211,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -221,10 +241,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -251,8 +271,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -281,8 +301,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -311,8 +331,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -341,8 +361,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -371,8 +391,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -401,8 +421,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -431,12 +451,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "4ff0c5b8a9815426e60376c37d732bd5a4e33e22e11722e0d14887978f99beb0",
       "propKind": "rock",
@@ -460,12 +480,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "cfe68e2cddc9954bb065c3d625221b4c318f401872c471c9ca15efd873d24766",
       "propKind": "rock",
@@ -489,12 +509,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "d6b65b92cb3c596bc5509d07ffaada7d14279b7bc81eadcb9129ce4745bef4bc",
       "propKind": "rock",
@@ -518,8 +538,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -547,8 +567,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -576,8 +596,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -989,8 +1009,8 @@
         53
       ],
       "pivot": [
-        76.0,
-        51.0
+        76,
+        51
       ],
       "composerHeight": 127.083,
       "worldWidth": 3.333333,
@@ -1017,8 +1037,8 @@
         69
       ],
       "pivot": [
-        76.0,
-        67.0
+        76,
+        67
       ],
       "composerHeight": 160.417,
       "worldWidth": 3.333333,
@@ -1045,8 +1065,8 @@
         69
       ],
       "pivot": [
-        76.0,
-        67.0
+        76,
+        67
       ],
       "composerHeight": 160.417,
       "worldWidth": 3.333333,
@@ -1073,8 +1093,8 @@
         69
       ],
       "pivot": [
-        76.0,
-        67.0
+        76,
+        67
       ],
       "composerHeight": 160.417,
       "worldWidth": 3.333333,
@@ -1101,8 +1121,8 @@
         67
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 156.25,
       "worldWidth": 2.75,
@@ -1129,8 +1149,8 @@
         56
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 133.333,
       "worldWidth": 2.75,
@@ -1157,8 +1177,8 @@
         104
       ],
       "pivot": [
-        61.0,
-        0.0
+        61,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.708333,
@@ -1185,8 +1205,8 @@
         81
       ],
       "pivot": [
-        52.0,
-        79.0
+        52,
+        79
       ],
       "composerHeight": 185.417,
       "worldWidth": 2.333333,
@@ -1214,9 +1234,9 @@
       ],
       "pivot": [
         55.5,
-        62.0
+        62
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 2.479167,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -1242,7 +1262,7 @@
       ],
       "pivot": [
         55.5,
-        63.0
+        63
       ],
       "composerHeight": 152.083,
       "worldWidth": 2.479167,
@@ -1269,10 +1289,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -1299,10 +1319,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -1329,10 +1349,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -1359,8 +1379,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -1389,8 +1409,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -1419,8 +1439,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -1449,8 +1469,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -1479,8 +1499,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -1509,8 +1529,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -1539,12 +1559,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "992080d274007475a5ae718e22681bdcaa56fb69de09d4db6e50bdea73f2011f",
       "propKind": "rock",
@@ -1568,12 +1588,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "068e4ebbc53e1dd17210b4222c914b3cfb58a2e0ca437e2961db713c8fcca3d5",
       "propKind": "rock",
@@ -1597,12 +1617,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "f524ee16a9bedfbf4641e4cb8926e29cb9c7a8f810d6114c06e7fdfbe2fdda8d",
       "propKind": "rock",
@@ -1626,8 +1646,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -1655,8 +1675,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -1684,8 +1704,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -1716,7 +1736,7 @@
         203,
         12
       ],
-      "composerHeight": 175.0,
+      "composerHeight": 175,
       "worldWidth": 4.416667,
       "worldHeight": 1.75,
       "pixelsPerMetre": 48,
@@ -1780,7 +1800,7 @@
         0,
         12
       ],
-      "composerHeight": 175.0,
+      "composerHeight": 175,
       "worldWidth": 4.145833,
       "worldHeight": 1.75,
       "pixelsPerMetre": 48,
@@ -1973,7 +1993,7 @@
         12
       ],
       "composerHeight": 552.083,
-      "worldWidth": 8.0,
+      "worldWidth": 8,
       "worldHeight": 5.520833,
       "pixelsPerMetre": 48,
       "sha256": "be17f69ca1adc7dab6b5a8a27e3aafcc72fd62e1767c3482669555a34329b38e",
@@ -2005,7 +2025,7 @@
         12
       ],
       "composerHeight": 554.167,
-      "worldWidth": 8.0,
+      "worldWidth": 8,
       "worldHeight": 5.541667,
       "pixelsPerMetre": 48,
       "sha256": "8a7504cab01e607440db98a4678f8e8fe57602e856d39f5b11079ddb4f404f36",
@@ -2069,7 +2089,7 @@
         12
       ],
       "composerHeight": 552.083,
-      "worldWidth": 8.0,
+      "worldWidth": 8,
       "worldHeight": 5.520833,
       "pixelsPerMetre": 48,
       "sha256": "43fc0c4ddf9c4c0b8d5f077bf60a8e23ed10c50ee1dc7e7bc9a28216c9da4a6a",
@@ -2097,8 +2117,8 @@
         49
       ],
       "pivot": [
-        76.0,
-        47.0
+        76,
+        47
       ],
       "composerHeight": 118.75,
       "worldWidth": 3.333333,
@@ -2125,8 +2145,8 @@
         60
       ],
       "pivot": [
-        76.0,
-        58.0
+        76,
+        58
       ],
       "composerHeight": 141.667,
       "worldWidth": 3.333333,
@@ -2153,7 +2173,7 @@
         61
       ],
       "pivot": [
-        76.0,
+        76,
         58.99999999999999
       ],
       "composerHeight": 143.75,
@@ -2181,7 +2201,7 @@
         61
       ],
       "pivot": [
-        76.0,
+        76,
         58.99999999999999
       ],
       "composerHeight": 143.75,
@@ -2209,8 +2229,8 @@
         50
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 120.833,
       "worldWidth": 2.75,
@@ -2237,8 +2257,8 @@
         26
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 70.833,
       "worldWidth": 2.75,
@@ -2265,8 +2285,8 @@
         79
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 181.25,
       "worldWidth": 2.75,
@@ -2294,7 +2314,7 @@
       ],
       "pivot": [
         55.5,
-        53.0
+        53
       ],
       "composerHeight": 131.25,
       "worldWidth": 2.479167,
@@ -2322,7 +2342,7 @@
       ],
       "pivot": [
         55.5,
-        51.0
+        51
       ],
       "composerHeight": 127.083,
       "worldWidth": 2.479167,
@@ -2350,7 +2370,7 @@
       ],
       "pivot": [
         55.5,
-        39.0
+        39
       ],
       "composerHeight": 102.083,
       "worldWidth": 2.479167,
@@ -2377,10 +2397,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -2407,10 +2427,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -2437,10 +2457,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -2467,8 +2487,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -2497,8 +2517,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -2527,8 +2547,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -2557,8 +2577,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -2587,8 +2607,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -2617,8 +2637,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -2647,12 +2667,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "2173b0f7cf0c41cc17e7664a3086de10c9f863c775eb51c6ab4d9db206cb0315",
       "propKind": "rock",
@@ -2676,12 +2696,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "876e83edb2f0ea963af295a9c9a24457921f10d6616bc3fb85e998458373f4ea",
       "propKind": "rock",
@@ -2705,12 +2725,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "e2b301bd9d249cd267fd4625f7c7e447d5426d80e1a83f02888c2b60e308ff7a",
       "propKind": "rock",
@@ -2734,8 +2754,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -2763,8 +2783,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -2792,8 +2812,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -2921,7 +2941,7 @@
         43
       ],
       "composerHeight": 266.667,
-      "worldWidth": 4.0,
+      "worldWidth": 4,
       "worldHeight": 2.666667,
       "pixelsPerMetre": 48,
       "sha256": "6c1f0923755196bcbc15fa0baf06519c9bca24a31fd9a46337d60e8a2d0c60bd",
@@ -3080,9 +3100,9 @@
         375,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "727f151db1368b5b064f244870022fe501a18321a41a9fb496edc71038f393e7",
       "propKind": "rock",
@@ -3112,9 +3132,9 @@
         375,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "c7ca0fe972844c3f621e1df696a1b381bc575f37408d2c4646bbdbdfbf0668f1",
       "propKind": "rock",
@@ -3144,9 +3164,9 @@
         0,
         29
       ],
-      "composerHeight": 600.0,
+      "composerHeight": 600,
       "worldWidth": 7.916667,
-      "worldHeight": 6.0,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "676b58b73975facc0812ded64992c21b2eac7fbdf73a0c08c1a70d65fad11c1d",
       "propKind": "rock",
@@ -3176,9 +3196,9 @@
         0,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "44834dc28fa61cde055b0a6c989c0781e41ed2b46fadc748f105ab0545696eed",
       "propKind": "rock",
@@ -3205,8 +3225,8 @@
         54
       ],
       "pivot": [
-        76.0,
-        52.0
+        76,
+        52
       ],
       "composerHeight": 129.167,
       "worldWidth": 3.333333,
@@ -3233,8 +3253,8 @@
         54
       ],
       "pivot": [
-        76.0,
-        52.0
+        76,
+        52
       ],
       "composerHeight": 129.167,
       "worldWidth": 3.333333,
@@ -3261,8 +3281,8 @@
         39
       ],
       "pivot": [
-        76.0,
-        37.0
+        76,
+        37
       ],
       "composerHeight": 97.917,
       "worldWidth": 3.333333,
@@ -3289,8 +3309,8 @@
         71
       ],
       "pivot": [
-        76.0,
-        69.0
+        76,
+        69
       ],
       "composerHeight": 164.583,
       "worldWidth": 3.333333,
@@ -3317,8 +3337,8 @@
         56
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 133.333,
       "worldWidth": 2.75,
@@ -3345,8 +3365,8 @@
         104
       ],
       "pivot": [
-        59.0,
-        0.0
+        59,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.625,
@@ -3373,8 +3393,8 @@
         104
       ],
       "pivot": [
-        58.0,
-        0.0
+        58,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.583333,
@@ -3402,7 +3422,7 @@
       ],
       "pivot": [
         55.5,
-        69.0
+        69
       ],
       "composerHeight": 164.583,
       "worldWidth": 2.479167,
@@ -3430,7 +3450,7 @@
       ],
       "pivot": [
         55.5,
-        69.0
+        69
       ],
       "composerHeight": 164.583,
       "worldWidth": 2.479167,
@@ -3458,7 +3478,7 @@
       ],
       "pivot": [
         55.5,
-        48.0
+        48
       ],
       "composerHeight": 120.833,
       "worldWidth": 2.479167,
@@ -3485,10 +3505,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -3515,10 +3535,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -3545,10 +3565,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -3575,8 +3595,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -3605,8 +3625,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -3635,8 +3655,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -3665,8 +3685,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -3695,8 +3715,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -3725,8 +3745,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -3755,12 +3775,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "c5ec08846dfe1bb6190f5eb90f33f0f8cc045b787be0c52cdbe1b78decd9b22d",
       "propKind": "rock",
@@ -3784,12 +3804,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "e12e6d69cd500a58b185473c4147d279f9d4f89f3858f1eaea8caab589ebadd4",
       "propKind": "rock",
@@ -3813,12 +3833,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "29a9bc4da78749ff5bc855cf9417c61e3517c2bb064de8d615b076afb70d41b8",
       "propKind": "rock",
@@ -3842,8 +3862,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -3871,8 +3891,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -3900,8 +3920,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -4188,9 +4208,9 @@
         375,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "abcee56d98e2ed2ffe074b5e08ed056bd02d9c7a894fb01c4589bb6d138a8058",
       "propKind": "rock",
@@ -4220,9 +4240,9 @@
         374,
         29
       ],
-      "composerHeight": 600.0,
+      "composerHeight": 600,
       "worldWidth": 7.979167,
-      "worldHeight": 6.0,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "fc6c7d9532da8dfdab80401365191c7e702a6a7d95c4341fe51f5e77fcb50e87",
       "propKind": "rock",
@@ -4252,9 +4272,9 @@
         0,
         29
       ],
-      "composerHeight": 600.0,
+      "composerHeight": 600,
       "worldWidth": 7.958333,
-      "worldHeight": 6.0,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "a60dc1d26ca0200c9b9c0636ad9048dfa38e26e66893fe1192ce41a3df71c3ea",
       "propKind": "rock",
@@ -4284,9 +4304,9 @@
         0,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "7f4a9888b700521cda247932071503406e2fc370b5308137801bb68701183c3c",
       "propKind": "rock",
@@ -4313,8 +4333,8 @@
         55
       ],
       "pivot": [
-        76.0,
-        53.0
+        76,
+        53
       ],
       "composerHeight": 131.25,
       "worldWidth": 3.333333,
@@ -4341,8 +4361,8 @@
         57
       ],
       "pivot": [
-        76.0,
-        55.0
+        76,
+        55
       ],
       "composerHeight": 135.417,
       "worldWidth": 3.333333,
@@ -4369,8 +4389,8 @@
         35
       ],
       "pivot": [
-        76.0,
-        33.0
+        76,
+        33
       ],
       "composerHeight": 89.583,
       "worldWidth": 3.333333,
@@ -4397,8 +4417,8 @@
         57
       ],
       "pivot": [
-        76.0,
-        55.0
+        76,
+        55
       ],
       "composerHeight": 135.417,
       "worldWidth": 3.333333,
@@ -4425,8 +4445,8 @@
         86
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 195.833,
       "worldWidth": 2.75,
@@ -4453,8 +4473,8 @@
         104
       ],
       "pivot": [
-        56.0,
-        0.0
+        56,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.5,
@@ -4481,8 +4501,8 @@
         104
       ],
       "pivot": [
-        54.0,
-        0.0
+        54,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.416667,
@@ -4509,8 +4529,8 @@
         81
       ],
       "pivot": [
-        55.0,
-        79.0
+        55,
+        79
       ],
       "composerHeight": 185.417,
       "worldWidth": 2.458333,
@@ -4538,7 +4558,7 @@
       ],
       "pivot": [
         55.5,
-        66.0
+        66
       ],
       "composerHeight": 158.333,
       "worldWidth": 2.479167,
@@ -4566,7 +4586,7 @@
       ],
       "pivot": [
         55.5,
-        37.0
+        37
       ],
       "composerHeight": 97.917,
       "worldWidth": 2.479167,
@@ -4593,10 +4613,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -4623,10 +4643,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -4653,10 +4673,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -4683,8 +4703,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -4713,8 +4733,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -4743,8 +4763,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -4773,12 +4793,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "9e40e7ce83695139535bd2d5e8039763988b95984e1945a7b38470d3076de225",
       "propKind": "rock",
@@ -4802,12 +4822,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "b125700225243db0912e05d8f18c96d2bc8a84b8b94bacc2c78c793a26cea9dd",
       "propKind": "rock",
@@ -4831,12 +4851,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "e8638d861c2bc53a7282802e5b7e12e53c7b67189958db8c0c8fbbee7102006c",
       "propKind": "rock",
@@ -4860,8 +4880,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -4889,8 +4909,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -4918,8 +4938,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -5203,8 +5223,8 @@
         51
       ],
       "pivot": [
-        76.0,
-        49.0
+        76,
+        49
       ],
       "composerHeight": 122.917,
       "worldWidth": 3.333333,
@@ -5231,8 +5251,8 @@
         60
       ],
       "pivot": [
-        76.0,
-        58.0
+        76,
+        58
       ],
       "composerHeight": 141.667,
       "worldWidth": 3.333333,
@@ -5259,10 +5279,10 @@
         52
       ],
       "pivot": [
-        76.0,
-        50.0
+        76,
+        50
       ],
-      "composerHeight": 125.0,
+      "composerHeight": 125,
       "worldWidth": 3.333333,
       "worldHeight": 1.25,
       "pixelsPerMetre": 48,
@@ -5287,8 +5307,8 @@
         47
       ],
       "pivot": [
-        76.0,
-        45.0
+        76,
+        45
       ],
       "composerHeight": 114.583,
       "worldWidth": 3.333333,
@@ -5315,8 +5335,8 @@
         81
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 185.417,
       "worldWidth": 2.75,
@@ -5343,8 +5363,8 @@
         71
       ],
       "pivot": [
-        62.0,
-        0.0
+        62,
+        0
       ],
       "composerHeight": 164.583,
       "worldWidth": 2.75,
@@ -5371,8 +5391,8 @@
         104
       ],
       "pivot": [
-        59.0,
-        0.0
+        59,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.625,
@@ -5400,9 +5420,9 @@
       ],
       "pivot": [
         55.5,
-        62.0
+        62
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 2.479167,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -5428,7 +5448,7 @@
       ],
       "pivot": [
         55.5,
-        60.0
+        60
       ],
       "composerHeight": 145.833,
       "worldWidth": 2.479167,
@@ -5456,7 +5476,7 @@
       ],
       "pivot": [
         55.5,
-        46.0
+        46
       ],
       "composerHeight": 116.667,
       "worldWidth": 2.479167,
@@ -5483,10 +5503,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -5513,10 +5533,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -5543,10 +5563,10 @@
         72
       ],
       "pivot": [
-        512.0,
-        7.0
+        512,
+        7
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 21.333333,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -5573,8 +5593,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -5603,8 +5623,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -5633,8 +5653,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -5663,8 +5683,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -5693,8 +5713,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -5723,8 +5743,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -5753,12 +5773,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "1753c0b5c3d328dcbf1589d4a387dbe1a5721cdf588ca882d40c286db2e0bfb8",
       "propKind": "rock",
@@ -5782,12 +5802,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "696f10509f1be7b7d8423af3783656b84b36e7b12214f8f94459e118011e77b2",
       "propKind": "rock",
@@ -5811,12 +5831,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "82137b64f8f5bb0737aa72fffeaf0a20903765e5f7783eaf12dbdc0e38cac6cc",
       "propKind": "rock",
@@ -5840,8 +5860,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -5869,8 +5889,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -5898,8 +5918,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -6186,9 +6206,9 @@
         375,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "f33a65fdaf8817fe40e81e374c0a3737175aca641902c5a4711809d615b5ce42",
       "propKind": "rock",
@@ -6218,9 +6238,9 @@
         375,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "2eba2de3b4e690177f0843ef178403780675da79e6c0b332ef43114cebe3df78",
       "propKind": "rock",
@@ -6250,9 +6270,9 @@
         0,
         29
       ],
-      "composerHeight": 600.0,
-      "worldWidth": 8.0,
-      "worldHeight": 6.0,
+      "composerHeight": 600,
+      "worldWidth": 8,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "6940cbdf904cc86a188aaeb8e33a18a70f2d90884088554a1e48ebed4079a448",
       "propKind": "rock",
@@ -6282,9 +6302,9 @@
         0,
         29
       ],
-      "composerHeight": 600.0,
+      "composerHeight": 600,
       "worldWidth": 7.958333,
-      "worldHeight": 6.0,
+      "worldHeight": 6,
       "pixelsPerMetre": 48,
       "sha256": "183de93486d42b2e4cb81d0b3cc8d5b6355d2548f2523bad3f081f0a03b9ce50",
       "propKind": "rock",
@@ -6311,8 +6331,8 @@
         37
       ],
       "pivot": [
-        76.0,
-        35.0
+        76,
+        35
       ],
       "composerHeight": 93.75,
       "worldWidth": 3.333333,
@@ -6339,8 +6359,8 @@
         41
       ],
       "pivot": [
-        76.0,
-        39.0
+        76,
+        39
       ],
       "composerHeight": 102.083,
       "worldWidth": 3.333333,
@@ -6367,8 +6387,8 @@
         36
       ],
       "pivot": [
-        76.0,
-        34.0
+        76,
+        34
       ],
       "composerHeight": 91.667,
       "worldWidth": 3.333333,
@@ -6395,8 +6415,8 @@
         43
       ],
       "pivot": [
-        76.0,
-        41.0
+        76,
+        41
       ],
       "composerHeight": 106.25,
       "worldWidth": 3.333333,
@@ -6423,8 +6443,8 @@
         104
       ],
       "pivot": [
-        57.0,
-        0.0
+        57,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.541667,
@@ -6451,8 +6471,8 @@
         104
       ],
       "pivot": [
-        51.0,
-        0.0
+        51,
+        0
       ],
       "composerHeight": 233.333,
       "worldWidth": 2.291667,
@@ -6479,11 +6499,11 @@
         104
       ],
       "pivot": [
-        44.0,
-        0.0
+        44,
+        0
       ],
       "composerHeight": 233.333,
-      "worldWidth": 2.0,
+      "worldWidth": 2,
       "worldHeight": 2.333333,
       "pixelsPerMetre": 48,
       "sha256": "d0624b44aa8e15dc0084101bb8e299db3caf515e7c2a1f3dcccaf7bce246a1d2",
@@ -6508,7 +6528,7 @@
       ],
       "pivot": [
         55.5,
-        73.0
+        73
       ],
       "composerHeight": 172.917,
       "worldWidth": 2.479167,
@@ -6536,9 +6556,9 @@
       ],
       "pivot": [
         55.5,
-        62.0
+        62
       ],
-      "composerHeight": 150.0,
+      "composerHeight": 150,
       "worldWidth": 2.479167,
       "worldHeight": 1.5,
       "pixelsPerMetre": 48,
@@ -6564,7 +6584,7 @@
       ],
       "pivot": [
         55.5,
-        40.0
+        40
       ],
       "composerHeight": 104.167,
       "worldWidth": 2.479167,
@@ -6591,8 +6611,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -6621,8 +6641,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -6651,8 +6671,8 @@
         136
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 283.333,
       "worldWidth": 21.333333,
@@ -6681,8 +6701,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -6711,8 +6731,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -6741,8 +6761,8 @@
         256
       ],
       "pivot": [
-        512.0,
-        8.0
+        512,
+        8
       ],
       "composerHeight": 533.333,
       "worldWidth": 21.333333,
@@ -6771,12 +6791,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "8a597b5bcbaa2481857bfbe68048950ff0c489db2fc849bdf339cef03274d2a5",
       "propKind": "rock",
@@ -6800,12 +6820,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "843d48018acd9c4322ddd8b756a1761bf5484a62cc6444f4e8029829052a4b72",
       "propKind": "rock",
@@ -6829,12 +6849,12 @@
         96
       ],
       "pivot": [
-        512.0,
-        51.0
+        512,
+        51
       ],
-      "composerHeight": 200.0,
+      "composerHeight": 200,
       "worldWidth": 21.333333,
-      "worldHeight": 2.0,
+      "worldHeight": 2,
       "pixelsPerMetre": 48,
       "sha256": "a88492cac5dfc90dd2c31dd9fed0c8fcf5bf148acb47d968123aaafed5ed8468",
       "propKind": "rock",
@@ -6858,8 +6878,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -6887,8 +6907,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -6916,8 +6936,8 @@
         128
       ],
       "pivot": [
-        512.0,
-        28.0
+        512,
+        28
       ],
       "composerHeight": 266.667,
       "worldWidth": 21.333333,
@@ -6929,6 +6949,2245 @@
       "part": "foot",
       "tile": true,
       "edge": 0.21875
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_low_1",
+      "key": "redrock_face_low_1",
+      "name": "redrock face low 1",
+      "group": "ledges",
+      "file": "redrock_face_low_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512,
+        7
+      ],
+      "composerHeight": 150,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222,
+      "sha256": "da6abe57281ab324f702d0ac6fc4494fc7dfd805a8d3119ea3fe87b6c7cff585"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_low_2",
+      "key": "redrock_face_low_2",
+      "name": "redrock face low 2",
+      "group": "ledges",
+      "file": "redrock_face_low_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512,
+        7
+      ],
+      "composerHeight": 150,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222,
+      "sha256": "6c96d1cd6be0ed15a8d409a8474bdd60ed958cad629277ced7a0353147ff93ed"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_low_3",
+      "key": "redrock_face_low_3",
+      "name": "redrock face low 3",
+      "group": "ledges",
+      "file": "redrock_face_low_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 72,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        72
+      ],
+      "pivot": [
+        512,
+        7
+      ],
+      "composerHeight": 150,
+      "worldWidth": 21.333333,
+      "worldHeight": 1.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "low",
+      "tile": true,
+      "edge": 0.09722222222222222,
+      "sha256": "2ca4d76fcd3ee7f517ac3bb6d7794fb2834e909154cca3745978f250be996947"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_low_1",
+      "key": "redrock_end_left_low_1",
+      "name": "redrock end left low 1",
+      "group": "ledges",
+      "file": "redrock_end_left_low_1.png",
+      "imageWidth": 192,
+      "imageHeight": 80,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        72
+      ],
+      "pivot": [
+        183,
+        7
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 4,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.8625,
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 11,
+      "sha256": "ccf9cfca3f1e47fb2cf889909a56605cd7b5500b6efe3dcbafb3603376f01350"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_low_1",
+      "key": "redrock_end_right_low_1",
+      "name": "redrock end right low 1",
+      "group": "ledges",
+      "file": "redrock_end_right_low_1.png",
+      "imageWidth": 192,
+      "imageHeight": 80,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        72
+      ],
+      "pivot": [
+        1,
+        7
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 4,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.8625,
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 11,
+      "sha256": "8c076d6a942ba3e7d9233e0b784a22d3b27bd41871a65799166706cd65fb64de"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_low_2",
+      "key": "redrock_end_left_low_2",
+      "name": "redrock end left low 2",
+      "group": "ledges",
+      "file": "redrock_end_left_low_2.png",
+      "imageWidth": 180,
+      "imageHeight": 80,
+      "sourceRect": [
+        4,
+        4,
+        172,
+        72
+      ],
+      "pivot": [
+        171,
+        7
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 3.75,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.8625,
+      "height": "low",
+      "side": "left",
+      "joint": 58,
+      "jointTop": 11,
+      "sha256": "9966fbf1f5732d4336f83167ff346bb3918eb530c70eca0ed4e8fdabc9b76b29"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_low_2",
+      "key": "redrock_end_right_low_2",
+      "name": "redrock end right low 2",
+      "group": "ledges",
+      "file": "redrock_end_right_low_2.png",
+      "imageWidth": 180,
+      "imageHeight": 80,
+      "sourceRect": [
+        4,
+        4,
+        172,
+        72
+      ],
+      "pivot": [
+        1,
+        7
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 3.75,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.8625,
+      "height": "low",
+      "side": "right",
+      "joint": 58,
+      "jointTop": 11,
+      "sha256": "ab2cd51f955221f06d7a7f78b0d2f912305e48db83183e3a5ed1831ffe32407c"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_mid_1",
+      "key": "redrock_face_mid_1",
+      "name": "redrock face mid 1",
+      "group": "ledges",
+      "file": "redrock_face_mid_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512,
+        8
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705,
+      "sha256": "1ee562dc616a79b3033c652b4e0f702b1fed7554a7309ab9dc3ce1825955e25a"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_mid_2",
+      "key": "redrock_face_mid_2",
+      "name": "redrock face mid 2",
+      "group": "ledges",
+      "file": "redrock_face_mid_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512,
+        8
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705,
+      "sha256": "2fe9182fac3bcf02d937e28c7bdb29ef1ea4ee2cbad592f30e0db1bdaf9176b9"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_mid_3",
+      "key": "redrock_face_mid_3",
+      "name": "redrock face mid 3",
+      "group": "ledges",
+      "file": "redrock_face_mid_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 136,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        136
+      ],
+      "pivot": [
+        512,
+        8
+      ],
+      "composerHeight": 283.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "mid",
+      "tile": true,
+      "edge": 0.058823529411764705,
+      "sha256": "4e056f1ff7a45b41bb83fa31a78d8686d3bf417227b172b7f6b31a0d7d76b7b4"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_mid_1",
+      "key": "redrock_end_left_mid_1",
+      "name": "redrock end left mid 1",
+      "group": "ledges",
+      "file": "redrock_end_left_mid_1.png",
+      "imageWidth": 252,
+      "imageHeight": 144,
+      "sourceRect": [
+        4,
+        4,
+        244,
+        136
+      ],
+      "pivot": [
+        243,
+        8
+      ],
+      "composerHeight": 300,
+      "worldWidth": 5.25,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9166666666666666,
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 12,
+      "sha256": "f1cfd4bb4080937531930506e0ec5fe45f8aa63c6716f600d8050e0ef92075cf"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_mid_1",
+      "key": "redrock_end_right_mid_1",
+      "name": "redrock end right mid 1",
+      "group": "ledges",
+      "file": "redrock_end_right_mid_1.png",
+      "imageWidth": 252,
+      "imageHeight": 144,
+      "sourceRect": [
+        4,
+        4,
+        244,
+        136
+      ],
+      "pivot": [
+        1,
+        8
+      ],
+      "composerHeight": 300,
+      "worldWidth": 5.25,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9166666666666666,
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 12,
+      "sha256": "4e3c0b3878015f1235de7e0e40fc0848665e29beadfd30313441ba47bef509e5"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_mid_2",
+      "key": "redrock_end_left_mid_2",
+      "name": "redrock end left mid 2",
+      "group": "ledges",
+      "file": "redrock_end_left_mid_2.png",
+      "imageWidth": 240,
+      "imageHeight": 144,
+      "sourceRect": [
+        4,
+        4,
+        232,
+        136
+      ],
+      "pivot": [
+        231,
+        8
+      ],
+      "composerHeight": 300,
+      "worldWidth": 5,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9166666666666666,
+      "height": "mid",
+      "side": "left",
+      "joint": 120,
+      "jointTop": 12,
+      "sha256": "efd3dd8b41b74f8309e5ce2fe8e70711b43591c0eddd2cba7172874330dc8f69"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_mid_2",
+      "key": "redrock_end_right_mid_2",
+      "name": "redrock end right mid 2",
+      "group": "ledges",
+      "file": "redrock_end_right_mid_2.png",
+      "imageWidth": 240,
+      "imageHeight": 144,
+      "sourceRect": [
+        4,
+        4,
+        232,
+        136
+      ],
+      "pivot": [
+        1,
+        8
+      ],
+      "composerHeight": 300,
+      "worldWidth": 5,
+      "worldHeight": 3,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9166666666666666,
+      "height": "mid",
+      "side": "right",
+      "joint": 120,
+      "jointTop": 12,
+      "sha256": "49cddb36897478b9449fce9af3ce47deb190b9bc6b6ae7cb3e1e03bc8e8c8212"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_high_1",
+      "key": "redrock_face_high_1",
+      "name": "redrock face high 1",
+      "group": "ledges",
+      "file": "redrock_face_high_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        8
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125,
+      "sha256": "cba93978af116f8fbccd2113cdd6e232d2c9e05d5a3ab9c7938b4aef9adaeded"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_high_2",
+      "key": "redrock_face_high_2",
+      "name": "redrock face high 2",
+      "group": "ledges",
+      "file": "redrock_face_high_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        8
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125,
+      "sha256": "f0169155b4381b2c10c2fd80781a0f4943538fd07c4d3ea4956848090d49f2d0"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_high_3",
+      "key": "redrock_face_high_3",
+      "name": "redrock face high 3",
+      "group": "ledges",
+      "file": "redrock_face_high_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        256
+      ],
+      "pivot": [
+        512,
+        8
+      ],
+      "composerHeight": 533.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 5.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "high",
+      "tile": true,
+      "edge": 0.03125,
+      "sha256": "65a0e35fa6c24d369c674dae4468fd71aae982acb7743bebbdca7a65bc4121ff"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_high_1",
+      "key": "redrock_end_left_high_1",
+      "name": "redrock end left high 1",
+      "group": "ledges",
+      "file": "redrock_end_left_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 264,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        256
+      ],
+      "pivot": [
+        375,
+        8
+      ],
+      "composerHeight": 550,
+      "worldWidth": 8,
+      "worldHeight": 5.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 12,
+      "sha256": "ef6a30fecab12585f9376f03f87d25177d9b6e18d1054675db7ec2cb4cc709f2"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_high_1",
+      "key": "redrock_end_right_high_1",
+      "name": "redrock end right high 1",
+      "group": "ledges",
+      "file": "redrock_end_right_high_1.png",
+      "imageWidth": 384,
+      "imageHeight": 264,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        256
+      ],
+      "pivot": [
+        1,
+        8
+      ],
+      "composerHeight": 550,
+      "worldWidth": 8,
+      "worldHeight": 5.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 12,
+      "sha256": "3b67c1f16de0899b175d6ad6d10ce8bb689e795b1c02c6b8cb1dd2afc407ddbb"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_high_2",
+      "key": "redrock_end_left_high_2",
+      "name": "redrock end left high 2",
+      "group": "ledges",
+      "file": "redrock_end_left_high_2.png",
+      "imageWidth": 372,
+      "imageHeight": 264,
+      "sourceRect": [
+        4,
+        4,
+        364,
+        256
+      ],
+      "pivot": [
+        363,
+        8
+      ],
+      "composerHeight": 550,
+      "worldWidth": 7.75,
+      "worldHeight": 5.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "high",
+      "side": "left",
+      "joint": 240,
+      "jointTop": 12,
+      "sha256": "656c2ade709ad6c2683a8ec0115c01e620f9a491da2927fad336d2bd8a9e5427"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_high_2",
+      "key": "redrock_end_right_high_2",
+      "name": "redrock end right high 2",
+      "group": "ledges",
+      "file": "redrock_end_right_high_2.png",
+      "imageWidth": 372,
+      "imageHeight": 264,
+      "sourceRect": [
+        4,
+        4,
+        364,
+        256
+      ],
+      "pivot": [
+        1,
+        8
+      ],
+      "composerHeight": 550,
+      "worldWidth": 7.75,
+      "worldHeight": 5.5,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "high",
+      "side": "right",
+      "joint": 240,
+      "jointTop": 12,
+      "sha256": "d4b2c04a676a57d92ca11c02d344e760fc073a7e295643ba55f903ad2f4069dd"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_tall_1",
+      "key": "redrock_face_tall_1",
+      "name": "redrock face tall 1",
+      "group": "ledges",
+      "file": "redrock_face_tall_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 520,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        520
+      ],
+      "pivot": [
+        512,
+        20
+      ],
+      "composerHeight": 1083.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 10.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "tall",
+      "tile": true,
+      "edge": 0.038461538461538464,
+      "sha256": "994e6b5dafb615a2fdaab6e58c7077315f257bdd2d4688225f121fb15770b5e6"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_tall_2",
+      "key": "redrock_face_tall_2",
+      "name": "redrock face tall 2",
+      "group": "ledges",
+      "file": "redrock_face_tall_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 520,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        520
+      ],
+      "pivot": [
+        512,
+        20
+      ],
+      "composerHeight": 1083.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 10.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "tall",
+      "tile": true,
+      "edge": 0.038461538461538464,
+      "sha256": "473fd3c6f8d03936343667b89af3f938254839ccb775b0672c3380f54d395e99"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_face_tall_3",
+      "key": "redrock_face_tall_3",
+      "name": "redrock face tall 3",
+      "group": "ledges",
+      "file": "redrock_face_tall_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 520,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        520
+      ],
+      "pivot": [
+        512,
+        20
+      ],
+      "composerHeight": 1083.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 10.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "face",
+      "biome": "redrock",
+      "propKind": "rock",
+      "height": "tall",
+      "tile": true,
+      "edge": 0.038461538461538464,
+      "sha256": "e714dfbe4577bc48a1fd08c5e44b3b003a20f9a26a679c5a5d4249856b1c455e"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_tall_1",
+      "key": "redrock_end_left_tall_1",
+      "name": "redrock end left tall 1",
+      "group": "ledges",
+      "file": "redrock_end_left_tall_1.png",
+      "imageWidth": 732,
+      "imageHeight": 528,
+      "sourceRect": [
+        4,
+        4,
+        724,
+        520
+      ],
+      "pivot": [
+        723,
+        20
+      ],
+      "composerHeight": 1100,
+      "worldWidth": 15.25,
+      "worldHeight": 11,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "tall",
+      "side": "left",
+      "joint": 480,
+      "jointTop": 24,
+      "sha256": "10d7647de888a781870dc376f9e8e289ba63c9d3105269d6f177755eb663e99f"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_tall_1",
+      "key": "redrock_end_right_tall_1",
+      "name": "redrock end right tall 1",
+      "group": "ledges",
+      "file": "redrock_end_right_tall_1.png",
+      "imageWidth": 732,
+      "imageHeight": 528,
+      "sourceRect": [
+        4,
+        4,
+        724,
+        520
+      ],
+      "pivot": [
+        1,
+        20
+      ],
+      "composerHeight": 1100,
+      "worldWidth": 15.25,
+      "worldHeight": 11,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "tall",
+      "side": "right",
+      "joint": 480,
+      "jointTop": 24,
+      "sha256": "b494be598d43d384fda52ccbcaaf6168ff8478b20724135d541c0dae57a79604"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_left_tall_2",
+      "key": "redrock_end_left_tall_2",
+      "name": "redrock end left tall 2",
+      "group": "ledges",
+      "file": "redrock_end_left_tall_2.png",
+      "imageWidth": 720,
+      "imageHeight": 528,
+      "sourceRect": [
+        4,
+        4,
+        712,
+        520
+      ],
+      "pivot": [
+        711,
+        20
+      ],
+      "composerHeight": 1100,
+      "worldWidth": 15,
+      "worldHeight": 11,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "tall",
+      "side": "left",
+      "joint": 480,
+      "jointTop": 24,
+      "sha256": "df09310d886185f79de93b6ac6c70cbba9aa541bbb75ec33e75f944890ff27be"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_end_right_tall_2",
+      "key": "redrock_end_right_tall_2",
+      "name": "redrock end right tall 2",
+      "group": "ledges",
+      "file": "redrock_end_right_tall_2.png",
+      "imageWidth": 720,
+      "imageHeight": 528,
+      "sourceRect": [
+        4,
+        4,
+        712,
+        520
+      ],
+      "pivot": [
+        1,
+        20
+      ],
+      "composerHeight": 1100,
+      "worldWidth": 15,
+      "worldHeight": 11,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "end",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.9545454545454546,
+      "height": "tall",
+      "side": "right",
+      "joint": 480,
+      "jointTop": 24,
+      "sha256": "63ee62692fa83cfdb66db7988bb0cfff2919ff38c1719e8c32c5251bfc01a1b9"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_lip_1",
+      "key": "redrock_lip_1",
+      "name": "redrock lip 1",
+      "group": "ledges",
+      "file": "redrock_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        51
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "lip",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.53125,
+      "sha256": "0aa99929f80afba196bab0fb50bfb8c987806d281a8c4932cdf733ff7644e407"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_lip_2",
+      "key": "redrock_lip_2",
+      "name": "redrock lip 2",
+      "group": "ledges",
+      "file": "redrock_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        51
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "lip",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.53125,
+      "sha256": "f5f156b1463397b73e418d6f938aaee4f1b09e994edb42b07a54d5fa8dca73d1"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_lip_3",
+      "key": "redrock_lip_3",
+      "name": "redrock lip 3",
+      "group": "ledges",
+      "file": "redrock_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 96,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        96
+      ],
+      "pivot": [
+        512,
+        51
+      ],
+      "composerHeight": 200,
+      "worldWidth": 21.333333,
+      "worldHeight": 2,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "lip",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.53125,
+      "sha256": "a936f4ad9343afb762b86636580b38f15e4b3eb328f6709ef23aed0f51a0e549"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_back_lip_1",
+      "key": "redrock_back_lip_1",
+      "name": "redrock back lip 1",
+      "group": "ledges",
+      "file": "redrock_back_lip_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 48,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        48
+      ],
+      "pivot": [
+        512,
+        23
+      ],
+      "composerHeight": 100,
+      "worldWidth": 21.333333,
+      "worldHeight": 1,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "back_lip",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.4791666666666667,
+      "sha256": "fa4335a5861380cab30f5018cf05a6d1dcc465a46692bc6685fad4cecec968e3"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_back_lip_2",
+      "key": "redrock_back_lip_2",
+      "name": "redrock back lip 2",
+      "group": "ledges",
+      "file": "redrock_back_lip_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 48,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        48
+      ],
+      "pivot": [
+        512,
+        23
+      ],
+      "composerHeight": 100,
+      "worldWidth": 21.333333,
+      "worldHeight": 1,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "back_lip",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.4791666666666667,
+      "sha256": "080b5c4ba2cd8559d4525d69e2617e0db5818b1193ffa47852ff617b1590539d"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_back_lip_3",
+      "key": "redrock_back_lip_3",
+      "name": "redrock back lip 3",
+      "group": "ledges",
+      "file": "redrock_back_lip_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 48,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        48
+      ],
+      "pivot": [
+        512,
+        23
+      ],
+      "composerHeight": 100,
+      "worldWidth": 21.333333,
+      "worldHeight": 1,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "back_lip",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.4791666666666667,
+      "sha256": "9dc3a68dc11a8334de960e8299b72c3a6bf6cdea61a24c3843b54c1e1d2e12a7"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_foot_1",
+      "key": "redrock_foot_1",
+      "name": "redrock foot 1",
+      "group": "ledges",
+      "file": "redrock_foot_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512,
+        28
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "foot",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.21875,
+      "sha256": "b0006777dc65680181283e7dc9ff547c97998742ecec04ab78cc4c03d68aa1aa"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_foot_2",
+      "key": "redrock_foot_2",
+      "name": "redrock foot 2",
+      "group": "ledges",
+      "file": "redrock_foot_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512,
+        28
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "foot",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.21875,
+      "sha256": "0aa8c34475b5ce116b417132d6dc7e66d42a75328393ce9f5d07aa4475670173"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_foot_3",
+      "key": "redrock_foot_3",
+      "name": "redrock foot 3",
+      "group": "ledges",
+      "file": "redrock_foot_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        128
+      ],
+      "pivot": [
+        512,
+        28
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 21.333333,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "foot",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.21875,
+      "sha256": "050e27dd71e9366316bc760659066ccfac4e9d4c18cd837463329358d0e7c97b"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_skirt_1",
+      "key": "redrock_skirt_1",
+      "name": "redrock skirt 1",
+      "group": "ledges",
+      "file": "redrock_skirt_1.png",
+      "imageWidth": 1024,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        384
+      ],
+      "pivot": [
+        512,
+        36
+      ],
+      "composerHeight": 800,
+      "worldWidth": 21.333333,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "skirt",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.09375,
+      "sha256": "2352402887cdf9ba461b195e793c448a866a9a68c1d86420ca9f05222a389f23"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_skirt_2",
+      "key": "redrock_skirt_2",
+      "name": "redrock skirt 2",
+      "group": "ledges",
+      "file": "redrock_skirt_2.png",
+      "imageWidth": 1024,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        384
+      ],
+      "pivot": [
+        512,
+        36
+      ],
+      "composerHeight": 800,
+      "worldWidth": 21.333333,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "skirt",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.09375,
+      "sha256": "21a55d62156df832693fc62ab6cbea7bfaca7c2307b69685896dbc83c30b8ea9"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_skirt_3",
+      "key": "redrock_skirt_3",
+      "name": "redrock skirt 3",
+      "group": "ledges",
+      "file": "redrock_skirt_3.png",
+      "imageWidth": 1024,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        384
+      ],
+      "pivot": [
+        512,
+        36
+      ],
+      "composerHeight": 800,
+      "worldWidth": 21.333333,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "skirt",
+      "biome": "redrock",
+      "propKind": "rock",
+      "tile": true,
+      "edge": 0.09375,
+      "sha256": "c0065ba4b74401ada55f860017a546802e8947b1e733bb828de8d9a4140166be"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_outcrop_1",
+      "key": "redrock_outcrop_1",
+      "name": "redrock outcrop 1",
+      "group": "ledges",
+      "file": "redrock_outcrop_1.png",
+      "imageWidth": 252,
+      "imageHeight": 79,
+      "sourceRect": [
+        0,
+        0,
+        252,
+        79
+      ],
+      "pivot": [
+        126,
+        72.68
+      ],
+      "composerHeight": 164.583,
+      "worldWidth": 5.25,
+      "worldHeight": 1.645833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "outcrop",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "8abbe46f7f4c7d00ea526f5eec5c5078ee4ad79d823e2859e21bf2d3ccc613bd"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_outcrop_2",
+      "key": "redrock_outcrop_2",
+      "name": "redrock outcrop 2",
+      "group": "ledges",
+      "file": "redrock_outcrop_2.png",
+      "imageWidth": 252,
+      "imageHeight": 205,
+      "sourceRect": [
+        0,
+        0,
+        252,
+        205
+      ],
+      "pivot": [
+        126,
+        188.6
+      ],
+      "composerHeight": 427.083,
+      "worldWidth": 5.25,
+      "worldHeight": 4.270833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "outcrop",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "b3f71391a00d3f99982012eb22dd1c09544da6b23720f0c7073986f29d82a9b3"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_outcrop_3",
+      "key": "redrock_outcrop_3",
+      "name": "redrock outcrop 3",
+      "group": "ledges",
+      "file": "redrock_outcrop_3.png",
+      "imageWidth": 252,
+      "imageHeight": 163,
+      "sourceRect": [
+        0,
+        0,
+        252,
+        163
+      ],
+      "pivot": [
+        126,
+        149.96
+      ],
+      "composerHeight": 339.583,
+      "worldWidth": 5.25,
+      "worldHeight": 3.395833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "outcrop",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "57a3b66c0aabe9e14179067bd0130f32cff13febe27aae030a0891ba7c57cb45"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_outcrop_4",
+      "key": "redrock_outcrop_4",
+      "name": "redrock outcrop 4",
+      "group": "ledges",
+      "file": "redrock_outcrop_4.png",
+      "imageWidth": 252,
+      "imageHeight": 164,
+      "sourceRect": [
+        0,
+        0,
+        252,
+        164
+      ],
+      "pivot": [
+        126,
+        150.88
+      ],
+      "composerHeight": 341.667,
+      "worldWidth": 5.25,
+      "worldHeight": 3.416667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "outcrop",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "59e4b270ea13eb3bf8438aef315bc1bdc7cba9e7a6c1d2b8ac0558c897d5ab12"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_hang_1",
+      "key": "redrock_hang_1",
+      "name": "redrock hang 1",
+      "group": "ledges",
+      "file": "redrock_hang_1.png",
+      "imageWidth": 111,
+      "imageHeight": 124,
+      "sourceRect": [
+        0,
+        0,
+        111,
+        124
+      ],
+      "pivot": [
+        55.5,
+        4.96
+      ],
+      "composerHeight": 258.333,
+      "worldWidth": 2.3125,
+      "worldHeight": 2.583333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "hang",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.04,
+      "sha256": "3e01326f592750103f33a0ec69e83ff53f81530dfb18930064646a93c92103fc"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_boulder_1",
+      "key": "redrock_boulder_1",
+      "name": "redrock boulder 1",
+      "group": "ledges",
+      "file": "redrock_boulder_1.png",
+      "imageWidth": 160,
+      "imageHeight": 103,
+      "sourceRect": [
+        0,
+        0,
+        160,
+        103
+      ],
+      "pivot": [
+        80,
+        94.76
+      ],
+      "composerHeight": 214.583,
+      "worldWidth": 3.333333,
+      "worldHeight": 2.145833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "boulder",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "69a4d5ead9692e33b72604d656a7913b8f7d59af0c3073095cb54dd91d72578b"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_hang_2",
+      "key": "redrock_hang_2",
+      "name": "redrock hang 2",
+      "group": "ledges",
+      "file": "redrock_hang_2.png",
+      "imageWidth": 113,
+      "imageHeight": 124,
+      "sourceRect": [
+        0,
+        0,
+        113,
+        124
+      ],
+      "pivot": [
+        56.5,
+        4.96
+      ],
+      "composerHeight": 258.333,
+      "worldWidth": 2.354167,
+      "worldHeight": 2.583333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "hang",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.04,
+      "sha256": "b3154fb45eedb78422889dc1429f027e3e2bf7510bc88987071e6f469b13817d"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_boulder_2",
+      "key": "redrock_boulder_2",
+      "name": "redrock boulder 2",
+      "group": "ledges",
+      "file": "redrock_boulder_2.png",
+      "imageWidth": 160,
+      "imageHeight": 92,
+      "sourceRect": [
+        0,
+        0,
+        160,
+        92
+      ],
+      "pivot": [
+        80,
+        84.64
+      ],
+      "composerHeight": 191.667,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.916667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "boulder",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "a297de40c7b7ee7ae7ff5664997896a46d53a78e3e99f46600c47c9403d80e43"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_hang_3",
+      "key": "redrock_hang_3",
+      "name": "redrock hang 3",
+      "group": "ledges",
+      "file": "redrock_hang_3.png",
+      "imageWidth": 109,
+      "imageHeight": 124,
+      "sourceRect": [
+        0,
+        0,
+        109,
+        124
+      ],
+      "pivot": [
+        54.5,
+        4.96
+      ],
+      "composerHeight": 258.333,
+      "worldWidth": 2.270833,
+      "worldHeight": 2.583333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "hang",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.04,
+      "sha256": "7613805d6b31c9dea95dfeed45165e21a4ed7cd3f0f23d4cca5b9c812d14751c"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_boulder_3",
+      "key": "redrock_boulder_3",
+      "name": "redrock boulder 3",
+      "group": "ledges",
+      "file": "redrock_boulder_3.png",
+      "imageWidth": 160,
+      "imageHeight": 101,
+      "sourceRect": [
+        0,
+        0,
+        160,
+        101
+      ],
+      "pivot": [
+        80,
+        92.92
+      ],
+      "composerHeight": 210.417,
+      "worldWidth": 3.333333,
+      "worldHeight": 2.104167,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "boulder",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "0ce0a47283f9dd6cd3f8039a7be0c1e99a9549b03e74ca6af330606e7f875cab"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_ramp_mid_1",
+      "key": "redrock_ramp_mid_1",
+      "name": "redrock ramp mid 1",
+      "group": "ledges",
+      "file": "redrock_ramp_mid_1.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "mid",
+      "sha256": "0ea94e5bc4488d3c3f138b7e423203117365c15b9e82bf85cda49da131f66f0e"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_pillar_1",
+      "key": "redrock_pillar_1",
+      "name": "redrock pillar 1",
+      "group": "ledges",
+      "file": "redrock_pillar_1.png",
+      "imageWidth": 282,
+      "imageHeight": 672,
+      "sourceRect": [
+        0,
+        0,
+        282,
+        672
+      ],
+      "pivot": [
+        141,
+        618.24
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 5.875,
+      "worldHeight": 14,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "4eadc6cdcc6a25d1ed366b10fed93746dd0764bb4c0b605f30107f4739a82035"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_ramp_side_mid_1",
+      "key": "redrock_ramp_side_mid_1",
+      "name": "redrock ramp side mid 1",
+      "group": "ledges",
+      "file": "redrock_ramp_side_mid_1.png",
+      "imageWidth": 576,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        224
+      ],
+      "pivot": [
+        288,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 12,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_side",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "mid",
+      "sha256": "98a0ddf64af8202ac1c1166a1588a09dd398f1df3a790ef2defc808b4081d75d"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_stairs_mid_1",
+      "key": "redrock_stairs_mid_1",
+      "name": "redrock stairs mid 1",
+      "group": "ledges",
+      "file": "redrock_stairs_mid_1.png",
+      "imageWidth": 224,
+      "imageHeight": 160,
+      "sourceRect": [
+        0,
+        0,
+        224,
+        160
+      ],
+      "pivot": [
+        112,
+        147.20000000000002
+      ],
+      "composerHeight": 333.333,
+      "worldWidth": 4.666667,
+      "worldHeight": 3.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "stairs",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "mid",
+      "sha256": "0b9a89b14e0a23474081f028671d5fc5bdcc7002e86646d3b64440f3d33cd393"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_ramp_mid_2",
+      "key": "redrock_ramp_mid_2",
+      "name": "redrock ramp mid 2",
+      "group": "ledges",
+      "file": "redrock_ramp_mid_2.png",
+      "imageWidth": 384,
+      "imageHeight": 224,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        224
+      ],
+      "pivot": [
+        192,
+        206.08
+      ],
+      "composerHeight": 466.667,
+      "worldWidth": 8,
+      "worldHeight": 4.666667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "mid",
+      "sha256": "7d6f58f6d77d343272e10155daec19394919d9044e9f850b40c445ce913167bb"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_pillar_2",
+      "key": "redrock_pillar_2",
+      "name": "redrock pillar 2",
+      "group": "ledges",
+      "file": "redrock_pillar_2.png",
+      "imageWidth": 280,
+      "imageHeight": 672,
+      "sourceRect": [
+        0,
+        0,
+        280,
+        672
+      ],
+      "pivot": [
+        140,
+        618.24
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 5.833333,
+      "worldHeight": 14,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "3c9b6f9659e9f39d053da4f4ff2cca55d8ef96517b3526698180d6d364d3e2f4"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_ramp_side_high_1",
+      "key": "redrock_ramp_side_high_1",
+      "name": "redrock ramp side high 1",
+      "group": "ledges",
+      "file": "redrock_ramp_side_high_1.png",
+      "imageWidth": 960,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        960,
+        384
+      ],
+      "pivot": [
+        480,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 20,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp_side",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "high",
+      "sha256": "2ea2ca0427a461f612515c6852323c75a69af177cdf25988f732db73278548bc"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_stairs_high_1",
+      "key": "redrock_stairs_high_1",
+      "name": "redrock stairs high 1",
+      "group": "ledges",
+      "file": "redrock_stairs_high_1.png",
+      "imageWidth": 224,
+      "imageHeight": 280,
+      "sourceRect": [
+        0,
+        0,
+        224,
+        280
+      ],
+      "pivot": [
+        112,
+        257.6
+      ],
+      "composerHeight": 583.333,
+      "worldWidth": 4.666667,
+      "worldHeight": 5.833333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "stairs",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "high",
+      "sha256": "1deea52a74a2b4a048d22e3378a7838b74f1c806ae1c2a43646548d0b056f85e"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_ramp_high_1",
+      "key": "redrock_ramp_high_1",
+      "name": "redrock ramp high 1",
+      "group": "ledges",
+      "file": "redrock_ramp_high_1.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "high",
+      "sha256": "83bbbc220afef25028851eb0ac360895ec2a3625ae66bc4d630a2d15b1f56522"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_pillar_3",
+      "key": "redrock_pillar_3",
+      "name": "redrock pillar 3",
+      "group": "ledges",
+      "file": "redrock_pillar_3.png",
+      "imageWidth": 288,
+      "imageHeight": 629,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        629
+      ],
+      "pivot": [
+        144,
+        578.6800000000001
+      ],
+      "composerHeight": 1310.417,
+      "worldWidth": 6,
+      "worldHeight": 13.104167,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "ef14681fc53c1147566eafc42a9ce7f796dc41c7b7a1b6a79f6fd73154aad2a9"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_stairs_tall_1",
+      "key": "redrock_stairs_tall_1",
+      "name": "redrock stairs tall 1",
+      "group": "ledges",
+      "file": "redrock_stairs_tall_1.png",
+      "imageWidth": 224,
+      "imageHeight": 540,
+      "sourceRect": [
+        0,
+        0,
+        224,
+        540
+      ],
+      "pivot": [
+        112,
+        496.8
+      ],
+      "composerHeight": 1125,
+      "worldWidth": 4.666667,
+      "worldHeight": 11.25,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "stairs",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "tall",
+      "sha256": "eb2be5057eda97533459447733848c48a4d7ccc99b77a9d2425f697e2a181c4c"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_ramp_high_2",
+      "key": "redrock_ramp_high_2",
+      "name": "redrock ramp high 2",
+      "group": "ledges",
+      "file": "redrock_ramp_high_2.png",
+      "imageWidth": 576,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        576,
+        384
+      ],
+      "pivot": [
+        288,
+        353.28000000000003
+      ],
+      "composerHeight": 800,
+      "worldWidth": 12,
+      "worldHeight": 8,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ramp",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "height": "high",
+      "sha256": "ab257300f821f8ecdb95a91ed60266ea688db6ab0f7ee4f4943ba749535645f2"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_pillar_4",
+      "key": "redrock_pillar_4",
+      "name": "redrock pillar 4",
+      "group": "ledges",
+      "file": "redrock_pillar_4.png",
+      "imageWidth": 288,
+      "imageHeight": 649,
+      "sourceRect": [
+        0,
+        0,
+        288,
+        649
+      ],
+      "pivot": [
+        144,
+        597.08
+      ],
+      "composerHeight": 1352.083,
+      "worldWidth": 6,
+      "worldHeight": 13.520833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "1a01b74b7c0a6ce9f56cb1041a7807b09043d4e7f7d455c01c555f1ac8c3ef2f"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_top_1",
+      "key": "redrock_top_1",
+      "name": "redrock top 1",
+      "group": "ledges",
+      "file": "redrock_top_1.png",
+      "imageWidth": 256,
+      "imageHeight": 182,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        182
+      ],
+      "pivot": [
+        128,
+        167.44
+      ],
+      "composerHeight": 379.167,
+      "worldWidth": 5.333333,
+      "worldHeight": 3.791667,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "top",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "7b43b24158b5d0e47a3796d2f8afa9f9402e71a042350fbec64d7d0e17f4d3d5"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_top_2",
+      "key": "redrock_top_2",
+      "name": "redrock top 2",
+      "group": "ledges",
+      "file": "redrock_top_2.png",
+      "imageWidth": 201,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        201,
+        192
+      ],
+      "pivot": [
+        100.5,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 4.1875,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "top",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "748347e8b1249129dd57aff9a33bd949fda4fcc8eedc6194957eb8e27a86cc43"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_top_3",
+      "key": "redrock_top_3",
+      "name": "redrock top 3",
+      "group": "ledges",
+      "file": "redrock_top_3.png",
+      "imageWidth": 232,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        232,
+        192
+      ],
+      "pivot": [
+        116,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 4.833333,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "top",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "4699430da6e1db41b5796f77e23d8d881ee934582f2a6b9a153adb7e4e13458a"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_top_4",
+      "key": "redrock_top_4",
+      "name": "redrock top 4",
+      "group": "ledges",
+      "file": "redrock_top_4.png",
+      "imageWidth": 256,
+      "imageHeight": 151,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        151
+      ],
+      "pivot": [
+        128,
+        138.92000000000002
+      ],
+      "composerHeight": 314.583,
+      "worldWidth": 5.333333,
+      "worldHeight": 3.145833,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "top",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "3f2aa5420b0e891fcaf54e60cac2ce582af1a70b5989fca8aca3b134ba6de72a"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_top_5",
+      "key": "redrock_top_5",
+      "name": "redrock top 5",
+      "group": "ledges",
+      "file": "redrock_top_5.png",
+      "imageWidth": 248,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        248,
+        192
+      ],
+      "pivot": [
+        124,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 5.166667,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "top",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "677e0f009f5054ed8132e63af39154aa8cb348080c3ffc114c3ff83fb6cc45b6"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_top_6",
+      "key": "redrock_top_6",
+      "name": "redrock top 6",
+      "group": "ledges",
+      "file": "redrock_top_6.png",
+      "imageWidth": 161,
+      "imageHeight": 192,
+      "sourceRect": [
+        0,
+        0,
+        161,
+        192
+      ],
+      "pivot": [
+        80.5,
+        176.64000000000001
+      ],
+      "composerHeight": 400,
+      "worldWidth": 3.354167,
+      "worldHeight": 4,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "top",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "ffd490222714ebfc6d61ef0ebe02a064fe0515b332d8c6d7414de49352fae291"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_arch_front",
+      "key": "redrock_arch_front",
+      "name": "redrock arch front",
+      "group": "ledges",
+      "file": "redrock_arch_front.png",
+      "imageWidth": 768,
+      "imageHeight": 528,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        528
+      ],
+      "pivot": [
+        384,
+        496
+      ],
+      "composerHeight": 1100,
+      "worldWidth": 16,
+      "worldHeight": 11,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "arch_front",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "d007d640c916d82a7e2ecd9dba01deb01deb02c8af011ab3c1f9314e8f62d93c"
+    },
+    {
+      "id": "ledge_kit_v1_redrock_arch_back",
+      "key": "redrock_arch_back",
+      "name": "redrock arch back",
+      "group": "ledges",
+      "file": "redrock_arch_back.png",
+      "imageWidth": 768,
+      "imageHeight": 528,
+      "sourceRect": [
+        0,
+        0,
+        768,
+        528
+      ],
+      "pivot": [
+        384,
+        496
+      ],
+      "composerHeight": 1100,
+      "worldWidth": 16,
+      "worldHeight": 11,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "arch_back",
+      "biome": "redrock",
+      "propKind": "rock",
+      "foot": 0.92,
+      "sha256": "e497c346d994d4a40442c6d6bd41bb8ed29fd5807a886e2e9e345df927878268"
     }
   ]
 }

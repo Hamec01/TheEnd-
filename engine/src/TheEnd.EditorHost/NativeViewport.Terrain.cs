@@ -18,7 +18,14 @@ public sealed partial class NativeViewport
 {
     // A weak machine gets less of both: memory for squares out of sight, and workers, so the window and the game stay smooth.
     private static readonly long TerrainMemory = Math.Clamp(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 256, 24L << 20, 96L << 20);
-    private static readonly int BakesAtOnce = Math.Clamp(Environment.ProcessorCount / 2 - 1, 1, 6);
+    // Looking at the map everything goes into painting it, two cores stay for the window; a game being played keeps half of them.
+    private int BakesAtOnce => play is null ? Math.Clamp(Environment.ProcessorCount - 2, 1, 8) : Math.Clamp(Environment.ProcessorCount / 2 - 1, 1, 6);
+    private static readonly MapSquareStore squareStore = new(MapSquareStore.DefaultFolder, 1L << 30);
+    private const string Bare = "|bare"; // the ground without its trees, shown while their pictures are read
+    private string? mapLook; // the painting code and its pictures in one name; null: squares are not kept on disk
+    private bool mapBroken; // a picture or a map could not be read: such squares are shown but never kept
+    private readonly HashSet<string> mapsLoading = new(StringComparer.OrdinalIgnoreCase); private int coversLoading;
+    private readonly HashSet<string> squaresAbsent = new(StringComparer.Ordinal); // not on disk, and must wait for the pictures of the trees
     [ThreadStatic] private static byte[]? bakeBuffer; // one megabyte a worker, reused, instead of one a square
     private readonly Dictionary<(double Detail, int X, int Z), long> terrainSeen = []; // when each square was last on screen
     private long terrainFrame;
@@ -27,9 +34,8 @@ public sealed partial class NativeViewport
     private readonly Dictionary<(double Detail, int X, int Z), (string Key, Texture2D? Texture, int Bytes)> terrainChunks = []; // no texture: nothing is painted there
     private readonly Dictionary<(double Detail, int X, int Z), (string Key, List<TerrainStroke> Strokes)> terrainKeys = []; // what each square should show now
     private readonly HashSet<((double Detail, int X, int Z) Square, string Key)> terrainBaking = [];
-    private readonly ConcurrentQueue<((double Detail, int X, int Z) Square, string Key, bool Alpha, List<byte[]>? Pictures)> terrainReady = new();
+    private readonly ConcurrentQueue<((double Detail, int X, int Z) Square, string Key, bool Alpha, List<byte[]>? Pictures, bool Absent)> terrainReady = new();
     private Dictionary<(string Material, double Detail), TerrainTile>? terrainTextures;
-    private int terrainLook;
     private bool terrainDirty = true;
     private (string File, GroundMap? Map)? groundMap; // the drawn map of the land; the map is null while it loads
     private double terrainWhole = 1; // the detail at which the whole map is kept
@@ -40,6 +46,9 @@ public sealed partial class NativeViewport
     /// </summary>
     public void SetTerrainLibrary(string libraryRoot) => _ = Task.Run(() =>
     {
+        var broken = false; var look = LookOfMap(libraryRoot);
+        Dispatcher.BeginInvoke(() => { mapLook = look; terrainDirty = true; renderDirty = true; }); // finished squares are shown while the pictures are still read
+        _ = Task.Run(squareStore.Trim);
         var tiles = new Dictionary<string, TerrainTile>(StringComparer.Ordinal);
         var decoded = new Dictionary<string, (byte[] Bgra, int Width)>(StringComparer.OrdinalIgnoreCase);
         foreach (var (id, (file, x, y, width, height)) in TerrainMaterials.PackTiles(libraryRoot))
@@ -62,13 +71,29 @@ public sealed partial class NativeViewport
                     }
                 tiles[id] = new(size, rgba);
             }
-            catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or IndexOutOfRangeException) { }
+            catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or IndexOutOfRangeException) { broken = true; }
         }
-        var textures = new Dictionary<(string, double), TerrainTile>();
-        foreach (var material in TerrainMaterials.All)
+        Parallel.ForEach(TerrainMaterials.OwnTiles, own =>
+        {
+            var (id, file) = own;
+            try
+            {
+                using var stream = File.OpenRead(file);
+                var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var rgba = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(rgba, frame.PixelWidth * 4, 0);
+                for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
+                lock (tiles) tiles[id] = new(frame.PixelWidth, rgba);
+            }
+            catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { broken = true; }
+        });
+        var textures = new ConcurrentDictionary<(string, double), TerrainTile>();
+        Parallel.ForEach(TerrainMaterials.All, material =>
+        {
             if (TerrainRaster.FullTexture(material, id => tiles.GetValueOrDefault(id)) is { } full)
                 foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, full, detail);
-        foreach (var material in MountainKit.Grounds)
+        });
+        Parallel.ForEach(MountainKit.Grounds, material =>
+        {
             try
             {
                 using var stream = File.OpenRead(Path.Combine(ComposerPackLibrary.BundledMountains, material.Tile + ".png"));
@@ -77,7 +102,8 @@ public sealed partial class NativeViewport
                 for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
                 foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, new(frame.PixelWidth, rgba), detail); // drawn without a seam already
             }
-            catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { }
+            catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { broken = true; }
+        });
         // The ledge kit: its strips, decoded once.
         var ledgeSprites = new List<(string, string, string?, LedgeSprite)>();
         try
@@ -91,10 +117,23 @@ public sealed partial class NativeViewport
                 ledgeSprites.Add((biome, part, height, new(frame.PixelWidth, frame.PixelHeight, rgba, pivot)));
             }
         }
-        catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException or System.Text.Json.JsonException or KeyNotFoundException) { }
+        catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException or System.Text.Json.JsonException or KeyNotFoundException) { broken = true; }
         var ledgeKit = new LedgeArt(ledgeSprites);
-        Dispatcher.BeginInvoke(() => { terrainTextures = textures; ledgeArt = ledgeKit.Empty ? null : ledgeKit; terrainLook++; terrainDirty = true; renderDirty = true; });
+        Dispatcher.BeginInvoke(() => { terrainTextures = new(textures); ledgeArt = ledgeKit.Empty ? null : ledgeKit; mapBroken |= broken; terrainDirty = true; renderDirty = true; });
     });
+    /// <summary>One name for all that squares are painted with: the code, the ground, the walls, every tree and rock. Null when it cannot be told.</summary>
+    private string? LookOfMap(string libraryRoot)
+    {
+        try
+        {
+            var files = TerrainMaterials.PackTiles(libraryRoot).Values.Select(t => t.File).Concat(TerrainMaterials.OwnTiles.Select(t => t.File)).ToList(); var notes = TerrainMaterials.PackTiles(libraryRoot).OrderBy(t => t.Key, StringComparer.Ordinal).Select(t => t.ToString()).ToList();
+            foreach (var folder in new[] { ComposerPackLibrary.BundledMountains, LedgeKit.Bundled }) if (Directory.Exists(folder)) files.AddRange(Directory.EnumerateFiles(folder));
+            foreach (var id in TerrainCovers.Rows.Values.SelectMany(rows => rows).SelectMany(row => row.Plants).Select(p => p.LibraryId).Distinct().Order(StringComparer.Ordinal))
+                try { var source = coverLibrary!.Find(id); files.Add(source.File); notes.Add($"{id}|{source.X},{source.Y},{source.Width},{source.Height}"); } catch (KeyNotFoundException) { notes.Add(id + "|none"); }
+            return MapSquareStore.Look(files, notes, typeof(TerrainRaster).Assembly, typeof(NativeViewport).Assembly);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or NullReferenceException or System.Text.Json.JsonException) { return null; }
+    }
 
     /// <summary>Takes finished pictures, then queues what is missing: first what the author looks at, then the rough whole map.</summary>
     private void UpdateTerrain(List<(double Detail, int X, int Z)> seen)
@@ -102,13 +141,16 @@ public sealed partial class NativeViewport
         while (terrainReady.TryDequeue(out var ready))
         {
             terrainBaking.Remove((ready.Square, ready.Key));
-            if (ready.Pictures is null || device is null || device.IsDisposed || !terrainKeys.TryGetValue(ready.Square, out var now) || now.Key != ready.Key) continue;
+            if (ready.Absent) squaresAbsent.Add(ready.Key);
+            if (ready.Pictures is null || device is null || device.IsDisposed || !terrainKeys.TryGetValue(ready.Square, out var now) || (now.Key != ready.Key && now.Key + Bare != ready.Key)) continue;
             var texture = new Texture2D(device, TerrainRaster.ChunkPixels, TerrainRaster.ChunkPixels, ready.Pictures.Count > 1, ready.Alpha ? SurfaceFormat.Dxt5 : SurfaceFormat.Dxt1);
             for (var level = 0; level < ready.Pictures.Count; level++) texture.SetData(level, null, ready.Pictures[level], 0, ready.Pictures[level].Length);
             Keep(ready.Square, ready.Key, texture, ready.Pictures.Sum(p => p.Length));
         }
-        if (drawList is null || terrainTextures is not { } textures) return;
+        if (drawList is null || (terrainTextures is null && mapLook is null)) return;
+        var textures = terrainTextures;
         LoadMap(drawList.GroundMapUri, () => groundMap, map => groundMap = map); LoadMap(drawList.CoverMapUri, () => coverMap, map => coverMap = map); LoadHeight(drawList.HeightMapUri);
+        if (mapsLoading.Count > 0) return; // painted once, when all of the land is there
         // The height brushes are strokes too: the relief is made again when they or the height map change.
         if (!ReferenceEquals(reliefOf.Strokes, drawList.TerrainStrokes) || !ReferenceEquals(reliefOf.Map, heightMap?.Map)) { reliefOf = (drawList.TerrainStrokes, heightMap?.Map); relief = new(heightMap?.Map, drawList.TerrainStrokes, drawList.Width, drawList.Depth); }
         if (terrainDirty) { terrainDirty = false; terrainKeys.Clear(); terrainWhole = TerrainRaster.WholeMapDetail(drawList.Width, drawList.Depth); coversStale = true; }
@@ -121,7 +163,7 @@ public sealed partial class NativeViewport
             ledgesOf = (relief, covers); var coverNow = covers; var flat = land; var one = ground;
             ledges = relief is { Flat: false } lay0 ? new(lay0, coverNow is not null ? coverNow.GroundAt : (x, z) => flat?.At(x, z) ?? one, drawList.Width, drawList.Depth) : null;
         }
-        var walls = ledges is not null && ledgeArt is not null ? ledges : null; var wallArt = ledgeArt;
+        var walls = ledges; var wallArt = ledgeArt;
         var field = covers is { Empty: false } ? covers : null;
         // The rough ground under the view first: until the fine squares come there is something to show, never a hole.
         var rough = TerrainRaster.ChunkMeters(terrainWhole);
@@ -158,7 +200,7 @@ public sealed partial class NativeViewport
             if (!terrainKeys.TryGetValue(square, out var want))
             {
                 var touching = TerrainRaster.Touching(drawList!.TerrainStrokes, left, top, meters);
-                var key = TerrainRaster.Key(touching, terrainLook, under);
+                var key = $"{square.Detail}|{square.X}|{square.Z}|{drawList.Width}|{drawList.Depth}|" + TerrainRaster.Key(touching, null, under);
                 // A tree reaches over the edge of its square: what is painted or built beside it matters too.
                 if (field is not null && square.Detail <= CoverRaster.Finest)
                 {
@@ -170,31 +212,38 @@ public sealed partial class NativeViewport
                 if (field is not null) { var beside = square.Detail <= CoverRaster.Finest ? CoverRaster.Reach(square.Detail, field) : 4; key += "|ridges" + field.RidgesKey(left - beside, top - beside, left + meters + beside, top + meters + beside); }
                 // A wall hangs below its edge: a height stroke above the square may put one into it.
                 if (walls is not null && square.Detail >= LedgeRaster.FromDetail)
-                    key += "|ledges" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 4, top - LedgeRaster.Below - 4, meters + LedgeRaster.Below + 8), 0);
+                    key += "|ledges" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 4, top - LedgeRaster.Below - 4, meters + LedgeRaster.Below + 8), null);
                 terrainKeys[square] = want = (key, touching);
             }
             if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
             if (ground is null && land is null && field is null && !want.Strokes.Any(s => TerrainMaterials.Find(s.Material)?.Kind == "paint")) { Keep(square, want.Key, null, 0); return; }
             // The rest waits: every finished picture asks for a new frame, and the frame queues the next ones.
-            if (terrainBaking.Count >= BakesAtOnce || !terrainBaking.Add((square, want.Key))) return;
-            var pictureOf = coverPictures; var lay = relief;
+            // Trees are still being read: such a square may come from disk, but is not painted without them.
+            var waits = textures is null || (coversLoading > 0 && field is not null && square.Detail <= CoverRaster.Finest); var bare = waits && squaresAbsent.Contains(want.Key);
+            if (bare && (textures is null || terrainChunks.ContainsKey(square))) return; // the ground alone stands in until then, never a hole
+            var wanted = bare ? want.Key + Bare : want.Key;
+            if (terrainBaking.Count >= BakesAtOnce || !terrainBaking.Add((square, wanted))) return;
+            var brushes = textures ?? []; var pictureOf = coverPictures; var lay = relief;
+            var name = !bare && mapLook is { } look ? MapSquareStore.NameOf(look + "|" + want.Key) : null; var keep = !mapBroken;
             var smaller = square.Detail == terrainWhole; // the whole map is also drawn shrunk: smaller copies, so it does not sparkle
             _ = Task.Run(() =>
             {
-                List<byte[]>? pictures = null; var alpha = false; var thread = Thread.CurrentThread; var usual = thread.Priority;
+                List<byte[]>? pictures = null; bool alpha = false, absent = false; var thread = Thread.CurrentThread; var usual = thread.Priority;
                 try
                 {
                     thread.Priority = ThreadPriority.BelowNormal; // drawing and the game come first
-                    var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => textures.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land, lay);
-                    if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => textures.GetValueOrDefault((id, square.Detail)));
+                    if (name is not null && squareStore.Read(name) is { } kept) { (alpha, pictures) = kept; return; }
+                    if (waits && !bare) { absent = true; return; }
+                    var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => brushes.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land, lay);
+                    if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => brushes.GetValueOrDefault((id, square.Detail)));
                     if (walls is not null && wallArt is not null) LedgeRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, walls, wallArt);
-                    if (field is not null && square.Detail <= CoverRaster.Finest)
+                    if (field is not null && !bare && square.Detail <= CoverRaster.Finest)
                         CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));
                     alpha = !TextureBlocks.Opaque(picture); var packed = new List<byte[]> { TextureBlocks.Pack(picture, TerrainRaster.ChunkPixels, alpha) };
                     if (smaller) for (var size = TerrainRaster.ChunkPixels; size > 1; size /= 2) { picture = TerrainRaster.Half(picture, size); packed.Add(TextureBlocks.Pack(picture, size / 2, alpha)); }
-                    pictures = packed;
+                    pictures = packed; if (name is not null && keep) squareStore.Write(name, alpha, packed);
                 }
-                finally { thread.Priority = usual; terrainReady.Enqueue((square, want.Key, alpha, pictures)); }
+                finally { thread.Priority = usual; terrainReady.Enqueue((square, wanted, alpha, pictures, absent)); }
             });
         }
     }
@@ -207,12 +256,12 @@ public sealed partial class NativeViewport
     {
         if (uri is null) { heightMap = null; return; }
         var file = Path.Combine(projectDirectory!, uri); if (heightMap?.File == file) return;
-        heightMap = (file, null);
+        heightMap = (file, null); mapsLoading.Add(file);
         _ = Task.Run(() =>
         {
             HeightMap? loaded = null;
             try { loaded = HeightMap.Load(file); } catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { }
-            Dispatcher.BeginInvoke(() => { if (loaded is not null && heightMap?.File == file) { heightMap = (file, loaded); terrainLook++; terrainDirty = true; renderDirty = true; } });
+            Dispatcher.BeginInvoke(() => { mapsLoading.Remove(file); mapBroken |= loaded is null; terrainDirty = true; renderDirty = true; if (loaded is not null && heightMap?.File == file) heightMap = (file, loaded); });
         });
     }
     /// <summary>Keeps one drawn map (of the land, of the forests) in step with the draw list, reading it off the window thread.</summary>
@@ -220,12 +269,12 @@ public sealed partial class NativeViewport
     {
         if (uri is null) { set(null); return; }
         var file = Path.Combine(projectDirectory!, uri); if (now()?.File == file) return;
-        set((file, null));
+        set((file, null)); mapsLoading.Add(file);
         _ = Task.Run(() =>
         {
             GroundMap? loaded = null;
             try { loaded = GroundMap.Load(file); } catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { }
-            Dispatcher.BeginInvoke(() => { if (loaded is not null && now()?.File == file) { set((file, loaded)); terrainLook++; terrainDirty = true; renderDirty = true; } });
+            Dispatcher.BeginInvoke(() => { mapsLoading.Remove(file); mapBroken |= loaded is null; terrainDirty = true; renderDirty = true; if (loaded is not null && now()?.File == file) set((file, loaded)); });
         });
     }
 

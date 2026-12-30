@@ -1,0 +1,44 @@
+{
+  "id": "telfaren-redrock-prototype",
+  "camera": {
+    "x": -1024,
+    "y": -1024,
+    "size": 2048
+  },
+  "visuals": [
+    {
+      "id": "part__redrock_background",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "bounds": {
+        "minX": -1024,
+        "minY": -1024,
+        "maxX": 1024,
+        "maxY": 1024
+      }
+    },
+    {
+      "id": "part__chibi_on_stairs",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        131,
+        371.9524886877828
+      ],
+      "bounds": {
+        "minX": 69.02714932126696,
+        "minY": 309.9796380090498,
+        "maxX": 192.97285067873304,
+        "maxY": 433.92533936651586
+      }
+    }
+  ]
+}

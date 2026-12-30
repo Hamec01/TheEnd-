@@ -1,0 +1,28 @@
+{
+  "status": "prototype-awaiting-author-approval",
+  "canvas": [
+    2048,
+    2048
+  ],
+  "pixelsPerMetre": 48,
+  "paintingSourceSize": [
+    1254,
+    1254
+  ],
+  "sourceNote": "Native layout scales the concept source to the 2048px review canvas; it is not a production terrain part.",
+  "chibiVisibleHeight": 107,
+  "chibiMetres": 2.2291666666666665,
+  "chibiFoot": [
+    1155,
+    1448
+  ],
+  "chibiAlphaBounds": [
+    113,
+    29,
+    399,
+    471
+  ],
+  "chibiAsset": "native/chibi/redrock-chibi-scale.png",
+  "sourceSha256": "e55e219fb640ca001ee8afff2263b0f59afc5978a0b4216d5c6133f22f5432fb",
+  "changedProductionAssets": false
+}

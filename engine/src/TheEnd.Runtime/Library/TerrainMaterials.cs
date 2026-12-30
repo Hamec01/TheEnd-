@@ -22,6 +22,10 @@ public sealed record TerrainMaterial(string Id, string Name, string Kind, string
 public static class TerrainMaterials
 {
     public const string TerrainPack = "terrain-pack-v1";
+    /// <summary>Metres across one of the grounds of Tel'faren: 1024 pixels drawn at 48 a metre, without a seam.</summary>
+    private const double OwnTile = 1024 / 48.0;
+    /// <summary>The grounds shipped with the engine, one picture each: a tile named "pack/picture".</summary>
+    public static IEnumerable<(string Tile, string File)> OwnTiles => All.Where(m => m.Tile?.Contains('/') == true).Select(m => (m.Tile!, Path.Combine([AppContext.BaseDirectory, "asset-packs", .. (m.Tile + ".png").Split('/')])));
 
     /// <summary>Land for crops: a village near it ploughs and sows it (GameWorld.Fields).</summary>
     public const string Field = "field";
@@ -37,8 +41,16 @@ public static class TerrainMaterials
         new("road", "Дорога", "paint", "road", 1.25, "terrain_v1_earth", "road", (110, 92, 70), (150, 130, 100), (186, 170, 140), 3),
         new("gravel", "Гравий", "paint", "walkable", null, "terrain_v1_gravel", null, (92, 82, 72), (132, 120, 104), (176, 166, 150), 3),
         new("rock", "Камень", "paint", "walkable", null, "terrain_v1_rock_surface", null, (84, 84, 88), (122, 120, 118), (166, 162, 156), 5),
-        new("sand", "Песок", "paint", "sand", .85, "terrain_v1_beach_sand", null, (176, 150, 96), (214, 190, 130), (238, 222, 170)),
-        new("desert", "Пустыня", "paint", "sand", .85, "terrain_v1_desert_sand", null, (180, 130, 70), (214, 168, 100), (236, 204, 140), 5),
+        new("sand", "Песок", "paint", "sand", .85, "telfaren-ground-v1/ground_bone_sand", null, (176, 150, 96), (214, 190, 130), (238, 222, 170), OwnTile),
+        new("desert", "Пустыня", "paint", "sand", .85, "mountain-kit-v1/sand_ground_base", null, (180, 130, 70), (214, 168, 100), (236, 204, 140), OwnTile),
+        new("redstone", "Красный камень", "paint", "walkable", null, "rock-field-v1/ground_rock_red", null, (96, 51, 41), (105, 56, 45), (114, 62, 48), OwnTile),
+        new("ashstone", "Пепельный камень", "paint", "walkable", null, "rock-field-v1/ground_rock_ash", null, (90, 80, 74), (96, 86, 79), (103, 92, 83), OwnTile),
+        new("rocksand", "Камень под песком", "paint", "walkable", .95, "rock-field-v1/ground_rock_sand", null, (116, 68, 48), (127, 76, 53), (139, 85, 57), OwnTile),
+        new("redclay", "Красная глина", "paint", "walkable", null, "telfaren-ground-v1/ground_red_clay", null, (122, 64, 45), (130, 69, 48), (137, 74, 51), OwnTile),
+        new("bonesand", "Костяной песок", "paint", "sand", .85, "telfaren-ground-v1/ground_bone_sand", null, (182, 142, 105), (190, 149, 111), (197, 157, 118), OwnTile),
+        new("duskdesert", "Сумрачная пустыня", "paint", "sand", .85, "telfaren-ground-v1/ground_desert_dusk", "even", (95, 53, 44), (106, 61, 48), (117, 68, 52), OwnTile),
+        new("saltflat", "Соляная корка", "paint", "walkable", null, "telfaren-ground-v1/ground_salt", null, (173, 152, 135), (186, 166, 150), (200, 181, 165), OwnTile),
+        new("basalt", "Базальт", "paint", "walkable", null, "telfaren-ground-v1/ground_basalt", null, (48, 38, 42), (59, 45, 48), (70, 51, 54), OwnTile),
         new("snow", "Снег", "paint", "walkable", .8, "terrain_v1_desert_sand", "snow", (176, 192, 214), (222, 230, 240), (252, 252, 255), 5),
         new("mud", "Грязь", "paint", "swamp", .7, "terrain_v1_earth", "mud", (50, 36, 24), (80, 60, 40), (110, 88, 62)),
         new("field", "Пашня", "paint", "walkable", .9, "terrain_v1_earth", "field", (66, 44, 28), (112, 76, 48), (146, 106, 70)),
@@ -66,6 +78,7 @@ public static class TerrainMaterials
         new("forest_bones", "Костяные пески", "forest", "automatic", null, null, null, (0, 0, 0), (236, 222, 190), (0, 0, 0)),
         new("forest_ember", "Огненные деревья", "forest", "automatic", null, null, null, (0, 0, 0), (232, 72, 24), (0, 0, 0)),
         new("forest_stones", "Каменные останцы", "forest", "automatic", null, null, null, (0, 0, 0), (168, 100, 60), (0, 0, 0)),
+        new("forest_ash", "Пепельные останцы", "forest", "automatic", null, null, null, (0, 0, 0), (120, 110, 104), (0, 0, 0)),
         new("mount_snow", "Снежные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (196, 212, 232), (0, 0, 0)),
         new("mount_rock", "Каменные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (112, 110, 108), (0, 0, 0)),
         new("mount_green", "Зелёные горы", "mountain", "automatic", null, null, null, (0, 0, 0), (112, 148, 88), (0, 0, 0)),

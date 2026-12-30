@@ -34,6 +34,8 @@ public sealed record CoverRow(double Spacing, double Density, params CoverPlant[
 {
     /// <summary>The size of a patch (m) for what grows in patches, mostly one kind in each: a meadow of poppies, a raspberry thicket. 0: everywhere alike.</summary>
     public double Patch { get; init; }
+    /// <summary>Above 0 the patches are few, with bare ground between them, and all such rows of a brush share them: the rarer row stands in the middle.</summary>
+    public double Rare { get; init; }
     /// <summary>For a layer of a <see cref="MountainKit"/>: its spacing in life, so that a layer spread for the far view knows how much larger it is. 0: an ordinary layer.</summary>
     internal double Life { get; init; }
 }
@@ -91,6 +93,27 @@ public static class TerrainCovers
         return [new(27, .97, large), new(15, .4, foothills)];
     }
 
+    /// <summary>Rocky ground: a few groups with bare land between them. Large rocks in the middle, then middling ones and slabs, rubble at the edge.</summary>
+    private static CoverRow[] RockField(string colour)
+    {
+        CoverPlant[] Of(params string[] parts) => [.. RockParts.Where(p => parts.Contains(p.Part) && p.Colour == colour).Select(p => p.Plant)];
+        return [new(9, .8, Of("big", "fang")) { Patch = 34, Rare = .3 }, new(5, .5, Of("mid", "slab")) { Patch = 34, Rare = .23 }, new(3, .5, Of("small", "pile")) { Patch = 34, Rare = .17 },
+            new(5, .4, Of("scree", "edge")) { Patch = 34, Rare = .1 }, new(17, .22, [.. Of("crack"), .. RockParts.Where(p => p.Part is "dry_bush").Select(p => p.Plant)]), new(60, .35, [.. RockParts.Where(p => p.Part is "ribs" or "relic").Select(p => p.Plant)])];
+    }
+    internal const string RockPack = "rock-field-v1";
+    private static readonly (string Colour, string Part, CoverPlant Plant)[] RockParts = ReadRocks();
+    private static (string, string, CoverPlant)[] ReadRocks()
+    {
+        using var stream = typeof(TerrainCovers).Assembly.GetManifestResourceStream("RockField.json")!; using var document = JsonDocument.Parse(stream);
+        return [.. document.RootElement.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("part").GetString() != "ground").Select(a =>
+        {
+            var rect = a.GetProperty("sourceRect"); double width = rect[2].GetInt32(), height = rect[3].GetInt32(); var part = a.GetProperty("part").GetString()!; var key = a.GetProperty("key").GetString()!;
+            return (key[..key.IndexOf('_')], part, new CoverPlant(a.GetProperty("id").GetString()!, height / a.GetProperty("pixelsPerMetre").GetDouble(), width / height, RockGroup(part)));
+        })];
+    }
+    /// <summary>What a part of the rocky ground is by the law of the world: rocks stop, rubble and cracks are walked over.</summary>
+    internal static string RockGroup(string part) => part switch { "big" or "fang" or "mid" or "slab" => "stones", "scree" or "edge" or "crack" => Flat, "dry_bush" => "bushes", _ => "props" };
+
     // Tel'faren: the plants of the lore and the pictures of the desert.
     private static CoverPlant Lore(string id, double aspect, double height, string group = "trees") => new("pic_" + id, height, aspect, group);
     private static CoverPlant Desert(string id, double aspect, double height, string group = Flat) => new("telfaren_desert_v1_" + id, height, aspect, group);
@@ -138,13 +161,15 @@ public static class TerrainCovers
         ["forest_dunes"] = [new(21, .72, DuneCrescent, DuneRidge, DuneMound, DuneWaves), new(13, .45, Ripples, Ripples, DryGrass)],
         ["forest_bones"] = [new(17, .3, Thorn, Dead, Pack("tree_dead_dry")), new(24, .4, BeastBones, BeastBones, BrokenPots), new(14, .45, CrackedClay, SandPebbles, DryGrass), new(12, .3, DesertScrub)],
         ["forest_ember"] = [new(9, .5, Sunflame, Tarhol, FlameVortex, BloodRoot), new(16, .5, Basalt), new(8, .4, Flameseed, DesertScrub), new(1.8, .4, Cinderwort) { Patch = 22 }],
-        ["forest_stones"] = [new(4, .97, Sandstone, Sandstone, Rock), new(9, .3, SandPebbles)],
-        ["mount_snow"] = Mountains(Mix([Range("snow", 2.253, Big), Range("glacier", 1.537, Big)], "snow_twin_spires", "glacier_folded", "snow_knife_ridge", "snow_dome")),
+        ["forest_stones"] = RockField("red"),
+        ["forest_ash"] = RockField("ash"),
+        ["mount_snow"] = MountainKit.Rows("mount_snow") ?? Mountains(Mix([Range("snow", 2.253, Big), Range("glacier", 1.537, Big)], "snow_twin_spires", "glacier_folded", "snow_knife_ridge", "snow_dome")),
         ["mount_rock"] = MountainKit.Rows("mount_rock") ?? Mountains(Mix([Range("granite", 1.659, Big), Range("basalt", 1.556, Big), Range("limestone", 1.499, Big)], "granite_horn", "limestone_split", "basalt_columns")),
-        ["mount_green"] = Mountains(Mix([Range("green", 1.502, Big), Range("forest", 1.556, Big)], "granite_horn", "limestone_split", "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
-        ["mount_sand"] = Mountains(Mix([Range("sandstone", 1.577, Big), Range("mesa", 1.616, Big)], "sandstone_needles", "red_cuestas", "ochre_badlands", "mesa_long")),
-        ["mount_mesa"] = Mountains(Mix([Range("mesa", 1.616, Big), Range("mesa", 1.616, Big * .85), Range("sandstone", 1.577, Big * .8)], "mesa_long", "mesa_butte", "mesa_ring")),
-        ["mount_volcano"] = Mountains(Mix([Range("volcanic", 1.729, Big), Range("basalt", 1.556, Big)], "volcano_caldera", "volcano_cone", "volcano_twins", "basalt_columns"))
+        ["mount_green"] = MountainKit.Rows("mount_green") ?? Mountains(Mix([Range("green", 1.502, Big), Range("forest", 1.556, Big)], "granite_horn", "limestone_split", "alpine_shoulders", "forested_foothills", "moss_highlands", "green_karst")),
+        // The author took the whole pictures of the desert mountains away: these brushes wait for their kits and draw nothing until then.
+        ["mount_sand"] = MountainKit.Rows("mount_sand") ?? [],
+        ["mount_mesa"] = MountainKit.Rows("mount_mesa") ?? [],
+        ["mount_volcano"] = MountainKit.Rows("mount_volcano") ?? Mountains(Mix([Range("volcanic", 1.729, Big), Range("basalt", 1.556, Big)], "volcano_caldera", "volcano_cone", "volcano_twins", "basalt_columns"))
     };
     /// <summary>The most a picture can reach above its ground line and to its side, metres.</summary>
     public static readonly double Tall = Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Max(p => p.Height) * Tallest, Wide = Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Max(p => p.Height * p.Aspect) * Tallest / 2;
@@ -203,12 +228,9 @@ public sealed class CoverField
     }
     /// <summary>The most a picture of this world can reach above its ground line and to its side, metres; how many times larger than drawn its largest mountains are.</summary>
     public double Tall { get; } public double Wide { get; } internal double Largest { get; }
-    /// <summary>A number that changes when the brushed mountains in or near a rectangle change: their width is not the radius of the stroke.</summary>
-    public int RidgesKey(double x0, double z0, double x1, double z1)
-    {
-        var hash = new HashCode(); foreach (var s in rocks) if (s.Mountain is { } brush && TerrainRaster.Reaches(s, x0, z0, x1, z1)) { hash.Add(s.Id); hash.Add(brush); }
-        return hash.ToHashCode();
-    }
+    /// <summary>A name that changes when the brushed mountains in or near a rectangle change: their width is not the radius of the stroke.</summary>
+    public string RidgesKey(double x0, double z0, double x1, double z1) =>
+        MapSquareStore.NameOf(string.Join('|', rocks.Where(s => s.Mountain is not null && TerrainRaster.Reaches(s, x0, z0, x1, z1)).Select(MapSquareStore.NameOf)));
     /// <summary>A sunny opening in the forest: no trees, many flowers.</summary>
     internal static bool Glade(double x, double z) => TerrainRaster.WorldNoise(x / 28 + 91.3, z / 28 + 17.9) > .86;
     /// <summary>No forest or mountain anywhere.</summary>
@@ -240,11 +262,11 @@ public sealed class CoverField
         if (!start) found.Add(new(project.Spaces[0].Width / 2, project.Spaces[0].Depth / 2, 3));
         return found;
     }
-    /// <summary>A number that changes when the free places in a rectangle change.</summary>
-    public int ClearingsKey(double x0, double z0, double x1, double z1)
+    /// <summary>A name that changes when the free places in a rectangle change.</summary>
+    public string ClearingsKey(double x0, double z0, double x1, double z1)
     {
-        var hash = new HashCode(); foreach (var free in allFree) if (free.X + free.Radius > x0 && free.X - free.Radius < x1 && free.Z + free.Radius > z0 && free.Z - free.Radius < z1) hash.Add(free);
-        return hash.ToHashCode();
+        var text = new System.Text.StringBuilder(); foreach (var free in allFree) if (free.X + free.Radius > x0 && free.X - free.Radius < x1 && free.Z + free.Radius > z0 && free.Z - free.Radius < z1) text.Append(free.X.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append(',').Append(free.Z.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append(',').Append(free.Radius.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append(';');
+        return MapSquareStore.NameOf(text.ToString());
     }
 
     /// <summary>The trees and mountains whose ground line lies in the rectangle, from far to near.</summary>
@@ -428,11 +450,11 @@ public sealed class CoverField
         double x = (i + .5 + ((j & 1) == 0 ? -.25 : .25) + (Roll(i, j, seed + 2) - .5) * .7) * row.Spacing, z = (j + .5 + (Roll(i, j, seed + 3) - .5) * .8) * row.Spacing;
         if (row.Patch > 0)
         {
-            var patch = TerrainRaster.WorldNoise(x / row.Patch + seed * 1.7, z / row.Patch - seed * .9);
-            if (patch < .6 && Glade(x, z)) patch = .62;
+            var patch = row.Rare > 0 ? TerrainRaster.WorldNoise(x / row.Patch + 5.3, z / row.Patch * 1.3 - 8.1) - row.Rare : TerrainRaster.WorldNoise(x / row.Patch + seed * 1.7, z / row.Patch - seed * .9);
+            if (row.Rare == 0 && patch < .6 && Glade(x, z)) patch = .62;
             if (roll >= row.Density * Math.Clamp((patch - .37) * 5, 0, 1)) return null;
-            // One kind rules a patch, a few strangers among it.
-            if (pick < .8) pick = Roll((int)Math.Floor(x / row.Patch / 1.5 + pick * .5), (int)Math.Floor(z / row.Patch / 1.5), seed + 6); else pick = (pick - .8) * 5;
+            // One kind rules a patch, a few strangers among it; rocks of a group are all different.
+            if (row.Rare > 0) { } else if (pick < .8) pick = Roll((int)Math.Floor(x / row.Patch / 1.5 + pick * .5), (int)Math.Floor(z / row.Patch / 1.5), seed + 6); else pick = (pick - .8) * 5;
         }
         var plant = row.Plants[Math.Min(row.Plants.Length - 1, (int)(pick * row.Plants.Length))];
         return new(plant, x, z, plant.Stand * (TerrainCovers.Smallest + (TerrainCovers.Tallest - TerrainCovers.Smallest) * Roll(i, j, seed + 4)), Roll(i, j, seed + 5) < .5);
@@ -495,7 +517,10 @@ public static class CoverRaster
         {
             if (row.Plants[0].Group == "props") return detail < 8 ? null : row;
             if (row.Plants[0].Group == "bushes" && detail < 4) return null;
-            var scale = Scale(row, detail); return scale == 1 ? row : row.Life > 0 ? row with { Spacing = row.Spacing * scale } : new(row.Spacing * scale, row.Density, [.. row.Plants.Select(p => p with { Height = p.Height * scale })]);
+            var scale = Scale(row, detail);
+            // From afar only the large rocks of a group are drawn: enlarged pebbles would look like more of them.
+            if (row.Rare > 0 && scale > 1.5 && row.Plants[0].Height < 3) return null;
+            return scale == 1 ? row : row.Life > 0 ? row with { Spacing = row.Spacing * scale } : new(row.Spacing * scale, row.Density, [.. row.Plants.Select(p => p with { Height = p.Height * scale })]) { Patch = row.Rare > 0 ? row.Patch : 0, Rare = row.Rare };
         }).ToList();
         items.Sort((a, b) => a.Z.CompareTo(b.Z));
         foreach (var item in items) if (pictureOf(item.Plant.LibraryId) is { } picture) Put(rgba, pixels, picture, (item.Left - x0) * detail, (item.Top - z0) * detail, item.Width * detail, item.Height * detail, item.Flip);

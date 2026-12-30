@@ -62,8 +62,8 @@ public sealed class EditorShell : Window
         Title = "THE END · Редактор мира"; Width = 1600; Height = 960; MinWidth = 1100; MinHeight = 650;
         Background = Ui.Background; Foreground = Ui.Text; WindowState = WindowState.Maximized;
         Viewport = new NativeViewport(webRoot, report, stills);
-        Viewport.SetTerrainLibrary(session.Library.Root); // ground tiles of the terrain pack, decoded off the window thread
         Viewport.SetCoverLibrary(session.Library);
+        Viewport.SetTerrainLibrary(session.Library.Root); // ground tiles of the terrain pack, decoded off the window thread
         InspectorPanel.LawLookup = LawEntry;
 
         var scene = new ScenePanel(session); Scene = scene;

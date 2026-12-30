@@ -883,7 +883,7 @@ public sealed class TerrainPanel : ContentControl
         foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Лес", new[] { "forest" }), ("Горы", new[] { "mountain", "cover_erase" }), ("Высота", new[] { "height" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {
             var group = new GroupBox { Header = title }; var materials = new WrapPanel(); group.Content = materials; stack.Children.Add(group);
-            foreach (var m in TerrainMaterials.All.Where(m => kinds.Contains(m.Kind)))
+            foreach (var m in TerrainMaterials.All.Where(m => kinds.Contains(m.Kind) && !(m.Kind == "mountain" && TerrainCovers.Rows[m.Id].Length == 0)))
             {
                 var swatch = new System.Windows.Shapes.Rectangle { Width = 10, Height = 10, Margin = new Thickness(0, 0, 4, 0), Fill = new SolidColorBrush(Color.FromRgb(m.Base.R, m.Base.G, m.Base.B)) };
                 var label = new StackPanel { Orientation = Orientation.Horizontal }; label.Children.Add(swatch); label.Children.Add(new TextBlock { Text = m.Name, Foreground = Ui.Text });

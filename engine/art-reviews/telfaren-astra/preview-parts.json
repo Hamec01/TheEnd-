@@ -1,0 +1,155 @@
+[
+  {
+    "id": "rock_field_v1_red_big_1",
+    "key": "red_big_1",
+    "file": "red_big_1.png",
+    "imageWidth": 692,
+    "imageHeight": 436,
+    "sourceRect": [
+      8,
+      8,
+      676,
+      420
+    ],
+    "source": "mass.png",
+    "cell": null,
+    "pixelsPerMetre": 96,
+    "sha256": "0a3aab1c4d26236b34d3000ef1d442c33de15cf4a616a48eb7fc17adb0e95daf"
+  },
+  {
+    "id": "rock_field_v1_red_fang_1",
+    "key": "red_fang_1",
+    "file": "red_fang_1.png",
+    "imageWidth": 288,
+    "imageHeight": 402,
+    "sourceRect": [
+      8,
+      8,
+      272,
+      386
+    ],
+    "source": "elements.png",
+    "cell": 0,
+    "pixelsPerMetre": 96,
+    "sha256": "9cf4614b0e07c1f6ee538ba671f9651410f152cce57c2dc681f83344a3b07f4c"
+  },
+  {
+    "id": "rock_field_v1_red_slab_1",
+    "key": "red_slab_1",
+    "file": "red_slab_1.png",
+    "imageWidth": 560,
+    "imageHeight": 221,
+    "sourceRect": [
+      8,
+      8,
+      544,
+      205
+    ],
+    "source": "elements.png",
+    "cell": 1,
+    "pixelsPerMetre": 96,
+    "sha256": "5de4f9cd074975b2ff448756a91c38d17a9c5b6db6e9bbfbbb4c78184b6483d0"
+  },
+  {
+    "id": "rock_field_v1_red_mid_1",
+    "key": "red_mid_1",
+    "file": "red_mid_1.png",
+    "imageWidth": 259,
+    "imageHeight": 181,
+    "sourceRect": [
+      8,
+      8,
+      243,
+      165
+    ],
+    "source": "elements.png",
+    "cell": 2,
+    "pixelsPerMetre": 96,
+    "sha256": "e58bfac4c829716e05699caf9fba454a0aaf36b42acb1d23e248ceb60e3772cb"
+  },
+  {
+    "id": "rock_field_v1_red_pile_1",
+    "key": "red_pile_1",
+    "file": "red_pile_1.png",
+    "imageWidth": 381,
+    "imageHeight": 99,
+    "sourceRect": [
+      8,
+      8,
+      365,
+      83
+    ],
+    "source": "elements.png",
+    "cell": 3,
+    "pixelsPerMetre": 96,
+    "sha256": "ed8eb34de62410340b0bbd566c46961506117f96d915ffdc3bb935fe02c183bd"
+  },
+  {
+    "id": "rock_field_v1_red_mid_2",
+    "key": "red_mid_2",
+    "file": "red_mid_2.png",
+    "imageWidth": 302,
+    "imageHeight": 112,
+    "sourceRect": [
+      8,
+      8,
+      286,
+      96
+    ],
+    "source": "detritus.png",
+    "cell": 0,
+    "pixelsPerMetre": 96,
+    "sha256": "5ef0e11fa122f14f61f4a67cac99ecd47a3d023620967301ee0c5deffe4bafe3"
+  },
+  {
+    "id": "rock_field_v1_red_small_1",
+    "key": "red_small_1",
+    "file": "red_small_1.png",
+    "imageWidth": 121,
+    "imageHeight": 47,
+    "sourceRect": [
+      8,
+      8,
+      105,
+      31
+    ],
+    "source": "detritus.png",
+    "cell": 1,
+    "pixelsPerMetre": 96,
+    "sha256": "6138a05054d7529a58c5812c792a49cb1aa5fd1cb8fd718b393d784a72e448ae"
+  },
+  {
+    "id": "rock_field_v1_red_scree_1",
+    "key": "red_scree_1",
+    "file": "red_scree_1.png",
+    "imageWidth": 433,
+    "imageHeight": 142,
+    "sourceRect": [
+      8,
+      8,
+      417,
+      126
+    ],
+    "source": "detritus.png",
+    "cell": 2,
+    "pixelsPerMetre": 96,
+    "sha256": "89aaa13bded125d808b6411f11371d2a9bb27352b299978ed80c9e6931f04e57"
+  },
+  {
+    "id": "rock_field_v1_red_edge_1",
+    "key": "red_edge_1",
+    "file": "red_edge_1.png",
+    "imageWidth": 577,
+    "imageHeight": 168,
+    "sourceRect": [
+      8,
+      8,
+      561,
+      152
+    ],
+    "source": "detritus.png",
+    "cell": 3,
+    "pixelsPerMetre": 96,
+    "sha256": "6a1908221f19ecdbb04b1da0c47e2d3c020b05bfcd6b73977daf48b276533ffc"
+  }
+]

@@ -4,6 +4,7 @@
     <EmbeddedResource Include="../../assets/nature-brush-v2/manifest.json" LogicalName="NatureBrushPack.json" />
     <EmbeddedResource Include="../../assets/nature-brush-v2/trunks.json" LogicalName="NatureBrushTrunks.json" />
     <EmbeddedResource Include="../../assets/mountain-kit-v1/manifest.json" LogicalName="MountainKit.json" />
+    <EmbeddedResource Include="../../assets/rock-field-v1/manifest.json" LogicalName="RockField.json" />
     <EmbeddedResource Include="../../assets/mountain-shapes.json" LogicalName="MountainShapes.json" />
     <EmbeddedResource Include="../../assets/speech-v1/talks.json" LogicalName="Talks.json" />
     <EmbeddedResource Include="../../docs/materials/index.html" LogicalName="MaterialsPage.html" />
@@ -16,6 +17,10 @@
              Link="asset-packs/nature-brush-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/telfaren-desert-v1/*.png;../../assets/telfaren-desert-v1/manifest.json" Link="asset-packs/telfaren-desert-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/rock-field-v1/*.png;../../assets/rock-field-v1/manifest.json" Link="asset-packs/rock-field-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/telfaren-river-v1/*.png;../../assets/telfaren-river-v1/manifest.json" Link="asset-packs/telfaren-river-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/telfaren-cliffs-v1/*.png;../../assets/telfaren-cliffs-v1/manifest.json" Link="asset-packs/telfaren-cliffs-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/telfaren-ground-v1/*.png" Link="asset-packs/telfaren-ground-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/matter-fire-v1/*.png;../../assets/matter-fire-v1/manifest.json" Link="asset-packs/matter-fire-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/combat-fx-v1/*.png;../../assets/combat-fx-v1/manifest.json" Link="asset-packs/combat-fx-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/chibi-wolves-v1/*-right.png;../../assets/chibi-wolves-v1/manifest.json" Link="asset-packs/chibi-wolves-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

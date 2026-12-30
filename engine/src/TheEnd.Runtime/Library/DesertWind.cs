@@ -12,7 +12,7 @@ public static class DesertWind
     /// <summary>Metres a second the gusts travel.</summary>
     public const double Speed = 6;
     /// <summary>The ground the wind lifts sand from.</summary>
-    public static bool Sandy(TerrainMaterial? ground) => ground?.Id is "sand" or "desert";
+    public static bool Sandy(TerrainMaterial? ground) => ground?.Id is "sand" or "desert" or "bonesand" or "duskdesert" or "rocksand";
     /// <summary>0 still .. 1 a strong gust. Wet sand does not fly.</summary>
     public static double Blow(double x, double z, double time, double rain = 0)
     {

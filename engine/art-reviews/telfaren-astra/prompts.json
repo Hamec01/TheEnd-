@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mass",
+    "prompt": "Use case: stylized-concept. A SINGLE isolated game rock sprite on transparent landscape canvas, aspect 1.4:1. One striking asymmetric, broad low massive cracked bedrock outcrop 7 metres wide. Large irregularly split cap leaning up to the right, deep angled vertical rift splitting two heavy uneven blocks, long sloping broken plates disappearing into the soil to the left, exposed shadowed cliff at the right. Rock looks anchored in the earth. Full asset centered with at least 5% clear space around every extremity. THE END, hand painted 2D dark fantasy RPG terrain. Reference 1 is the existing grey rock sprite for brushwork, rock planes, orthographic three-quarter top down game map angle only. Reference 2 establishes color, shadow and light ONLY (no stairs or mesa). Dry stratified iron-rich red sandstone of Telfaren. Worn sharp bevels, broad expressive planes, restrained visible brushwork, rare thin cracks. ALL strata slope up towards the RIGHT / at 25 degrees. Warm highlights only along top left facing edges, dim rust and dried blood faces, deep cool black-violet narrow shadow fissures lower right. Palette #d08a5a #a85a3a #6e3127 #4b2325 #27151e and blends. Silhouette crisp, broken and dark. Irregular embedded base interrupted by a few individual partly buried reddish chips, lower contour dissolves into broken flakes, no pedestal, NO ground patch or ground shadow. Truly transparent background. No plants, scenery, animals, buildings, text, interface, sky, haze, glow, white rim, photograph, 3D, cartoon, bright orange, tiny repetitive noise or gravel carpet.",
+    "refs": [
+      "engine/assets/mountain-kit-v1/rock_crag_2.png",
+      "engine/art-reviews/telfaren-redrock-prototype/sources/redrock-v2.png"
+    ],
+    "mode": "built-in image_gen",
+    "file": "sources/mass.png"
+  },
+  {
+    "id": "elements",
+    "prompt": "Use case: stylized-concept. A square transparent sprite sheet of FOUR ISOLATED separate modular stone sprites, one centred in each quadrant of a precise 2x2 grid. Wide transparent cross shaped gaps along both midlines. NO lines, labels or boxes. Everything stays within its own quadrant, generous clear margin. TOP LEFT a single tall slender BROKEN rock fang leaning to the right with snapped-off tip, eroded not conical, height twice width. TOP RIGHT a sculptural very LOW wide stack of three partially buried chipped flat red sandstone slabs with one end overhanging a short dark recess, width 2.4 times height. BOTTOM LEFT one single medium angular tilted trapezoid boulder, half buried and slanting. BOTTOM RIGHT one small natural trail of seven widely varied small loose stones and scattered little gravel fragments in a shallow irregular horizontal fan, very low and flat. Four completely distinct silhouettes, same geology and lighting. THE END, hand painted 2D dark fantasy RPG terrain. Reference 1 is the existing grey rock sprite for brushwork, rock planes, orthographic three-quarter top down game map angle only. Reference 2 establishes color, shadow and light ONLY (no stairs or mesa). Dry stratified iron-rich red sandstone of Telfaren. Worn sharp bevels, broad expressive planes, restrained visible brushwork, rare thin cracks. ALL strata slope up towards the RIGHT / at 25 degrees. Warm highlights only along top left facing edges, dim rust and dried blood faces, deep cool black-violet narrow shadow fissures lower right. Palette #d08a5a #a85a3a #6e3127 #4b2325 #27151e and blends. Silhouette crisp, broken and dark. Irregular embedded base interrupted by a few individual partly buried reddish chips, lower contour dissolves into broken flakes, no pedestal, NO ground patch or ground shadow. Truly transparent background. No plants, scenery, animals, buildings, text, interface, sky, haze, glow, white rim, photograph, 3D, cartoon, bright orange, tiny repetitive noise or gravel carpet.",
+    "refs": [
+      "engine/assets/mountain-kit-v1/rock_crag_2.png",
+      "engine/art-reviews/telfaren-redrock-prototype/sources/redrock-v2.png"
+    ],
+    "mode": "built-in image_gen",
+    "file": "sources/elements.png"
+  },
+  {
+    "id": "ground",
+    "prompt": "Use case: stylized-concept. Landscape format 7:4. Hand painted seamless looking FLOOR PLANE ONLY for a top down 2D grim fantasy RPG game map, a bird's-eye view orthographic empty terrain filling the whole screen. Input 1 only for style of brushstrokes on the ground surrounding the mesa. No mesa or structures! This is an EMPTY expanse of mostly bare, muted dusty russet brown earth. Leftmost fifth merges unevenly into subdued ochre wind rippled sand in subtle diagonal wisps. Centre three fifths is quiet compact muted earthen brown dust with a few half-submerged fragments of small flat red stone pavement thin as flakes, two or three delicate cracks and faint wind-scoured streaks. At the far right edge the dry earth gradually dissolves into sparse patches of low dull olive sage and parched yellow grass with tiny tufts. The grass grows along the right edge only and occupies 15% of area. Boundaries are organically intermingled winding diagonal fingers, softly mottled, NO stripes, no straight lines, no path or road. Restrained fine brushwork, even value, broad calm negative space for placing game objects later, no hard lighting. Umber earth #85523d shared shadow #50302f, old ochre sand, dusty gray olive grass. All four edges completely opaque. No horizon, sky, mountains, cliffs, staircases, rock formations, boulders or large objects, no people, tracks, dramatic shadows, buildings, icons, UI or text, no glow, no vignette or border.",
+    "refs": [
+      "engine/art-reviews/telfaren-redrock-prototype/sources/redrock-v2.png"
+    ],
+    "opaque": true,
+    "mode": "built-in image_gen",
+    "file": "sources/ground.png"
+  },
+  {
+    "id": "detritus",
+    "refs": [
+      "engine/art-reviews/telfaren-astra/sources/mass.png"
+    ],
+    "prompt": "Use case: stylized-concept. A modular 2D game sprite sheet with four completely separated clusters of SMALL debris from the sandstone shown in the reference, separate smaller supporting rocks for its base. Paint with exactly the same material, palette, game camera and directional light. No large cliff, no cones. Four isolated naturalistic low, flat, ragged groups, centered in four equal quadrants of a 2 by 2 sheet with wide empty transparent gutters. Wide landscape canvas 3:2. TOP LEFT a single half buried wide short squat eroded boulder, irregular blunt flat top with two tilted broken prongs at its right end. TOP RIGHT one little flat split stone, partially submerged, like a tilted wedge, long side facing viewer. BOTTOM LEFT a loosely clustered irregular patch of twenty small thin stone chips and gritty rubble scattered sparsely, small chips peter out at edges, stones of different sizes, bare transparent space between. BOTTOM RIGHT a curving trail of fine tiny broken shingles and reddish gravel spreading to single tiny flecks. The two bottom groups are especially LOW flat and scattered, NOT mounds, fragments embedded in the dust but the ground itself is invisible. Genuine transparency behind and between the painted objects. Consistent diagonal geological strata rising to the right, dark red russet brown and cool violet darks, sun on upper left bevels, crisp clean edges. No dirt island, no cast shadows, foliage, ground, borders, boxes, lines, letters or labels.",
+    "mode": "built-in image_gen",
+    "file": "sources/detritus.png"
+  }
+]

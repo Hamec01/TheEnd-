@@ -38,8 +38,9 @@ public static class LedgeKit
     {
         "grass" or "meadow" or "dirt" or "field" => "earth",
         "steppe" => "clay",
-        "rock" or "gravel" => "stone",
-        "sand" or "desert" => "sandstone",
+        "rock" or "gravel" or "ashstone" or "saltflat" or "basalt" => "stone",
+        "sand" or "desert" or "bonesand" or "duskdesert" => "sandstone",
+        "redstone" or "redclay" or "rocksand" => "redrock",
         "snow" => "snow",
         "mud" or "swamp" => "bank",
         "water" or "shallow" or "deepwater" => Waterfall.Biome,

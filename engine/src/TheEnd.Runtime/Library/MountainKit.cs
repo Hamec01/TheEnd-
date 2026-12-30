@@ -27,13 +27,16 @@ public static class MountainKit
     internal static TerrainStroke Widened(TerrainStroke stroke) => stroke.Mountain is { } brush && Kits.ContainsKey(stroke.Material) ? stroke with { Radius = Math.Max(stroke.Radius, MountainRidge.Half(brush)) } : stroke;
 
     private static readonly Dictionary<string, Dictionary<string, CoverPlant[]>> Kits = Read();
+    /// <summary>Cut out together with a piece of the picture beside them: they wait for the artist and are not used.</summary>
+    internal static bool Spoiled(string id) => id is Pack_ + "sand_end_2" or Pack_ + "sand_back_1";
+    private const string Pack_ = "mount_kit_v1_";
     /// <summary>The parts of one role of a kit.</summary>
     internal static CoverPlant[] Parts(string cover, string role) => Kits[cover][role];
     private static Dictionary<string, Dictionary<string, CoverPlant[]>> Read()
     {
         using var stream = typeof(MountainKit).Assembly.GetManifestResourceStream("MountainKit.json")!; using var document = JsonDocument.Parse(stream);
         var metre = document.RootElement.GetProperty("pixelsPerMetre").GetDouble();
-        return document.RootElement.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("role").GetString() != "ground").GroupBy(a => a.GetProperty("biome").GetString()!)
+        return document.RootElement.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("role").GetString() != "ground" && !Spoiled(a.GetProperty("id").GetString()!)).GroupBy(a => a.GetProperty("biome").GetString()!)
             .ToDictionary(b => "mount_" + b.Key, b => b.GroupBy(a => a.GetProperty("role").GetString()!).ToDictionary(r => r.Key, r => r.Select(a =>
             {
                 var rect = a.GetProperty("sourceRect"); double width = rect[2].GetInt32(), height = rect[3].GetInt32();

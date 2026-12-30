@@ -39,10 +39,12 @@ public sealed partial class NativeViewport
         if (covers.Empty || coverLibrary is not { } library) return;
         var wanted = covers.Kinds.SelectMany(k => TerrainCovers.Rows[k]).SelectMany(r => r.Plants).DistinctBy(p => p.LibraryId).Where(p => coverAsked.Add(p.LibraryId)).ToList();
         if (wanted.Count == 0) return;
+        coversLoading++;
         _ = Task.Run(async () =>
         {
-            var ready = new List<CoverUpload>();
-            foreach (var plant in wanted)
+            var ready = new List<CoverUpload>(); var broken = false;
+            await Parallel.ForEachAsync(wanted, new ParallelOptions { MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 2, 1, 6) }, async (plant, _) =>
+            {
                 try
                 {
                     var source = library.Find(plant.LibraryId);
@@ -62,12 +64,14 @@ public sealed partial class NativeViewport
                     // The far view gets its own copy that just fills a canvas: a halved one would be a blur there.
                     coverPictures[plant.LibraryId] = !plant.Mountain ? picture.UpTo(128) : size > CoverCell ? await Picture(CoverCell) : picture;
                     var tall = size > CoverCell && picture.Height <= size / 2 ? size / 2 : size; // a wide mountain needs half a square
-                    ready.Add(new(plant.LibraryId, size, tall, picture.Width, picture.Height,
-                        [.. picture.Levels.Select((level, i) => TextureBlocks.Pack(level, size >> i, Math.Max(1, tall >> i), true))]));
+                    var upload = new CoverUpload(plant.LibraryId, size, tall, picture.Width, picture.Height,
+                        [.. picture.Levels.Select((level, i) => TextureBlocks.Pack(level, size >> i, Math.Max(1, tall >> i), true))]);
+                    lock (ready) ready.Add(upload);
                 }
                 // A library without this picture: the forest stands without that tree.
-                catch (Exception error) when (error is IOException or InvalidDataException or NotSupportedException or KeyNotFoundException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { }
-            _ = Dispatcher.BeginInvoke(() => { terrainLook++; terrainDirty = true; coverUpload.AddRange(ready); renderDirty = true; });
+                catch (Exception error) when (error is IOException or InvalidDataException or NotSupportedException or KeyNotFoundException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { if (error is not KeyNotFoundException) broken = true; }
+            });
+            _ = Dispatcher.BeginInvoke(() => { coversLoading--; mapBroken |= broken; squaresAbsent.Clear(); coverUpload.AddRange(ready); renderDirty = true; });
         });
     }
     private readonly List<CoverUpload> coverUpload = [];

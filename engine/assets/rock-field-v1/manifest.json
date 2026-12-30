@@ -1,0 +1,2679 @@
+{
+  "schemaVersion": 1,
+  "id": "rock-field-v1",
+  "name": "THE END · Тел’фарен · Каменистые места",
+  "pixelsPerMetre": 96,
+  "assets": [
+    {
+      "id": "rock_field_v1_red_big_1",
+      "key": "red_big_1",
+      "name": "red big 1",
+      "group": "rocks",
+      "file": "red_big_1.png",
+      "imageWidth": 692,
+      "imageHeight": 436,
+      "sourceRect": [
+        8,
+        8,
+        676,
+        420
+      ],
+      "pivot": [
+        338,
+        386.40000000000003
+      ],
+      "composerHeight": 454.167,
+      "worldWidth": 7.208333,
+      "worldHeight": 4.541667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "big",
+      "sha256": "919c1d88fe54e6e0d60b9f09d2154dc7a19dd6dbb4f14e0d8fd8414bff24697a"
+    },
+    {
+      "id": "rock_field_v1_red_big_2",
+      "key": "red_big_2",
+      "name": "red big 2",
+      "group": "rocks",
+      "file": "red_big_2.png",
+      "imageWidth": 896,
+      "imageHeight": 623,
+      "sourceRect": [
+        8,
+        8,
+        880,
+        607
+      ],
+      "pivot": [
+        440,
+        558.44
+      ],
+      "composerHeight": 648.958,
+      "worldWidth": 9.333333,
+      "worldHeight": 6.489583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "big",
+      "sha256": "b0efbfdc0daa59591e4e46466d68e47f066a76665f3c023ee9b02d9487991f18"
+    },
+    {
+      "id": "rock_field_v1_red_big_3",
+      "key": "red_big_3",
+      "name": "red big 3",
+      "group": "rocks",
+      "file": "red_big_3.png",
+      "imageWidth": 896,
+      "imageHeight": 548,
+      "sourceRect": [
+        8,
+        8,
+        880,
+        532
+      ],
+      "pivot": [
+        440,
+        489.44
+      ],
+      "composerHeight": 570.833,
+      "worldWidth": 9.333333,
+      "worldHeight": 5.708333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "big",
+      "sha256": "db7e2e72a4a2e2c8a6b9578002082204f97df028c1254e7dbaf54ad8d49b643f"
+    },
+    {
+      "id": "rock_field_v1_red_big_4",
+      "key": "red_big_4",
+      "name": "red big 4",
+      "group": "rocks",
+      "file": "red_big_4.png",
+      "imageWidth": 896,
+      "imageHeight": 540,
+      "sourceRect": [
+        8,
+        8,
+        880,
+        524
+      ],
+      "pivot": [
+        440,
+        482.08000000000004
+      ],
+      "composerHeight": 562.5,
+      "worldWidth": 9.333333,
+      "worldHeight": 5.625,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "big",
+      "sha256": "9ac73ec304d81a0ed440ebcee2ed51e0d2786413f3aba1d92f8b0e29ae79c23c"
+    },
+    {
+      "id": "rock_field_v1_red_crack_1",
+      "key": "red_crack_1",
+      "name": "red crack 1",
+      "group": "rocks",
+      "file": "red_crack_1.png",
+      "imageWidth": 448,
+      "imageHeight": 69,
+      "sourceRect": [
+        13,
+        9,
+        421,
+        52
+      ],
+      "pivot": [
+        210.5,
+        47.84
+      ],
+      "composerHeight": 71.875,
+      "worldWidth": 4.666667,
+      "worldHeight": 0.71875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "crack",
+      "sha256": "36241ef8230206471e474b24542c62fea0d9c6117fb9ba6240e378cc612ebd50"
+    },
+    {
+      "id": "rock_field_v1_red_crack_2",
+      "key": "red_crack_2",
+      "name": "red crack 2",
+      "group": "rocks",
+      "file": "red_crack_2.png",
+      "imageWidth": 448,
+      "imageHeight": 180,
+      "sourceRect": [
+        15,
+        8,
+        424,
+        161
+      ],
+      "pivot": [
+        212,
+        148.12
+      ],
+      "composerHeight": 187.5,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "crack",
+      "sha256": "901501d44ff4b4eb2a9eb291e32e2c46202d346fd3c184a0827fd59107664ef7"
+    },
+    {
+      "id": "rock_field_v1_red_crack_3",
+      "key": "red_crack_3",
+      "name": "red crack 3",
+      "group": "rocks",
+      "file": "red_crack_3.png",
+      "imageWidth": 448,
+      "imageHeight": 116,
+      "sourceRect": [
+        10,
+        10,
+        426,
+        96
+      ],
+      "pivot": [
+        213,
+        88.32000000000001
+      ],
+      "composerHeight": 120.833,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.208333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "crack",
+      "sha256": "2eb482bc8b88126ee83a211438cd690864ce2a65802fb97a62c2abd99b629915"
+    },
+    {
+      "id": "rock_field_v1_red_edge_1",
+      "key": "red_edge_1",
+      "name": "red edge 1",
+      "group": "rocks",
+      "file": "red_edge_1.png",
+      "imageWidth": 577,
+      "imageHeight": 168,
+      "sourceRect": [
+        8,
+        8,
+        561,
+        152
+      ],
+      "pivot": [
+        280.5,
+        139.84
+      ],
+      "composerHeight": 175,
+      "worldWidth": 6.010417,
+      "worldHeight": 1.75,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "edge",
+      "sha256": "d929e684a4486fba2c8d065e1578b901aaca1ead5ec0f53dfdb4035bd3a26542"
+    },
+    {
+      "id": "rock_field_v1_red_edge_2",
+      "key": "red_edge_2",
+      "name": "red edge 2",
+      "group": "rocks",
+      "file": "red_edge_2.png",
+      "imageWidth": 640,
+      "imageHeight": 142,
+      "sourceRect": [
+        8,
+        8,
+        624,
+        126
+      ],
+      "pivot": [
+        312,
+        115.92
+      ],
+      "composerHeight": 147.917,
+      "worldWidth": 6.666667,
+      "worldHeight": 1.479167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "edge",
+      "sha256": "32e480d6c186a54727cec542a528d64c5599d7f2a95f662501f5712d24a50410"
+    },
+    {
+      "id": "rock_field_v1_red_edge_3",
+      "key": "red_edge_3",
+      "name": "red edge 3",
+      "group": "rocks",
+      "file": "red_edge_3.png",
+      "imageWidth": 640,
+      "imageHeight": 97,
+      "sourceRect": [
+        8,
+        8,
+        624,
+        81
+      ],
+      "pivot": [
+        312,
+        74.52000000000001
+      ],
+      "composerHeight": 101.042,
+      "worldWidth": 6.666667,
+      "worldHeight": 1.010417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "edge",
+      "sha256": "3124249b670e78522e1adae72492260799dfa3b63e85b4f4a556f7c8911e273b"
+    },
+    {
+      "id": "rock_field_v1_red_edge_4",
+      "key": "red_edge_4",
+      "name": "red edge 4",
+      "group": "rocks",
+      "file": "red_edge_4.png",
+      "imageWidth": 640,
+      "imageHeight": 70,
+      "sourceRect": [
+        8,
+        8,
+        624,
+        54
+      ],
+      "pivot": [
+        312,
+        49.68
+      ],
+      "composerHeight": 72.917,
+      "worldWidth": 6.666667,
+      "worldHeight": 0.729167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "edge",
+      "sha256": "8d7b4da8d08cda98d0eaddff5208bfa63f012df4f9fafd9e587343504042301b"
+    },
+    {
+      "id": "rock_field_v1_red_fang_1",
+      "key": "red_fang_1",
+      "name": "red fang 1",
+      "group": "rocks",
+      "file": "red_fang_1.png",
+      "imageWidth": 288,
+      "imageHeight": 402,
+      "sourceRect": [
+        8,
+        8,
+        272,
+        386
+      ],
+      "pivot": [
+        136,
+        355.12
+      ],
+      "composerHeight": 418.75,
+      "worldWidth": 3,
+      "worldHeight": 4.1875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "fang",
+      "sha256": "e0945e7aea6acc07c151ad3e8f61001c0618088a27116b55bd8f6257a518048a"
+    },
+    {
+      "id": "rock_field_v1_red_fang_2",
+      "key": "red_fang_2",
+      "name": "red fang 2",
+      "group": "rocks",
+      "file": "red_fang_2.png",
+      "imageWidth": 288,
+      "imageHeight": 288,
+      "sourceRect": [
+        8,
+        8,
+        272,
+        272
+      ],
+      "pivot": [
+        136,
+        250.24
+      ],
+      "composerHeight": 300,
+      "worldWidth": 3,
+      "worldHeight": 3,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "fang",
+      "sha256": "4f7ec8534d735f956ba75c7bf1ed6623914a4c08a763dd4ddd4dec2a0a784a5e"
+    },
+    {
+      "id": "rock_field_v1_red_fang_3",
+      "key": "red_fang_3",
+      "name": "red fang 3",
+      "group": "rocks",
+      "file": "red_fang_3.png",
+      "imageWidth": 254,
+      "imageHeight": 576,
+      "sourceRect": [
+        8,
+        8,
+        238,
+        560
+      ],
+      "pivot": [
+        119,
+        515.2
+      ],
+      "composerHeight": 600,
+      "worldWidth": 2.645833,
+      "worldHeight": 6,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "fang",
+      "sha256": "77de8dfe18ddd04425bcc35aa5c9608fdbb08805b9fab72973a54feec39c9765"
+    },
+    {
+      "id": "rock_field_v1_red_mid_1",
+      "key": "red_mid_1",
+      "name": "red mid 1",
+      "group": "rocks",
+      "file": "red_mid_1.png",
+      "imageWidth": 259,
+      "imageHeight": 181,
+      "sourceRect": [
+        8,
+        8,
+        243,
+        165
+      ],
+      "pivot": [
+        121.5,
+        151.8
+      ],
+      "composerHeight": 188.542,
+      "worldWidth": 2.697917,
+      "worldHeight": 1.885417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "mid",
+      "sha256": "45a95ad9fa525f184b435b370a5e6e2d988ef161a8748964b70918018d5eb2ba"
+    },
+    {
+      "id": "rock_field_v1_red_mid_2",
+      "key": "red_mid_2",
+      "name": "red mid 2",
+      "group": "rocks",
+      "file": "red_mid_2.png",
+      "imageWidth": 302,
+      "imageHeight": 112,
+      "sourceRect": [
+        8,
+        8,
+        286,
+        96
+      ],
+      "pivot": [
+        143,
+        88.32000000000001
+      ],
+      "composerHeight": 116.667,
+      "worldWidth": 3.145833,
+      "worldHeight": 1.166667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "mid",
+      "sha256": "b407a371302284b616366d331c738c33e2144635201ff7e4a92c27746173ee9e"
+    },
+    {
+      "id": "rock_field_v1_red_mid_3",
+      "key": "red_mid_3",
+      "name": "red mid 3",
+      "group": "rocks",
+      "file": "red_mid_3.png",
+      "imageWidth": 320,
+      "imageHeight": 105,
+      "sourceRect": [
+        8,
+        8,
+        304,
+        89
+      ],
+      "pivot": [
+        152,
+        81.88000000000001
+      ],
+      "composerHeight": 109.375,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.09375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "mid",
+      "sha256": "357f2f2f227688d292b38a95af2254be1e2c9506f91264ae792e453d0c2ed535"
+    },
+    {
+      "id": "rock_field_v1_red_mid_4",
+      "key": "red_mid_4",
+      "name": "red mid 4",
+      "group": "rocks",
+      "file": "red_mid_4.png",
+      "imageWidth": 314,
+      "imageHeight": 256,
+      "sourceRect": [
+        8,
+        8,
+        298,
+        240
+      ],
+      "pivot": [
+        149,
+        220.8
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 3.270833,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "mid",
+      "sha256": "3bb38fa2b57addeaadfb51c511ff2ec3f1d3ec6486918d7a027f2c331f2addb9"
+    },
+    {
+      "id": "rock_field_v1_red_mid_5",
+      "key": "red_mid_5",
+      "name": "red mid 5",
+      "group": "rocks",
+      "file": "red_mid_5.png",
+      "imageWidth": 320,
+      "imageHeight": 210,
+      "sourceRect": [
+        8,
+        8,
+        304,
+        194
+      ],
+      "pivot": [
+        152,
+        178.48000000000002
+      ],
+      "composerHeight": 218.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 2.1875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "mid",
+      "sha256": "7c9cbf5b9ba965f70eec4d8481161a0db9734a8185e0c94a071fb9ec3345cc58"
+    },
+    {
+      "id": "rock_field_v1_red_mid_6",
+      "key": "red_mid_6",
+      "name": "red mid 6",
+      "group": "rocks",
+      "file": "red_mid_6.png",
+      "imageWidth": 320,
+      "imageHeight": 210,
+      "sourceRect": [
+        8,
+        8,
+        304,
+        194
+      ],
+      "pivot": [
+        152,
+        178.48000000000002
+      ],
+      "composerHeight": 218.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 2.1875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "mid",
+      "sha256": "5b17d563c77b6eb99e85de192ce48c3683a2249a992a95442dca2d5d235ae9f3"
+    },
+    {
+      "id": "rock_field_v1_red_pile_1",
+      "key": "red_pile_1",
+      "name": "red pile 1",
+      "group": "rocks",
+      "file": "red_pile_1.png",
+      "imageWidth": 381,
+      "imageHeight": 99,
+      "sourceRect": [
+        8,
+        8,
+        365,
+        83
+      ],
+      "pivot": [
+        182.5,
+        76.36
+      ],
+      "composerHeight": 103.125,
+      "worldWidth": 3.96875,
+      "worldHeight": 1.03125,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "pile",
+      "sha256": "9c224b5587cb2ca14e18ce390a79a46d8f06e2607cb47cf3f885bbe7afb91c91"
+    },
+    {
+      "id": "rock_field_v1_red_pile_2",
+      "key": "red_pile_2",
+      "name": "red pile 2",
+      "group": "rocks",
+      "file": "red_pile_2.png",
+      "imageWidth": 448,
+      "imageHeight": 132,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        116
+      ],
+      "pivot": [
+        216,
+        106.72
+      ],
+      "composerHeight": 137.5,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "pile",
+      "sha256": "fbc2139e4b8eb593246f048aee8b9fd0df091d710d8394edc1aa101c36bce8c5"
+    },
+    {
+      "id": "rock_field_v1_red_pile_3",
+      "key": "red_pile_3",
+      "name": "red pile 3",
+      "group": "rocks",
+      "file": "red_pile_3.png",
+      "imageWidth": 448,
+      "imageHeight": 138,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        122
+      ],
+      "pivot": [
+        216,
+        112.24000000000001
+      ],
+      "composerHeight": 143.75,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.4375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "pile",
+      "sha256": "171fa1154ec11fd00ef8868e484f1503665bb3007f2f4e76dd6b5c68166821d5"
+    },
+    {
+      "id": "rock_field_v1_red_pile_4",
+      "key": "red_pile_4",
+      "name": "red pile 4",
+      "group": "rocks",
+      "file": "red_pile_4.png",
+      "imageWidth": 448,
+      "imageHeight": 131,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        115
+      ],
+      "pivot": [
+        216,
+        105.80000000000001
+      ],
+      "composerHeight": 136.458,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.364583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "pile",
+      "sha256": "d2ce98b2d1ef1cc5ad0d4d3baf64e6f6f37e10f2e3cead9fdb9d3786ebeb91b4"
+    },
+    {
+      "id": "rock_field_v1_red_scree_1",
+      "key": "red_scree_1",
+      "name": "red scree 1",
+      "group": "rocks",
+      "file": "red_scree_1.png",
+      "imageWidth": 433,
+      "imageHeight": 142,
+      "sourceRect": [
+        8,
+        8,
+        417,
+        126
+      ],
+      "pivot": [
+        208.5,
+        115.92
+      ],
+      "composerHeight": 147.917,
+      "worldWidth": 4.510417,
+      "worldHeight": 1.479167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "scree",
+      "sha256": "48776725f523d4aee050509273402d4507c1f04628c7869ff044c7dff1bf60cf"
+    },
+    {
+      "id": "rock_field_v1_red_scree_2",
+      "key": "red_scree_2",
+      "name": "red scree 2",
+      "group": "rocks",
+      "file": "red_scree_2.png",
+      "imageWidth": 448,
+      "imageHeight": 57,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        41
+      ],
+      "pivot": [
+        216,
+        37.72
+      ],
+      "composerHeight": 59.375,
+      "worldWidth": 4.666667,
+      "worldHeight": 0.59375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "scree",
+      "sha256": "a415a4b91a6887c535340b7215e3a10e64beec51e4f6973b1e076947e2db5e44"
+    },
+    {
+      "id": "rock_field_v1_red_scree_3",
+      "key": "red_scree_3",
+      "name": "red scree 3",
+      "group": "rocks",
+      "file": "red_scree_3.png",
+      "imageWidth": 448,
+      "imageHeight": 193,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        177
+      ],
+      "pivot": [
+        216,
+        162.84
+      ],
+      "composerHeight": 201.042,
+      "worldWidth": 4.666667,
+      "worldHeight": 2.010417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "scree",
+      "sha256": "3c2ae195eba56a6f5c482776d0311a53685448e3c9fab1e5bac9d0d1a45e444d"
+    },
+    {
+      "id": "rock_field_v1_red_scree_4",
+      "key": "red_scree_4",
+      "name": "red scree 4",
+      "group": "rocks",
+      "file": "red_scree_4.png",
+      "imageWidth": 440,
+      "imageHeight": 224,
+      "sourceRect": [
+        8,
+        8,
+        424,
+        208
+      ],
+      "pivot": [
+        212,
+        191.36
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 4.583333,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "scree",
+      "sha256": "da3b59745e43236b149aedc6abbb2eeeac4bd22048cc175728beda4d3ebbd107"
+    },
+    {
+      "id": "rock_field_v1_red_scree_5",
+      "key": "red_scree_5",
+      "name": "red scree 5",
+      "group": "rocks",
+      "file": "red_scree_5.png",
+      "imageWidth": 448,
+      "imageHeight": 125,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        109
+      ],
+      "pivot": [
+        216,
+        100.28
+      ],
+      "composerHeight": 130.208,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.302083,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "scree",
+      "sha256": "9f15c689c8f0c52b61327a4c541d4546071bf4db59b4b3c832019f158aefdd44"
+    },
+    {
+      "id": "rock_field_v1_red_scree_6",
+      "key": "red_scree_6",
+      "name": "red scree 6",
+      "group": "rocks",
+      "file": "red_scree_6.png",
+      "imageWidth": 448,
+      "imageHeight": 164,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        148
+      ],
+      "pivot": [
+        216,
+        136.16
+      ],
+      "composerHeight": 170.833,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.708333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "scree",
+      "sha256": "90aabaab310d04114f71a6fbaa2490ab738ac05ab9cb5c809f6826d8758c8fe0"
+    },
+    {
+      "id": "rock_field_v1_red_slab_1",
+      "key": "red_slab_1",
+      "name": "red slab 1",
+      "group": "rocks",
+      "file": "red_slab_1.png",
+      "imageWidth": 560,
+      "imageHeight": 221,
+      "sourceRect": [
+        8,
+        8,
+        544,
+        205
+      ],
+      "pivot": [
+        272,
+        188.6
+      ],
+      "composerHeight": 230.208,
+      "worldWidth": 5.833333,
+      "worldHeight": 2.302083,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "slab",
+      "sha256": "31ce43d677bff53efd167d10addf4e2d407d7d2975e0586305374cd24aa517a1"
+    },
+    {
+      "id": "rock_field_v1_red_slab_2",
+      "key": "red_slab_2",
+      "name": "red slab 2",
+      "group": "rocks",
+      "file": "red_slab_2.png",
+      "imageWidth": 576,
+      "imageHeight": 152,
+      "sourceRect": [
+        8,
+        8,
+        560,
+        136
+      ],
+      "pivot": [
+        280,
+        125.12
+      ],
+      "composerHeight": 158.333,
+      "worldWidth": 6,
+      "worldHeight": 1.583333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "slab",
+      "sha256": "af9811c29a201b37d8d4ab296af4b1dbb3ededc691f557ed9c45800793105d06"
+    },
+    {
+      "id": "rock_field_v1_red_slab_3",
+      "key": "red_slab_3",
+      "name": "red slab 3",
+      "group": "rocks",
+      "file": "red_slab_3.png",
+      "imageWidth": 576,
+      "imageHeight": 186,
+      "sourceRect": [
+        8,
+        8,
+        560,
+        170
+      ],
+      "pivot": [
+        280,
+        156.4
+      ],
+      "composerHeight": 193.75,
+      "worldWidth": 6,
+      "worldHeight": 1.9375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "slab",
+      "sha256": "88989c4c5e00558b93d1e680fb4e28eb05e84ac7596e459b99f2b7a05fec26a9"
+    },
+    {
+      "id": "rock_field_v1_red_slab_4",
+      "key": "red_slab_4",
+      "name": "red slab 4",
+      "group": "rocks",
+      "file": "red_slab_4.png",
+      "imageWidth": 576,
+      "imageHeight": 186,
+      "sourceRect": [
+        8,
+        8,
+        560,
+        170
+      ],
+      "pivot": [
+        280,
+        156.4
+      ],
+      "composerHeight": 193.75,
+      "worldWidth": 6,
+      "worldHeight": 1.9375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "slab",
+      "sha256": "be07f07b3cb3072c5b8d06cd51425928db418df412de4a1b437f0f1a96c5c522"
+    },
+    {
+      "id": "rock_field_v1_red_small_1",
+      "key": "red_small_1",
+      "name": "red small 1",
+      "group": "rocks",
+      "file": "red_small_1.png",
+      "imageWidth": 121,
+      "imageHeight": 47,
+      "sourceRect": [
+        8,
+        8,
+        105,
+        31
+      ],
+      "pivot": [
+        52.5,
+        28.52
+      ],
+      "composerHeight": 48.958,
+      "worldWidth": 1.260417,
+      "worldHeight": 0.489583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "5c864f5e773c96946d16ef747fd64fa039d75f9d0f0df9dc37bdef71a4289fc5"
+    },
+    {
+      "id": "rock_field_v1_red_small_2",
+      "key": "red_small_2",
+      "name": "red small 2",
+      "group": "rocks",
+      "file": "red_small_2.png",
+      "imageWidth": 144,
+      "imageHeight": 71,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        55
+      ],
+      "pivot": [
+        64,
+        50.6
+      ],
+      "composerHeight": 73.958,
+      "worldWidth": 1.5,
+      "worldHeight": 0.739583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "ba13755236da0b8037205cd24de8f4b0ab8d40c28e25d64c31bf9004c177ea5b"
+    },
+    {
+      "id": "rock_field_v1_red_small_3",
+      "key": "red_small_3",
+      "name": "red small 3",
+      "group": "rocks",
+      "file": "red_small_3.png",
+      "imageWidth": 144,
+      "imageHeight": 95,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        79
+      ],
+      "pivot": [
+        64,
+        72.68
+      ],
+      "composerHeight": 98.958,
+      "worldWidth": 1.5,
+      "worldHeight": 0.989583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "e9703c5b1918ebe29cd2f2850a2cd243919cae5354a41860f96d9c3dcbe5acce"
+    },
+    {
+      "id": "rock_field_v1_red_small_4",
+      "key": "red_small_4",
+      "name": "red small 4",
+      "group": "rocks",
+      "file": "red_small_4.png",
+      "imageWidth": 144,
+      "imageHeight": 92,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        76
+      ],
+      "pivot": [
+        64,
+        69.92
+      ],
+      "composerHeight": 95.833,
+      "worldWidth": 1.5,
+      "worldHeight": 0.958333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "c9cb297239860b188d894af74134b7490add0a1586a55da624c83d19007633f4"
+    },
+    {
+      "id": "rock_field_v1_red_small_5",
+      "key": "red_small_5",
+      "name": "red small 5",
+      "group": "rocks",
+      "file": "red_small_5.png",
+      "imageWidth": 144,
+      "imageHeight": 87,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        71
+      ],
+      "pivot": [
+        64,
+        65.32000000000001
+      ],
+      "composerHeight": 90.625,
+      "worldWidth": 1.5,
+      "worldHeight": 0.90625,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "446c055d7379e788ffe1d496fd2bc777e681c9df2d00d2d16e2dfa732cbe8061"
+    },
+    {
+      "id": "rock_field_v1_red_small_6",
+      "key": "red_small_6",
+      "name": "red small 6",
+      "group": "rocks",
+      "file": "red_small_6.png",
+      "imageWidth": 144,
+      "imageHeight": 97,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        81
+      ],
+      "pivot": [
+        64,
+        74.52000000000001
+      ],
+      "composerHeight": 101.042,
+      "worldWidth": 1.5,
+      "worldHeight": 1.010417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "5d80c3053595804622030de2fb08917b1727793194c20bc71903ae47acadf258"
+    },
+    {
+      "id": "rock_field_v1_red_small_7",
+      "key": "red_small_7",
+      "name": "red small 7",
+      "group": "rocks",
+      "file": "red_small_7.png",
+      "imageWidth": 144,
+      "imageHeight": 94,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        78
+      ],
+      "pivot": [
+        64,
+        71.76
+      ],
+      "composerHeight": 97.917,
+      "worldWidth": 1.5,
+      "worldHeight": 0.979167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "ce39e64fe14e0e24db7881c7fc99598b4e417e2c403892d527ae50a5bfb908b2"
+    },
+    {
+      "id": "rock_field_v1_red_small_8",
+      "key": "red_small_8",
+      "name": "red small 8",
+      "group": "rocks",
+      "file": "red_small_8.png",
+      "imageWidth": 144,
+      "imageHeight": 99,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        83
+      ],
+      "pivot": [
+        64,
+        76.36
+      ],
+      "composerHeight": 103.125,
+      "worldWidth": 1.5,
+      "worldHeight": 1.03125,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "red",
+      "part": "small",
+      "sha256": "f156e718455b734608c6e813b7206f89d30f9d3aaa636cdd00427dfdc7400003"
+    },
+    {
+      "id": "rock_field_v1_ash_big_1",
+      "key": "ash_big_1",
+      "name": "ash big 1",
+      "group": "rocks",
+      "file": "ash_big_1.png",
+      "imageWidth": 692,
+      "imageHeight": 436,
+      "sourceRect": [
+        8,
+        8,
+        676,
+        420
+      ],
+      "pivot": [
+        338,
+        386.40000000000003
+      ],
+      "composerHeight": 454.167,
+      "worldWidth": 7.208333,
+      "worldHeight": 4.541667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "big",
+      "sha256": "4e2fa86ffddc87d088947b6c6daa7d431e7c0cea6801492074245fa9bb0dd4f3"
+    },
+    {
+      "id": "rock_field_v1_ash_big_2",
+      "key": "ash_big_2",
+      "name": "ash big 2",
+      "group": "rocks",
+      "file": "ash_big_2.png",
+      "imageWidth": 896,
+      "imageHeight": 623,
+      "sourceRect": [
+        8,
+        8,
+        880,
+        607
+      ],
+      "pivot": [
+        440,
+        558.44
+      ],
+      "composerHeight": 648.958,
+      "worldWidth": 9.333333,
+      "worldHeight": 6.489583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "big",
+      "sha256": "b7b4079a89bf75cb80d33b07f80c40865f3845f77039c749f3ac8f3f8db03619"
+    },
+    {
+      "id": "rock_field_v1_ash_big_3",
+      "key": "ash_big_3",
+      "name": "ash big 3",
+      "group": "rocks",
+      "file": "ash_big_3.png",
+      "imageWidth": 896,
+      "imageHeight": 548,
+      "sourceRect": [
+        8,
+        8,
+        880,
+        532
+      ],
+      "pivot": [
+        440,
+        489.44
+      ],
+      "composerHeight": 570.833,
+      "worldWidth": 9.333333,
+      "worldHeight": 5.708333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "big",
+      "sha256": "ad73a7b2fc0a35b13fd3927b967cf652866f95d89db9adabdda2acaebfa583da"
+    },
+    {
+      "id": "rock_field_v1_ash_big_4",
+      "key": "ash_big_4",
+      "name": "ash big 4",
+      "group": "rocks",
+      "file": "ash_big_4.png",
+      "imageWidth": 896,
+      "imageHeight": 540,
+      "sourceRect": [
+        8,
+        8,
+        880,
+        524
+      ],
+      "pivot": [
+        440,
+        482.08000000000004
+      ],
+      "composerHeight": 562.5,
+      "worldWidth": 9.333333,
+      "worldHeight": 5.625,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "big",
+      "sha256": "0c24f74d2d5af929e262b91933479386b763b37e31b3fbb1114f2809fc7ffcca"
+    },
+    {
+      "id": "rock_field_v1_ash_crack_1",
+      "key": "ash_crack_1",
+      "name": "ash crack 1",
+      "group": "rocks",
+      "file": "ash_crack_1.png",
+      "imageWidth": 448,
+      "imageHeight": 69,
+      "sourceRect": [
+        13,
+        9,
+        421,
+        52
+      ],
+      "pivot": [
+        210.5,
+        47.84
+      ],
+      "composerHeight": 71.875,
+      "worldWidth": 4.666667,
+      "worldHeight": 0.71875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "crack",
+      "sha256": "561885782f440e4d0da2ec453d564b41e9ff8bebd55fb7f8fd0aa2d08121c1a2"
+    },
+    {
+      "id": "rock_field_v1_ash_crack_2",
+      "key": "ash_crack_2",
+      "name": "ash crack 2",
+      "group": "rocks",
+      "file": "ash_crack_2.png",
+      "imageWidth": 448,
+      "imageHeight": 180,
+      "sourceRect": [
+        15,
+        8,
+        424,
+        161
+      ],
+      "pivot": [
+        212,
+        148.12
+      ],
+      "composerHeight": 187.5,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "crack",
+      "sha256": "5f75e99d2a16d4029e7c598a564d740838e43f7746758d21553cfc54cb73066d"
+    },
+    {
+      "id": "rock_field_v1_ash_crack_3",
+      "key": "ash_crack_3",
+      "name": "ash crack 3",
+      "group": "rocks",
+      "file": "ash_crack_3.png",
+      "imageWidth": 448,
+      "imageHeight": 116,
+      "sourceRect": [
+        10,
+        10,
+        426,
+        96
+      ],
+      "pivot": [
+        213,
+        88.32000000000001
+      ],
+      "composerHeight": 120.833,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.208333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "crack",
+      "sha256": "36821a6e81ce81ecbf711f9c7f3b104c073e114363699bd82ada28d57db3d003"
+    },
+    {
+      "id": "rock_field_v1_ash_edge_1",
+      "key": "ash_edge_1",
+      "name": "ash edge 1",
+      "group": "rocks",
+      "file": "ash_edge_1.png",
+      "imageWidth": 577,
+      "imageHeight": 168,
+      "sourceRect": [
+        8,
+        8,
+        561,
+        152
+      ],
+      "pivot": [
+        280.5,
+        139.84
+      ],
+      "composerHeight": 175,
+      "worldWidth": 6.010417,
+      "worldHeight": 1.75,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "edge",
+      "sha256": "555f93526c0b28239f7177e032aaadb9d87a1b66905960e82c6fd130ce8016a6"
+    },
+    {
+      "id": "rock_field_v1_ash_edge_2",
+      "key": "ash_edge_2",
+      "name": "ash edge 2",
+      "group": "rocks",
+      "file": "ash_edge_2.png",
+      "imageWidth": 640,
+      "imageHeight": 142,
+      "sourceRect": [
+        8,
+        8,
+        624,
+        126
+      ],
+      "pivot": [
+        312,
+        115.92
+      ],
+      "composerHeight": 147.917,
+      "worldWidth": 6.666667,
+      "worldHeight": 1.479167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "edge",
+      "sha256": "1b476fa2dbac98bb7f41ad1f1f2e27e0f1b7fc27981a45676f36251613de320d"
+    },
+    {
+      "id": "rock_field_v1_ash_edge_3",
+      "key": "ash_edge_3",
+      "name": "ash edge 3",
+      "group": "rocks",
+      "file": "ash_edge_3.png",
+      "imageWidth": 640,
+      "imageHeight": 97,
+      "sourceRect": [
+        8,
+        8,
+        624,
+        81
+      ],
+      "pivot": [
+        312,
+        74.52000000000001
+      ],
+      "composerHeight": 101.042,
+      "worldWidth": 6.666667,
+      "worldHeight": 1.010417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "edge",
+      "sha256": "82f7a57292825188b0dd617922ac703caa1fb5c390a62189c81a19bf7beb45fc"
+    },
+    {
+      "id": "rock_field_v1_ash_edge_4",
+      "key": "ash_edge_4",
+      "name": "ash edge 4",
+      "group": "rocks",
+      "file": "ash_edge_4.png",
+      "imageWidth": 640,
+      "imageHeight": 70,
+      "sourceRect": [
+        8,
+        8,
+        624,
+        54
+      ],
+      "pivot": [
+        312,
+        49.68
+      ],
+      "composerHeight": 72.917,
+      "worldWidth": 6.666667,
+      "worldHeight": 0.729167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "edge",
+      "sha256": "29c9ccd0830afbde2bf3e0a3ea8f8355a261d1a2086bd24b191e334a465e1556"
+    },
+    {
+      "id": "rock_field_v1_ash_fang_1",
+      "key": "ash_fang_1",
+      "name": "ash fang 1",
+      "group": "rocks",
+      "file": "ash_fang_1.png",
+      "imageWidth": 288,
+      "imageHeight": 402,
+      "sourceRect": [
+        8,
+        8,
+        272,
+        386
+      ],
+      "pivot": [
+        136,
+        355.12
+      ],
+      "composerHeight": 418.75,
+      "worldWidth": 3,
+      "worldHeight": 4.1875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "fang",
+      "sha256": "e265bf38faf05362c30c4470f9125e28b18079985420058fbd50e58d6f99c4c0"
+    },
+    {
+      "id": "rock_field_v1_ash_fang_2",
+      "key": "ash_fang_2",
+      "name": "ash fang 2",
+      "group": "rocks",
+      "file": "ash_fang_2.png",
+      "imageWidth": 288,
+      "imageHeight": 288,
+      "sourceRect": [
+        8,
+        8,
+        272,
+        272
+      ],
+      "pivot": [
+        136,
+        250.24
+      ],
+      "composerHeight": 300,
+      "worldWidth": 3,
+      "worldHeight": 3,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "fang",
+      "sha256": "75c35ac4d8c070bc6fd177734af0fbaead933f2b1e95c0389fa5bccec9cec944"
+    },
+    {
+      "id": "rock_field_v1_ash_fang_3",
+      "key": "ash_fang_3",
+      "name": "ash fang 3",
+      "group": "rocks",
+      "file": "ash_fang_3.png",
+      "imageWidth": 254,
+      "imageHeight": 576,
+      "sourceRect": [
+        8,
+        8,
+        238,
+        560
+      ],
+      "pivot": [
+        119,
+        515.2
+      ],
+      "composerHeight": 600,
+      "worldWidth": 2.645833,
+      "worldHeight": 6,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "fang",
+      "sha256": "9391c894ea5feb6e80ce267368da5f37e5ab913dc06472bd66f02985ef25c636"
+    },
+    {
+      "id": "rock_field_v1_ash_mid_1",
+      "key": "ash_mid_1",
+      "name": "ash mid 1",
+      "group": "rocks",
+      "file": "ash_mid_1.png",
+      "imageWidth": 259,
+      "imageHeight": 181,
+      "sourceRect": [
+        8,
+        8,
+        243,
+        165
+      ],
+      "pivot": [
+        121.5,
+        151.8
+      ],
+      "composerHeight": 188.542,
+      "worldWidth": 2.697917,
+      "worldHeight": 1.885417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "mid",
+      "sha256": "6d308b78fb311a8c3e371fcf8ac376b665d99ec0ddf5c43deb4793905bd3f03b"
+    },
+    {
+      "id": "rock_field_v1_ash_mid_2",
+      "key": "ash_mid_2",
+      "name": "ash mid 2",
+      "group": "rocks",
+      "file": "ash_mid_2.png",
+      "imageWidth": 302,
+      "imageHeight": 112,
+      "sourceRect": [
+        8,
+        8,
+        286,
+        96
+      ],
+      "pivot": [
+        143,
+        88.32000000000001
+      ],
+      "composerHeight": 116.667,
+      "worldWidth": 3.145833,
+      "worldHeight": 1.166667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "mid",
+      "sha256": "09fb427d35dab228fdce790a5d9e8297a46d9ebc16006bd85169716638cf81d3"
+    },
+    {
+      "id": "rock_field_v1_ash_mid_3",
+      "key": "ash_mid_3",
+      "name": "ash mid 3",
+      "group": "rocks",
+      "file": "ash_mid_3.png",
+      "imageWidth": 320,
+      "imageHeight": 105,
+      "sourceRect": [
+        8,
+        8,
+        304,
+        89
+      ],
+      "pivot": [
+        152,
+        81.88000000000001
+      ],
+      "composerHeight": 109.375,
+      "worldWidth": 3.333333,
+      "worldHeight": 1.09375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "mid",
+      "sha256": "5de94f9549fd870334e6bd64277fa646c51398c79311ea6866a2f130eb5ef092"
+    },
+    {
+      "id": "rock_field_v1_ash_mid_4",
+      "key": "ash_mid_4",
+      "name": "ash mid 4",
+      "group": "rocks",
+      "file": "ash_mid_4.png",
+      "imageWidth": 314,
+      "imageHeight": 256,
+      "sourceRect": [
+        8,
+        8,
+        298,
+        240
+      ],
+      "pivot": [
+        149,
+        220.8
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 3.270833,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "mid",
+      "sha256": "9474ce91a15af05af04555919e0c1a6915b4c0be394266260490c272ef92c604"
+    },
+    {
+      "id": "rock_field_v1_ash_mid_5",
+      "key": "ash_mid_5",
+      "name": "ash mid 5",
+      "group": "rocks",
+      "file": "ash_mid_5.png",
+      "imageWidth": 320,
+      "imageHeight": 210,
+      "sourceRect": [
+        8,
+        8,
+        304,
+        194
+      ],
+      "pivot": [
+        152,
+        178.48000000000002
+      ],
+      "composerHeight": 218.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 2.1875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "mid",
+      "sha256": "1ff8f119125c7649c42efa4ac21d647cc5c913cb7fe368cb3a7b41c73f32aef0"
+    },
+    {
+      "id": "rock_field_v1_ash_mid_6",
+      "key": "ash_mid_6",
+      "name": "ash mid 6",
+      "group": "rocks",
+      "file": "ash_mid_6.png",
+      "imageWidth": 320,
+      "imageHeight": 210,
+      "sourceRect": [
+        8,
+        8,
+        304,
+        194
+      ],
+      "pivot": [
+        152,
+        178.48000000000002
+      ],
+      "composerHeight": 218.75,
+      "worldWidth": 3.333333,
+      "worldHeight": 2.1875,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "mid",
+      "sha256": "9581035c33cbf8feb6ee348306d77311de53d5861141d8fe690bf8a5f7346e4d"
+    },
+    {
+      "id": "rock_field_v1_ash_pile_1",
+      "key": "ash_pile_1",
+      "name": "ash pile 1",
+      "group": "rocks",
+      "file": "ash_pile_1.png",
+      "imageWidth": 381,
+      "imageHeight": 99,
+      "sourceRect": [
+        8,
+        8,
+        365,
+        83
+      ],
+      "pivot": [
+        182.5,
+        76.36
+      ],
+      "composerHeight": 103.125,
+      "worldWidth": 3.96875,
+      "worldHeight": 1.03125,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "pile",
+      "sha256": "3b5724d307c4726397e32a4af725959309edd584a506d20cc5e6112ed0d01619"
+    },
+    {
+      "id": "rock_field_v1_ash_pile_2",
+      "key": "ash_pile_2",
+      "name": "ash pile 2",
+      "group": "rocks",
+      "file": "ash_pile_2.png",
+      "imageWidth": 448,
+      "imageHeight": 132,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        116
+      ],
+      "pivot": [
+        216,
+        106.72
+      ],
+      "composerHeight": 137.5,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "pile",
+      "sha256": "5aee6505527673c13018277a530609d8090b6a6200aa856c25e91d328f802d92"
+    },
+    {
+      "id": "rock_field_v1_ash_pile_3",
+      "key": "ash_pile_3",
+      "name": "ash pile 3",
+      "group": "rocks",
+      "file": "ash_pile_3.png",
+      "imageWidth": 448,
+      "imageHeight": 138,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        122
+      ],
+      "pivot": [
+        216,
+        112.24000000000001
+      ],
+      "composerHeight": 143.75,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.4375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "pile",
+      "sha256": "6613bb1bb2858688f5ba2ce490b129e0e2383285700882ffc8c8ee5a45583e8f"
+    },
+    {
+      "id": "rock_field_v1_ash_pile_4",
+      "key": "ash_pile_4",
+      "name": "ash pile 4",
+      "group": "rocks",
+      "file": "ash_pile_4.png",
+      "imageWidth": 448,
+      "imageHeight": 131,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        115
+      ],
+      "pivot": [
+        216,
+        105.80000000000001
+      ],
+      "composerHeight": 136.458,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.364583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "pile",
+      "sha256": "0f0488b67e45436a76ec1c255515fb7c4668ab2065e5cf45d8197aba9003f824"
+    },
+    {
+      "id": "rock_field_v1_ash_scree_1",
+      "key": "ash_scree_1",
+      "name": "ash scree 1",
+      "group": "rocks",
+      "file": "ash_scree_1.png",
+      "imageWidth": 433,
+      "imageHeight": 142,
+      "sourceRect": [
+        8,
+        8,
+        417,
+        126
+      ],
+      "pivot": [
+        208.5,
+        115.92
+      ],
+      "composerHeight": 147.917,
+      "worldWidth": 4.510417,
+      "worldHeight": 1.479167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "scree",
+      "sha256": "dbe83af7d1a06433589bedba59ab69d143aa54ba09bcd802a456563d0f5aaa8f"
+    },
+    {
+      "id": "rock_field_v1_ash_scree_2",
+      "key": "ash_scree_2",
+      "name": "ash scree 2",
+      "group": "rocks",
+      "file": "ash_scree_2.png",
+      "imageWidth": 448,
+      "imageHeight": 57,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        41
+      ],
+      "pivot": [
+        216,
+        37.72
+      ],
+      "composerHeight": 59.375,
+      "worldWidth": 4.666667,
+      "worldHeight": 0.59375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "scree",
+      "sha256": "8ca396071552754e8af52352dad810b456ab200324f5a8f76fe2191e358fe3bb"
+    },
+    {
+      "id": "rock_field_v1_ash_scree_3",
+      "key": "ash_scree_3",
+      "name": "ash scree 3",
+      "group": "rocks",
+      "file": "ash_scree_3.png",
+      "imageWidth": 448,
+      "imageHeight": 193,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        177
+      ],
+      "pivot": [
+        216,
+        162.84
+      ],
+      "composerHeight": 201.042,
+      "worldWidth": 4.666667,
+      "worldHeight": 2.010417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "scree",
+      "sha256": "6f20ad712a8e039b3cee510b414d8b15a012f6ddf9f5f2056ff3f836c12a82a3"
+    },
+    {
+      "id": "rock_field_v1_ash_scree_4",
+      "key": "ash_scree_4",
+      "name": "ash scree 4",
+      "group": "rocks",
+      "file": "ash_scree_4.png",
+      "imageWidth": 440,
+      "imageHeight": 224,
+      "sourceRect": [
+        8,
+        8,
+        424,
+        208
+      ],
+      "pivot": [
+        212,
+        191.36
+      ],
+      "composerHeight": 233.333,
+      "worldWidth": 4.583333,
+      "worldHeight": 2.333333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "scree",
+      "sha256": "913670cd895e9e8a076a83b96c10acf3fdc951b58cde70748cd0a17714fcdbc8"
+    },
+    {
+      "id": "rock_field_v1_ash_scree_5",
+      "key": "ash_scree_5",
+      "name": "ash scree 5",
+      "group": "rocks",
+      "file": "ash_scree_5.png",
+      "imageWidth": 448,
+      "imageHeight": 125,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        109
+      ],
+      "pivot": [
+        216,
+        100.28
+      ],
+      "composerHeight": 130.208,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.302083,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "scree",
+      "sha256": "c3ea2afdf1db4de08e3e950ca9b34bc144ae08bbead9abaf3000f48f76c278bf"
+    },
+    {
+      "id": "rock_field_v1_ash_scree_6",
+      "key": "ash_scree_6",
+      "name": "ash scree 6",
+      "group": "rocks",
+      "file": "ash_scree_6.png",
+      "imageWidth": 448,
+      "imageHeight": 164,
+      "sourceRect": [
+        8,
+        8,
+        432,
+        148
+      ],
+      "pivot": [
+        216,
+        136.16
+      ],
+      "composerHeight": 170.833,
+      "worldWidth": 4.666667,
+      "worldHeight": 1.708333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "scree",
+      "sha256": "bf44a143d434b9ded5756433c6cb30ba9ec81b140a5507eb8feaa7728ae401ee"
+    },
+    {
+      "id": "rock_field_v1_ash_slab_1",
+      "key": "ash_slab_1",
+      "name": "ash slab 1",
+      "group": "rocks",
+      "file": "ash_slab_1.png",
+      "imageWidth": 560,
+      "imageHeight": 221,
+      "sourceRect": [
+        8,
+        8,
+        544,
+        205
+      ],
+      "pivot": [
+        272,
+        188.6
+      ],
+      "composerHeight": 230.208,
+      "worldWidth": 5.833333,
+      "worldHeight": 2.302083,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "slab",
+      "sha256": "af2329c5c31ca4aeb81a6c8b61fa6105742fa4c0fee91610f7142c15603f0717"
+    },
+    {
+      "id": "rock_field_v1_ash_slab_2",
+      "key": "ash_slab_2",
+      "name": "ash slab 2",
+      "group": "rocks",
+      "file": "ash_slab_2.png",
+      "imageWidth": 576,
+      "imageHeight": 152,
+      "sourceRect": [
+        8,
+        8,
+        560,
+        136
+      ],
+      "pivot": [
+        280,
+        125.12
+      ],
+      "composerHeight": 158.333,
+      "worldWidth": 6,
+      "worldHeight": 1.583333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "slab",
+      "sha256": "4763c67b6fad02de749b7e04ca944900c87e7f76a455d46ce406dd4c95769029"
+    },
+    {
+      "id": "rock_field_v1_ash_slab_3",
+      "key": "ash_slab_3",
+      "name": "ash slab 3",
+      "group": "rocks",
+      "file": "ash_slab_3.png",
+      "imageWidth": 576,
+      "imageHeight": 186,
+      "sourceRect": [
+        8,
+        8,
+        560,
+        170
+      ],
+      "pivot": [
+        280,
+        156.4
+      ],
+      "composerHeight": 193.75,
+      "worldWidth": 6,
+      "worldHeight": 1.9375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "slab",
+      "sha256": "a0048b6cefdf255a8ed452944cc8299daa52e212e8b7ef7d0d0098df6b6ca724"
+    },
+    {
+      "id": "rock_field_v1_ash_slab_4",
+      "key": "ash_slab_4",
+      "name": "ash slab 4",
+      "group": "rocks",
+      "file": "ash_slab_4.png",
+      "imageWidth": 576,
+      "imageHeight": 186,
+      "sourceRect": [
+        8,
+        8,
+        560,
+        170
+      ],
+      "pivot": [
+        280,
+        156.4
+      ],
+      "composerHeight": 193.75,
+      "worldWidth": 6,
+      "worldHeight": 1.9375,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "slab",
+      "sha256": "aa78fdc7187f6cbfbfd15a74c5d6ef05bf998f0000220c362e156c4eb2b7e36e"
+    },
+    {
+      "id": "rock_field_v1_ash_small_1",
+      "key": "ash_small_1",
+      "name": "ash small 1",
+      "group": "rocks",
+      "file": "ash_small_1.png",
+      "imageWidth": 121,
+      "imageHeight": 47,
+      "sourceRect": [
+        8,
+        8,
+        105,
+        31
+      ],
+      "pivot": [
+        52.5,
+        28.52
+      ],
+      "composerHeight": 48.958,
+      "worldWidth": 1.260417,
+      "worldHeight": 0.489583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "f40ac60eb2dc31dae400dd11ba906f9c1a3c7102ecb9f9d7683cc30994a73ab4"
+    },
+    {
+      "id": "rock_field_v1_ash_small_2",
+      "key": "ash_small_2",
+      "name": "ash small 2",
+      "group": "rocks",
+      "file": "ash_small_2.png",
+      "imageWidth": 144,
+      "imageHeight": 71,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        55
+      ],
+      "pivot": [
+        64,
+        50.6
+      ],
+      "composerHeight": 73.958,
+      "worldWidth": 1.5,
+      "worldHeight": 0.739583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "faa8f3e4f14b053b916f62277b3803d1c5d6b49c4370c08952094c9b5e420269"
+    },
+    {
+      "id": "rock_field_v1_ash_small_3",
+      "key": "ash_small_3",
+      "name": "ash small 3",
+      "group": "rocks",
+      "file": "ash_small_3.png",
+      "imageWidth": 144,
+      "imageHeight": 95,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        79
+      ],
+      "pivot": [
+        64,
+        72.68
+      ],
+      "composerHeight": 98.958,
+      "worldWidth": 1.5,
+      "worldHeight": 0.989583,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "030251a4d20d2560daf8d19168e514b10ddeb42644759050e5dea374eb2151ef"
+    },
+    {
+      "id": "rock_field_v1_ash_small_4",
+      "key": "ash_small_4",
+      "name": "ash small 4",
+      "group": "rocks",
+      "file": "ash_small_4.png",
+      "imageWidth": 144,
+      "imageHeight": 92,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        76
+      ],
+      "pivot": [
+        64,
+        69.92
+      ],
+      "composerHeight": 95.833,
+      "worldWidth": 1.5,
+      "worldHeight": 0.958333,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "aa3fe05d0f1800b80cec131535fdad6e021836d1e2e34e1d60d75f8176120a7b"
+    },
+    {
+      "id": "rock_field_v1_ash_small_5",
+      "key": "ash_small_5",
+      "name": "ash small 5",
+      "group": "rocks",
+      "file": "ash_small_5.png",
+      "imageWidth": 144,
+      "imageHeight": 87,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        71
+      ],
+      "pivot": [
+        64,
+        65.32000000000001
+      ],
+      "composerHeight": 90.625,
+      "worldWidth": 1.5,
+      "worldHeight": 0.90625,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "7fbb4c7b50ab6419f5182d5bc1191a5796faf20a5846c75f592eb5a418ccdd73"
+    },
+    {
+      "id": "rock_field_v1_ash_small_6",
+      "key": "ash_small_6",
+      "name": "ash small 6",
+      "group": "rocks",
+      "file": "ash_small_6.png",
+      "imageWidth": 144,
+      "imageHeight": 97,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        81
+      ],
+      "pivot": [
+        64,
+        74.52000000000001
+      ],
+      "composerHeight": 101.042,
+      "worldWidth": 1.5,
+      "worldHeight": 1.010417,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "2d3fbf9764aa5dfe5af051a56fb13947679b605c8f723393417cb16a91e4b5d8"
+    },
+    {
+      "id": "rock_field_v1_ash_small_7",
+      "key": "ash_small_7",
+      "name": "ash small 7",
+      "group": "rocks",
+      "file": "ash_small_7.png",
+      "imageWidth": 144,
+      "imageHeight": 94,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        78
+      ],
+      "pivot": [
+        64,
+        71.76
+      ],
+      "composerHeight": 97.917,
+      "worldWidth": 1.5,
+      "worldHeight": 0.979167,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "9493a98a83c8ca292d898496fd4c4540d2786d3751b9abf59f796bb2fa98d6c3"
+    },
+    {
+      "id": "rock_field_v1_ash_small_8",
+      "key": "ash_small_8",
+      "name": "ash small 8",
+      "group": "rocks",
+      "file": "ash_small_8.png",
+      "imageWidth": 144,
+      "imageHeight": 99,
+      "sourceRect": [
+        8,
+        8,
+        128,
+        83
+      ],
+      "pivot": [
+        64,
+        76.36
+      ],
+      "composerHeight": 103.125,
+      "worldWidth": 1.5,
+      "worldHeight": 1.03125,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "biome": "ash",
+      "part": "small",
+      "sha256": "1d796bc6f2f37006d6f9e9517820f9987d2a89f2475708d54fcca96784429931"
+    },
+    {
+      "id": "rock_field_v1_dry_bush_1",
+      "key": "dry_bush_1",
+      "name": "dry bush 1",
+      "group": "rocks",
+      "file": "dry_bush_1.png",
+      "imageWidth": 192,
+      "imageHeight": 160,
+      "sourceRect": [
+        28,
+        9,
+        136,
+        143
+      ],
+      "pivot": [
+        68,
+        131.56
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 2,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "dry_bush",
+      "sha256": "c41ecfe792a8017201a9c87130975c5d36aef26e7bbe36bb0e7fbdbdd4891bce"
+    },
+    {
+      "id": "rock_field_v1_dry_bush_2",
+      "key": "dry_bush_2",
+      "name": "dry bush 2",
+      "group": "rocks",
+      "file": "dry_bush_2.png",
+      "imageWidth": 192,
+      "imageHeight": 160,
+      "sourceRect": [
+        38,
+        8,
+        117,
+        144
+      ],
+      "pivot": [
+        58.5,
+        132.48000000000002
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 2,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "dry_bush",
+      "sha256": "f8e42459d3cf2579550b489a2c28eabe7d77f28793fb94e3f26f33e16143d0cc"
+    },
+    {
+      "id": "rock_field_v1_dry_bush_3",
+      "key": "dry_bush_3",
+      "name": "dry bush 3",
+      "group": "rocks",
+      "file": "dry_bush_3.png",
+      "imageWidth": 192,
+      "imageHeight": 160,
+      "sourceRect": [
+        8,
+        22,
+        176,
+        115
+      ],
+      "pivot": [
+        88,
+        105.80000000000001
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 2,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "dry_bush",
+      "sha256": "90bf6e55e3c323440cbfa43b5e67c1529bb25c64fbecdff9b63f00ea4ce13403"
+    },
+    {
+      "id": "rock_field_v1_ribs_1",
+      "key": "ribs_1",
+      "name": "ribs 1",
+      "group": "rocks",
+      "file": "ribs_1.png",
+      "imageWidth": 448,
+      "imageHeight": 256,
+      "sourceRect": [
+        43,
+        8,
+        362,
+        240
+      ],
+      "pivot": [
+        181,
+        220.8
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.666667,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ribs",
+      "sha256": "082b9b1d6dbea8fc520c460b6b7804a08817f1c00a04631000eb8ece4584640c"
+    },
+    {
+      "id": "rock_field_v1_ribs_2",
+      "key": "ribs_2",
+      "name": "ribs 2",
+      "group": "rocks",
+      "file": "ribs_2.png",
+      "imageWidth": 448,
+      "imageHeight": 256,
+      "sourceRect": [
+        21,
+        8,
+        406,
+        240
+      ],
+      "pivot": [
+        203,
+        220.8
+      ],
+      "composerHeight": 266.667,
+      "worldWidth": 4.666667,
+      "worldHeight": 2.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "ribs",
+      "sha256": "27358c9518b2009359fb67ceb0f4ed5158afe111b49aa78a3ebaeabbfbbeaac1"
+    },
+    {
+      "id": "rock_field_v1_relic_1",
+      "key": "relic_1",
+      "name": "relic 1",
+      "group": "rocks",
+      "file": "relic_1.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "sourceRect": [
+        8,
+        31,
+        144,
+        98
+      ],
+      "pivot": [
+        72,
+        90.16000000000001
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 1.666667,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "relic",
+      "sha256": "b04cc1c8ef1d60424e49ee0ebbc67c540d2ca107191412becd5b9dcc211d9f49"
+    },
+    {
+      "id": "rock_field_v1_relic_2",
+      "key": "relic_2",
+      "name": "relic 2",
+      "group": "rocks",
+      "file": "relic_2.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "sourceRect": [
+        8,
+        15,
+        144,
+        129
+      ],
+      "pivot": [
+        72,
+        118.68
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 1.666667,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "relic",
+      "sha256": "13640832cacbe19883ca26cd670b8c1f17245d68e9bad30d610a254217f6cc45"
+    },
+    {
+      "id": "rock_field_v1_relic_3",
+      "key": "relic_3",
+      "name": "relic 3",
+      "group": "rocks",
+      "file": "relic_3.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "sourceRect": [
+        11,
+        8,
+        137,
+        144
+      ],
+      "pivot": [
+        68.5,
+        132.48000000000002
+      ],
+      "composerHeight": 166.667,
+      "worldWidth": 1.666667,
+      "worldHeight": 1.666667,
+      "pixelsPerMetre": 96,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "relic",
+      "sha256": "c137e36ac57850c3fc39d595a87adf75649d7af22bcf51bfb5526e59b8c39045"
+    },
+    {
+      "id": "rock_field_v1_ground_rock_red",
+      "key": "ground_rock_red",
+      "name": "ground rock red",
+      "group": "terrain",
+      "file": "ground_rock_red.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "biome": "red",
+      "tile": true,
+      "sha256": "31d7ac362c33a9488efd769f162f672ee6eb38f936f4998e5db8f3c28e5b73d2"
+    },
+    {
+      "id": "rock_field_v1_ground_rock_ash",
+      "key": "ground_rock_ash",
+      "name": "ground rock ash",
+      "group": "terrain",
+      "file": "ground_rock_ash.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "biome": "ash",
+      "tile": true,
+      "sha256": "66388ccc45f1557fe41da15907941206661a47125e2e8da84a67bbfca216c4f8"
+    },
+    {
+      "id": "rock_field_v1_ground_rock_sand",
+      "key": "ground_rock_sand",
+      "name": "ground rock sand",
+      "group": "terrain",
+      "file": "ground_rock_sand.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "biome": "sand",
+      "tile": true,
+      "sha256": "5043ddee054415a904382a5144d4b1e0b809ee27993dd996de4b3ecbd001b829"
+    }
+  ],
+  "palettes": {
+    "red": [
+      "#d08a5a",
+      "#a85a3a",
+      "#6e3127",
+      "#4b2325",
+      "#27151e"
+    ],
+    "ash": [
+      "#b3a08a",
+      "#877868",
+      "#5f554e",
+      "#433c3c",
+      "#1f1a20"
+    ]
+  }
+}

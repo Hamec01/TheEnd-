@@ -12,9 +12,20 @@ static class TerrainChecks
         double Area(params TerrainStroke[] all) => TerrainMasks.Shown(all).Sum(m => m.Width * m.Depth); var passage = Rule("walkable", 2, 50); var alone = Area(passage);
         check(Math.Abs(alone - Math.PI * 4) < .4 && Area(passage, Rule("erase", 3, 50)) == 0 && Area(passage, Rule("steppe", 3, 50)) == 0 && Area(Rule("grass", 3, 50), passage) == alone
             && Area(passage, Rule("erase", 2, 52)) is var part && part > 1 && part < alone - 1 && Area(passage, Rule("forest_leaf", 3, 50)) == alone, "terrain: an erased or overpainted rule is shown no more, half erased by half");
-        var schemaMaterials = new[] { "grass", "dirt", "sand", "water", "road", "erase", "swamp", "field", "blocked", "walkable", "danger", "meadow", "steppe", "gravel", "rock", "desert", "snow", "mud", "shallow", "deepwater", "height_raise", "height_lower", "height_flat", "height_smooth", "height_cliff", "height_cliff_high" };
+        var schemaMaterials = new[] { "grass", "dirt", "sand", "water", "road", "erase", "swamp", "field", "blocked", "walkable", "danger", "meadow", "steppe", "gravel", "rock", "desert", "redstone", "ashstone", "rocksand", "redclay", "bonesand", "duskdesert", "saltflat", "basalt", "snow", "mud", "shallow", "deepwater", "height_raise", "height_lower", "height_flat", "height_smooth", "height_cliff", "height_cliff_high" };
         check(TerrainMaterials.All.Where(m => !m.IsCover).All(m => schemaMaterials.Contains(m.Id)) && TerrainMaterials.All.Select(m => m.Id).Distinct().Count() == TerrainMaterials.All.Count,
             "terrain: every brush material is a schema material, each once");
+        check(TerrainMaterials.OwnTiles.Count() == 10 && TerrainMaterials.OwnTiles.All(o => File.Exists(o.File)), "terrain: the grounds of Tel'faren are shipped with the game");
+        // Finished squares on disk: the same picture comes back, a damaged file does not, and the name changes with everything painted.
+        var shelf = Path.Combine(Path.GetTempPath(), "theend-squares-" + Guid.NewGuid().ToString("N")); var store = new MapSquareStore(shelf, 3000); var picture = Enumerable.Range(0, 1000).Select(i => (byte)(i * 7)).ToArray(); var one1 = MapSquareStore.NameOf("one");
+        store.Write(one1, true, [picture, [1, 2]]); var shelved = store.Read(one1); var kept1 = shelved is { Alpha: true } b1 && b1.Pictures.Count == 2 && b1.Pictures[0].SequenceEqual(picture) && b1.Pictures[1].SequenceEqual(new byte[] { 1, 2 }) && store.Read(MapSquareStore.NameOf("two")) is null;
+        var onDisk = Directory.GetFiles(shelf, "*.sq", SearchOption.AllDirectories).Single(); var spoilt = File.ReadAllBytes(onDisk); spoilt[500] ^= 1; File.WriteAllBytes(onDisk, spoilt); var refused = store.Read(one1) is null; File.WriteAllBytes(onDisk, spoilt[..40]); refused &= store.Read(one1) is null;
+        for (var i = 0; i < 5; i++) { store.Write(MapSquareStore.NameOf("n" + i), false, [picture]); File.SetLastWriteTimeUtc(Path.Combine(shelf, MapSquareStore.NameOf("n" + i)[..2], MapSquareStore.NameOf("n" + i) + ".sq"), DateTime.UtcNow.AddDays(i - 9)); }
+        store.Trim(); var left1 = Enumerable.Range(0, 5).Where(i => store.Read(MapSquareStore.NameOf("n" + i)) is not null).ToList(); Directory.Delete(shelf, true);
+        check(kept1 && refused && left1.Count is > 0 and < 5 && left1.Contains(4) && !left1.Contains(0), $"squares: kept on disk as painted, a damaged one is painted again, the oldest are thrown away (left {string.Join(",", left1)})");
+        TerrainStroke Line(string id, double radius, double x) => Stroke(id, "sand", radius, (x, 5));
+        check(TerrainRaster.Key([Line("s", 3, 5)], "a") == TerrainRaster.Key([Line("s", 3, 5)], "a") && new[] { TerrainRaster.Key([Line("s", 3, 5)], "a"), TerrainRaster.Key([Line("s", 3, 6)], "a"), TerrainRaster.Key([Line("s", 4, 5)], "a"), TerrainRaster.Key([Line("s", 3, 5)], "b"), TerrainRaster.Key([Line("s", 3, 5)], "a", "g") }.Distinct().Count() == 5,
+            "squares: moving a stroke by a metre gives another name, the same stroke always the same one");
         var textures = TerrainMaterials.All.Where(m => m.Kind == "paint").ToDictionary(m => m.Id, m => TerrainRaster.Texture(m, _ => null));
         check(textures.Values.All(t => t is not null && t.Rgba.Length == t.Size * t.Size * 4) && TerrainRaster.Texture(TerrainMaterials.Find("blocked")!, _ => null) is null,
             "terrain: without the terrain pack every ground still gets a painted texture; rule brushes get none");
@@ -67,7 +78,7 @@ static class TerrainChecks
         var clock = System.Diagnostics.Stopwatch.StartNew();
         check(TerrainRaster.Details.All(d => TerrainRaster.Render(busy, 0, 0, Math.Min(16, TerrainRaster.ChunkMeters(d)), 512, Of).All(v => v == 0)), "terrain: erased ground stays erased from afar and close up");
         check(clock.ElapsedMilliseconds < 2000, $"terrain: 200 hidden strokes do not slow the picture ({clock.ElapsedMilliseconds} ms for {TerrainRaster.Details.Count} squares)");
-        check(TerrainRaster.Key(TerrainRaster.Touching(strokes, 0, 0, 32), 1) != TerrainRaster.Key(TerrainRaster.Touching([.. strokes, Stroke("more", "snow", 2, (5, 5))], 0, 0, 32), 1)
+        check(TerrainRaster.Key(TerrainRaster.Touching(strokes, 0, 0, 32), "a") != TerrainRaster.Key(TerrainRaster.Touching([.. strokes, Stroke("more", "snow", 2, (5, 5))], 0, 0, 32), "a")
             && TerrainRaster.Touching(strokes, 64, 64, 32).Count == 0, "terrain: a chunk is baked again only when a stroke reaching it changes");
 
         // A whole continent under the land: the sea. Land hides it, the eraser brings it back, and the game agrees with the picture.

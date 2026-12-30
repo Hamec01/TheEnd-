@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-cliffs-v1",
+  "name": "THE END · Тел’фарен · Отдельные скалы",
+  "pixelsPerMetre": 48,
+  "assets": [
+    {
+      "id": "telfaren_cliffs_v1_desert_pillar_1",
+      "key": "desert_pillar_1",
+      "name": "desert pillar 1",
+      "group": "terrain",
+      "file": "desert_pillar_1.png",
+      "imageWidth": 192,
+      "imageHeight": 576,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        568
+      ],
+      "pivot": [
+        92,
+        522.5600000000001
+      ],
+      "composerHeight": 1200,
+      "worldWidth": 4,
+      "worldHeight": 12,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "sha256": "8f367befd8f52cb42b053285a43ab15d34e40810c676c37c601cfe6da15304f5"
+    },
+    {
+      "id": "telfaren_cliffs_v1_desert_pillar_2",
+      "key": "desert_pillar_2",
+      "name": "desert pillar 2",
+      "group": "terrain",
+      "file": "desert_pillar_2.png",
+      "imageWidth": 192,
+      "imageHeight": 576,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        568
+      ],
+      "pivot": [
+        92,
+        522.5600000000001
+      ],
+      "composerHeight": 1200,
+      "worldWidth": 4,
+      "worldHeight": 12,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "sha256": "a292cb24a22a37136ad66c4f725d7c27c056cf7fd955765f7cfa4e925d69d49b"
+    },
+    {
+      "id": "telfaren_cliffs_v1_desert_pillar_3",
+      "key": "desert_pillar_3",
+      "name": "desert pillar 3",
+      "group": "terrain",
+      "file": "desert_pillar_3.png",
+      "imageWidth": 192,
+      "imageHeight": 576,
+      "sourceRect": [
+        4,
+        4,
+        184,
+        568
+      ],
+      "pivot": [
+        92,
+        522.5600000000001
+      ],
+      "composerHeight": 1200,
+      "worldWidth": 4,
+      "worldHeight": 12,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "pillar",
+      "sha256": "d8eb45759db3360904a1b75ef246e93596e19111717a17bdea2e11a4f8a2b90a"
+    },
+    {
+      "id": "telfaren_cliffs_v1_labyrinth_wall_straight",
+      "key": "labyrinth_wall_straight",
+      "name": "labyrinth wall straight",
+      "group": "terrain",
+      "file": "labyrinth_wall_straight.png",
+      "imageWidth": 384,
+      "imageHeight": 336,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        328
+      ],
+      "pivot": [
+        188,
+        301.76
+      ],
+      "composerHeight": 700,
+      "worldWidth": 8,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "wall",
+      "sha256": "a78812b6130fd8169ed16c6fc0244f074e5bf79b066c4c2d093a480c5bd539fe"
+    },
+    {
+      "id": "telfaren_cliffs_v1_labyrinth_wall_corner",
+      "key": "labyrinth_wall_corner",
+      "name": "labyrinth wall corner",
+      "group": "terrain",
+      "file": "labyrinth_wall_corner.png",
+      "imageWidth": 384,
+      "imageHeight": 336,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        328
+      ],
+      "pivot": [
+        188,
+        301.76
+      ],
+      "composerHeight": 700,
+      "worldWidth": 8,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "wall",
+      "sha256": "bf808336c99942b13b935470ee9f73622d9aa7964497f7d9c6761f49848f1f29"
+    },
+    {
+      "id": "telfaren_cliffs_v1_labyrinth_wall_end",
+      "key": "labyrinth_wall_end",
+      "name": "labyrinth wall end",
+      "group": "terrain",
+      "file": "labyrinth_wall_end.png",
+      "imageWidth": 384,
+      "imageHeight": 336,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        328
+      ],
+      "pivot": [
+        188,
+        301.76
+      ],
+      "composerHeight": 700,
+      "worldWidth": 8,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "wall",
+      "sha256": "d39e211c64dfa845a0cbaf93ff5be8b126596a4ec2f61310ed777f25fe6902e1"
+    },
+    {
+      "id": "telfaren_cliffs_v1_labyrinth_wall_cross",
+      "key": "labyrinth_wall_cross",
+      "name": "labyrinth wall cross",
+      "group": "terrain",
+      "file": "labyrinth_wall_cross.png",
+      "imageWidth": 384,
+      "imageHeight": 336,
+      "sourceRect": [
+        4,
+        4,
+        376,
+        328
+      ],
+      "pivot": [
+        188,
+        301.76
+      ],
+      "composerHeight": 700,
+      "worldWidth": 8,
+      "worldHeight": 7,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": false,
+      "part": "wall",
+      "sha256": "fb041ba1091025400516760922e20d245844288be0ec663fa359ad4626282449"
+    }
+  ]
+}

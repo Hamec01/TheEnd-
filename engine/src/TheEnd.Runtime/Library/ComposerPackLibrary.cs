@@ -36,6 +36,7 @@ public sealed class ComposerPackLibrary(string root)
     private static readonly string BundledMarket = Path.Combine(AppContext.BaseDirectory, "asset-packs", MarketPack);
     /// <summary>Cacti, dunes and what lies on the sand of Tel'faren; the desert brushes are made of it, so it always ships with the program.</summary>
     internal const string DesertPack = "telfaren-desert-v1";
+    internal const string RiverPack = "telfaren-river-v1", CliffPack = "telfaren-cliffs-v1";
     private static readonly string BundledDesert = Path.Combine(AppContext.BaseDirectory, "asset-packs", DesertPack);
     /// <summary>Drawn in real metres as the matter pack is; a bed must hold a chibi, but a table no taller than a chest.</summary>
     private const double InteriorScale = 1.35;
@@ -111,6 +112,7 @@ public sealed class ComposerPackLibrary(string root)
             if (pack == InventoryPack && File.Exists(Path.Combine(BundledInventory, "manifest.json"))) dir = BundledInventory;
             if (pack == MarketPack && File.Exists(Path.Combine(BundledMarket, "manifest.json"))) dir = BundledMarket;
             if (pack == InteriorsPack && File.Exists(Path.Combine(BundledInteriors, "manifest.json"))) dir = BundledInteriors;
+            if (pack is TerrainCovers.RockPack or RiverPack or CliffPack && File.Exists(Path.Combine(AppContext.BaseDirectory, "asset-packs", pack, "manifest.json"))) dir = Path.Combine(AppContext.BaseDirectory, "asset-packs", pack);
             if (pack == DesertPack && File.Exists(Path.Combine(BundledDesert, "manifest.json"))) dir = BundledDesert;
             if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
             if (pack == MountainKit.Pack && File.Exists(Path.Combine(BundledMountains, "manifest.json"))) dir = BundledMountains;
@@ -208,9 +210,10 @@ public sealed class ComposerPackLibrary(string root)
             return Rect(dir, DesertPack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, lies ? "surface" : "environment", lies ? TerrainCovers.Flat : key.StartsWith("cactus_", StringComparison.Ordinal) ? "cactus" : "bushes",
                 a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble(), lies ? 0 : Number(a, "collisionRadius"), Number(a, "composerHeight"));
         })),
+        (TerrainCovers.RockPack, (dir, root) => ReadTelfaren(dir, root, TerrainCovers.RockPack)), (RiverPack, (dir, root) => ReadTelfaren(dir, root, RiverPack)), (CliffPack, (dir, root) => ReadTelfaren(dir, root, CliffPack)),
         ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
         (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
-        (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal))),
+        (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal) && !MountainKit.Spoiled(a.Entry.Id))),
         (InventoryPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a => Rect(dir, InventoryPack, "inventory_v1_" + a.GetProperty("id").GetString(), a.GetProperty("name").GetString()!, "environment", "items",
             a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble() * MatterScale, 0, a.GetProperty("composerHeight").GetDouble() * MatterScale))),
         (InteriorsPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
@@ -333,6 +336,16 @@ public sealed class ComposerPackLibrary(string root)
     public static PhysicsComponent? FootprintFor(LibraryEntry entry, double width) =>
         WorldLaw.Walkable(entry.Id) ? null : WorldLaw.Footprint(entry.Category, entry.Group, width);
     private static double Number(JsonElement element, string name) => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number ? Math.Max(0, value.GetDouble()) : 0;
+    /// <summary>The rocks, the river things and the pillars of Tel'faren; its grounds are brushes, its walls wait for a builder that knows them.</summary>
+    private static IEnumerable<LibrarySource> ReadTelfaren(string dir, JsonElement root, string pack) => root.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("part").GetString() is not ("ground" or "wall")).Select(a =>
+    {
+        var key = a.GetProperty("key").GetString()!; var part = a.GetProperty("part").GetString()!; var number = key[(key.LastIndexOf('_') + 1)..];
+        var name = part switch { "big" => "Скала", "fang" => "Каменный клык", "slab" => "Плиты", "mid" => "Камень", "small" => "Камешек", "pile" => "Осыпь", "scree" => "Щебень", "edge" => "Россыпь", "crack" => "Трещина", "dry_bush" => "Мёртвый куст", "ribs" => "Рёбра зверя", "relic" => "Старая находка", "sandbar" => "Отмель", "river_edge" => "Край реки", "river_deadwood" => "Коряга", "river_reed_dry" => "Сухой камыш", "river_bones" => "Кости у реки", "pillar" => "Каменный столб", _ => "Камень" };
+        var colour = key.StartsWith("red_", StringComparison.Ordinal) ? " красный" : key.StartsWith("ash_", StringComparison.Ordinal) ? " пепельный" : "";
+        var group = pack == TerrainCovers.RockPack ? TerrainCovers.RockGroup(part) : part is "sandbar" or "river_edge" ? TerrainCovers.Flat : part == "pillar" ? "stones" : "props"; var lies = group == TerrainCovers.Flat;
+        return Rect(dir, pack, a.GetProperty("id").GetString()!, name + (colour == "" ? "" : "," + colour) + " " + number, lies ? "surface" : "environment", group,
+            a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("sourceRect")[2].GetDouble() / a.GetProperty("pixelsPerMetre").GetDouble(), 0);
+    });
     private static LibrarySource Rect(string dir, string pack, string id, string name, string category, string group, string file, JsonElement rect, JsonElement pivot, double worldWidth, double collision, double? composerHeight = null)
     {
         int x = rect[0].GetInt32(), y = rect[1].GetInt32(), w = rect[2].GetInt32(), h = rect[3].GetInt32();

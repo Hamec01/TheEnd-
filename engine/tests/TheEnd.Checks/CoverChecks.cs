@@ -10,13 +10,14 @@ public static class CoverChecks
     {
         check(TerrainMaterials.All.Where(m => m.IsCover && m.Id != TerrainCovers.None).All(m => TerrainCovers.Rows.ContainsKey(m.Id)) && TerrainCovers.Rows.Keys.All(k => TerrainMaterials.Find(k)?.IsCover == true), "covers: every forest and mountain brush knows what grows there");
         var library = new ComposerPackLibrary(ComposerPackLibrary.DefaultRoot());
+        string[] retired = ["sandstone", "mesa", "cuestas", "badlands"]; // the author took the whole pictures of the desert mountains away
         var pack = library.Index().Entries.Where(e => e.Pack == "nature-brush-v2").ToArray();
         var variants = TerrainCovers.Rows.Values.SelectMany(rows => rows).SelectMany(row => row.Plants)
             .Where(p => p.LibraryId.StartsWith("nature_v2_", StringComparison.Ordinal)).ToLookup(p => p.LibraryId);
         check(pack.Length == 72 && pack.Count(e => e.Group == "trees") == 32 && pack.Count(e => e.Group == "bushes") == 8 &&
             pack.Count(e => e.Group == "mountains") == 20 && pack.Count(e => e.Group == "props") == 12 &&
-            variants.Count == pack.Length && pack.All(e => variants.Contains(e.Id) && variants[e.Id].All(p => p.Group == e.Group && Math.Abs(p.Aspect * e.Aspect - 1) < .001)),
-            "covers: all 72 bundled sprites participate in biome brushes using their actual image proportions");
+            variants.Count == pack.Count(e => !retired.Any(e.Id.Contains)) && pack.Where(e => !retired.Any(e.Id.Contains)).All(e => variants.Contains(e.Id) && variants[e.Id].All(p => p.Group == e.Group && Math.Abs(p.Aspect * e.Aspect - 1) < .001)),
+            "covers: all bundled sprites but the 6 retired desert mountains participate in biome brushes using their actual image proportions");
         const double side = 1024;
         TerrainStroke Stroke(string id, string material, double radius, params (double X, double Z)[] points) => new() { Id = id, SpaceId = "world-main", Material = material, Radius = radius, Points = [.. points.Select(p => new WorldPoint { X = p.X, Z = p.Z })] };
         var strokes = new List<TerrainStroke> { Stroke("f", "forest_pine", 150, (300, 300)), Stroke("m", "mount_rock", 120, (760, 700)), Stroke("r", "water", 15, (200, 300), (400, 300)), Stroke("w", "road", 4, (300, 160), (300, 440)), Stroke("c", "cover_erase", 20, (360, 360)) };
@@ -41,6 +42,9 @@ public static class CoverChecks
         var first = deserts.ToDictionary(d => d, d => Field([Stroke(d, d, 200, (512, 512))]).Items(256, 256, 768, 768)); string Main(string d) => first[d].GroupBy(i => i.Plant.LibraryId).MaxBy(g => g.Count(i => i.Plant.Group is not ("props" or "bushes")))!.Key;
         check(deserts.Select(Main).Distinct().Count() == deserts.Length && first.Values.All(v => v.Count > 100), $"covers: no two deserts look alike ({string.Join(", ", deserts.Select(Main))})");
         check(first["forest_dunes"].All(i => i.Footprint is null) && first["forest_stones"].Where(i => i.Plant.Group == "stones").All(i => i.Footprint is not null) && first["forest_cactus"].Any(i => i.Plant.Group == "cactus" && i.Footprint is not null), "covers: one walks over dunes, not through rocks and cacti");
+
+        var rocks = first["forest_stones"].Where(i => i.Plant.Group == "stones").ToList(); var bareOf = 0; for (var z = 330; z < 700; z += 10) for (var x = 330; x < 700; x += 10) if (!rocks.Any(r => Math.Abs(r.X - x) < 9 && Math.Abs(r.Z - z) < 9)) bareOf++;
+        check(rocks.Count > 12 && rocks.Max(r => r.Height) > rocks.Min(r => r.Height) * 2.5 && bareOf > 37 * 37 * .55, $"covers: rocks stand in groups of large and small, most of the ground stays bare ({rocks.Count} rocks, {bareOf * 100 / 1369}% bare)");
 
         // The wind of the desert: gusts and quiet, nothing in the rain, and a tumbleweed keeps to the sand.
         var blows = Enumerable.Range(0, 900).Select(i => DesertWind.Blow(1000 + i % 30 * 7, 2000, i * .5)).ToList();
@@ -85,17 +89,18 @@ public static class CoverChecks
                 if (pictured) { rock++; if (stands) inside++; } else { bare++; if (!stands && !world.IsWater(x, z) && !range.Any(i => i.Covers(x - GameWorld.ActorRadius, z) || i.Covers(x + GameWorld.ActorRadius, z))) unseen++; }
             }
             check(rock > 5000 && bare > 5000 && unseen == 0 && inside == 0, $"covers: a mountain stops where it is drawn ({rock} points), nowhere else ({bare} points), {unseen} unseen walls, {inside} ways inside");
-            var largeBrushes = TerrainCovers.Rows.Where(r => r.Key.StartsWith("mount_"))
+            var largeBrushes = TerrainCovers.Rows.Where(r => r.Key.StartsWith("mount_") && r.Value.Length > 0)
                 .ToDictionary(r => r.Key, r => r.Value[0].Plants.Select(p => p.LibraryId).ToHashSet());
-            var hd = pack.Where(e => e.Group == "mountains").Select(e => e.Id).ToHashSet();
-            check(hd.Count == 20 && hd.All(id => library.Find(id).Width >= 1500 && MountainShape.Of(id) is not null) &&
+            var hd = pack.Where(e => e.Group == "mountains" && !retired.Any(e.Id.Contains)).Select(e => e.Id).ToHashSet();
+            check(hd.Count == 14 && hd.All(id => library.Find(id).Width >= 1500 && MountainShape.Of(id) is not null) &&
                 hd.All(id => largeBrushes.Values.Any(ids => ids.Contains(id))) &&
-                largeBrushes["mount_snow"].Count >= 6 && largeBrushes["mount_volcano"].Count >= 6 && largeBrushes["mount_mesa"].Count >= 5 &&
-                new[] { "mount_snow", "mount_volcano", "mount_mesa" }.All(kind =>
+                largeBrushes["mount_snow"].Count >= 6 && largeBrushes["mount_volcano"].Count >= 6 &&
+                !largeBrushes.Values.SelectMany(v => v).Any(id => retired.Any(id.Contains)) && new[] { "mount_sand", "mount_mesa" }.All(kind => TerrainCovers.Rows[kind].Length > 0 || !Field([Stroke(kind, kind, 210, (512, 512))]).Items(256, 256, 768, 768).Any()) &&
+                new[] { "mount_snow", "mount_volcano" }.All(kind =>
                     Field([Stroke(kind, kind, 210, (512, 512))]).Items(256, 256, 768, 768)
                         .Where(i => i.Height > 20 && hd.Contains(i.Plant.LibraryId)).Select(i => i.Plant.LibraryId).Distinct().Count() >= 3) &&
                 TerrainCovers.Rows.Values.SelectMany(r => r).SelectMany(r => r.Plants).Where(p => p.Mountain).All(p => library.Find(p.LibraryId).Width / (p.Height * p.Aspect) > 18),
-                "covers: all 20 HD mountains have outlines and enter the large layer with enough pixels for their height");
+                "covers: the 14 HD mountains in use have outlines and enter the large layer with enough pixels for their height");
 
             // The kit: deep places carry summits, edges small rocks; parts keep their size and the same one is never near itself; nothing on a road.
             TerrainStroke Rock(string id, double radius, params (double X, double Z)[] points) => Stroke(id, "mount_rock", radius, points);
