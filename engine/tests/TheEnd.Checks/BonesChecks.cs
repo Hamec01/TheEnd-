@@ -39,7 +39,7 @@ static class BonesChecks
         var far = Math.Abs(Bones(w).X - Hero(w).X) + Math.Abs(Bones(w).Z - Hero(w).Z); check(far > near + 3 && Bones(w).Action == "idle", $"bones: and the rest of it runs away, {near:0.0} -> {far:0.0} m");
         var one = true; for (var n = 0; n < 10 / Tick; n++) { w.StepPart(); one &= w.FlyingHands.Count(h => h.Stage is "aims" or "swoops") <= 1; } check(one, "bones: the hands strike one at a time");
         for (var n = 0; n < 60 && Bones(w).Crawls != true; n++) Kill(w); var crawls = Bones(w); check(crawls is { Crawls: true, Action: not "dead" }, "bones: the third time it does not rise but crawls");
-        Kill(w); check(Until(w, s => s.Actors[1].Action == "dead", 45) && Math.Abs(Bones(w).X - 28) < 1 && Math.Abs(Bones(w).Z - 24) < .5 && w.FlyingHands.Count == 0, $"bones: it dies beside the mage ({Bones(w).X:0.0}, {Bones(w).Z:0.0})");
+        Kill(w); check(Until(w, s => s.Actors[1].Action == "dead", 45) && Math.Abs(Bones(w).X - 28) < 1 && Bones(w).Z is > 24.4 and < 25 && w.FlyingHands.Count == 0, $"bones: it dies beside the mage, in front of him ({Bones(w).X:0.0}, {Bones(w).Z:0.0})");
         check(w.Xp is >= 88 and <= 92, $"bones: the experience is spread over all its lives, {w.Xp} of 90");
 
         // Guard, step aside, blade against a hand.
