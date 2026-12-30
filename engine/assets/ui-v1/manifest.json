@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "ui-v1",
+  "name": "THE END: экраны и интерфейс",
+  "titleScreens": [
+    {
+      "id": "title_screen_1",
+      "file": "title_screen_bg_1.png",
+      "title": "Сожжённый Ивандрес · Сотворение мира",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "5081433b0fdd85afac5ce3b1f4958366b8e12ae45d144d545b6b003adfee9c0f"
+    },
+    {
+      "id": "title_screen_2",
+      "file": "title_screen_bg_2.png",
+      "title": "Гильденфорт · столица Арталона",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "f02475a499929e00a5e5bf4670b99add3914da0a848a046bdbfb628d70056c67"
+    },
+    {
+      "id": "title_screen_3",
+      "file": "title_screen_bg_3.png",
+      "title": "Драккенхольм · кузницы и вулкан",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "791834ec0c2d37c7ee4ef8bb8bc5adcb3113acdda31df1026c6e31eb4d1d55c0"
+    },
+    {
+      "id": "title_screen_4",
+      "file": "title_screen_bg_4.png",
+      "title": "Харроуделл · штормовой порт",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "0717fae6f1429198632a27e8c8147d5e9ddd7cd26bcf09a6f7c8462d511b419f"
+    },
+    {
+      "id": "title_screen_5",
+      "file": "title_screen_bg_5.png",
+      "title": "Айлас'сил · снежный утёс и бездна",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "d30a57509ee589acaefd218a725d0c2526b1769ac47207098a96068503d65544"
+    },
+    {
+      "id": "title_screen_6",
+      "file": "title_screen_bg_6.png",
+      "title": "Башня Бездны · пустыня Ликериан",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "e0d47e8e9b345f2f3926a794fe4dcac21effa5d9301cc32e52b5a4883aab77ae"
+    },
+    {
+      "id": "title_screen_7",
+      "file": "title_screen_bg_7.png",
+      "title": "Туманный Лес и Сады Луниэль",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "74fcb7d34db81b30f190afd894dc6aeea84c1c41231359d3821b18d849b6b11a"
+    },
+    {
+      "id": "title_screen_8",
+      "file": "title_screen_bg_8.png",
+      "title": "Озеро Зеркал и Падающие Звёзды",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "f171d750d5b164900fc19fd1d860cb7c6597f2a9bd7d588bb22ac70af0b9b91f"
+    },
+    {
+      "id": "title_screen_9",
+      "file": "title_screen_bg_9.png",
+      "title": "Битва Перворождённых Богов",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "e7d262af7a49d52fbc43643b0f95bf0c5f86e2562c27ca1ffd3973ffbf1939ae"
+    },
+    {
+      "id": "title_screen_10",
+      "file": "title_screen_bg_10.png",
+      "title": "Аэндор и Валандил против пламени Фераласа",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "bf751db3119880e234bc86534808911621a48b2c17adc8885babecb448a7af55"
+    },
+    {
+      "id": "title_screen_11",
+      "file": "title_screen_bg_11.png",
+      "title": "Четвёрка Нарамерета на землях Фераласа",
+      "width": 1920,
+      "height": 1080,
+      "menuSide": "left",
+      "displaySeconds": 10,
+      "fadeSeconds": 1.5,
+      "sha256": "f03c7b1f29742c4929eeb7d7799ae074778b04dbb8424e2bc4da0b48a8f020e8"
+    }
+  ]
+}
