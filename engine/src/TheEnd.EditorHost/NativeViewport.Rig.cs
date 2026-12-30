@@ -25,6 +25,8 @@ public sealed partial class NativeViewport
         if (play is not { } attachment) return null;
         // What people make themselves has its picture with the field.
         if (item is { IconAssetId: null, PictureId: null } && Goods.PictureOf(item.Id) is { } goods && Goods.FileOf(goods) is { } made) return (made, new ItemPicture(null, null, null));
+        if (item is { IconAssetId: null, PictureId: null } && Potions.FileOf(item.Id) is { } flask) return (flask, new ItemPicture(null, null, null));
+        if (item is { IconAssetId: null, PictureId: null } && Books.IconOf(item.Id) is { } cover) return (cover, new ItemPicture(null, null, null));
         // A horse and what it wears: the first of its strips.
         if (item is { IconAssetId: null, PictureId: null } && Stables.PictureOf(item.Id) is { } horse && Stables.FileOf(horse) is var strip && File.Exists(strip)) return (strip, new ItemPicture(null, null, [70, 4, 380, 340]));
         // Gloves are a pair of the very hands they give.
@@ -185,7 +187,7 @@ public sealed partial class NativeViewport
         var behind = wielded is not null && (raised ? (actor.AttackFacingZ ?? actor.FacingZ) < -.2 : blow is not null && (blow.Type == TheEnd.Runtime.Gameplay.GameWorld.Shot ? (actor.AttackFacingZ ?? actor.FacingZ) < -.6 : WieldedHandZ(actor, blow) < actor.Z));
         var glove = actor.Id == playWorld?.PlayerId ? RigWear.Glove(project, playWorld.EquippedArmorId, playWorld.EquippedHandsId)
             : character.WornItemIds.Count > 0 ? character.WornItemIds.Select(id => RigWear.Glove(project, null, id)).FirstOrDefault(g => g is not null) ?? character.WornItemIds.Select(id => RigWear.Glove(project, id)).FirstOrDefault(g => g is not null) : null;
-        var hands = HandsOf(look.Skin, glove, position, left); var carries = actor.Id == playWorld?.PlayerId && playWorld.Carrying is not null; if (carries) raisedHands = (hands, tint);
+        var hands = HandsOf(look.Skin, glove, position, left) with { Girth = ChibiRig.WidthOf(character.Girth ?? look.Girth), Stature = character.Stature ?? look.Stature }; var carries = actor.Id == playWorld?.PlayerId && playWorld.Carrying is not null; if (carries) raisedHands = (hands, tint);
         if (behind) DrawWielded(attachment, loaded, wielded!, blow, actor, position, tint, recoil, hands);
         // What is carried is drawn in the hands (DrawRestingHands), not where the pack hangs it beside the body.
         RigModule? InHand(string? id) => id is not null && loaded.Modules.TryGetValue(id, out var known) && known.Local is not null ? known : null;

@@ -39,6 +39,7 @@ public sealed partial class GameWorld
     /// <summary>The attacks of a fighter now: the hero's from the weapon in the right hand, an NPC's from its weapon or its own.</summary>
     private IReadOnlyList<AttackDefinition> AttacksOf(Actor actor)
     {
+        if (Bony(actor) is not null) return BoneBlows.Of(characters[actor.CharacterId].Attack);
         var weapon = actor.Id == PlayerId ? EquippedWeaponId : FistsOnly(actor) ? null : characters[actor.CharacterId].WeaponItemId;
         return MeleeTrace.Attacks(weapon is not null && items.TryGetValue(weapon, out var item) ? item : null, characters[actor.CharacterId].Attack);
     }

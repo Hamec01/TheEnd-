@@ -52,6 +52,7 @@ public sealed class PlayerWindows
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
         if (carries && popup.IsOpen) return; // The card in the hand must not be rebuilt under it.
         var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.QuickSlots)}|{now.SpareWeaponId}|{now.SpareOffHandId}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
+            : id == Reading ? $"r|{reading}|{page}"
             : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
             : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
             : id == PlayerHud.Horse ? HorseSignature(now)
@@ -60,8 +61,9 @@ public sealed class PlayerWindows
         if (text == shown && popup.IsOpen) return;
         shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
         // The hero's windows are wide, but never wider than the map.
-        frame.Width = Math.Min(id is PlayerHud.Quests or PlayerHud.Wait or PlayerHud.Cheats ? 380 : 860, Math.Max(320, map.ActualWidth - 24));
+        frame.Width = Math.Min(id is PlayerHud.Quests or PlayerHud.Wait or PlayerHud.Cheats ? 380 : id == Reading && TheEnd.Runtime.Library.Books.Of(reading) is { Look: not "book" } ? 480 : 860, Math.Max(320, map.ActualWidth - 24));
         if (id == PlayerHud.Quests) BuildQuests(now, of);
+        else if (id == Reading) { if (TheEnd.Runtime.Library.Books.Of(reading) is { } book) BuildBook(book); }
         else if (id == PlayerHud.Wait) BuildWait(now);
         else if (id == PlayerHud.Cheats) BuildCheats(now);
         else if (id == PlayerHud.Horse) BuildHorse(now, of);
@@ -82,7 +84,33 @@ public sealed class PlayerWindows
     /// <summary>What a thing does for a mage.</summary>
     internal static string Magic(ItemDefinition item) => string.Join(", ", new[] { item.ManaBonus is > 0 ? $"+{item.ManaBonus:0.#} к запасу маны" : null, item.SpellSaving is > 0 ? $"заклинания дешевле на {item.SpellSaving * 100:0}%" : null }.OfType<string>());
     private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId), (EquipmentSlots.Hands, now.EquippedHandsId)];
-    private void Do(string type, string itemId, int? at = null, long? quantity = null) { send(new() { Type = type, ItemId = itemId, StackIndex = at, Quantity = quantity }); map.FocusMap(); }
+    private const string Reading = "reading"; private string? reading; private int page;
+    /// <summary>Opens the book on its first page; the game hears that it is read.</summary>
+    private void Read(string itemId, int? at) { send(new() { Type = "use", ItemId = itemId, StackIndex = at }); (reading, page) = (itemId, 0); if (map.PlayerWindow != Reading) Toggle(Reading); map.FocusMap(); }
+    private void BuildBook(TheEnd.Runtime.Library.Book book)
+    {
+        var two = book.Look == "book"; var shownAtOnce = two ? 2 : 1; var ink = new SolidColorBrush(Color.FromRgb(58, 38, 22));
+        TextBlock Words(int n) => new() { Text = book.Pages.ElementAtOrDefault(n) ?? "", FontFamily = new FontFamily("Georgia"), FontSize = 16, LineHeight = 23, Foreground = ink, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Top };
+        var sheet = new Grid { Height = two ? 380 : 430 }; if (two) sheet.ColumnDefinitions.Add(new()); sheet.ColumnDefinitions.Add(new());
+        for (var n = 0; n < shownAtOnce; n++)
+        {
+            var side = new Border { Child = Words(page + n), Padding = two ? new Thickness(n == 0 ? 46 : 34, 38, n == 0 ? 34 : 46, 30) : new Thickness(54, 46, 54, 40), BorderBrush = new SolidColorBrush(Color.FromArgb(70, 60, 35, 15)), BorderThickness = new Thickness(0, 0, two && n == 0 ? 1.5 : 0, 0) };
+            Grid.SetColumn(side, n); sheet.Children.Add(side);
+        }
+        Brush paper = new LinearGradientBrush(Color.FromRgb(232, 213, 172), book.Look == "papyrus" ? Color.FromRgb(190, 152, 92) : Color.FromRgb(212, 187, 138), 90);
+        if (TheEnd.Runtime.Library.Books.PageOf(book) is { } file) try { paper = new ImageBrush(new System.Windows.Media.Imaging.BitmapImage(new Uri(file))) { Stretch = Stretch.Fill }; } catch (Exception error) when (error is System.IO.IOException or NotSupportedException or UnauthorizedAccessException) { }
+        body.Children.Add(Heading(book.Title, "")); body.Children.Add(new Border { Child = sheet, Background = paper, CornerRadius = new CornerRadius(3) });
+        if (book.Pages.Count <= shownAtOnce) return;
+        var row = new DockPanel { Margin = new Thickness(0, 8, 0, 0) }; void Turn(int by) { page += by; Again(); }
+        var back = Ui.Button("← Назад", () => Turn(-shownAtOnce)); back.IsEnabled = page > 0; back.Padding = new Thickness(14, 6, 14, 6); var on = Ui.Button("Дальше →", () => Turn(shownAtOnce)); on.IsEnabled = page + shownAtOnce < book.Pages.Count; on.Padding = new Thickness(14, 6, 14, 6);
+        DockPanel.SetDock(back, Dock.Left); DockPanel.SetDock(on, Dock.Right); row.Children.Add(back); row.Children.Add(on);
+        row.Children.Add(new TextBlock { Text = $"{page / shownAtOnce + 1} из {(book.Pages.Count + shownAtOnce - 1) / shownAtOnce}", Foreground = Ui.Muted, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }); body.Children.Add(row);
+    }
+    private void Do(string type, string itemId, int? at = null, long? quantity = null)
+    {
+        if (type == "read") { Read(itemId, at); return; }
+         send(new() { Type = type, ItemId = itemId, StackIndex = at, Quantity = quantity }); map.FocusMap();
+    }
 
     private static CharacterDefinition HeroOf(GameWorldState now, ProjectDocument of) => of.Characters.FirstOrDefault(c => c.Id == now.Actors[0].CharacterId) ?? GameWorld.DefaultHero;
     /// <summary>The hero as the hero runs now: slower with more on the back than these points let carry.</summary>
@@ -155,7 +183,7 @@ public sealed class PlayerWindows
         var a = new StackPanel { Margin = new Thickness(0, 0, 14, 0) }; var b = new StackPanel(); var edge = new Border { Child = b, BorderBrush = Ui.Border, BorderThickness = new Thickness(1, 0, 0, 0), Padding = new Thickness(14, 0, 0, 0) };
         Grid.SetColumn(edge, 1); grid.Children.Add(a); grid.Children.Add(edge); body.Children.Add(grid); return (a, b);
     }
-    private static string? Act(ItemDefinition? item) => item is null ? null : EquipmentSlots.Of(item) is not null ? "equip" : item.Kind is "consumable" or "quest" ? "use" : null;
+    private static string? Act(ItemDefinition? item) => item is null ? null : EquipmentSlots.Of(item) is not null ? "equip" : item.Kind is "consumable" or "quest" ? "use" : TheEnd.Runtime.Library.Books.Is(item.Id) ? "read" : null;
     private FrameworkElement Cell(ItemDefinition? item, string under, string? id, bool worn, long count, bool barred, int at = 0)
     {
         var side = worn ? 56 : 48; var inside = new StackPanel { Width = worn ? 74 : 66 };
@@ -198,7 +226,7 @@ public sealed class PlayerWindows
         var top = new DockPanel(); var picture = map.ItemPictures.Of(item, 64); picture.Margin = new Thickness(0, 0, 10, 0); DockPanel.SetDock(picture, Dock.Left); top.Children.Add(picture);
         var head = new StackPanel(); top.Children.Add(head); to.Children.Add(top); var slot = EquipmentSlots.Of(item);
         head.Children.Add(new TextBlock { Text = item.Name, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, TextWrapping = TextWrapping.Wrap });
-        head.Children.Add(Ui.Label(string.Join(" · ", new[] { slot is null ? item.Kind switch { "consumable" => "Расходник", "quest" => "Предмет задания", _ => "Материал" } : EquipmentSlots.Name(slot), item.TwoHanded == true ? "двуручное" : null, slot == EquipmentSlots.Body && item.Weight is not null ? HeroRules.WeightName(item.Weight) : null, $"цена {item.Price}" }.OfType<string>()), true, 11));
+        head.Children.Add(Ui.Label(string.Join(" · ", new[] { slot is null ? item.Kind switch { "consumable" => "Расходник", "quest" => "Предмет задания", _ => TheEnd.Runtime.Library.Books.Of(item.Id) is { } kept ? kept.Look switch { "sheet" => "Листок", "papyrus" => "Папирус", _ => "Книга" } + (now.ReadBookIds.Contains(item.Id) ? " · прочитано" : "") : "Материал" } : EquipmentSlots.Name(slot), item.TwoHanded == true ? "двуручное" : null, slot == EquipmentSlots.Body && item.Weight is not null ? HeroRules.WeightName(item.Weight) : null, $"цена {item.Price}" }.OfType<string>()), true, 11));
         if (item.Description is { Length: > 0 } about) to.Children.Add(Ui.Label(about, true));
         var stack = pickedWorn ? now.WornStacks.FirstOrDefault(s => s.ItemId == item.Id) : now.BagStacks.ElementAtOrDefault(pickedAt);
         if (stack is not null) to.Children.Add(Ui.Label("Вес: " + PouchWindow.Weighs(stack)));
@@ -223,7 +251,7 @@ public sealed class PlayerWindows
         if ((pickedWorn ? "unequip" : Act(item)) is { } act)
         {
             var barred = act == "equip" && HeroRules.CannotWear(item, now.SpentPoints) is not null;
-            var button = Ui.Button(act switch { "unequip" => "Снять", "equip" => barred ? "Не хватает характеристик" : "Надеть", _ => "Использовать" }, () => Do(act, item.Id, pickedWorn ? null : pickedAt));
+            var button = Ui.Button(act switch { "unequip" => "Снять", "equip" => barred ? "Не хватает характеристик" : "Надеть", "read" => "Читать", _ => "Использовать" }, () => Do(act, item.Id, pickedWorn ? null : pickedAt));
             button.IsEnabled = !barred; button.Margin = new Thickness(0, 10, 0, 0); button.Padding = new Thickness(10, 6, 10, 6); to.Children.Add(button);
         }
         if (!pickedWorn) AtHand(to, now, item, slot);

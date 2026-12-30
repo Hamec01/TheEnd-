@@ -86,7 +86,7 @@ public static class MeleeView
         SkillDefinition? skill = null; if (actor.CastSkillId is { } cast && ((skill = project.Skills.FirstOrDefault(s => s.Id == cast)) is null || !SkillBlow.Is(skill))) return null;
         var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId); if (character is null) return null;
         var weaponId = actor.Id == world.PlayerId ? world.EquippedWeaponId : actor.BareHands == true ? null : character.WeaponItemId;
-        var attacks = MeleeTrace.Attacks(weaponId is null ? null : project.Items.FirstOrDefault(i => i.Id == weaponId), character.Attack);
+        var attacks = character.Rises is not null ? BoneBlows.Of(character.Attack) : MeleeTrace.Attacks(weaponId is null ? null : project.Items.FirstOrDefault(i => i.Id == weaponId), character.Attack);
         var own = attacks.FirstOrDefault(a => a.Id == actor.AttackId);
         return skill is null ? own ?? attacks[0] : SkillBlow.Of(skill, own ?? SkillBlow.Base(skill, attacks), actor.Heavy == true);
     }

@@ -27,14 +27,14 @@ public sealed partial class GameWorld
         var from = Array.IndexOf(quick, id); if (from >= 0) quick[from] = quick[place];
         quick[place] = id;
     }
-    private void UseQuick(int place)
+    private void UseQuick(int place, double? x = null, double? z = null)
     {
         if (place < 0 || place >= quick.Length) throw new InvalidDataException("Нет такого слота.");
         if (quick[place] is not { Length: > 0 } id || !items.TryGetValue(id, out var item)) { Event("info", "Быстрый слот пуст: положите в него вещь из сумки (I)."); return; }
         if (!Player.Alive) return;
         if (WornItems.Contains(id)) { Event("info", $"{item.Name}: уже надето."); return; }
         if (StackAt(id, null) < 0) { Event("error", $"{item.Name}: закончилось."); return; }
-        if (EquipmentSlots.Of(item) is null) Use(id); else if (HandsFree()) Equip(id);
+        if (EquipmentSlots.Of(item) is null) Use(id, null, x, z); else if (HandsFree()) Equip(id);
     }
 
     /// <summary>A weapon is not changed in the middle of a swing. A blow only being raised is called off for it.</summary>

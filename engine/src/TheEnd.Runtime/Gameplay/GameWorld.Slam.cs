@@ -111,18 +111,20 @@ public sealed partial class GameWorld
             if (actor.BleedLeft <= 0) Staunch(actor);
         }
     }
-    private void LoseBlood(Actor target)
+    private void LoseBlood(Actor target) => Wane(target, Find(actorsById.ContainsKey(target.BleedBy ?? "") ? target.BleedBy! : target.Id) ?? target, target.BleedRate);
+    /// <summary>What a wound or a flame takes each second.</summary>
+    private void Wane(Actor target, Actor by, double harm, bool burning = false)
     {
-        var by = Find(actorsById.ContainsKey(target.BleedBy ?? "") ? target.BleedBy! : target.Id) ?? target; var harm = target.BleedRate;
         // A quarrel that ends short of death ends so here too.
         if ((thefts.Count > 0 || brawl is not null) && EndsBrawl(by, target, harm) || AsksInstead(by, target, harm)) { Staunch(target); return; }
-        var harmBefore = target.HeroDamage; if (by.Id == PlayerId) target.HeroDamage = Math.Min(target.MaxHp, target.HeroDamage + Math.Min(harm, target.Hp));
+        var harmBefore = target.HeroDamage; if (by.Id == PlayerId && by != target) target.HeroDamage = Math.Min(target.MaxHp, target.HeroDamage + Math.Min(harm, target.Hp));
         var spared = target.Hp <= harm && target.Id != PlayerId && IsCharacterProtected(target.CharacterId, out _);
         target.Hp = spared ? Math.Min(target.Hp, 1) : Math.Max(0, target.Hp - harm); if (by != target) target.LastAttackerId = by.Id;
-        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(target)} истекает кровью: −{harm:0.#}", X = target.X, Z = target.Z - target.Up, Amount = harm, Bleeding = true, SourceId = by.Id, TargetId = target.Id }); TrimLog();
-        if (by.Id == PlayerId) LearnFrom(target, harmBefore);
-        if (spared) { Staunch(target); return; }
+        log.Add(new() { Tick = Tick, Kind = "hit", Text = $"{Name(target)} {(burning ? "горит" : "истекает кровью")}: −{harm:0.#}", X = target.X, Z = target.Z - target.Up, Amount = harm, Bleeding = burning ? null : true, Burning = burning ? true : null, SourceId = by.Id, TargetId = target.Id }); TrimLog();
+        if (by.Id == PlayerId && by != target) LearnFrom(target, harmBefore);
+        if (spared) { Staunch(target); target.BurnFor = 0; return; }
         if (target.Hp > 0) return;
+        if (FallsApart(target)) { target.BurnFor = 0; return; }
         Die(target); if (by.Id == PlayerId && target.Id != PlayerId && target.Team != "hostile" && !IsBeast(target)) Wrong(target, by);
     }
 }

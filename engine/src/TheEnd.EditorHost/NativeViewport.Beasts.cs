@@ -33,10 +33,10 @@ public sealed partial class NativeViewport
             using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json")));
             foreach (var a in manifest.RootElement.GetProperty("animations").EnumerateArray())
             {
-                var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal) || id == "monitor_grey_sleep") continue; // That one is cut in two; it rests as it stands.
+                var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal)) continue;
                 using var file = File.OpenRead(Path.Combine(folder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
                 var picture = Texture2D.FromStream(device, file); int wide = a.GetProperty("frameWidth").GetInt32(), high = a.GetProperty("frameHeight").GetInt32(), frames = a.GetProperty("frames").GetInt32();
-                if (pixels.Length < picture.Width * picture.Height) pixels = new XColor[picture.Width * picture.Height]; picture.GetData(pixels, 0, picture.Width * picture.Height); var row = picture.Width; var seen = pixels; if (id.EndsWith("_sleep", StringComparison.Ordinal) && Beasts.PackOf(beast) == Beasts.DesertPack) OneSleeper(picture, seen);
+                if (pixels.Length < picture.Width * picture.Height) pixels = new XColor[picture.Width * picture.Height]; picture.GetData(pixels, 0, picture.Width * picture.Height); var row = picture.Width; var seen = pixels;
                 beastSheets[id] = new(picture, wide, high, frames, a.GetProperty("fps").GetDouble(),
                     a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(beast, a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle(), BeastShape.Read((x, y) => seen[y * row + x].A > 128, wide, high, frames));
             }

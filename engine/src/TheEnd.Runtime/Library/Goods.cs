@@ -50,9 +50,11 @@ public static class Goods
     public static bool Is(string id) => ids.Contains(id);
     private static ItemDefinition Make(string id, string name, long price, long grams, string about) => new() { Id = id, Name = name, Kind = "material", Price = price, MassGrams = grams, Description = about };
     private static ItemDefinition Food(string id, string name, long price, long grams, double heal, double seconds, string about) => Make(id, name, price, grams, about) with { Kind = "consumable", Heal = heal, EatSeconds = seconds };
+    /// <summary>What every world has without its author making it: goods, horses and their gear, potions, books.</summary>
+    public static readonly IReadOnlyList<ItemDefinition> Given = [.. All, .. Stables.Items, .. Potions.All, .. Books.Items];
     private static readonly ConditionalWeakTable<ProjectDocument, ProjectDocument> known = [];
     /// <summary>The project with these things among its own. They are not saved with it.</summary>
-    public static ProjectDocument Known(ProjectDocument project) => known.GetValue(project, p => All.Concat(Stables.Items).All(g => p.Items.Any(i => i.Id == g.Id)) ? p : p with { Items = [.. p.Items, .. All.Concat(Stables.Items).Where(g => p.Items.All(i => i.Id != g.Id))] });
+    public static ProjectDocument Known(ProjectDocument project) => known.GetValue(project, p => Given.All(g => p.Items.Any(i => i.Id == g.Id)) ? p : p with { Items = [.. p.Items, .. Given.Where(g => p.Items.All(i => i.Id != g.Id))] });
     /// <summary>Its picture in field-v1 or market-v1, for the bag.</summary>
     public static string? PictureOf(string id) => id switch
     {

@@ -20,6 +20,8 @@ public sealed partial class GameWorld
     /// <summary>The pose of one sitting over a body.</summary>
     public const string Mourns = "mourns";
     private const double HandHigh = 1.15, HandCircle = 2.3, CrawlSpeed = .85, CrawlFor = 40, CowersAt = 1.1;
+    /// <summary>How often it leaps back from a blow it sees coming, percent; from how far it runs to the hero and how much faster than it walks; how long it rests between the kicks it gives while it flees.</summary>
+    private const int BoneLeapPercent = 55; private const double BoneRunsFrom = 3.5, BoneRuns = 1.6, KickRest = 2.4;
     private readonly List<FlyingHand> boneHands = [];
     public IReadOnlyList<FlyingHand> FlyingHands => boneHands;
 
@@ -42,6 +44,11 @@ public sealed partial class GameWorld
         actor.Scatter = bones.RiseSeconds ?? RiseSeconds; actor.Action = "stagger"; actor.ActionTime = 0; actor.StunFor = actor.Scatter; actor.Down = true;
         Event("info", $"{Name(actor)}: кости рассыпались.", actor.X, actor.Z); return true;
     }
+    private AttackDefinition ChooseBoneBlow(Actor actor)
+    {
+        var roll = (int)Roll(serial, actor, 8); var of = BoneBlows.With(actor.Falls); var id = of[^1].Id; foreach (var (one, share) in of) if ((roll -= share) < 0) { id = one; break; }
+        return AttacksOf(actor).First(a => a.Id == id);
+    }
     private void Hands(Actor owner, Func<FlyingHand, FlyingHand> change) { for (var i = 0; i < boneHands.Count; i++) if (boneHands[i].OwnerId == owner.Id) boneHands[i] = change(boneHands[i]); }
 
     /// <summary>What a skeleton does that no living fighter does. True when that is all for now.</summary>
@@ -54,6 +61,7 @@ public sealed partial class GameWorld
             actor.Scatter = 0; actor.Action = "idle"; actor.ActionTime = 0; actor.Down = false; actor.Hp = Math.Max(1, actor.MaxHp * RisesWith[Math.Min(actor.Falls, RisesWith.Length - 1)]);
             // A hand more in the air than before.
             var side = actor.Falls - 1; if (side is 0 or 1 && !boneHands.Any(h => h.OwnerId == actor.Id && h.Side == side)) boneHands.Add(new() { OwnerId = actor.Id, Side = side, X = actor.X, Z = actor.Z, Up = .8, Stage = "leaves", Time = 0 });
+            if (side == 1) actor.Cooldowns[BoneBlows.KickNoArms] = KickRest;
             Hands(actor, h => h.Side == side ? h : h with { Stage = "leaves", Time = 0 });
             Event("info", actor.Falls == 1 ? $"{Name(actor)} собирается снова, но рука живёт сама по себе!" : $"{Name(actor)} собирается, а обе руки уже в воздухе!", actor.X, actor.Z); return true;
         }
@@ -64,8 +72,11 @@ public sealed partial class GameWorld
         // The hero is dead or gone: it gathers itself and waits as it did before.
         if (!Player.Alive || !SamePlace(actor, Player)) { Gather(actor); return false; }
         if (actor.Falls < 2) return false;
-        // Without hands it can only run. In a corner it covers its skull.
+        // Without hands it runs and kicks. In a corner it covers its skull.
         if (actor.Action != "idle") return true; actor.LastTargetId = Player.Id;
+        // Whoever comes too near gets a kick.
+        if (actor.Cooldowns.GetValueOrDefault(BoneBlows.KickNoArms) <= 0 && Distance(actor, Player) <= Reach(actor) * .9)
+        { actor.Cowers = false; actor.Cooldowns[BoneBlows.KickNoArms] = KickRest; StartStrike(actor, ChooseBoneBlow(actor), Player.X - actor.X, Player.Z - actor.Z); return true; }
         actor.Cowers = Distance(actor, Player) < 7 && !Flees(actor, dt); if (actor.Cowers || !actor.Moving) Face(actor, Player.X, Player.Z);
         return true;
     }
@@ -162,6 +173,12 @@ public sealed partial class GameWorld
         for (var i = 0; i < parts; i++)
         {
             hand = hand with { X = hand.X + dx * way / parts, Z = hand.Z + dz * way / parts };
+            // A pillar or a wall between them: it hits that and drops.
+            if (ObstaclesNear(hand.X, hand.Z, 0).Any(o => Inside(o, hand.X, hand.Z, 0) && Stops(o, hand.X, hand.Z, hand.Up)))
+            {
+                if (SamePlace(owner, hero)) Event("info", "Рука ударилась о преграду!", hand.X, hand.Z);
+                return hand with { X = hand.X - dx * .3, Z = hand.Z - dz * .3, Stage = "lies", Time = 0, RestFor = HandStruck };
+            }
             if (!hero.Alive || !SamePlace(owner, hero) || Distance(hand.X, hand.Z, hero.X, hero.Z) > ActorRadius + HandTouches) continue;
             if (GuardFrom(hero, -dx, -dz) is { } guard)
             {

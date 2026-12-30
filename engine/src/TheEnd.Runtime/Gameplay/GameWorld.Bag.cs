@@ -105,12 +105,21 @@ public sealed partial class GameWorld
     }
 
     // ---------- Using, dropping, handing over ----------
-    private void Use(string id, long? index = null)
+    private readonly List<string> readBooks = [];
+    /// <summary>The words are shown by the window; here the first reading teaches.</summary>
+    private void Read(TheEnd.Runtime.Library.Book book)
+    {
+        QuestEvent("useItem", book.Id); if (readBooks.Contains(book.Id)) return;
+        readBooks.Add(book.Id); Event("item", $"Прочитано: «{book.Title}». +{book.Xp} опыта."); GainXp(book.Xp);
+    }
+    private void Use(string id, long? index = null, double? x = null, double? z = null)
     {
         var at = StackAt(id, index);
+        if (at >= 0 && TheEnd.Runtime.Library.Books.Of(id) is { } book) { Read(book); return; }
         if (at < 0 || !items.TryGetValue(id, out var item) || item.Kind is not ("consumable" or "quest")) { Event("error", "Этот предмет нельзя использовать."); return; }
         var player = Player;
         if (!player.Alive) return;
+        if (TheEnd.Runtime.Library.Potions.Is(id)) { if (UsePotion(item, x, z)) { InventoryRules.Take(bag, at, 1); QuestEvent("useItem", id); } return; }
         if (!string.IsNullOrEmpty(item.KnowledgeFactId)) GrantKnowledge(item.KnowledgeFactId, "message");
         QuestEvent("useItem", id);
         TryTriggerQuestInteraction("item_use", id);

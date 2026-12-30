@@ -5,7 +5,9 @@ namespace TheEnd.Runtime.Library;
 public sealed record RigModule(string Id, string Atlas, int[] Rect, bool Mirror, string Slot, string Bone, string Name, string Category, string? WeaponClip, bool TwoHanded, bool Head, double[]? Local, double[] Size);
 public sealed record RigBody(string Atlas, int[] Rect, string Bone, double[] Local, double[] Size);
 public sealed record RigMouth(int[] Rect, double[] Local, double[] Size);
-public sealed record RigLook(string Id, string Name, string Age, int Skin, IReadOnlyDictionary<string, string> Slots, string Sheet, IReadOnlyDictionary<string, int[]> Heads, string? MouthSheet = null, IReadOnlyDictionary<string, RigMouth>? Mouths = null);
+public sealed record RigLook(string Id, string Name, string Age, int Skin, IReadOnlyDictionary<string, string> Slots, string Sheet, IReadOnlyDictionary<string, int[]> Heads, string? MouthSheet = null, IReadOnlyDictionary<string, RigMouth>? Mouths = null) { /// <summary>How stout this look is, -1 to 1; a character may have its own.</summary>
+    public double Girth { get; init; } /// <summary>Its height against an ordinary person of its age.</summary>
+    public double Stature { get; init; } = 1; }
 public sealed record RigClip(string Name, string Label, double Fps, double DurationMs, bool Loops, IReadOnlyList<IReadOnlyDictionary<string, double[]>> Frames, IReadOnlyList<string> Faces, IReadOnlyDictionary<string, IReadOnlyList<(double TimeMs, string Slot)>> Depth);
 /// <summary>A quad in Composer units, feet at the origin: a..f map its local (0..Width, 0..Height) to the character's space.</summary>
 public readonly record struct RigQuad(string Module, string Texture, int SourceX, int SourceY, int SourceWidth, int SourceHeight, bool Mirror, double A, double B, double C, double D, double E, double F, double Width, double Height)
@@ -25,6 +27,11 @@ public sealed class ChibiRig
 {
     public const string PackFolder = "chibi-rig-v1";
     public const string LookPrefix = "look:";
+    /// <summary>The key among the overrides that says how stout the person is, −1 to 1, and how much of the width that is.</summary>
+    public const string Stature = "stature"; public const double Shortest = .7, Tallest = 1.2;
+    public const string Girth = "girth"; private const double GirthShare = .24;
+    /// <summary>How wide the body is drawn against the painted one.</summary>
+    public static double WidthOf(double girth) => 1 + Math.Clamp(girth, -1, 1) * GirthShare;
     /// <summary>Order of depth slots, as Composer's limbDepth.ts.</summary>
     private static readonly Dictionary<string, int> DepthSlots = new(StringComparer.Ordinal)
     {
@@ -75,7 +82,7 @@ public sealed class ChibiRig
                 look.GetProperty("slots").EnumerateObject().ToDictionary(s => s.Name, s => s.Value.GetString()!, StringComparer.Ordinal),
                 Normalize(look.GetProperty("sheet").GetString()!), look.GetProperty("heads").EnumerateObject().ToDictionary(h => h.Name, h => Ints(h.Value), StringComparer.Ordinal),
                 look.TryGetProperty("mouthSheet", out var mouthSheet) ? Normalize(mouthSheet.GetString()!) : null,
-                look.TryGetProperty("mouths", out var mouths) ? mouths.EnumerateObject().ToDictionary(m => m.Name, m => new RigMouth(Ints(m.Value.GetProperty("rect")), Numbers(m.Value.GetProperty("local")), Numbers(m.Value.GetProperty("size"))), StringComparer.Ordinal) : null);
+                look.TryGetProperty("mouths", out var mouths) ? mouths.EnumerateObject().ToDictionary(m => m.Name, m => new RigMouth(Ints(m.Value.GetProperty("rect")), Numbers(m.Value.GetProperty("local")), Numbers(m.Value.GetProperty("size"))), StringComparer.Ordinal) : null) { Girth = look.TryGetProperty("girth", out var girth) ? girth.GetDouble() : 0, Stature = look.TryGetProperty("stature", out var stature) ? stature.GetDouble() : 1 };
         }
         Looks = looks;
     }
@@ -151,6 +158,9 @@ public sealed class ChibiRig
         var pose = clip.Frames[frame];
         string? Equipped(string slot) => overrides is not null && overrides.TryGetValue(slot, out var value) ? value : look.Slots.GetValueOrDefault(slot);
         var timeMs = frame * 1000 / clip.Fps;
+        // Thin or stout: the body and what is worn on it are narrowed or widened together, about the middle; head and hands stay.
+        var girth = overrides is not null && overrides.TryGetValue(Girth, out var given) && double.TryParse(given, System.Globalization.CultureInfo.InvariantCulture, out var stout) ? WidthOf(stout) : WidthOf(look.Girth);
+        double[] Fitted(double[] local, string bone) => girth == 1 || bone != "chest" ? local : [local[0] * girth, local[1], local[2] * girth, local[3], local[4] * girth, local[5]];
         var rows = new List<(int Depth, int Segment, double Order, RigQuad Quad)>(8);
         void Add(string slot, int defaultDepth, RigQuad quad, double order)
         {
@@ -177,12 +187,12 @@ public sealed class ChibiRig
             if (Equipped(slot) is not { } id || !Modules.TryGetValue(id, out var module) || module.Local is null || module.Head) continue;
             if (slot == "token_off" && main is not null && Modules.TryGetValue(main, out var held) && held.TwoHanded) continue;
             if (slot == "token_projectile" && main != "weapons_0") continue;
-            Add(slot, DepthSlots["BODY"], Placed(id, module.Bone, module.Local, atlases[module.Atlas].File, module.Rect, module.Mirror, module.Size[0], module.Size[1]), slotOrder[slot]);
+            Add(slot, DepthSlots["BODY"], Placed(id, module.Bone, Fitted(module.Local, module.Bone), atlases[module.Atlas].File, module.Rect, module.Mirror, module.Size[0], module.Size[1]), slotOrder[slot]);
         }
         if (Equipped("token_torso") is null)
         {
             var body = bodies[look.Skin];
-            Add("", DepthSlots["BODY"], Placed("body", body.Bone, body.Local, atlases[body.Atlas].File, body.Rect, false, body.Size[0], body.Size[1]), BodyOrder);
+            Add("", DepthSlots["BODY"], Placed("body", body.Bone, Fitted(body.Local, body.Bone), atlases[body.Atlas].File, body.Rect, false, body.Size[0], body.Size[1]), BodyOrder);
         }
         var face = frame < clip.Faces.Count ? clip.Faces[frame] : "neutral";
         var headFace = face.Split(':')[0];
@@ -215,7 +225,10 @@ public sealed class ChibiRig
         }
         if (!baked && hat is not null && Modules.TryGetValue(hat, out var loose) && loose.Local is not null)
             Add("", DepthSlots["BODY_FRONT"], Placed(hat, loose.Bone, loose.Local, atlases[loose.Atlas].File, loose.Rect, loose.Mirror, loose.Size[0], loose.Size[1]), slotOrder["token_headgear"]);
-        return rows.OrderBy(r => r.Depth).ThenBy(r => r.Segment).ThenBy(r => r.Order).Select(r => r.Quad).ToList();
+        // Short or tall: the whole figure grows from its feet.
+        var tall = overrides is not null && overrides.TryGetValue(Stature, out var set) && double.TryParse(set, System.Globalization.CultureInfo.InvariantCulture, out var height) ? Math.Clamp(height, Shortest, Tallest) : look.Stature;
+        RigQuad Grown(RigQuad q) => tall == 1 ? q : q with { A = q.A * tall, B = q.B * tall, C = q.C * tall, D = q.D * tall, E = q.E * tall, F = q.F * tall };
+        return rows.OrderBy(r => r.Depth).ThenBy(r => r.Segment).ThenBy(r => r.Order).Select(r => Grown(r.Quad)).ToList();
     }
 
     private readonly Dictionary<(string Look, string Worn, RigClip Clip, int Frame), List<RigQuad>> frames = [];

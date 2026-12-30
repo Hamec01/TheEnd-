@@ -10,6 +10,7 @@ if (args is ["--fields"]) { HouseChecks.Run((ok, name) => Console.WriteLine((ok 
 if (args is ["--south"]) { SouthernChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }); return; }
 if (args is ["--quick"]) { QuickChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--talk"]) { TalkChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--potions"]) { PotionChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--bones"]) { BonesChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--slam"]) { SlamChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--water"]) { WaterChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
@@ -137,7 +138,7 @@ Action[] suites =
     () => HorseChecks.Run(Check),
     () => StoreChecks.Run(Check),
     () => LabourChecks.Run(Check),
-    () => WaterChecks.Run(Check), () => SlamChecks.Run(Check), () => BonesChecks.Run(Check), () => TalkChecks.Run(Check),
+    () => WaterChecks.Run(Check), () => SlamChecks.Run(Check), () => BonesChecks.Run(Check), () => PotionChecks.Run(Check), () => TalkChecks.Run(Check),
     () => QuickChecks.Run(Check),
     () => TheftChecks.Run(Check),
     () => TaleChecks.Run(Check),

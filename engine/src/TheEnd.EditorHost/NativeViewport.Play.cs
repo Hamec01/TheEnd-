@@ -184,6 +184,7 @@ public sealed partial class NativeViewport
         {
             // Telegraphs under the actors: the player must see enemy attacks coming.
             foreach (var actor in world.Actors.Where(a => a.Action == "windup" && (ShowsZones || a.Id == world.PlayerId))) DrawTelegraph(actor, attachment.Project, world.Actors[0].Id == actor.Id);
+            DrawFireGround(world);
             foreach (var effect in world.Effects.Where(e => e.Kind == "area" && (ShowsZones || e.OwnerId == world.PlayerId))) DrawAreaWarning(effect, attachment.Project, px);
             if (hero.Order == "move" && hero.OrderX is { } ox && hero.OrderZ is { } oz) DrawRing(OrderMark(attachment.Project, hero, ox, oz), .35f, Math.Max(px * 2, .03f), new XColor(120, 220, 140, 200));
             if (aimingSlot is { } slot && SkillFor(attachment.Project, world, slot) is { } aimed) DrawAim(hero, aimed, ScreenToWorld(mouse, camera));
@@ -257,7 +258,7 @@ public sealed partial class NativeViewport
         if (room is null) { DrawBlown(hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight, storm, hero.Z, true); DrawMist(hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight, hero.Z, true); }
         foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();
         DrawPieces(attachment.Project, true, Visible); DrawFlying(attachment.Project); DrawThrowAim(attachment.Project, world, ScreenToWorld(mouse, camera), px);
-        DrawFlyingHands(world); DrawHealCast(hero, attachment.Project); DrawFeel(); DrawDoorHover(attachment.Project, room, ScreenToWorld(mouse, camera), px);
+        DrawFires(world); DrawFlyingHands(world); DrawHealCast(hero, attachment.Project); DrawFeel(); DrawDoorHover(attachment.Project, room, ScreenToWorld(mouse, camera), px);
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
         if (room is null && world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);

@@ -51,13 +51,14 @@ public static class Stables
     public static HorseGear? GearOf(string? id) => Gear.FirstOrDefault(g => g.Id == id);
     public static string SlotName(string slot) => slot switch { Bags => "сумки", Shoes => "подковы", Saddle => "седло", _ => "броня коня" };
     public static bool IsGroom(CharacterDefinition character) => character.ShopItemIds.Any(id => BreedOf(id) is not null);
-    /// <summary>The strips this horse is drawn with: what it wears is painted on the bay one only.</summary>
+    /// <summary>The strips this horse is drawn with: armour is painted on the bay one only. Bags are drawn over any of them.</summary>
     public static string LookOf(string breedId, IEnumerable<string> gear)
     {
         var look = BreedOf(breedId)?.Look ?? Bay; if (look != Bay) return look;
-        var worn = gear.Select(GearOf).OfType<HorseGear>().Where(g => g.Look is not null).ToList();
-        return (worn.FirstOrDefault(g => g.Slot == Barding) ?? worn.FirstOrDefault())?.Look ?? look;
+        return gear.Select(GearOf).FirstOrDefault(g => g is { Slot: Barding, Look: not null })?.Look ?? look;
     }
+    public static bool HasBags(IEnumerable<string> gear) => gear.Any(id => GearOf(id)?.Slot == Bags);
+    public static string BagsFile => Path.Combine(AppContext.BaseDirectory, "asset-packs", Pack, "bags.png");
     /// <summary>What the game knows of them as goods.</summary>
     public static readonly IReadOnlyList<ItemDefinition> Items = [.. Breeds.Select(b => Good(b.Id, b.Name, b.Price, b.About)), .. Gear.Select(g => Good(g.Id, g.Name, g.Price, g.About))];
     private static ItemDefinition Good(string id, string name, long price, string about) => new() { Id = id, Name = name, Kind = "material", Price = price, Description = about, CanDrop = false, CanSell = false, CanTrade = false };

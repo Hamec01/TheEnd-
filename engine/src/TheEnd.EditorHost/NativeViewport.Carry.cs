@@ -36,7 +36,7 @@ public sealed partial class NativeViewport
     {
         const float unit = (float)(1 / WorldLaw.ComposerUnitsPerMetre);
         var bow = held is not null && bows.TryGetValue(held.Id, out var strung) ? strung : null;
-        var place = RigHands.At(clip, frame, main, held is not null, bow is not null); if (stroke is { } share) place = Hammering(place, share); var side = hands.Left ? -1 : 1;
+        var place = RigHands.At(clip, frame, main, held is not null, bow is not null, hands.Girth, hands.Stature); if (stroke is { } share) place = Hammering(place, share); var side = hands.Left ? -1 : 1;
         XPoint On(double x, double y) => feet + Turn(new XPoint((float)x * side, (float)y) * unit, lean);
         var at = On(place.X, place.Y); hands = hands with { Chest = On(place.ShoulderX, place.ShoulderY) };
         if (held is not null && RigTexture(attachment, loaded.AtlasFile(held.Atlas)) is { } texture)

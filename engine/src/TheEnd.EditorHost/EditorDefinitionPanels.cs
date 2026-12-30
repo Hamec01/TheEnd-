@@ -296,6 +296,15 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
                 ? Preview(Session.Library.RigFilePath(known.Sheet), cell) : null;
         }
         ShowLook(); look.SelectionChanged += (_, _) => ShowLook();
+        var girthWord = Ui.Label("", true, 12); var girth = new Slider { Minimum = -100, Maximum = 100, Value = Math.Round((c.Girth ?? 0) * 100), TickFrequency = 5, IsSnapToTickEnabled = true, Margin = new Thickness(6, 0, 6, 0) };
+        void ShowGirth() => girthWord.Text = $"Полнота: {(girth.Value == 0 ? "как нарисовано" : girth.Value < 0 ? $"худоба {-girth.Value:0}" : $"полнота {girth.Value:0}")} — тело вместе с одеждой, только у чиби";
+        ShowGirth(); girth.ValueChanged += (_, _) => { ShowGirth(); MarkDirty(); }; l.Children.Add(girthWord); l.Children.Add(girth);
+        var tallWord = Ui.Label("", true, 12); var tall = new Slider { Minimum = ChibiRig.Shortest * 100, Maximum = ChibiRig.Tallest * 100, Value = Math.Round((c.Stature ?? 1) * 100), TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(6, 0, 6, 0) };
+        void ShowTall() => tallWord.Text = $"Рост: {tall.Value:0}% от обычного";
+        ShowTall(); tall.ValueChanged += (_, _) => { ShowTall(); MarkDirty(); }; l.Children.Add(tallWord); l.Children.Add(tall);
+        var builds = new WrapPanel { Margin = new Thickness(6, 2, 6, 4) }; l.Children.Add(builds);
+        foreach (var (title, wide, high) in new[] { ("Обычный", 0, 100), ("Худой", -80, 100), ("Полный", 70, 100), ("Гном", 60, 80), ("Высший эльф", -40, 107) })
+        { var button = new Button { Content = title, Margin = new Thickness(0, 0, 4, 4), Padding = new Thickness(6, 1, 6, 1) }; button.Click += (_, _) => { girth.Value = wide; tall.Value = high; }; builds.Children.Add(button); }
         var tint = Field(l, "Оттенок (#rrggbb)", c.Tint);
 
         var stats = new GroupBox { Header = "Характеристики" }; var s = new StackPanel(); stats.Content = s; f.Children.Add(stats);
@@ -575,7 +584,7 @@ public sealed class CharactersPanel(EditorSession session) : DefinitionPanel<Cha
         CharacterDefinition Read() => c with
         {
             Name = name.Text.Trim().Length > 0 ? name.Text.Trim()[..Math.Min(120, name.Text.Trim().Length)] : c.Name, Role = role.Value ?? c.Role,
-            MotionSet = look.Value, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
+            MotionSet = look.Value, Girth = girth.Value == 0 && c.Girth is null ? null : Math.Round(girth.Value) / 100, Stature = tall.Value == 100 && c.Stature is null ? null : Math.Round(tall.Value) / 100, Tint = Optional(tint) is { } t && System.Text.RegularExpressions.Regex.IsMatch(t, "^#[0-9a-fA-F]{6}$") ? t : null,
             MaxHp = Clamped(hp, c.MaxHp, 1, 1000000), Armor = Clamped(armor, c.Armor, 0, 10000), MoveSpeed = Clamped(speed, c.MoveSpeed, .1, 50), AggroRadius = Clamped(aggro, c.AggroRadius, 0, 1000), Mass = Clamped(mass, c.Mass ?? TheEnd.Runtime.Library.MatterLaw.ManMass, .1, 1000000) is var kg && kg == TheEnd.Runtime.Library.MatterLaw.ManMass ? null : kg,
             RewardGold = (long)Clamped(gold, c.RewardGold, 0, 1000000000), RewardXp = (long)Clamped(xp, c.RewardXp, 0, 1000000000), Level = (long)Clamped(level, c.Level ?? 0, 0, HeroRules.MaxLevel) is > 0 and var lvl ? lvl : null, Attack = attack(), WeaponItemId = weapon.Value, WornItemIds = worn?.Invoke() ?? c.WornItemIds,
             Stats = ownStats.Count == 0 ? c.Stats : ownStats.Aggregate(c.Stats ?? HeroRules.None, (sum, own) => HeroRules.With(sum, own.Stat, (long)Clamped(own.Box, HeroRules.Get(c.Stats, own.Stat), 0, 1000))) is var made && HeroRules.Total(made) > 0 ? made : null,

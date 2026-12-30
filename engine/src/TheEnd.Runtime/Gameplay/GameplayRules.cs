@@ -24,7 +24,8 @@ public static class GameplayRules
 
         void ItemRef(string path, string id, string? kind = null)
         {
-            if (!items.TryGetValue(id, out var item)) Error(path, $"Предмет «{id}» не существует.");
+            var item = items.GetValueOrDefault(id) ?? TheEnd.Runtime.Library.Goods.Given.FirstOrDefault(g => g.Id == id);
+            if (item is null) Error(path, $"Предмет «{id}» не существует.");
             else if (kind is not null && item.Kind != kind) Error(path, $"«{item.Name}» должен быть типа {kind}.");
         }
         foreach (var item in p.Items)
@@ -37,7 +38,7 @@ public static class GameplayRules
                 ItemRef($"items[{item.Id}].composition", part.MaterialId, "material");
                 if (items.TryGetValue(part.MaterialId, out var material) && material.MassGrams is null) Warn($"items[{part.MaterialId}].massGrams", $"У материала «{material.Name}» не указан вес.");
             }
-            if (item.Kind == "consumable" && (item.Heal ?? 0) <= 0) Warn($"items[{item.Id}].heal", $"«{item.Name}» ничего не восстанавливает.");
+            if (item.Kind == "consumable" && (item.Heal ?? 0) <= 0 && !TheEnd.Runtime.Library.Potions.Is(item.Id)) Warn($"items[{item.Id}].heal", $"«{item.Name}» ничего не восстанавливает.");
             if (!string.IsNullOrEmpty(item.LinkedQuestId) && !questIds.Contains(item.LinkedQuestId))
                 Error($"items[{item.Id}].linkedQuestId", $"Квестовый предмет «{item.Name}» ссылается на неизвестный квест «{item.LinkedQuestId}».");
         }

@@ -92,13 +92,15 @@ public sealed partial class NativeViewport
         else if (PickedThing is { } thing) Send(new() { Type = "assignQuick", ItemId = thing, Slot = place });
         return true;
     }
+    /// <summary>Where the pointer is in the world: a pot of fire flies there.</summary>
+    private XPoint QuickAim => ScreenToWorld(mouse, playMatrix);
     /// <summary>A number key or the change of weapons. Holding the key is one press.</summary>
     private bool QuickKeyDown(int key, bool again, Action<PlayerInput> Send)
     {
         if (key == 0xC0) { if (!again) Send(new() { Type = "swapWeapons" }); return true; }
         if (key is < 0x30 or > 0x39) return false;
         var place = key == 0x30 ? 9 : key - 0x31; if (again) return true;
-        Send(PlayerWindow == PlayerHud.Bag && PickedThing is { } thing ? new() { Type = "assignQuick", ItemId = thing, Slot = place } : new() { Type = "useQuick", Slot = place }); return true;
+        Send(PlayerWindow == PlayerHud.Bag && PickedThing is { } thing ? new() { Type = "assignQuick", ItemId = thing, Slot = place } : new() { Type = "useQuick", Slot = place, X = QuickAim.X, Z = QuickAim.Y }); return true;
     }
     /// <summary>The quick place under a point of the screen, for a thing dropped from the bag.</summary>
     public int? QuickUnder(System.Windows.Point screen)

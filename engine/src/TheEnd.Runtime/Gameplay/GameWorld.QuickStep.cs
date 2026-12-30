@@ -37,7 +37,7 @@ public sealed partial class GameWorld
     {
         if (actor.StepFor > 0 || actor.StepRest > 0 || actor.Up > 0 || actor.Action != "idle") return false;
         var slow = Math.Clamp(characters[actor.CharacterId].Armor / 40.0, 0, .3); var nimble = Math.Clamp(Over(actor, HeroRules.Dexterity) / 95.0, -.05, 1); var metres = (1.5 + .9 * nimble) * (1 - slow);
-        var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z); var side = target.AttackFacingX * az - target.AttackFacingZ * ax >= 0 ? 1 : -1; var back = Roll(target.ActionId, actor, 21) < 35;
+        var (ax, az) = Direction(target.X, target.Z, actor.X, actor.Z); var side = target.AttackFacingX * az - target.AttackFacingZ * ax >= 0 ? 1 : -1; var back = Bony(actor) is not null || Roll(target.ActionId, actor, 21) < 35;
         foreach (var (dx, dz) in back ? new[] { (ax, az), (-az * side, ax * side), (az * side, -ax * side) } : [(-az * side, ax * side), (az * side, -ax * side), (ax, az)])
         {
             var (tx, tz) = KeepIn(actor.X, actor.Z, actor.X + dx * metres, actor.Z + dz * metres); if (Distance(actor.X, actor.Z, tx, tz) < metres * .8 || !CanStand(actor, tx, tz) || !WalkClear(actor, actor.X, actor.Z, tx, tz)) continue;

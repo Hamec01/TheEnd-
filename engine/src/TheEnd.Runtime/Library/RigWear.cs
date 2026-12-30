@@ -39,6 +39,8 @@ public static class RigWear
         if (Variations.LookOf(project, character) is { } variant)
             foreach (var module in variant.Modules.Values)
                 if (rig.Modules.TryGetValue(module, out var known) && !(overrides?.ContainsKey(known.Slot) ?? false)) (overrides ??= [])[known.Slot] = module;
+        if (character.Girth is { } girth) (overrides ??= [])[ChibiRig.Girth] = girth.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        if (character.Stature is { } stature) (overrides ??= [])[ChibiRig.Stature] = stature.ToString(System.Globalization.CultureInfo.InvariantCulture);
         return overrides;
     }
 }

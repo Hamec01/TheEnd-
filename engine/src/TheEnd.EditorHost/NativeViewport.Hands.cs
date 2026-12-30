@@ -13,7 +13,7 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     /// <summary>Whose hands: the colour of the skin or the glove, the chest they reach from, and whether the figure looks left (then the hands change sides).</summary>
-    private readonly record struct Hands(string Palette, XPoint Chest, bool Left);
+    private readonly record struct Hands(string Palette, XPoint Chest, bool Left, double Girth = 1, double Stature = 1);
     private const string Grip = "grip", Relaxed = "relaxed", Fist = "fist";
     /// <summary>The cell's width in metres. A chibi's hand is large: the palm, a little under half of the cell, comes out as wide as the fists were.</summary>
     private const float HandCell = .44f;

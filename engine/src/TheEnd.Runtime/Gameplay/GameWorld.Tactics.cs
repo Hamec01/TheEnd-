@@ -23,7 +23,7 @@ public sealed partial class GameWorld
     private const double Sidling = .75, TurnGivenUp = 3;
 
     /// <summary>Whether this one fights with sense: it has a weapon, and one for close fighting. Wolves have their own way.</summary>
-    private bool Fences(Actor actor) => characters[actor.CharacterId].WeaponItemId is not null && !Shoots(actor);
+    private bool Fences(Actor actor) => Bony(actor) is not null || characters[actor.CharacterId].WeaponItemId is not null && !Shoots(actor);
     /// <summary>One who cannot answer now: thrown off balance, or done with a swing that met nobody.</summary>
     private static bool IsOpen(Actor target) => target.Action is "stagger" or "fumble" || target.Action == "recovery" && target.CastSkillId is null && target.HitIds.Count == 0;
     /// <summary>0..99 for a decision, the same in every replay. The bits are mixed through: blows have numbers in a row, their rolls must not.</summary>
@@ -61,7 +61,7 @@ public sealed partial class GameWorld
             && distance <= blow.Reach + ActorRadius + .3 && actor.SeenId != target.ActionId)
         {
             actor.SeenId = target.ActionId;
-            if (Roll(target.ActionId, actor, 3) < StepOutPercent + Over(actor, HeroRules.Dexterity) * .4) { if (StepsOut(actor, target)) return true; StepAway(actor, StepOutSeconds, .1); }
+            if (Roll(target.ActionId, actor, 3) < (Bony(actor) is null ? StepOutPercent : BoneLeapPercent) + Over(actor, HeroRules.Dexterity) * .4) { if (StepsOut(actor, target)) return true; StepAway(actor, StepOutSeconds, .1); }
         }
         if (open && distance <= reach + PunishGap) actor.BackOff = actor.Wait = 0;
         if (actor.BackOff > 0)
@@ -88,12 +88,13 @@ public sealed partial class GameWorld
         return false;
     }
     /// <summary>A blow of an armed enemy is raised slowly up to its ordinary windup; the gathering of a heavy one runs as the hero's does.</summary>
-    private double Raising(Actor actor, AttackDefinition attack) => actor.Id != PlayerId && actor.Action == "windup" && actor.CastSkillId is null && actor.ActionTime < attack.WindupMs / 1000 && Fences(actor) ? 1 / SlowRaise : 1;
+    private double Raising(Actor actor, AttackDefinition attack) => actor.Id != PlayerId && actor.Action == "windup" && actor.CastSkillId is null && actor.ActionTime < attack.WindupMs / 1000 && Bony(actor) is null && Fences(actor) ? 1 / SlowRaise : 1;
     /// <summary>Whether another blow follows this one without a step back.</summary>
-    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && actor.StoppedAt is null && Fences(actor) && Roll(actor.ActionId, actor, 7) < FollowPercent;
+    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && actor.StoppedAt is null && Bony(actor) is null && Fences(actor) && Roll(actor.ActionId, actor, 7) < FollowPercent;
     /// <summary>An armed enemy does not strike one way only: some of its blows are the weapon's other one.</summary>
     private AttackDefinition ChooseBlow(Actor actor, Actor target)
     {
+        if (Bony(actor) is not null) return ChooseBoneBlow(actor);
         var attacks = AttacksOf(actor); if (actor.Id == PlayerId || attacks.Count < 2 || !Fences(actor) || Roll(serial, actor, 8) >= OtherBlowPercent) return attacks[0];
         return !IsShot(attacks[1]) && Distance(actor, target) <= attacks[1].Reach + ActorRadius * .5 ? attacks[1] : attacks[0];
     }

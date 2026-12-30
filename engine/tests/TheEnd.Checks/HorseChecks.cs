@@ -50,7 +50,8 @@ static class HorseChecks
         check(w.State().Horse?.BreedId == "horse_titan" && w.State().Gold == had - 1600 + 150, "horse: a second one takes the place of the first, half its price is given back");
         w = Talk(World(), "horse"); w.Input(new() { Type = "moveTo", X = 60, Z = 100 }); check(Until(w, 10, x => x.StableNpcId is null), "horse: walking away closes the choice"); Do(w, "buyHorse", "horse_bay"); check(w.State().Horse is null, "horse: from afar nothing is bought");
         check(Stables.Breeds.All(b => File.Exists(Stables.FileOf(b.Look)) && File.Exists(Stables.FileOf(b.Look, "run")) && File.Exists(Stables.FileOf(b.Look, "walk"))) && Stables.Gear.All(g => g.Look is null || File.Exists(Stables.FileOf(g.Look))), "horse: every one for sale is drawn");
-        check(Stables.LookOf("horse_bay", ["horse_bags_small", "horse_barding_heavy"]) == "horse_armor_heavy" && Stables.LookOf("horse_black", ["horse_bags_small"]) == "horse_common_black_tack", "horse: what is worn shows on the bay one, others keep their coat");
+        check(Stables.LookOf("horse_bay", ["horse_bags_small", "horse_barding_heavy"]) == "horse_armor_heavy" && Stables.LookOf("horse_black", ["horse_bags_small", "horse_barding_heavy"]) == "horse_common_black_tack", "horse: armour shows on the bay one, others keep their coat");
+        check(Stables.LookOf("horse_bay", ["horse_bags_large"]) == Stables.Bay && Stables.HasBags(["horse_shoes", "horse_bags_large"]) && !Stables.HasBags(["horse_shoes"]) && File.Exists(Stables.BagsFile), "horse: the bags are put on any horse");
     }
     static void Ridden(Action<bool, string> check)
     {

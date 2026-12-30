@@ -58,7 +58,7 @@ public sealed partial class GameWorld
         /// <summary>This stagger is a fall: they lie until it is over (GameWorld.Slam).</summary>
         public bool Down;
         /// <summary>Open wounds: how long they bleed yet, how much they take in a second, whose work they are.</summary>
-        public double BleedLeft, BleedRate; public string? BleedBy;
+        public double BleedLeft, BleedRate; public double BurnFor, BurnBeat; public string? BurnBy; public string? BleedBy;
         /// <summary>A beast: what it is at (asleep, howling, snarling, eating) and for how long yet; the painted land it belongs to, how far it has grown (1 is grown up), how hungry it is.</summary>
         public string? Mood; public double MoodFor; public string? HabitatId; public double Growth = 1, Hunger; public bool Leader; public Band? Band;
         /// <summary>Whom a beast hunts, or which beast a person keeps off: these two may harm each other whatever their teams.</summary>
@@ -331,7 +331,7 @@ public sealed partial class GameWorld
             case "guard" when input.X is { } gx && input.Z is { } gz: Guard(player, gx, gz); break;
             case "unguard": LetGoGuard(player); break;
             case "assignQuick" when input.Slot is { } place: AssignQuick(input.ItemId ?? "", (int)place); break;
-            case "useQuick" when input.Slot is { } used: UseQuick((int)used); break;
+            case "useQuick" when input.Slot is { } used: UseQuick((int)used, input.X, input.Z); break;
             case "setSpare" when input.ItemId is { } spare: SetSpare(spare); break;
             case "swapWeapons": SwapSets(); break;
             case "assignSkill" when input.Slot is { } slot: AssignSkill(input.SkillId ?? "", (int)slot); break;
@@ -393,7 +393,7 @@ public sealed partial class GameWorld
             case "equip" when input.ItemId is { } equip: Equip(equip, input.StackIndex); break;
             case "unequip" when input.ItemId is { } unequip: Unequip(unequip); break;
             case "spendPoints" when input.Points is { } points: SpendPoints(points); break;
-            case "use" when input.ItemId is { } use: Use(use, input.StackIndex); break;
+            case "use" when input.ItemId is { } use: Use(use, input.StackIndex, input.X, input.Z); break;
             case "dropItem" when input.ItemId is { } drop: DropItem(drop, input.StackIndex, input.Quantity ?? 1); break;
             case "takeItem" when input.TargetId is { } from && input.StackIndex is { } at: OrderPickup(from, at, input.ItemId); break;
             case "takeAll" when input.TargetId is { } pouch: OrderPickup(pouch, null, null); break;
@@ -465,7 +465,7 @@ public sealed partial class GameWorld
     {
         if (part == 0) { Tick++; KeepShop(); KeepStable(); Chew(TickSeconds); KeepTalk(); UpdateBands(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
         StepActors(PartSeconds); if (!tops.Empty) foreach (var actor in actors) Settle(actor);
-        KeepHorse(PartSeconds); UpdateEffects(PartSeconds); UpdateHands(PartSeconds); UpdateBones(PartSeconds);
+        KeepHorse(PartSeconds); UpdateEffects(PartSeconds); UpdateHands(PartSeconds); UpdateBones(PartSeconds); UpdateFires(PartSeconds);
         if (++part < PartsPerTick) return false;
         part = 0;
         MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
@@ -633,7 +633,7 @@ public sealed partial class GameWorld
         if (MaybeBlock(actor, character, target)) return;
         if (fences && Fence(actor, target, dt)) return;
         if (!fences && Shoots(actor) && !InReach(actor, target) && FindShot(actor, target, dt)) return;
-        if (!InReach(actor, target)) { if (actor.Action == "idle") GoTo(actor, target.X, target.Z, dt); }
+        if (!InReach(actor, target)) { if (actor.Action == "idle") GoTo(actor, target.X, target.Z, Bony(actor) is not null && Distance(actor, target) > BoneRunsFrom ? dt * BoneRuns : dt); }
         else if (actor.Action == "idle" && StepsInToBash(actor, character, target)) GoTo(actor, target.X, target.Z, dt);
         else StartAttack(actor, target);
     }
@@ -682,6 +682,7 @@ public sealed partial class GameWorld
             SweepBlade(actor, attack, IsBeast(actor) ? .5 : actor.ActionTime / (attack.ActiveMs / 1000)); // The jaws point ahead all through the leap.
             if (actor.Action == "active" && actor.ActionTime >= attack.ActiveMs / 1000) { actor.Action = "recovery"; actor.ActionTime = Left(actor.ActionTime, attack.ActiveMs); }
         }
+        else if (actor.Action == "recovery" && attack.Id == BoneBlows.Haymaker && actor.ActionTime >= attack.RecoveryMs / 1000) StartStrike(actor, AttacksOf(actor).First(a => a.Id == BoneBlows.HaymakerOn), Player.X - actor.X, Player.Z - actor.Z);
         else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000 * FollowAfter && actor.DoneId != actor.ActionId && StrikesOn(actor)) { actor.DoneId = actor.ActionId; actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
         else if (actor.Action == "recovery" && actor.ActionTime >= attack.RecoveryMs / 1000) { actor.Action = "idle"; actor.ActionTime = 0; actor.Attack = null; }
     }
@@ -1180,9 +1181,9 @@ public sealed partial class GameWorld
             Order = a.Order, OrderX = a.Order == "move" ? a.OrderX : null, OrderZ = a.Order == "move" ? a.OrderZ : null, OrderTargetId = a.OrderTargetId, OrderStackIndex = a.OrderStack,
             ArenaRunId = a.ArenaRunId, Respawn = a.Respawn > 0 ? a.Respawn : null, Moving = a.Moving, PushX = a.PushX != 0 ? a.PushX : null, PushZ = a.PushZ != 0 ? a.PushZ : null,
             Cooldowns = a.Cooldowns.Select(c => new SkillCooldown { SkillId = c.Key, Remaining = c.Value }).ToList(),
-            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Stuck = a.Stuck > 0 ? a.Stuck : null, HasStuck = a.StuckIn == a.ActionId && a.StuckIn > 0 ? true : null, NextBlow = a.NextBlow > 0 ? Math.Min(60, a.NextBlow) : null, StoppedAt = a.Action == "recovery" ? a.StoppedAt : null, Down = Lies(a) ? true : null, Falls = a.Falls > 0 ? a.Falls : null, Scattered = ScatteredNow(a), Crawls = a.Crawls && a.Alive ? true : null, Cowers = a.Cowers ? true : null, BleedSeconds = a.BleedLeft > 0 ? a.BleedLeft : null, BleedDamage = a.BleedLeft > 0 ? a.BleedRate : null, BleedById = a.BleedLeft > 0 ? a.BleedBy : null, Mood = a.Alive ? a.Mood : null, Mends = a.Alive ? a.Mends : null, Work = a.Alive ? a.Work : null, WorkBed = a.Alive && a.Work is not null && AtBed(a) ? a.JobId![4..] : null, WorkShare = a.Alive && a.Work is not null && a.WorkTakes > 0 ? Math.Clamp(a.WorkDone / a.WorkTakes, 0, 1) : null, Load = a.Load > 0 ? a.Load : null, LoadItem = a.Load > 0 ? a.LoadItem : a.Hauling, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
+            CastSkillId = a.CastSkillId, CastX = a.CastSkillId is null ? null : a.CastX, CastZ = a.CastSkillId is null ? null : a.CastZ, AttackId = a.Attack?.Id, StunSeconds = a.Action == "stagger" && a.StunFor > 0 ? a.StunFor : null, Stuck = a.Stuck > 0 ? a.Stuck : null, HasStuck = a.StuckIn == a.ActionId && a.StuckIn > 0 ? true : null, NextBlow = a.NextBlow > 0 ? Math.Min(60, a.NextBlow) : null, StoppedAt = a.Action == "recovery" ? a.StoppedAt : null, Down = Lies(a) ? true : null, Falls = a.Falls > 0 ? a.Falls : null, Scattered = ScatteredNow(a), Crawls = a.Crawls && a.Alive ? true : null, Cowers = a.Cowers ? true : null, BurnSeconds = a.BurnFor > 0 ? a.BurnFor : null, BurnById = a.BurnFor > 0 ? a.BurnBy : null, BleedSeconds = a.BleedLeft > 0 ? a.BleedLeft : null, BleedDamage = a.BleedLeft > 0 ? a.BleedRate : null, BleedById = a.BleedLeft > 0 ? a.BleedBy : null, Mood = a.Alive ? a.Mood : null, Mends = a.Alive ? a.Mends : null, Work = a.Alive ? a.Work : null, WorkBed = a.Alive && a.Work is not null && AtBed(a) ? a.JobId![4..] : null, WorkShare = a.Alive && a.Work is not null && a.WorkTakes > 0 ? Math.Clamp(a.WorkDone / a.WorkTakes, 0, 1) : null, Load = a.Load > 0 ? a.Load : null, LoadItem = a.Load > 0 ? a.LoadItem : a.Hauling, HabitatId = a.HabitatId, Notice = a.Alive && a.Notice > 0 ? a.Notice : null, Aware = a.Alive && a.Aware ? true : null, SenseX = a.Alive && a.Notice > 0 ? a.SenseX : null, SenseZ = a.Alive && a.Notice > 0 ? a.SenseZ : null, Growth = a.Growth < 1 ? a.Growth : null, Hunger = a.Hunger > 0 ? a.Hunger : null, Leader = a.Leader ? true : null, QuarryId = a.Quarry, Decay = !a.Alive && a.Decay > 0 ? a.Decay : null, HeroDamage = a.HeroDamage > 0 ? a.HeroDamage : null, Heavy = a.Heavy && a.Action is ("windup" or "active" or "recovery") ? true : null
         }).ToList(),
-        Horse = HorseNow(), StableNpcId = stableNpcId, FlyingHands = [.. boneHands], LearnedSkillIds = [.. learned], MaxMana = MagicNow.Mana > 0 ? MaxMana : null,
+        Horse = HorseNow(), StableNpcId = stableNpcId, FlyingHands = [.. boneHands], Fires = [.. fires], ReadBookIds = [.. readBooks], LearnedSkillIds = [.. learned], MaxMana = MagicNow.Mana > 0 ? MaxMana : null,
         Melee = MeleeCounters
     };
     public static GameWorld Restore(ProjectDocument project, GameWorldState state, long tick, ulong seed = 0, TheEnd.Runtime.Library.GroundMap? groundMap = null, TheEnd.Runtime.Library.GroundMap? coverMap = null, TheEnd.Runtime.Library.HeightMap? heightMap = null)
@@ -1206,17 +1207,17 @@ public sealed partial class GameWorld
                 AttackFacingX = a.AttackFacingX ?? 1, AttackFacingZ = a.AttackFacingZ ?? 0, HitIds = [.. a.HitIds], Order = a.Order, OrderX = a.OrderX ?? 0, OrderZ = a.OrderZ ?? 0,
                 OrderTargetId = a.OrderTargetId, OrderStack = a.OrderStackIndex, ArenaRunId = a.ArenaRunId, Respawn = a.Respawn ?? 0, Moving = a.Moving, PushX = a.PushX ?? 0, PushZ = a.PushZ ?? 0,
                 Cooldowns = a.Cooldowns.ToDictionary(c => c.SkillId, c => c.Remaining, StringComparer.Ordinal),
-                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, Load = a.Load ?? 0, LoadItem = a.Load > 0 ? a.LoadItem : null, StunFor = a.StunSeconds ?? 0, StoppedAt = a.StoppedAt, Stuck = a.Stuck ?? 0, StuckIn = a.HasStuck == true ? a.ActionId : 0, NextBlow = a.NextBlow ?? 0, Down = a.Down == true, BleedLeft = a.BleedSeconds ?? 0, BleedRate = a.BleedDamage ?? 0, BleedBy = a.BleedById, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
+                CastSkillId = a.CastSkillId, CastX = a.CastX ?? 0, CastZ = a.CastZ ?? 0, Load = a.Load ?? 0, LoadItem = a.Load > 0 ? a.LoadItem : null, StunFor = a.StunSeconds ?? 0, StoppedAt = a.StoppedAt, Stuck = a.Stuck ?? 0, StuckIn = a.HasStuck == true ? a.ActionId : 0, NextBlow = a.NextBlow ?? 0, Down = a.Down == true, BurnFor = a.BurnSeconds ?? 0, BurnBy = a.BurnById, BleedLeft = a.BleedSeconds ?? 0, BleedRate = a.BleedDamage ?? 0, BleedBy = a.BleedById, Mood = a.Mood, Notice = a.Notice ?? 0, Aware = a.Aware == true, SenseX = a.SenseX ?? 0, SenseZ = a.SenseZ ?? 0, HabitatId = a.HabitatId, Growth = a.Growth ?? 1, Hunger = a.Hunger ?? 0, Leader = a.Leader == true, Quarry = a.QuarryId, LastTargetId = a.QuarryId, Decay = a.Decay ?? 0, HeroDamage = a.HeroDamage ?? 0
             });
         }
         foreach (var a in state.Actors)
-            if (a.CastSkillId is { } cast && !world.skills.ContainsKey(cast) || a.Cooldowns.Any(c => !world.skills.ContainsKey(c.SkillId))) throw new InvalidDataException($"Сохранение: неизвестное умение у {a.Id}.");
+            if (a.CastSkillId is { } cast && !world.skills.ContainsKey(cast) || a.Cooldowns.Any(c => !world.skills.ContainsKey(c.SkillId) && !OwnRests.Contains(c.SkillId))) throw new InvalidDataException($"Сохранение: неизвестное умение у {a.Id}.");
         foreach (var e in state.Effects)
             if (e.Kind is not ("arrow" or "stuck") && !world.skills.ContainsKey(e.SkillId)) throw new InvalidDataException("Сохранение: неизвестное умение эффекта.");
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z, Up = e.Up ?? 0,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
             Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true, Strong = e.Strong == true }));
-        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.RestoreCheats(state); world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreWater(state); world.hop = state.Hop; world.RestoreLearned(state); world.RestoreSkills(state); world.RestoreBones(state);
+        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.RestoreCheats(state); world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreWater(state); world.hop = state.Hop; world.RestoreLearned(state); world.RestoreSkills(state); world.RestoreBones(state); world.fires.AddRange(state.Fires); world.readBooks.AddRange(state.ReadBookIds);
         world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;

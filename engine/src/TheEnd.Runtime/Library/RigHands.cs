@@ -17,7 +17,12 @@ public static class RigHands
     /// <summary>A long weapon leans away from the face; a bow is held higher, by its middle, so its lower end clears the ground.</summary>
     public const double WeaponLean = .3, BowLean = .32, BowUp = 24;
 
-    public static Place At(RigClip clip, int frame, bool main, bool holds = false, bool bow = false)
+    public static Place At(RigClip clip, int frame, bool main, bool holds = false, bool bow = false, double girth = 1, double stature = 1)
+    {
+        var place = Ordinary(clip, frame, main, holds, bow, girth);
+        return stature == 1 ? place : new(place.X * stature, place.Y * stature, place.ShoulderX * stature, place.ShoulderY * stature, place.Lean, place.Scale * stature);
+    }
+    private static Place Ordinary(RigClip clip, int frame, bool main, bool holds, bool bow, double girth)
     {
         var m = clip.Frames[frame]["chest"]; var side = main ? 1 : -1;
         (double X, double Y) Of(double x, double y) => (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]);
@@ -32,8 +37,8 @@ public static class RigHands
         }
         var stride = clip.Name switch { "walk" => Stride, "run" => RunStride, _ => 0 } * (holds ? Loaded : 1);
         var swing = Math.Sin(2 * Math.PI * frame / clip.Frames.Count) * side;
-        var (x, y) = Of(side * Out + swing * stride, Down - Math.Abs(swing) * stride * .3 - (bow ? BowUp : 0));
-        var (sx, sy) = Of(side * ShoulderOut, -ShoulderUp);
+        var (x, y) = Of(side * Out * girth + swing * stride, Down - Math.Abs(swing) * stride * .3 - (bow ? BowUp : 0));
+        var (sx, sy) = Of(side * ShoulderOut * girth, -ShoulderUp);
         return new(x, y, sx, sy, side * (bow ? BowLean : WeaponLean) + swing * stride * .012, scale);
     }
 }

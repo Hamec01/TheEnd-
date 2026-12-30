@@ -165,6 +165,8 @@ static class RigChecks
         var npc = ContentAuthoring.NewCharacter(project) with { Id = "npc_a", VariationInstanceId = "guard-a", WeaponItemId = "item_axe" };
         var worn = RigWear.Overrides(rig, project, npc, player: false)!;
         check(torso.Count == 2 && worn[axe.Slot] == axe.Id && torso.Contains(worn["token_torso"]!), "rig: an NPC holds its weapon and wears its instance's clothes");
+        var plain = rig.Compose("ranger", RigWear.Overrides(rig, project, npc, false), rig.Clip("adult", "idle")!, 0); var thin = rig.Compose("ranger", RigWear.Overrides(rig, project, npc with { Girth = -1 }, false), rig.Clip("adult", "idle")!, 0);
+        check(thin.Count == plain.Count && plain.Zip(thin).Count(p => Math.Abs(p.Second.A) < Math.Abs(p.First.A) * .8) == 1 && plain.Zip(thin).Count(p => p.First != p.Second) == 1, "rig: a thin person is narrower with the clothes, the head stays as it was");
         var copy = RigWear.Overrides(rig, project, npc with { Id = "npc_b", WeaponItemId = null }, player: false)!;
         check(copy["token_torso"] == worn["token_torso"] && !copy.ContainsKey(axe.Slot), "rig: a copy wears the same clothes; another weapon changes only the hands");
         var others = Enumerable.Range(0, 40).Select(s => RigWear.Overrides(rig, project with { VariationInstances = [new() { Id = "guard-a", TemplateId = "guard", Seed = s, GeneratorVersion = 1 }] }, npc, false)!["token_torso"]).Distinct().Count();

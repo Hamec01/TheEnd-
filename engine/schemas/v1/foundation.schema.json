@@ -2495,6 +2495,16 @@
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_:-]+$"
         },
+        "girth": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "stature": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.2
+        },
         "tint": {
           "type": "string",
           "pattern": "^#[0-9a-fA-F]{6}$"
@@ -3434,6 +3444,15 @@
         },
         "cowers": {
           "type": "boolean"
+        },
+        "burnSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "burnById": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -3703,6 +3722,9 @@
           "type": "number"
         },
         "bleeding": {
+          "type": "boolean"
+        },
+        "burning": {
           "type": "boolean"
         }
       }
@@ -4411,6 +4433,23 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 100
+        },
+        "fires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GroundFire"
+          },
+          "maxItems": 64
+        },
+        "readBookIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 500
         }
       }
     },
@@ -10721,6 +10760,59 @@
           "type": "number",
           "minimum": 0,
           "maximum": 60
+        }
+      }
+    },
+    "GroundFire": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ownerId",
+        "fromX",
+        "fromZ",
+        "x",
+        "z",
+        "stage",
+        "time"
+      ],
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "fromX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "fromZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "flies",
+            "burns"
+          ]
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
         }
       }
     }

@@ -3,7 +3,7 @@ using TheEnd.Runtime.Foundation;
 
 namespace TheEnd.Runtime.Library;
 
-public enum LightKind { Window, Lamp, Fire }
+public enum LightKind { Window, Lamp, Fire, Rune }
 /// <summary>A place on a library picture that shines: shares of the picture from its left top corner; <see cref="Wide"/> is half the width of a long shop window.</summary>
 public readonly record struct LightSpot(double X, double Y, double Wide, LightKind Kind);
 /// <summary>A light standing in the world. <see cref="Seed"/> tells one from another: windows go out at different hours, fires flicker apart.</summary>
@@ -18,10 +18,10 @@ public sealed record WorldLight(string PlacementId, double X, double Z, double W
 /// <summary>What shines at night and when: lamps and fires from dusk to dawn, windows until their people go to bed. Data only, the window draws it.</summary>
 public static class NightLights
 {
-    private static readonly (double, double, double) Warm = (1, .80, .50), Candle = (1, .76, .42), Flame = (1, .62, .30);
-    public static (double R, double G, double B) ColorOf(LightKind kind) => kind switch { LightKind.Window => Candle, LightKind.Fire => Flame, _ => Warm };
+    private static readonly (double, double, double) Warm = (1, .80, .50), Candle = (1, .76, .42), Flame = (1, .62, .30), Violet = (.66, .46, 1);
+    public static (double R, double G, double B) ColorOf(LightKind kind) => kind switch { LightKind.Window => Candle, LightKind.Fire => Flame, LightKind.Rune => Violet, _ => Warm };
     /// <summary>Metres the light reaches.</summary>
-    public static double RadiusOf(LightKind kind) => kind switch { LightKind.Window => 1.9, LightKind.Fire => 7.5, _ => 6 };
+    public static double RadiusOf(LightKind kind) => kind switch { LightKind.Window => 1.9, LightKind.Fire => 7.5, LightKind.Rune => 7, _ => 6 };
 
     /// <summary>How much the world needs light: 0 by day, 1 in the dark. A heavy rain by day is not dark enough for lamps.</summary>
     public static double Dusk(double hour, double rain = 0)
@@ -69,6 +69,17 @@ public static class NightLights
     // Marked by eye on the pictures of the library.
     private static readonly IReadOnlyDictionary<string, LightSpot[]> Table = new Dictionary<string, LightSpot[]>(StringComparer.Ordinal)
     {
+        ["telfaren_landmarks_v1_aurelia_garden_temple"] = [.. Windows(.524, .413, 0, .674, .36, 0), .. One(LightKind.Lamp, .345, .53)],
+        ["telfaren_landmarks_v1_drakkenholm_forge"] = [.. Windows(.135, .66, 0, .54, .833, 0, .742, .794, 0, .712, .492, 0, .84, .56, 0), .. One(LightKind.Fire, .32, .725)],
+        ["telfaren_landmarks_v1_drakkenholm_gate"] = Windows(.142, .362, 0, .23, .372, 0, .657, .557, 0, .745, .583, 0, .824, .537, 0),
+        ["telfaren_landmarks_v1_gildenfort_gate"] = [.. Windows(.19, .214, 0, .77, .5, 0, .81, .47, 0, .89, .39, 0, .93, .37, 0), .. One(LightKind.Lamp, .4, .64)],
+        ["telfaren_landmarks_v1_gildenfort_palace"] = [.. Windows(.53, .242, 0, .67, .222, 0, .597, .464, 0, .64, .47, 0, .79, .56, 0, .83, .54, 0, .19, .377, 0, .874, .51, 0), .. One(LightKind.Lamp, .385, .64)],
+        ["telfaren_landmarks_v1_harrowdell_lighthouse"] = [.. Windows(.296, .767, 0, .61, .852, 0, .35, .653, 0, .668, .485, 0), .. One(LightKind.Fire, .5, .16)],
+        ["telfaren_landmarks_v1_knowledge_tower_base"] = [.. Windows(.363, .066, 0, .632, .07, 0, .37, .311, 0, .52, .27, 0), .. One(LightKind.Lamp, .373, .675)],
+        ["telfaren_landmarks_v1_knowledge_tower_summit"] = One(LightKind.Lamp, .5, .52),
+        ["telfaren_landmarks_v1_abyss_tower_base"] = One(LightKind.Rune, .56, .87),
+        ["telfaren_landmarks_v1_abyss_tower_shaft"] = Windows(.33, .323, 0, .5, .338, 0, .667, .323, 0, .33, .653, 0, .5, .668, 0, .667, .653, 0, .162, .3, 0, .158, .63, 0),
+        ["telfaren_landmarks_v1_abyss_tower_summit"] = One(LightKind.Rune, .5, .5),
         ["village_v1_thatch_cottage"] = Windows(0.385, 0.388, 0, 0.176, 0.681, 0, 0.546, 0.759, 0, 0.8, 0.703, 0),
         ["village_v1_timber_home"] = Windows(0.293, 0.383, 0, 0.238, 0.583, 0, 0.62, 0.6, 0, 0.764, 0.314, 0, 0.744, 0.815, 0),
         ["village_v1_stone_home"] = Windows(0.301, 0.337, 0, 0.199, 0.647, 0, 0.726, 0.687, 0, 0.675, 0.363, 0),

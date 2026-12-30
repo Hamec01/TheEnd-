@@ -26,6 +26,33 @@ static class BonesChecks
         static bool Until(GameWorld w, Func<GameWorldState, bool> what, double most) { for (var n = 0; n < most / Tick; n++) { if (what(w.State())) return true; w.StepPart(); } return what(w.State()); }
         void Kill(GameWorld w) => Until(w, s => { if (s.Actors[0].Action == "idle" && s.Actors[1].Action != "dead") w.Input(new() { Type = "attack", TargetId = s.Actors[1].Id }); return s.Actors[1].Scattered is not null || s.Actors[1].Crawls == true || s.Actors[1].Action == "dead"; }, 60);
 
+        // Its blows: five of a whole one, those of one arm, the kick without arms.
+        {
+            var fight = new GameWorld(Field(aggro: 20)); var seen = new HashSet<string>(); var twice = 0; string? last = null; var leapt = false; ActorState? before = null;
+            fight.Input(new() { Type = "toggleCombat" }); fight.Input(new() { Type = "attack", TargetId = Bones(fight).Id }); For(fight, 1); fight.Input(new() { Type = "stop" }); // It has its back to the hero until it is struck.
+            for (var n = 0; n < 90 / Tick; n++)
+            {
+                fight.StepPart(); var foe = Bones(fight); if (foe.Action != "idle" && foe.AttackId is { } id && id != last) { seen.Add(id); if (last == BoneBlows.Haymaker && id == BoneBlows.HaymakerOn) twice++; }
+                last = foe.Action == "idle" ? null : foe.AttackId ?? last; if (Hero(fight).Action == "dead") break;
+            }
+            check(new[] { BoneBlows.Scratch, BoneBlows.Haymaker, BoneBlows.HaymakerOn, BoneBlows.Overhead, BoneBlows.Kick, BoneBlows.Club }.All(seen.Contains) && !seen.Contains(BoneBlows.OneArm) && !seen.Contains(BoneBlows.KickNoArms) && twice > 0, $"bones: whole, it has five ways to strike ({string.Join(", ", seen)})");
+            // It leaps back from blows it sees.
+            fight = new GameWorld(Field(aggro: 20, hp: 5000, has: "sword")); fight.Input(new() { Type = "toggleCombat" });
+            for (var n = 0; n < 25 / Tick && !leapt; n++)
+            {
+                if (Hero(fight).Action == "idle") fight.Input(new() { Type = "attack", TargetId = Bones(fight).Id }); fight.StepPart(); var foe = Bones(fight);
+                leapt = before is not null && foe.Action == "idle" && Math.Sqrt(Math.Pow(foe.X - before.X, 2) + Math.Pow(foe.Z - before.Z, 2)) / Tick > 6; before = foe;
+            }
+            check(leapt, "bones: it leaps back from a blow it sees coming");
+            // Without arms it kicks whoever comes near.
+            fight = new GameWorld(Field(hands: 0, aggro: 20, has: "sword")); fight.Input(new() { Type = "toggleCombat" }); Kill(fight); fight.Input(new() { Type = "stop" }); Until(fight, s => s.Actors[1].Scattered is null, 3); var arms = new HashSet<string>();
+            for (var n = 0; n < 30 / Tick; n++) { fight.StepPart(); if (Bones(fight) is { Action: not "idle", AttackId: { } id }) arms.Add(id); }
+            check(arms.Count > 0 && arms.All(a => a is BoneBlows.OneArm or BoneBlows.Kick), $"bones: with one arm it strikes with that and kicks ({string.Join(", ", arms)})");
+            Kill(fight); fight.Input(new() { Type = "stop" }); Until(fight, s => s.Actors[1].Scattered is null, 3); var kicked = false;
+            for (var n = 0; n < 40 / Tick && !kicked && Bones(fight).Crawls != true; n++) { if (n % 20 == 0) fight.Input(new() { Type = "moveTo", X = Bones(fight).X, Z = Bones(fight).Z }); fight.StepPart(); kicked = Bones(fight).AttackId == BoneBlows.KickNoArms; }
+            check(kicked, "bones: without arms it kicks whoever comes near");
+        }
+
         // Two falls and the end.
         var project = Field(has: "sword"); check(GameplayRules.Diagnose(project).Errors.All(e => !e.Path.Contains("rises") && !e.Path.Contains("skills")), "bones: such a skeleton and such a skill are in order");
         var w = new GameWorld(project); w.Input(new() { Type = "toggleCombat" }); Kill(w); var first = Bones(w); var pieces = Hero(w).Hp;
@@ -48,6 +75,12 @@ static class BonesChecks
         check(Hero(guard).Hp == was && guard.FlyingHands[0].Stage == "lies", "bones: a guard throws the hand down");
         var step = Handed(8); Until(step, s => s.FlyingHands[0].Time > GameWorld.HandAims * .85, 2); was = Hero(step).Hp; var sh = step.FlyingHands[0]; step.Input(new() { Type = "dodge", X = Hero(step).X - (sh.DirZ ?? 0) * 3, Z = Hero(step).Z + (sh.DirX ?? 0) * 3 }); Until(step, s => s.FlyingHands[0].Stage == "returns", 2);
         check(Hero(step).Hp == was, "bones: a step aside at the last moment and it flies past");
+        // Behind a pillar: the hand breaks upon it.
+        {
+            var plain = Field(8, has: "sword"); WorldPlacement Pillar(double x, double z) => new() { Id = $"pillar{x:0}-{z:0}", AssetId = "a", SpaceId = "world-main", X = x, Z = z, Width = 2, Height = 6, Rotation = 0, Kind = "object", Overrides = new() { Physics = new() { Shape = "circle", Solid = true, Width = 1.6, Depth = 1.6, OffsetX = 0, OffsetZ = 0, Radius = .8 } } };
+            var open = Handed(8); var h = Hero(open); var around = plain with { Placements = [.. plain.Placements, .. Enumerable.Range(0, 8).Select(k => Pillar(h.X + 1.9 * Math.Cos(k * Math.PI / 4), h.Z + 1.9 * Math.Sin(k * Math.PI / 4)))] };
+            var covered = GameWorld.Restore(around, open.State(), 0); var broke = Until(covered, s => s.FlyingHands is [{ Stage: "lies", RestFor: GameWorld.HandStruck }], 12); check(broke && Hero(covered).Hp == h.Hp, "bones: a hand breaks on a pillar and the one behind it is safe");
+        }
         var blade = Handed(8); var bh = blade.FlyingHands[0]; blade.Input(new() { Type = "moveTo", X = bh.X, Z = bh.Z }); Until(blade, s => Math.Abs(s.FlyingHands[0].X - s.Actors[0].X) + Math.Abs(s.FlyingHands[0].Z - s.Actors[0].Z) < 1.6, 6); var swatted = false;
         for (var n = 0; n < 40 && !swatted; n++) { bh = blade.FlyingHands[0]; blade.Input(new() { Type = "strike", X = bh.X, Z = bh.Z }); swatted = Until(blade, s => s.FlyingHands[0].Stage == "lies", .5); } check(swatted && blade.FlyingHands[0].RestFor == GameWorld.HandStruck, "bones: a blade knocks the hand out of the air for longer");
 

@@ -41,6 +41,12 @@ public sealed partial class NativeViewport
                 if (light.Flame > 0) flames[light.PlacementId] = light;
                 var (dx, dz) = MovedBy(light.PlacementId); litNow.Add((light, light.X + dx, light.Z + dz, (float)strength));
             }
+            foreach (var fire in world.Fires)
+            {
+                var part = fire.Stage == "flies" ? GameWorld.Flown(fire) : 1; double fx = fire.FromX + (fire.X - fire.FromX) * part, fz = fire.FromZ + (fire.Z - fire.FromZ) * part, bright = (fire.Stage == "flies" ? .4 : Math.Min(1, (GameWorld.FireBurns - fire.Time) / 1.5)) * (.9 + .1 * Math.Sin(time * 11));
+                litNow.Add((new("fire", fx, fz, 0, 4.5, LightKind.Fire, 1, NightLights.ColorOf(LightKind.Fire)), fx, fz, (float)Math.Max(0, bright)));
+            }
+            foreach (var actor in world.Actors) if (actor.BurnSeconds is > 0) litNow.Add((new("fire", actor.X, actor.Z - .5, 0, 2, LightKind.Fire, 1, NightLights.ColorOf(LightKind.Fire)), actor.X, actor.Z - .5, .7f));
             // Light falls out of an open door.
             var evening = room is null ? NightLights.Dusk(hour, rain) : 0;
             if (evening > 0)
@@ -91,21 +97,23 @@ public sealed partial class NativeViewport
     private void DrawFlame(string placement)
     {
         if (!flames.TryGetValue(placement, out var light)) return;
-        if (!flamesAsked)
-        {
-            flamesAsked = true;
-            Texture2D? Sheet(string name)
-            {
-                try { using var file = System.IO.File.OpenRead(System.IO.Path.Combine(AppContext.BaseDirectory, "asset-packs", "matter-fire-v1", name)); return Texture2D.FromStream(device, file); }
-                catch (Exception error) when (error is System.IO.IOException or InvalidOperationException or UnauthorizedAccessException) { return null; } // without the picture only the light is there
-            }
-            flameSmall = Sheet("flame_small.png"); flameBig = Sheet("flame_big.png");
-        }
+        AskFlames();
         if ((light.Flame > .8 ? flameBig : flameSmall) is not { } sheet) return;
         int side = sheet.Height, frame = (int)(((DateTime.UtcNow - playStarted).TotalSeconds * 16 + light.Seed % 8) % 8); var (dx, dz) = MovedBy(placement);
         batch!.Draw(sheet, new XPoint((float)(light.X + dx), (float)(light.Z + dz)), new XRectangle(frame * side, 0, side, side), XColor.White, 0, new XPoint(side / 2f, side - 4), new XPoint((float)(light.Flame / side)), SpriteEffects.None, 0);
     }
-    private void ClearLight() { sunShadows.Dispose(); flameSmall?.Dispose(); flameBig?.Dispose(); flameSmall = flameBig = null; flamesAsked = false; lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
+    private void AskFlames()
+    {
+        if (flamesAsked) return;
+        flamesAsked = true;
+        Texture2D? Sheet(string name)
+        {
+            try { using var file = System.IO.File.OpenRead(System.IO.Path.Combine(AppContext.BaseDirectory, "asset-packs", "matter-fire-v1", name)); return Texture2D.FromStream(device, file); }
+            catch (Exception error) when (error is System.IO.IOException or InvalidOperationException or UnauthorizedAccessException) { return null; } // without the picture only the light is there
+        }
+        flameSmall = Sheet("flame_small.png"); flameBig = Sheet("flame_big.png");
+    }
+    private void ClearLight() { ClearFires(); sunShadows.Dispose(); flameSmall?.Dispose(); flameBig?.Dispose(); flameSmall = flameBig = null; flamesAsked = false; lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
 
     // Loose things are drawn where the game has them now.
     private readonly Dictionary<string, (double X, double Z)> movedThings = new(StringComparer.Ordinal);

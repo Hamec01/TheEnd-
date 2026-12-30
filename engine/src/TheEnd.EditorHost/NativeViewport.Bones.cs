@@ -50,6 +50,7 @@ public sealed partial class NativeViewport
 
     private bool DrawSkeleton(ActorState actor, XPoint foot)
     {
+        if (DrawBoneStrip(actor, foot)) return true;
         if (Bone("ribs") is not { } ribs || Bone("skull") is not { } skull || Bone("arm") is not { } arm) return false;
         var left = DrawnLeft(actor); var side = left ? -1f : 1f; var now = (float)feelNow; var tint = Hurt(XColor.White, feel.PoseOf(actor, feelNow)); var falls = (int)(actor.Falls ?? 0);
         // The hand that flies is not on the body any more.
@@ -165,5 +166,5 @@ public sealed partial class NativeViewport
         if (hero.Action != "windup" || hero.CastSkillId is not { } id || project.Skills.FirstOrDefault(s => s.Id == id) is not { Shape: GameWorld.Heal } skill) return;
         DrawHealFrame("heal_cast", (float)Math.Min(.999, hero.ActionTime / Math.Max(.05, skill.WindupMs / 1000)), new((float)hero.X, (float)hero.Z - 1.05f - (float)(hero.Up ?? 0)));
     }
-    private void ClearBones() { foreach (var part in boneParts?.Values ?? Enumerable.Empty<BonePart>()) part.Picture.Dispose(); boneParts = null; foreach (var sheet in healSheets?.Values ?? Enumerable.Empty<HealSheet>()) sheet.Picture.Dispose(); healSheets = null; }
+    private void ClearBones() { ClearBoneStrips(); foreach (var part in boneParts?.Values ?? Enumerable.Empty<BonePart>()) part.Picture.Dispose(); boneParts = null; foreach (var sheet in healSheets?.Values ?? Enumerable.Empty<HealSheet>()) sheet.Picture.Dispose(); healSheets = null; }
 }

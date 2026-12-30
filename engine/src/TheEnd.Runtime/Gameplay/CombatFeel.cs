@@ -86,6 +86,7 @@ public sealed class CombatFeel
         var ofHero = targetId == world.PlayerId || e.SourceId == world.PlayerId;
         var body = Of(targetId);
         seed++;
+        if (e.Burning == true) { if (ofHero && e.Amount is > 0 and var burnt) numbers.Add((now, targetId, target.X, target.Z, burnt, "hit", targetId == world.PlayerId, seed)); return; }
         if (e.Bleeding == true)
         {
             // Blood runs by itself: a few drops and the number, no blow, no shake.
