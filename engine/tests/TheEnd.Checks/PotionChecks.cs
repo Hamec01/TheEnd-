@@ -37,6 +37,11 @@ static class PotionChecks
         // A pillar is a cover.
         var hidden = new GameWorld(Field(true, Potions.FireMix)); hidden.Input(new() { Type = "use", ItemId = Potions.FireMix, X = 16, Z = 20 }); For(hidden, .8); check(hidden.Fires is [{ Stage: "burns", X: < 13.5 }] && hidden.State().Actors[1].Hp == 100, $"fire: against a pillar it breaks there ({hidden.Fires.FirstOrDefault()?.X:0.0})");
 
+        // The main screen.
+        var pictures = TitleScreens.Read(TitleScreens.Root); var dice = new Random(5); string? seen = null; var twice = false; var met = new HashSet<string>();
+        for (var i = 0; i < 300; i++) { var p = TitleScreens.Next(pictures, seen, dice)!; twice |= p.Id == seen; seen = p.Id; met.Add(p.Id); }
+        check(pictures.Count == 11 && met.Count == 11 && !twice, $"title: every picture comes, none twice running ({pictures.Count}, {met.Count})");
+        check(TitleScreens.Next([], null, dice) is null && TitleScreens.Read("nowhere").Count == 0 && TitleScreens.Next(pictures.Take(1).ToList(), pictures[0].Id, dice) is not null, "title: without pictures, or with one, the screen still opens");
         // Books.
         var shelf = Field(false); shelf = shelf with { Placements = [.. shelf.Placements, new() { Id = "shelf", AssetId = "a", SpaceId = "world-main", X = 12, Z = 18, Width = 2, Height = 2, Rotation = 0, Kind = "object", Overrides = new() { Contents = new() { Items = [new() { ItemId = Books.Orcs, Quantity = 1 }] } } }] };
         check(GameplayRules.Diagnose(shelf).Errors.All(e => !e.Path.Contains("contents")), "books: may lie in a shelf"); 

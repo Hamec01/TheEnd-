@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "books-v1",
+  "name": "THE END: книги, листки и папирусы",
+  "assets": [
+    {
+      "id": "open_book",
+      "file": "open_book.png",
+      "cellWidth": 1720,
+      "cellHeight": 760,
+      "frames": 1,
+      "sha256": "19cffdd5c1ba5cfcca0cd5e9b98b1fa9118cac8f259009f34ab3acdd3c1502f9"
+    },
+    {
+      "id": "book_turn",
+      "file": "book_turn.png",
+      "cellWidth": 1720,
+      "cellHeight": 760,
+      "frames": 6,
+      "fps": 16,
+      "playback": "once",
+      "sha256": "f8f90bd8bcc9927271ae07e6ec31134e6b07349403e4101c61586cc3b53a1b3f"
+    },
+    {
+      "id": "open_sheet",
+      "file": "open_sheet.png",
+      "cellWidth": 960,
+      "cellHeight": 860,
+      "frames": 1,
+      "sha256": "5e415f57e64fbfbede6ef617443f465a04260f2f8e6905cdb2a34759934ca1c6"
+    },
+    {
+      "id": "open_papyrus",
+      "file": "open_papyrus.png",
+      "cellWidth": 960,
+      "cellHeight": 860,
+      "frames": 1,
+      "sha256": "56a7ad99dfe3bc50484e55dce04c3196bc1aaeeb0e202953c8472f546323237b"
+    },
+    {
+      "id": "icon_book",
+      "file": "icon_book.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "76c1b67e03efe41780b86f5b350b330e6cef62767bbc99a3f69ca535223b852f"
+    },
+    {
+      "id": "icon_sheet",
+      "file": "icon_sheet.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "1fee23f10a73d251fd19aa49f52297ba1ad0c306e04249925dd6be5c9ba5091c"
+    },
+    {
+      "id": "icon_papyrus",
+      "file": "icon_papyrus.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "46d951e8e487be52188944ef233744f9cda1bcad308e302ed479fb255163dccf"
+    },
+    {
+      "id": "icon_book_orcs",
+      "file": "icon_book_orcs.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "84ff36f14ea8d90b4a117438a553bae00c20822ecdf78531a635598af1b5a312"
+    },
+    {
+      "id": "icon_sheet_fire_mix",
+      "file": "icon_sheet_fire_mix.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "53855da66865b9bd54c42539a93b6fedbae8652ab319a9786244c2a01bd64c0a"
+    },
+    {
+      "id": "icon_papyrus_daughters",
+      "file": "icon_papyrus_daughters.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "53d02eed2a35dfc2fad9d0f7b27aad0aa0c7a64575398abfc1cf97006ba19d7a"
+    },
+    {
+      "id": "icon_book_elves",
+      "file": "icon_book_elves.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "1c3dc4828a833613dbf2d5123b3f8d7d4a1388633ab976b5d338aca91e034289"
+    },
+    {
+      "id": "icon_book_dwarves",
+      "file": "icon_book_dwarves.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "92ed7070dabb998deea58e6397aff15aedd45a2255ccc8600a1b2a158203f4ea"
+    },
+    {
+      "id": "icon_book_herbs",
+      "file": "icon_book_herbs.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "6c0883925e6861f97fc5447379a90db379fcd0b8db3e396323b6fea2235f46d9"
+    },
+    {
+      "id": "icon_book_magic",
+      "file": "icon_book_magic.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 1,
+      "sha256": "6576ca471839630568ea095a8fc55bc4552aff1831104fac3c12e307086d21a8"
+    }
+  ]
+}

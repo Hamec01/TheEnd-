@@ -96,7 +96,7 @@
       "file": "title_screen_bg_9.png",
       "title": "Битва Перворождённых Богов",
       "width": 1920,
-      "height": 1080,
+      "height": 1080, "cutTop": 78, "cutBottom": 86,
       "menuSide": "left",
       "displaySeconds": 10,
       "fadeSeconds": 1.5,

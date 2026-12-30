@@ -73,6 +73,9 @@ public static class Program
         server.MapGet("/api/host/metrics", () => window.Viewport.Metrics);
         server.MapGet("/api/host/pace", () => new { parts = NativeViewport.PaceParts, frames = window.Dispatcher.Invoke(window.Viewport.Pace) });
         server.MapGet("/api/host/sounds", () => window.Dispatcher.Invoke(window.Viewport.SoundState));
+        server.MapGet("/api/host/title", () => window.Dispatcher.Invoke(() => window.TitleState));
+        server.MapGet("/api/host/title-picture", () => window.Dispatcher.Invoke(window.TitlePhoto) is { } png ? Microsoft.AspNetCore.Http.Results.File(png, "image/png") : Microsoft.AspNetCore.Http.Results.NotFound());
+        server.MapPost("/api/host/title", () => { window.Dispatcher.Invoke(window.OpenTitle); return Microsoft.AspNetCore.Http.Results.Ok(); });
         server.MapGet("/api/host/startup", () => window.StartupStatus);
         server.MapGet("/api/host/play-session", () => new { sessionId = session.PlaySessionId });
         server.MapPost("/api/host/panel", (string id) => { window.Dispatcher.Invoke(() => window.Show(id)); return Microsoft.AspNetCore.Http.Results.Ok(); });

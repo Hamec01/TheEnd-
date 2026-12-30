@@ -87,21 +87,42 @@ public sealed class PlayerWindows
     private const string Reading = "reading"; private string? reading; private int page;
     /// <summary>Opens the book on its first page; the game hears that it is read.</summary>
     private void Read(string itemId, int? at) { send(new() { Type = "use", ItemId = itemId, StackIndex = at }); (reading, page) = (itemId, 0); if (map.PlayerWindow != Reading) Toggle(Reading); map.FocusMap(); }
+    private bool turning; private static IReadOnlyList<Brush>? turnFrames; private static bool turnAsked;
+    private static IReadOnlyList<Brush>? TurnFrames()
+    {
+        if (turnAsked) return turnFrames; turnAsked = true;
+        if (TheEnd.Runtime.Library.Books.TurnStrip is not { } file) return null;
+        try
+        {
+            var strip = new System.Windows.Media.Imaging.BitmapImage(); strip.BeginInit(); strip.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad; strip.DecodePixelWidth = 5160; strip.UriSource = new Uri(file); strip.EndInit(); strip.Freeze();
+            turnFrames = [.. Enumerable.Range(0, 6).Select(n => { var brush = new ImageBrush(strip) { Stretch = Stretch.Fill, Viewbox = new Rect(n / 6.0, 0, 1 / 6.0, 1) }; brush.Freeze(); return (Brush)brush; })];
+        }
+        catch (Exception error) when (error is System.IO.IOException or NotSupportedException or UnauthorizedAccessException) { }
+        return turnFrames;
+    }
     private void BuildBook(TheEnd.Runtime.Library.Book book)
     {
         var two = book.Look == "book"; var shownAtOnce = two ? 2 : 1; var ink = new SolidColorBrush(Color.FromRgb(58, 38, 22));
         TextBlock Words(int n) => new() { Text = book.Pages.ElementAtOrDefault(n) ?? "", FontFamily = new FontFamily("Georgia"), FontSize = 16, LineHeight = 23, Foreground = ink, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Top };
-        var sheet = new Grid { Height = two ? 380 : 430 }; if (two) sheet.ColumnDefinitions.Add(new()); sheet.ColumnDefinitions.Add(new());
+        var sheet = new Grid { Height = two ? 367 : 405 }; if (two) sheet.ColumnDefinitions.Add(new()); sheet.ColumnDefinitions.Add(new());
         for (var n = 0; n < shownAtOnce; n++)
         {
-            var side = new Border { Child = Words(page + n), Padding = two ? new Thickness(n == 0 ? 46 : 34, 38, n == 0 ? 34 : 46, 30) : new Thickness(54, 46, 54, 40), BorderBrush = new SolidColorBrush(Color.FromArgb(70, 60, 35, 15)), BorderThickness = new Thickness(0, 0, two && n == 0 ? 1.5 : 0, 0) };
+            var side = new Border { Child = Words(page + n), Padding = two ? new Thickness(n == 0 ? 88 : 34, 38, n == 0 ? 30 : 84, 34) : book.Look == "papyrus" ? new Thickness(82, 68, 78, 60) : new Thickness(54, 50, 54, 40), BorderBrush = new SolidColorBrush(Color.FromArgb(70, 60, 35, 15)), BorderThickness = new Thickness(0, 0, two && n == 0 ? 1.5 : 0, 0) };
             Grid.SetColumn(side, n); sheet.Children.Add(side);
         }
         Brush paper = new LinearGradientBrush(Color.FromRgb(232, 213, 172), book.Look == "papyrus" ? Color.FromRgb(190, 152, 92) : Color.FromRgb(212, 187, 138), 90);
         if (TheEnd.Runtime.Library.Books.PageOf(book) is { } file) try { paper = new ImageBrush(new System.Windows.Media.Imaging.BitmapImage(new Uri(file))) { Stretch = Stretch.Fill }; } catch (Exception error) when (error is System.IO.IOException or NotSupportedException or UnauthorizedAccessException) { }
-        body.Children.Add(Heading(book.Title, "")); body.Children.Add(new Border { Child = sheet, Background = paper, CornerRadius = new CornerRadius(3) });
+        body.Children.Add(Heading(book.Title, "")); var leaf = new Border { Child = sheet, Background = paper, CornerRadius = new CornerRadius(3) }; body.Children.Add(leaf);
         if (book.Pages.Count <= shownAtOnce) return;
-        var row = new DockPanel { Margin = new Thickness(0, 8, 0, 0) }; void Turn(int by) { page += by; Again(); }
+        var row = new DockPanel { Margin = new Thickness(0, 8, 0, 0) }; void Turn(int by)
+        {
+            if (turning) return;
+            var frames = two ? TurnFrames() : null; if (frames is null) { page += by; Again(); return; }
+            // The leaf goes over without words; back it goes the other way.
+            turning = true; sheet.Visibility = Visibility.Hidden; map.PlaySound("tab"); var k = 0; var time = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(62) };
+            void Step() { if (k < frames.Count) { leaf.Background = frames[by > 0 ? k : frames.Count - 1 - k]; k++; return; } time.Stop(); turning = false; if (map.PlayerWindow != Reading || reading != book.Id) return; page += by; Again(); }
+            time.Tick += (_, _) => Step(); Step(); time.Start();
+        }
         var back = Ui.Button("← Назад", () => Turn(-shownAtOnce)); back.IsEnabled = page > 0; back.Padding = new Thickness(14, 6, 14, 6); var on = Ui.Button("Дальше →", () => Turn(shownAtOnce)); on.IsEnabled = page + shownAtOnce < book.Pages.Count; on.Padding = new Thickness(14, 6, 14, 6);
         DockPanel.SetDock(back, Dock.Left); DockPanel.SetDock(on, Dock.Right); row.Children.Add(back); row.Children.Add(on);
         row.Children.Add(new TextBlock { Text = $"{page / shownAtOnce + 1} из {(book.Pages.Count + shownAtOnce - 1) / shownAtOnce}", Foreground = Ui.Muted, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }); body.Children.Add(row);

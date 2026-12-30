@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "fire-mix-v1",
+  "name": "THE END: Огненная смесь",
+  "layout": "horizontal",
+  "assets": [
+    {
+      "id": "fire_pot_fly",
+      "file": "fire_pot_fly.png",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "frames": 8,
+      "fps": 14,
+      "pivot": [
+        64,
+        64
+      ],
+      "playback": "loop",
+      "sha256": "c33b6918e99a1e6436e7fea1d28e71d0323f2c687e450e6f147e0840aa658f13"
+    },
+    {
+      "id": "fire_burst",
+      "file": "fire_burst.png",
+      "cellWidth": 384,
+      "cellHeight": 384,
+      "frames": 10,
+      "fps": 18,
+      "pivot": [
+        192,
+        300
+      ],
+      "playback": "once",
+      "sha256": "d38022f00780c253a8467734ff6052b23cfbe92bb2151a457c84b4b8a58e1c9b"
+    },
+    {
+      "id": "fire_ground",
+      "file": "fire_ground.png",
+      "cellWidth": 512,
+      "cellHeight": 320,
+      "frames": 8,
+      "fps": 12,
+      "pivot": [
+        256,
+        200
+      ],
+      "playback": "loop",
+      "sha256": "70e675280dd2a1d705d02ce839d67e3b457ca447051a6b4af8fa673eb3715ec4"
+    },
+    {
+      "id": "fire_ground_out",
+      "file": "fire_ground_out.png",
+      "cellWidth": 512,
+      "cellHeight": 320,
+      "frames": 6,
+      "fps": 10,
+      "pivot": [
+        256,
+        200
+      ],
+      "playback": "once",
+      "sha256": "f982a196300c0b903d4263df45fadfcd0a4dd13ac17660e883f67409d58a322e"
+    },
+    {
+      "id": "scorch",
+      "file": "scorch.png",
+      "cellWidth": 512,
+      "cellHeight": 320,
+      "frames": 1,
+      "fps": 1,
+      "pivot": [
+        256,
+        200
+      ],
+      "playback": "once",
+      "sha256": "25f9b6998181ae5a9b8205a8ed5ae7299d490d722c682435e2b85aab925d9df5"
+    },
+    {
+      "id": "fire_body",
+      "file": "fire_body.png",
+      "cellWidth": 192,
+      "cellHeight": 256,
+      "frames": 8,
+      "fps": 12,
+      "pivot": [
+        96,
+        240
+      ],
+      "playback": "loop",
+      "sha256": "5a70b4350b1977a99cf7edc85ce37c83687171185ecc909ea39885f337a2ccaf"
+    }
+  ]
+}

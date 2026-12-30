@@ -718,7 +718,8 @@ public sealed partial class NativeViewport
             if (DoorClick(attachment, world, ScreenToWorld(point, camera), point, Send)) return true;
             if (!world.CombatMode && HeapUnder(attachment.Project, world, target) is { } heap) { heapMenu = (heap.Owner!, heap.Id, point); return true; }
             if (!world.CombatMode && PlantAt(attachment.Project, world, target) is { } plant) { Send(new() { Type = "pickPlant", TargetId = plant.Id }); return true; }
-            var placement = drawList?.Placements.Where(p => p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true })
+            var placedKind = attachment.Project.Placements.ToDictionary(p => p.Id, p => p.Kind);
+            var placement = drawList?.Placements.Where(p => (p.Components.Links?.DefinitionId is { Length: > 0 } || p.Components.Interaction is { Enabled: true }) && PlayPick.StaysPut(world, p.Id, placedKind.GetValueOrDefault(p.Id)))
                 .Select(p => (Placement: p, Sprite: drawList.Sprites.FirstOrDefault(s => s.Id == p.Id)))
                 .Where(x => x.Sprite is not null && Hit(x.Sprite, target)).Select(x => x.Placement).FirstOrDefault();
             if (ThingAt(attachment.Project, ScreenToWorld(point, camera)) is { } thing && (world.CombatMode || placement?.Id != thing))

@@ -37,6 +37,8 @@ public static class Books
     private static string? File(string pack, string name) => Path.Combine(AppContext.BaseDirectory, "asset-packs", pack, name + ".png") is var file && System.IO.File.Exists(file) ? file : null;
     /// <summary>Its picture for the bag: its own, or that of its kind, or the mage's notebook until there is one.</summary>
     public static string? IconOf(string id) => Of(id) is { } book ? File("books-v1", "icon_" + id) ?? File("books-v1", "icon_" + book.Look) ?? File("books-v1", "mage_notebook") : id == "q_mage_notebook" ? File("books-v1", "mage_notebook") : null;
+    /// <summary>Six frames of a leaf turning, in a row.</summary>
+    public static string? TurnStrip => File("books-v1", "book_turn");
     /// <summary>The open book, the sheet or the papyrus to write upon.</summary>
     public static string? PageOf(Book book) => File("books-v1", "open_" + book.Look);
 }

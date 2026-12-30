@@ -79,6 +79,8 @@ static class BeastChecks
         check(PlayPick.Loot(With(true, Of("hen", "beast:hen_brown", 20, 20)), Look, 20, 19.8)?.Id == "w" && PlayPick.Loot(With(false, hen), Look, 20, 19.8) is null, "pick: nor does one that stands on it, and an empty body is in nobody's way");
         check(PlayPick.Figure(yard, Look, 20.9, 20.1, false)?.Id == "hen" && PlayPick.Figure(yard, Look, 20.9, 18.6, false) is null, "pick: a hen is caught where she is drawn, not two metres above her");
         var guard = With(true, Of("man", "look:paladin", 20.1, 20.1)); check(PlayPick.Loot(guard, Look, 20.1, 19.6) is null && PlayPick.Figure(guard, Look, 20.1, 18.6, false)?.Id == "man" && PlayPick.Loot(guard, Look, 19.4, 19.8)?.Id == "w", "pick: a man over the body is still a man, the body is taken beside him");
+        var strolled = With(true, Of("man", "look:paladin", 40, 40)); strolled = strolled with { Actors = [.. strolled.Actors.Select(x => x.Id == "man" ? x with { PlacementId = "post" } : x)] };
+        check(!PlayPick.StaysPut(strolled, "post", null) && !PlayPick.StaysPut(strolled, "other", "npc") && PlayPick.StaysPut(strolled, "board", "object"), "pick: the place a guard was set at does not answer for the guard who walked away");
         check(PlayPick.Figure(With(true, Of("w2", "beast:wolf_black", 21, 21, team: "hostile")), Look, 20, 19, true)?.Id == "w2", "pick: in a fight an enemy is caught as generously as before");
     }
 

@@ -64,7 +64,7 @@ public sealed class MusicBox
         foreach (var voice in voices.ToList())
         {
             if (!voice.Leaving && voice.Player.NaturalDuration is { HasTimeSpan: true } whole && whole.TimeSpan - voice.Player.Position < TimeSpan.FromSeconds(Fade)) { voice.Leaving = true; Next(); }
-            voice.Share = Math.Clamp(voice.Share + (voice.Leaving ? -step : step), 0, 1); voice.Player.Volume = voice.Share * Volume * Full;
+            voice.Share = Math.Clamp(voice.Share + (voice.Leaving ? -step : step), 0, 1); voice.Player.Volume = voice.Share * Volume * (voice.File.Contains($"{Path.DirectorySeparatorChar}title{Path.DirectorySeparatorChar}") ? 1 : Full);
             if (voice is { Leaving: true, Share: <= 0 }) { voice.Player.Close(); voices.Remove(voice); }
         }
         if (place is null && voices.Count == 0) timer.Stop();

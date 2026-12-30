@@ -16,6 +16,7 @@
   <ItemGroup>
     <!-- The music stays where the old game keeps it. -->
     <Content Include="../../../Resurse/assets/upload/audio/world/argos_kingdom/*.mp3" Link="asset-packs/music/land/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/sounds-v1/Themes/*.mp3" Link="asset-packs/music/title/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../../apps/frontend/public/assets/mining/music/*.mp3" Link="asset-packs/music/cave/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>

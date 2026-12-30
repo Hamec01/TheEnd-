@@ -10,6 +10,8 @@ public static class PlayPick
     public static ActorState? Figure(GameWorldState world, Func<string, string?> lookOf, double x, double z, bool hostileOnly) =>
         world.Actors.Skip(1).Where(a => a.Action != "dead" && (!hostileOnly || a.Team == "hostile") && Under(a, hostileOnly ? null : lookOf(a.CharacterId), x, z, 1))
             .MinBy(a => Far(a.X, a.Z, x, z));
+    /// <summary>Whether a placed thing answers a click where it was placed. People and beasts do not: they are clicked where they are now, and the place they were set at is only ground.</summary>
+    public static bool StaysPut(GameWorldState world, string placementId, string? kind) => kind != "npc" && world.Actors.All(a => a.PlacementId != placementId);
     /// <summary>The body under a point: of those that lie together, the one with something on it.</summary>
     public static ActorState? Body(GameWorldState world, double x, double z) => world.Actors.Skip(1)
         .Where(a => a.Action == "dead" && a.Gesture != GameWorld.Hanged && a.Decay is not >= GameWorld.Gone && Math.Abs(a.X - x) < .85 && z > a.Z - .8 && z < a.Z + .3)

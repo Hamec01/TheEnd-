@@ -154,6 +154,7 @@ public sealed class EditorShell : Window
             }
             else if (e.Key == Key.Tab) { TogglePlayPanel(); e.Handled = true; }
         };
+        Closing += (_, e) => { if (!e.Cancel) { fromTitle = false; title?.Close(); } };
         Closed += (_, _) => { external.Stop(); playPanel.Stop(); contentWeb?.Dispose(); Viewport.Dispose(); if (composerProcess is { HasExited: false } started) started.Kill(entireProcessTree: true); };
     }
 
@@ -301,7 +302,7 @@ public sealed class EditorShell : Window
         foreach (var name in LayoutPresets.Keys) windows.Items.Add(Item("Раскладка «" + name + "»", () => ApplyLayout(name)));
         windows.Items.Add(Item("Сбросить раскладку", ResetLayout));
         menu.Items.Add(windows);
-        menu.Items.Add(Top("Игра", Item("▶ Играть", () => _ = playPanel.Start(), "F5"), Item("■ Стоп", playPanel.Stop, "Shift+F5")));
+        menu.Items.Add(Top("Игра", Item("Главный экран", OpenTitle), Item("▶ Играть", () => _ = playPanel.Start(), "F5"), Item("■ Стоп", playPanel.Stop, "Shift+F5")));
         menu.Items.Add(Top("Справка", Item("Горячие клавиши", ShowHotkeys, "F1")));
         return menu;
     }
@@ -352,6 +353,7 @@ public sealed class EditorShell : Window
         bar.Items.Add(new Separator());
         bar.Items.Add(Ui.Button("⌖ К объектам", Viewport.FrameContent, "Показать все объекты мира"));
         bar.Items.Add(Ui.Button("▢ Вся карта", Viewport.ResetCamera, "Показать карту целиком"));
+        bar.Items.Add(Ui.Button("Главный экран", OpenTitle, "Меню игры, каким его увидит игрок"));
         bar.Items.Add(Ui.Button("▶ Играть", () => _ = playPanel.Start(), "F5"));
         bar.Items.Add(Ui.Button("■ Стоп", playPanel.Stop, "Shift+F5"));
         return bar;
@@ -416,6 +418,34 @@ public sealed class EditorShell : Window
         var panel = Anchorable("play");
         if (panel.IsHidden || panel.Parent is null) Show("play", activate: false); else panel.Hide();
         Viewport.FocusMap();
+    }
+
+    // ---------- The main screen ----------
+    private TitleScreen? title; private bool fromTitle;
+    /// <summary>What the main screen shows and plays, for checks.</summary>
+    public object TitleState => new { open = title is not null, picture = title?.PictureId, music = title?.Playing };
+    public byte[]? TitlePhoto()
+    {
+        if (title?.Content is not FrameworkElement whole || whole.ActualWidth < 1) return null;
+        var photo = new System.Windows.Media.Imaging.RenderTargetBitmap((int)whole.ActualWidth, (int)whole.ActualHeight, 96, 96, PixelFormats.Pbgra32); photo.Render(whole);
+        var png = new System.Windows.Media.Imaging.PngBitmapEncoder(); png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(photo)); using var bytes = new MemoryStream(); png.Save(bytes); return bytes.ToArray();
+    }
+    /// <summary>A game begun from the main screen returns to it; one begun with F5 returns to the editor.</summary>
+    public void OpenTitle()
+    {
+        if (title is not null) { title.Activate(); return; }
+        if (Viewport.Playing) { fromTitle = true; playPanel.Stop(); return; }
+        title = new TitleScreen(session, async () =>
+        {
+            string? said = null; void Hear(string text) => said = text;
+            session.Status += Hear; try { await playPanel.Start(); } finally { session.Status -= Hear; }
+            if (session.PlaySessionId is null) return said ?? "мир не открыт.";
+            fromTitle = true; return null;
+        }) { Owner = this, WindowStartupLocation = WindowStartupLocation.Manual, Left = Left, Top = Top, Width = ActualWidth, Height = ActualHeight, ShowActivated = ShowActivated };
+        title.Closed += (_, _) => { title = null; if (Viewport.Playing) Viewport.FocusMap(); };
+        // On the whole of the monitor the editor stands on; a window of the checks stays where it is.
+        if (ShowActivated) title.SourceInitialized += (sender, _) => ((Window)sender!).WindowState = WindowState.Maximized;
+        title.Show();
     }
 
     private ConversationOverlay? conversation;
@@ -625,7 +655,7 @@ public sealed class EditorShell : Window
         Loudness(); session.VolumesChanged += Loudness;
         // Buttons of the game's own windows click; those of the editor stay quiet. The game's windows are popups, not windows.
         EventManager.RegisterClassHandler(typeof(System.Windows.Controls.Primitives.ButtonBase), System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler((sender, _) => { if (Viewport.Playing && PresentationSource.FromVisual((Visual)sender) is { RootVisual: not Window }) Viewport.PlaySound("click"); }));
-        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(() => { conversation?.Reset(); playerWindows?.Reset(); pouchWindow?.Reset(); LeavePlayView(); });
+        Viewport.PlayDetached += () => Dispatcher.BeginInvoke(() => { conversation?.Reset(); playerWindows?.Reset(); pouchWindow?.Reset(); LeavePlayView(); if (fromTitle) { fromTitle = false; OpenTitle(); } });
         // Never from inside the map's frame: the state is only handed over, the window is built by the interface thread.
         Viewport.PlayState += (world, project) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () => { if (!Viewport.Playing) return; Conversation().Update(world, project); PlayerWindows().Update(world, project); PouchWindow().Update(world, project); });
         Viewport.PlayerWindowRequested += id => Dispatcher.BeginInvoke(() => { if (Viewport.Playing) PlayerWindows().Toggle(id); });
