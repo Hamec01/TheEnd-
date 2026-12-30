@@ -1,0 +1,161 @@
+{
+  "species": "monitor_grey",
+  "actions": {
+    "idle": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 11.402,
+      "motionDeltas": [
+        15.343,
+        12.946,
+        11.689,
+        11.779,
+        5.705,
+        8.74,
+        6.6,
+        18.412
+      ]
+    },
+    "walk": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 11.795,
+      "motionDeltas": [
+        5.422,
+        4.973,
+        9.639,
+        18.729,
+        9.059,
+        14.409,
+        4.306,
+        27.823
+      ]
+    },
+    "run": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 8.658,
+      "motionDeltas": [
+        7.737,
+        7.178,
+        9.959,
+        7.326,
+        12.738,
+        7.18,
+        9.466,
+        7.683
+      ]
+    },
+    "death": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 14.649,
+      "motionDeltas": [
+        4.639,
+        21.568,
+        13.807,
+        12.951,
+        17.585,
+        7.26,
+        7.506,
+        31.88
+      ]
+    },
+    "hurt": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 18.436,
+      "motionDeltas": [
+        18.74,
+        25.157,
+        31.113,
+        12.519,
+        16.504,
+        15.754,
+        15.693,
+        12.011
+      ]
+    },
+    "sleep": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 28.616,
+      "motionDeltas": [
+        28.533,
+        28.693,
+        29.57,
+        29.269,
+        28.596,
+        28.221,
+        28.002,
+        28.045
+      ]
+    },
+    "eat": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 7.791,
+      "motionDeltas": [
+        8.615,
+        8.775,
+        5.578,
+        4.531,
+        7.644,
+        5.664,
+        11.047,
+        10.477
+      ]
+    },
+    "alert": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.234,
+      "motionDeltas": [
+        4.951,
+        6.23,
+        8.187,
+        6.774,
+        6.334,
+        5.103,
+        7.434,
+        4.858
+      ]
+    },
+    "guard": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 14.571,
+      "motionDeltas": [
+        20.462,
+        14.517,
+        16.155,
+        13.575,
+        10.535,
+        15.584,
+        19.885,
+        5.853
+      ]
+    },
+    "attack": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 18.354,
+      "motionDeltas": [
+        12.597,
+        27.954,
+        15.636,
+        31.398,
+        20.743,
+        21.255,
+        5.141,
+        12.11
+      ],
+      "animationXray": "XRAY_UNSUPPORTED (full-frame painted strip without anatomical rig)"
+    }
+  },
+  "remains": {
+    "id": "bones_monitor",
+    "file": "C:\\theend\\engine\\assets\\remains-v1\\bones_monitor.png",
+    "sha256": "bfc47ae1fa99003918e0839274c0aeacfed8032af1c1491a1093620c5a78d7d3"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "assets": 40,
+  "tiles": [
+    "ground_basalt_v2",
+    "ground_basalt_v3",
+    "ground_bone_sand_v2",
+    "ground_bone_sand_v3",
+    "ground_desert_dusk_v2",
+    "ground_desert_dusk_v3",
+    "ground_red_clay_v2",
+    "ground_red_clay_v3",
+    "ground_salt_v2",
+    "ground_salt_v3",
+    "ground_sand_glass_v2",
+    "ground_sand_glass_v3",
+    "ground_river_mud_v2",
+    "ground_river_mud_v3",
+    "ground_river_sand_v2",
+    "ground_river_sand_v3",
+    "ground_sand_water_v2",
+    "ground_sand_water_v3",
+    "ground_sand_water_deep_v2",
+    "ground_sand_water_deep_v3",
+    "ground_rock_ash_v2",
+    "ground_rock_ash_v3",
+    "ground_rock_red_v2",
+    "ground_rock_red_v3",
+    "ground_rock_sand_v2",
+    "ground_rock_sand_v3",
+    "sand_ground_base_v2",
+    "sand_ground_base_v3",
+    "sand_ground_high_v2",
+    "sand_ground_high_v3",
+    "ground_ash",
+    "ground_lava"
+  ],
+  "effects": [
+    {
+      "key": "silence_mist",
+      "frames": 8,
+      "frameToFrameRgbaMean": [
+        6.908882141113281,
+        7.395842658148871,
+        6.812671237521702,
+        7.359245300292969,
+        6.317381117078993,
+        7.054105970594618,
+        13.259184943305122,
+        11.92582533094618
+      ],
+      "wrapRelativeToMedian": 1.654830317642259,
+      "motionAcceptance": "pending-author-review"
+    },
+    {
+      "key": "volcano_smoke",
+      "frames": 12,
+      "frameToFrameRgbaMean": [
+        3.5840852525499134,
+        3.6858452690972223,
+        10.902046203613281,
+        11.046797858344185,
+        7.004636976453993,
+        6.93780517578125,
+        6.146904839409722,
+        6.0369873046875,
+        4.226206461588542,
+        4.1565602620442705,
+        1.0655890570746527,
+        1.0697233412000868
+      ],
+      "wrapRelativeToMedian": 0.20845817891797078,
+      "motionAcceptance": "pending-author-review"
+    }
+  ],
+  "sources": [
+    {
+      "key": "ground_basalt_v2",
+      "meanRgbDriftMax": 0.057,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_basalt_v3",
+      "meanRgbDriftMax": 0.029,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_bone_sand_v2",
+      "meanRgbDriftMax": 0.055,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_bone_sand_v3",
+      "meanRgbDriftMax": 0.146,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_desert_dusk_v2",
+      "meanRgbDriftMax": 0.027,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_desert_dusk_v3",
+      "meanRgbDriftMax": 0.017,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_red_clay_v2",
+      "meanRgbDriftMax": 0.036,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_red_clay_v3",
+      "meanRgbDriftMax": 0.072,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_salt_v2",
+      "meanRgbDriftMax": 0.308,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_salt_v3",
+      "meanRgbDriftMax": 0.037,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_sand_glass_v2",
+      "meanRgbDriftMax": 0.169,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_sand_glass_v3",
+      "meanRgbDriftMax": 0.207,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_river_mud_v2",
+      "meanRgbDriftMax": 0.185,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_river_mud_v3",
+      "meanRgbDriftMax": 0.248,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_river_sand_v2",
+      "meanRgbDriftMax": 0.17,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_river_sand_v3",
+      "meanRgbDriftMax": 0.315,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_sand_water_v2",
+      "meanRgbDriftMax": 0.035,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_sand_water_v3",
+      "meanRgbDriftMax": 0.058,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_sand_water_deep_v2",
+      "meanRgbDriftMax": 0.035,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_sand_water_deep_v3",
+      "meanRgbDriftMax": 0.017,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_rock_ash_v2",
+      "meanRgbDriftMax": 0.047,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_rock_ash_v3",
+      "meanRgbDriftMax": 0.021,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_rock_red_v2",
+      "meanRgbDriftMax": 0.073,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_rock_red_v3",
+      "meanRgbDriftMax": 0.073,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_rock_sand_v2",
+      "meanRgbDriftMax": 0.046,
+      "originalUnchanged": true
+    },
+    {
+      "key": "ground_rock_sand_v3",
+      "meanRgbDriftMax": 0.045,
+      "originalUnchanged": true
+    },
+    {
+      "key": "sand_ground_base_v2",
+      "meanRgbDriftMax": 0.032,
+      "originalUnchanged": true
+    },
+    {
+      "key": "sand_ground_base_v3",
+      "meanRgbDriftMax": 0.022,
+      "originalUnchanged": true
+    },
+    {
+      "key": "sand_ground_high_v2",
+      "meanRgbDriftMax": 0.345,
+      "originalUnchanged": true
+    },
+    {
+      "key": "sand_ground_high_v3",
+      "meanRgbDriftMax": 0.347,
+      "originalUnchanged": true
+    }
+  ]
+}

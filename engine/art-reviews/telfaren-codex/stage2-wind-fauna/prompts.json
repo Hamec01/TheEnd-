@@ -1,0 +1,60 @@
+{
+  "provider": "built-in image_gen",
+  "jobs": [
+    {
+      "key": "dust_devil",
+      "prompt": "Stylized-concept. THE END dark hand-painted 2D RPG game animation sprite atlas, EXACT 4 columns by 3 rows = 12 sequential phases of ONE SMALL DESERT DUST DEVIL, narrow swirling ochre dust cone about 2m wide and 4m tall. Thin winding funnel anchored at same bottom center, curls peel upward, upper wisps spread and disappear; calm naturally occurring small dust devil, NOT huge tornado, no destruction. Same position and scale in all 12 phases, gradual rotation, continuous loop. All 12 complete individual sprites with generous transparent gutters, each plume only center 55% cell width and 70% height; no sprite crosses border. Weathered dusty ochre and rust, faint sparse grains, warm grey translucent core, delicate semi-transparent edges. Elevated 3/4 map camera. No scenery, no ground, no cast shadows, no black outline, no text, TRUE transparent background.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-48010657-20d4-4f5b-9b1e-9e14cd91d333.png"
+    },
+    {
+      "key": "sand_drift",
+      "prompt": "Stylized-concept. THE END dark hand-painted 2D RPG weather sprite sheet, EXACT 4 columns x 2 rows = 8 sequential phases of low windblown desert SAND SPINDRIFT. Each cell shows three extremely low thin elongated dust streaks sweeping LEFT TO RIGHT just above ground with irregular little grains, broad empty transparent gaps between streaks. Low flat wisps, translucent fine sand, muted dusty ochre grey, no opaque brown clouds. Same fixed footprint and scale every frame; little internal curling changes looping slowly, keep wisps complete inside each cell with 15% empty padding all sides. Elevated map camera, no ground painted, no horizon, no scene, no shadows, no text, truly transparent background. Wide landscape sheet.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-95f55c26-347a-4b18-b9c3-8720884b1abe.png"
+    },
+    {
+      "key": "sand_gust",
+      "prompt": "Stylized-concept. Hand-painted THE END dark fantasy 2D RPG sprite atlas, 4 columns and 2 rows = 8 frames in time order. A SHORT SAND WIND GUST, horizontally sweeping fine dust from left to right with a few visible tiny sand grains. Frames 1 faint narrow onset, 2 build, 3-4 widest crest low above ground, 5-6 wisp breakup, 7 faint remnant, 8 nearly empty with just three dust grains. Low wide irregular ground-hugging ribbons, muted beige grey ochre translucent. No cloud wall, no tornado. All sprites completely inside their own cells, generous empty transparent gutters, no text no labels no landscape no cast shadow no base patch. Same fixed bottom-center point, REAL alpha transparency and feathered edges.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-23ea585c-d86f-42a9-b9ad-a2e8906df4f2.png"
+    },
+    {
+      "key": "sandstorm_wall",
+      "prompt": "Stylized-concept. Painted THE END dark fantasy 2D RPG animated weather overlay sprite atlas EXACTLY 2 columns and 4 rows = EIGHT wide landscape cells. Each cell aspect ratio 2:1, shows an amber rusty DUST STORM WALL: flat low huge rolling veil of airborne fine dust, horizontally distributed, partly transparent so game ground shows through. Upper contour cloudy but not high mountains, no horizon no sky no ground, no objects. Uniform density from left to right suitable for horizontal repeating; small gradual internal rolling progression from frames1 to8, loop. Actual partially transparent alpha background, no white matte, no black outlines, muted grey rust and dusty brown not bright orange. Wide content fills left to right in each cell, transparent separation above and below rows, no labels no text.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-99b26188-4c04-423b-bb53-de80608faa51.png"
+    },
+    {
+      "key": "blown_leaf",
+      "prompt": "Stylized-concept. Four-frame game sprite sheet EXACT 2 columns by 2 rows. ONE dry dead palm leaf tumbling in desert breeze, different rotation and slight bend each sequential frame; same leaf, ragged grey beige fibres, warm muted brown central vein. Hand-painted textured dark fantasy THE END RPG, warm upper-left light and quiet purple brown shadow. Entire separate leaf in each cell, transparent 20% margin, no ground no dust no cast shadow no text. Real transparent background.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-e10954f2-c154-4c49-a302-24f9856a75af.png"
+    },
+    {
+      "key": "blown_rag",
+      "prompt": "Stylized-concept. Four-frame game sprite sheet EXACT 2 columns by 2 rows. One small faded red frayed cloth scrap blowing in desert wind, folds softly twisting over four sequential phases, same cloth shape, weathered dull brick crimson and grey sand staining, fine torn threads. Hand-painted textured dark fantasy THE END 2D RPG, warm upper-left light, low contrast shadow. Complete separated objects, 20% transparent margin around every cell, no pole no scene no ground no cast shadow no text. Real transparent background.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-5a7a9cae-608e-4758-8e80-b23aa8fb52bf.png"
+    },
+    {
+      "key": "tumbleweed_1",
+      "prompt": "Stylized-concept. ONE isolated game sprite of a desert tumbleweed, variant 1: loose asymmetric tangle of brittle dry thorn branches, angular and airy. Hand-painted textured 2D RPG THE END dark fantasy elevated map camera, muted dusty beige brown, warm upper-left light, subtle purple brown inner shadow, weathered real branches, NOT a ball of wool. Full silhouette with 15 percent clear space on ALL edges, no ground no sand no cast shadow no text. True transparent background. Square image.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-e92c7144-1073-43f8-aa93-f9706474f5ae.png"
+    },
+    {
+      "key": "tumbleweed_2",
+      "prompt": "Stylized-concept. ONE isolated game sprite of a desert tumbleweed, variant 2: dense squat round tumbleweed with broken twig spikes and open irregular holes. Hand-painted textured 2D RPG THE END dark fantasy elevated map camera, muted dusty beige brown, warm upper-left light, subtle purple brown inner shadow, weathered real branches, NOT a ball of wool. Full silhouette with 15 percent clear space on ALL edges, no ground no sand no cast shadow no text. True transparent background. Square image.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-e4745dbd-08d4-4353-9f70-94038fc7d217.png"
+    },
+    {
+      "key": "tumbleweed_3",
+      "prompt": "Stylized-concept. ONE isolated game sprite of a desert tumbleweed, variant 3: tall lopsided oval tumbleweed, thin curved palm fibre strands and sparse thorn twigs. Hand-painted textured 2D RPG THE END dark fantasy elevated map camera, muted dusty beige brown, warm upper-left light, subtle purple brown inner shadow, weathered real branches, NOT a ball of wool. Full silhouette with 15 percent clear space on ALL edges, no ground no sand no cast shadow no text. True transparent background. Square image.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-890286c1-98b8-4349-9608-005a2e2587e2.png"
+    },
+    {
+      "key": "viper_sand_idle",
+      "prompt": "Use case: stylized-concept. Production creature animation sprite sheet for THE END hand-painted dark fantasy 2D RPG. Reference image is ONLY a style/lighting/painted finish reference: DO NOT draw a fox. Draw a SAND HORNED VIPER, muted sandy beige with irregular dark brown dorsal patches, broad triangular serious dangerous head, two small horn scales over eyes, narrow cold slit eyes, short thick muscular body and tapering tail. No smile, no mammal features, no legs. Adult snake 1.1 metres actual extended length, about .25m high, lying close to ground. Eight sequential IDLE frames arranged EXACT 4 columns by 2 rows, same individual snake in all eight, right-facing elevated profile matching reference camera. Body extended sideways in a low gentle S, not coiled into a tall pile. Every frame same camera scale, same center-of-body anchor and baseline, same shape and markings; tiny breathing and head/tongue motion only. Frame1 repose,2tiny breath,3head a little alert,4brief thin forked tongue,5tongue retracts,6settle,7nearly first,8approach first smoothly. Whole head, horns and tail stay fully INSIDE each cell with 15% transparent margins, no touching cells. Warm upper-left lighting, painted scale texture with crisp dark form edges matching reference finish. NO ground, NO dust, no cast shadow, no scene, no text or labels. TRUE transparent background. Wide landscape atlas.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-13652f0f-0179-4ada-9129-4086a014ea4f.png"
+    },
+    {
+      "key": "viper_sand_walk",
+      "prompt": "Use case: identity-preserve. Reference is the IDLE animation of THE END sand horned viper. Create new WALK / SIDEWINDING animation of EXACTLY THIS snake, same tan and brown scale pattern, triangular head, two tiny horn scales, same serious gold slit eyes, short thick body, tapering tail, same paint texture and upper-left lighting. EXACTLY 8 sequential frames, 4 columns by 2 rows, same individual snake and camera scale, same right-facing elevated profile. Snake sidewinds IN PLACE: lateral rolling S wave travels down body, two low body sections alternately lift just above ground as head pulls forward, tail follows; movement subtle and grounded, no hopping, no legs, no bouncing whole silhouette, no coiling into a pile. No translation across the frame. Same body center, same line of ground contact, same extended length in all frames, SAME SIZE as reference, at least 15 percent empty transparent margins EACH CELL, head horns forked tongue and tail wholly inside every cell; no crossing between frames. First and last approach same pose for looping. NO ground NO dust NO cast shadows NO text. Actual transparent background. Preserve all character identity, only change pose for sidewinding walk.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-3aa38a7c-dbab-4493-bb09-64fc7fc8eb2c.png"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+[
+  {
+    "key": "plate_earthenware",
+    "sourceFile": "plate_earthenware.png",
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "sourceBounds": [
+      118,
+      95,
+      1656,
+      801
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      128,
+      76
+    ],
+    "visibleBounds": [
+      16,
+      16,
+      112,
+      60
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "bowl_wooden",
+    "sourceFile": "bowl_wooden.png",
+    "sourceSize": [
+      1438,
+      1094
+    ],
+    "sourceBounds": [
+      176,
+      123,
+      1248,
+      981
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      128,
+      109
+    ],
+    "visibleBounds": [
+      16,
+      16,
+      112,
+      93
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "mug_clay",
+    "sourceFile": "mug_clay.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBounds": [
+      230,
+      158,
+      1075,
+      1060
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      122,
+      128
+    ],
+    "visibleBounds": [
+      16,
+      16,
+      106,
+      112
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "mug_pewter",
+    "sourceFile": "mug_pewter.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBounds": [
+      263,
+      128,
+      1024,
+      1089
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      108,
+      128
+    ],
+    "visibleBounds": [
+      16,
+      16,
+      92,
+      112
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "tavern_counter",
+    "sourceFile": "tavern_counter.png",
+    "sourceSize": [
+      2176,
+      723
+    ],
+    "sourceBounds": [
+      94,
+      93,
+      2082,
+      642
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      640,
+      201
+    ],
+    "visibleBounds": [
+      17,
+      16,
+      623,
+      184
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "bed_broken",
+    "sourceFile": "bed_broken.png",
+    "sourceSize": [
+      1040,
+      1512
+    ],
+    "sourceBounds": [
+      27,
+      164,
+      1005,
+      1367
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      318,
+      384
+    ],
+    "visibleBounds": [
+      17,
+      17,
+      301,
+      367
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "table_broken",
+    "sourceFile": "table_broken.png",
+    "sourceSize": [
+      1802,
+      873
+    ],
+    "sourceBounds": [
+      174,
+      110,
+      1628,
+      782
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      384,
+      195
+    ],
+    "visibleBounds": [
+      17,
+      16,
+      368,
+      179
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "chair_broken",
+    "sourceFile": "chair_broken.png",
+    "sourceSize": [
+      1369,
+      1149
+    ],
+    "sourceBounds": [
+      178,
+      186,
+      1153,
+      1011
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      256,
+      222
+    ],
+    "visibleBounds": [
+      16,
+      16,
+      240,
+      206
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "shelf_broken",
+    "sourceFile": "shelf_broken_v2.png",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "sourceBounds": [
+      140,
+      138,
+      1413,
+      901
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      384,
+      244
+    ],
+    "visibleBounds": [
+      16,
+      16,
+      368,
+      228
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "telfaren_meadow_house",
+    "sourceFile": "telfaren_meadow_house.png",
+    "sourceSize": [
+      1312,
+      1199
+    ],
+    "sourceBounds": [
+      83,
+      102,
+      1250,
+      1135
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      1200,
+      1067
+    ],
+    "visibleBounds": [
+      19,
+      19,
+      1181,
+      1048
+    ],
+    "transparentOuterMargin": 16
+  },
+  {
+    "key": "telfaren_waterside_house",
+    "sourceFile": "telfaren_waterside_house.png",
+    "sourceSize": [
+      1363,
+      1154
+    ],
+    "sourceBounds": [
+      91,
+      118,
+      1268,
+      1094
+    ],
+    "sourceClipped": false,
+    "outputSize": [
+      1200,
+      1002
+    ],
+    "visibleBounds": [
+      19,
+      19,
+      1181,
+      983
+    ],
+    "transparentOuterMargin": 16
+  }
+]

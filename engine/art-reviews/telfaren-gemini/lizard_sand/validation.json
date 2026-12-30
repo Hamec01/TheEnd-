@@ -1,0 +1,161 @@
+{
+  "species": "lizard_sand",
+  "actions": {
+    "idle": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 2.996,
+      "motionDeltas": [
+        2.417,
+        4.433,
+        4.599,
+        1.771,
+        2.493,
+        3.866,
+        2.912,
+        1.481
+      ]
+    },
+    "walk": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.326,
+      "motionDeltas": [
+        5.106,
+        7.889,
+        3.588,
+        8.486,
+        4.293,
+        8.391,
+        8.324,
+        4.528
+      ]
+    },
+    "run": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 9.372,
+      "motionDeltas": [
+        11.297,
+        11.869,
+        10.706,
+        7.516,
+        7.586,
+        9.845,
+        13.178,
+        2.978
+      ]
+    },
+    "death": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 10.212,
+      "motionDeltas": [
+        9.652,
+        12.144,
+        9.552,
+        16.886,
+        7.384,
+        7.032,
+        4.842,
+        14.201
+      ]
+    },
+    "hurt": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 12.169,
+      "motionDeltas": [
+        10.275,
+        16.908,
+        11.113,
+        15.32,
+        7.112,
+        9.363,
+        3.908,
+        23.354
+      ]
+    },
+    "sleep": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 4.258,
+      "motionDeltas": [
+        6.297,
+        3.523,
+        2.765,
+        3.2,
+        4.87,
+        4.786,
+        3.513,
+        5.107
+      ]
+    },
+    "eat": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.794,
+      "motionDeltas": [
+        2.362,
+        5.624,
+        2.544,
+        13.518,
+        8.046,
+        4.253,
+        4.282,
+        13.722
+      ]
+    },
+    "alert": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 7.395,
+      "motionDeltas": [
+        7.592,
+        12.559,
+        4.2,
+        6.348,
+        3.748,
+        7.959,
+        12.923,
+        3.829
+      ]
+    },
+    "guard": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.904,
+      "motionDeltas": [
+        3.208,
+        3.265,
+        13.203,
+        6.605,
+        7.264,
+        8.36,
+        10.928,
+        2.401
+      ]
+    },
+    "attack": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 5.863,
+      "motionDeltas": [
+        12.045,
+        11.063,
+        5.711,
+        5.598,
+        2.83,
+        3.775,
+        3.206,
+        2.678
+      ],
+      "animationXray": "XRAY_UNSUPPORTED (full-frame painted strip without anatomical rig)"
+    }
+  },
+  "remains": {
+    "id": "bones_lizard",
+    "file": "C:\\theend\\engine\\assets\\remains-v1\\bones_lizard.png",
+    "sha256": "9c5dd19acc98b5302c375ea47e7185be5ab275f31495f8a480329026540c369a"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "assets": 13,
+  "effects": [
+    {
+      "key": "dust_devil",
+      "frames": 12,
+      "alphaMass": [
+        2210244,
+        2889214,
+        3307570,
+        3782006,
+        4328022,
+        4563135,
+        4298869,
+        4049765,
+        3713075,
+        3061261,
+        2390252,
+        2023274
+      ],
+      "rgbaFrameDifferences": [
+        6.966798782348633,
+        12.107015609741211,
+        9.805686950683594,
+        12.798437118530273,
+        9.723690032958984,
+        9.869407653808594,
+        9.856222152709961,
+        11.195362091064453,
+        12.377037048339844,
+        10.593814849853516,
+        5.210704803466797,
+        5.203006744384766
+      ],
+      "horizontalSeam": "not required",
+      "artAcceptance": "pending"
+    },
+    {
+      "key": "sand_drift",
+      "frames": 8,
+      "alphaMass": [
+        3288963,
+        3874004,
+        4909523,
+        5980528,
+        6400730,
+        5818954,
+        3877716,
+        3379041
+      ],
+      "rgbaFrameDifferences": [
+        12.399553298950195,
+        15.052743911743164,
+        17.022077560424805,
+        26.156620025634766,
+        17.513031005859375,
+        27.291991233825684,
+        13.354628562927246,
+        13.901206970214844
+      ],
+      "horizontalSeam": "not required",
+      "artAcceptance": "pending"
+    },
+    {
+      "key": "sand_gust",
+      "frames": 8,
+      "alphaMass": [
+        193760,
+        1960374,
+        6788994,
+        10997966,
+        6888941,
+        1879689,
+        250579,
+        0
+      ],
+      "rgbaFrameDifferences": [
+        23.494014739990234,
+        26.050978660583496,
+        19.341526985168457,
+        16.504128456115723,
+        26.55882740020752,
+        20.407694816589355,
+        18.78148365020752,
+        9.445568084716797
+      ],
+      "horizontalSeam": "not required",
+      "artAcceptance": "pending"
+    },
+    {
+      "key": "blown_leaf",
+      "frames": 4,
+      "alphaMass": [
+        4299636,
+        2983854,
+        2527015,
+        3072822
+      ],
+      "rgbaFrameDifferences": [
+        50.37697982788086,
+        22.056564331054688,
+        33.997745513916016,
+        37.414390563964844
+      ],
+      "horizontalSeam": "not required",
+      "artAcceptance": "pending"
+    },
+    {
+      "key": "blown_rag",
+      "frames": 4,
+      "alphaMass": [
+        3633308,
+        3324151,
+        3356119,
+        3393947
+      ],
+      "rgbaFrameDifferences": [
+        16.478839874267578,
+        12.254096984863281,
+        19.149383544921875,
+        14.80996322631836
+      ],
+      "horizontalSeam": "not required",
+      "artAcceptance": "pending"
+    },
+    {
+      "key": "sandstorm_wall",
+      "frames": 8,
+      "alphaMass": [
+        41157524,
+        44156435,
+        50444521,
+        54811025,
+        58273841,
+        61700592,
+        60385780,
+        50286054
+      ],
+      "rgbaFrameDifferences": [
+        13.619804382324219,
+        35.68950271606445,
+        22.018098831176758,
+        21.481874465942383,
+        17.26128339767456,
+        16.219316959381104,
+        25.74989128112793,
+        40.443315505981445
+      ],
+      "horizontalSeam": "exact RGBA",
+      "artAcceptance": "pending"
+    }
+  ],
+  "animals": [
+    {
+      "key": "viper_sand_idle-right",
+      "frames": 8,
+      "mirrorExact": true,
+      "fixedCameraScale": 1.0914728682170542
+    },
+    {
+      "key": "viper_sand_walk-right",
+      "frames": 8,
+      "mirrorExact": true,
+      "fixedCameraScale": 1.0914728682170542
+    }
+  ],
+  "props": [
+    "tumbleweed_1",
+    "tumbleweed_2",
+    "tumbleweed_3"
+  ],
+  "sourceCellsTouchingEdges": [
+    {
+      "key": "sandstorm_wall_v2",
+      "frame": 0,
+      "sourceRect": [
+        0,
+        0,
+        646,
+        304
+      ],
+      "bounds": [
+        17,
+        124,
+        629,
+        304
+      ],
+      "sourceClipped": true
+    },
+    {
+      "key": "sandstorm_wall_v2",
+      "frame": 1,
+      "sourceRect": [
+        646,
+        0,
+        1292,
+        304
+      ],
+      "bounds": [
+        17,
+        111,
+        636,
+        304
+      ],
+      "sourceClipped": true
+    },
+    {
+      "key": "sandstorm_wall_v2",
+      "frame": 2,
+      "sourceRect": [
+        0,
+        304,
+        646,
+        609
+      ],
+      "bounds": [
+        18,
+        0,
+        628,
+        295
+      ],
+      "sourceClipped": true
+    },
+    {
+      "key": "sandstorm_wall_v2",
+      "frame": 3,
+      "sourceRect": [
+        646,
+        304,
+        1292,
+        609
+      ],
+      "bounds": [
+        15,
+        0,
+        636,
+        296
+      ],
+      "sourceClipped": true
+    }
+  ]
+}

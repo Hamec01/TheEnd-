@@ -1,0 +1,176 @@
+{
+  "species": "scorpion_black",
+  "actions": {
+    "idle": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 3.11,
+      "motionDeltas": [
+        2.259,
+        2.045,
+        4.707,
+        5.418,
+        1.968,
+        1.467,
+        3.414,
+        3.605
+      ]
+    },
+    "walk": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 2.661,
+      "motionDeltas": [
+        1.609,
+        1.335,
+        2.111,
+        4.917,
+        2.923,
+        2.507,
+        1.296,
+        4.589
+      ]
+    },
+    "run": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.84,
+      "motionDeltas": [
+        8.009,
+        9.622,
+        6.722,
+        8.152,
+        5.674,
+        5.033,
+        5.289,
+        6.219
+      ]
+    },
+    "death": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 7.703,
+      "motionDeltas": [
+        5.723,
+        7.378,
+        5.37,
+        5.266,
+        3.302,
+        9.785,
+        9.766,
+        15.035
+      ]
+    },
+    "hurt": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.433,
+      "motionDeltas": [
+        11.426,
+        10.834,
+        1.706,
+        7.799,
+        7.931,
+        1.445,
+        2.322,
+        8.004
+      ]
+    },
+    "sleep": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 4.22,
+      "motionDeltas": [
+        1.563,
+        4.576,
+        3.121,
+        7.327,
+        4.244,
+        1.59,
+        4.177,
+        7.16
+      ]
+    },
+    "eat": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 5.534,
+      "motionDeltas": [
+        9.898,
+        2.95,
+        5.221,
+        6.596,
+        6.393,
+        3.966,
+        6.334,
+        2.917
+      ]
+    },
+    "alert": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 5.162,
+      "motionDeltas": [
+        5.338,
+        5.755,
+        7.859,
+        8.507,
+        4.716,
+        3.343,
+        3.167,
+        2.607
+      ]
+    },
+    "guard": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 4.841,
+      "motionDeltas": [
+        5.783,
+        7.361,
+        5.384,
+        7.582,
+        2.241,
+        3.726,
+        4.597,
+        2.051
+      ]
+    },
+    "attack": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 6.685,
+      "motionDeltas": [
+        11.404,
+        9.547,
+        4.8,
+        7.129,
+        6.757,
+        5.972,
+        1.977,
+        5.893
+      ],
+      "animationXray": "XRAY_UNSUPPORTED (full-frame painted strip without anatomical rig)"
+    },
+    "burrow": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 13.172,
+      "motionDeltas": [
+        12.645,
+        10.161,
+        10.307,
+        7.016,
+        12.292,
+        13.777,
+        12.438,
+        26.742
+      ]
+    }
+  },
+  "remains": {
+    "id": "shell_scorpion_black",
+    "file": "C:\\theend\\engine\\assets\\remains-v1\\shell_scorpion_black.png",
+    "sha256": "c6d66253ceaeb35a4b6c540fc78912da12ad7c6f4ffc1a12d7c3ba6a2a19d5f1"
+  }
+}

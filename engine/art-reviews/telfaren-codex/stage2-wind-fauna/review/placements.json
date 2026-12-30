@@ -1,0 +1,65 @@
+[
+  {
+    "key": "ground",
+    "x": 0,
+    "y": 0,
+    "width": 2016,
+    "height": 1152
+  },
+  {
+    "key": "dust_devil",
+    "x": 1150,
+    "y": 320,
+    "width": 192,
+    "height": 384
+  },
+  {
+    "key": "sand_drift",
+    "x": 80,
+    "y": 850,
+    "width": 768,
+    "height": 192
+  },
+  {
+    "key": "sand_gust",
+    "x": 900,
+    "y": 870,
+    "width": 768,
+    "height": 192
+  },
+  {
+    "key": "tumbleweed_1",
+    "x": 400,
+    "y": 720,
+    "width": 86,
+    "height": 86
+  },
+  {
+    "key": "tumbleweed_2",
+    "x": 640,
+    "y": 720,
+    "width": 86,
+    "height": 86
+  },
+  {
+    "key": "tumbleweed_3",
+    "x": 880,
+    "y": 720,
+    "width": 86,
+    "height": 86
+  },
+  {
+    "key": "existing-chibi",
+    "x": 666.0565610859728,
+    "y": 555.1561085972851,
+    "width": 244.4162895927602,
+    "height": 244.4162895927602
+  },
+  {
+    "key": "viper",
+    "x": 1030,
+    "y": 720,
+    "width": 128,
+    "height": 96
+  }
+]

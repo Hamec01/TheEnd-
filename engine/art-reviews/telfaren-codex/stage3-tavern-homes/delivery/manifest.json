@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "id": "tavern-telfaren-homes-art",
+  "status": "artist-delivery-not-installed",
+  "assets": [
+    {
+      "id": "plate_earthenware",
+      "key": "plate_earthenware",
+      "name": "Глиняная тарелка",
+      "group": "tableware",
+      "file": "plate_earthenware.png",
+      "imageWidth": 128,
+      "imageHeight": 76,
+      "sourceRect": [
+        0,
+        0,
+        128,
+        76
+      ],
+      "pivot": [
+        64.0,
+        60
+      ],
+      "visibleWorldWidth": 0.28,
+      "worldWidth": 0.373333,
+      "worldHeight": 0.221667,
+      "pixelsPerMetre": 342.857143,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "621e1d38c33c5a9d28cd16b9db27f95bb9b4849a531a449dda40df9cf825725e",
+      "reference": "engine/assets/market-v1/dough_bowl.png",
+      "referenceSha256": "8325684f517657a4d0d1bc5d937f0c6928cf6421e19a6e66bf7a2358d48b4762"
+    },
+    {
+      "id": "bowl_wooden",
+      "key": "bowl_wooden",
+      "name": "Деревянная миска",
+      "group": "tableware",
+      "file": "bowl_wooden.png",
+      "imageWidth": 128,
+      "imageHeight": 109,
+      "sourceRect": [
+        0,
+        0,
+        128,
+        109
+      ],
+      "pivot": [
+        64.0,
+        93
+      ],
+      "visibleWorldWidth": 0.24,
+      "worldWidth": 0.32,
+      "worldHeight": 0.2725,
+      "pixelsPerMetre": 400.0,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "c8f91896f7ae5aac07fc67db5190bf2cc46a7d966023279f1f0a359bc01f4f92",
+      "reference": "engine/assets/market-v1/dough_bowl.png",
+      "referenceSha256": "8325684f517657a4d0d1bc5d937f0c6928cf6421e19a6e66bf7a2358d48b4762"
+    },
+    {
+      "id": "mug_clay",
+      "key": "mug_clay",
+      "name": "Глиняная кружка",
+      "group": "tableware",
+      "file": "mug_clay.png",
+      "imageWidth": 122,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        122,
+        128
+      ],
+      "pivot": [
+        61.0,
+        112
+      ],
+      "visibleWorldWidth": 0.14,
+      "worldWidth": 0.189778,
+      "worldHeight": 0.199111,
+      "pixelsPerMetre": 642.857143,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "e3b21b8698a43154f5ed191eb2eca5449218313f334b6f28eb056b9ab2594bac",
+      "reference": "engine/assets/market-v1/wooden_mug.png",
+      "referenceSha256": "cc97e666058f531945a6aacbc7c1df523ee06e0d40984a35205a34587611baf5"
+    },
+    {
+      "id": "mug_pewter",
+      "key": "mug_pewter",
+      "name": "Оловянная кружка",
+      "group": "tableware",
+      "file": "mug_pewter.png",
+      "imageWidth": 108,
+      "imageHeight": 128,
+      "sourceRect": [
+        0,
+        0,
+        108,
+        128
+      ],
+      "pivot": [
+        54.0,
+        112
+      ],
+      "visibleWorldWidth": 0.15,
+      "worldWidth": 0.213158,
+      "worldHeight": 0.252632,
+      "pixelsPerMetre": 506.666667,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "fcfd74940e14505b78ef70f2af9cd1c58a049347ad0cc43aadb29c315f823b29",
+      "reference": "engine/assets/market-v1/wooden_mug.png",
+      "referenceSha256": "cc97e666058f531945a6aacbc7c1df523ee06e0d40984a35205a34587611baf5"
+    },
+    {
+      "id": "tavern_counter",
+      "key": "tavern_counter",
+      "name": "Стойка таверны",
+      "group": "furniture",
+      "file": "tavern_counter.png",
+      "imageWidth": 640,
+      "imageHeight": 201,
+      "sourceRect": [
+        0,
+        0,
+        640,
+        201
+      ],
+      "pivot": [
+        320.0,
+        184
+      ],
+      "visibleWorldWidth": 3,
+      "worldWidth": 3.168317,
+      "worldHeight": 0.99505,
+      "pixelsPerMetre": 202.0,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "3025057ca310ee52b0d6bf9666806c6abe0ae3936425a0da14c3003b000bf841",
+      "reference": "engine/assets/interiors-v1/table.png",
+      "referenceSha256": "7da0d21fcb5a247197fc08aee3efa23d0ef6247c516e5832de3333bcd29c40e7"
+    },
+    {
+      "id": "bed_broken",
+      "key": "bed_broken",
+      "name": "Сломанная кровать",
+      "group": "wreck",
+      "file": "bed_broken.png",
+      "imageWidth": 318,
+      "imageHeight": 384,
+      "sourceRect": [
+        0,
+        0,
+        318,
+        384
+      ],
+      "pivot": [
+        159.0,
+        367
+      ],
+      "visibleWorldWidth": 1.8,
+      "worldWidth": 2.015493,
+      "worldHeight": 2.433803,
+      "pixelsPerMetre": 157.777778,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "e93d99a79a2550af641bd19f5bac3148d32c40d6118dfbec6b9f255634dc7078",
+      "reference": "engine/assets/interiors-v1/bed.png",
+      "referenceSha256": "5f951d895cf7d0b5c70345527a7961e663aaae4ab41121752a0c42eee88ad3fc"
+    },
+    {
+      "id": "table_broken",
+      "key": "table_broken",
+      "name": "Сломанный стол",
+      "group": "wreck",
+      "file": "table_broken.png",
+      "imageWidth": 384,
+      "imageHeight": 195,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        195
+      ],
+      "pivot": [
+        192.5,
+        179
+      ],
+      "visibleWorldWidth": 2,
+      "worldWidth": 2.188034,
+      "worldHeight": 1.111111,
+      "pixelsPerMetre": 175.5,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "7d5cd6614fe7dbd7bf7ce2362746b97baa89388a54dc862d23488f46ca225430",
+      "reference": "engine/assets/interiors-v1/table.png",
+      "referenceSha256": "7da0d21fcb5a247197fc08aee3efa23d0ef6247c516e5832de3333bcd29c40e7"
+    },
+    {
+      "id": "chair_broken",
+      "key": "chair_broken",
+      "name": "Сломанный стул",
+      "group": "wreck",
+      "file": "chair_broken.png",
+      "imageWidth": 256,
+      "imageHeight": 222,
+      "sourceRect": [
+        0,
+        0,
+        256,
+        222
+      ],
+      "pivot": [
+        128.0,
+        206
+      ],
+      "visibleWorldWidth": 0.9,
+      "worldWidth": 1.028571,
+      "worldHeight": 0.891964,
+      "pixelsPerMetre": 248.888889,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "16e6150da10b0e29929b42394a791cd4206d144244734ae4ec1f7cebff362d8e",
+      "reference": "engine/assets/interiors-v1/chair.png",
+      "referenceSha256": "a6aa33606128eb32650df6835fe2d4d99b4caad112786069d8c948222c2c5173"
+    },
+    {
+      "id": "shelf_broken",
+      "key": "shelf_broken",
+      "name": "Сломанная полка",
+      "group": "wreck",
+      "file": "shelf_broken.png",
+      "imageWidth": 384,
+      "imageHeight": 244,
+      "sourceRect": [
+        0,
+        0,
+        384,
+        244
+      ],
+      "pivot": [
+        192.0,
+        228
+      ],
+      "visibleWorldWidth": 1.9,
+      "worldWidth": 2.072727,
+      "worldHeight": 1.317045,
+      "pixelsPerMetre": 185.263158,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "18bd0a1b81de10ddefcf8aa4819abdc128fd9211359c16efd7b5412d0ce900e9",
+      "reference": "engine/assets/interiors-v1/shelf.png",
+      "referenceSha256": "7ac132dbf7102d371a1cf5d2243610647ba5d6acf0dbb17e65b19a663105db73"
+    },
+    {
+      "id": "telfaren_meadow_house",
+      "key": "telfaren_meadow_house",
+      "name": "Жилой дом лугов Тел’фарена",
+      "group": "building",
+      "file": "telfaren_meadow_house.png",
+      "imageWidth": 1200,
+      "imageHeight": 1067,
+      "sourceRect": [
+        0,
+        0,
+        1200,
+        1067
+      ],
+      "pivot": [
+        600.0,
+        1048
+      ],
+      "visibleWorldWidth": 6,
+      "worldWidth": 6.196213,
+      "worldHeight": 5.509466,
+      "pixelsPerMetre": 193.666667,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "a59e6d024228e23b0ec3efe9ad79727d8a302469f3fb9bc11d92f51e9466b62e",
+      "reference": "engine/assets/telfaren-buildings-v1/telfaren_sandstone_house.png",
+      "referenceSha256": "b980d3dcf6409d5ae3d9ef89c90b0a3b06f15e86a1189da7730ea702de98da87"
+    },
+    {
+      "id": "telfaren_waterside_house",
+      "key": "telfaren_waterside_house",
+      "name": "Жилой дом у воды",
+      "group": "building",
+      "file": "telfaren_waterside_house.png",
+      "imageWidth": 1200,
+      "imageHeight": 1002,
+      "sourceRect": [
+        0,
+        0,
+        1200,
+        1002
+      ],
+      "pivot": [
+        600.0,
+        983
+      ],
+      "visibleWorldWidth": 6,
+      "worldWidth": 6.196213,
+      "worldHeight": 5.173838,
+      "pixelsPerMetre": 193.666667,
+      "scaleStatus": "artist-proposal-visible-width-not-game-collision",
+      "status": "painted-awaiting-author-review",
+      "sha256": "9bae7c5f5dc19d8386e940757cd48fca45e8a629d4b3a96a00800d3d713e4a7f",
+      "reference": "engine/assets/telfaren-buildings-v1/telfaren_sandstone_house.png",
+      "referenceSha256": "b980d3dcf6409d5ae3d9ef89c90b0a3b06f15e86a1189da7730ea702de98da87"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "canvas": [
+    4096,
+    2500
+  ],
+  "proposedWorldWidthMetres": 180,
+  "status": "scale-and-art-study",
+  "parts": [
+    {
+      "key": "volcano_foot",
+      "x": 350,
+      "y": 1600,
+      "width": 1536,
+      "height": 862
+    },
+    {
+      "key": "volcano_foot",
+      "x": 1200,
+      "y": 1600,
+      "width": 1536,
+      "height": 862
+    },
+    {
+      "key": "volcano_foot",
+      "x": 2050,
+      "y": 1600,
+      "width": 1536,
+      "height": 862
+    },
+    {
+      "key": "volcano_flank_left",
+      "x": 400,
+      "y": 1050,
+      "width": 1388,
+      "height": 937
+    },
+    {
+      "key": "volcano_flank_left",
+      "x": 950,
+      "y": 1050,
+      "width": 1388,
+      "height": 937
+    },
+    {
+      "key": "volcano_flank_right",
+      "x": 2040,
+      "y": 1050,
+      "width": 1324,
+      "height": 922
+    },
+    {
+      "key": "volcano_flank_right",
+      "x": 2520,
+      "y": 1050,
+      "width": 1324,
+      "height": 922
+    },
+    {
+      "key": "volcano_flank_left",
+      "x": 800,
+      "y": 550,
+      "width": 1357,
+      "height": 916
+    },
+    {
+      "key": "volcano_flank_right",
+      "x": 2050,
+      "y": 550,
+      "width": 1294,
+      "height": 901
+    },
+    {
+      "key": "volcano_caldera",
+      "x": 1320,
+      "y": 300,
+      "width": 1565,
+      "height": 991
+    },
+    {
+      "key": "volcano_lava_channel",
+      "x": 1800,
+      "y": 1300,
+      "width": 1156,
+      "height": 805
+    }
+  ]
+}

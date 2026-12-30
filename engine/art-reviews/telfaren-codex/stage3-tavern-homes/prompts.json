@@ -1,0 +1,92 @@
+[
+  {
+    "key": "plate_earthenware",
+    "prompt": "Use case: stylized-concept. A SINGLE empty shallow handmade earthenware DINNER PLATE for THE END tavern, match reference bowl's hand-painted wood/ceramic material finish, warm upper-left light and elevated three-quarter camera. Muted cream glazed interior, worn terracotta rim, one simple imperfect blue line on rim, tiny chips from use, no food, no cutlery, no decorations outside plate. Low oval plate viewed a little from above, complete object, generously padded transparent canvas. Not photo or 3D. No ground, table, cast shadow, text or watermark. ACTUAL transparent background.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\market-v1\\dough_bowl.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-2adfe398-a1a3-4539-b4c0-07de6264797f.png"
+  },
+  {
+    "key": "bowl_wooden",
+    "prompt": "Use case: stylized-concept. Draw ONE empty hand-carved WOODEN SOUP BOWL for THE END tavern, in EXACT painterly style, camera and warm upper-left lighting of reference bowl. Same believable brown wood grain and thick rim, but EMPTY dark warm interior; no dough or food. Small nicks on worn rim, modest rustic tavern tableware, no fancy ornament. Fully visible separate object with 15% transparent outer padding. No ground, no table, no cast shadow, no scene, no text. True transparent background.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\market-v1\\dough_bowl.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-6895f6ec-3782-499b-b3dd-38d493af7b15.png"
+  },
+  {
+    "key": "mug_clay",
+    "prompt": "Use case: stylized-concept. ONE new rustic CLAY DRINKING MUG, same painted game-art finish and elevated three-quarter view as reference THE END wooden mug. Distinct stout terracotta cylinder, slightly flared lip, single thick handle at right, muted moss-green glaze around top half, small glaze chips, empty interior, no lid. Warm upper-left lighting, readable strong small silhouette, painted material texture, no photorealism. Full mug safely inside transparent canvas with 15% margins, no ground, no table, no cast shadow, no text. Genuine transparent alpha.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\market-v1\\wooden_mug.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-bc80fef8-870f-4f31-99d7-5a71a1e8895c.png"
+  },
+  {
+    "key": "mug_pewter",
+    "prompt": "Use case: stylized-concept. ONE new PEWTER TAVERN TANKARD for THE END, same hand-painted readable game sprite finish and elevated three-quarter camera as reference wooden mug. Slightly tall dull warm grey pewter body, broad worn lip, simple curved right handle, two faint raised metal bands, one small dent; empty dark interior, no lid, no emblem. Warm upper-left highlights, cool brown-purple metal shadows. Entire object centered with 15% transparent margin, no ground, no table, no cast shadow, no text. Real transparent background.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\market-v1\\wooden_mug.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-baeca574-3fe3-4bf6-b2fb-81dc100f3627.png"
+  },
+  {
+    "key": "tavern_counter",
+    "prompt": "Use case: stylized-concept. ONE standalone TAVERN BAR COUNTER for THE END room interiors, same exact hand-painted honey-brown wood grain, iron nailheads, warm upper-left light and nearly frontal slightly elevated camera as reference table. Wide heavy oak worktop with worn rounded edges, paneled solid wood front, stout corner posts, a low simple black iron foot rail; roughly three metres long. Countertop clear, no bottles, no people, no room, no stools; one complete piece of furniture. Painted rustic fantasy game sprite, not photo or 3D. Full silhouette with 12% empty padding on all sides. Transparent background, no ground patch, no cast shadow, no text.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\interiors-v1\\table.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-717c659c-ab77-4606-a288-3f7e52891809.png"
+  },
+  {
+    "key": "bed_broken",
+    "prompt": "Use case: precise-object-edit. Make a BROKEN VERSION OF THIS EXACT THE END BED as a separate destruction-state sprite. Preserve its curved honey-brown wooden headboard, squared posts, pale pillow and muted blue-green blanket with two cream stripes, same camera, painted grain, lighting and object identity. One side rail snapped; bed frame has collapsed low on one side, loose broken slats visible underneath, mattress sagged diagonally, blanket rumpled but still recognizable. One broken headboard post leans against remains, a few wood splinters close by; all belongs to ONE furniture wreck. No fire, no blood. Whole bed wreck complete with generous transparent padding, no floor, ground, room, cast shadow or text. TRUE transparent background.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\interiors-v1\\bed.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-0ad6b840-38e0-4a76-b674-612f9c9c0d5d.png"
+  },
+  {
+    "key": "table_broken",
+    "prompt": "Use case: precise-object-edit. Draw the BROKEN DESTRUCTION STATE of this exact THE END TABLE. Preserve same honey-brown three-board worktop, dark iron nails, wood grain, front and slightly top-down camera and upper-left warm light. One leg snapped, table collapsed slantwise close to the floor, worktop split along one board, broken leg and two splinters lie close beside it. Not a new fancy table, no food, no objects, no fire. Complete one table wreck with 15% transparent margins, no ground, floor, room or cast shadow, no text. Real transparent alpha.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\interiors-v1\\table.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-4eca38f5-abde-4184-9b1e-aafe51af772e.png"
+  },
+  {
+    "key": "chair_broken",
+    "prompt": "Use case: precise-object-edit. Draw ONE BROKEN VERSION of this exact THE END wooden CHAIR. Preserve recognizable honey-brown simple slatted backrest with three vertical slats and three-board seat, square posts, same hand-painted grain, camera nearly frontal slightly above, warm light top left. Chair collapsed on its side, one leg and backrest rail snapped, loose slat and leg beside it. Visually readable low furniture wreck; not an intact upright chair. Same original materials, no fire, no blood. Whole wreck isolated, 15% transparent margin all around. No floor ground scene cast shadow text. True transparent background.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\interiors-v1\\chair.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-021c3754-f1d7-40f9-bed8-657d07db4064.png"
+  },
+  {
+    "key": "shelf_broken",
+    "prompt": "Use case: precise-object-edit. BROKEN STATE of the exact reference THE END BOOKSHELF. Preserve curved honey-brown wooden crown, squared upright posts, shelf boards, some dull red/green/brown bound books, yellow ochre jug and blue ceramic pot; same painted texture and front slightly elevated view. Bookcase toppled and partly crushed, one upright broken, middle shelves snapped, a few books and one intact ceramic pot spilled immediately around wreck, no distant debris. The wreck is low and broad, obviously this same bookshelf destroyed. No fire, no blood, no magical effects. Entire object complete with generous clear margins. True transparent background, no room floor ground patch or cast shadow, no text.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\interiors-v1\\shelf.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-8aa56feb-9fe6-485a-8b47-bfe46f4ea9c6.png"
+  },
+  {
+    "key": "telfaren_meadow_house",
+    "prompt": "Use case: stylized-concept. ONE SMALL RESIDENTIAL HOUSE for inhabitants of TEL'FAREN living in green MEADOWS, not the desert. Image 1 sets local architecture: cream warm lime plaster, sandstone corner stones, timber lintels, arched wooden door and simple arched windows. Image 2 ONLY sets the established THE END painted finish, detailed warm wood/stone, proportions and elevated three-quarter game camera; do not copy its northern thatched roof. Design one modest single-family cottage about 6m wide, one storey plus a small loft under a LOW HIP ROOF of worn muted terracotta tiles, small shaded reed porch, wooden shutters in quiet faded teal, a climbing vine attached to one wall. Low weathered stone foundation. Comfortable inhabited country dwelling in Tel'faren architecture, restrained detail, same warm upper-left light and crisp painterly textures. No people, no palm/cactus/desert props, no sand or grass patch or water or landscape, no surrounding scene, no cast shadow. Full house including roof and doorstep safely inside generous 12% transparent margins. ACTUAL transparent background without colored geometric pattern, checkerboard or matte. No text.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\telfaren-buildings-v1\\telfaren_sandstone_house.png",
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\thatch_cottage.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-2297bb48-5aed-4084-a2b5-4bd62ab6b1c2.png"
+  },
+  {
+    "key": "telfaren_waterside_house",
+    "prompt": "Use case: stylized-concept. ONE SMALL TEL'FAREN WATERSIDE RESIDENTIAL HOUSE, modest home of a fisher or reed-worker beside freshwater, not a palace, not a desert house. First image local architecture and palette: warm cream plaster over sandstone, arched dark wood door, timber beams and modest muted teal cloth awning. Second image ONLY reference for THE END hand-painted stone/wood texture and elevated three-quarter game view. One storey, low gently rounded lime-plaster roof with small covered rear roof vent, low coarse stone raised foundation against damp, front timber porch and two shallow steps, reed shade canopy, a coil of rope and ONE small woven basket attached to porch, worn teal shutters. House about 6m wide, distinct from meadow cottage but same local culture. Warm upper-left light, painted wear, readable architecture. No people, fish or boat, no water/grass/sand/terrain patch, no whole landscape, no cast shadow. Entire separate house with generous 12% empty transparent margin all sides. TRUE alpha transparency, no colored geometric backdrop, no checkerboard, no text.",
+    "referencedImages": [
+      "C:\\theend\\engine\\assets\\telfaren-buildings-v1\\telfaren_sandstone_house.png",
+      "C:\\theend\\engine\\assets\\fantasy-village-v1\\thatch_cottage.png"
+    ],
+    "generatedPath": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-855b88cb-bde7-4142-844a-1f957effcdfc.png"
+  }
+]

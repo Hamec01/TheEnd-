@@ -1,0 +1,145 @@
+[
+  {
+    "key": "plate_earthenware",
+    "size": [
+      128,
+      76
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.6373,
+    "proposedVisibleWorldWidth": 0.28,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "bowl_wooden",
+    "size": [
+      128,
+      109
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.5747,
+    "proposedVisibleWorldWidth": 0.24,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "mug_clay",
+    "size": [
+      122,
+      128
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.5643,
+    "proposedVisibleWorldWidth": 0.14,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "mug_pewter",
+    "size": [
+      108,
+      128
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.5844,
+    "proposedVisibleWorldWidth": 0.15,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "tavern_counter",
+    "size": [
+      640,
+      201
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.2599,
+    "proposedVisibleWorldWidth": 3,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "bed_broken",
+    "size": [
+      318,
+      384
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.3613,
+    "proposedVisibleWorldWidth": 1.8,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "table_broken",
+    "size": [
+      384,
+      195
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.4811,
+    "proposedVisibleWorldWidth": 2,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "chair_broken",
+    "size": [
+      256,
+      222
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.5927,
+    "proposedVisibleWorldWidth": 0.9,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "shelf_broken",
+    "size": [
+      384,
+      244
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.4426,
+    "proposedVisibleWorldWidth": 1.9,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "telfaren_meadow_house",
+    "size": [
+      1200,
+      1067
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.3042,
+    "proposedVisibleWorldWidth": 6,
+    "artAcceptance": "pending-author-review"
+  },
+  {
+    "key": "telfaren_waterside_house",
+    "size": [
+      1200,
+      1002
+    ],
+    "rgba": true,
+    "sourceComplete": true,
+    "referenceUnchanged": true,
+    "transparentFraction": 0.2658,
+    "proposedVisibleWorldWidth": 6,
+    "artAcceptance": "pending-author-review"
+  }
+]

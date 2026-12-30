@@ -1,0 +1,161 @@
+{
+  "species": "cobra_black",
+  "actions": {
+    "idle": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 4.638,
+      "motionDeltas": [
+        3.827,
+        3.814,
+        3.97,
+        6.816,
+        6.597,
+        3.489,
+        4.499,
+        4.094
+      ]
+    },
+    "walk": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 9.104,
+      "motionDeltas": [
+        11.252,
+        8.295,
+        6.537,
+        12.533,
+        7.478,
+        6.713,
+        13.884,
+        6.14
+      ]
+    },
+    "run": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 11.291,
+      "motionDeltas": [
+        7.197,
+        9.002,
+        8.831,
+        8.215,
+        13.627,
+        17.001,
+        15.481,
+        10.977
+      ]
+    },
+    "death": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 8.159,
+      "motionDeltas": [
+        5.069,
+        6.613,
+        6.719,
+        6.326,
+        6.438,
+        11.968,
+        3.438,
+        18.701
+      ]
+    },
+    "hurt": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 8.459,
+      "motionDeltas": [
+        3.817,
+        8.195,
+        14.459,
+        5.055,
+        13.782,
+        6.878,
+        7.099,
+        8.389
+      ]
+    },
+    "sleep": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 5.228,
+      "motionDeltas": [
+        7.409,
+        4.928,
+        2.516,
+        10.414,
+        1.646,
+        1.902,
+        1.579,
+        11.429
+      ]
+    },
+    "eat": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 8.296,
+      "motionDeltas": [
+        18.252,
+        18.602,
+        4.036,
+        6.072,
+        5.702,
+        2.36,
+        4.746,
+        6.599
+      ]
+    },
+    "alert": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 3.441,
+      "motionDeltas": [
+        2.331,
+        4.3,
+        4.399,
+        3.832,
+        4.141,
+        2.299,
+        4.466,
+        1.762
+      ]
+    },
+    "guard": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 5.67,
+      "motionDeltas": [
+        6.877,
+        5.343,
+        4.956,
+        6.262,
+        5.188,
+        4.166,
+        6.65,
+        5.916
+      ]
+    },
+    "attack": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 12.259,
+      "motionDeltas": [
+        10.885,
+        22.124,
+        10.385,
+        9.669,
+        26.263,
+        6.415,
+        7.716,
+        4.618
+      ],
+      "animationXray": "XRAY_UNSUPPORTED (full-frame painted strip without anatomical rig)"
+    }
+  },
+  "remains": {
+    "id": "bones_cobra",
+    "file": "C:\\theend\\engine\\assets\\remains-v1\\bones_cobra.png",
+    "sha256": "f19fff21882030638325de117800fc51e249f5d946b4bc7ecc3afcdb82080cce"
+  }
+}

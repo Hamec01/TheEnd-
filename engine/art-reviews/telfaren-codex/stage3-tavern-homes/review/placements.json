@@ -1,0 +1,123 @@
+[
+  {
+    "key": "plate_earthenware",
+    "center": [
+      300,
+      220
+    ],
+    "size": [
+      128,
+      76
+    ]
+  },
+  {
+    "key": "bowl_wooden",
+    "center": [
+      750,
+      220
+    ],
+    "size": [
+      128,
+      109
+    ]
+  },
+  {
+    "key": "mug_clay",
+    "center": [
+      1200,
+      220
+    ],
+    "size": [
+      122,
+      128
+    ]
+  },
+  {
+    "key": "mug_pewter",
+    "center": [
+      1650,
+      220
+    ],
+    "size": [
+      108,
+      128
+    ]
+  },
+  {
+    "key": "tavern_counter",
+    "center": [
+      2100,
+      220
+    ],
+    "size": [
+      380.0,
+      119.34375
+    ]
+  },
+  {
+    "key": "bed_broken",
+    "center": [
+      300,
+      620
+    ],
+    "size": [
+      281.5625,
+      340.0
+    ]
+  },
+  {
+    "key": "table_broken",
+    "center": [
+      750,
+      620
+    ],
+    "size": [
+      380.0,
+      192.96875
+    ]
+  },
+  {
+    "key": "chair_broken",
+    "center": [
+      1200,
+      620
+    ],
+    "size": [
+      256,
+      222
+    ]
+  },
+  {
+    "key": "shelf_broken",
+    "center": [
+      1650,
+      620
+    ],
+    "size": [
+      380.0,
+      241.45833333333334
+    ]
+  },
+  {
+    "key": "telfaren_meadow_house",
+    "center": [
+      650,
+      1260
+    ],
+    "size": [
+      1000.0,
+      889.1666666666667
+    ]
+  },
+  {
+    "key": "telfaren_waterside_house",
+    "center": [
+      1750,
+      1260
+    ],
+    "size": [
+      1000.0,
+      835.0
+    ]
+  }
+]

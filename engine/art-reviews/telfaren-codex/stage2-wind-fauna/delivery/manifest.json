@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-wind-viper-art-stage2",
+  "status": "artist-review-not-installed",
+  "assets": [
+    {
+      "key": "dust_devil",
+      "file": "dust_devil.png",
+      "imageWidth": 3072,
+      "imageHeight": 512,
+      "sha256": "80a6435f5a5fc437ed50f7ff09dd4cd8445fa70766d13c07904370b369b02d01",
+      "kind": "effect",
+      "frames": 12,
+      "frameWidth": 256,
+      "frameHeight": 512,
+      "fps": 12,
+      "loop": true,
+      "pivot": [
+        128.0,
+        496
+      ],
+      "status": "art-candidate",
+      "worldWidth": 2,
+      "worldHeight": 4
+    },
+    {
+      "key": "sand_drift",
+      "file": "sand_drift.png",
+      "imageWidth": 8192,
+      "imageHeight": 256,
+      "sha256": "bdac8beddb057cfa5ced111d9f2048c784d082d500f58fdcccad336a6ac30e17",
+      "kind": "effect",
+      "frames": 8,
+      "frameWidth": 1024,
+      "frameHeight": 256,
+      "fps": 8,
+      "loop": true,
+      "pivot": [
+        512.0,
+        240
+      ],
+      "status": "art-candidate",
+      "worldWidth": 8,
+      "worldHeight": 1.3
+    },
+    {
+      "key": "sand_gust",
+      "file": "sand_gust.png",
+      "imageWidth": 8192,
+      "imageHeight": 256,
+      "sha256": "ead19e79f6aab929cf05721cb8659ed7079f8cfbef33650b274b36ece29dfdfb",
+      "kind": "effect",
+      "frames": 8,
+      "frameWidth": 1024,
+      "frameHeight": 256,
+      "fps": 12,
+      "loop": false,
+      "pivot": [
+        512.0,
+        240
+      ],
+      "status": "art-candidate",
+      "worldWidth": 8,
+      "worldHeight": 1.3
+    },
+    {
+      "key": "blown_leaf",
+      "file": "blown_leaf.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sha256": "aaf947d51082b5b3bc8354be95fe9cddc291b71a5f09f51670307fbdae8e8b69",
+      "kind": "effect",
+      "frames": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 8,
+      "loop": true,
+      "pivot": [
+        128.0,
+        240
+      ],
+      "status": "art-candidate",
+      "worldWidth": 0.3,
+      "worldHeight": 0.3
+    },
+    {
+      "key": "blown_rag",
+      "file": "blown_rag.png",
+      "imageWidth": 1024,
+      "imageHeight": 256,
+      "sha256": "ae48e1ae6df27414e8606127e182f664f47069fdc3d62c729a0cf28509c516c1",
+      "kind": "effect",
+      "frames": 4,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "fps": 8,
+      "loop": true,
+      "pivot": [
+        128.0,
+        240
+      ],
+      "status": "art-candidate",
+      "worldWidth": 0.3,
+      "worldHeight": 0.3
+    },
+    {
+      "key": "sandstorm_wall",
+      "file": "sandstorm_wall.png",
+      "imageWidth": 8192,
+      "imageHeight": 512,
+      "sha256": "da4c830442ae63a3a740228b3e1f8ecc267ed58817c871c248cd57daa863e7ab",
+      "kind": "effect",
+      "frames": 8,
+      "frameWidth": 1024,
+      "frameHeight": 512,
+      "fps": 8,
+      "loop": true,
+      "pivot": [
+        512.0,
+        496
+      ],
+      "status": "art-candidate",
+      "tileX": true,
+      "worldWidth": 24,
+      "worldHeight": 12
+    },
+    {
+      "key": "tumbleweed_1",
+      "file": "tumbleweed_1.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sha256": "bacb7d9476b7c46c0987fdf360f0dd3e2af00944c676b864e05413516c8f3607",
+      "kind": "prop",
+      "worldWidth": 0.9,
+      "worldHeight": 0.9,
+      "pivot": [
+        128,
+        128
+      ],
+      "status": "art-candidate"
+    },
+    {
+      "key": "tumbleweed_2",
+      "file": "tumbleweed_2.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sha256": "3e766b3b6513dc479fd52e2be6b03d70d5a161fbbc9b2f5acdee870c3d5dd959",
+      "kind": "prop",
+      "worldWidth": 0.9,
+      "worldHeight": 0.9,
+      "pivot": [
+        128,
+        128
+      ],
+      "status": "art-candidate"
+    },
+    {
+      "key": "tumbleweed_3",
+      "file": "tumbleweed_3.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "sha256": "4d5cfc516a35d4f7cc6f889eec5a4943adcd7b56d114d950cac8e30f2663b048",
+      "kind": "prop",
+      "worldWidth": 0.9,
+      "worldHeight": 0.9,
+      "pivot": [
+        128,
+        128
+      ],
+      "status": "art-candidate"
+    },
+    {
+      "key": "viper_sand_idle-right",
+      "file": "viper_sand_idle-right.png",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "sha256": "642ec7f4eff2d873d86c30e2063b1e8cb0f74daa1fced6c5271522e59485cafe",
+      "kind": "animal-strip",
+      "species": "viper_sand",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 6,
+      "loop": true,
+      "direction": "right",
+      "scale": 1.0914728682170542,
+      "status": "pilot-not-accepted"
+    },
+    {
+      "key": "viper_sand_idle-left",
+      "file": "viper_sand_idle-left.png",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "sha256": "df264955dbe7c8f76f20eec2a4275e8b4ffb2e972edcd9328cfb7941df07b605",
+      "kind": "animal-strip",
+      "species": "viper_sand",
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 6,
+      "loop": true,
+      "direction": "left",
+      "scale": 1.0914728682170542,
+      "status": "pilot-not-accepted"
+    },
+    {
+      "key": "viper_sand_walk-right",
+      "file": "viper_sand_walk-right.png",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "sha256": "cb1fcb13caf9c1731a8a65f2d83835c1dc278a4cb83da35aa419b7a76704dbd6",
+      "kind": "animal-strip",
+      "species": "viper_sand",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 8,
+      "loop": true,
+      "direction": "right",
+      "scale": 1.0914728682170542,
+      "status": "pilot-not-accepted"
+    },
+    {
+      "key": "viper_sand_walk-left",
+      "file": "viper_sand_walk-left.png",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "sha256": "14c310a0a6a88c032f95068d3128fe0962368b98aa6892c9e1be4feeed4d41b4",
+      "kind": "animal-strip",
+      "species": "viper_sand",
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 384,
+      "fps": 8,
+      "loop": true,
+      "direction": "left",
+      "scale": 1.0914728682170542,
+      "status": "pilot-not-accepted"
+    }
+  ]
+}

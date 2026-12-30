@@ -1,0 +1,176 @@
+{
+  "species": "viper_sand",
+  "actions": {
+    "idle": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 4.608,
+      "motionDeltas": [
+        4.905,
+        5.431,
+        4.175,
+        4.949,
+        6.585,
+        4.286,
+        2.78,
+        3.755
+      ]
+    },
+    "walk": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 13.091,
+      "motionDeltas": [
+        10.886,
+        13.372,
+        21.295,
+        11.173,
+        22.288,
+        12.898,
+        10.646,
+        2.172
+      ]
+    },
+    "run": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 9.496,
+      "motionDeltas": [
+        10.3,
+        9.54,
+        10.285,
+        10.213,
+        12.024,
+        9.4,
+        10.998,
+        3.212
+      ]
+    },
+    "death": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 21.5,
+      "motionDeltas": [
+        25.294,
+        24.99,
+        23.323,
+        13.217,
+        23.625,
+        15.794,
+        9.098,
+        36.657
+      ]
+    },
+    "hurt": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 28.98,
+      "motionDeltas": [
+        24.769,
+        25.53,
+        27.801,
+        29.551,
+        29.283,
+        21.676,
+        34.245,
+        38.983
+      ]
+    },
+    "sleep": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 3.658,
+      "motionDeltas": [
+        5.225,
+        4.973,
+        2.777,
+        2.293,
+        4.665,
+        3.859,
+        3.434,
+        2.039
+      ]
+    },
+    "eat": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 8.165,
+      "motionDeltas": [
+        14.677,
+        14.281,
+        2.688,
+        4.724,
+        12.522,
+        12.727,
+        1.882,
+        1.82
+      ]
+    },
+    "alert": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 3.916,
+      "motionDeltas": [
+        5.339,
+        5.385,
+        2.919,
+        2.631,
+        6.796,
+        4.192,
+        1.895,
+        2.172
+      ]
+    },
+    "guard": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 7.943,
+      "motionDeltas": [
+        7.781,
+        8.879,
+        9.151,
+        5.972,
+        10.032,
+        11.772,
+        7.374,
+        2.584
+      ]
+    },
+    "attack": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 27.938,
+      "motionDeltas": [
+        27.651,
+        41.525,
+        18.328,
+        11.626,
+        36.72,
+        28.119,
+        27.335,
+        32.197
+      ],
+      "animationXray": "XRAY_UNSUPPORTED (full-frame painted strip without anatomical rig)"
+    },
+    "burrow": {
+      "edgesClean": true,
+      "mirrorExact": true,
+      "motionMeanDelta": 9.36,
+      "motionDeltas": [
+        11.925,
+        5.463,
+        5.109,
+        8.467,
+        10.932,
+        7.512,
+        7.841,
+        17.634
+      ]
+    }
+  },
+  "remains": {
+    "id": "bones_viper",
+    "file": "C:\\theend\\engine\\assets\\remains-v1\\bones_viper.png",
+    "sha256": "cd49ebdb14477c0d90242e6fb27a483b20685bf6d0e0fbc67998da25e69ddcf4"
+  }
+}

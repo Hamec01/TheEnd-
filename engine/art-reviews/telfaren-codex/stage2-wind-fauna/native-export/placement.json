@@ -1,0 +1,165 @@
+[
+  {
+    "id": "telfaren-wind-viper-pilot",
+    "camera": {
+      "x": -1169.28,
+      "y": -1575.4751999999999,
+      "size": 2338.56
+    },
+    "visuals": [
+      {
+        "id": "part__art_part_0",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "bounds": {
+          "minX": -1008,
+          "minY": -576,
+          "maxX": 1008,
+          "maxY": 576
+        }
+      },
+      {
+        "id": "part__art_part_1",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          238,
+          -64
+        ],
+        "bounds": {
+          "minX": 142,
+          "minY": -256,
+          "maxX": 334,
+          "maxY": 128
+        }
+      },
+      {
+        "id": "part__art_part_2",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          -544,
+          370
+        ],
+        "bounds": {
+          "minX": -928,
+          "minY": 274,
+          "maxX": -160,
+          "maxY": 466
+        }
+      },
+      {
+        "id": "part__art_part_3",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          276,
+          390
+        ],
+        "bounds": {
+          "minX": -108,
+          "minY": 294,
+          "maxX": 660,
+          "maxY": 486
+        }
+      },
+      {
+        "id": "part__art_part_4",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          -565,
+          187
+        ],
+        "bounds": {
+          "minX": -608,
+          "minY": 144,
+          "maxX": -522,
+          "maxY": 230
+        }
+      },
+      {
+        "id": "part__art_part_5",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          -325,
+          187
+        ],
+        "bounds": {
+          "minX": -368,
+          "minY": 144,
+          "maxX": -282,
+          "maxY": 230
+        }
+      },
+      {
+        "id": "part__art_part_6",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          -85,
+          187
+        ],
+        "bounds": {
+          "minX": -128,
+          "minY": 144,
+          "maxX": -42,
+          "maxY": 230
+        }
+      },
+      {
+        "id": "part__art_part_7",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          -219.73529411764707,
+          101.3642533936652
+        ],
+        "bounds": {
+          "minX": -341.9434389140272,
+          "minY": -20.843891402714902,
+          "maxX": -97.52714932126698,
+          "maxY": 223.5723981900453
+        }
+      },
+      {
+        "id": "part__art_part_8",
+        "matrix": [
+          1,
+          0,
+          0,
+          1,
+          86,
+          192
+        ],
+        "bounds": {
+          "minX": 22,
+          "minY": 144,
+          "maxX": 150,
+          "maxY": 240
+        }
+      }
+    ]
+  }
+]

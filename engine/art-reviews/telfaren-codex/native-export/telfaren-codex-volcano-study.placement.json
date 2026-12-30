@@ -1,0 +1,197 @@
+{
+  "id": "telfaren-codex-volcano-study",
+  "camera": {
+    "x": -1977.5199999999998,
+    "y": -2516.7967999999996,
+    "size": 4053.0399999999995
+  },
+  "visuals": [
+    {
+      "id": "part__volcano_part_0",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -930,
+        781
+      ],
+      "bounds": {
+        "minX": -1698,
+        "minY": 350,
+        "maxX": -162,
+        "maxY": 1212
+      }
+    },
+    {
+      "id": "part__volcano_part_1",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -80,
+        781
+      ],
+      "bounds": {
+        "minX": -848,
+        "minY": 350,
+        "maxX": 688,
+        "maxY": 1212
+      }
+    },
+    {
+      "id": "part__volcano_part_2",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        770,
+        781
+      ],
+      "bounds": {
+        "minX": 2,
+        "minY": 350,
+        "maxX": 1538,
+        "maxY": 1212
+      }
+    },
+    {
+      "id": "part__volcano_part_3",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -954,
+        268.5
+      ],
+      "bounds": {
+        "minX": -1648,
+        "minY": -200,
+        "maxX": -260,
+        "maxY": 737
+      }
+    },
+    {
+      "id": "part__volcano_part_4",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -404,
+        268.5
+      ],
+      "bounds": {
+        "minX": -1098,
+        "minY": -200,
+        "maxX": 290,
+        "maxY": 737
+      }
+    },
+    {
+      "id": "part__volcano_part_5",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        654,
+        261
+      ],
+      "bounds": {
+        "minX": -8,
+        "minY": -200,
+        "maxX": 1316,
+        "maxY": 722
+      }
+    },
+    {
+      "id": "part__volcano_part_6",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        1134,
+        261
+      ],
+      "bounds": {
+        "minX": 472,
+        "minY": -200,
+        "maxX": 1796,
+        "maxY": 722
+      }
+    },
+    {
+      "id": "part__volcano_part_7",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -569.5,
+        -242
+      ],
+      "bounds": {
+        "minX": -1248,
+        "minY": -700,
+        "maxX": 109,
+        "maxY": 216
+      }
+    },
+    {
+      "id": "part__volcano_part_8",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        649,
+        -249.5
+      ],
+      "bounds": {
+        "minX": 2,
+        "minY": -700,
+        "maxX": 1296,
+        "maxY": 201
+      }
+    },
+    {
+      "id": "part__volcano_part_9",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        54.5,
+        -454.5
+      ],
+      "bounds": {
+        "minX": -728,
+        "minY": -950,
+        "maxX": 837,
+        "maxY": 41
+      }
+    },
+    {
+      "id": "part__volcano_part_10",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        330,
+        452.5
+      ],
+      "bounds": {
+        "minX": -248,
+        "minY": 50,
+        "maxX": 908,
+        "maxY": 855
+      }
+    }
+  ]
+}

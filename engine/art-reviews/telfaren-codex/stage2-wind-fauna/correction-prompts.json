@@ -1,0 +1,15 @@
+{
+  "provider": "built-in image_gen",
+  "jobs": [
+    {
+      "key": "sandstorm_wall_v2",
+      "prompt": "Use case: background-extraction. Correct this dust-storm sprite atlas. Preserve the eight brown rolling dust veils and their painted texture, but COMPLETELY REMOVE ALL WHITE / GREY BACKGROUND MATTE, rectangular panel borders and dividers. Every cell must contain ONLY a partly translucent ochre dust cloud floating over ACTUAL alpha transparency. No flat rectangle of any color behind it. Arrange exactly TWO COLUMNS by FOUR ROWS, eight separate low wide dust veils with fully transparent gutters around them, each cloud occupies center 80% cell width and 65% cell height; isolated soft edges dissolving to transparent on every side. The darkest dust rolls are warm grey brown, fine translucent wisps above, no white or beige rectangle around clouds. No outlines, no scene, no text. Need true semitransparent alpha throughout the dusty shapes, true zero alpha outside.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-dfab4747-9db9-4924-9af7-ab159b07b9c7.png"
+    },
+    {
+      "key": "sand_gust_v2",
+      "prompt": "Use case: precise-object-edit. Fix this eight-frame sand-gust sprite atlas so NONE OF THE EIGHT FRAMES TOUCH OR OVERLAP neighboring frames or the canvas boundary. EXACT FOUR COLUMNS BY TWO ROWS. Keep same painterly tan sand wisps, but reduce every sprite to 65 percent of its cell width and 40 percent height; center each one separately inside its own transparent cell. Very large empty transparent gutters. Same sequence: 1 tiny onset,2developing,3crest,4crest,5breakup,6fading,7almost gone,8nearly empty. No rectangular background matte, no text, no ground or shadow. Fully transparent background and naturally semitransparent dust. Complete silhouettes even in frames 3,4,5,6: do not cut them at any edge.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-81b96a6a-71b3-4a01-b9c3-fd0aea729498.png"
+    }
+  ]
+}

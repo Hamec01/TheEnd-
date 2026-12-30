@@ -1,0 +1,1542 @@
+{
+  "maxBudgetUsd": 20.0,
+  "totalSpentUsd": 6.766,
+  "calls": [
+    {
+      "ts": "2026-12-30T12:45:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\viper_sand\\sources\\bones_viper.png"
+    },
+    {
+      "ts": "2026-12-30T12:46:13",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_idle.png"
+    },
+    {
+      "ts": "2026-12-30T12:47:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_walk.png"
+    },
+    {
+      "ts": "2026-12-30T12:47:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_run.png"
+    },
+    {
+      "ts": "2026-12-30T12:47:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_death.png"
+    },
+    {
+      "ts": "2026-12-30T12:48:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T12:48:34",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T12:48:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_eat.png"
+    },
+    {
+      "ts": "2026-12-30T12:48:57",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_alert.png"
+    },
+    {
+      "ts": "2026-12-30T12:49:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_guard.png"
+    },
+    {
+      "ts": "2026-12-30T12:49:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_attack.png"
+    },
+    {
+      "ts": "2026-12-30T12:49:59",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\bones_cobra.png"
+    },
+    {
+      "ts": "2026-12-30T12:51:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\cobra_black\\sources\\cobra_black_attack.png"
+    },
+    {
+      "ts": "2026-12-30T12:51:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_idle.png"
+    },
+    {
+      "ts": "2026-12-30T12:52:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_walk.png"
+    },
+    {
+      "ts": "2026-12-30T12:53:01",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_run.png"
+    },
+    {
+      "ts": "2026-12-30T12:53:27",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_death.png"
+    },
+    {
+      "ts": "2026-12-30T12:53:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T12:53:54",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T12:54:09",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_eat.png"
+    },
+    {
+      "ts": "2026-12-30T12:54:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_alert.png"
+    },
+    {
+      "ts": "2026-12-30T12:54:55",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_guard.png"
+    },
+    {
+      "ts": "2026-12-30T12:55:19",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_attack.png"
+    },
+    {
+      "ts": "2026-12-30T12:55:38",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\scorpion_amber_burrow.png"
+    },
+    {
+      "ts": "2026-12-30T12:55:54",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_amber\\sources\\shell_scorpion_amber.png"
+    },
+    {
+      "ts": "2026-12-30T12:56:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_idle.png"
+    },
+    {
+      "ts": "2026-12-30T12:57:23",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_walk.png"
+    },
+    {
+      "ts": "2026-12-30T12:57:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_run.png"
+    },
+    {
+      "ts": "2026-12-30T12:58:19",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_death.png"
+    },
+    {
+      "ts": "2026-12-30T12:58:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T12:58:56",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T12:59:08",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_eat.png"
+    },
+    {
+      "ts": "2026-12-30T12:59:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_alert.png"
+    },
+    {
+      "ts": "2026-12-30T12:59:51",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_guard.png"
+    },
+    {
+      "ts": "2026-12-30T13:00:18",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_attack.png"
+    },
+    {
+      "ts": "2026-12-30T13:00:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\scorpion_black_burrow.png"
+    },
+    {
+      "ts": "2026-12-30T13:00:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\scorpion_black\\sources\\shell_scorpion_black.png"
+    },
+    {
+      "ts": "2026-12-30T13:01:47",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_idle.png"
+    },
+    {
+      "ts": "2026-12-30T13:02:36",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_idle.png"
+    },
+    {
+      "ts": "2026-12-30T13:02:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_walk.png"
+    },
+    {
+      "ts": "2026-12-30T13:03:18",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_run.png"
+    },
+    {
+      "ts": "2026-12-30T13:03:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_death.png"
+    },
+    {
+      "ts": "2026-12-30T13:03:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T13:04:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T13:04:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_eat.png"
+    },
+    {
+      "ts": "2026-12-30T13:05:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_alert.png"
+    },
+    {
+      "ts": "2026-12-30T13:05:16",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_guard.png"
+    },
+    {
+      "ts": "2026-12-30T13:05:50",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_attack.png"
+    },
+    {
+      "ts": "2026-12-30T13:06:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\bones_lizard.png"
+    },
+    {
+      "ts": "2026-12-30T13:06:50",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_idle.png"
+    },
+    {
+      "ts": "2026-12-30T13:07:25",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\lizard_sand\\sources\\lizard_sand_walk.png"
+    },
+    {
+      "ts": "2026-12-30T13:08:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_walk.png"
+    },
+    {
+      "ts": "2026-12-30T13:08:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_run.png"
+    },
+    {
+      "ts": "2026-12-30T13:08:49",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_death.png"
+    },
+    {
+      "ts": "2026-12-30T13:09:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T13:09:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T13:10:00",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_eat.png"
+    },
+    {
+      "ts": "2026-12-30T13:10:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_alert.png"
+    },
+    {
+      "ts": "2026-12-30T13:10:37",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_guard.png"
+    },
+    {
+      "ts": "2026-12-30T13:11:01",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\monitor_grey_attack.png"
+    },
+    {
+      "ts": "2026-12-30T13:11:24",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-gemini\\monitor_grey\\sources\\bones_monitor.png"
+    },
+    {
+      "ts": "2026-12-30T13:45:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_idle.png"
+    },
+    {
+      "ts": "2026-12-30T13:46:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_idle.png"
+    },
+    {
+      "ts": "2026-12-30T13:46:53",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_walk.png"
+    },
+    {
+      "ts": "2026-12-30T13:47:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_run.png"
+    },
+    {
+      "ts": "2026-12-30T13:47:32",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_rear.png"
+    },
+    {
+      "ts": "2026-12-30T13:47:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_idle.png"
+    },
+    {
+      "ts": "2026-12-30T13:48:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_walk.png"
+    },
+    {
+      "ts": "2026-12-30T13:48:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_run.png"
+    },
+    {
+      "ts": "2026-12-30T13:48:49",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_rear.png"
+    },
+    {
+      "ts": "2026-12-30T13:55:37",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_charge.png"
+    },
+    {
+      "ts": "2026-12-30T13:56:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_trot.png"
+    },
+    {
+      "ts": "2026-12-30T13:56:27",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_stop.png"
+    },
+    {
+      "ts": "2026-12-30T13:56:44",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_jump.png"
+    },
+    {
+      "ts": "2026-12-30T13:57:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_attack.png"
+    },
+    {
+      "ts": "2026-12-30T13:57:23",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T13:57:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_death.png"
+    },
+    {
+      "ts": "2026-12-30T13:58:01",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_alert.png"
+    },
+    {
+      "ts": "2026-12-30T13:58:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_guard.png"
+    },
+    {
+      "ts": "2026-12-30T13:58:36",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_eat.png"
+    },
+    {
+      "ts": "2026-12-30T13:59:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_common_bay_tack_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T14:11:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_packs_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:12:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_packs_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:12:27",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_packs_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:12:53",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_packs_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:13:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_packs_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:13:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:13:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:14:09",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:14:24",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:14:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:14:51",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:15:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_light_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:15:23",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:15:38",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:16:00",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:16:12",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:16:30",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:16:44",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:17:14",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_medium_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:17:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:17:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:18:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:18:28",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:18:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:18:56",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:19:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_armor_heavy_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:19:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_emblem_sun.png"
+    },
+    {
+      "ts": "2026-12-30T14:20:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:20:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:20:51",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_trot.png"
+    },
+    {
+      "ts": "2026-12-30T14:21:19",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:21:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:21:56",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:22:12",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:22:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:23:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_dune_kneel.png"
+    },
+    {
+      "ts": "2026-12-30T14:23:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:23:29",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:23:40",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_trot.png"
+    },
+    {
+      "ts": "2026-12-30T14:23:57",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:24:10",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:24:24",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:24:43",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:25:10",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_steppe_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:25:23",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:25:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:25:54",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_trot.png"
+    },
+    {
+      "ts": "2026-12-30T14:26:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:26:30",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:26:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:27:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:27:28",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_greenmane_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:27:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:28:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:28:20",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_trot.png"
+    },
+    {
+      "ts": "2026-12-30T14:28:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:29:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:29:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:29:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:30:10",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_sunrunner_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:30:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:31:06",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:31:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_trot.png"
+    },
+    {
+      "ts": "2026-12-30T14:31:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:32:06",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:32:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:32:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:33:10",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_titan_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:33:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:33:43",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:33:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_trot.png"
+    },
+    {
+      "ts": "2026-12-30T14:34:13",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:34:37",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_charge.png"
+    },
+    {
+      "ts": "2026-12-30T14:34:49",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_rear.png"
+    },
+    {
+      "ts": "2026-12-30T14:35:01",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:35:30",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\horse_whitemist_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:35:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_idle.png"
+    },
+    {
+      "ts": "2026-12-30T14:36:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_walk.png"
+    },
+    {
+      "ts": "2026-12-30T14:36:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_run.png"
+    },
+    {
+      "ts": "2026-12-30T14:36:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_hurt.png"
+    },
+    {
+      "ts": "2026-12-30T14:37:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_death.png"
+    },
+    {
+      "ts": "2026-12-30T14:37:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_eat.png"
+    },
+    {
+      "ts": "2026-12-30T14:37:34",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\horse-strips-gemini\\sources\\donkey_grey_sleep.png"
+    },
+    {
+      "ts": "2026-12-30T14:55:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "3:4",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\abyss_tower_base.png"
+    },
+    {
+      "ts": "2026-12-30T14:55:55",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "3:4",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\abyss_tower_shaft.png"
+    },
+    {
+      "ts": "2026-12-30T14:56:16",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "1:1",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\abyss_tower_summit.png"
+    },
+    {
+      "ts": "2026-12-30T14:56:36",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "3:4",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\knowledge_tower_base.png"
+    },
+    {
+      "ts": "2026-12-30T14:56:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "1:1",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\knowledge_tower_summit.png"
+    },
+    {
+      "ts": "2026-12-30T14:57:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\gildenfort_palace.png"
+    },
+    {
+      "ts": "2026-12-30T14:57:37",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\gildenfort_gate.png"
+    },
+    {
+      "ts": "2026-12-30T14:57:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\drakkenholm_forge.png"
+    },
+    {
+      "ts": "2026-12-30T14:58:18",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\drakkenholm_gate.png"
+    },
+    {
+      "ts": "2026-12-30T14:58:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "3:4",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\harrowdell_lighthouse.png"
+    },
+    {
+      "ts": "2026-12-30T14:59:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\telfaren-landmarks\\sources\\aurelia_garden_temple.png"
+    },
+    {
+      "ts": "2026-12-30T16:05:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "1:1",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skeleton_heads_2x2.png"
+    },
+    {
+      "ts": "2026-12-30T16:05:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skeleton_body.png"
+    },
+    {
+      "ts": "2026-12-30T16:05:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skeleton_hands_2x2.png"
+    },
+    {
+      "ts": "2026-12-30T16:05:45",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skeleton_arms_fly_1x2.png"
+    },
+    {
+      "ts": "2026-12-30T16:06:06",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skeleton_bones_3x2.png"
+    },
+    {
+      "ts": "2026-12-30T16:06:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\buried_house.png"
+    },
+    {
+      "ts": "2026-12-30T16:06:45",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\ruins_3x1.png"
+    },
+    {
+      "ts": "2026-12-30T16:07:00",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\floor_sandstone.png"
+    },
+    {
+      "ts": "2026-12-30T16:07:13",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\wall_in_sandstone.png"
+    },
+    {
+      "ts": "2026-12-30T16:07:29",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\interior_props_2x1.png"
+    },
+    {
+      "ts": "2026-12-30T16:07:54",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\mage_bodies_2x1.png"
+    },
+    {
+      "ts": "2026-12-30T16:08:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\exile_robe.png"
+    },
+    {
+      "ts": "2026-12-30T16:08:29",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:4",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\milesana_staff.png"
+    },
+    {
+      "ts": "2026-12-30T16:08:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\mage_notebook.png"
+    },
+    {
+      "ts": "2026-12-30T16:08:55",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\heal_cast_3x2.png"
+    },
+    {
+      "ts": "2026-12-30T16:09:19",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\heal_burst_4x3.png"
+    },
+    {
+      "ts": "2026-12-30T16:09:31",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skill_heal.png"
+    }
+  ]
+}

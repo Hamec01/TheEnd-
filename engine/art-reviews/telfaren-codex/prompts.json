@@ -1,0 +1,91 @@
+{
+  "provider": "built-in image_gen",
+  "groundAndEffectPrompts": [
+    {
+      "key": "ground_basalt",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: very dark violet-charcoal folded cooled basalt crust. Same overall mean RGB approximately (60,45,49), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-393ea24f-c31b-494d-af5e-b9f167a86b8c.png"
+    },
+    {
+      "key": "ground_bone_sand",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: pale ochre bone dust sand with tiny chalky bone crumbs, no whole bones or skulls. Same overall mean RGB approximately (190,150,112), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-931d56be-e00f-4d82-8842-8e22d12a7e40.png"
+    },
+    {
+      "key": "ground_desert_dusk",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: dusty dark red ochre desert sand, tiny scattered pebbles, delicate irregular wind ripples and quiet flat intervals. Same overall mean RGB approximately (106,61,48), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-85cafc21-6777-4012-96c0-324601574937.png"
+    },
+    {
+      "key": "ground_red_clay",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: dry rusty red clay fine varied cracked crust, dispersed small flakes. Same overall mean RGB approximately (130,69,49), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-0db5ab8d-d3e3-4e66-a104-038587d99426.png"
+    },
+    {
+      "key": "ground_salt",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: grey warm ivory salt pan with shallow polygonal crust chips and fine powder. Same overall mean RGB approximately (187,167,151), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-b9fca1c0-e72d-462b-8165-42bb11ec5a8e.png"
+    },
+    {
+      "key": "ground_sand_glass",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: muted umber sand fused with dull tiny glassy mineral chips, no glow. Same overall mean RGB approximately (119,83,60), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-f28997be-295c-456f-81b4-632c38cb0f2d.png"
+    },
+    {
+      "key": "ground_river_mud",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: dark damp brown river sand, tiny slumped salt flakes and silt. Same overall mean RGB approximately (89,58,46), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-567dc695-390b-4969-be49-8b37c98099bb.png"
+    },
+    {
+      "key": "ground_river_sand",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: pale sandy riverbed fine flowing long curved sediment folds, few tiny flat grains. Same overall mean RGB approximately (195,147,105), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-9109556b-5129-43f0-a386-c9da5c18d8ab.png"
+    },
+    {
+      "key": "ground_sand_water",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: very still dark rusty amber shallow water seen from directly above with faint sandy bottom, no waves or white highlights. Same overall mean RGB approximately (89,52,36), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-182f7299-7933-432e-bd4e-431aa04ae3c8.png"
+    },
+    {
+      "key": "ground_sand_water_deep",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: very dark transparent brown amber deep water from above, faint softly distorted fine currents, no foam or highlights. Same overall mean RGB approximately (48,26,17), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-1e8104d8-29b7-4b84-99c2-422756a9358f.png"
+    },
+    {
+      "key": "ground_rock_ash",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: warm grey ash rock ground, tiny embedded flat shale chips with wide quiet dusty intervals. Same overall mean RGB approximately (97,87,79), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-8f84d270-49ea-4c0f-a2ff-6fb5fe801346.png"
+    },
+    {
+      "key": "ground_rock_red",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: dark rust rock dust with scattered embedded flat angular platelets and hairline cracks. Same overall mean RGB approximately (106,57,45), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-9c5620d6-746e-46f2-8988-a37620b8079d.png"
+    },
+    {
+      "key": "ground_rock_sand",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: half buried reddish platelets in dusty umber sand with tiny gravel, low relief. Same overall mean RGB approximately (128,77,53), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-53a78a8c-bd40-4f82-b0b7-cbf4dcfccf9b.png"
+    },
+    {
+      "key": "sand_ground_base",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: muted ochre sand with dispersed small flat gravel and faint wind lines. Same overall mean RGB approximately (169,112,68), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-96e80d91-db1e-478c-872a-4f3ad80cfbfb.png"
+    },
+    {
+      "key": "sand_ground_high",
+      "prompt": "Use case: stylized-concept. A SINGLE full square top-down seamless game ground texture for THE END Tel'faren, hand-painted dark fantasy 2D RPG. Subject: bare warm rusty striped weathered sandstone ground, embedded low flat plates and hairline cracks. Same overall mean RGB approximately (144,83,55), uniform muted palette, shadows gently violet-brown. Create natural fine surface-detail variety, NOT a scene. Low even contrast and brightness over whole field, plenty of visually quiet intervals; detail suitable for a 21 metre square area. No large rocks, plants, items, footprints, perspective or cast shadows. No central motif, no broad banding, no vignette, no directional exposure gradient, no frame or text. All four edges continue as a seamless repeat. Fill square completely, opaque 1024x1024.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-f82238ae-2adf-48c9-b9a2-c8e9b660277e.png"
+    },
+    {
+      "key": "volcano_smoke_v2",
+      "prompt": "Use case: stylized-concept. A sprite animation contact sheet with EXACTLY FOUR COLUMNS and THREE ROWS = TWELVE cells. Mandatory huge empty transparent spacing: every individual plume occupies ONLY CENTER HALF of each cell width and CENTER 70 percent cell height. There is a broad transparent margin above EVERY plume, below EVERY plume, and between EVERY plume. All twelve must be complete, never clipped. Subject: twelve consecutive animation phases of the same narrow upright grey volcanic smoke column: narrow base, rolling grey curls, airy dispersing top, same base position and overall size, small internal changes, loop. Dark hand-painted 2D RPG, charcoal grey and muted lavender grey, no flame no sky no background no text no labels. TRUE transparent background with partially translucent feathered smoke. A compact full atlas, 4 x 3, not 6 x 2.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-714f2c06-4540-4549-a668-9f37e34987f8.png"
+    },
+    {
+      "key": "silence_mist_v2",
+      "prompt": "Use case: stylized-concept. Eight sequential phases of low ground fog for a dark hand-painted 2D RPG, EXACT grid of FOUR COLUMNS by TWO ROWS. Every fog patch must be a complete separated silhouette, centered with TRANSPARENT EMPTY SPACE occupying at least 20 percent of each cell on left AND right and 15 percent above and below. Patches NEVER TOUCH each other or the canvas edge. Cold lavender grey mist hugging the ground, low flattened wispy rolling folds, subtle internal animation while same fixed size and anchor, no translation. NOT outlined cotton blobs: soft partly transparent dissolving wisps with dense middle, delicate thin extensions. Hand-painted textures, ominous Field of Silence, no scene no ground no shadow no magical glow, no text. TRUE transparent background. 8 complete separate patches.",
+      "source": "C:\\Users\\Ham_h\\.codex\\generated_images\\01a2c58b-6b29-7c10-ba7a-73b9567e8801\\exec-b3d27f59-fc7b-4cb3-be04-51aecdfa77bd.png"
+    }
+  ],
+  "notes": "Original volcano, ash/lava and first rejected effect prompts are preserved in this conversation. Rejected originals retained in sources. Packaging uses Pillow; no game code modified."
+}
