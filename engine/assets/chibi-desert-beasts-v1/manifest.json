@@ -9411,8 +9411,8 @@
         "left": "lizard_sand_sleep-left.png"
       },
       "sha256": {
-        "right": "a631d6a01fc3bb9ad4ba7489a729cd6444620c8c4438029b0039fc48671afe42",
-        "left": "b06c87bec4112a2cd01c4795fb5e98fe38957a34fa427a62a758911114606bc9"
+        "right": "8bf9c7eef0d8f87b8da10743ed9ecb0fb39548834d287f95097e52ccd11e381f",
+        "left": "284b77b1ddede9625a469cb69aa4faa427caa83598ac07e30b8738f55a74b7cb"
       },
       "registration": [
         {
@@ -10366,8 +10366,8 @@
         "left": "monitor_grey_idle-left.png"
       },
       "sha256": {
-        "right": "6c7e8786d1ffcad32a160fcf7248bec324a9d7059d07c778d9034a53bc786564",
-        "left": "996c970101f71467620fd14e14428ade9a3bffb91d2f2589eb46a0668b97fde3"
+        "right": "e5ec0ee92ca2e1ad502c3c6802dba386c3747beac2e439b8a1be868440cf4c44",
+        "left": "cf90c98d0e212c4d98d40c626f2838503ed35387d5f33797733b7ba56ebf21e7"
       },
       "registration": [
         {
@@ -10936,8 +10936,8 @@
         "left": "monitor_grey_death-left.png"
       },
       "sha256": {
-        "right": "dc872ba550e6f16e6377c911cc85c43dc06035e31a1f59287852f8f31c5586d1",
-        "left": "cb9589daeadf864b85973c707b118de4a73efab480607d20f036d0914fec5ead"
+        "right": "76b3a36b2e576893871228cd0218e61d96c73ce4cad7cdfd1eecebb661fcbe21",
+        "left": "e42fc7084b62e65b6e9495a923f1ca57e2715a2d7107d81886272758359a391f"
       },
       "registration": [
         {
@@ -11126,8 +11126,8 @@
         "left": "monitor_grey_hurt-left.png"
       },
       "sha256": {
-        "right": "60d8f2421b2a411680729bbc40db3e4501198749999ebcbba901bf6a3a5cc026",
-        "left": "ef544560179058b6f95280686b8b465cf5665f6d270910b3c2d9b2c6c3e726ab"
+        "right": "5a66652a2e1110cefda5cc3c634409a4e0edd09a2f180d2036866859c380d0b3",
+        "left": "bf1f193b49229c057a05fb1550d39a567ccbe27242808ae8949ef47776cad411"
       },
       "registration": [
         {
@@ -11316,8 +11316,8 @@
         "left": "monitor_grey_sleep-left.png"
       },
       "sha256": {
-        "right": "958533204594cd33093edafed398dfa76b76b82e9aecdbba51cdd2ded40885bf",
-        "left": "04a18ab62435a316e9dcdc3dfaac9e5a055d9fa7594421ebc1c68d06326ad615"
+        "right": "f2f234136bad9f42a0c59f07b111b1c13b3935d3ec5e636c3ff81c35b28e6b59",
+        "left": "8abb247ca27955c6b9e05bb7dbb4c9bc1b893bec3d4759e9bd38f66a15cde968"
       },
       "registration": [
         {
@@ -11886,8 +11886,8 @@
         "left": "monitor_grey_guard-left.png"
       },
       "sha256": {
-        "right": "12095a53dc0dbd3aaafe2f3b4e26d6a8b749543932a79de1cd1586800e021f15",
-        "left": "c02633caf2c36538e4ca80606d741c575e758ab3a8d895747547a07388e9ff23"
+        "right": "62f66395f47a2a5f2c1a391b70c33fef009221beec8c13c5b038b32bed32a799",
+        "left": "8af2bb56340eeea8ce2a716ae69eb5c399e8e2249a7d1c935412bdd341e59b0e"
       },
       "registration": [
         {
@@ -12200,5 +12200,10 @@
       ]
     }
   ],
-  "reviewedSpecies": []
+  "reviewedSpecies": [],
+  "mended": [
+    "one sleeping lizard",
+    "the monitor in one piece",
+    "no strays"
+  ]
 }
