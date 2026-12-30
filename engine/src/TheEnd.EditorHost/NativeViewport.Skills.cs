@@ -17,13 +17,13 @@ public sealed partial class NativeViewport
 
     /// <summary>The drawn picture of a skill, when the artist has made one: skill-icons-v1/{icon}.png beside the game.</summary>
     public static string? SkillIconFile(SkillDefinition skill) =>
-        skill.Icon is { Length: > 0 } icon && Path.Combine(AppContext.BaseDirectory, "asset-packs", "skill-icons-v1", icon + ".png") is var file && File.Exists(file) ? file : null;
+        (skill.Icon is { Length: > 0 } own ? own : skill.Id) is var icon && Path.Combine(AppContext.BaseDirectory, "asset-packs", "skill-icons-v1", icon + ".png") is var file && File.Exists(file) ? file : null;
     /// <summary>The first letters of a skill's name: stands where its picture will be and the whole name does not fit.</summary>
     public static string SkillLetters(SkillDefinition skill) => string.Concat(skill.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(3).Select(word => char.ToUpper(word[0])));
 
     private Texture2D? SkillIcon(SkillDefinition skill)
     {
-        if (skill.Icon is not { } icon) return null; skillIcons ??= [];
+        var icon = skill.Icon is { Length: > 0 } own ? own : skill.Id; skillIcons ??= [];
         if (skillIcons.TryGetValue(icon, out var ready)) return ready;
         if (SkillIconFile(skill) is not { } path) return null;
         try { using var file = File.OpenRead(path); return skillIcons[icon] = Texture2D.FromStream(device, file); }

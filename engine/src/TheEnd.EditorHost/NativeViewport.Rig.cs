@@ -25,6 +25,8 @@ public sealed partial class NativeViewport
         if (play is not { } attachment) return null;
         // What people make themselves has its picture with the field.
         if (item is { IconAssetId: null, PictureId: null } && Goods.PictureOf(item.Id) is { } goods && Goods.FileOf(goods) is { } made) return (made, new ItemPicture(null, null, null));
+        // A horse and what it wears: the first of its strips.
+        if (item is { IconAssetId: null, PictureId: null } && Stables.PictureOf(item.Id) is { } horse && Stables.FileOf(horse) is var strip && File.Exists(strip)) return (strip, new ItemPicture(null, null, [70, 4, 380, 340]));
         // Gloves are a pair of the very hands they give.
         if (item.IconAssetId is null && item.HandsLook is { } look && TheEnd.Runtime.Gameplay.EquipmentSlots.Of(item) == TheEnd.Runtime.Gameplay.EquipmentSlots.Hands && Path.Combine(AppContext.BaseDirectory, "asset-packs", "inventory-v1", $"gloves_{look}.png") is var pair && File.Exists(pair)) return (pair, new ItemPicture(null, null, null));
         if (ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture)
@@ -162,7 +164,7 @@ public sealed partial class NativeViewport
         if (actor.Action == "windup" && actor.Team == "hostile" && ShowsZones) tint = XColor.Lerp(tint, new XColor(255, 90, 90), .45f);
         if (actor.Action == "dead") tint = XColor.Lerp(tint, new XColor(120, 120, 120), .35f);
         tint = Rotten(tint, actor);
-        var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean + LungeLean(actor, project, blow);
+        var pose = feel.PoseOf(actor, feelNow); tint = Hurt(tint, pose); var lean = (float)pose.Lean + LungeLean(actor, project, blow) + SaddleLean(actor);
         // The body goes into the blow: back with the weapon, then after it.
         position += new XPoint((float)pose.Shiver, 0);
         if (blow is not null && GatheredOf(actor, project) is null)

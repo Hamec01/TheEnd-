@@ -969,106 +969,114 @@
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_leap_of_faith",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_leap_of_faith",
           "128",
           "leap",
           "сумка",
-          "«Прыжок веры»: воин падает сверху с занесённым мечом, под ним трескается земля"
+          "«Прыжок веры»: воин падает сверху с занесённым мечом, под ним трескается земля",
+          "engine/assets/skill-icons-v1/skill_leap_of_faith.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_double_strike",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_double_strike",
           "128",
           "double",
           "сумка",
-          "«Двойной удар»: клинок проходит туда и сразу обратно, два светлых следа крест-накрест"
+          "«Двойной удар»: клинок проходит туда и сразу обратно, два светлых следа крест-накрест",
+          "engine/assets/skill-icons-v1/skill_double_strike.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_whirl",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_whirl",
           "128",
           "spin",
           "сумка",
-          "«Круговой удар»: воин крутится с мечом, вокруг него светлое кольцо от кончика клинка"
+          "«Круговой удар»: воин крутится с мечом, вокруг него светлое кольцо от кончика клинка",
+          "engine/assets/skill-icons-v1/skill_whirl.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_lunge",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_lunge",
           "128",
           "lunge",
           "сумка",
-          "«Выпад»: воин летит вперёд за вытянутым мечом, позади светлые линии скорости"
+          "«Выпад»: воин летит вперёд за вытянутым мечом, позади светлые линии скорости",
+          "engine/assets/skill-icons-v1/skill_lunge.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_shield_bash",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_shield_bash",
           "128",
           "bash",
           "сумка",
-          "«Удар щитом»: щит бьёт вперёд, от него волна удара"
+          "«Удар щитом»: щит бьёт вперёд, от него волна удара",
+          "engine/assets/skill-icons-v1/skill_shield_bash.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_second_wind",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_second_wind",
           "128",
           "passive",
           "сумка",
-          "«Второе дыхание»: израненный герой бежит из последних сил, за ним вихрь"
+          "«Второе дыхание»: израненный герой бежит из последних сил, за ним вихрь",
+          "engine/assets/skill-icons-v1/skill_second_wind.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_artalon_strike",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_artalon_strike",
           "128",
           "artalon",
           "сумка",
-          "«Удар арталонца»: воин бьёт краем большого щита в землю, от него кольцо пыли, над щитом поднято копьё"
+          "«Удар арталонца»: воин бьёт краем большого щита в землю, от него кольцо пыли, над щитом поднято копьё",
+          "engine/assets/skill-icons-v1/skill_artalon_strike.png"
         ]
       },
       {
         "section": "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)",
-        "done": false,
+        "done": true,
         "id": "skill_third_arrow",
         "columns": [
-          "[ ]",
+          "[x]",
           "skill_third_arrow",
           "128",
           "passive",
           "сумка",
-          "«Третья стрела»: три стрелы, третья раскалена"
+          "«Третья стрела»: три стрелы, третья раскалена",
+          "engine/assets/skill-icons-v1/skill_third_arrow.png"
         ]
       },
       {
@@ -7821,15 +7829,16 @@
       },
       {
         "section": "# 3. Позже: значки остальных материалов, вещей и зелий",
-        "done": false,
+        "done": true,
         "id": "potion_fire_mix",
         "columns": [
-          "[ ]",
+          "[x]",
           "potion_fire_mix",
           "128",
           "fire_mix",
           "сумка",
-          "глиняный горшочек с фитилём"
+          "глиняный горшочек с фитилём",
+          "engine/assets/materials-v1/potion_fire_mix.png"
         ]
       },
       {
@@ -10745,10 +10754,7 @@
         ]
       }
     ],
-    "openBySection": {
-      "# 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)": 8,
-      "# 3. Позже: значки остальных материалов, вещей и зелий": 1
-    },
+    "openBySection": {},
     "checkedMissingFiles": []
   },
   "pictures-walls": {
@@ -11609,212 +11615,210 @@
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_common_bay",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_common_bay",
           "Обычная лошадь, гнедая",
-          "",
+          "horse-strips-v1/horse_common_bay",
           "сложение riding, проба: начать с неё"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_common_black",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_common_black",
           "Обычная лошадь, вороная",
-          "",
+          "horse-strips-v1/horse_common_black_tack",
           "riding"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_common_grey",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_common_grey",
           "Обычная лошадь, серая",
-          "",
+          "horse-strips-v1/horse_common_grey_tack",
           "riding"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_common_chestnut",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_common_chestnut",
           "Обычная лошадь, рыжая",
-          "",
+          "horse-strips-v1/horse_common_chestnut_tack",
           "riding"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_dune",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_dune",
           "Золотая Дюна",
-          "",
+          "horse-strips-v1/horse_dune",
           "light"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_steppe",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_steppe",
           "Кваррийский степняк",
-          "",
+          "horse-strips-v1/horse_steppe",
           "light"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_greenmane",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_greenmane",
           "Зеленогрив",
-          "",
+          "horse-strips-v1/horse_greenmane",
           "riding, крупнее"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_whitemist",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_whitemist",
           "Странник Белого Тумана",
-          "",
+          "horse-strips-v1/horse_whitemist",
           "riding"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_sunrunner",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_sunrunner",
           "Солнечный Бегун",
-          "",
+          "horse-strips-v1/horse_sunrunner",
           "small"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_titan",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_titan",
           "Горный Титан",
-          "",
+          "horse-strips-v1/horse_titan",
           "heavy"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "donkey_grey",
         "columns": [
-          "[ ]",
+          "[x]",
           "donkey_grey",
           "Осёл",
-          "",
+          "horse-strips-v1/donkey_grey",
           "small"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_tack",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_tack",
           "Простая сбруя",
-          "",
+          "horse-strips-v1/horse_common_bay_tack",
           "все сложения"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_packs",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_packs",
           "Вьюки",
-          "",
+          "horse-strips-v1/horse_packs",
           "все сложения"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_armor_light",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_armor_light",
           "Стёганая попона",
-          "",
+          "horse-strips-v1/horse_armor_light",
           "все сложения"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_armor_medium",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_armor_medium",
           "Кожаная броня коня",
-          "",
+          "horse-strips-v1/horse_armor_medium",
           "light, riding, heavy"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_armor_heavy",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_armor_heavy",
           "Латы коня",
-          "",
+          "horse-strips-v1/horse_armor_heavy",
           "riding, heavy"
         ]
       },
       {
         "section": "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)",
-        "done": false,
+        "done": true,
         "id": "horse_emblem_sun",
         "columns": [
-          "[ ]",
+          "[x]",
           "horse_emblem_sun",
           "Знак «всадник на фоне солнца»",
-          "",
+          "horse-strips-v1/horse_emblem_sun.png",
           "накладка на попону"
         ]
       }
     ],
-    "openBySection": {
-      "# Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)": 17
-    },
+    "openBySection": {},
     "checkedMissingFiles": []
   }
 }

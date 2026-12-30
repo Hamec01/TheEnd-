@@ -276,7 +276,7 @@ public sealed partial class GameWorld
     {
         var who = ResolveNpcState(trader.Id) ?? ResolveNpcState(trader.CharacterId); var fame = thefts.Count > 0 && HomeTown(trader) is { } town ? ThiefFame(town) : 0; return (long)Math.Round((who is not null && Knows(who.NpcId, "hero_stole") ? 20 : 0) + (fame >= 20 ? fame * .6 : 0));
     }
-    private long? ShopMarkup() => ShopNpcId is { } id && Find(id) is { } trader && MarkupOf(trader) is > 0 and var more ? more : null;
+    private long? ShopMarkup() => (ShopNpcId ?? stableNpcId) is { } id && Find(id) is { } trader && MarkupOf(trader) is > 0 and var more ? more : null;
     /// <summary>A price with what is added to it; never less than without it.</summary>
     public static long Marked(long price, long? markup) => price + (long)Math.Ceiling(price * (markup ?? 0) / 100.0);
 

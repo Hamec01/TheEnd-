@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Gameplay;
+using TheEnd.Runtime.Library;
 
 namespace TheEnd.EditorHost;
 
@@ -53,6 +54,7 @@ public sealed class PlayerWindows
         var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.QuickSlots)}|{now.SpareWeaponId}|{now.SpareOffHandId}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
             : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
             : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
+            : id == PlayerHud.Horse ? HorseSignature(now)
             : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
             : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{q.QuestId == now.TrackedQuestId}{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
@@ -62,6 +64,7 @@ public sealed class PlayerWindows
         if (id == PlayerHud.Quests) BuildQuests(now, of);
         else if (id == PlayerHud.Wait) BuildWait(now);
         else if (id == PlayerHud.Cheats) BuildCheats(now);
+        else if (id == PlayerHud.Horse) BuildHorse(now, of);
         else
         {
             body.Children.Add(Tabs(id, now));
@@ -76,6 +79,8 @@ public sealed class PlayerWindows
         popup.IsOpen = true;
     }
 
+    /// <summary>What a thing does for a mage.</summary>
+    internal static string Magic(ItemDefinition item) => string.Join(", ", new[] { item.ManaBonus is > 0 ? $"+{item.ManaBonus:0.#} к запасу маны" : null, item.SpellSaving is > 0 ? $"заклинания дешевле на {item.SpellSaving * 100:0}%" : null }.OfType<string>());
     private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId), (EquipmentSlots.Hands, now.EquippedHandsId)];
     private void Do(string type, string itemId, int? at = null, long? quantity = null) { send(new() { Type = type, ItemId = itemId, StackIndex = at, Quantity = quantity }); map.FocusMap(); }
 
@@ -203,6 +208,7 @@ public sealed class PlayerWindows
             to.Children.Add(Ui.Label("Там её могут узнать при обыске или в лавке. Где о краже не слышали, это просто вещь.", true, 11));
         }
         if (item.Heal is > 0 and var heal) to.Children.Add(Ui.Label($"Лечит {heal:0.#} здоровья" + (item.EatSeconds is > 0 and var chews ? $" за {chews:0} с; удар прерывает еду" : "")));
+        if (Magic(item) is { Length: > 0 } magic) to.Children.Add(Ui.Label(magic));
         if (item.Attacks.Count > 1) to.Children.Add(Ui.Label("Удары: " + string.Join(", ", item.Attacks.Select(a => $"{a.Name ?? (a.Type switch { "slash" => "рубящий", "thrust" => "колющий", _ => "выстрел" })} {a.Damage:0.#}")) + " (без ваших характеристик)", true, 11));
         foreach (var need in HeroRules.Needs(item, now.SpentPoints)) to.Children.Add(new TextBlock { Text = $"{(need.Met ? "✓" : "✗")} Нужно: {HeroRules.Name(need.Stat)} {need.Needed}, у вас {need.Have}", Foreground = need.Met ? Ui.Good : Ui.Bad, Margin = new Thickness(0, 2, 0, 0) });
         if (slot is not null && !pickedWorn)
@@ -312,7 +318,46 @@ public sealed class PlayerWindows
         }
         Row("Бесконечные статы", "Все характеристики на пределе, здоровье не убывает. Выключите, и вернутся ваши.", GameWorld.CheatStats, now.Cheats?.Stats == true);
         Row("Бесконечная стамина", "Бег, прыжки и приёмы ничего не тратят.", GameWorld.CheatStamina, now.Cheats?.Stamina == true);
+        Row("Бесконечные деньги", "Покупайте сколько угодно: золото не убывает. Выключите, и вернётся ваш кошелёк.", GameWorld.CheatGold, now.Cheats?.Gold == true);
         Row("Зоны ударов врагов", "Красным на земле видно, куда придётся удар. Выключено: следите за замахом.", GameWorld.CheatZones, now.Cheats?.Zones == true);
+    }
+    // ---------- The horse and its bags ----------
+    private static bool HorseNear(GameWorldState now) => now.Horse is { } horse && (horse.Mounted || Math.Pow(horse.X - now.Actors[0].X, 2) + Math.Pow(horse.Z - now.Actors[0].Z, 2) <= GameWorld.SaddlebagReach * GameWorld.SaddlebagReach);
+    private static string HorseSignature(GameWorldState now) => now.Horse is not { } horse ? "h|" : $"h|{horse.BreedId}|{horse.Name}|{horse.Mounted}|{horse.Called}|{HorseNear(now)}|{string.Join(",", horse.Gear)}|{string.Join(",", horse.Stacks.Select(s => s.ItemId + s.Quantity))}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + s.Quantity))}";
+    private void BuildHorse(GameWorldState now, ProjectDocument of)
+    {
+        if (now.Horse is not { } horse || Stables.BreedOf(horse.BreedId) is not { } breed)
+        {
+            body.Children.Add(Heading("Лошадь", "")); body.Children.Add(new TextBlock { Text = "У вас пока нет лошади. Её продаёт конюх: он стоит у загона.", TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text }); return;
+        }
+        var near = HorseNear(now); body.Children.Add(Heading(horse.Name, horse.Mounted ? "вы в седле" : near ? "рядом с вами" : horse.Called == true ? "бежит к вам" : "далеко"));
+        var top = new DockPanel(); body.Children.Add(top);
+        if (of.Items.FirstOrDefault(i => i.Id == (Stables.Gear.FirstOrDefault(g => g.Look is not null && horse.Gear.Contains(g.Id) && g.Look == Stables.LookOf(horse.BreedId, horse.Gear))?.Id ?? breed.Id)) is { } known) { var picture = map.ItemPictures.Of(known, 132); DockPanel.SetDock(picture, Dock.Left); top.Children.Add(picture); }
+        var side = new StackPanel { Margin = new Thickness(12, 0, 0, 0) }; top.Children.Add(side);
+        var speed = horse.Gear.Select(Stables.GearOf).OfType<HorseGear>().Aggregate(1.0, (all, g) => all * g.Speed); var (places, kg) = GameWorld.SaddlebagOf(horse);
+        side.Children.Add(new TextBlock { Text = $"{breed.Name}. Рысь {breed.Trot * speed:0.#} м/с, галоп {breed.Gallop * speed:0.#} м/с.", TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text });
+        side.Children.Add(Note(horse.Gear.Count == 0 ? "Снаряжения нет: сумки, подковы и броню продаёт конюх." : "На лошади: " + string.Join(", ", horse.Gear.Select(g => Stables.GearOf(g)?.Name).OfType<string>()) + "."));
+        var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) }; side.Children.Add(row);
+        void Order(string text, string type) { var button = Ui.Button(text, () => { send(new() { Type = type }); map.FocusMap(); }); button.Margin = new Thickness(0, 0, 6, 4); button.Padding = new Thickness(12, 5, 12, 5); row.Children.Add(button); }
+        if (horse.Mounted) Order("Слезть (H)", "dismount"); else { Order("Сесть верхом (H)", "mount"); if (!near) Order("Подозвать (H)", "callHorse"); }
+        var naming = new DockPanel { Margin = new Thickness(0, 4, 0, 0), LastChildFill = false }; side.Children.Add(naming); var name = new TextBox { Text = horse.Name, Width = 190, MaxLength = GameWorld.HorseNameMost, FontSize = 14, Padding = new Thickness(4) }; System.Windows.Automation.AutomationProperties.SetName(name, "Имя лошади");
+        naming.Children.Add(name); var rename = Ui.Button("Назвать так", () => { send(new() { Type = "nameHorse", Name = name.Text }); map.FocusMap(); }); rename.Margin = new Thickness(6, 0, 0, 0); naming.Children.Add(rename);
+        if (places == 0) { body.Children.Add(Note("Седельных сумок нет, складывать вещи некуда.")); return; }
+        var (left, right) = Columns(1, 1); ItemDefinition? Item(string id) => of.Items.FirstOrDefault(i => i.Id == id);
+        void Shelf(StackPanel into, string title, IReadOnlyList<ItemStack> stacks, string type)
+        {
+            into.Children.Add(Note(title)); var cells = new WrapPanel();
+            for (var at = 0; at < stacks.Count; at++)
+            {
+                var (stack, index) = (stacks[at], at); if (Item(stack.ItemId) is not { } item) continue;
+                var words = new StackPanel { Width = 82 }; words.Children.Add(map.ItemPictures.Of(item, 44, faint: !near)); words.Children.Add(new TextBlock { Text = stack.Quantity > 1 ? $"{item.Name} ×{stack.Quantity}" : item.Name, FontSize = 11, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, Foreground = Ui.Text });
+                var button = Ui.Button(item.Name, () => { var one = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift); send(new() { Type = type, ItemId = stack.ItemId, StackIndex = index, Quantity = one ? 1 : stack.Quantity }); map.FocusMap(); }); button.Content = words; button.IsEnabled = near; button.Margin = new Thickness(0, 0, 4, 4); button.Padding = new Thickness(3);
+                System.Windows.Automation.AutomationProperties.SetName(button, (type == "packHorse" ? "На лошадь: " : "Себе: ") + item.Name); cells.Children.Add(button);
+            }
+            if (stacks.Count == 0) cells.Children.Add(Ui.Label("пусто", true)); into.Children.Add(new ScrollViewer { Content = cells, MaxHeight = Math.Max(160, map.ActualHeight * .34), VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
+        }
+        Shelf(left, $"Седельные сумки: мест {horse.Stacks.Count} из {places}, {InventoryRules.Grams(horse.Stacks) / 1000.0:0.#} из {kg:0} кг", horse.Stacks, "unpackHorse"); Shelf(right, "Ваша сумка: щелчок — всё, с Shift — по одному", now.BagStacks, "packHorse");
+        if (!near) body.Children.Add(Note("Чтобы перекладывать вещи, подойдите к лошади или подзовите её."));
     }
     private void BuildWait(GameWorldState now)
     {

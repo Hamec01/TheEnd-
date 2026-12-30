@@ -14,6 +14,7 @@ if (args is ["--bones"]) { BonesChecks.Run((ok, name) => Console.WriteLine((ok ?
 if (args is ["--slam"]) { SlamChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--water"]) { WaterChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--labour"]) { LabourChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--horse"]) { HorseChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--stores"]) { StoreChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--market"]) { MarketChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--tales"]) { TaleChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
@@ -133,6 +134,7 @@ Action[] suites =
     () => LivingVillageChecks.Run(Check),
     () => FieldChecks.Run(Check),
     () => MarketChecks.Run(Check),
+    () => HorseChecks.Run(Check),
     () => StoreChecks.Run(Check),
     () => LabourChecks.Run(Check),
     () => WaterChecks.Run(Check), () => SlamChecks.Run(Check), () => BonesChecks.Run(Check), () => TalkChecks.Run(Check),

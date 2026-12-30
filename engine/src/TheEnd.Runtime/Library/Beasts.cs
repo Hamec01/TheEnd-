@@ -11,6 +11,8 @@ public sealed record BeastLife(string Kind, IReadOnlyList<string> Prey)
     public bool Timid { get; init; }
     /// <summary>Feeds on what grows: stands with its head in the grass.</summary>
     public bool Grazes { get; init; }
+    /// <summary>Fed by people: goes to the hay when there is some near.</summary>
+    public bool Hay { get; init; }
     /// <summary>The grown ones keep apart; only the young stay with their mother.</summary>
     public bool Lone { get; init; }
     /// <summary>Hunts small game but hides from people and from bigger hunters.</summary>
@@ -52,12 +54,16 @@ public sealed record BeastLife(string Kind, IReadOnlyList<string> Prey)
 /// <summary>Animals drawn as whole painted sheets instead of the chibi put together of parts. A character is one when its look says so: "beast:wolf_grey".</summary>
 public static class Beasts
 {
-    public const string Prefix = "beast:", Pack = "chibi-wolves-v1", OtherPack = "chibi-beasts-v1", FarmPack = "chibi-farm-v1";
+    public const string Prefix = "beast:", Pack = "chibi-wolves-v1", OtherPack = "chibi-beasts-v1", FarmPack = "chibi-farm-v1", DesertPack = "chibi-desert-beasts-v1";
     public static readonly IReadOnlyList<(string MotionSet, string Name)> Wild = [("beast:wolf_grey", "Серый волк"), ("beast:wolf_black", "Чёрный волк"), ("beast:wolf_white", "Белый волк"), ("beast:hare_grey", "Серый заяц"),
         ("beast:deer_stag", "Олень"), ("beast:deer_doe", "Олениха"), ("beast:boar_brown", "Вепрь"), ("beast:fox_red", "Лиса"), ("beast:bear_brown", "Бурый медведь")];
     public static readonly IReadOnlyList<(string MotionSet, string Name)> Farm = [("beast:dog_mutt", "Дворняга"), ("beast:cat_tabby", "Полосатая кошка"), ("beast:hen_brown", "Рыжая курица"), ("beast:rooster_red", "Рыжий петух"),
         ("beast:cow_spotted", "Пятнистая корова"), ("beast:pig_pink", "Розовая свинья"), ("beast:sheep_white", "Белая овца")];
-    public static readonly IReadOnlyList<(string MotionSet, string Name)> All = [.. Wild, .. Farm];
+    /// <summary>Those of a paddock, and those of the sands.</summary>
+    public static readonly IReadOnlyList<(string MotionSet, string Name)> Stable = [("beast:horse_common_bay_tack", "Гнедая лошадь"), ("beast:horse_common_chestnut_tack", "Рыжая лошадь"), ("beast:horse_common_grey_tack", "Серая лошадь"), ("beast:horse_common_black_tack", "Вороная лошадь"),
+        ("beast:donkey_grey", "Ослик"), ("beast:foal_bay", "Гнедой жеребёнок"), ("beast:foal_golden", "Золотистый жеребёнок"), ("beast:foal_white", "Белый жеребёнок")];
+    public static readonly IReadOnlyList<(string MotionSet, string Name)> Desert = [("beast:viper_sand", "Песчаная гадюка"), ("beast:cobra_black", "Чёрная кобра"), ("beast:scorpion_amber", "Янтарный скорпион"), ("beast:scorpion_black", "Чёрный скорпион"), ("beast:lizard_sand", "Пустынная ящерица"), ("beast:monitor_grey", "Пустынный варан")];
+    public static readonly IReadOnlyList<(string MotionSet, string Name)> All = [.. Wild, .. Farm, .. Stable, .. Desert];
     /// <summary>The thickest body there is.</summary>
     public const double MostGirth = 2.2;
     private static readonly BeastLife Unknown = new("", []) { Aggression = 20 };
@@ -75,7 +81,15 @@ public static class Beasts
         new("rooster", []) { Food = 60, Tame = true, Timid = true, Grazes = true, Tall = .9, Girth = .7, WalkMetres = .45, RunMetres = 1 },
         new("cow", []) { Food = 320, Hunters = 3, Tame = true, Timid = true, Grazes = true, Tall = 1.75, Girth = 2, WalkMetres = 1.5, RunMetres = 3 },
         new("pig", []) { Food = 240, Tame = true, Timid = true, Grazes = true, Tall = 1.1, Girth = 1.4, WalkMetres = .8, RunMetres = 1.8 },
-        new("sheep", []) { Food = 220, Tame = true, Timid = true, Grazes = true, Tall = 1.2, Girth = 1.4, WalkMetres = .8, RunMetres = 1.9 }
+        new("sheep", []) { Food = 220, Tame = true, Timid = true, Grazes = true, Tall = 1.2, Girth = 1.4, WalkMetres = .8, RunMetres = 1.9 },
+        new("horse", []) { Food = 320, Hunters = 3, Tame = true, Timid = true, Grazes = true, Hay = true, Tall = 2.3, Girth = 2, WalkMetres = 1.9, RunMetres = 5 },
+        new("donkey", []) { Food = 260, Hunters = 2, Tame = true, Timid = true, Grazes = true, Hay = true, Tall = 1.8, Girth = 1.6, WalkMetres = 1.4, RunMetres = 3.4 },
+        new("foal", []) { Food = 160, Tame = true, Timid = true, Grazes = true, Hay = true, Tall = 1.4, Girth = 1.2, WalkMetres = 1, RunMetres = 2.6 },
+        new("viper", []) { Lone = true, Charges = true, Aggression = 25, MostHunger = 60, Food = 40, Tall = .5, Girth = .6, WalkMetres = .5, RunMetres = 1 },
+        new("cobra", []) { Lone = true, Charges = true, Aggression = 35, MostHunger = 60, Food = 50, Tall = .9, Girth = .6, WalkMetres = .6, RunMetres = 1.1 },
+        new("scorpion", []) { Lone = true, Charges = true, Aggression = 30, MostHunger = 60, Food = 30, Tall = .55, Girth = .7, WalkMetres = .35, RunMetres = .8 },
+        new("lizard", []) { Timid = true, Food = 40, FleesAt = 5, Tall = .45, Girth = .6, GrowHours = 60, BirthHours = 24, ComeHours = 72, Litter = 2, WalkMetres = .4, RunMetres = 1.1 },
+        new("monitor", ["lizard"]) { Lone = true, Charges = true, Aggression = 30, MostHunger = 65, Food = 160, Tall = .8, Girth = 1.2, WalkMetres = .9, RunMetres = 2 }
     }.ToDictionary(life => life.Kind, StringComparer.Ordinal);
     public static BeastLife LifeOf(string kind) => Lives.GetValueOrDefault(kind) ?? Unknown;
     /// <summary>"wolf_grey" of "beast:wolf_grey"; null for people.</summary>
@@ -83,7 +97,7 @@ public static class Beasts
     /// <summary>A stag runs like the others, but one who has caught up with it meets its horns.</summary>
     public static bool Horned(string? beast) => beast == "deer_stag";
     /// <summary>The folder with the pictures of this animal.</summary>
-    public static string PackOf(string beast) => KindOf(beast) == "wolf" ? Pack : LifeOf(KindOf(beast)).Tame ? FarmPack : OtherPack;
+    public static string PackOf(string beast) => KindOf(beast) is "horse" or "donkey" or "foal" ? Stables.Pack : KindOf(beast) is "viper" or "cobra" or "scorpion" or "lizard" or "monitor" ? DesertPack : KindOf(beast) == "wolf" ? Pack : LifeOf(KindOf(beast)).Tame ? FarmPack : OtherPack;
     /// <summary>The movements were painted at different sizes: how much each is drawn larger so that the head is the same as in the snarl.</summary>
     public static float SizeOf(string beast, string action) => KindOf(beast) != "wolf" ? (float)ScaleOf(beast) : action switch { "run" => 1.15f, "sleep" => .87f, "howl" => .9f, _ => 1 };
     /// <summary>How many times larger than painted an animal is drawn: the doe was painted as small as a fawn beside her stag.</summary>

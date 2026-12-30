@@ -1,0 +1,22 @@
+{
+  "projectSha256": "bdbff46327c3fcb4f44d5b560d814d236e6903c89894456792602ba4abca02a7",
+  "clips": 9,
+  "animatedPreviews": 18,
+  "transparentFrames": 182,
+  "nativeFps": 24,
+  "previewFps": 12,
+  "artReview": "bay horse RIGHT/LEFT, idle run jump stop rear sheets and live Composer run",
+  "gameIntegration": false,
+  "seatRevision": "close-to-rider-v2",
+  "passengerParent": "root",
+  "passengerOffset": [
+    -24,
+    6
+  ],
+  "nativeExport": "passed",
+  "authorAcceptance": {
+    "accepted": true,
+    "revision": "close-to-rider-v2",
+    "message": "да! так оставляем!"
+  }
+}

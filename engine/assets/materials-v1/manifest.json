@@ -8696,6 +8696,31 @@
       "collisionRadius": 0,
       "sha256": "33f0403e3d7c1746bfe94e82b3a69a8ed05fb70ec6827e7187847f1b041d3945",
       "touchesCanvasEdge": false
+    },
+    {
+      "id": "potion_fire_mix",
+      "name": "Огненная смесь",
+      "description": "глиняный горшочек с фитилём",
+      "group": "materials",
+      "file": "potion_fire_mix.png",
+      "imageWidth": 88,
+      "imageHeight": 128,
+      "sourceRect": [
+        4,
+        4,
+        80,
+        120
+      ],
+      "pivot": [
+        40.0,
+        120
+      ],
+      "composerHeight": 12.0,
+      "worldWidth": 0.08,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "4be55104c9859016a5fb660f611e0ebc23bd369f17c4898ce10ac04099f6e782",
+      "touchesCanvasEdge": false
     }
   ]
 }

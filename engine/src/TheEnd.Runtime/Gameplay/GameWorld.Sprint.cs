@@ -15,11 +15,11 @@ public sealed partial class GameWorld
     public bool Sprinting { get; private set; }
 
     /// <summary>Nobody runs with a raised weapon or guard, nor under too heavy a load.</summary>
-    private bool MayRun(Actor actor) => actor.Id == PlayerId && sprintAsked && !sneakAsked && carrying is null && !winded && Stamina > 0 && actor.Action == "idle" && !Overweight;
+    private bool MayRun(Actor actor) => riding && actor.Id == PlayerId ? sprintAsked && !sneakAsked : actor.Id == PlayerId && sprintAsked && !sneakAsked && carrying is null && !winded && Stamina > 0 && actor.Action == "idle" && !Overweight;
     private void SpendSprint(Actor hero, bool ran, double dt)
     {
         Sprinting = ran && hero.Moving; var most = MaxStamina; NoticeBreath(hero);
-        if (Sprinting)
+        if (Sprinting && !riding) // A horse has breath enough.
         {
             Stamina = Math.Max(0, Stamina - SprintCost * RunNow(hero).Cost * dt); staminaRest = StaminaRest;
             if (Stamina <= 0) { winded = true; Event("info", "Герой выдохся: нужно перевести дух."); }

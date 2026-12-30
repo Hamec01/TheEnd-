@@ -26,28 +26,29 @@ public sealed partial class NativeViewport
     }
     private void ReadBeast(string beast)
     {
+        if (Beasts.PackOf(beast) == Stables.Pack) { AskHorse(beast, Pastured); return; }
         try
         {
             XColor[] pixels = []; var folder = Path.Combine(AppContext.BaseDirectory, "asset-packs", Beasts.PackOf(beast));
             using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "manifest.json")));
             foreach (var a in manifest.RootElement.GetProperty("animations").EnumerateArray())
             {
-                var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal)) continue;
+                var id = a.GetProperty("id").GetString()!; if (!id.StartsWith(beast + "_", StringComparison.Ordinal) || id == "monitor_grey_sleep") continue; // That one is cut in two; it rests as it stands.
                 using var file = File.OpenRead(Path.Combine(folder, Path.GetFileName(a.GetProperty("directions").GetProperty("right").GetString()!)));
                 var picture = Texture2D.FromStream(device, file); int wide = a.GetProperty("frameWidth").GetInt32(), high = a.GetProperty("frameHeight").GetInt32(), frames = a.GetProperty("frames").GetInt32();
-                if (pixels.Length < picture.Width * picture.Height) pixels = new XColor[picture.Width * picture.Height]; picture.GetData(pixels, 0, picture.Width * picture.Height); var row = picture.Width; var seen = pixels;
+                if (pixels.Length < picture.Width * picture.Height) pixels = new XColor[picture.Width * picture.Height]; picture.GetData(pixels, 0, picture.Width * picture.Height); var row = picture.Width; var seen = pixels; if (id.EndsWith("_sleep", StringComparison.Ordinal) && Beasts.PackOf(beast) == Beasts.DesertPack) OneSleeper(picture, seen);
                 beastSheets[id] = new(picture, wide, high, frames, a.GetProperty("fps").GetDouble(),
                     a.GetProperty("loop").GetBoolean(), new(a.GetProperty("pivot")[0].GetSingle(), a.GetProperty("pivot")[1].GetSingle()), Beasts.SizeOf(beast, a.GetProperty("action").GetString()!) / a.GetProperty("pixelsPerMetre").GetSingle(), BeastShape.Read((x, y) => seen[y * row + x].A > 128, wide, high, frames));
             }
         }
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException or JsonException or KeyNotFoundException) { } // Without its picture a beast is a token, as anyone else is.
     }
-    private void ClearBeasts() { foreach (var sheet in beastSheets.Values) sheet.Texture.Dispose(); beastSheets.Clear(); beastsRead.Clear(); gaits.Clear(); }
+    private void ClearBeasts() { foreach (var sheet in beastSheets.Values) sheet.Texture.Dispose(); beastSheets.Clear(); beastsRead.Clear(); gaits.Clear(); ClearHorses(); }
 
     private static float BeastSize(ActorState actor) => (float)Beasts.SizeOf(actor.Growth ?? 1, actor.Leader == true);
     private bool DrawBeast(string beast, ActorState actor, CharacterDefinition character, ProjectDocument project, XPoint position)
     {
-        if (!beastSheets.ContainsKey(beast + "_idle")) return false;
+        if (!beastSheets.ContainsKey(beast + "_idle")) return horsesAsked.Contains(beast + "_idle"); // Its strips are being read.
         if (!gaits.TryGetValue(actor.Id, out var gait)) gaits[actor.Id] = gait = new() { X = actor.X, Z = actor.Z, At = feelNow, Left = actor.FacingX < 0, Since = feelNow };
         if (actor.Hp < gait.Hp - .5 - (actor.BleedDamage ?? 0)) gait.HurtAt = feelNow; gait.Hp = actor.Hp;
         var passed = feelNow - gait.At;

@@ -339,6 +339,79 @@
         "sleep"
       ],
       "bones": "bones_pile"
+    },
+    {
+      "id": "foal_bay",
+      "name": "Гнедой жеребёнок",
+      "build": "foal",
+      "rideable": false,
+      "growsInto": [
+        "horse_common_bay",
+        "horse_common_black",
+        "horse_common_chestnut",
+        "horse_sunrunner",
+        "horse_titan"
+      ],
+      "pixelsPerMetre": 160,
+      "lengthMetres": 1.3,
+      "heightMetres": 0.95,
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death"
+      ],
+      "bones": "bones_pile"
+    },
+    {
+      "id": "foal_golden",
+      "name": "Золотистый жеребёнок",
+      "build": "foal",
+      "rideable": false,
+      "growsInto": [
+        "horse_dune",
+        "horse_steppe",
+        "horse_greenmane"
+      ],
+      "pixelsPerMetre": 160,
+      "lengthMetres": 1.3,
+      "heightMetres": 0.95,
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death"
+      ],
+      "bones": "bones_pile"
+    },
+    {
+      "id": "foal_white",
+      "name": "Белый жеребёнок",
+      "build": "foal",
+      "rideable": false,
+      "growsInto": [
+        "horse_whitemist",
+        "horse_common_grey"
+      ],
+      "pixelsPerMetre": 160,
+      "lengthMetres": 1.3,
+      "heightMetres": 0.95,
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "eat",
+        "sleep",
+        "hurt",
+        "death"
+      ],
+      "bones": "bones_pile"
     }
   ],
   "emblems": [
@@ -38603,6 +38676,1623 @@
           "saddleTiltDeg": 0.0
         }
       ]
+    },
+    {
+      "id": "foal_bay_idle",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 6,
+      "durationMs": 1333.3333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_bay_idle-right.png",
+        "left": "foal_bay_idle-left.png"
+      },
+      "sha256": {
+        "right": "f2cfff76b98d33cb1d5f71c1fee9290df2a402ee70d57140303672471f896bb3",
+        "left": "589b6cd64e30814923d039a396e878e7032a6637dd04f117377c27f16c3904df"
+      }
+    },
+    {
+      "id": "foal_bay_walk",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_bay_walk-right.png",
+        "left": "foal_bay_walk-left.png"
+      },
+      "sha256": {
+        "right": "549e7fba3939578a2c864401731c7417ce051b89eaea32c1abcbd599f7e5c855",
+        "left": "b38197d1daaec74bf288f00d4df3c84c47ea64f27b35b295fbc3ea354025337e"
+      }
+    },
+    {
+      "id": "foal_bay_run",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 12,
+      "durationMs": 666.6667,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_bay_run-right.png",
+        "left": "foal_bay_run-left.png"
+      },
+      "sha256": {
+        "right": "6f864e66bcf7b2a9a372fa5bb0b2b964ba5b1d7c0dc0b8e18773eec786d530d5",
+        "left": "42724e30597f68c7ee62aa9709341599fa8eec654669335329e428fd4c339dca"
+      }
+    },
+    {
+      "id": "foal_bay_eat",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 6,
+      "durationMs": 1333.3333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_bay_eat-right.png",
+        "left": "foal_bay_eat-left.png"
+      },
+      "sha256": {
+        "right": "142c40e7c64f4a3085085d329dbda717a3a1cec4b80df09226faf5508bb24b53",
+        "left": "099c7e8374126caef84276ea0503239d9639a18b7cf35ca9b7fce5d85becd135"
+      }
+    },
+    {
+      "id": "foal_bay_sleep",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_bay_sleep-right.png",
+        "left": "foal_bay_sleep-left.png"
+      },
+      "sha256": {
+        "right": "b090e096294f463348cc73cfa321df363440ee3500efd6c081018a6779aa5be1",
+        "left": "a9579c79da465d0d32ffa16555044c517c44e22c2a8bb9204eab1017b1e2e3a0"
+      }
+    },
+    {
+      "id": "foal_golden_idle",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 6,
+      "durationMs": 1333.3333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_golden_idle-right.png",
+        "left": "foal_golden_idle-left.png"
+      },
+      "sha256": {
+        "right": "4635a1eec99df2b0a3e2880eca94d07c211bd221848149fc06a8f13637468c5f",
+        "left": "75669fe94c6bb805cb12e47a6e50602e754077facd9e0b855736435e9f9ad5ab"
+      }
+    },
+    {
+      "id": "foal_golden_walk",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_golden_walk-right.png",
+        "left": "foal_golden_walk-left.png"
+      },
+      "sha256": {
+        "right": "07e5864dc8d0855d182ec54abb0f7786035fa33ef8cfa954625cac941b1a9dc4",
+        "left": "807f26b24e1b6fa11bdf5ff8e83c1da0e1337c07d069fdf6a1a5df85258d9130"
+      }
+    },
+    {
+      "id": "foal_golden_run",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 12,
+      "durationMs": 666.6667,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_golden_run-right.png",
+        "left": "foal_golden_run-left.png"
+      },
+      "sha256": {
+        "right": "e26a72bf20f78134c4c27da3753bad452007dd0e718c26acd11e2e8477f7182f",
+        "left": "25d6aa6ca21aafb3a5bbce23ad8086bb8c3c8e0ab0a33b0abb1ee77ba7d7ce2a"
+      }
+    },
+    {
+      "id": "foal_golden_eat",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 6,
+      "durationMs": 1333.3333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_golden_eat-right.png",
+        "left": "foal_golden_eat-left.png"
+      },
+      "sha256": {
+        "right": "2f517267f04a6e23c6e2722011f7219bc786bb5412a5cffefff8348f415777cd",
+        "left": "18689f813c08c6f5313137ba981559ff42443f7018593dd09c03ed7ea31a94e0"
+      }
+    },
+    {
+      "id": "foal_golden_sleep",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_golden_sleep-right.png",
+        "left": "foal_golden_sleep-left.png"
+      },
+      "sha256": {
+        "right": "d00a40d0d434efcc0cc2d3a13af7bacd12dd29455406d3e64b277e0f15db265a",
+        "left": "9e056675a62323fe448e381b0d4de1f46037ae53fee486cf86c5c7e7bf340611"
+      }
+    },
+    {
+      "id": "foal_white_idle",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "idle",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 6,
+      "durationMs": 1333.3333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_white_idle-right.png",
+        "left": "foal_white_idle-left.png"
+      },
+      "sha256": {
+        "right": "8c8d291b37b59461b68b0da186ab1d8d087ea69c5547e8836a8dcbe7c877dc48",
+        "left": "6d23b9c8134bafa8ddb3aea934f8a27b2ca35ec326ed433d4a52bb2711e4878c"
+      }
+    },
+    {
+      "id": "foal_white_walk",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "walk",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 8,
+      "durationMs": 1000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_white_walk-right.png",
+        "left": "foal_white_walk-left.png"
+      },
+      "sha256": {
+        "right": "6bdf1ed04a26e862e69631dbc4b117e01d0a42e79561bc54bce21a78b239a348",
+        "left": "dafe6a5043cce072c6deb53d3836a798d635f26e5ea7cfc5580601499c874fa3"
+      }
+    },
+    {
+      "id": "foal_white_run",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "run",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 12,
+      "durationMs": 666.6667,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_white_run-right.png",
+        "left": "foal_white_run-left.png"
+      },
+      "sha256": {
+        "right": "faaaf6da2cbddcedc0e74318ec0a2f2a6c5dcf6b2f60ef5be4d6c181d6d2ce2b",
+        "left": "7a438490c23fb4ebb1588e2659a417a4d6791c718d68d83dd3d6e69c2b6d3710"
+      }
+    },
+    {
+      "id": "foal_white_eat",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "eat",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 6,
+      "durationMs": 1333.3333,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_white_eat-right.png",
+        "left": "foal_white_eat-left.png"
+      },
+      "sha256": {
+        "right": "86c7ab8005af4c7cbe547618a26e167d56ad088947a98e910c23512e12d7b830",
+        "left": "9b2ddbcbb9265a96e0178c1d74d8355e979883f9ad8340e0bf664edf5c7fbedc"
+      }
+    },
+    {
+      "id": "foal_white_sleep",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "sleep",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 4,
+      "durationMs": 2000.0,
+      "loop": true,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_white_sleep-right.png",
+        "left": "foal_white_sleep-left.png"
+      },
+      "sha256": {
+        "right": "642b040b342ce7a9c7341357791337e5cda43821c6377aaf959b6c6204aa41e3",
+        "left": "704c7007558935d9a87110c3890a33f73280f78c0dda48b09bddbe751024cbd8"
+      }
+    },
+    {
+      "id": "foal_bay_hurt",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_bay_hurt-right.png",
+        "left": "foal_bay_hurt-left.png"
+      },
+      "sha256": {
+        "right": "883bd3b4f9c7becd507e755cf70685e52c3c6034f0e889da0454470ad8fdbeb6",
+        "left": "e9fe7b56e10e27f0b2349e6a592cb1b0176bc6cdc1de496602218afd84c31f06"
+      }
+    },
+    {
+      "id": "foal_bay_death",
+      "beast": "foal_bay",
+      "build": "foal",
+      "rideable": false,
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "foal_bay_death-right.png",
+        "left": "foal_bay_death-left.png"
+      },
+      "sha256": {
+        "right": "a1724ff8ba74714c6fe44a961016d7b847c904a4b043082d54d05ff3963ad24e",
+        "left": "f8d2d557f9fb9421bbaea199cc8a5939e746429876bf5e881d8fb15ca4067276"
+      }
+    },
+    {
+      "id": "foal_golden_hurt",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_golden_hurt-right.png",
+        "left": "foal_golden_hurt-left.png"
+      },
+      "sha256": {
+        "right": "0671fe33095997c033437bbb72f71d5aec69f4bc364fd3a6ff01a40be8e91157",
+        "left": "10884f4d8ddd134c8b74874487e08e21d2d5e9e94b1a35ef77a3fc5ba22f0f12"
+      }
+    },
+    {
+      "id": "foal_golden_death",
+      "beast": "foal_golden",
+      "build": "foal",
+      "rideable": false,
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "foal_golden_death-right.png",
+        "left": "foal_golden_death-left.png"
+      },
+      "sha256": {
+        "right": "68db68a4b8345563c6bafec27eb7281ec46f4316139fddbcfa22638745d55af8",
+        "left": "b66ab5e69eef8630425f6c380997c00e087f85edbe1993784554933e0728dc10"
+      }
+    },
+    {
+      "id": "foal_white_hurt",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "hurt",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 16,
+      "durationMs": 500.0,
+      "loop": false,
+      "holdLast": false,
+      "directions": {
+        "right": "foal_white_hurt-right.png",
+        "left": "foal_white_hurt-left.png"
+      },
+      "sha256": {
+        "right": "86e919fb87ad96c18f6444f2388a340c900790178fa8fd5fed2e40438c0e8b21",
+        "left": "892f2f61ed91d3867468e1282c85a310234f517e6234d5a2cd5403f06dee8f9a"
+      }
+    },
+    {
+      "id": "foal_white_death",
+      "beast": "foal_white",
+      "build": "foal",
+      "rideable": false,
+      "action": "death",
+      "frames": 8,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "sourceRects": [
+        [
+          0,
+          0,
+          512,
+          384
+        ],
+        [
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          1024,
+          0,
+          512,
+          384
+        ],
+        [
+          1536,
+          0,
+          512,
+          384
+        ],
+        [
+          2048,
+          0,
+          512,
+          384
+        ],
+        [
+          2560,
+          0,
+          512,
+          384
+        ],
+        [
+          3072,
+          0,
+          512,
+          384
+        ],
+        [
+          3584,
+          0,
+          512,
+          384
+        ]
+      ],
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 160,
+      "fps": 10,
+      "durationMs": 800.0,
+      "loop": false,
+      "holdLast": true,
+      "directions": {
+        "right": "foal_white_death-right.png",
+        "left": "foal_white_death-left.png"
+      },
+      "sha256": {
+        "right": "98c31ad31051cf352716be74c3583c78e44f076e784aab2d958b540d568c3492",
+        "left": "0c807990e9a63f123fa501032f6540ab14920971c13c02551b97f985814bb815"
+      }
     }
   ]
 }

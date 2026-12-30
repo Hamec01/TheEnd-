@@ -3195,7 +3195,8 @@
             "deliver",
             "sleep",
             "labor",
-            "drink"
+            "drink",
+            "mount"
           ]
         },
         "orderX": {
@@ -3725,6 +3726,90 @@
         },
         "zones": {
           "type": "boolean"
+        },
+        "gold": {
+          "type": "boolean"
+        },
+        "ownGold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "HorseState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breedId",
+        "name",
+        "x",
+        "z",
+        "facingX",
+        "facingZ",
+        "mounted",
+        "gear",
+        "stacks"
+      ],
+      "properties": {
+        "breedId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "facingX": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "facingZ": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "mounted": {
+          "type": "boolean"
+        },
+        "moving": {
+          "type": "boolean"
+        },
+        "called": {
+          "type": "boolean"
+        },
+        "stacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ItemStack"
+          },
+          "maxItems": 100000,
+          "minItems": 0
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "gear": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 16,
+          "minItems": 0
         }
       }
     },
@@ -4318,6 +4403,14 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1000000
+        },
+        "horse": {
+          "$ref": "#/$defs/HorseState"
+        },
+        "stableNpcId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
         }
       }
     },
@@ -4406,7 +4499,14 @@
             "setSpare",
             "swapWeapons",
             "trackQuest",
-            "sleepThing"
+            "sleepThing",
+            "mount",
+            "dismount",
+            "callHorse",
+            "packHorse",
+            "unpackHorse",
+            "buyHorse",
+            "nameHorse"
           ]
         },
         "hours": {
@@ -4517,6 +4617,10 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 1000000000
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 40
         }
       }
     },

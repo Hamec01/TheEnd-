@@ -88,6 +88,10 @@ public static class ContentAuthoring
             "beast:bear_brown" => Of(240, 5, 300, 6, 160, [14, 5, 14, 7, 12], 26, 2, 620),
             "beast:dog_mutt" => Tame(40, 5.5, 20), "beast:cat_tabby" => Tame(12, 5, 4), "beast:hen_brown" => Tame(6, 3, 2), "beast:rooster_red" => Tame(8, 3.5, 3),
             "beast:cow_spotted" => Tame(120, 3, 500), "beast:pig_pink" => Tame(70, 3.5, 120), "beast:sheep_white" => Tame(45, 4, 60),
+            _ when Beasts.KindOf(Beasts.BeastOf(look) ?? "") == "horse" => Tame(140, 7, 450), "beast:donkey_grey" => Tame(90, 5, 200), _ when Beasts.KindOf(Beasts.BeastOf(look) ?? "") == "foal" => Tame(50, 6, 90),
+            "beast:viper_sand" => Of(18, 3.4, 2, 2, 18, [3, 10, 3, 8, 6], 11, .7, 300), "beast:cobra_black" => Of(28, 3.6, 4, 3, 30, [4, 11, 4, 9, 8], 16, .9, 340),
+            "beast:scorpion_amber" => Of(22, 2.8, 2, 2, 16, [4, 7, 6, 6, 6], 9, .6, 340), "beast:scorpion_black" => Of(34, 2.9, 3, 3, 28, [5, 7, 8, 6, 7], 14, .65, 360),
+            "beast:lizard_sand" => Of(8, 5.2, 1, 1, 4, [2, 11, 2, 10, 2], 2, .5, 300), "beast:monitor_grey" => Of(85, 4.4, 45, 3, 45, [8, 6, 9, 7, 8], 14, 1, 460),
             _ => NewWolf(p, look)
         };
     }

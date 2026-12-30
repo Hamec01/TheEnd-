@@ -52,7 +52,7 @@ public static class Goods
     private static ItemDefinition Food(string id, string name, long price, long grams, double heal, double seconds, string about) => Make(id, name, price, grams, about) with { Kind = "consumable", Heal = heal, EatSeconds = seconds };
     private static readonly ConditionalWeakTable<ProjectDocument, ProjectDocument> known = [];
     /// <summary>The project with these things among its own. They are not saved with it.</summary>
-    public static ProjectDocument Known(ProjectDocument project) => known.GetValue(project, p => All.All(g => p.Items.Any(i => i.Id == g.Id)) ? p : p with { Items = [.. p.Items, .. All.Where(g => p.Items.All(i => i.Id != g.Id))] });
+    public static ProjectDocument Known(ProjectDocument project) => known.GetValue(project, p => All.Concat(Stables.Items).All(g => p.Items.Any(i => i.Id == g.Id)) ? p : p with { Items = [.. p.Items, .. All.Concat(Stables.Items).Where(g => p.Items.All(i => i.Id != g.Id))] });
     /// <summary>Its picture in field-v1 or market-v1, for the bag.</summary>
     public static string? PictureOf(string id) => id switch
     {

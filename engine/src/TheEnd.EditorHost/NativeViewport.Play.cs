@@ -146,7 +146,7 @@ public sealed partial class NativeViewport
         var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PassageCamera(PlayCamera(width, height, hero), width, height); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
         if (drawList is not null) EnsureTextures();
-        UploadRigBands(); PrepareFeel(); PrepareHands(); PrepareBeasts(attachment.Project); PreparePortraits(attachment, world);
+        UploadRigBands(); PrepareFeel(); PrepareHands(); PrepareBeasts(attachment.Project); PrepareHorse(world); PreparePortraits(attachment, world);
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         var lit = room is not null ? Rooms.Box(room) : (Left: hero.X - viewWidth, Top: hero.Z - viewHeight, Right: hero.X + viewWidth, Bottom: hero.Z + viewHeight);
         ReadMoved(world); ReadThingUnderMouse(attachment.Project, world, camera, width, height); PrepareShadows(world, attachment, camera, width, height, room is not null); PrepareLight(world, attachment.Project, camera, width, height, lit.Left, lit.Top, lit.Right, lit.Bottom, room);
@@ -218,6 +218,8 @@ public sealed partial class NativeViewport
         for (var i = 0; i < world.Actors.Count; i++) if (i == 0 || Visible(world.Actors[i].X, world.Actors[i].Z, 3)) playDrawables.Add((i == 0 && passage is { } going && (going.In ? going.Behind(feelNow) : !going.Behind(feelNow) && going.Door?.Step is not null) ? double.MaxValue : i == 0 && seated is { } rests ? rests.Depth : DepthOf(world.Actors[i]), i, true)); // in the doorway the hero is before the house
         // Pouches come after the actors in the same numbering.
         for (var i = 0; i < world.GroundPouches.Count; i++) if (Visible(world.GroundPouches[i].X, world.GroundPouches[i].Z, 1)) playDrawables.Add((Raised(world.GroundPouches[i].X, world.GroundPouches[i].Z, DepthAmong(trees, world.GroundPouches[i].X, world.GroundPouches[i].Z + (world.GroundPouches[i].BodyId is null ? 0 : .05))), world.Actors.Count + i, true));
+        // Then the horse, when nobody is on it.
+        var steed = world.Actors.Count + world.GroundPouches.Count; if (world.Horse is { Mounted: false } waits && Visible(waits.X, waits.Z, 3)) playDrawables.Add((Raised(waits.X, waits.Z, DepthAmong(trees, waits.X, waits.Z)), steed, true));
         // Stakes of the walls are numbered after the objects.
         var things = drawList?.Sprites.Count ?? 0; var stakes = room is null ? Walls.Pieces(attachment.Project.Walls, hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight) : [];
         for (var i = 0; i < stakes.Count; i++) playDrawables.Add((stakes[i].Z, things + i, false));
@@ -236,8 +238,9 @@ public sealed partial class NativeViewport
         foreach (var (_, index, isActor) in playDrawables)
         {
             if (isActor || index < things) StoneDone();
-            if (isActor && index >= world.Actors.Count) DrawPouch(world.GroundPouches[index - world.Actors.Count], px);
-            else if (isActor) { var figure = index == 0 && seated is { } rests ? rests.Hero : world.Actors[index]; if (index == 0 && SeatHop() is > 0 and var hop) figure = figure with { Z = figure.Z - hop }; DrawActor(figure, attachment.Project, px, index == 0); if (index == 0) DrawBlanket(world); if (index == 0) DrawCarried(attachment.Project, world, world.Actors[0]); }
+            if (isActor && index == steed) DrawHorse(world.Horse!, world.Horse!.X, world.Horse.Z, false, hero);
+            else if (isActor && index >= world.Actors.Count) DrawPouch(world.GroundPouches[index - world.Actors.Count], px);
+            else if (isActor) { var figure = index == 0 && seated is { } rests ? rests.Hero : world.Actors[index]; if (index == 0 && SeatHop() is > 0 and var hop) figure = figure with { Z = figure.Z - hop }; if (index == 0 && world.Horse is { Mounted: true } ridden) { DrawHorse(ridden, figure.X, figure.Z, true, figure); figure = InSaddle(figure); } DrawActor(figure, attachment.Project, px, index == 0); if (index == 0) DrawReins(); if (index == 0) DrawBlanket(world); if (index == 0) DrawCarried(attachment.Project, world, world.Actors[0]); }
             else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1, WindLaw.Bends(trees[~index].Plant.LibraryId) ? WindLaw.Lean(trees[~index].X, trees[~index].Z, now, storm) : 0);
             else if (index >= stacks) DrawStack(world.YardStacks[index - stacks], world);
             else if (index >= wheat) DrawWheat(wheatRows[index - wheat], now);
@@ -261,7 +264,7 @@ public sealed partial class NativeViewport
         batch.End(); PaceEnd(4);
         DrawLight(camera, width, height); DrawSpotlight(camera, width, height);
         DrawCalls(camera, world); DrawPassage(width, height, HourOf(world)); DrawDoorWords(width, height, attachment.Project, room, ScreenToWorld(mouse, camera));
-        DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
+        DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawHorseWords(world, camera); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
         DrawArmed(camera, width, height, world); DrawGuide(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawQuestSigns(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawMiniMap(width, height, camera, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); DrawTargetCard(width, height, attachment, world, room is null); DrawCustody(width, height); DrawWaiting(width, height, world); PaceEnd(5);
     }
 
@@ -309,7 +312,7 @@ public sealed partial class NativeViewport
         if (DrawRemains(actor, character, position)) return;
         if (dead) tint = Rotten(tint, actor);
         if (Beasts.BeastOf(character?.MotionSet) is { } beast && DrawBeast(beast, actor, character!, project, position)) height = (float)Beasts.TallOf(beast) * (actor.Growth is { } grown && grown < 1 ? BeastSize(actor) : 1);
-        else if (character is not null && LookIdOf(actor, character) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : actor.Down == true ? DrawFallen(actor, () => DrawRig(lookId, actor, character, project, position)) : isHero && BendOf(actor) is { } bend ? DrawBent(actor, bend, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
+        else if (character is not null && LookIdOf(actor, character) is { } lookId && (LeapOf(actor, project) is { } leaps ? DrawLeaping(actor, leaps, () => DrawRig(lookId, actor, character, project, position)) : actor.Down == true ? DrawFallen(actor, () => DrawRig(lookId, actor, character, project, position)) : isHero && mounted is null && BendOf(actor) is { } bend ? DrawBent(actor, bend, () => DrawRig(lookId, actor, character, project, position)) : DrawRig(lookId, actor, character, project, position))) height = 2.3f;
         else if (character?.MotionSet is not null && ChibiRig.LookOf(character.MotionSet) is null && DrawMotion(actor, character, project, position)) height = 2.1f;
         else if (textureId is not null && textures.TryGetValue(textureId, out var texture))
         {
@@ -328,7 +331,7 @@ public sealed partial class NativeViewport
             height = 1.2f;
         }
         DrawWetActor(actor, height);
-        if (isHero && playWorld?.ActiveDialogue is null) DrawRing(position, .55f, Math.Max(px * 2, .03f) * (playWorld?.CombatMode == true ? 1.7f : 1), playWorld?.CombatMode == true ? new XColor(255, 116, 56, 235) : new XColor(120, 200, 255, 200));
+        if (isHero && playWorld?.ActiveDialogue is null) DrawRing(mounted?.Feet ?? position, mounted is null ? .55f : .8f, Math.Max(px * 2, .03f) * (playWorld?.CombatMode == true ? 1.7f : 1), playWorld?.CombatMode == true ? new XColor(255, 116, 56, 235) : new XColor(120, 200, 255, 200));
         if (dead || actor.Team == "neutral" && actor.Hp >= actor.MaxHp || playWorld?.ActiveDialogue is not null && actor.Hp >= actor.MaxHp) return;
         var barWidth = 1.2f; var barTop = position + new XPoint(-barWidth / 2, -height - .35f); var barHeight = Math.Max(px * 5, .1f);
         batch!.Draw(whitePixel!, barTop, null, new XColor(20, 20, 20, 200), 0, XPoint.Zero, new XPoint(barWidth, barHeight), SpriteEffects.None, 0);
@@ -672,6 +675,7 @@ public sealed partial class NativeViewport
             // Only the left button: with the right one the hero walks through the field.
             if (!world.CombatMode && LabourWords.Bed(world, at.X, at.Y) is { Works: true }) { Send(new() { Type = "workBed", X = at.X, Z = at.Y }); return true; }
             if (!world.CombatMode && ThingAt(attachment.Project, ScreenToWorld(point, camera)) is { } usable) { thingMenu = (usable, point); return true; }
+            if (!world.CombatMode && OnHorse(world, at)) { if (PlayerWindow != PlayerHud.Horse) PlayerWindowRequested?.Invoke(PlayerHud.Horse); return true; }
             var picked = FigureAt(world, at, hostileOnly: true);
             chosenTargetId = picked?.Id;
             if (world.CombatMode)
@@ -706,6 +710,7 @@ public sealed partial class NativeViewport
                 return true;
             }
             if (actor is not null) { chosenTargetId = actor.Id; Send(new() { Type = "interact", TargetId = actor.Id }); return true; }
+            if (OnHorse(world, target)) { Send(new() { Type = "mount" }); return true; }
             // Before the placements: the loot lies where the enemy stood, and that place still answers for the enemy.
             if (BodyAt(world, target) is { } body) { SearchedBody = body.Id; Send(new() { Type = "interact", TargetId = body.Id }); return true; }
             if (PouchAt(world, target) is { } pouch) { Send(new() { Type = "takeAll", TargetId = pouch.Id }); return true; }
@@ -743,6 +748,8 @@ public sealed partial class NativeViewport
             if (slot >= 0 && SkillFor(attachment.Project, world, slot) is { Shape: GameWorld.Heal } heals) { if (!repeated) Send(new() { Type = "cast", SkillId = heals.Id, X = world.Actors[0].X, Z = world.Actors[0].Z }); return true; }
             if (slot >= 0) { if (SkillFor(attachment.Project, world, slot) is not null) aimingSlot = slot; else PlayMessage?.Invoke("Слот пуст: умения — K."); return true; }
             if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z, sneaking (Ctrl) as well
+            // H: off the horse, onto it when it is at hand, else a whistle.
+            if (key == 0x48) { if (!repeated && world.ActiveDialogue is null) Send(new() { Type = world.Horse is { } own ? own.Mounted ? "dismount" : Math.Abs(own.X - world.Actors[0].X) + Math.Abs(own.Z - world.Actors[0].Z) < 9 ? "mount" : "callHorse" : "callHorse" }); return true; }
             if (key is 0x49 or 0x4A or 0x43 or 0x4B or 0x54 or 0x59) { PlayerWindowRequested?.Invoke(key switch { 0x59 => PlayerHud.Cheats, 0x54 => PlayerHud.Wait, 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K, T
             if (key == 0x58) { Send(new() { Type = "stop" }); return true; }           // X
             // V: a quick step toward the pointer, once for each press.
@@ -760,7 +767,7 @@ public sealed partial class NativeViewport
                 else if (world.ActiveDialogue is not null) Send(new() { Type = "closeDialogue" });
                 else if (world.ActiveInteraction is not null) Send(new() { Type = "closeInteraction" });
                 else if (world.BoardId is not null) Send(new() { Type = "closeBoard" });
-                else if (world.ShopNpcId is not null) Send(new() { Type = "closeShop" });
+                else if (world.ShopNpcId is not null || world.StableNpcId is not null) Send(new() { Type = "closeShop" });
                 else if (PlayerWindow is not null) PlayerWindowRequested?.Invoke("");
                 else PlayExitRequested?.Invoke();
                 return true;

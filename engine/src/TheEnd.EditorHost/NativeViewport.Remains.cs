@@ -32,7 +32,7 @@ public sealed partial class NativeViewport
         if (actor.Action != "dead" || actor.Decay is not { } rot) return false;
         if (rot >= GameWorld.Gone) return true;
         if (rot <= BonesShow) return false;
-        var name = Beasts.BeastOf(character?.MotionSet) is { } beast ? "bones_" + Beasts.KindOf(beast) : "bones_human";
+        var name = Beasts.BeastOf(character?.MotionSet) is { } beast ? Beasts.KindOf(beast) == "scorpion" ? "shell_" + beast : "bones_" + Beasts.KindOf(beast) : "bones_human";
         var bones = BonesPicture(name); if (bones is null && name != "bones_human") bones = BonesPicture(name = Heap);
         if (bones is not { } found) return false;
         var shown = (float)Math.Clamp(Math.Min((rot - BonesShow) / (BodyFades - BonesShow), (GameWorld.Gone - rot) / .2), 0, 1);

@@ -82,15 +82,26 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 </table>
 <p>Стены закрыты: 18 картинок Кодекса и 8 образцов Gemini. Новых стен сейчас рисовать не нужно.</p>
 <h3>Текущая очередь художника</h3>
+<p><b class="done">Все списки картинок и вещей закрыты целиком:</b> <code>pictures</code>, <code>pictures-walls</code>, <code>pictures-gemini</code> и <code>equipment</code> — <b>0 открытых строк</b> (<code>art-queue-audit.py --open</code>).</p>
 <ol>
-<li><b>Лошади, сбруя и броня — Gemini; посадка и верховой бой — Кодекс. Ждут приёмки автора:</b> собран полный набор цельных рисованных лент <code>engine/assets/horse-strips-v1</code> (16 вариантов, 146 анимаций / 292 ленты RIGHT/LEFT, покадровые якоря <code>saddle</code> и <code>bit</code>, боевой масштаб <code>PPM 68–112</code>): все 4 масти обычной лошади (по 15 движений), все 6 лорных пород (Золотая Дюна с <code>kneel</code>, Степняк, Зеленогрив, Солнечный Бегун, Горный Титан, Странник Белого Тумана), осёл, вьюки, лёгкая/средняя/тяжёлая конская броня и эмблема <code>horse_emblem_sun.png</code>. Подключено в Asset Composer («Лошади и броня · 16»). <a href="../../art-reviews/horse-strips-gemini/review/all-horses-and-armor-showcase.jpg">Все 16 вариантов на траве</a>, <a href="../../art-reviews/horse-strips-gemini/review/horse-warhorse-combat-scale.jpg">прежняя проба с чиби</a>; <a href="#t-mounted-rider">новые 18 движений всадника</a>.</li>
+<li><b>Лошади, жеребята, сбруя и броня — готово, ждёт приёмки автора:</b> полный набор цельных рисованных лент <code>engine/assets/horse-strips-v1</code> (19 видов: 16 взрослых вариантов + 3 неездовых жеребёнка <code>foal_bay</code>, <code>foal_golden</code>, <code>foal_white</code> с <code>rideable: false</code> и по 7 движений <code>idle, walk, run, eat, sleep, hurt, death</code>; всего 167 анимаций / 334 ленты RIGHT/LEFT, эмблема <code>horse_emblem_sun.png</code>). Подключено в Asset Composer. <a href="../../art-reviews/horse-strips-gemini/review/all-horses-and-armor-showcase.jpg">Все 16 взрослых вариантов</a>, <a href="../../art-reviews/foals-v1/foals-preview.png">жеребята и масштаб</a>, <a href="../../art-reviews/foals-v1/foals-hurt-death-preview.png">жеребята: урон и смерть</a>; <a href="#t-mounted-rider">18 движений всадника</a>.</li>
 <li><b>Тел’фарен, окружение — Кодексу.</b> Наборы 1–6 Астры и новые грунты, вулканические части, туман и ветер Кодекса уже нарисованы; использовать их, не начинать заново. Остались города, особые места и дорожные предметы; художественные пробы ждут приёмки. Автор разрешил огромные вулканы, пепел и лаву.</li>
-<li><b>Тел’фарен, вся пустынная живность — Gemini.</b> Шесть видов по <a href="#t-desert-fauna">таблице ниже</a>. У гадюки есть только проба <code>idle</code>/<code>walk</code> RIGHT/LEFT, полный вид не закрыт.</li>
-<li><b>Позже:</b> значок <code>potion_fire_mix</code>, одна открытая строка в разделе 3.</li>
-<li><b>Отложены автором:</b> восемь значков умений, раздел 1.4. Пока не рисовать.</li>
+<li><b>Тел’фарен, пустынная живность — готово к приёмке автора (6 видов в <code>chibi-desert-beasts-v1</code>):</b> подробный статус по каждому виду — в <a href="#t-desert-fauna">таблице ниже</a>.</li>
+<li id="t-horse-fixes"><b>Лошади и пустынные звери: исправить и дорисовать — Gemini.</b> Найдено при подключении к игре:
+<ul>
+<li><b>Два зверя в одном кадре.</b> Ленты <code>sleep</code> у <code>horse_common_{bay,black,chestnut,grey}_tack</code> и <code>lizard_sand</code> (LEFT и RIGHT): животное нарисовано дважды, одно над другим. Нужно одно. Пока движок сам прячет верхнее.</li>
+<li><b>Половина варана.</b> <code>monitor_grey_sleep</code>: в одном кадре только хвост, в следующем только голова, и всё повторено дважды. Нужен целый варан в каждом кадре. Пока лента отключена.</li>
+<li><b>Проверить глазами:</b> <code>lizard_sand_eat</code>, <code>lizard_sand_hurt</code>, <code>horse_armor_medium_death</code> — в четырёх кадрах из восьми рисунок распадается на две части.</li>
+<li><b>Прыжок без препятствия.</b> В ленты <code>jump</code> врисован барьер. Нужны те же движения без барьера; пока в прыжке показан галоп.</li>
+<li><b>Сумки и броня на других мастях.</b> Сейчас они нарисованы только на гнедой. Нужны: вороной, рыжий, серый и породы (<code>steppe, greenmane, dune, sunrunner, whitemist, titan</code>).</li>
+<li><b>Значки 128×128:</b> подковы <code>horse_shoes</code>, боевое седло <code>horse_war_saddle</code>, отдельные значки сумок и брони.</li>
+<li><b>Лошади без седла</b> для загона (движения <code>idle, walk, run, eat, sleep, hurt, death</code>), кормушка с сеном, поилка и ворота загона.</li>
+<li><b>Звуки:</b> копыта шагом, рысью и галопом (земля, камень, песок), ржание, фырканье, свист хозяина.</li>
+</ul></li>
 </ol>
 <h3>Уже сделано — заново не рисовать</h3>
 <ul>
+<li><b>Значки умений и <code>potion_fire_mix</code> готовы:</b> все 8 значков умений раздела 1.4 в <code>engine/assets/skill-icons-v1</code> (128×128, без рамки и прозрачности) и <code>potion_fire_mix.png</code> в <code>engine/assets/materials-v1</code> (прозрачный фон, добавлен в <code>manifest.json</code>). Все строки отмечены <code>[x]</code>. <a href="../../art-reviews/final-icons-preview.png">Общий просмотр значков</a>.</li>
 <li><b>Растения, деревья и минералы готовы.</b> Раздел 4 закрыт целиком: 143 из 143 строк, все PNG на месте. Последняя партия из 121 рисунка включает 47 растений, 32 дерева, 34 месторождения и 8 редких жил; прежние 22 рисунка также готовы. Остальные перечисленные жилы, руды, слитки и растения в разделах 1–3 отмечены <code>[x]</code>. <a href="../../art-reviews/world-lore-v1/README.ru.md">Отчёт и проекты Composer</a>.</li>
 <li><b>Арталон, пункт 12 (сделал Gemini):</b> 11 вещей и изнанка ростового щита, 9 движений для четырёх возрастов, 3 ленты удара. Проверено 30 декабря, подробности — в начале пункта 12.</li>
 <li><b>Тел’фарен, наборы для кистей (сделала Астра):</b> 295 PNG: каменистые места, проходы, красные обрывы, песчаные горы, река, земля, столбы и стены лабиринта. Подробности — в начале пункта 13.</li>
@@ -325,6 +336,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <p>Корпус реагирует отдельно от седла; голова сохраняет размер и компенсирует наклон. На прыжке — наклон вперёд, на спуске и приземлении — амортизация. Якорь <code>saddle</code> отмечает заднюю луку; художественная подгонка к середине сиденья задаётся отдельно и учитывает PPM. Готовые ладони и повод связаны с хватом и <code>bit</code>; при стрельбе обе руки заняты луком, повод лежит у луки седла.</p>
 <p><b>Границы сдачи всем агентам:</b> основная движущаяся проверка — гнедой конь; все 16 вариантов проверены по регистрации, масштабу и контрольной позе, не по всем 146 конским движениям. Прыжок доступен только у коней с готовой лентой <code>jump</code>, поклон <code>kneel</code> — у Золотой Дюны. Исходные ленты не ретушировались; замечания к нарисованному барьеру и краю соседнего изображения в прыжке записаны в отчёте. Текст ниже про сборку коня из частей — прежнее ТЗ; текущая художественная сдача использует цельные ленты Gemini.</p>
 <p><b>Программисту:</b> подключить анимации в игру, переходы между аллюрами, попадания и блоки, столкновения и управление. Кадры обзора имеют зелёную подложку и не являются игровым PNG-паком; использовать нативный проект и прозрачные источники. <b>Художникам:</b> готового всадника и конские ленты заново не заказывать, дорабатывать по замечаниям автора.</p>
+<p><b>Тесная посадка напарника за героем принята автором. Оставить этот вариант.</b> После замечания автора напарник придвинут вплотную и опущен к седлу, его корпус почти полностью скрыт за героем. Посадка следует корпусу героя, голова слегка покачивается, ладони у пояса. Девять движений гнедого боевого коня в RIGHT/LEFT, 18 прозрачных подвижных обзоров. Кнопка <b>«Вдвоём верхом»</b> находится в «Персонажи». <a href="../../art-reviews/chibi-mounted-companion/index.html">Смотреть движения</a> · <a href="../../art-reviews/chibi-mounted-companion/preview/pose.jpg">Посадка</a> · <a href="../../art-reviews/chibi-mounted-companion/asset-composer-project.json" download>Проект Composer</a> · <a href="../../art-reviews/chibi-mounted-companion/README.ru.md">Отчёт</a>. Светловолосый напарник выбран для примерки. В игру двойная посадка ещё не подключена; замечания к исходной конской ленте прыжка сохраняются.</p>
 </section>
 <p><b>Самое подробное задание: чиби будут на них ездить.</b> Поэтому лошадь не рисовать лентами, а собрать из частей в Asset Composer, как собраны сами чиби. Тогда движения делаются один раз, а броня надевается на любую лошадь того же сложения и двигается вместе с ней.</p>
 <p>В Composer уже есть скелет четвероногого <code>quadruped_side_v1</code>, его движения (<code>src/data/presetAnimations.ts</code>) и несколько сёдел (<code>src/data/items.ts</code>). Это основа, качество поднять до уровня чиби.</p>
@@ -768,9 +780,9 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <li><b>Посох и мантия.</b> <code>milesana_staff.png</code>, <code>exile_robe.png</code> и значок <code>mage_notebook.png</code> не подключены. Пока на герое <code>materials_staff</code> и <code>work_clothes_15</code> (поле <code>visualModuleId</code>).</li>
 <li><b>Обрезаны рисунки развалин (Кодексу):</b> у <code>ruin_wall_long</code> и <code>ruin_wall_corner</code> правый край срезан ровно, <code>ruin_column</code> и угол пришли с кусками соседей. Куски убирает скрипт, срезанный край надо перерисовать. У <code>buried_house</code> по правому краю песка видны розовые точки фона.</li>
 <li><b>Посмотреть глазами:</b> бой со скелетом, лечение, разговор с Лориком и все концовки. Скелет: 150 здоровья, удар 13, опыт 150. Герой без оружия проигрывает за 10 секунд, с мечом побеждает.</li>
-<li><b>Редактор:</b> в окне диалога нет полей «настроение», «время на ответ», «ответ при молчании» и действия <code>teach_skill</code> (<code>EditorDialoguePanel.cs</code>); в описании вещей не видно силы лечения, запаса маны и экономии маны.</li>
-<li><b>Лошади и всадники.</b> Наборы <code>horse-strips-v1</code> (Gemini) и посадка Кодекса (<code>art-reviews/chibi-mounted/NEXT_STAGE.md</code>) есть в Asset Composer, в игре их ещё нет. Также не подключены <code>chibi-desert-beasts-v1</code> и <code>telfaren-landmarks-v1</code>.</li>
-<li><b>Одна проверка не проходит:</b> <code>--stores</code>, «the harvest lies in the barn and not in the street». Утром (5–7 часов) у собирателя <code>wild-7</code> во дворе лежат 9 мешочков муки (клетка 73, 99.5), а муке на улице быть нельзя. Причина не найдена; из-за остановки не идут проверки первой части, стоящие после неё.</li>
+<li><b>Редактор:</b> в окне диалога теперь есть настроение, время на ответ, ответ при молчании и действие <code>teach_skill</code>; в описании вещей видны запас маны и экономия маны.</li>
+<li><b>Лошади — подключены 30 декабря.</b> Конюх Савва у загона (южная дорога, 20556, 10857): разговор, выбор из 11 пород с описанием и характеристиками, имя, сумки, подковы, седло и броня. Езда, галоп, прыжок, бой верхом, зов (H), окно лошади. Код: <code>GameWorld.Horse.cs</code>, <code>Stables.cs</code>, <code>NativeViewport.Horse.cs</code>; проверка <code>--horse</code>. В загоне едят сено лошади, осёл и жеребёнок.</li>
+<li><b>Подключены также</b> <code>chibi-desert-beasts-v1</code> (зверей на карту ставит автор), <code>telfaren-landmarks-v1</code> (11 зданий в библиотеке) и восемь значков умений. Не сделано: ночной свет в окнах этих зданий и рост башен по этажам. Значок <code>potion_fire_mix</code> ждёт зелий: самих зелий в игре ещё нет.</li>
 <li><b>Отложено автором:</b> Драккенхольм и кольцо в квесте Марты; перенос обоих квестов на постоянные места.</li>
 </ol>
 <p class="mute">Правила автора: леса, горы и уступы на карте ставит только он сам; чиби смотрят только влево и вправо; рисует Кодекс; карту не менять, пока открыт редактор; в <code>quests.js</code> агент меняет только поле <code>agent</code>. Проверки: собрать <code>tests/TheEnd.Checks</code> и запустить частями <code>--part 1/4 … 4/4</code>.</p>
@@ -1315,14 +1327,14 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | ground_burst_snow | 4032 | leap | мир | снег: лента из 9 кадров, выброс от удара; снег вздымается глыбами и порошей, в глубине трещин голубой лёд и мёрзлая земля; жара нет | engine/assets/skill-fx-v1/ground_burst_snow.png
 
 # 1.4. Потом, не сейчас: значки умений и навыков (как рисовать — в разделе «Художнику», пункт 4; класть в engine/assets/skill-icons-v1)
-[ ] | skill_leap_of_faith | 128 | leap | сумка | «Прыжок веры»: воин падает сверху с занесённым мечом, под ним трескается земля
-[ ] | skill_double_strike | 128 | double | сумка | «Двойной удар»: клинок проходит туда и сразу обратно, два светлых следа крест-накрест
-[ ] | skill_whirl | 128 | spin | сумка | «Круговой удар»: воин крутится с мечом, вокруг него светлое кольцо от кончика клинка
-[ ] | skill_lunge | 128 | lunge | сумка | «Выпад»: воин летит вперёд за вытянутым мечом, позади светлые линии скорости
-[ ] | skill_shield_bash | 128 | bash | сумка | «Удар щитом»: щит бьёт вперёд, от него волна удара
-[ ] | skill_second_wind | 128 | passive | сумка | «Второе дыхание»: израненный герой бежит из последних сил, за ним вихрь
-[ ] | skill_artalon_strike | 128 | artalon | сумка | «Удар арталонца»: воин бьёт краем большого щита в землю, от него кольцо пыли, над щитом поднято копьё
-[ ] | skill_third_arrow | 128 | passive | сумка | «Третья стрела»: три стрелы, третья раскалена
+[x] | skill_leap_of_faith | 128 | leap | сумка | «Прыжок веры»: воин падает сверху с занесённым мечом, под ним трескается земля | engine/assets/skill-icons-v1/skill_leap_of_faith.png
+[x] | skill_double_strike | 128 | double | сумка | «Двойной удар»: клинок проходит туда и сразу обратно, два светлых следа крест-накрест | engine/assets/skill-icons-v1/skill_double_strike.png
+[x] | skill_whirl | 128 | spin | сумка | «Круговой удар»: воин крутится с мечом, вокруг него светлое кольцо от кончика клинка | engine/assets/skill-icons-v1/skill_whirl.png
+[x] | skill_lunge | 128 | lunge | сумка | «Выпад»: воин летит вперёд за вытянутым мечом, позади светлые линии скорости | engine/assets/skill-icons-v1/skill_lunge.png
+[x] | skill_shield_bash | 128 | bash | сумка | «Удар щитом»: щит бьёт вперёд, от него волна удара | engine/assets/skill-icons-v1/skill_shield_bash.png
+[x] | skill_second_wind | 128 | passive | сумка | «Второе дыхание»: израненный герой бежит из последних сил, за ним вихрь | engine/assets/skill-icons-v1/skill_second_wind.png
+[x] | skill_artalon_strike | 128 | artalon | сумка | «Удар арталонца»: воин бьёт краем большого щита в землю, от него кольцо пыли, над щитом поднято копьё | engine/assets/skill-icons-v1/skill_artalon_strike.png
+[x] | skill_third_arrow | 128 | passive | сумка | «Третья стрела»: три стрелы, третья раскалена | engine/assets/skill-icons-v1/skill_third_arrow.png
 
 # 1.5. Срочно: волки (как рисовать — в разделе «Художнику», пункт 5; класть в engine/assets/chibi-wolves-v1)
 [x] | wolf_grey_idle | 4096 | wolf | мир | серый волк спокойно стоит: лента из 8 кадров, вправо и влево | engine/assets/chibi-wolves-v1/wolf_grey_idle-right.png
@@ -1825,7 +1837,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | potion_hush_poison | 128 | hush_poison | сумка | склянка с серой мазью | engine/assets/materials-v1/potion_hush_poison.png
 [x] | potion_wolf_oil | 128 | wolf_oil | сумка | склянка с серебристым маслом | engine/assets/materials-v1/potion_wolf_oil.png
 [x] | potion_vamp_oil | 128 | vamp_oil | сумка | склянка с бледно-жёлтым маслом | engine/assets/materials-v1/potion_vamp_oil.png
-[ ] | potion_fire_mix | 128 | fire_mix | сумка | глиняный горшочек с фитилём
+[x] | potion_fire_mix | 128 | fire_mix | сумка | глиняный горшочек с фитилём | engine/assets/materials-v1/potion_fire_mix.png
 [x] | ore_zeptirit | 128 | zeptirit | сумка | кусок руды размером с кулак: тяжёлый, тусклый жёлтый блеск | engine/assets/matter-fire-v1/ore_zeptirit.png
 [x] | ingot_zeptirit | 128 | zeptirit | сумка | слиток, цвет и блеск: тяжёлый, тусклый жёлтый блеск | engine/assets/matter-fire-v1/ingot_zeptirit.png
 [x] | ore_felendar | 128 | felendar | сумка | кусок руды размером с кулак: чёрно-красный, будто внутри тлеет жар | Resurse/assets/upload/images/materials/felendar_ore/felendar_ore-felendar_ore-icon.png
@@ -2133,23 +2145,23 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | drakkenholm_mask_helm | Шлем кузнечного легиона | drakkenholm_mask_helm | тёмная сталь, железная полумаска; к готовой кирасе artalon_armor_2
 [x] | harrowdell_shield | Щит Харроуделла | harrowdell_shield | вытянутый овал около 110 точек, просмолённое дерево и кожа, синяя волна и рыба с мечом в пасти; к готовой кирасе artalon_armor_6
 # Лошади, сбруя и броня: собирать из частей, как чиби (пункт 11 в разделе «Художнику»)
-[ ] | horse_common_bay | Обычная лошадь, гнедая |  | сложение riding, проба: начать с неё
-[ ] | horse_common_black | Обычная лошадь, вороная |  | riding
-[ ] | horse_common_grey | Обычная лошадь, серая |  | riding
-[ ] | horse_common_chestnut | Обычная лошадь, рыжая |  | riding
-[ ] | horse_dune | Золотая Дюна |  | light
-[ ] | horse_steppe | Кваррийский степняк |  | light
-[ ] | horse_greenmane | Зеленогрив |  | riding, крупнее
-[ ] | horse_whitemist | Странник Белого Тумана |  | riding
-[ ] | horse_sunrunner | Солнечный Бегун |  | small
-[ ] | horse_titan | Горный Титан |  | heavy
-[ ] | donkey_grey | Осёл |  | small
-[ ] | horse_tack | Простая сбруя |  | все сложения
-[ ] | horse_packs | Вьюки |  | все сложения
-[ ] | horse_armor_light | Стёганая попона |  | все сложения
-[ ] | horse_armor_medium | Кожаная броня коня |  | light, riding, heavy
-[ ] | horse_armor_heavy | Латы коня |  | riding, heavy
-[ ] | horse_emblem_sun | Знак «всадник на фоне солнца» |  | накладка на попону
+[x] | horse_common_bay | Обычная лошадь, гнедая | horse-strips-v1/horse_common_bay | сложение riding, проба: начать с неё
+[x] | horse_common_black | Обычная лошадь, вороная | horse-strips-v1/horse_common_black_tack | riding
+[x] | horse_common_grey | Обычная лошадь, серая | horse-strips-v1/horse_common_grey_tack | riding
+[x] | horse_common_chestnut | Обычная лошадь, рыжая | horse-strips-v1/horse_common_chestnut_tack | riding
+[x] | horse_dune | Золотая Дюна | horse-strips-v1/horse_dune | light
+[x] | horse_steppe | Кваррийский степняк | horse-strips-v1/horse_steppe | light
+[x] | horse_greenmane | Зеленогрив | horse-strips-v1/horse_greenmane | riding, крупнее
+[x] | horse_whitemist | Странник Белого Тумана | horse-strips-v1/horse_whitemist | riding
+[x] | horse_sunrunner | Солнечный Бегун | horse-strips-v1/horse_sunrunner | small
+[x] | horse_titan | Горный Титан | horse-strips-v1/horse_titan | heavy
+[x] | donkey_grey | Осёл | horse-strips-v1/donkey_grey | small
+[x] | horse_tack | Простая сбруя | horse-strips-v1/horse_common_bay_tack | все сложения
+[x] | horse_packs | Вьюки | horse-strips-v1/horse_packs | все сложения
+[x] | horse_armor_light | Стёганая попона | horse-strips-v1/horse_armor_light | все сложения
+[x] | horse_armor_medium | Кожаная броня коня | horse-strips-v1/horse_armor_medium | light, riding, heavy
+[x] | horse_armor_heavy | Латы коня | horse-strips-v1/horse_armor_heavy | riding, heavy
+[x] | horse_emblem_sun | Знак «всадник на фоне солнца» | horse-strips-v1/horse_emblem_sun.png | накладка на попону
 </script>
 <script type="application/json" id="extra">
 {"animals":{"hare_grey": "Серый заяц", "bear_brown": "Бурый медведь", "fox_red": "Рыжая лиса", "deer_stag": "Олень с рогами", "deer_doe": "Олениха", "boar_brown": "Бурый вепрь", "dog_mutt": "Дворняга", "cat_tabby": "Полосатая кошка", "hen_brown": "Рыжая курица", "rooster_red": "Рыжий петух", "cow_spotted": "Пятнистая корова", "pig_pink": "Розовая свинья", "sheep_white": "Белая овца", "cat_ginger": "Рыжая кошка", "cat_black": "Чёрная кошка", "dog_shepherd": "Пастушья собака", "dog_hound": "Гончая", "hen_white": "Белая курица", "dog_mastiff": "Сторожевой пёс", "pig_spotted": "Пятнистая свинья", "goose_white": "Белый гусь", "cow_brown": "Бурая корова", "bull_black": "Чёрный бык", "ram_white": "Белый баран", "wolf_grey": "Серый волк", "wolf_black": "Чёрный волк", "wolf_white": "Белый волк"},

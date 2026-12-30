@@ -1552,7 +1552,7 @@ public sealed partial class GameWorld
     {
         if (activeDialogue is null || string.IsNullOrEmpty(choiceId)) return;
         if (!string.IsNullOrEmpty(dialogueId) && activeDialogue.DialogueId != dialogueId) return;
-        if (activeDialogue.DialogueId == LawTalk) { AnswerLaw(choiceId); return; } if (activeDialogue.DialogueId == HostTalk) { AnswerHost(choiceId); return; }
+        if (activeDialogue.DialogueId == LawTalk) { AnswerLaw(choiceId); return; } if (activeDialogue.DialogueId == HostTalk) { AnswerHost(choiceId); return; } if (activeDialogue.DialogueId == StableTalk) { AnswerGroom(choiceId); return; }
         if (activeDialogue.DialogueId == TheftTalk) { AnswerTheft(choiceId); return; } if (activeDialogue.DialogueId == HelpTalk) { AnswerWork(choiceId); return; } if (activeDialogue.DialogueId == ArenaTalk) { AnswerFight(choiceId); return; }
         if (activeDialogue.DialogueId == SearchTalk) { AnswerSearch(choiceId); return; } if (activeDialogue.DialogueId == ThingTalk) { AnswerThing(choiceId); return; }
         if (!dialogues.TryGetValue(activeDialogue.DialogueId, out var dlg)) { activeDialogue = null; return; }

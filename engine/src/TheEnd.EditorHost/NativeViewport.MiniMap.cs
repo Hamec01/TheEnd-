@@ -63,6 +63,7 @@ public sealed partial class NativeViewport
             foreach (var actor in world.Actors)
                 if (actor.Id != hero.Id && actor.Action != "dead" && actor.X > a0.X && actor.X < b0.X && actor.Z > a0.Y && actor.Z < b0.Y && Math.Abs(actor.X - middle.X) < half && Math.Abs(actor.Z - middle.Z) < half)
                     Dot(actor.X, actor.Z, 5 * s, actor.Team == "hostile" ? new(226, 62, 50) : playCharacters.TryGetValue(actor.CharacterId, out var who) && Beasts.BeastOf(who.MotionSet) is not null ? new(168, 146, 112) : new(236, 228, 206));
+        if (hero.X >= 0 && world.Horse is { Mounted: false } horse && Math.Abs(horse.X - middle.X) < half && Math.Abs(horse.Z - middle.Z) < half) Dot(horse.X, horse.Z, 7 * s, new(186, 116, 56));
         foreach (var mark in world.QuestMarkers.Where(m => m.Kind == "objective_area"))
             if (MiniMap.Outside(project, mark.X, mark.Z) is { } c)
                 batch!.Draw(circle!, new XPoint((float)(box.X + (c.X - left) * scale), (float)(box.Y + (c.Z - top) * scale)), null, new XColor(245, 200, 75, 80), 0, new XPoint(CircleSize / 2f), new XPoint((float)(Math.Max(mark.Radius, 4 / scale) * 2 * scale) / CircleSize), SpriteEffects.None, 0);

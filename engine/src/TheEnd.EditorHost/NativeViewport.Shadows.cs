@@ -54,6 +54,7 @@ public sealed partial class NativeViewport
                 case WallPartKind.Watchtower: sunShadows.Cast(whitePixel!, dot, part.X, part.Z, 0, 2.6, 5.8); break;
             }
         }
+        if (world.Horse is { } horse && Near(horse.X, horse.Z, 2, 3)) { sunShadows.Cast(circle!, round, horse.X, horse.Z, 0, 2.1, 1.1, .7); sunShadows.Cast(circle!, round, horse.X, horse.Z, .55, .3, .9); sunShadows.Cast(circle!, round, horse.X, horse.Z, -.55, .3, .9); }
         // People and beasts: a head and a body are enough at this size, and they move with every step.
         foreach (var a in world.Actors)
         {

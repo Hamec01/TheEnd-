@@ -1,0 +1,131 @@
+{
+  "status": "composer-authoring",
+  "actions": [
+    {
+      "id": "idle",
+      "label": "Вдвоём верхом · покой",
+      "durationMs": 1333.3333333333333,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 16,
+      "loop": true,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "walk",
+      "label": "Вдвоём верхом · шаг",
+      "durationMs": 1000,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 12,
+      "loop": true,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "trot",
+      "label": "Вдвоём верхом · облегчённая рысь",
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 10,
+      "loop": true,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "run",
+      "label": "Вдвоём верхом · галоп",
+      "durationMs": 666.6666666666666,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 8,
+      "loop": true,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "charge",
+      "label": "Вдвоём верхом · натиск",
+      "durationMs": 666.6666666666666,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 8,
+      "loop": true,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "stop",
+      "label": "Вдвоём верхом · осаживание",
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 10,
+      "loop": false,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "jump",
+      "label": "Вдвоём верхом · прыжок и приземление",
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 10,
+      "loop": false,
+      "camera": {
+        "x": -406.37601435471,
+        "y": -658.0789281214325,
+        "size": 812.75202870942
+      }
+    },
+    {
+      "id": "rear",
+      "label": "Вдвоём верхом · конь на дыбах",
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 10,
+      "loop": false,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    },
+    {
+      "id": "hurt",
+      "label": "Вдвоём верхом · принятие удара",
+      "durationMs": 571.4285714285714,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "frames": 7,
+      "loop": false,
+      "camera": {
+        "x": -377.9047619047619,
+        "y": -607.9695238095238,
+        "size": 755.8095238095239
+      }
+    }
+  ]
+}

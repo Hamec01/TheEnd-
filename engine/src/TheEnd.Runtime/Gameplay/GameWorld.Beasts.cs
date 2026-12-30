@@ -310,11 +310,22 @@ public sealed partial class GameWorld
         {
             var (sin, cos) = Math.SinCos(Dice(22) * Math.Tau / 100); var far = RoamRadius * (.3 + Dice(23) * .007);
             var (x, z) = KeepIn(beast.HomeX, beast.HomeZ, beast.HomeX + cos * far, beast.HomeZ + sin * far);
+            if (life.Hay && roll < 62 && HayNear(beast) is { } hay) { var side = (uint)who % 2 == 0 ? 1 : -1; (x, z) = (hay.X + side * HayReach, hay.Z + (Dice(24) - 50) * .008); if (Distance(beast.X, beast.Z, x, z) <= .5) { Face(beast, hay.X, beast.Z); beast.Mood = Eats; return; } }
             if (Distance(beast.X, beast.Z, x, z) > .3 && GoTo(beast, x, z, dt * Strolling)) return;
             if (grazes) beast.Mood = Eats;
         }
         else if (grazes) beast.Mood = roll >= 92 && life.Timid ? Alert : Eats;
         else if (night && life.Pack && roll >= 90 && Grown(beast) && at % RestSeconds < HowlSeconds) beast.Mood = Howls;
+    }
+    /// <summary>What horses are fed with, and how far from the middle of the stack they stand, metres.</summary>
+    public const string HayPicture = "field_v1_straw"; private const double HayReach = 1.75;
+    private List<(double X, double Z)>? hayStacks;
+    private (double X, double Z)? HayNear(Actor beast)
+    {
+        hayStacks ??= [.. project.Placements.Where(p => p.PrefabId?.EndsWith(HayPicture, StringComparison.Ordinal) == true).Select(p => (p.X, p.Z + p.Height / 2))];
+        (double X, double Z)? best = null; var least = RoamRadius + 3;
+        foreach (var hay in hayStacks) if (Distance(beast.HomeX, beast.HomeZ, hay.X, hay.Z) is var far && far < least) (best, least) = (hay, far);
+        return best;
     }
     /// <summary>On painted land they do not keep to one place: the band wanders through it and comes back to its den, where it stays while there are pups.</summary>
     private void Roam(Band band)

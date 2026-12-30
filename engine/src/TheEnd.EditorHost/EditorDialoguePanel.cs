@@ -72,6 +72,7 @@ public sealed class DialogueGraphEditor : ContentControl
         ("change_relationship", "Изменить отношение"),
         ("grant_knowledge", "Передать слух/факт"),
         ("set_flag", "Установить флаг"),
+        ("teach_skill", "Научить умению (цель — id умения)"),
         ("set_weather", "Погода: rain, clear, auto; число — минут")
     ];
 
@@ -512,6 +513,26 @@ public sealed class DialogueGraphEditor : ContentControl
 
         ns.Children.Add(Ui.Label("Реплика (поддерживает {шаблоны})"));
         ns.Children.Add(textBox);
+
+        // How it is said, and how long the hero may think.
+        var moodCombo = new ComboBox { MinWidth = 130 };
+        foreach (var (id, name) in new[] { ("", "— по словам —"), ("neutral", "спокойно"), ("happy", "радостно"), ("angry", "зло"), ("sad", "грустно"), ("surprised", "удивлённо"), ("pain", "с болью"), ("disgust", "с отвращением") })
+            moodCombo.Items.Add(new ComboBoxItem { Content = name, Tag = id, IsSelected = (node.Emotion ?? "") == id });
+        moodCombo.SelectionChanged += (_, _) => { if (moodCombo.SelectedItem is ComboBoxItem { Tag: string mood }) UpdateCurrentNode(cur, node with { Emotion = mood.Length == 0 ? null : mood }); };
+        ns.Children.Add(Ui.Row(Ui.Label("Настроение: "), moodCombo));
+        if (node.Choices.Count > 0)
+        {
+            var timeBox = new TextBox { Text = node.AnswerSeconds?.ToString("0.#") ?? "", Width = 50, ToolTip = "Пусто — думать можно сколько угодно" };
+            timeBox.LostFocus += (_, _) =>
+            {
+                double? time = double.TryParse(timeBox.Text.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var s) && s > 0 ? Math.Clamp(s, 1, 120) : null;
+                if (time != node.AnswerSeconds) UpdateCurrentNode(cur, node with { AnswerSeconds = time });
+            };
+            var silentCombo = new ComboBox { MinWidth = 180 }; silentCombo.Items.Add(new ComboBoxItem { Content = "— разговор окончен —", Tag = "", IsSelected = string.IsNullOrEmpty(node.SilentChoiceId) });
+            foreach (var choice in node.Choices) silentCombo.Items.Add(new ComboBoxItem { Content = choice.Text, Tag = choice.Id, IsSelected = node.SilentChoiceId == choice.Id });
+            silentCombo.SelectionChanged += (_, _) => { if (silentCombo.SelectedItem is ComboBoxItem { Tag: string silent }) UpdateCurrentNode(cur, node with { SilentChoiceId = silent.Length == 0 ? null : silent }); };
+            ns.Children.Add(Ui.Row(Ui.Label("Время на ответ, с: "), timeBox, Ui.Label("Если промолчать: "), silentCombo));
+        }
 
         // Template snippet buttons
         var tplRow = new WrapPanel { Margin = new Thickness(0, 2, 0, 4) };
