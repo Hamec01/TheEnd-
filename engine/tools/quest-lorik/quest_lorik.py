@@ -1,9 +1,10 @@
 # Everything of the quest "И нету веры в павших" in one place: all places hang on the points below, so that it can be moved later.
+# Careful: since then the map was changed by hand. The room is 26 x 16 at x -1005 with pillars and finds, Lorik (look village_man_8, b_ragged_cloak) sits by the tavern: running this again would undo it.
 # quest_lorik.py <ops.json>; then tools/quest-marta/Program.cs puts the list into the map with "--quest quest_lorik_pavshie --own object-lorik-".
 import json,sys
 OUT=sys.argv[1]; ops=[]
 Q='quest_lorik_pavshie'; AFTER='quest_lorik_house'
-BEG=(20602.0,12402.0); HOUSE=(20597.0,12540.0)
+BEG=(20430.5,10893.6); HOUSE=(20597.0,12540.0)
 ROOM=dict(id='room-lorik-house',name='Дом под песком',kind='ruin',x=-1000,z=100,width=16,depth=10); rx,rz=ROOM['x'],ROOM['z']; MAGE=(rx+8.4,rz+3.4)
 def c(t,target=None,value=None,exp=None):
     r={'type':t}
@@ -69,8 +70,8 @@ dlg('dlg_lorik','Лорик',LOR,'offer',[
  N('later','Хорошо. Я буду на этом же месте.',ch=[A('l_later_end','Уйти.',close=True)]),
  N('thought','Ну что? Подумал?',when=FREE+[T('lorik_waits')],ch=[agree('l_yes','Да. Показывай, где это было.'),A('l_nope','Нет.',to='nope')]),
  N('nope','Дело хозяйское. Скелет никуда не денется. И я тоже.',ch=[A('l_nope_end','Уйти.',close=True)]),
- N('show','Вот где-то тут. Развалины, а за ними дом, его песком занесло, но вход видать. Ты только поосторожней: скелет реально могучий какой-то. Магия как-никак, не фокусы там какие-то.',ch=[A('l_show_end','Разберусь.',close=True)],emo='surprised'),
- N('wait','Ещё живой? И он, выходит, тоже. Развалины вон там, на юг от дороги, в песках.',when=[ACT,F('lorik_book')],ch=[A('l_wait_end','Иду.',close=True)]),
+ N('show','Вот где-то тут, далеко на юге, в песках. Развалины, а за ними дом, его песком занесло, но вход видать. Ты только поосторожней: скелет реально могучий какой-то. Магия как-никак, не фокусы там какие-то.',ch=[A('l_show_end','Разберусь.',close=True)],emo='surprised'),
+ N('wait','Ещё живой? И он, выходит, тоже. Развалины далеко на юге, в песках Тел\'фарена. Место я тебе отметил.',when=[ACT,F('lorik_book')],ch=[A('l_wait_end','Иду.',close=True)]),
  # He knows more than he has told.
  N('back','Вернулся... Живой. И как там? Угондошил?',when=[ACT,T('lorik_book')],ch=[A('l_truth','Ты ведь и не должен был убивать скелета. Так же?',to='truth'),A('l_take','На, держи мантию и посох.',to='took',do=[e('remove_item',ROBE,amount=1),e('remove_item',STAFF,amount=1)],need=[HAS(ROBE),HAS(STAFF)],why='мантии и посоха при тебе нет')],emo='surprised'),
  N('took','Погоди... и всё? Ни о чём не спросишь?',to='took2',emo='surprised'),
@@ -112,19 +113,19 @@ def ob(i,t,target,text,**k): return dict(id=i,type=t,targetId=target,count=1,tex
 def step(i,title,text,trs,objs,enter=None): return dict(id=i,title=title,journalText=text,objectives=objs,transitions=trs,onEnterEffects=enter or [],onCompleteEffects=[])
 DEADL=c('npcDead',LOR); ends=[tr('closed',70,[T('lorik_closed')],out='closed'),tr('unasked',66,[T('lorik_unasked')],out='unasked'),tr('gifted',65,[T('lorik_gifted')],out='gifted'),tr('gold',64,[T('lorik_gold')],out='gold'),tr('nothing',63,[T('lorik_nothing')],out='nothing'),tr('no_one',50,[DEADL],out='no_one')]
 steps=[
- step('go','Развалины в песках','Лорик показал место: развалины к югу от дороги, за ними дом, занесённый песком. Внутри скелет.',[tr('knows',60,[T('lorik_book')],'ask'),tr('inside',50,[c('heroInRoom',ROOM['id'])],'fight')],[ob('find','reachMarker','lorik_house_door','Найти дом под песком',targetX=HOUSE[0]-1,targetZ=HOUSE[1]+5,searchRadius=30,navigationHint='approximate_area')],[SET('lorik_begun')]),
+ step('go','Развалины в песках','Лорик показал место: развалины далеко на юге, в песках Тел\'фарена, за ними дом, занесённый песком. Внутри скелет.',[tr('knows',60,[T('lorik_book')],'ask'),tr('inside',50,[c('heroInRoom',ROOM['id'])],'fight')],[ob('find','reachMarker','lorik_house_door','Найти дом под песком',targetX=HOUSE[0]-1,targetZ=HOUSE[1]+5,searchRadius=30,navigationHint='approximate_area')],[SET('lorik_begun')]),
  step('fight','Скелет','Скелет сидит над телом мага и никого к нему не подпускает.',[tr('knows',60,[T('lorik_book')],'think'),tr('fell',50,[T('lorik_skeleton_dead')],'search')],[ob('kill','defeat',SK,'Победить скелета')]),
  step('search','Осмотреть дом','Скелет лёг рядом с магом. Осмотреть останки мага и забрать его вещи.',[tr('read',50,[T('lorik_book')],'think')],wait('search','Осмотреть останки мага')),
  step('think','Любовь зла','Скелета звали Милесана, и маг хотел её вернуть. Лорик знал об этом с самого начала.',[tr('ask',80,[T('lorik_ask')],'ask'),*ends],wait('think','Решить, что делать дальше')),
  step('ask','Спросить Лорика','Вернуться к Лорику и спросить, что было на самом деле.',ends,[ob('tell','talk',LOR,'Поговорить с Лориком')])]
 def outc(i,title,text,status,gold=0,xp=0): return dict(id=i,title=title,completeText=text,status=status,rewardGold=gold,rewardXp=xp)
-OUTS=[outc('closed','Любовь зла','Ты забрал вещи мага и никому ничего не сказал. Лорик так и сидит у дороги.','completed',0,180),
+OUTS=[outc('closed','Любовь зла','Ты забрал вещи мага и никому ничего не сказал. Лорик так и сидит у таверны.','completed',0,180),
  outc('unasked','Без вопросов','Ты отдал Лорику вещи и ни о чём не спросил. Он рассказал сам.','completed',0,260),
  outc('gifted','Довезти хоть что-то','Лорик понёс посох и мантию в Сад Аурелии. Первое дело за пятнадцать лет, которое он взялся довести до конца.','completed',0,320),
  outc('gold','Лопата и вино','Лорик взял сто золотых и пошёл хоронить мага и Милесану. Рядом.','completed',0,300),
- outc('nothing','Вслух','Ты сказал Лорику то, что он сам себе говорил пятнадцать лет. Он остался у дороги.','completed',0,260),
+ outc('nothing','Вслух','Ты сказал Лорику то, что он сам себе говорил пятнадцать лет. Он остался у таверны.','completed',0,260),
  outc('no_one','Спросить больше некого','Лорик мёртв. Почему всё вышло так, знает только записная книжка.','completed',0,180)]
-ops.append(dict(type='quest.upsert',quest=dict(id=Q,name='И нету веры в павших',giverCharacterId=LOR,summary="Старый солдат у дороги в Тел'фарене рассказал о скелете и вещах мёртвого мага.",offerText='Угондошь скелета.',hailText='Эй, добрый человек! Не проходи мимо!',progressText='Развалины к югу от дороги.',completeText='Любовь зла.',rewardGold=0,rewardXp=0,rewardItemIds=[],category='side',startMode='offer_and_accept',steps=steps,outcomes=OUTS,conditions=[],navigationHint='exact_marker')))
+ops.append(dict(type='quest.upsert',quest=dict(id=Q,name='И нету веры в павших',giverCharacterId=LOR,summary="Старый солдат, что просит милостыню у таверны «Тихий берег», рассказал о скелете и вещах мёртвого мага.",offerText='Угондошь скелета.',hailText='Эй, добрый человек! Не проходи мимо!',progressText='Развалины далеко на юге, в песках Тел\'фарена.',completeText='Любовь зла.',rewardGold=0,rewardXp=0,rewardItemIds=[],category='side',startMode='offer_and_accept',steps=steps,outcomes=OUTS,conditions=[],navigationHint='exact_marker')))
 # What happens in the house happens whoever sent the hero there; it is not seen in the journal.
 def quiet(i,trs): return dict(id=i,title='Тишина',journalText='',objectives=wait(i),onCompleteEffects=[],onEnterEffects=[],transitions=trs)
 found=tr('found',70,[OLD('lorik_shamed',6),F('lorik_found'),T('lorik_skeleton_dead'),c('heroInRoom',ROOM['id']),c('heroNotTalking')],'met',do=[e('play_scene','scene_lorik_found')])

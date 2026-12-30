@@ -44,6 +44,12 @@
       "name": "Тканевая перчатка",
       "baseColor": "#D8C6A7",
       "kind": "glove"
+    },
+    {
+      "id": "bone",
+      "name": "Костяная ладонь",
+      "baseColor": "#D6CBB8",
+      "kind": "skeleton"
     }
   ],
   "poses": [
@@ -1997,6 +2003,278 @@
       ],
       "worldWidth": 0.18,
       "sha256": "7e5dd6ed39fce0aca694d4f33c6469451c9dc8789709423d298d501212ce0ad4"
+    },
+    {
+      "id": "hand_cup_bone_right",
+      "file": "cup_bone_right.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Несёт мелкое, пьёт",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "6efcebaf38ae594a0187c2e6f9e821cd98a392e42ed4918f1a23f58e611d118b"
+    },
+    {
+      "id": "hand_cup_bone_left",
+      "file": "cup_bone_left.png",
+      "pose": "cup",
+      "poseName": "Пригоршня",
+      "usage": "Несёт мелкое, пьёт",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "9ff6a4bb5204eb51b30908ff31276f37624b6faec23c40eb40ce4f606aa90ca6"
+    },
+    {
+      "id": "hand_fist_bone_right",
+      "file": "fist_bone_right.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "129f586c3009545f846eb13fe055eabc547505ca67cf656126f4bb1a462e42d8"
+    },
+    {
+      "id": "hand_fist_bone_left",
+      "file": "fist_bone_left.png",
+      "pose": "fist",
+      "poseName": "Кулак",
+      "usage": "Удар без оружия",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "526226109cf47145d462d5ac96ad494ad026f0e0384458b1e60e666329f829c5"
+    },
+    {
+      "id": "hand_grip_bone_right",
+      "file": "grip_bone_right.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Держит оружие или инструмент",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "9e9d72988bce109f9a83d7d1a9d75facc6cd8b75165a57f30f3a2addd6fc4858"
+    },
+    {
+      "id": "hand_grip_bone_left",
+      "file": "grip_bone_left.png",
+      "pose": "grip",
+      "poseName": "Хват",
+      "usage": "Держит оружие или инструмент",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a0d57bca6f1cc3e5e19e5e91f0f370a47ed2a4fcda3846344408bc9a80920bac"
+    },
+    {
+      "id": "hand_open_bone_right",
+      "file": "open_bone_right.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "1d39c50ac73e4892034712634786a672eb450623e28800386475801fdc2d501e"
+    },
+    {
+      "id": "hand_open_bone_left",
+      "file": "open_bone_left.png",
+      "pose": "open",
+      "poseName": "Открытая ладонь",
+      "usage": "Остановка, приветствие, толчок",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "07f9f5a47a6f9a344babb0b74ace682b8d3c209a3e37291f07a933d34dbc7269"
+    },
+    {
+      "id": "hand_pinch_bone_right",
+      "file": "pinch_bone_right.png",
+      "pose": "pinch",
+      "poseName": "Щипок",
+      "usage": "Тонкая работа, тетива",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "428082fa2e3f82ce8c110e1b93654c3abc2b2c73ec61ce550a110f2f15a7259c"
+    },
+    {
+      "id": "hand_pinch_bone_left",
+      "file": "pinch_bone_left.png",
+      "pose": "pinch",
+      "poseName": "Щипок",
+      "usage": "Тонкая работа, тетива",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "ed3baf126d1f78545b11fbf8fdd9288debeec626b273abf1d9b12cd9c5abf397"
+    },
+    {
+      "id": "hand_point_bone_right",
+      "file": "point_bone_right.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Показывает направление",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "7e479f6ad5137be0330b107dfe7efe323cf7f018bb79c9cede7a32d6edfa58c2"
+    },
+    {
+      "id": "hand_point_bone_left",
+      "file": "point_bone_left.png",
+      "pose": "point",
+      "poseName": "Указание",
+      "usage": "Показывает направление",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "bcd3efe273022d25b2db8fcd933477781e22b6c101768f3b8152fa4794dbb8b0"
+    },
+    {
+      "id": "hand_relaxed_bone_right",
+      "file": "relaxed_bone_right.png",
+      "pose": "relaxed",
+      "poseName": "Расслабленная",
+      "usage": "Спокойная поза, посадка",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "7a2e3d3ff5178e062a2caee34a0be0095406a7d9b770169f2b618f7915624838"
+    },
+    {
+      "id": "hand_relaxed_bone_left",
+      "file": "relaxed_bone_left.png",
+      "pose": "relaxed",
+      "poseName": "Расслабленная",
+      "usage": "Спокойная поза, посадка",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "a20efbcf948ea82c574fa1509a70802c88cc429025679b7de3ef2c5ba2ac6231"
+    },
+    {
+      "id": "hand_two_bone_right",
+      "file": "two_bone_right.png",
+      "pose": "two",
+      "poseName": "Две фаланги",
+      "usage": "Жест, счёт",
+      "palette": "bone",
+      "direction": "right",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "24bdf4b308157b231adcd2502b19b032b24ee386308a749cf44b7a3aed21dd87"
+    },
+    {
+      "id": "hand_two_bone_left",
+      "file": "two_bone_left.png",
+      "pose": "two",
+      "poseName": "Две фаланги",
+      "usage": "Жест, счёт",
+      "palette": "bone",
+      "direction": "left",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "wristPivot": [
+        64,
+        16
+      ],
+      "worldWidth": 0.18,
+      "sha256": "d5fbcffdb3e3f62552547694e90047c9fcc3fdaac27a145a2a938a1b6c19c06a"
     }
   ]
 }

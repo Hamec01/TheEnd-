@@ -9,7 +9,7 @@
       "cellWidth": 1720,
       "cellHeight": 760,
       "frames": 1,
-      "sha256": "19cffdd5c1ba5cfcca0cd5e9b98b1fa9118cac8f259009f34ab3acdd3c1502f9"
+      "sha256": "85f9dec11fdca7f3f915a0a08d63c4f73dbf0278cd8e7c507b14b49334fcde92"
     },
     {
       "id": "book_turn",
@@ -19,7 +19,7 @@
       "frames": 6,
       "fps": 16,
       "playback": "once",
-      "sha256": "f8f90bd8bcc9927271ae07e6ec31134e6b07349403e4101c61586cc3b53a1b3f"
+      "sha256": "36e239311a3936d42632587a2cd904194479f81142ff48e9647a6d36ad9ca42a"
     },
     {
       "id": "open_sheet",
