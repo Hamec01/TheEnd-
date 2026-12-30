@@ -234,6 +234,9 @@ public sealed class EditorShell : Window
     public void Show(string id, bool activate = true)
     {
         var anchorable = Anchorable(id);
+        if (anchorable.IsHidden) anchorable.Show();
+        // A ready-made layout keeps the other panels hidden without a place of their own: there is nowhere to go back to, so one is found below.
+        if (anchorable.IsHidden) dock.Layout.Hidden.Remove(anchorable);
         if (anchorable.Parent is null)
         {
             // Forms are long: a new panel goes beside the tall side panels, not into a low strip at the bottom.
@@ -256,11 +259,17 @@ public sealed class EditorShell : Window
             {
                 var panes = dock.Layout.Descendents().OfType<LayoutAnchorablePane>().ToList();
                 var target = panes.FirstOrDefault(p => p.Children.Any(c => c.ContentId is "inspector" or "brush")) ?? panes.FirstOrDefault(p => p.Children.Any(c => c.ContentId == "project"));
-                if (target is null) { target = new LayoutAnchorablePane { DockWidth = new GridLength(360) }; dock.Layout.RootPanel.Children.Add(target); }
+                if (target is null)
+                {
+                    // Only the map is left: the panel stands on its right.
+                    target = new LayoutAnchorablePane { DockWidth = new GridLength(380) };
+                    var row = dock.Layout.Descendents().OfType<LayoutPanel>().LastOrDefault(p => p.Orientation == Orientation.Horizontal && p.Descendents().OfType<LayoutDocument>().Any(d => d.ContentId == "map"));
+                    if (row is null && dock.Layout.RootPanel is { } whole) { row = new LayoutPanel { Orientation = Orientation.Horizontal }; dock.Layout.RootPanel = row; row.Children.Add(whole); }
+                    row!.Children.Add(target);
+                }
                 target.Children.Add(anchorable);
             }
         }
-        if (anchorable.IsHidden) anchorable.Show();
         anchorable.IsSelected = true; if (activate) anchorable.IsActive = true;
     }
 

@@ -94,7 +94,7 @@ public sealed partial class GameWorld
         {
             if (!village.Work.ContainsKey(trade) || people.Any(s => s.CurrentRole == trade)) continue; bool Needed(string role) => role is Trades.Farmer or Trades.Baker or Trades.Trader or Trades.Gatherer;
             var who = people.Where(s => !Needed(s.CurrentRole) || people.Count(o => o.CurrentRole == s.CurrentRole) > 1).OrderBy(s => s.CurrentRole.Length > 0 && people.Count(o => o.CurrentRole == s.CurrentRole) == 1).ThenBy(s => Trades.ByHeart(s.Personality).ToList().FindIndex(t => t.Id == trade)).ThenBy(s => s.NpcId, StringComparer.Ordinal).FirstOrDefault(); if (who is null) return;
-            npcStates[who.NpcId] = who with { CurrentRole = trade, CurrentActivity = "idle", Needs = who.Needs with { JobSatisfaction = 65 } }; spots.Remove(who.NpcId); if (who.Stock.Count == 0) FirstStock(who.NpcId); people = PeopleOf(village);
+            npcStates[who.NpcId] = who with { CurrentRole = trade, CurrentActivity = "idle", Needs = who.Needs with { JobSatisfaction = 65 } }; spots.Remove(who.NpcId); if (who.CurrentRole == Trades.Farmer) LeaveHarvest(village, who.NpcId); if (who.Stock.Count == 0) FirstStock(who.NpcId); people = PeopleOf(village);
         }
     }
     private static bool HasMarket(Village village) => village.Stalls.Count > 0;

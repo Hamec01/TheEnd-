@@ -33,11 +33,11 @@ public sealed partial class GameWorld
     private string? BarnOf(NpcSocialState who) => who.CurrentRole == Trades.Farmer ? VillageOf(who)?.Barn : null;
     /// <summary>Where the things of this one are: a ploughman's in the barn, if there is one, else at home.</summary>
     private string YardKey(NpcSocialState who) => BarnOf(who) ?? who.HomePlacementId ?? who.NpcId;
-    /// <summary>Who ploughs no more leaves the harvest in the barn, to those who still do.</summary>
+    /// <summary>Who ploughs no more leaves the harvest in the barn, to those who still do; only a new baker or trader takes the flour along.</summary>
     private void LeaveHarvest(Village village, string npcId)
     {
         if (village.Barn is null || npcStates[npcId].CurrentRole == Trades.Farmer || PeopleOf(village).Where(s => s.CurrentRole == Trades.Farmer).MinBy(s => s.NpcId, StringComparer.Ordinal) is not { } heir) return;
-        foreach (var item in new[] { Goods.Sheaf, Goods.Straw, Goods.Grain }) if (Stored(npcStates[npcId], item) is > 0 and var many) { Store(npcId, item, -many); Store(heir.NpcId, item, many); }
+        foreach (var item in new[] { Goods.Sheaf, Goods.Straw, Goods.Grain, Goods.Flour }) if ((item != Goods.Flour || npcStates[npcId].CurrentRole is not (Trades.Baker or Trades.Trader)) && Stored(npcStates[npcId], item) is > 0 and var many) { Store(npcId, item, -many); Store(heir.NpcId, item, many); }
     }
     private bool Roofed(string yard) => DoorsById.ContainsKey(yard) || villages?.Any(v => v.Barn == yard || v.Bakery == yard) == true;
     private RoomDefinition? RoomOf(string yard) => DoorsById.TryGetValue(yard, out var door) && door.RoomId is { } id ? project.Rooms.Find(r => r.Id == id) : null;
