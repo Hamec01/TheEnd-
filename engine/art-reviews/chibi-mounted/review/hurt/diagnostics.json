@@ -1,0 +1,6666 @@
+{
+  "formatVersion": 1,
+  "paletteVersion": 1,
+  "anatomyColors": {
+    "leftArm": "#E53935",
+    "rightArm": "#27AE60",
+    "leftLeg": "#F28C28",
+    "rightLeg": "#2878E0",
+    "torso": "#17191D",
+    "pelvis": "#9356C7",
+    "head": "#A3A7AE"
+  },
+  "depthColors": {
+    "FAR_BACK": "#6385C4",
+    "FAR_LIMB": "#4CA6FF",
+    "BODY_BACK": "#8D929C",
+    "BODY": "#A3A7AE",
+    "CROSS_BODY": "#FFCE5C",
+    "BODY_FRONT": "#B5B9C2",
+    "NEAR_LIMB": "#69D98E",
+    "HAND_FRONT": "#FF737D",
+    "EQUIPMENT_FRONT": "#DFA3FF"
+  },
+  "entityId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_hurt__right",
+  "templateId": "chibi_token_skin_mounted_horse_common_bay_tack_1",
+  "clip": {
+    "id": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_hurt",
+    "name": "mounted_hurt",
+    "durationMs": 571.4285714285714,
+    "fps": 24
+  },
+  "markers": [
+    {
+      "label": "Готовность",
+      "timeMs": 0
+    },
+    {
+      "label": "Подготовка",
+      "timeMs": 125.71428571428572
+    },
+    {
+      "label": "Вершина",
+      "timeMs": 217.14285714285714
+    },
+    {
+      "label": "Контакт / толчок",
+      "timeMs": 285.7142857142857
+    },
+    {
+      "label": "Амортизация",
+      "timeMs": 400
+    },
+    {
+      "label": "Возврат",
+      "timeMs": 571.4285714285714
+    }
+  ],
+  "options": {
+    "mode": "rig",
+    "depthShading": true,
+    "markers": true,
+    "showEquipment": true
+  },
+  "columns": [
+    {
+      "mode": "normal",
+      "label": "NORMAL"
+    },
+    {
+      "mode": "rig",
+      "label": "RIG COLORS"
+    },
+    {
+      "mode": "depth",
+      "label": "DEPTH COLORS"
+    },
+    {
+      "mode": "skeleton",
+      "label": "SKELETON"
+    }
+  ],
+  "camera": {
+    "x": -414.4761904761904,
+    "y": -622.5980952380952,
+    "size": 828.9523809523808
+  },
+  "warnings": [],
+  "samples": [
+    {
+      "label": "Готовность",
+      "timeMs": 0,
+      "frame": 0,
+      "facing": "right",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": -8.333333333333334,
+          "y": -254.76190476190476,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": 145.23809523809524,
+          "y": -322.6190476190476,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": 13.095238095238093,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": 13.095238095238093,
+          "y": -286.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": 13.095238095238093,
+          "y": -316.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": 23.095238095238095,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 23.095238095238095,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": -40.904761904761905,
+          "y": -302.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": 98.09523809523809,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": 13.095238095238093,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": 118.09523809523809,
+          "y": -397.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": 13.095238095238093,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": -61.904761904761905,
+          "y": -314.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": 153.0952380952381,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": 13.095238095238093,
+          "y": -286.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": 13.095238095238093,
+          "y": -286.0952380952381,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": 57.095238095238095,
+          "y": -298.0952380952381,
+          "rotation": -45,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": 23.095238095238095,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            -51.904761904761905,
+            -331.5952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -51.904761904761905,
+            "minY": -331.5952380952381,
+            "maxX": 78.0952380952381,
+            "maxY": -240.59523809523807
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -50,
+            "minY": -380,
+            "maxX": 250,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865476,
+            57.095238095238095,
+            -298.0952380952381
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 30.225180410149292,
+            "minY": -324.96529578032687,
+            "maxX": 83.9652957803269,
+            "maxY": -271.2251804101493
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            23.095238095238095,
+            -307.0952380952381
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 23.095238095238095,
+            "minY": -307.0952380952381,
+            "maxX": 23.095238095238095,
+            "maxY": -307.0952380952381
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            13.095238095238093,
+            -386.0952380952381
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -53.904761904761905,
+            "minY": -464.0952380952381,
+            "maxX": 80.09523809523809,
+            "maxY": -308.0952380952381
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            -9.404761904761907,
+            -394.5952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -9.404761904761907,
+            "minY": -394.5952380952381,
+            "maxX": 55.595238095238095,
+            "maxY": -369.5952380952381
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            7.095238095238093,
+            -352.0952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": 7.095238095238093,
+            "minY": -352.0952380952381,
+            "maxX": 43.095238095238095,
+            "maxY": -328.0952380952381
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            -61.404761904761905,
+            -470.5952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -61.404761904761905,
+            "minY": -470.5952380952381,
+            "maxX": 87.5952380952381,
+            "maxY": -331.5952380952381
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            13.095238095238093,
+            -286.0952380952381
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -48.904761904761905,
+            "minY": -332.0952380952381,
+            "maxX": 75.09523809523809,
+            "maxY": -240.09523809523807
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            13.095238095238093,
+            -386.0952380952381
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -53.904761904761905,
+            "minY": -464.0952380952381,
+            "maxX": 80.09523809523809,
+            "maxY": -308.0952380952381
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Подготовка",
+      "timeMs": 125.71428571428572,
+      "frame": 3.0171428571428573,
+      "facing": "right",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": -8.333333333333334,
+          "y": -241.66666666666666,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": 147.61904761904762,
+          "y": -319.04761904761904,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": 10.088133537543973,
+          "y": -231,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": 4.227324780997322,
+          "y": -272.58907213102003,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": 0.041032812035428634,
+          "y": -302.2955522246058,
+          "rotation": -2.2459937628503326,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": 11.199080433919239,
+          "y": -294.77903885285065,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 11.199080433919239,
+          "y": -294.77903885285065,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": -51.47702843757,
+          "y": -280.897202636801,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": 85.46528066788355,
+          "y": -305.2447687752554,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": 10.088133537543973,
+          "y": -231,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": 92.71072482338836,
+          "y": -397.1550703686538,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": 10.088133537543973,
+          "y": -231,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": -73.94608129066478,
+          "y": -289.84939029596194,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": 148.71837397427737,
+          "y": -250.53602918848884,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": 4.227324780997322,
+          "y": -272.58907213102003,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": 4.227324780997322,
+          "y": -272.58907213102003,
+          "rotation": -8.021406295894034,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": 46.12231213067163,
+          "y": -290.6115590562651,
+          "rotation": -53.02140629589403,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": 11.199080433919239,
+          "y": -294.77903885285065,
+          "rotation": -8.021406295894034,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            0.9902160031195243,
+            -0.13954306563206312,
+            0.13954306563206312,
+            0.9902160031195243,
+            -66.48592490803063,
+            -308.5736010068743
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -66.48592490803063,
+            "minY": -326.7141995390425,
+            "maxX": 74.94057447002527,
+            "maxY": -218.46394472299758
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -50,
+            "minY": -380,
+            "maxX": 250,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.6015166026692639,
+            -0.7988602986212463,
+            0.7988602986212463,
+            0.6015166026692639,
+            46.12231213067163,
+            -290.6115590562651
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 19.51515100615194,
+            "minY": -317.21872018078477,
+            "maxX": 72.72947325519132,
+            "maxY": -264.0043979317454
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            11.199080433919239,
+            -294.77903885285065
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 11.199080433919239,
+            "minY": -294.77903885285065,
+            "maxX": 11.199080433919239,
+            "maxY": -294.77903885285065
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9992317789240315,
+            -0.039189947541625955,
+            0.039189947541625955,
+            0.9992317789240315,
+            -2.7022635158783883,
+            -372.24177674928796
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -72.70760861203532,
+            "minY": -452.80758199065133,
+            "maxX": 67.30308158027854,
+            "maxY": -291.6759715079246
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            0.9992317789240315,
+            -0.039189947541625955,
+            0.039189947541625955,
+            0.9992317789240315,
+            -25.518093095772915,
+            -379.8534730504557
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -25.518093095772915,
+            "minY": -382.4008196406614,
+            "maxX": 40.41172122282978,
+            "maxY": -354.8726785773549
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            0.9992317789240315,
+            -0.039189947541625955,
+            0.039189947541625955,
+            0.9992317789240315,
+            -7.365195973007294,
+            -338.03275658062114
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -7.365195973007294,
+            "minY": -339.4435946921197,
+            "maxX": 29.54770680925686,
+            "maxY": -314.05119388644437
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            0.9992317789240315,
+            -0.039189947541625955,
+            0.039189947541625955,
+            0.9992317789240315,
+            -80.45658161298613,
+            -453.7572109765175
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -80.45658161298613,
+            "minY": -459.5965131602198,
+            "maxX": 73.87635615498056,
+            "maxY": -314.86399370607717
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9902160031195243,
+            -0.13954306563206312,
+            0.13954306563206312,
+            0.9902160031195243,
+            4.227324780997322,
+            -272.58907213102003
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -63.58504843148809,
+            "minY": -326.7906783437061,
+            "maxX": 72.03969799348273,
+            "maxY": -218.387465918334
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9992317789240315,
+            -0.039189947541625955,
+            0.039189947541625955,
+            0.9992317789240315,
+            -2.7022635158783883,
+            -372.24177674928796
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -72.70760861203532,
+            "minY": -452.80758199065133,
+            "maxX": 67.30308158027854,
+            "maxY": -291.6759715079246
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Вершина",
+      "timeMs": 217.14285714285714,
+      "frame": 5.211428571428572,
+      "facing": "right",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": -8.333333333333334,
+          "y": -241.66666666666666,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": 147.61904761904762,
+          "y": -201.19047619047618,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": 8.213020755828369,
+          "y": -231,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": -1.7228953705099368,
+          "y": -271.80781261879116,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": -8.81997831789444,
+          "y": -300.95625020364196,
+          "rotation": -3.8315629701967655,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": 3.025292427937851,
+          "y": -294.57741324398154,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 3.025292427937851,
+          "y": -294.57741324398154,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": -57.97519392851316,
+          "y": -274.5788966920862,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": 75.8963863900649,
+          "y": -312.3201206124428,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": 8.213020755828369,
+          "y": -231,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": 74.03742927114527,
+          "y": -404.49682199858495,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": 8.213020755828369,
+          "y": -231,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": -81.21793341686252,
+          "y": -281.27031366285735,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": 144.23906281846556,
+          "y": -264.1197204211277,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": -1.7228953705099368,
+          "y": -271.80781261879116,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": -1.7228953705099368,
+          "y": -271.80781261879116,
+          "rotation": -13.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": 38.1893132416508,
+          "y": -293.87624264222876,
+          "rotation": -58.68415346498843,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": 3.025292427937851,
+          "y": -294.57741324398154,
+          "rotation": -13.68415346498843,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            0.971614586161694,
+            -0.23656943157948346,
+            0.23656943157948346,
+            0.971614586161694,
+            -75.64175260788654,
+            -300.63926323648184
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -75.64175260788654,
+            "minY": -331.3932893418147,
+            "maxX": 72.19596186686668,
+            "maxY": -212.22233589576769
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -50,
+            "minY": -380,
+            "maxX": 250,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.5197554132833953,
+            -0.8543151118659946,
+            0.8543151118659946,
+            0.5197554132833953,
+            38.1893132416508,
+            -293.87624264222876
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 12.081973263812394,
+            "minY": -319.9835826200672,
+            "maxX": 64.2966532194892,
+            "maxY": -267.76890266439034
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            3.025292427937851,
+            -294.57741324398154
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 3.025292427937851,
+            "minY": -294.57741324398154,
+            "maxX": 3.025292427937851,
+            "maxY": -294.57741324398154
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9977648080770969,
+            -0.06682355694569014,
+            0.06682355694569014,
+            0.9977648080770969,
+            -13.49762730409275,
+            -370.79978676903875
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -85.56010688702207,
+            "minY": -453.1026201144135,
+            "maxX": 58.564852278836575,
+            "maxY": -288.49695342366397
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            0.9977648080770969,
+            -0.06682355694569014,
+            0.06682355694569014,
+            0.9977648080770969,
+            -36.515335719865796,
+            -377.777257606416
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -36.515335719865796,
+            "minY": -382.1207888078859,
+            "maxX": 30.009965728787755,
+            "maxY": -352.8331374044886
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            0.9977648080770969,
+            -0.06682355694569014,
+            0.06682355694569014,
+            0.9977648080770969,
+            -17.212215216401866,
+            -336.4748419527433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -17.212215216401866,
+            "minY": -338.8804900027881,
+            "maxX": 20.311083241070186,
+            "maxY": -312.52848655889295
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            0.9977648080770969,
+            -0.06682355694569014,
+            0.06682355694569014,
+            0.9977648080770969,
+            -93.47769606774729,
+            -450.13255805909955
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -93.47769606774729,
+            "minY": -460.0892680440074,
+            "maxX": 64.47773475119108,
+            "maxY": -311.4432497363831
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.971614586161694,
+            -0.23656943157948346,
+            0.23656943157948346,
+            0.971614586161694,
+            -1.7228953705099368,
+            -271.80781261879116
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -72.84519356519121,
+            "minY": -331.16938834015707,
+            "maxX": 69.39940282417135,
+            "maxY": -212.44623689742525
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9977648080770969,
+            -0.06682355694569014,
+            0.06682355694569014,
+            0.9977648080770969,
+            -13.49762730409275,
+            -370.79978676903875
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -85.56010688702207,
+            "minY": -453.1026201144135,
+            "maxX": 58.564852278836575,
+            "maxY": -288.49695342366397
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Контакт / толчок",
+      "timeMs": 285.7142857142857,
+      "frame": 6.857142857142857,
+      "facing": "right",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": -8.333333333333334,
+          "y": -242.85714285714286,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": 146.42857142857142,
+          "y": -285.7142857142857,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": 11.095238095238093,
+          "y": -232.1904761904762,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": 6.705042637996625,
+          "y": -273.96039579594367,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": 3.5691887399670046,
+          "y": -303.7960526569919,
+          "rotation": -1.6799999999999953,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": 14.455163863058623,
+          "y": -295.890640231354,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 14.455163863058623,
+          "y": -295.890640231354,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": -48.6715951241726,
+          "y": -284.22820910538275,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": 89.04430601567911,
+          "y": -303.730274976428,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": 11.095238095238093,
+          "y": -232.1904761904762,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": 99.52718222895571,
+          "y": -395.32781482492567,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": 11.095238095238093,
+          "y": -232.1904761904762,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": -70.8108964861182,
+          "y": -293.96737412118125,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": 150.32830344679635,
+          "y": -246.82446104794778,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": 6.705042637996625,
+          "y": -273.96039579594367,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": 6.705042637996625,
+          "y": -273.96039579594367,
+          "rotation": -6.000000000000032,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": 49.209664474988806,
+          "y": -290.49391092413975,
+          "rotation": -51.00000000000003,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": 14.455163863058623,
+          "y": -295.890640231354,
+          "rotation": -6.000000000000032,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            0.9945218953682733,
+            -0.10452846326765401,
+            0.10452846326765401,
+            0.9945218953682733,
+            -62.6949256396194,
+            -312.4167919228026
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -62.6949256396194,
+            "minY": -326.00549214759764,
+            "maxX": 76.10501091561265,
+            "maxY": -221.9152994442897
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -50,
+            "minY": -380,
+            "maxX": 250,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.6293203910498371,
+            -0.7771459614569712,
+            0.7771459614569712,
+            0.6293203910498371,
+            49.209664474988806,
+            -290.49391092413975
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 22.486803777359448,
+            "minY": -317.2167716217691,
+            "maxX": 75.93252517261817,
+            "maxY": -263.7710502265104
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            14.455163863058623,
+            -295.890640231354
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 14.455163863058623,
+            "minY": -295.890640231354,
+            "maxX": 14.455163863058623,
+            "maxY": -295.890640231354
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.999570154695225,
+            -0.02931733007222824,
+            0.02931733007222824,
+            0.999570154695225,
+            1.5169756349110277,
+            -373.7659634856576
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -67.74097647530284,
+            "minY": -453.69669666672445,
+            "maxX": 70.77492774512491,
+            "maxY": -293.83523030459077
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            0.999570154695225,
+            -0.02931733007222824,
+            0.02931733007222824,
+            0.999570154695225,
+            -21.222550151345477,
+            -381.6026698739419
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -21.222550151345477,
+            "minY": -383.50829632863673,
+            "maxX": 44.48244315564986,
+            "maxY": -356.6134160065613
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            0.999570154695225,
+            -0.02931733007222824,
+            0.02931733007222824,
+            0.999570154695225,
+            -3.483656070804563,
+            -339.60467424558664
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -3.483656070804563,
+            "minY": -340.66009812818686,
+            "maxX": 33.20448541995702,
+            "maxY": -315.61499053290123
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            0.999570154695225,
+            -0.02931733007222824,
+            0.02931733007222824,
+            0.999570154695225,
+            -75.42831528098652,
+            -456.0455004670232
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -75.42831528098652,
+            "minY": -460.4137826477852,
+            "maxX": 77.58274664864173,
+            "maxY": -317.10524896438693
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9945218953682733,
+            -0.10452846326765401,
+            0.10452846326765401,
+            0.9945218953682733,
+            6.705042637996625,
+            -273.96039579594367
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -59.7636241851484,
+            "minY": -326.1891677054788,
+            "maxX": 73.17370946114166,
+            "maxY": -221.73162388640856
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.999570154695225,
+            -0.02931733007222824,
+            0.02931733007222824,
+            0.999570154695225,
+            1.5169756349110277,
+            -373.7659634856576
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -67.74097647530284,
+            "minY": -453.69669666672445,
+            "maxX": 70.77492774512491,
+            "maxY": -293.83523030459077
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Амортизация",
+      "timeMs": 400,
+      "frame": 9.6,
+      "facing": "right",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": -8.333333333333334,
+          "y": -234.52380952380952,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": 146.42857142857142,
+          "y": -278.57142857142856,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": 13.932183403719316,
+          "y": -223.85714285714286,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": 15.772133228348626,
+          "y": -265.8168209379247,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": 17.086383103083847,
+          "y": -295.7880195670546,
+          "rotation": 0.7030340591242026,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": 26.682507683706582,
+          "y": -286.35857668673725,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 26.682507683706582,
+          "y": -286.35857668673725,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": -37.47509103755975,
+          "y": -284.1671099813174,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": 101.61050425653134,
+          "y": -283.0729519998992,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": 13.932183403719316,
+          "y": -223.85714285714286,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": 125.53405296682362,
+          "y": -372.11038130413215,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": 13.932183403719316,
+          "y": -223.85714285714286,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": -57.92923012805661,
+          "y": -297.075564345284,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": 153.79777700632553,
+          "y": -217.72397677504517,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": 15.772133228348626,
+          "y": -265.8168209379247,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": 15.772133228348626,
+          "y": -265.8168209379247,
+          "rotation": 2.510835925443668,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": 60.25559116763324,
+          "y": -275.8777339066317,
+          "rotation": -42.489164074556335,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": 26.682507683706582,
+          "y": -286.35857668673725,
+          "rotation": 2.510835925443668,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            0.9990399543043302,
+            0.0438083291578407,
+            -0.0438083291578407,
+            0.9990399543043302,
+            -47.1721848247511,
+            -314.1206802540314
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -51.1587427781146,
+            "minY": -314.1206802540314,
+            "maxX": 82.70300923481184,
+            "maxY": -217.51296162181808
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -50,
+            "minY": -380,
+            "maxX": 250,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.737405092984852,
+            -0.6754507597449289,
+            0.6754507597449289,
+            0.737405092984852,
+            60.25559116763324,
+            -275.8777339066317
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 33.41132996576741,
+            "minY": -302.72199510849754,
+            "maxX": 87.09985236949908,
+            "maxY": -249.03347270476587
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            26.682507683706582,
+            -286.35857668673725
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 26.682507683706582,
+            "minY": -286.35857668673725,
+            "maxX": 26.682507683706582,
+            "maxY": -286.35857668673725
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9999247213154878,
+            0.012269951187511743,
+            -0.012269951187511743,
+            0.9999247213154878,
+            17.94527968620967,
+            -365.7827500591388
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -50.00673283455393,
+            "minY": -444.5989650513101,
+            "maxX": 85.89729220697328,
+            "maxY": -286.9665350669675
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            0.9999247213154878,
+            0.012269951187511743,
+            -0.012269951187511743,
+            0.9999247213154878,
+            -4.448731958294957,
+            -374.5581840920394
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -4.75548073798275,
+            "minY": -374.5581840920394,
+            "maxX": 60.54637492721176,
+            "maxY": -348.76251923196395
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            0.9999247213154878,
+            0.012269951187511743,
+            -0.012269951187511743,
+            0.9999247213154878,
+            11.528553017941343,
+            -331.8589292415372
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": 11.234074189441062,
+            "minY": -331.8589292415372,
+            "maxX": 47.5258429852989,
+            "maxY": -307.4190176872151
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            0.9999247213154878,
+            0.012269951187511743,
+            -0.012269951187511743,
+            0.9999247213154878,
+            -55.51230117644943,
+            -451.1905003737671
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -57.21782439151356,
+            "minY": -451.1905003737671,
+            "maxX": 93.47648229955826,
+            "maxY": -310.37274138397504
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9990399543043302,
+            0.0438083291578407,
+            -0.0438083291578407,
+            0.9990399543043302,
+            15.772133228348626,
+            -265.8168209379247
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -48.18352707978052,
+            "minY": -314.48877524371005,
+            "maxX": 79.72779353647778,
+            "maxY": -217.1448666321394
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.9999247213154878,
+            0.012269951187511743,
+            -0.012269951187511743,
+            0.9999247213154878,
+            17.94527968620967,
+            -365.7827500591388
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -50.00673283455393,
+            "minY": -444.5989650513101,
+            "maxX": 85.89729220697328,
+            "maxY": -286.9665350669675
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Возврат",
+      "timeMs": 571.4285714285714,
+      "frame": 13.714285714285714,
+      "facing": "right",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": -8.333333333333334,
+          "y": -255.95238095238096,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": 146.42857142857142,
+          "y": -298.8095238095238,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": 13.095238095238093,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": 13.095238095238093,
+          "y": -287.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": 13.095238095238093,
+          "y": -317.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": 23.095238095238095,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 23.095238095238095,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": -40.904761904761905,
+          "y": -303.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": 98.09523809523809,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": 13.095238095238093,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": 118.09523809523809,
+          "y": -398.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": 13.095238095238093,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": -61.904761904761905,
+          "y": -315.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": 153.0952380952381,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": 13.095238095238093,
+          "y": -287.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": 13.095238095238093,
+          "y": -287.28571428571433,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": 57.095238095238095,
+          "y": -299.28571428571433,
+          "rotation": -45,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": 23.095238095238095,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            -51.904761904761905,
+            -332.78571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -51.904761904761905,
+            "minY": -332.78571428571433,
+            "maxX": 78.0952380952381,
+            "maxY": -241.78571428571433
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -50,
+            "minY": -380,
+            "maxX": 250,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.7071067811865475,
+            0.7071067811865476,
+            57.095238095238095,
+            -299.28571428571433
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 30.225180410149292,
+            "minY": -326.15577197080313,
+            "maxX": 83.9652957803269,
+            "maxY": -272.41565660062554
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            23.095238095238095,
+            -308.28571428571433
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": 23.095238095238095,
+            "minY": -308.28571428571433,
+            "maxX": 23.095238095238095,
+            "maxY": -308.28571428571433
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            13.095238095238093,
+            -387.28571428571433
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -53.904761904761905,
+            "minY": -465.28571428571433,
+            "maxX": 80.09523809523809,
+            "maxY": -309.28571428571433
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            -9.404761904761907,
+            -395.78571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -9.404761904761907,
+            "minY": -395.78571428571433,
+            "maxX": 55.595238095238095,
+            "maxY": -370.78571428571433
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            7.095238095238093,
+            -353.28571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": 7.095238095238093,
+            "minY": -353.28571428571433,
+            "maxX": 43.095238095238095,
+            "maxY": -329.28571428571433
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            -61.404761904761905,
+            -471.78571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -61.404761904761905,
+            "minY": -471.78571428571433,
+            "maxX": 87.5952380952381,
+            "maxY": -332.78571428571433
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            13.095238095238093,
+            -287.28571428571433
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -48.904761904761905,
+            "minY": -333.28571428571433,
+            "maxX": 75.09523809523809,
+            "maxY": -241.28571428571433
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            13.095238095238093,
+            -387.28571428571433
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -53.904761904761905,
+            "minY": -465.28571428571433,
+            "maxX": 80.09523809523809,
+            "maxY": -309.28571428571433
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Готовность",
+      "timeMs": 0,
+      "frame": 0,
+      "facing": "left",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": 8.333333333333334,
+          "y": -254.76190476190476,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": -145.23809523809524,
+          "y": -322.6190476190476,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": -13.095238095238093,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": -13.095238095238093,
+          "y": -286.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": -13.095238095238093,
+          "y": -316.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": -23.095238095238095,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -23.095238095238095,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": 40.904761904761905,
+          "y": -302.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": -98.09523809523809,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": -13.095238095238093,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": -118.09523809523809,
+          "y": -397.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": -13.095238095238093,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": 61.904761904761905,
+          "y": -314.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": -153.0952380952381,
+          "y": -244.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": -13.095238095238093,
+          "y": -286.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": -13.095238095238093,
+          "y": -286.0952380952381,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": -57.095238095238095,
+          "y": -298.0952380952381,
+          "rotation": 45,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": -23.095238095238095,
+          "y": -307.0952380952381,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            51.904761904761905,
+            -331.5952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -78.0952380952381,
+            "minY": -331.5952380952381,
+            "maxX": 51.904761904761905,
+            "maxY": -240.59523809523807
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -250,
+            "minY": -380,
+            "maxX": 50,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.7071067811865476,
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865476,
+            -57.095238095238095,
+            -298.0952380952381
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -83.9652957803269,
+            "minY": -324.96529578032687,
+            "maxX": -30.225180410149292,
+            "maxY": -271.2251804101493
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            -23.095238095238095,
+            -307.0952380952381
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -23.095238095238095,
+            "minY": -307.0952380952381,
+            "maxX": -23.095238095238095,
+            "maxY": -307.0952380952381
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -13.095238095238093,
+            -386.0952380952381
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -80.09523809523809,
+            "minY": -464.0952380952381,
+            "maxX": 53.904761904761905,
+            "maxY": -308.0952380952381
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            9.404761904761907,
+            -394.5952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -55.595238095238095,
+            "minY": -394.5952380952381,
+            "maxX": 9.404761904761907,
+            "maxY": -369.5952380952381
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -7.095238095238093,
+            -352.0952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -43.095238095238095,
+            "minY": -352.0952380952381,
+            "maxX": -7.095238095238093,
+            "maxY": -328.0952380952381
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            61.404761904761905,
+            -470.5952380952381
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -87.5952380952381,
+            "minY": -470.5952380952381,
+            "maxX": 61.404761904761905,
+            "maxY": -331.5952380952381
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -13.095238095238093,
+            -286.0952380952381
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -75.09523809523809,
+            "minY": -332.0952380952381,
+            "maxX": 48.904761904761905,
+            "maxY": -240.09523809523807
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -13.095238095238093,
+            -386.0952380952381
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -80.09523809523809,
+            "minY": -464.0952380952381,
+            "maxX": 53.904761904761905,
+            "maxY": -308.0952380952381
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Подготовка",
+      "timeMs": 125.71428571428572,
+      "frame": 3.0171428571428573,
+      "facing": "left",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": 8.333333333333334,
+          "y": -241.66666666666666,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": -147.61904761904762,
+          "y": -319.04761904761904,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": -10.088133537543973,
+          "y": -231,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": -4.227324780997322,
+          "y": -272.58907213102003,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": -0.041032812035428634,
+          "y": -302.2955522246058,
+          "rotation": 2.2459937628503326,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": -11.199080433919239,
+          "y": -294.77903885285065,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -11.199080433919239,
+          "y": -294.77903885285065,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": 51.47702843757,
+          "y": -280.897202636801,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": -85.46528066788355,
+          "y": -305.2447687752554,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": -10.088133537543973,
+          "y": -231,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": -92.71072482338836,
+          "y": -397.1550703686538,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": -10.088133537543973,
+          "y": -231,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": 73.94608129066478,
+          "y": -289.84939029596194,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": -148.71837397427737,
+          "y": -250.53602918848884,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": -4.227324780997322,
+          "y": -272.58907213102003,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": -4.227324780997322,
+          "y": -272.58907213102003,
+          "rotation": 8.021406295894034,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": -46.12231213067163,
+          "y": -290.6115590562651,
+          "rotation": 53.02140629589403,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": -11.199080433919239,
+          "y": -294.77903885285065,
+          "rotation": 8.021406295894034,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            -0.9902160031195243,
+            -0.13954306563206312,
+            -0.13954306563206312,
+            0.9902160031195243,
+            66.48592490803063,
+            -308.5736010068743
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -74.94057447002527,
+            "minY": -326.7141995390425,
+            "maxX": 66.48592490803063,
+            "maxY": -218.46394472299758
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -250,
+            "minY": -380,
+            "maxX": 50,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.6015166026692639,
+            -0.7988602986212463,
+            -0.7988602986212463,
+            0.6015166026692639,
+            -46.12231213067163,
+            -290.6115590562651
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -72.72947325519132,
+            "minY": -317.21872018078477,
+            "maxX": -19.51515100615194,
+            "maxY": -264.0043979317454
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            -11.199080433919239,
+            -294.77903885285065
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -11.199080433919239,
+            "minY": -294.77903885285065,
+            "maxX": -11.199080433919239,
+            "maxY": -294.77903885285065
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9992317789240315,
+            -0.039189947541625955,
+            -0.039189947541625955,
+            0.9992317789240315,
+            2.7022635158783883,
+            -372.24177674928796
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -67.30308158027854,
+            "minY": -452.80758199065133,
+            "maxX": 72.70760861203532,
+            "maxY": -291.6759715079246
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            -0.9992317789240315,
+            -0.039189947541625955,
+            -0.039189947541625955,
+            0.9992317789240315,
+            25.518093095772915,
+            -379.8534730504557
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -40.41172122282978,
+            "minY": -382.4008196406614,
+            "maxX": 25.518093095772915,
+            "maxY": -354.8726785773549
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            -0.9992317789240315,
+            -0.039189947541625955,
+            -0.039189947541625955,
+            0.9992317789240315,
+            7.365195973007294,
+            -338.03275658062114
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -29.54770680925686,
+            "minY": -339.4435946921197,
+            "maxX": 7.365195973007294,
+            "maxY": -314.05119388644437
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            -0.9992317789240315,
+            -0.039189947541625955,
+            -0.039189947541625955,
+            0.9992317789240315,
+            80.45658161298613,
+            -453.7572109765175
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -73.87635615498056,
+            "minY": -459.5965131602198,
+            "maxX": 80.45658161298613,
+            "maxY": -314.86399370607717
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9902160031195243,
+            -0.13954306563206312,
+            -0.13954306563206312,
+            0.9902160031195243,
+            -4.227324780997322,
+            -272.58907213102003
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -72.03969799348273,
+            "minY": -326.7906783437061,
+            "maxX": 63.58504843148809,
+            "maxY": -218.387465918334
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9992317789240315,
+            -0.039189947541625955,
+            -0.039189947541625955,
+            0.9992317789240315,
+            2.7022635158783883,
+            -372.24177674928796
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -67.30308158027854,
+            "minY": -452.80758199065133,
+            "maxX": 72.70760861203532,
+            "maxY": -291.6759715079246
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Вершина",
+      "timeMs": 217.14285714285714,
+      "frame": 5.211428571428572,
+      "facing": "left",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": 8.333333333333334,
+          "y": -241.66666666666666,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": -147.61904761904762,
+          "y": -201.19047619047618,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": -8.213020755828369,
+          "y": -231,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": 1.7228953705099368,
+          "y": -271.80781261879116,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": 8.81997831789444,
+          "y": -300.95625020364196,
+          "rotation": 3.8315629701967655,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": -3.025292427937851,
+          "y": -294.57741324398154,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -3.025292427937851,
+          "y": -294.57741324398154,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": 57.97519392851316,
+          "y": -274.5788966920862,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": -75.8963863900649,
+          "y": -312.3201206124428,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": -8.213020755828369,
+          "y": -231,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": -74.03742927114527,
+          "y": -404.49682199858495,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": -8.213020755828369,
+          "y": -231,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": 81.21793341686252,
+          "y": -281.27031366285735,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": -144.23906281846556,
+          "y": -264.1197204211277,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": 1.7228953705099368,
+          "y": -271.80781261879116,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": 1.7228953705099368,
+          "y": -271.80781261879116,
+          "rotation": 13.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": -38.1893132416508,
+          "y": -293.87624264222876,
+          "rotation": 58.68415346498843,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": -3.025292427937851,
+          "y": -294.57741324398154,
+          "rotation": 13.68415346498843,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            -0.971614586161694,
+            -0.23656943157948346,
+            -0.23656943157948346,
+            0.971614586161694,
+            75.64175260788654,
+            -300.63926323648184
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -72.19596186686668,
+            "minY": -331.3932893418147,
+            "maxX": 75.64175260788654,
+            "maxY": -212.22233589576769
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -250,
+            "minY": -380,
+            "maxX": 50,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.5197554132833953,
+            -0.8543151118659946,
+            -0.8543151118659946,
+            0.5197554132833953,
+            -38.1893132416508,
+            -293.87624264222876
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -64.2966532194892,
+            "minY": -319.9835826200672,
+            "maxX": -12.081973263812394,
+            "maxY": -267.76890266439034
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            -3.025292427937851,
+            -294.57741324398154
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -3.025292427937851,
+            "minY": -294.57741324398154,
+            "maxX": -3.025292427937851,
+            "maxY": -294.57741324398154
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9977648080770969,
+            -0.06682355694569014,
+            -0.06682355694569014,
+            0.9977648080770969,
+            13.49762730409275,
+            -370.79978676903875
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -58.564852278836575,
+            "minY": -453.1026201144135,
+            "maxX": 85.56010688702207,
+            "maxY": -288.49695342366397
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            -0.9977648080770969,
+            -0.06682355694569014,
+            -0.06682355694569014,
+            0.9977648080770969,
+            36.515335719865796,
+            -377.777257606416
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -30.009965728787755,
+            "minY": -382.1207888078859,
+            "maxX": 36.515335719865796,
+            "maxY": -352.8331374044886
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            -0.9977648080770969,
+            -0.06682355694569014,
+            -0.06682355694569014,
+            0.9977648080770969,
+            17.212215216401866,
+            -336.4748419527433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -20.311083241070186,
+            "minY": -338.8804900027881,
+            "maxX": 17.212215216401866,
+            "maxY": -312.52848655889295
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            -0.9977648080770969,
+            -0.06682355694569014,
+            -0.06682355694569014,
+            0.9977648080770969,
+            93.47769606774729,
+            -450.13255805909955
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -64.47773475119108,
+            "minY": -460.0892680440074,
+            "maxX": 93.47769606774729,
+            "maxY": -311.4432497363831
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.971614586161694,
+            -0.23656943157948346,
+            -0.23656943157948346,
+            0.971614586161694,
+            1.7228953705099368,
+            -271.80781261879116
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -69.39940282417135,
+            "minY": -331.16938834015707,
+            "maxX": 72.84519356519121,
+            "maxY": -212.44623689742525
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9977648080770969,
+            -0.06682355694569014,
+            -0.06682355694569014,
+            0.9977648080770969,
+            13.49762730409275,
+            -370.79978676903875
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -58.564852278836575,
+            "minY": -453.1026201144135,
+            "maxX": 85.56010688702207,
+            "maxY": -288.49695342366397
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Контакт / толчок",
+      "timeMs": 285.7142857142857,
+      "frame": 6.857142857142857,
+      "facing": "left",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": 8.333333333333334,
+          "y": -242.85714285714286,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": -146.42857142857142,
+          "y": -285.7142857142857,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": -11.095238095238093,
+          "y": -232.1904761904762,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": -6.705042637996625,
+          "y": -273.96039579594367,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": -3.5691887399670046,
+          "y": -303.7960526569919,
+          "rotation": 1.6799999999999953,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": -14.455163863058623,
+          "y": -295.890640231354,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -14.455163863058623,
+          "y": -295.890640231354,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": 48.6715951241726,
+          "y": -284.22820910538275,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": -89.04430601567911,
+          "y": -303.730274976428,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": -11.095238095238093,
+          "y": -232.1904761904762,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": -99.52718222895571,
+          "y": -395.32781482492567,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": -11.095238095238093,
+          "y": -232.1904761904762,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": 70.8108964861182,
+          "y": -293.96737412118125,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": -150.32830344679635,
+          "y": -246.82446104794778,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": -6.705042637996625,
+          "y": -273.96039579594367,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": -6.705042637996625,
+          "y": -273.96039579594367,
+          "rotation": 6.000000000000032,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": -49.209664474988806,
+          "y": -290.49391092413975,
+          "rotation": 51.00000000000003,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": -14.455163863058623,
+          "y": -295.890640231354,
+          "rotation": 6.000000000000032,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            -0.9945218953682733,
+            -0.10452846326765401,
+            -0.10452846326765401,
+            0.9945218953682733,
+            62.6949256396194,
+            -312.4167919228026
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -76.10501091561265,
+            "minY": -326.00549214759764,
+            "maxX": 62.6949256396194,
+            "maxY": -221.9152994442897
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -250,
+            "minY": -380,
+            "maxX": 50,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.6293203910498371,
+            -0.7771459614569712,
+            -0.7771459614569712,
+            0.6293203910498371,
+            -49.209664474988806,
+            -290.49391092413975
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -75.93252517261817,
+            "minY": -317.2167716217691,
+            "maxX": -22.486803777359448,
+            "maxY": -263.7710502265104
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            -14.455163863058623,
+            -295.890640231354
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -14.455163863058623,
+            "minY": -295.890640231354,
+            "maxX": -14.455163863058623,
+            "maxY": -295.890640231354
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.999570154695225,
+            -0.02931733007222824,
+            -0.02931733007222824,
+            0.999570154695225,
+            -1.5169756349110277,
+            -373.7659634856576
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -70.77492774512491,
+            "minY": -453.69669666672445,
+            "maxX": 67.74097647530284,
+            "maxY": -293.83523030459077
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            -0.999570154695225,
+            -0.02931733007222824,
+            -0.02931733007222824,
+            0.999570154695225,
+            21.222550151345477,
+            -381.6026698739419
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -44.48244315564986,
+            "minY": -383.50829632863673,
+            "maxX": 21.222550151345477,
+            "maxY": -356.6134160065613
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            -0.999570154695225,
+            -0.02931733007222824,
+            -0.02931733007222824,
+            0.999570154695225,
+            3.483656070804563,
+            -339.60467424558664
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -33.20448541995702,
+            "minY": -340.66009812818686,
+            "maxX": 3.483656070804563,
+            "maxY": -315.61499053290123
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            -0.999570154695225,
+            -0.02931733007222824,
+            -0.02931733007222824,
+            0.999570154695225,
+            75.42831528098652,
+            -456.0455004670232
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -77.58274664864173,
+            "minY": -460.4137826477852,
+            "maxX": 75.42831528098652,
+            "maxY": -317.10524896438693
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9945218953682733,
+            -0.10452846326765401,
+            -0.10452846326765401,
+            0.9945218953682733,
+            -6.705042637996625,
+            -273.96039579594367
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -73.17370946114166,
+            "minY": -326.1891677054788,
+            "maxX": 59.7636241851484,
+            "maxY": -221.73162388640856
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.999570154695225,
+            -0.02931733007222824,
+            -0.02931733007222824,
+            0.999570154695225,
+            -1.5169756349110277,
+            -373.7659634856576
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -70.77492774512491,
+            "minY": -453.69669666672445,
+            "maxX": 67.74097647530284,
+            "maxY": -293.83523030459077
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Амортизация",
+      "timeMs": 400,
+      "frame": 9.6,
+      "facing": "left",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": 8.333333333333334,
+          "y": -234.52380952380952,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": -146.42857142857142,
+          "y": -278.57142857142856,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": -13.932183403719316,
+          "y": -223.85714285714286,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": -15.772133228348626,
+          "y": -265.8168209379247,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": -17.086383103083847,
+          "y": -295.7880195670546,
+          "rotation": -0.7030340591242026,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": -26.682507683706582,
+          "y": -286.35857668673725,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -26.682507683706582,
+          "y": -286.35857668673725,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": 37.47509103755975,
+          "y": -284.1671099813174,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": -101.61050425653134,
+          "y": -283.0729519998992,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": -13.932183403719316,
+          "y": -223.85714285714286,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": -125.53405296682362,
+          "y": -372.11038130413215,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": -13.932183403719316,
+          "y": -223.85714285714286,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": 57.92923012805661,
+          "y": -297.075564345284,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": -153.79777700632553,
+          "y": -217.72397677504517,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": -15.772133228348626,
+          "y": -265.8168209379247,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": -15.772133228348626,
+          "y": -265.8168209379247,
+          "rotation": -2.510835925443668,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": -60.25559116763324,
+          "y": -275.8777339066317,
+          "rotation": 42.489164074556335,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": -26.682507683706582,
+          "y": -286.35857668673725,
+          "rotation": -2.510835925443668,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            -0.9990399543043302,
+            0.0438083291578407,
+            0.0438083291578407,
+            0.9990399543043302,
+            47.1721848247511,
+            -314.1206802540314
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -82.70300923481184,
+            "minY": -314.1206802540314,
+            "maxX": 51.1587427781146,
+            "maxY": -217.51296162181808
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -250,
+            "minY": -380,
+            "maxX": 50,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.737405092984852,
+            -0.6754507597449289,
+            -0.6754507597449289,
+            0.737405092984852,
+            -60.25559116763324,
+            -275.8777339066317
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -87.09985236949908,
+            "minY": -302.72199510849754,
+            "maxX": -33.41132996576741,
+            "maxY": -249.03347270476587
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            -26.682507683706582,
+            -286.35857668673725
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -26.682507683706582,
+            "minY": -286.35857668673725,
+            "maxX": -26.682507683706582,
+            "maxY": -286.35857668673725
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9999247213154878,
+            0.012269951187511743,
+            0.012269951187511743,
+            0.9999247213154878,
+            -17.94527968620967,
+            -365.7827500591388
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -85.89729220697328,
+            "minY": -444.5989650513101,
+            "maxX": 50.00673283455393,
+            "maxY": -286.9665350669675
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            -0.9999247213154878,
+            0.012269951187511743,
+            0.012269951187511743,
+            0.9999247213154878,
+            4.448731958294957,
+            -374.5581840920394
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -60.54637492721176,
+            "minY": -374.5581840920394,
+            "maxX": 4.75548073798275,
+            "maxY": -348.76251923196395
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            -0.9999247213154878,
+            0.012269951187511743,
+            0.012269951187511743,
+            0.9999247213154878,
+            -11.528553017941343,
+            -331.8589292415372
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -47.5258429852989,
+            "minY": -331.8589292415372,
+            "maxX": -11.234074189441062,
+            "maxY": -307.4190176872151
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            -0.9999247213154878,
+            0.012269951187511743,
+            0.012269951187511743,
+            0.9999247213154878,
+            55.51230117644943,
+            -451.1905003737671
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -93.47648229955826,
+            "minY": -451.1905003737671,
+            "maxX": 57.21782439151356,
+            "maxY": -310.37274138397504
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9990399543043302,
+            0.0438083291578407,
+            0.0438083291578407,
+            0.9990399543043302,
+            -15.772133228348626,
+            -265.8168209379247
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -79.72779353647778,
+            "minY": -314.48877524371005,
+            "maxX": 48.18352707978052,
+            "maxY": -217.1448666321394
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.9999247213154878,
+            0.012269951187511743,
+            0.012269951187511743,
+            0.9999247213154878,
+            -17.94527968620967,
+            -365.7827500591388
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -85.89729220697328,
+            "minY": -444.5989650513101,
+            "maxX": 50.00673283455393,
+            "maxY": -286.9665350669675
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    },
+    {
+      "label": "Возврат",
+      "timeMs": 571.4285714285714,
+      "frame": 13.714285714285714,
+      "facing": "left",
+      "joints": {
+        "mount_root": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_seat": {
+          "x": 8.333333333333334,
+          "y": -255.95238095238096,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_bit": {
+          "x": -146.42857142857142,
+          "y": -298.8095238095238,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "root": {
+          "x": -13.095238095238093,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "chest": {
+          "x": -13.095238095238093,
+          "y": -287.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "head": {
+          "x": -13.095238095238093,
+          "y": -317.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_weapon": {
+          "x": -23.095238095238095,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -23.095238095238095,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_offhand": {
+          "x": 40.904761904761905,
+          "y": -303.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_arrow": {
+          "x": -98.09523809523809,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_cover": {
+          "x": -13.095238095238093,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_hook": {
+          "x": -118.09523809523809,
+          "y": -398.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_base": {
+          "x": -13.095238095238093,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_support": {
+          "x": 61.904761904761905,
+          "y": -315.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_station": {
+          "x": -153.0952380952381,
+          "y": -245.2857142857143,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_main": {
+          "x": -13.095238095238093,
+          "y": -287.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_palm_off": {
+          "x": -13.095238095238093,
+          "y": -287.28571428571433,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_rein_hand": {
+          "x": -57.095238095238095,
+          "y": -299.28571428571433,
+          "rotation": 45,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "mount_weapon_hand": {
+          "x": -23.095238095238095,
+          "y": -308.28571428571433,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        "mount_reins": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        }
+      },
+      "shoulders": {
+        "left": null,
+        "right": null,
+        "distance": null
+      },
+      "normalVisuals": [
+        {
+          "id": "part__mounted_horse",
+          "boneId": "mount_root",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -171.42857142857142
+          ],
+          "localBounds": {
+            "minX": -304.76190476190476,
+            "minY": -228.57142857142856,
+            "maxX": 304.76190476190476,
+            "maxY": 228.57142857142856
+          },
+          "worldBounds": {
+            "minX": -304.76190476190476,
+            "minY": -400,
+            "maxX": 304.76190476190476,
+            "maxY": 57.14285714285714
+          },
+          "zIndex": 0,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_root",
+            "depthBoneId": "mount_root",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_torso__token_item_clothes_1__part_clothes_1",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_clothes_1",
+          "partId": "part_clothes_1",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            51.904761904761905,
+            -332.78571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 130,
+            "maxY": 91
+          },
+          "worldBounds": {
+            "minX": -78.0952380952381,
+            "minY": -332.78571428571433,
+            "maxX": 51.904761904761905,
+            "maxY": -241.78571428571433
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_reins",
+          "boneId": "mount_reins",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -100,
+            -220
+          ],
+          "localBounds": {
+            "minX": -150,
+            "minY": -160,
+            "maxX": 150,
+            "maxY": 160
+          },
+          "worldBounds": {
+            "minX": -250,
+            "minY": -380,
+            "maxX": 50,
+            "maxY": -60
+          },
+          "zIndex": 2,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_reins",
+            "depthBoneId": "mount_reins",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_rein_hand",
+          "boneId": "mount_rein_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -0.7071067811865476,
+            -0.7071067811865475,
+            -0.7071067811865475,
+            0.7071067811865476,
+            -57.095238095238095,
+            -299.28571428571433
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -83.9652957803269,
+            "minY": -326.15577197080313,
+            "maxX": -30.225180410149292,
+            "maxY": -272.41565660062554
+          },
+          "zIndex": 3,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_rein_hand",
+            "depthBoneId": "mount_rein_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__mounted_weapon_hand",
+          "boneId": "mount_weapon_hand",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            0,
+            0,
+            0,
+            0,
+            -23.095238095238095,
+            -308.28571428571433
+          ],
+          "localBounds": {
+            "minX": -19,
+            "minY": -19,
+            "maxX": 19,
+            "maxY": 19
+          },
+          "worldBounds": {
+            "minX": -23.095238095238095,
+            "minY": -308.28571428571433,
+            "maxX": -23.095238095238095,
+            "maxY": -308.28571428571433
+          },
+          "zIndex": 4,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "mount_weapon_hand",
+            "depthBoneId": "mount_weapon_hand",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -13.095238095238093,
+            -387.28571428571433
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -80.09523809523809,
+            "minY": -465.28571428571433,
+            "maxX": 53.904761904761905,
+            "maxY": -309.28571428571433
+          },
+          "zIndex": 5,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_eyes__token_item_face_0__part_face_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_face_0",
+          "partId": "part_face_0",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            9.404761904761907,
+            -395.78571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 65,
+            "maxY": 25
+          },
+          "worldBounds": {
+            "minX": -55.595238095238095,
+            "minY": -395.78571428571433,
+            "maxX": 9.404761904761907,
+            "maxY": -370.78571428571433
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_mouth__token_item_mouth_male_thin__part_mouth_male_thin",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_mouth_male_thin",
+          "partId": "part_mouth_male_thin",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -7.095238095238093,
+            -353.28571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 36,
+            "maxY": 24
+          },
+          "worldBounds": {
+            "minX": -43.095238095238095,
+            "minY": -353.28571428571433,
+            "maxX": -7.095238095238093,
+            "maxY": -329.28571428571433
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_hair__token_item_hair_0__part_hair_0",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_hair_0",
+          "partId": "part_hair_0",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            61.404761904761905,
+            -471.78571428571433
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 149,
+            "maxY": 139
+          },
+          "worldBounds": {
+            "minX": -87.5952380952381,
+            "minY": -471.78571428571433,
+            "maxX": 61.404761904761905,
+            "maxY": -332.78571428571433
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "anatomyVisuals": [
+        {
+          "id": "part__token_body",
+          "boneId": "chest",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -13.095238095238093,
+            -287.28571428571433
+          ],
+          "localBounds": {
+            "minX": -62,
+            "minY": -46,
+            "maxX": 62,
+            "maxY": 46
+          },
+          "worldBounds": {
+            "minX": -75.09523809523809,
+            "minY": -333.28571428571433,
+            "maxX": 48.904761904761905,
+            "maxY": -241.28571428571433
+          },
+          "zIndex": 1,
+          "depth": {
+            "slot": "BODY",
+            "boneId": "chest",
+            "depthBoneId": "chest",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "part__token_head",
+          "boneId": "head",
+          "sourceKind": "bone-part",
+          "anatomicalBody": true,
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -13.095238095238093,
+            -387.28571428571433
+          ],
+          "localBounds": {
+            "minX": -67,
+            "minY": -78,
+            "maxX": 67,
+            "maxY": 78
+          },
+          "worldBounds": {
+            "minX": -80.09523809523809,
+            "minY": -465.28571428571433,
+            "maxX": 53.904761904761905,
+            "maxY": -309.28571428571433
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "BODY_FRONT",
+            "boneId": "head",
+            "depthBoneId": "head",
+            "source": "default",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        }
+      ],
+      "headClearance": [],
+      "arms": []
+    }
+  ]
+}

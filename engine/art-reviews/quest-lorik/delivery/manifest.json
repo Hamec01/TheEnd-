@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "id": "quest-lorik-v1",
+  "name": "THE END · Квест «И нету веры в павших»",
+  "assets": [
+    {
+      "id": "skeleton_head_neutral",
+      "file": "skeleton_head_neutral.png",
+      "imageWidth": 560,
+      "imageHeight": 640,
+      "pivot": [
+        280,
+        560
+      ],
+      "worldWidth": 1.4,
+      "sha256": "a1cb8cee1465767f5dfdfe2d597b4e2df356534feddd6ea65b4e31bba783629a"
+    },
+    {
+      "id": "skeleton_head_angry",
+      "file": "skeleton_head_angry.png",
+      "imageWidth": 560,
+      "imageHeight": 640,
+      "pivot": [
+        280,
+        560
+      ],
+      "worldWidth": 1.4,
+      "sha256": "b0ab480f287af8c239821324b1d3c6c044891a9e7cacc14dad0f3668e316bd41"
+    },
+    {
+      "id": "skeleton_head_pain",
+      "file": "skeleton_head_pain.png",
+      "imageWidth": 560,
+      "imageHeight": 640,
+      "pivot": [
+        280,
+        560
+      ],
+      "worldWidth": 1.4,
+      "sha256": "f1ecf89fe1b9e1542e1d87b3c9e64849724f3b1bc05d16f2999d0217bf4ffd12"
+    },
+    {
+      "id": "skeleton_head_sad",
+      "file": "skeleton_head_sad.png",
+      "imageWidth": 560,
+      "imageHeight": 640,
+      "pivot": [
+        280,
+        560
+      ],
+      "worldWidth": 1.4,
+      "sha256": "4d9814628bb361788b90c41fffa62b1702852af6df502cb00f1b16ac9c58851a"
+    },
+    {
+      "id": "skeleton_body",
+      "file": "skeleton_body.png",
+      "imageWidth": 281,
+      "imageHeight": 236,
+      "pivot": [
+        140,
+        210
+      ],
+      "worldWidth": 0.9,
+      "sha256": "14ef9dee04ee851be03850d95b3be357851d204907f55c1e3c4a5ee61112eb9f"
+    },
+    {
+      "id": "skeleton_hand_fist",
+      "file": "skeleton_hand_fist.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "worldWidth": 0.35,
+      "sha256": "79ad23c9efe8fb349beb33f05058c88ff227594069000618a5b119d4b2dd19f2"
+    },
+    {
+      "id": "skeleton_hand_grip",
+      "file": "skeleton_hand_grip.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "worldWidth": 0.35,
+      "sha256": "2edb29cf87ef66cd0539003ab4cad141b0717d3eb66a5634454450d80b3c99f9"
+    },
+    {
+      "id": "skeleton_hand_open",
+      "file": "skeleton_hand_open.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "worldWidth": 0.35,
+      "sha256": "eafd1d0601f16e0cff75b87758a6eb7931f5f6d35ce77466126d652d9922abae"
+    },
+    {
+      "id": "skeleton_hand_relaxed",
+      "file": "skeleton_hand_relaxed.png",
+      "imageWidth": 128,
+      "imageHeight": 128,
+      "pivot": [
+        64,
+        64
+      ],
+      "worldWidth": 0.35,
+      "sha256": "bfa5e3ca8b33974d196cc60d4c4e4338a1395ec9991b11880c53364bba22a8d4"
+    },
+    {
+      "id": "skeleton_arm_fly_fist",
+      "file": "skeleton_arm_fly_fist.png",
+      "imageWidth": 384,
+      "imageHeight": 160,
+      "pivot": [
+        192,
+        80
+      ],
+      "worldWidth": 0.7,
+      "sha256": "d368bf3142a56b03d8adb6dfb2d282f8cc27071273bf8d6026420f98ef360737"
+    },
+    {
+      "id": "skeleton_arm_fly_open",
+      "file": "skeleton_arm_fly_open.png",
+      "imageWidth": 384,
+      "imageHeight": 160,
+      "pivot": [
+        192,
+        80
+      ],
+      "worldWidth": 0.7,
+      "sha256": "f9bd7f7c5ce75c8827a00ee2ecab1535521af46cdbb6c6862a0e5d2ee9d6c86d"
+    },
+    {
+      "id": "skeleton_bone_1",
+      "file": "skeleton_bone_1.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "pivot": [
+        80,
+        80
+      ],
+      "worldWidth": 0.4,
+      "sha256": "5b5c5b4d238ec13f83cff39139661c7fda12e5d9035bacdddf58d0cd53f91514"
+    },
+    {
+      "id": "skeleton_bone_2",
+      "file": "skeleton_bone_2.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "pivot": [
+        80,
+        80
+      ],
+      "worldWidth": 0.4,
+      "sha256": "09efc09ad413ec39fb517aa1d92bde7025ed0206747299000c1716f002fd1de5"
+    },
+    {
+      "id": "skeleton_bone_3",
+      "file": "skeleton_bone_3.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "pivot": [
+        80,
+        80
+      ],
+      "worldWidth": 0.4,
+      "sha256": "23192e526309e4fb1b6236ed4c8ec81d2652c2bfb2d83c34d33c7e5f1c1e04a1"
+    },
+    {
+      "id": "skeleton_bone_4",
+      "file": "skeleton_bone_4.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "pivot": [
+        80,
+        80
+      ],
+      "worldWidth": 0.4,
+      "sha256": "0d1d0b757526aa7fca73db27c6b35da06da8bb0c5e820945b9b5042f93b49ba3"
+    },
+    {
+      "id": "skeleton_bone_5",
+      "file": "skeleton_bone_5.png",
+      "imageWidth": 160,
+      "imageHeight": 160,
+      "pivot": [
+        80,
+        80
+      ],
+      "worldWidth": 0.4,
+      "sha256": "4c13f7d9e8d8540044abdd080ec6b19ab8593fd0734021a967a434ac7871d816"
+    },
+    {
+      "id": "skeleton_sit_guard",
+      "file": "skeleton_sit_guard.png",
+      "imageWidth": 6144,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 12,
+      "fps": 8,
+      "loop": true,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "bce4a88e5094eff6008b5827d19fac4b69cd3bb83191c6b96f1b4e3a3ee9c791"
+    },
+    {
+      "id": "skeleton_notice",
+      "file": "skeleton_notice.png",
+      "imageWidth": 5120,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "a30a20b16912177d41132884a35a160468baca745646b1579b33c91fbe97d2e9"
+    },
+    {
+      "id": "skeleton_scatter",
+      "file": "skeleton_scatter.png",
+      "imageWidth": 6144,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "holdLast": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "881c08c71798f7eb3b3aeeba2b81e1b630d9517cee9f005aecedc8d02b2992c2"
+    },
+    {
+      "id": "skeleton_gather",
+      "file": "skeleton_gather.png",
+      "imageWidth": 7168,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 14,
+      "fps": 12,
+      "loop": false,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "262001ab7a6d0b70b01401412e237a3f561954535d904bf5cc70bfdc8a38339f"
+    },
+    {
+      "id": "skeleton_scatter_one_arm",
+      "file": "skeleton_scatter_one_arm.png",
+      "imageWidth": 6144,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "holdLast": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "20b91130bc70689f53b1b550a452972b52c0c7dccaf3aef4ab1f6cb80a6c21d5"
+    },
+    {
+      "id": "skeleton_gather_one_arm",
+      "file": "skeleton_gather_one_arm.png",
+      "imageWidth": 7168,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 14,
+      "fps": 12,
+      "loop": false,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "ec66eefc38d1b8a9fe001f2e232a49d10a6fe6e7bfe9f39204473dde67a39a5e"
+    },
+    {
+      "id": "skeleton_flee",
+      "file": "skeleton_flee.png",
+      "imageWidth": 5120,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 12,
+      "loop": true,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "446ed7bad0c0107378fc208e5c818a1305934ffd9c714a6cee0d1a4caf183489"
+    },
+    {
+      "id": "skeleton_crawl",
+      "file": "skeleton_crawl.png",
+      "imageWidth": 6144,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 12,
+      "fps": 10,
+      "loop": true,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "6e9fceb22bbdac7d51faaf2cd21c28344a33e3ed3d52ff7e3c8b49d8a00075c8"
+    },
+    {
+      "id": "skeleton_last",
+      "file": "skeleton_last.png",
+      "imageWidth": 7168,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 14,
+      "fps": 8,
+      "loop": false,
+      "holdLast": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "d341194d7472e132b60357493cb6382abf91e6ea93a91b22bacaffc36e35f841"
+    },
+    {
+      "id": "skeleton_arm_swoop",
+      "file": "skeleton_arm_swoop.png",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 8,
+      "fps": 14,
+      "loop": false,
+      "holdLast": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "worldWidth": 4.0,
+      "sha256": "30b6328657346f603ed9403988d185088b39bd3e494775eb55dc7983438cc8d8"
+    },
+    {
+      "id": "buried_house",
+      "file": "buried_house.png",
+      "imageWidth": 1000,
+      "imageHeight": 710,
+      "pivot": [
+        500,
+        625
+      ],
+      "worldWidth": 7.0,
+      "sha256": "00b8d2957150b7421e18c4f9547bc302aa7056d27fdf6aeb24809b3510906bea"
+    },
+    {
+      "id": "ruin_wall_long",
+      "file": "ruin_wall_long.png",
+      "imageWidth": 460,
+      "imageHeight": 424,
+      "pivot": [
+        230,
+        373
+      ],
+      "worldWidth": 3.0,
+      "sha256": "f7c87fd13ab343569bddebc8465125a28a999f0f157b99e59be9cc5269f9d5e2"
+    },
+    {
+      "id": "ruin_wall_corner",
+      "file": "ruin_wall_corner.png",
+      "imageWidth": 400,
+      "imageHeight": 464,
+      "pivot": [
+        200,
+        408
+      ],
+      "worldWidth": 2.5,
+      "sha256": "d48639b653c73fc2c356a7adfa73624e3484a2911d131a6e51f5244b816b5703"
+    },
+    {
+      "id": "ruin_column",
+      "file": "ruin_column.png",
+      "imageWidth": 220,
+      "imageHeight": 232,
+      "pivot": [
+        110,
+        204
+      ],
+      "worldWidth": 1.0,
+      "sha256": "d56652d837a30415fafac1c8a7d065bd5d3defd43bd0cef2b4c7e724ac836097"
+    },
+    {
+      "id": "floor_sandstone",
+      "file": "floor_sandstone.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "pivot": [
+        512,
+        512
+      ],
+      "worldWidth": 4.0,
+      "sha256": "4ac17f74027e1cc7fe66531b90c283aaf533ab8055ae96429b308b7c7e2d3bc7",
+      "tileX": true,
+      "tileY": true
+    },
+    {
+      "id": "wall_in_sandstone",
+      "file": "wall_in_sandstone.png",
+      "imageWidth": 1024,
+      "imageHeight": 768,
+      "pivot": [
+        512,
+        768
+      ],
+      "worldWidth": 4.0,
+      "sha256": "2a40ca5aebd333181e6ce0ae6c80ee5cb4f3684ce1d14809fc4c0352d60707b1",
+      "tileX": true
+    },
+    {
+      "id": "sand_drift_in",
+      "file": "sand_drift_in.png",
+      "imageWidth": 380,
+      "imageHeight": 307,
+      "pivot": [
+        190,
+        270
+      ],
+      "worldWidth": 2.0,
+      "sha256": "6a6c393085c510399c3ace13b9158ef480617d0d66559ab9f552aea417dd8ccd"
+    },
+    {
+      "id": "cage_old",
+      "file": "cage_old.png",
+      "imageWidth": 340,
+      "imageHeight": 385,
+      "pivot": [
+        170,
+        346
+      ],
+      "worldWidth": 1.6,
+      "sha256": "b3edc3755d6fe9130f7aa2921bed8784fa55d57df34baeb124531f848d2e9f3e"
+    },
+    {
+      "id": "mage_body",
+      "file": "mage_body.png",
+      "imageWidth": 512,
+      "imageHeight": 204,
+      "pivot": [
+        256,
+        167
+      ],
+      "worldWidth": 1.6,
+      "sha256": "3b93f3f4cb4e2dd67bae785398ce00feafaed85f6ad6fa1fa1f165d14f6d4c38"
+    },
+    {
+      "id": "mage_body_bare",
+      "file": "mage_body_bare.png",
+      "imageWidth": 512,
+      "imageHeight": 203,
+      "pivot": [
+        256,
+        166
+      ],
+      "worldWidth": 1.6,
+      "sha256": "e92fb7afcdaddc6ad25290f584c6c227ea333fbd214d71208b530203f6ca92f3"
+    },
+    {
+      "id": "exile_robe",
+      "file": "exile_robe.png",
+      "imageWidth": 281,
+      "imageHeight": 258,
+      "pivot": [
+        140,
+        220
+      ],
+      "worldWidth": 0.9,
+      "sha256": "763b7da081865b96508ffa6666bf01bc1b441638f3c9d89ae92c244fca04d2bb"
+    },
+    {
+      "id": "milesana_staff",
+      "file": "milesana_staff.png",
+      "imageWidth": 160,
+      "imageHeight": 1024,
+      "pivot": [
+        80,
+        512
+      ],
+      "worldWidth": 1.55,
+      "sha256": "91c9b205942d876a2bf41294bfdb734bc348361f8e8fbfef5e22c3fde08f05e7"
+    },
+    {
+      "id": "mage_notebook",
+      "file": "mage_notebook.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 0.4,
+      "sha256": "8d0138ef600addd984d43424f8be405570d36dbeb2cdcc713a3ab1ba1b6c6f1e"
+    },
+    {
+      "id": "heal_cast",
+      "file": "heal_cast.png",
+      "imageWidth": 1344,
+      "imageHeight": 224,
+      "frameWidth": 224,
+      "frameHeight": 224,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "pivot": [
+        112,
+        112
+      ],
+      "worldWidth": 1.2,
+      "sha256": "cd77c58c209b5811fbfbb1543c9b4b1fecb232a8f871358adab2133c7b9bc8ec"
+    },
+    {
+      "id": "heal_burst",
+      "file": "heal_burst.png",
+      "imageWidth": 5376,
+      "imageHeight": 448,
+      "frameWidth": 448,
+      "frameHeight": 448,
+      "frames": 12,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        224,
+        252
+      ],
+      "pixelsPerMetre": 96,
+      "worldWidth": 4.67,
+      "sha256": "b2e06ce476987d61a87b1835cf208fc8c7941cb765405fa9f9b321fd469a97d8"
+    },
+    {
+      "id": "skill_heal",
+      "file": "skill_heal.png",
+      "imageWidth": 256,
+      "imageHeight": 256,
+      "pivot": [
+        128,
+        128
+      ],
+      "worldWidth": 0.5,
+      "sha256": "f4dd1f2c7cc7675b68608dbfed90d8bee576a20522fe26a896be543d5b15d3d5"
+    }
+  ]
+}

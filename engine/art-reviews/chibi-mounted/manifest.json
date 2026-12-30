@@ -1,0 +1,365 @@
+{
+  "status": "artist-review-not-game-integration",
+  "actions": [
+    {
+      "id": "idle",
+      "label": "Верхом · покой",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_idle",
+      "horse": "idle",
+      "weapon": null,
+      "off": null,
+      "durationMs": 1333.3333333333333,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 16,
+      "loop": true,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/idle",
+      "warningCount": 0
+    },
+    {
+      "id": "walk",
+      "label": "Верхом · шаг",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_walk",
+      "horse": "walk",
+      "weapon": null,
+      "off": null,
+      "durationMs": 1000,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 12,
+      "loop": true,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/walk",
+      "warningCount": 0
+    },
+    {
+      "id": "trot",
+      "label": "Верхом · облегчённая рысь",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_trot",
+      "horse": "trot",
+      "weapon": null,
+      "off": null,
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 10,
+      "loop": true,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/trot",
+      "warningCount": 0
+    },
+    {
+      "id": "run",
+      "label": "Верхом · галоп",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_run",
+      "horse": "run",
+      "weapon": null,
+      "off": null,
+      "durationMs": 666.6666666666666,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 8,
+      "loop": true,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/run",
+      "warningCount": 0
+    },
+    {
+      "id": "charge",
+      "label": "Верхом · натиск",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_charge",
+      "horse": "charge",
+      "weapon": null,
+      "off": null,
+      "durationMs": 666.6666666666666,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 8,
+      "loop": true,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/charge",
+      "warningCount": 0
+    },
+    {
+      "id": "stop",
+      "label": "Верхом · осаживание",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_stop",
+      "horse": "stop",
+      "weapon": null,
+      "off": null,
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 10,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/stop",
+      "warningCount": 0
+    },
+    {
+      "id": "jump",
+      "label": "Верхом · прыжок и приземление",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_jump",
+      "horse": "jump",
+      "weapon": null,
+      "off": null,
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 10,
+      "loop": false,
+      "camera": {
+        "x": -399.6379099201731,
+        "y": -638.2271061182441,
+        "size": 799.2758198403462
+      },
+      "review": "review/jump",
+      "warningCount": 0
+    },
+    {
+      "id": "rear",
+      "label": "Верхом · конь на дыбах",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_rear",
+      "horse": "rear",
+      "weapon": null,
+      "off": null,
+      "durationMs": 800,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 10,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/rear",
+      "warningCount": 0
+    },
+    {
+      "id": "hurt",
+      "label": "Верхом · принятие удара",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_hurt",
+      "horse": "hurt",
+      "weapon": null,
+      "off": null,
+      "durationMs": 571.4285714285714,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 7,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/hurt",
+      "warningCount": 0
+    },
+    {
+      "id": "spear",
+      "label": "Верхом · выпад копьём",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_spear",
+      "horse": "run",
+      "weapon": "artalon_spear",
+      "off": null,
+      "durationMs": 1150,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 14,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/spear",
+      "warningCount": 0
+    },
+    {
+      "id": "lance",
+      "label": "Верхом · копейный натиск",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_lance",
+      "horse": "charge",
+      "weapon": "artalon_officer_spear",
+      "off": null,
+      "durationMs": 1500,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 18,
+      "loop": false,
+      "camera": {
+        "x": -392.01689091315694,
+        "y": -624.9665330460359,
+        "size": 784.0337818263139
+      },
+      "review": "review/lance",
+      "warningCount": 0
+    },
+    {
+      "id": "bow",
+      "label": "Верхом · натяжение лука и выстрел",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_bow",
+      "horse": "trot",
+      "weapon": "materials_long_bow",
+      "off": null,
+      "durationMs": 1900,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 23,
+      "loop": false,
+      "camera": {
+        "x": -520.6932375523382,
+        "y": -848.8633761982114,
+        "size": 1041.3864751046765
+      },
+      "review": "review/bow",
+      "warningCount": 0
+    },
+    {
+      "id": "sword",
+      "label": "Верхом · рубка мечом сбоку",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_sword",
+      "horse": "run",
+      "weapon": "swords_fantasy_3",
+      "off": null,
+      "durationMs": 1050,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 13,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/sword",
+      "warningCount": 0
+    },
+    {
+      "id": "axe",
+      "label": "Верхом · тяжёлая рубка топором",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_axe",
+      "horse": "run",
+      "weapon": "axes_fantasy_0",
+      "off": null,
+      "durationMs": 1350,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 17,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/axe",
+      "warningCount": 0
+    },
+    {
+      "id": "mace",
+      "label": "Верхом · удар булавой с отскоком",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_mace",
+      "horse": "walk",
+      "weapon": "weapons_5",
+      "off": null,
+      "durationMs": 1400,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 17,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/mace",
+      "warningCount": 0
+    },
+    {
+      "id": "shield",
+      "label": "Верхом · щит против копья",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_shield",
+      "horse": "guard",
+      "weapon": "swords_fantasy_0",
+      "off": "materials_bound_shield",
+      "durationMs": 1400,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 17,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/shield",
+      "warningCount": 0
+    },
+    {
+      "id": "shield_bash",
+      "label": "Верхом · толчок щитом",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_shield_bash",
+      "horse": "walk",
+      "weapon": "swords_fantasy_0",
+      "off": "materials_bound_shield",
+      "durationMs": 1100,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 14,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/shield_bash",
+      "warningCount": 0
+    },
+    {
+      "id": "parry",
+      "label": "Верхом · парирование мечом",
+      "clipId": "chibi_token_skin_mounted_horse_common_bay_tack_1__mounted_parry",
+      "horse": "guard",
+      "weapon": "swords_fantasy_1",
+      "off": null,
+      "durationMs": 1100,
+      "nativeFps": 24,
+      "previewFps": 12,
+      "previewFrames": 14,
+      "loop": false,
+      "camera": {
+        "x": -384,
+        "y": -611.0171428571429,
+        "size": 768
+      },
+      "review": "review/parry",
+      "warningCount": 0
+    }
+  ]
+}
