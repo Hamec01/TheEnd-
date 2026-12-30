@@ -24,7 +24,7 @@ for(let [n,[height,h,joint,width]] of [['low',72,58,192],['mid',136,120,252],['h
  let k=4*((y+4)*w+(left?w-5-x:4+x)),l=4*(y*1024+(left?1023-x:x))
  mix(s.data,k,panels[0].data,l,1-soft(x/(w*.23)))
  }
- await put('end',1+(i>>1),clean(s),{height,side,joint,jointTop:top+4,sourceRect:[4,4,w-8,h],pivot:[left?w-9:1,top],foot:(joint+top+4)/(h+8)})
+ await put('end',1+(i>>1),clean(s,114),{height,side,joint,jointTop:top+4,sourceRect:[4,4,w-8,h],pivot:[left?w-9:1,top],foot:(joint+top+4)/(h+8)})
  }
 }
 let lips=await sheet('fringes',1,4),aprons=await sheet('aprons',1,3)
@@ -41,7 +41,7 @@ for(let [index,[part,h,y]] of [['lip',96,51],['back_lip',48,23],['foot',128,28],
 let accents=await sheet('accents',3,3,100),rocks=await sheet('medium',2,2),stones=await sheet('small',3,3),plates=await sheet('plates',2,2)
 for(let i=0;i<4;i++)await put('outcrop',i+1,await sprite([plates[3],...rocks.slice(1)][i],252,241,4,false,false,80))
 for(let i=0;i<3;i++){
- await put('hang',i+1,await sprite(accents[i],188,124,4,false,false,100))
+ await put('hang',i+1,await sprite(accents[i],188,124,4,false,false,117))
  await put('boulder',i+1,await sprite(stones[2*i+1],160,128,4,false,false,85))
 }
 let paths=await sheet('paths',2,2),sides=await sheet('sidepaths',1,2),stairs=await sheet('stairs',3,1),towers=await sheet('needles',4,1)

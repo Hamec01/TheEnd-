@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-ground-v1",
+  "name": "THE END · Тел’фарен · Земля для кистей",
+  "pixelsPerMetre": 48,
+  "assets": [
+    {
+      "id": "telfaren_ground_v1_ground_desert_dusk",
+      "key": "ground_desert_dusk",
+      "name": "ground desert dusk",
+      "group": "terrain",
+      "file": "ground_desert_dusk.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "tile": true,
+      "sha256": "d06d74eb2ddc30d52e3c8b6bd0431c0853a386a3f208d50e80e5cf15dd54fc3f"
+    },
+    {
+      "id": "telfaren_ground_v1_ground_red_clay",
+      "key": "ground_red_clay",
+      "name": "ground red clay",
+      "group": "terrain",
+      "file": "ground_red_clay.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "tile": true,
+      "sha256": "f13adf894935f651233db96dd83c7db9cff2c51ff9631bea0243ddf25d5ed32d"
+    },
+    {
+      "id": "telfaren_ground_v1_ground_basalt",
+      "key": "ground_basalt",
+      "name": "ground basalt",
+      "group": "terrain",
+      "file": "ground_basalt.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "tile": true,
+      "sha256": "cfffa72a60d32b0776fcb95f37af8e1555094c923ec3cf819c124be10f24801a"
+    },
+    {
+      "id": "telfaren_ground_v1_ground_salt",
+      "key": "ground_salt",
+      "name": "ground salt",
+      "group": "terrain",
+      "file": "ground_salt.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "tile": true,
+      "sha256": "106ce1996248b122d623fbe573ab87a5ddea60dbee5a59fea4c4f2517fbb02c6"
+    },
+    {
+      "id": "telfaren_ground_v1_ground_bone_sand",
+      "key": "ground_bone_sand",
+      "name": "ground bone sand",
+      "group": "terrain",
+      "file": "ground_bone_sand.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "tile": true,
+      "sha256": "c5ba38382f801574874991a6f7d36f8fef87b3a858ac4f2bcedb8f464042a1c3"
+    },
+    {
+      "id": "telfaren_ground_v1_ground_sand_glass",
+      "key": "ground_sand_glass",
+      "name": "ground sand glass",
+      "group": "terrain",
+      "file": "ground_sand_glass.png",
+      "imageWidth": 1024,
+      "imageHeight": 1024,
+      "sourceRect": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "pivot": [
+        512,
+        942.08
+      ],
+      "composerHeight": 2133.333,
+      "worldWidth": 21.333333,
+      "worldHeight": 21.333333,
+      "pixelsPerMetre": 48,
+      "collisionRadius": 0,
+      "touchesCanvasEdge": true,
+      "part": "ground",
+      "tile": true,
+      "sha256": "882b167acb7e6aae9db55c93a53e63894570c2fdcce018f2c762bcd6870ed809"
+    }
+  ]
+}

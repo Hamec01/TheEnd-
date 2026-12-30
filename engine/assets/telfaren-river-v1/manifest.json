@@ -492,7 +492,7 @@
       "collisionRadius": 0,
       "touchesCanvasEdge": false,
       "part": "river_reed_dry",
-      "sha256": "67a238a3d9ddf93ce66951b016133d8b0662c77e796ee99e6a0352657247d3d7"
+      "sha256": "19188233d01c7690e705d93584fce55260d414fcac5f760ed37f1653ca1e1316"
     },
     {
       "id": "telfaren_river_v1_river_reed_dry_2",
@@ -519,7 +519,7 @@
       "collisionRadius": 0,
       "touchesCanvasEdge": false,
       "part": "river_reed_dry",
-      "sha256": "9d9f0fd4f3130d7518f4880b098d9d69d99f22311a80842c07b684227715f416"
+      "sha256": "31263fb1a4e7cd8deb124b9b69981ac31e571a7d9743f346eb49d26fcd173b9b"
     },
     {
       "id": "telfaren_river_v1_river_reed_dry_3",
@@ -546,7 +546,7 @@
       "collisionRadius": 0,
       "touchesCanvasEdge": false,
       "part": "river_reed_dry",
-      "sha256": "06cc163c349791a38580fdba9def76464fdc4590419a334d6569ba6c9ee49a8b"
+      "sha256": "8bd24476b9d5ca50b8f78182c0850ee09f6d9d622c736f706fc75ea5f187fa34"
     },
     {
       "id": "telfaren_river_v1_river_bones_1",

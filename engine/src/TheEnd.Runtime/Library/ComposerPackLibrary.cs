@@ -213,7 +213,7 @@ public sealed class ComposerPackLibrary(string root)
         (TerrainCovers.RockPack, (dir, root) => ReadTelfaren(dir, root, TerrainCovers.RockPack)), (RiverPack, (dir, root) => ReadTelfaren(dir, root, RiverPack)), (CliffPack, (dir, root) => ReadTelfaren(dir, root, CliffPack)),
         ("nature-expansion-v1", (dir, root) => ReadNature(dir, root, "nature-expansion-v1")),
         (NatureBrushPack, (dir, root) => ReadNature(dir, root, NatureBrushPack)),
-        (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal) && !MountainKit.Spoiled(a.Entry.Id))),
+        (MountainKit.Pack, (dir, root) => ReadNature(dir, root, MountainKit.Pack).Where(a => !a.Entry.Id.Contains("_ground_", StringComparison.Ordinal))),
         (InventoryPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a => Rect(dir, InventoryPack, "inventory_v1_" + a.GetProperty("id").GetString(), a.GetProperty("name").GetString()!, "environment", "items",
             a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble() * MatterScale, 0, a.GetProperty("composerHeight").GetDouble() * MatterScale))),
         (InteriorsPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>

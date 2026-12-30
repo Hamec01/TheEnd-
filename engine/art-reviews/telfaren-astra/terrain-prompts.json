@@ -1,0 +1,434 @@
+[
+  {
+    "id": "giants",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows, four separate sprites, landscape 3:2. Above left: a giant upthrust slab of rock, jagged end angled upright, low stepped rocks at its base. Above right: giant rock shelf sticking boldly out to left ABOVE a hollowed very dark undercut. Below left: twin massive unequal crags fused only at the ground, open cleft of air above. Below right: lone tall narrow weathered broken pillar leaning left, with snapped blunt top. First three very wide 7-9 metres. No conical peaks. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "plates",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows of wide sprites on a wide landscape 2:1 atlas. Three different extremely low wide stacks of fallen sandstone slabs with chipped ends, left one offset broken layered cap, right one a rectangular steeply fractured layered slab, lower left a scattered pair of receding short stacked steps, at least twice as wide as high. LOWER RIGHT instead one squat half-buried medium flattish boulder in profile, deeply weathered. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "medium",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows. square sheet. Upper left ONE slender vertical broken stone tooth, eroded oblique forked top and narrow upright base, twice as tall as wide. The other three are EACH one distinct medium-sized boulder about 2m wide; above right truncated polygon, bottom left a low weatherworn leaning block, bottom right a flat shattered split chunky trapezoid. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "small",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 3 columns × 3 rows. nine evenly spaced individual small rocks, square image. One SMALL isolated half buried stone in each cell. Nine unique silhouettes. Single stones. Low and worn or tipped on a corner, some sharp broken off, bolt shaped, asymmetric, a rounded one, a squared one. Each a modest chip from the large outcrop. Do not copy the same shape. NO pebble piles. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "rubble",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows. landscape 2:1. Four different wide horizontal small clusters, each 5 to 9 loose half-buried red stone chunks of DIFFERENT sizes lying scattered flat, and some chips tapering to individual specks. First three like little fields of rubble, gaps of transparency between stones. Bottom right especially flat tiny fine scattered chips widely separated, walkable. No heaps or giant rocks. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "chips",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows. landscape 2:1. Four distinct patches of scattered small rock flakes and gravel on the ground, lying VERY FLAT. Irregular sparse patterns varying from narrow diagonal streamer to a crescent to a wide thin patch of shingle. Each contains 20 to 40 loose tiny chips, some bigger shale stones. Tiny flat dusty rock fragments widely separated with lots of transparent air gaps, petering out naturally. No mounds, no major boulders. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "bands",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. One column × three rows, three completely separate WIDE horizontal sprite strips stacked one above another. Square sheet. Three distinct trails of scattered red stone gravel, arranged end to end as a brush for edge of a rocky area. Long and narrow. Dense along top edge, towards bottom edge thin out to a scattering of individual tiny chips. One curving, one in broken clusters and one nearly straight. Each row VERY WIDE, almost full width of canvas and occupies 20% canvas height. No rocks bigger than a small chip. Leave a clean transparent gutter between rows. Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "fissures",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. One column × three rows, landscape 3:2 image, three separate horizontal sprites stacked vertically with large clear gutters. THREE different flat GROUND CRACK decals seen from straight above. Slender inky jagged fissures splitting bare dry earth, near black in their depths, few forked tips and tiny chipped rust coloured bevels along one edge of the opening. The first is a long crooked split, next is Y shaped, the last splinters into fine branches. No boulders, NO raised stone, no terrain background, NO dirt patch. Transparent negative spaces. Only crack itself and extremely thin reddish lips are opaque. Ground decal only.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "decor",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 3 columns × 3 rows, square sheet. Precisely nine separate equally spaced sprites. Top row three different small dead dry thorn bushes growing from cracks in a few small chips of rubble. Middle row left and center: two different horizontal rows of weathered curved ANIMAL RIB BONES half buried among loose shingle, one with spine, no skulls. Middle right: single battered rusted archaeological old spearhead with no haft, lying flat. Bottom left: a split ruined old round wood shield in two broken pieces. Bottom center: a worn chipped stone boundary marker half buried standing like a short stela; no visible writing. Bottom right: little cairn of five balanced stones. Dark fantasy, worn dry ochre and rust, muted old bone and cool brown shadows, warm sun from upper left. No stones larger than objects.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "groundrock",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Muted burnt umber compacted earth #814732 and dusty weathered red sandstone #6e3127. Many subtle small flat half buried shards of old red stone pavement, occasional fine branching hairline cracks, quiet open patches of packed dust. No grass or sand. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "groundsand",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Deep dusty warm sandy ochre, partly burying eroded clusters of small dull red sedimentary rock plates and specks of gritty stone with some narrow fingers of windblown dune sand. No foliage. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "paths",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns and 2 rows, wide 3:2 sheet. Four full separate game sprites, 1 per quadrant. FOUR small SLOPING walkable RAMP surfaces from desert floor to a higher ledge, each flanked by some broken rocks at the sides. Raised earth seen looking DOWN from ABOVE and slightly from front. Wide, SMOOTH FLAT CENTRAL EARTH tongue of trampled dusty ochre sand ascending straight toward the TOP of the picture, two-thirds of sprite width kept entirely CLEAR for travel. Side edging of jagged RED sandstone outcrops and loose scree at outer edges ONLY. Upper two ramps shorter and gentler, lower two ramps taller and more eroded. Irregular thinning edges, corners consist of gravel fading into transparency. NO crossing stones or barriers, no stairs or flags.  Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust."
+  },
+  {
+    "id": "entrance",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns and 2 rows square sheet, exactly FOUR VARIED entrance rock sprites each slightly taller than wide. These will be placed on opposite sides of a pass. TOP LEFT upright rough fluted terminal rocks on left, sloping to grit on right. TOP RIGHT broken standing rock on right sloping to a fan of red stones to left. BOTTOM LEFT short broad flared stone upright cluster at left with stone spurs passing into pebbles to right. BOTTOM RIGHT standing weathered vertical red bastion rock on right slopes down to rubble to left. NO path, no floor drawn.  Telfaren red rock with strata slanting up towards the right / on every specimen, warm upper-left chipped highlights only, dried blood, oxidized red #a85a3a #6e3127 #4b2325, dark cool plum shadow #27151e. Worn graphic brush planes, no noise. Bases fragment into few chips as rock emerges from dust."
+  },
+  {
+    "id": "treads",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Wide 2:1 atlas, TWO columns x TWO rows. Four flat top down terrain OVERLAY decals. Sparse subtle marks of travel on bare ochre dust, no large rocks. Four separate isolated feathered horizontal patches of dusty trail passing from left to right. 1 a few modest groups of faint dark footprints, 2 two parallel old cart ruts, 3 a handful of irregular worn-down paving stones showing through dust, 4 scuffed sandy tracks with hairline cracks. Faint speckled lifelike marks rather than icons. Each is a single low wide flat oval smear, frayed at edges and fading to full transparency. No boxes, no filled background, no slope. Dusty tan sand and russet earth. NO rock formations."
+  },
+  {
+    "id": "markers",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Wide 2:1 four columns one row. Four isolated path markers. Left is a dark red cairn of five balanced uneven stone disks. Second is a sun-bleached rough wood stick standing in a tiny pile of rocks, with frayed faded ochre cloth knotted high around it blowing to right. Third is a grey weathered cairn of piled small stones. Last a crooked dry wood upright pole with a ragged faded reddish pennant at its top and dark grey stones at its base. Each separated and fully visible, each twice as tall as wide, NO oversized platforms, NO flag symbols."
+  },
+  {
+    "id": "wall0",
+    "prompt": "Use case: stylized-concept. Match the precise chipped painted planes in the reference. Landscape aspect ratio 2:1, tileable horizontal wall texture. Fill the image entirely from corner to corner with one vertical FRONT FACE of a great 10 metre desert cliff, straight-on elevation no perspective. monumental wind-carved buttresses spaced at very irregular intervals, shadows in thin vertical deep splits. The top and bottom are cropped; rock face continues right out of the picture on every side, NO sky, top surface or ground or loose objects visible at all. Long uninterrupted bands go horizontally left to right with matching side ends. Even brightness left and right, lit directly from above, top somewhat brighter, foot very dark. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "wall1",
+    "prompt": "Use case: stylized-concept. Match the precise chipped painted planes in the reference. Landscape aspect ratio 2:1, tileable horizontal wall texture. Fill the image entirely from corner to corner with one vertical FRONT FACE of a great 10 metre desert cliff, straight-on elevation no perspective. diagonal fractures cutting broad horizontal strata, wavy sandstone ledges with sandy lips and a few very deep clawmark gullies. The top and bottom are cropped; rock face continues right out of the picture on every side, NO sky, top surface or ground or loose objects visible at all. Long uninterrupted bands go horizontally left to right with matching side ends. Even brightness left and right, lit directly from above, top somewhat brighter, foot very dark. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "wall2",
+    "prompt": "Use case: stylized-concept. Match the precise chipped painted planes in the reference. Landscape aspect ratio 2:1, tileable horizontal wall texture. Fill the image entirely from corner to corner with one vertical FRONT FACE of a great 10 metre desert cliff, straight-on elevation no perspective. Cluster of tight eroded fins followed by broad smooth pillars of sediment joints, deep tapering claw-like flutes. The top and bottom are cropped; rock face continues right out of the picture on every side, NO sky, top surface or ground or loose objects visible at all. Long uninterrupted bands go horizontally left to right with matching side ends. Even brightness left and right, lit directly from above, top somewhat brighter, foot very dark. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "caps",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. FOUR separate ramp shaped cliff ENDS. 2 columns and 2 rows uniform grid with wide gaps. Landscape. Top left and bottom left are triangles: rough low sloping rubble on LEFT climbing to a very tall flat topped vertical wall with perfectly vertical CUT edge at RIGHT. Top right and bottom right reverse that: tall cut cliff wall at LEFT crumbles down toward viewer's RIGHT. Top row jagged, second row smoother. Each trapezoid has layered HORIZONTAL bands of rock with dark vertical fluting. No sky or plateau top. Front elevation.  Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "fringes",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Square sheet. ONE column of exactly FOUR very LONG and narrow separate horizontal strips stacked one above another. TOP strip a chipped thin overhanging cliff rim with dangling dead grass tufts. Second a sunlit broken plateau rim of flat stones. Third a scree of gravel thick along upper edge fading to nothing beneath. Last a flat low apron of tiny rock flakes on dusty red sand, gullies. All run perfectly horizontal with even thickness full width. Light directly overhead with no side shading. Transparent gaps. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "aprons",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. ONE column of THREE long wide separate red scree ramps stacked vertically, square sheet. Each a wide front-on continuous incline of dusty rusty sandstone gravel. Three walkable gentle slopes with shallow vertical drainage gullies and layered loose strands of red gravel, smooth passages, no large rocks. Long straight top and ragged lower edge fraying to nothing. Uniform thickness from left to right. No cliffs. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "stairs",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Landscape sheet. 3 columns × ONE row: three isolated flights of steps carved from red sandstone ascending straight up AWAY from us. Short wide 7 steps at left, 14 steps middle, very tall narrow 30 steps at right. ALL SAME WIDTH. No railings. Worn chipped steps, irregular broken sides, no other masonry. Orthographic, little perspective shortening. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "sidepaths",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Square sheet. One column by TWO rows, each one long ramp slopes up from lower LEFT to upper RIGHT, in side view. Triangular red rock formation with wide smooth dusty ochre walking surface on top. First has a modest rise then second is a much steeper incline. No stairs, no fences. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "needles",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Landscape 2:1, FOUR columns x ONE row of four distinct tall slender vertical layered sandstone HOODOOS with fluted vertical grooves, each 3 times as tall as wide, irregular plateau-shaped tops, broken off from a mesa, little rubble at foot. Left: shard-like spire; then thin neck and mushroom cap, then cracked twin spire, finally one curved crumbling needle. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "arc",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. A single massive wind eroded natural rock arch, landscape 3:2, gaping tall arch opening all the way to transparent floor. One nearer pier on the left with overhanging concave belly, further pier on right darker and angular. Walkway underneath EMPTY. Horizontal top lintel continuous with sides. No ground joining the two pillars across the bottom. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "accents",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Equal 3x3 square sheet. Top row three isolated dry dangling tangled ROOTS hanging DOWN from a narrow rim of rock, no trees. Second row a dead tree, an old unlit campfire ring with charcoal, and a large abandoned bird nest of dry sticks. Bottom row splintered spear embedded upright in rock fissure, cracked flat ground plate, piled cairn. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "special",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Landscape 3:2, THREE columns by ONE row. Three very tall isolated sandstone towers on extremely slender undercut waists, three times taller than wide; geological formations like weather-beaten rock pedestals, top-heavy. Tiny scattered chips at the bottom. No architecture. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "maze",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. FOUR separate game sprites in a 2 by 2 square grid. Bird’s eye oblique high camera, huge natural RED LAYERED STONE cliff walls for a labyrinth with flat chipped tops and nearly vertical fluted strata. Top left one straight horizontal segment from left to right with flat cut ends; top right L shaped corner with flat ends; bottom left one stub with rounded dead end; bottom right PLUS-shaped four way intersection of walls. Clearly show the top surfaces and heights. Not buildings, no masonry or paths. Muted russet iron sandstone, stratified canyon cliff, narrow burnt ochre upper highlights #d08a5a, rust #a85a3a over #823c2b and dried blood red #6e3127. Deep plum-black #27151e in cracks. No bright orange, no grass, no cast shadows, nothing extra. Painterly graphic dark fantasy RPG.",
+    "refs": [
+      "sources/mass.png"
+    ],
+    "opaque": false
+  },
+  {
+    "id": "summit0",
+    "prompt": "Use case: stylized-concept. THE END dark fantasy RPG painted 2D modular desert mountain kit. Match the first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of the upper left photo in the second reference. Landscape 4:3 image. One towering steep folded summit, like an enormous broken fang tilted slightly to left, strata rising sharply right, a lower fin on its left shoulder. Entirely NEW warm yellow ochre sandstone. Uneven oblique ribbons of pale old bone, golden yellow ochre across the sunlit facets, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving, alternating thick and thin bands. Three quarter top-down view. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. Isolated on true transparency all around. Keep whole silhouette in frame, empty padding, no cut edges or straight base. NO lettering, snow, grass, cast shadow, horizon, glow, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "summit1",
+    "prompt": "Use case: stylized-concept. THE END dark fantasy RPG painted 2D modular desert mountain kit. Match the first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of the upper left photo in the second reference. Landscape 4:3 image. Single summit with uneven bifurcated crown, leaning to right, deep shadow ravine on right, long serrated left wing, sharply inclined strata. Entirely NEW warm yellow ochre sandstone. Uneven oblique ribbons of pale old bone, golden yellow ochre across the sunlit facets, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving, alternating thick and thin bands. Three quarter top-down view. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. Isolated on true transparency all around. Keep whole silhouette in frame, empty padding, no cut edges or straight base. NO lettering, snow, grass, cast shadow, horizon, glow, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "summit2",
+    "prompt": "Use case: stylized-concept. THE END dark fantasy RPG painted 2D modular desert mountain kit. Match the first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of the upper left photo in the second reference. Landscape 4:3 image. One single craggy hooked peak thrust upward, diagonal outstretched blade to right, a few fluted ribs wind around the face. Strong butter ochre highlights. Entirely NEW warm yellow ochre sandstone. Uneven oblique ribbons of pale old bone, golden yellow ochre across the sunlit facets, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving, alternating thick and thin bands. Three quarter top-down view. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. Isolated on true transparency all around. Keep whole silhouette in frame, empty padding, no cut edges or straight base. NO lettering, snow, grass, cast shadow, horizon, glow, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "summit3",
+    "prompt": "Use case: stylized-concept. THE END dark fantasy RPG painted 2D modular desert mountain kit. Match the first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of the upper left photo in the second reference. Landscape 4:3 image. Single massive pyramid-like summit with a jagged split chamfered top, multiple diagonal parallel sawtooth crags running toward observer like ribs. Bright yellow ochre lit faces. Entirely NEW warm yellow ochre sandstone. Uneven oblique ribbons of pale old bone, golden yellow ochre across the sunlit facets, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving, alternating thick and thin bands. Three quarter top-down view. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. Isolated on true transparency all around. Keep whole silhouette in frame, empty padding, no cut edges or straight base. NO lettering, snow, grass, cast shadow, horizon, glow, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "ridge0",
+    "prompt": "Use case: stylized-concept. THE END dark fantasy RPG painted 2D modular desert mountain kit. Match the first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of the upper left photo in the second reference. Square sheet. Exactly TWO independent separate long horizontal ridges stacked in two evenly spaced ROWS one over the other with a clear TRANSPARENT gap the whole way across. Each long low serrated ridgeline is twice as wide as tall with dark clefts and deeply carved gullies. Top: asymmetrical ridgeline with commanding peak towards the left. Bottom: ragged fluted low crest with prominent twin teeth to right.. Entirely NEW warm yellow ochre sandstone. Uneven oblique ribbons of pale old bone, golden yellow ochre across the sunlit facets, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving, alternating thick and thin bands. Three quarter top-down view. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. Isolated on true transparency all around. Keep whole silhouette in frame, empty padding, no cut edges or straight base. NO lettering, snow, grass, cast shadow, horizon, glow, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "ridge1",
+    "prompt": "Use case: stylized-concept. THE END dark fantasy RPG painted 2D modular desert mountain kit. Match the first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of the upper left photo in the second reference. Square sheet. Exactly TWO independent separate long horizontal ridges stacked in two evenly spaced ROWS one over the other with a clear TRANSPARENT gap the whole way across. Each long low serrated ridgeline is twice as wide as tall with dark clefts and deeply carved gullies. Top: broken double crest offset peaks. Bottom: diagonal series of eroded thin leaning teeth descending left to right.. Entirely NEW warm yellow ochre sandstone. Uneven oblique ribbons of pale old bone, golden yellow ochre across the sunlit facets, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving, alternating thick and thin bands. Three quarter top-down view. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. Isolated on true transparency all around. Keep whole silhouette in frame, empty padding, no cut edges or straight base. NO lettering, snow, grass, cast shadow, horizon, glow, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "shoulders",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows of 4 different broad rounded low mountain shoulders, smooth wind-eroded flanks, golden bands curving around the forms. No peaks. Landscape 4:3 sheet.. THE END dark fantasy painted modular desert mountain kit. Match first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of upper left photo in the second reference. NEW yellow ochre sandstone, uneven diagonal ribbons of golden yellow mineral deposits & old bone on lit planes, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving alternating thick and thin bands. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. No straight base, snow, grass, haze, horizon, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "spurs",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns × 2 rows of 4 different isolated spurs of golden mountain ranges, descending towards viewer trailing long tongues of scree. Wide landscape 2:1 sheet.. THE END dark fantasy painted modular desert mountain kit. Match first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of upper left photo in the second reference. NEW yellow ochre sandstone, uneven diagonal ribbons of golden yellow mineral deposits & old bone on lit planes, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving alternating thick and thin bands. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. No straight base, snow, grass, haze, horizon, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "ends",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Tall sheet. ONE column of 4 long horizontal terrain pieces stacked one above another separated by wide clear gaps. Top two are eroded ends of ridges sinking into sand - one slopes down to left, one right. Bottom two are very low thin winding distant ridgelines mostly buried under sand. THE END dark fantasy painted modular desert mountain kit. Match first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of upper left photo in the second reference. NEW yellow ochre sandstone, uneven diagonal ribbons of golden yellow mineral deposits & old bone on lit planes, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving alternating thick and thin bands. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. No straight base, snow, grass, haze, horizon, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "crags",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 2 columns x 2 rows of small weathered yellow sandstone crags, one has a small hole pierced through the rock, one has eroded flutes, one like a leaning tooth, one like a broken table. Landscape 4:3 sheet.. THE END dark fantasy painted modular desert mountain kit. Match first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of upper left photo in the second reference. NEW yellow ochre sandstone, uneven diagonal ribbons of golden yellow mineral deposits & old bone on lit planes, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving alternating thick and thin bands. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. No straight base, snow, grass, haze, horizon, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "yellowgrit",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. TWO columns x FOUR rows, 8 separate sprites with generous transparent padding between them. Each is a different very thin flat patch of scattered golden ochre chips, loose platelets and sand. Very low and broad. No mountain or big rocks at all. Flat and walkable.. THE END dark fantasy painted modular desert mountain kit. Match first image's graphic painterly style, NOT shape or grey hue. Take the striped geology and spirit of upper left photo in the second reference. NEW yellow ochre sandstone, uneven diagonal ribbons of golden yellow mineral deposits & old bone on lit planes, rust red iron strata below it and black-purple ravines. Muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Broken jagged fluting, eroded flat planes and curving alternating thick and thin bands. Warm upper left light, cold lower right shadows. Wide silhouette sloping down on both sides, bottom breaks up into irregular loose scree in the same colors. No straight base, snow, grass, haze, horizon, grey mountain, photo, 3D, architecture, figures.",
+    "refs": [
+      "../../assets/mountain-kit-v1/rock_peak_1.png",
+      "../../docs/materials/art/telfaren_ref_photos.jpg"
+    ]
+  },
+  {
+    "id": "goldbase",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Golden tan dusty ochre windblown sand with small flat angular yellow ochre sandstone scree thinly scattered, shadows #50302f. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "goldhigh",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Bare smooth golden yellow ochre sandstone striated in long curved oblique bands of old bone, rusty ochre, dull cinnamon, fine dark red fissures #50302f. Very flat walkable plateau seen vertically overhead. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "bars",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. Exactly TWO columns × THREE rows, 6 separate long horizontal sandbars seen directly overhead. Curving tongues of pale sand, gently graded narrow lilac shadow along bottom edge. Flaky fading irregular edges. TOP THREE elongated arcs of different shapes, next two are shorter and chunky and the last is a forked Y shape. No rocks, waves, water, shadows or scenery. Painterly dark fantasy desert at dusk. Dusty old bone, muted tan and soft warm ochre, russet midtones and deep violet shadows #50302f. No figures or vegetation except as specified.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "banks",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. ONE column of FOUR widely spaced separate long narrow low river bank edge sprites, stacked one above another. Each a horizontal strip of undercut muddy sand in soft layers, collapsed clods touched by pale salt. Variations in erosion. No rocks, water or scenery. Painterly dark fantasy desert at dusk. Dusty old bone, muted tan and soft warm ochre, russet midtones and deep violet shadows #50302f. No figures or vegetation except as specified.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "drift",
+    "prompt": "Use case: stylized-concept. A modular terrain asset sheet for THE END, same material and painted visual language as supplied outcrop. This is a grid of individual transparent PNG sprites, orthographic three-quarter view from above, isolated silhouettes with real transparent negative space. Rows and columns evenly distributed, all sprites centered WITHIN their equal cells with generous transparent padding even between neighbors. No contact, no borders, text, painted background, ground shadows, glow or labels. Each different. 3 columns × 3 rows. 9 separate small river bank props. Top row three different gnarled pieces of water worn bleached driftwood. Middle row three separate clumps of dry yellow reeds, some bent, some broken. Bottom row two half-buried animal rib cages in pale sand and one sunken branch. Painterly dark fantasy desert at dusk. Dusty old bone, muted tan and soft warm ochre, russet midtones and deep violet shadows #50302f. No figures or vegetation except as specified.",
+    "refs": [
+      "sources/mass.png"
+    ]
+  },
+  {
+    "id": "river0",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Shallow stagnant translucent dark amber brown water with very subtle underwater sand ridges visible underneath. No waves, foam, caustics, reflections or highlights. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "river1",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Very deep dark near-black amber water with subtle translucent burnt umber marbling. Completely still no highlights or ripples or shore or rocks. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "river2",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Pale warm river sand in long winding smooth alluvial folds. No water, stones or shadows. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "river3",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Dark damp river mud, brown wet sand with tiny patches of pale grey salt crust. No water. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "archway",
+    "prompt": "Use case: stylized-concept. A single monumental Utah natural red sandstone rock ARCH game sprite. ONE great freestanding bridge of stone, shaped like the Greek letter Pi, broad pillar on the LEFT and narrower one on RIGHT, huge empty transparent open passage in center all the way down. Single silhouette across landscape 3:2, entirely inside frame. Transparent background. Oblique view from above, dark fantasy RPG 2D painterly crisp angular chiseled brush strokes, thin horizontal striations of russet #a85a3a and iron red #823c2b. Deep plum #27151e in cracks. Warm ochre light upper left. No sky, no ground, no cast shadows, no buildings, no masonry, no vegetation, no writing. ONLY one single continuous formation."
+  },
+  {
+    "id": "soil0",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Main desert at dusk. Muted dusty ochre wind ripples in dark honey tones and subdued ochres, low even small scale sand ripples. No stones. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "soil1",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Dark red sun-baked iron clay #a85a3a dry flat with tiny thin natural hairline cracks #50302f throughout. Canyon mesa top. No stones. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "soil2",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Black basalt. Cool charcoal and aubergine rock folds, braided ropy texture with dull dark terracotta highlights. No fire or glow. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "soil3",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Dried salt lake bed, flat cracked pale beige and grey salt plates with subtly curled edges, fine warm dusty umber seams. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "soil4",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Pale warm bone sand strewn very sparingly with tiny off-white bone crumbs the size of peas. No skulls or large bones. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "soil5",
+    "refs": [
+      "sources/ground.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Seamless tileable square terrain texture, edge to edge, straight overhead. Same brush technique as the bare EARTH in the centre of the reference. Golden desert sand fused into dull smoky brown and muted sage glass plates, matte melted and vitrified surface, small flakes, no bright reflections. No other terrain, no gradient between biomes. Continuous even brightness across entire surface. Low contrast with restraint, matte discreet painterly detail at the scale of a 21 metre wide area. Natural variation, no focal points, avoid recognizable repeated motifs. No vignette, hills, horizon, path, figures, light effects, hard shadows, text, frame or interface."
+  },
+  {
+    "id": "crowns",
+    "prompt": "Use case: stylized-concept. A 2 by 2 sheet of FOUR visibly DIFFERENT rock mountains painted as game sprites. Transparent empty background, 4 separate islands of rock each in its own equally sized quadrant with wide gaps between. Landscape 4:3 image. Each a complex powerful rugged desert summit. TOP LEFT high double peak like two uneven broken fangs split with a dark gorge, tallest to LEFT, long descending slope to right. TOP RIGHT one low broad crown of numerous serrated needles, sinuous stratified fluted blades. BOTTOM LEFT: monumental rugged sharp pyramid with a crooked crown in the center, flanked by cloven buttes. BOTTOM RIGHT: one lonely narrow leaning tower with jagged sloping buttresses at the foot, massive overhanging horns. All are irregular eroded, asymmetrical, severe, wind-eaten folds of tilted sedimentary strata. Golden YELLOW OCHRE sandstone, dramatic thick curving oblique ribbons of pale old bone across the gold sandstone bands interrupted by rusty red strata. Warm upper left light, deep plum-black cracks. Palette muted #d9b98a #c49a68 #b07f52 #9c6a48 #8a5240 #744034 #61342f #50302f #43293a #372331 #2b1c28 #1f151e. Painterly graphic dark fantasy RPG art 3/4 top-down, sharp planar brush facets. Each base tapers down to broken scree on both sides. No text, snow, scenery, trees, ground plane, shadows cast on ground, borders, glow, sun, lettering or white outlines."
+  },
+  {
+    "id": "evening",
+    "refs": [
+      "../../assets/telfaren-ground-v1/ground_desert_dusk.png"
+    ],
+    "opaque": true,
+    "prompt": "Use case: stylized-concept. Retouch this square seamless tile of dark ochre dusk desert sand for our top-down RPG. Remove the light vertical band down the middle. Preserve its exact overall muted dark warm brown #6a3d30, dull red-brown shadows, subtle painterly brush strokes, fine subtle sand texture and scale. Even albedo/color all over. No vertical streaks, no horizontal streaks, no broad light or dark patches or columns, no vignette or gradient. Very faint short irregular broken wind ripples at a slight diagonal. Keep it extremely low contrast, airy and homogenous so it can tile many times over a very large field. No objects, vegetation, stones, borders or text. Match all boundaries seamlessly. Square."
+  }
+]

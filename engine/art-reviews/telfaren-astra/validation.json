@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "rock-field-v1": 95,
+    "pass-kit-v1": 60,
+    "ledge-kit-v1": 71,
+    "mountain-kit-v1": 34,
+    "telfaren-ground-v1": 6,
+    "telfaren-river-v1": 22,
+    "telfaren-cliffs-v1": 7
+  },
+  "tiles": 15,
+  "strips": 33,
+  "matches": 42,
+  "duskSpread": {
+    "columns": 0.13782755533817692,
+    "rows": 0.5017801920580922
+  }
+}

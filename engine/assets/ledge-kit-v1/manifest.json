@@ -7310,7 +7310,7 @@
       "side": "left",
       "joint": 120,
       "jointTop": 12,
-      "sha256": "f1cfd4bb4080937531930506e0ec5fe45f8aa63c6716f600d8050e0ef92075cf"
+      "sha256": "e584f37f36769c36c78c199c962918d387e0ddae5ef9283506451a63d9c09fb1"
     },
     {
       "id": "ledge_kit_v1_redrock_end_right_mid_1",
@@ -7344,7 +7344,7 @@
       "side": "right",
       "joint": 120,
       "jointTop": 12,
-      "sha256": "4e3c0b3878015f1235de7e0e40fc0848665e29beadfd30313441ba47bef509e5"
+      "sha256": "c844a8ca9ecc9282fb82b07207bc88c2ec475ff6d2499ab1d6479b4bb62cfe09"
     },
     {
       "id": "ledge_kit_v1_redrock_end_left_mid_2",
@@ -7378,7 +7378,7 @@
       "side": "left",
       "joint": 120,
       "jointTop": 12,
-      "sha256": "efd3dd8b41b74f8309e5ce2fe8e70711b43591c0eddd2cba7172874330dc8f69"
+      "sha256": "434b711c92fe7236b5763a364fdf1a3c10be7a02ac74382b174e94765d553799"
     },
     {
       "id": "ledge_kit_v1_redrock_end_right_mid_2",
@@ -7412,7 +7412,7 @@
       "side": "right",
       "joint": 120,
       "jointTop": 12,
-      "sha256": "49cddb36897478b9449fce9af3ce47deb190b9bc6b6ae7cb3e1e03bc8e8c8212"
+      "sha256": "6e6c9d06e1bbed3932b7c7fe2845f7259eb93d4b793a6a16f1ca74a7ed924158"
     },
     {
       "id": "ledge_kit_v1_redrock_face_high_1",
@@ -7542,7 +7542,7 @@
       "side": "left",
       "joint": 240,
       "jointTop": 12,
-      "sha256": "ef6a30fecab12585f9376f03f87d25177d9b6e18d1054675db7ec2cb4cc709f2"
+      "sha256": "b5caf0ea81c4d379ce4e58ae5aef55a74da2bd0d983c879f7867fdfa24a19f4f"
     },
     {
       "id": "ledge_kit_v1_redrock_end_right_high_1",
@@ -7576,7 +7576,7 @@
       "side": "right",
       "joint": 240,
       "jointTop": 12,
-      "sha256": "3b67c1f16de0899b175d6ad6d10ce8bb689e795b1c02c6b8cb1dd2afc407ddbb"
+      "sha256": "45d8cc1bce67741b14d6d435bf2a3c1a5ab0f85904946a6cc9da3ced7ff78958"
     },
     {
       "id": "ledge_kit_v1_redrock_end_left_high_2",
@@ -7610,7 +7610,7 @@
       "side": "left",
       "joint": 240,
       "jointTop": 12,
-      "sha256": "656c2ade709ad6c2683a8ec0115c01e620f9a491da2927fad336d2bd8a9e5427"
+      "sha256": "4fa15f78d038bc8d9bea83e193d7449a628046f0eb81b535c3a0acb46cecef92"
     },
     {
       "id": "ledge_kit_v1_redrock_end_right_high_2",
@@ -7644,7 +7644,7 @@
       "side": "right",
       "joint": 240,
       "jointTop": 12,
-      "sha256": "d4b2c04a676a57d92ca11c02d344e760fc073a7e295643ba55f903ad2f4069dd"
+      "sha256": "1c546f24b6bc8139281e1e4fe8f4be326c272e22dcdae63fe8ec0bd2ca63ab46"
     },
     {
       "id": "ledge_kit_v1_redrock_face_tall_1",
@@ -7774,7 +7774,7 @@
       "side": "left",
       "joint": 480,
       "jointTop": 24,
-      "sha256": "10d7647de888a781870dc376f9e8e289ba63c9d3105269d6f177755eb663e99f"
+      "sha256": "db4c5d4472663f54ef8a6c0428ce444bbe0938e98dd0426ca5c8f3c27ca52b66"
     },
     {
       "id": "ledge_kit_v1_redrock_end_right_tall_1",
@@ -7808,7 +7808,7 @@
       "side": "right",
       "joint": 480,
       "jointTop": 24,
-      "sha256": "b494be598d43d384fda52ccbcaaf6168ff8478b20724135d541c0dae57a79604"
+      "sha256": "790c79c065eba8fbfbe3ab38fd19a9e4b3b7696197a21018bbc908a9a8c4beb0"
     },
     {
       "id": "ledge_kit_v1_redrock_end_left_tall_2",
@@ -7842,7 +7842,7 @@
       "side": "left",
       "joint": 480,
       "jointTop": 24,
-      "sha256": "df09310d886185f79de93b6ac6c70cbba9aa541bbb75ec33e75f944890ff27be"
+      "sha256": "93f03b001cbc8c2a649e0922a9d0f5bd242014864d8fb01008ac2e37f83b1f00"
     },
     {
       "id": "ledge_kit_v1_redrock_end_right_tall_2",
@@ -7876,7 +7876,7 @@
       "side": "right",
       "joint": 480,
       "jointTop": 24,
-      "sha256": "63ee62692fa83cfdb66db7988bb0cfff2919ff38c1719e8c32c5251bfc01a1b9"
+      "sha256": "25c22f5bb58f928cebc9cc147d31121f19a7f86b7a68f416ac3e8617dacb1ef1"
     },
     {
       "id": "ledge_kit_v1_redrock_lip_1",
@@ -8398,7 +8398,7 @@
       "biome": "redrock",
       "propKind": "rock",
       "foot": 0.04,
-      "sha256": "3e01326f592750103f33a0ec69e83ff53f81530dfb18930064646a93c92103fc"
+      "sha256": "e6212bba8f4fe22cac03a6d525145a9845f501b96825ae22d8443cc665ad5fc5"
     },
     {
       "id": "ledge_kit_v1_redrock_boulder_1",

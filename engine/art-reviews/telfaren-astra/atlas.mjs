@@ -108,6 +108,8 @@ export const rock='rock-field-v1',pass='pass-kit-v1',ledge='ledge-kit-v1',mount=
 export function pack(id,name,palettes={}){
  let dir=dest+id+'/',file=dir+'manifest.json',kit=[ledge,mount].includes(id)
  let m=kit?read(file):{schemaVersion:1,id,name:'THE END · Тел’фарен · '+name,pixelsPerMetre:id===rock?96:48,assets:[]}
+ let existing=fs.existsSync(file)?read(file).assets:[]
+ let only=process.argv.find(x=>x.startsWith('--only='))?.slice(7).split(',')
  if(kit)m.assets=m.assets.filter(a=>a.biome!==(id===mount?'sand':'redrock'))
  if(Object.keys(palettes).length)m.palettes={...m.palettes,...palettes}
  if(id===mount)m.name='THE END · Составные горы · Гранит и песчаный хребет'
@@ -115,6 +117,12 @@ export function pack(id,name,palettes={}){
  fs.mkdirSync(dir,{recursive:true})
  return {m,async put(key,a,props={}){
  let f=key+'.png',w=a.width,h=a.height,ppm=props.pixelsPerMetre||m.pixelsPerMetre
+ let original=existing.find(x=>x.file===f)
+ if(only&&original&&!only.includes(key)){
+   m.assets.push(original)
+   made.push(f)
+   return
+ }
  if(!props.tile && !(id===rock && /^(red|ash)_(big_1|fang_1|slab_1|mid_1|mid_2|small_1|pile_1|scree_1|edge_1)$/.test(key))){
    const weight=key.includes('crack_2')?.55:key.endsWith('edge_4')?.70:.86
    const d=Buffer.from(a.data),row=4*w,u=Math.max(1,Math.round(Math.max(w,h)/400))
@@ -130,13 +138,14 @@ export function pack(id,name,palettes={}){
  let full=!!props.tile||kit||id===pass,r=full?[0,0,w,h]:bounds(a,1)
  let row={id:(id===mount?'mount_kit_v1':id.replaceAll('-','_'))+'_'+key,key,name:key.replaceAll('_',' '),group:id===pass?'passes':id===rock?'rocks':id===ledge?'ledges':'terrain',file:f,imageWidth:w,imageHeight:h,sourceRect:r,pivot:[r[2]/2,r[3]*.92],composerHeight:+(100*h/ppm).toFixed(3),worldWidth:+(w/ppm).toFixed(6),worldHeight:+(h/ppm).toFixed(6),pixelsPerMetre:ppm,collisionRadius:0,touchesCanvasEdge:!!props.tile,...props,sha256:crypto.createHash('sha256').update(buf).digest('hex')}
  if(m.assets.some(v=>v.id===row.id||v.file===row.file))throw Error('duplicate '+key)
- fs.writeFileSync(dir+f,buf);m.assets.push(row);made.push(f)
+ if(!fs.existsSync(dir+f)||!fs.readFileSync(dir+f).equals(buf))fs.writeFileSync(dir+f,buf)
+ m.assets.push(row);made.push(f)
  },finish(n){
  if(made.length!==n)throw Error(id+' '+made.length+' expected '+n)
  save(file,m)
  let target=mirror+id+'/'
  fs.mkdirSync(target,{recursive:true})
- for(let f of m.assets.map(a=>a.file))if(made.includes(f)||!fs.existsSync(target+f))fs.copyFileSync(dir+f,target+f)
+ for(let f of m.assets.map(a=>a.file))if(!fs.existsSync(target+f)||made.includes(f)&&!fs.readFileSync(dir+f).equals(fs.readFileSync(target+f)))fs.copyFileSync(dir+f,target+f)
  fs.copyFileSync(file,target+'manifest.json')
  console.log(id,made.length,'of',m.assets.length)
  }}
