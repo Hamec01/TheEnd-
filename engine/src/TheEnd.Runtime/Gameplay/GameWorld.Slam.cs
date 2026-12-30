@@ -115,7 +115,7 @@ public sealed partial class GameWorld
     {
         var by = Find(actorsById.ContainsKey(target.BleedBy ?? "") ? target.BleedBy! : target.Id) ?? target; var harm = target.BleedRate;
         // A quarrel that ends short of death ends so here too.
-        if (thefts.Count > 0 && EndsBrawl(by, target, harm) || AsksInstead(by, target, harm)) { Staunch(target); return; }
+        if ((thefts.Count > 0 || brawl is not null) && EndsBrawl(by, target, harm) || AsksInstead(by, target, harm)) { Staunch(target); return; }
         var harmBefore = target.HeroDamage; if (by.Id == PlayerId) target.HeroDamage = Math.Min(target.MaxHp, target.HeroDamage + Math.Min(harm, target.Hp));
         var spared = target.Hp <= harm && target.Id != PlayerId && IsCharacterProtected(target.CharacterId, out _);
         target.Hp = spared ? Math.Min(target.Hp, 1) : Math.Max(0, target.Hp - harm); if (by != target) target.LastAttackerId = by.Id;

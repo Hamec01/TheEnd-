@@ -41,6 +41,11 @@ public sealed partial class GameWorld
     private readonly Dictionary<string, long> dynamicCooldowns = new(StringComparer.Ordinal);
     private PendingInteractionState? activeInteraction;
     private string navigationHintPreference = "all";
+    /// <summary>The task the arrow leads by. A task just taken is followed at once; in the journal the player picks another or none.</summary>
+    private string? trackedQuestId;
+    private bool Followed(string? id) => id is not null && quests.TryGetValue(id, out var state) && state.Status == "active" && state.IsHidden != true;
+    /// <summary>An author's talk that fits only now, such as a report to a guard, comes before trade, work and small talk.</summary>
+    private bool HasNews(Actor npc) => project.Dialogues.Any(d => (d.NpcCharacterId == npc.CharacterId || characters[npc.CharacterId].DialogueIds.Contains(d.Id)) && d.Conditions.Count > 0 && EvaluateDialogueConditions(d.Conditions, npc.Id));
 
     public long Level => HeroRules.LevelAt(Xp);
 
@@ -117,7 +122,7 @@ public sealed partial class GameWorld
         "npcDead" => worldFacts.Any(f => f.Kind == "npc_dead" && f.SubjectId == (c.TargetId ?? ""))
             || (actors.Any(a => a.CharacterId == (c.TargetId ?? "")) && actors.Where(a => a.CharacterId == (c.TargetId ?? "")).All(a => !a.Alive)),
         "heroKnowsFact" => heroKnowledge.Any(k => k.FactId == (c.TargetId ?? "")),
-        _ => null
+        _ => TaleCondition(c)
     };
 
     private long Have(string itemId) =>
@@ -278,6 +283,7 @@ public sealed partial class GameWorld
 
         quests[quest.Id] = state;
         if (speaker is not null && quest.OfferText.Length > 0) Event("dialogue", $"{speaker}: {quest.OfferText}");
+        if (Tick > 0) trackedQuestId = quest.Id;
         Event("quest", $"Новое задание: {quest.Name}");
         if (firstStep.JournalText is { Length: > 0 } journal) Event("quest", journal);
         ApplyEffects(firstStep.OnEnterEffects, quest.Id, firstStep.Id);
@@ -290,6 +296,7 @@ public sealed partial class GameWorld
         state.IsHidden = false;
         state.KnownStatus = state.Status;
         state.KnownStepId = state.StepId;
+        trackedQuestId = quest.Id;
         Event("quest", $"Новое задание: {quest.Name}");
         if (StepOf(quest, state)?.JournalText is { Length: > 0 } journal) Event("quest", journal);
     }
@@ -394,7 +401,14 @@ public sealed partial class GameWorld
         return required.All(o => state.Done.Contains(o.Id));
     }
 
+    private readonly HashSet<string> advancing = [];
+    /// <summary>One pass at a time per quest: a flag set by a transition re-checks the quests, and the quest being moved must not begin the same transition again. The pass under way looks at everything anew after each step.</summary>
     private void Advance(QuestDefinition quest, QuestState state)
+    {
+        if (!advancing.Add(quest.Id)) return;
+        try { MoveOn(quest, state); } finally { advancing.Remove(quest.Id); }
+    }
+    private void MoveOn(QuestDefinition quest, QuestState state)
     {
         for (var guard = 0; guard < 100 && state.Status == "active" && StepOf(quest, state) is { } step; guard++)
         {
@@ -445,7 +459,8 @@ public sealed partial class GameWorld
                 }
 
                 if (matchedTransition is null && !objectivesMet) return;
-                if (matchedTransition is null && step.NextStepId is null && step.Transitions.All(t => (t.RequireObjectives ?? true)))
+                // A step with branches of its own waits for one of them: aims met alone do not push it on to whatever stands next in the list.
+                if (matchedTransition is null && step.NextStepId is null)
                 {
                     return;
                 }
@@ -1185,7 +1200,6 @@ public sealed partial class GameWorld
     // Allowed by the schema but not implemented yet. GameplayRules warns the author about them.
     internal static readonly HashSet<string> UnsupportedQuestEffects = new(StringComparer.Ordinal) { "spawn_npc", "despawn_npc", "change_zone_danger", "assign_job", "open_training" };
     internal static readonly HashSet<string> UnsupportedQuestTriggers = new(StringComparer.Ordinal) { "zoneEnter", "worldEvent", "interaction", "clockTick" };
-    internal const string UnsupportedQuestObjective = "escort";
 
     private void ApplyEffects(IReadOnlyList<QuestEffect> effectsList, string contextId, string subId)
     {
@@ -1199,6 +1213,7 @@ public sealed partial class GameWorld
                 continue;
             }
 
+            if (TaleEffect(effect)) continue;
             switch (effect.Type)
             {
                 case "setFlag":
@@ -1870,7 +1885,8 @@ public sealed partial class GameWorld
             if (quest.GiverCharacterId != npc.Id) continue;
             quests.TryGetValue(quest.Id, out var state);
             // Giver offers or starts the quest unless it starts only by its own triggers.
-            if (CanStart(quest) && quest.Triggers.Count == 0 && quest.StartMode != "hidden_start")
+            // One whose talk itself asks the hero ("yes, I will do it") needs no second offer beside it.
+            if (CanStart(quest) && quest.Triggers.Count == 0 && quest.StartMode != "hidden_start" && !AskedInTalk(quest))
             {
                 if (quest.StartMode == "offer_and_accept")
                 {
@@ -1892,6 +1908,8 @@ public sealed partial class GameWorld
         // A trader with nothing to say shows the goods instead (see Interact).
         if (!said && (npc.Dialogue is { Length: > 0 } || npc.ShopItemIds.Count == 0)) Event("dialogue", $"{npc.Name}: {(npc.Dialogue is { Length: > 0 } line ? line : "…")}");
     }
+
+    private bool AskedInTalk(QuestDefinition quest) => activeDialogue is { } talk && project.Dialogues.FirstOrDefault(d => d.Id == talk.DialogueId) is { } said && said.Nodes.Any(n => n.Choices.Any(c => c.ActionType == "start_quest" && c.ActionTargetId == quest.Id));
 
     // ---------- Saves ----------
     private List<QuestProgress> QuestStates() => quests.Values.Select(q =>
@@ -1937,6 +1955,7 @@ public sealed partial class GameWorld
         dynamicCooldowns.Clear();
         foreach (var dc in state.DynamicCooldowns) dynamicCooldowns[dc.Key] = dc.AvailableAtTick;
         activeInteraction = state.ActiveInteraction;
+        trackedQuestId = state.TrackedQuestId;
         navigationHintPreference = string.IsNullOrEmpty(state.NavigationHintPreference) ? "all" : state.NavigationHintPreference;
 
         quests.Clear();

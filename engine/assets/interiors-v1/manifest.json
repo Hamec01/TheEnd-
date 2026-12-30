@@ -554,6 +554,126 @@
       "collisionRadius": 0,
       "sha256": "370f3fcb38a1bf478df693171b4e18e118b27476bd3d9f3ced5b1fff74bdbcb9",
       "touchesCanvasEdge": false
+    },
+    {
+      "id": "plate_earthenware",
+      "name": "Глиняная тарелка",
+      "group": "tableware",
+      "file": "plate_earthenware.png",
+      "imageWidth": 128,
+      "imageHeight": 76,
+      "sourceRect": [
+        16,
+        16,
+        96,
+        44
+      ],
+      "pivot": [
+        48.0,
+        44
+      ],
+      "composerHeight": 18.3,
+      "worldWidth": 0.4,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "621e1d38c33c5a9d28cd16b9db27f95bb9b4849a531a449dda40df9cf825725e",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "bowl_wooden",
+      "name": "Деревянная миска",
+      "group": "tableware",
+      "file": "bowl_wooden.png",
+      "imageWidth": 128,
+      "imageHeight": 109,
+      "sourceRect": [
+        16,
+        16,
+        96,
+        77
+      ],
+      "pivot": [
+        48.0,
+        77
+      ],
+      "composerHeight": 25.7,
+      "worldWidth": 0.32,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "c8f91896f7ae5aac07fc67db5190bf2cc46a7d966023279f1f0a359bc01f4f92",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mug_clay",
+      "name": "Глиняная кружка",
+      "group": "tableware",
+      "file": "mug_clay.png",
+      "imageWidth": 122,
+      "imageHeight": 128,
+      "sourceRect": [
+        16,
+        16,
+        90,
+        96
+      ],
+      "pivot": [
+        45.0,
+        96
+      ],
+      "composerHeight": 25.6,
+      "worldWidth": 0.24,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "e3b21b8698a43154f5ed191eb2eca5449218313f334b6f28eb056b9ab2594bac",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "mug_pewter",
+      "name": "Оловянная кружка",
+      "group": "tableware",
+      "file": "mug_pewter.png",
+      "imageWidth": 108,
+      "imageHeight": 128,
+      "sourceRect": [
+        16,
+        16,
+        76,
+        96
+      ],
+      "pivot": [
+        38.0,
+        96
+      ],
+      "composerHeight": 25.3,
+      "worldWidth": 0.2,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "fcfd74940e14505b78ef70f2af9cd1c58a049347ad0cc43aadb29c315f823b29",
+      "touchesCanvasEdge": false
+    },
+    {
+      "id": "tavern_counter",
+      "name": "Стойка таверны",
+      "group": "props",
+      "file": "tavern_counter.png",
+      "imageWidth": 640,
+      "imageHeight": 201,
+      "sourceRect": [
+        16,
+        16,
+        608,
+        169
+      ],
+      "pivot": [
+        304.0,
+        169
+      ],
+      "composerHeight": 83.4,
+      "worldWidth": 3.0,
+      "propKind": "rock",
+      "collisionRadius": 0,
+      "sha256": "3025057ca310ee52b0d6bf9666806c6abe0ae3936425a0da14c3003b000bf841",
+      "touchesCanvasEdge": false
     }
   ]
 }

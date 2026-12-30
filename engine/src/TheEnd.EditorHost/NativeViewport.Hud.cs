@@ -23,7 +23,7 @@ public sealed partial class NativeViewport
     private readonly Dictionary<(string Text, int Size), Texture2D> hudWords = [];
     private static readonly RasterizerState Clipped = new() { CullMode = CullMode.None, ScissorTestEnable = true };
     private double hudHp = double.NaN, hudHpAt;
-    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; ClearSkillIcons(); ClearQuick(); ClearPortraits(); }
+    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; ClearSkillIcons(); ClearQuick(); ClearPortraits(); ClearMiniMap(); }
 
     private void DrawHud(int width, int height, PlayAttachment attachment, GameWorldState world, ActorState hero)
     {
@@ -70,10 +70,10 @@ public sealed partial class NativeViewport
     private bool DrawPortrait(PlayerHud.Box at, PlayAttachment attachment, ActorState hero)
     {
         if (!playCharacters.TryGetValue(hero.CharacterId, out var character) || LookIdOf(hero, character) is not { } lookId || RigFor(attachment) is not { } loaded || !loaded.Looks.TryGetValue(lookId, out var look)) return false;
-        if (loaded.Clip(look.Age, "idle") is not { } clip) return false;
+        if (loaded.Clip(look.Age, "idle") is not { } clip) return false; if (FaceInTalk(hero) is { } shows) clip = WithFace(clip, shows.Face);
         var (overrides, key) = RigOverrides(loaded, hero, character, attachment.Project); var quads = loaded.ComposeCached(lookId, overrides, clip, 0, key);
-        bool Shown(in RigQuad quad) => quad.Module is "head" or "body" or ChibiRig.UnderHead || loaded.Modules.TryGetValue(quad.Module, out var part) && part.Slot is "token_torso" or "token_headgear";
-        var head = quads.FirstOrDefault(q => q.Module == "head"); if (head.Module is null) return false;
+        bool Shown(in RigQuad quad) => quad.Module is "head" or "mouth" or "body" or ChibiRig.UnderHead || loaded.Modules.TryGetValue(quad.Module, out var part) && part.Slot is "token_torso" or "token_headgear";
+        var head = quads.FirstOrDefault(q => q.Module == "head"); if (head.Module is null) return false; head = head.Whole;
         // The head fills most of the frame: of its cell it takes the middle half.
         var (x, y) = ChibiRig.PointOn(head, .5, .6, false); var zoom = (float)(at.Width / (head.Width * RigUnit * .6));
         var view = Matrix.CreateTranslation(-(float)x * RigUnit, -(float)y * RigUnit, 0) * Matrix.CreateScale(zoom, zoom, 1) * Matrix.CreateTranslation(Middle(at).X, Middle(at).Y, 0);

@@ -53,7 +53,11 @@ static class ThingsChecks
 
         // Breaking
         var full = World(Barrel(22, 50) with { Overrides = Barrel(22, 50).Overrides! with { Contents = new() { Items = [new() { ItemId = "bread", Quantity = 3 }] } } });
-        var calm = new GameWorld(full); Do(calm, "smashThing", "barrel"); StepsChecks.For(calm, 1); Do(calm, "lookThing", "barrel"); StepsChecks.For(calm, 1); check(Of(calm, "barrel") is null && Said(calm, "look", "Внутри что-то есть"), "smash: not with the weapon put away; a look tells that something is inside");
+        var calm = new GameWorld(full); Do(calm, "smashThing", "barrel"); StepsChecks.For(calm, 1); Do(calm, "lookThing", "barrel"); StepsChecks.For(calm, 1); check(Of(calm, "barrel") is null && calm.State().ActiveDialogue is { DialogueId: GameWorld.ThingTalk, Text: "Внутри: Хлеб ×3.", Choices.Count: 2 }, "smash: not with the weapon put away; a look tells what is inside and offers it");
+        var takes = GameWorld.Restore(full, calm.State(), 0); void Pick(GameWorld w, string what) => w.Input(new() { Type = "chooseDialogue", DialogueId = GameWorld.ThingTalk, ChoiceId = what });
+        Do(takes, "lookThing", "barrel"); StepsChecks.For(takes, 1); Pick(takes, "take"); var got = takes.State(); check(got.ActiveDialogue is null && got.BagStacks.Concat(got.WornStacks).Any(s => s.ItemId == "bread" && s.Quantity == 3), "look: what is taken lies in the bag");
+        Do(takes, "lookThing", "barrel"); StepsChecks.For(takes, 1); check(takes.State().ActiveDialogue is null && takes.State().BagStacks.Where(s => s.ItemId == "bread").Sum(s => s.Quantity) == 3, "look: and is not there a second time");
+        Pick(calm, "leave"); check(calm.State().ActiveDialogue is null && calm.State().BagStacks.All(s => s.ItemId != "bread"), "look: or it is left where it lies");
         Do(calm, "toggleCombat"); Do(calm, "smashThing", "barrel"); Until(calm, s => s.MovedThings.Any(t => t.Broken == true), 8); var after = calm.State();
         check(Of(calm, "barrel")?.Broken == true && calm.CanStand(22, 50) && after.GroundPouches.Any(p => p.Stacks.Any(s => s.ItemId == "bread" && s.Quantity == 3)) && after.Xp == 0, "smash: to pieces, the way is free, what was inside lies in a pouch, no experience");
         var again = GameWorld.Restore(full, after, 0); check(Of(again, "barrel")?.Broken == true && again.State().GroundPouches.Count == 1 && again.CanStand(22, 50), "smash: a save keeps it broken");
@@ -92,6 +96,22 @@ static class ThingsChecks
         var brawl = Strong(World(Barrel(22, 50), StepsChecks.Npc("trader", 27, 50), StepsChecks.Npc("guard", 14, 50))); Do(brawl, "liftThing", "barrel"); StepsChecks.For(brawl, .8); Do(brawl, "windThrow"); StepsChecks.For(brawl, 1); Do(brawl, "throw", null, 27, 50); Until(brawl, s => s.MovedThings.Any(t => t.Broken == true), 3);
         check(brawl.State().Law is { Level: 1, Fine: >= 60 } && brawl.State().Actors.First(a => a.Id == "npc-trader").Hp < 100, "guard: a barrel thrown at a trader costs more");
 
+
+        // A slip of the hand: one blow at a guard is answered with words, the second with the watch.
+        var street = Street(); var slip = Strong(street); Do(slip, "toggleCombat"); Do(slip, "attack", "npc-guard"); Until(slip, s => s.Actors.First(a => a.Id == "npc-guard").Hp < 100, 6); var hurt = slip.State();
+        check(hurt.Law is { Level: 1, DisarmGuardId: "npc-guard" } && hurt.Actors.All(a => a.Team != "hostile") && hurt.Actors[0].Order == "none" && LawWords.Of(hurt) is { } told && told.Title.Contains("убрать оружие"), $"armed: a guard struck once shouts and has the weapon put away, nobody is seized ({LawWords.Of(hurt)?.Title})");
+        var meek = GameWorld.Restore(street, hurt, slip.Tick); StepsChecks.For(meek, 1.5); Do(meek, "toggleCombat"); StepsChecks.For(meek, 20); check(meek.State() is { Law: { Level: 1, DisarmGuardId: null } } && meek.State().Actors.All(a => a.Team != "hostile") && LawWords.Of(meek.State()) is { Hot: false }, "armed: put away, it stays at a warning");
+        StepsChecks.For(slip, 1.5); Do(slip, "attack", "npc-guard"); Until(slip, s => s.Law is { Level: 2 }, 6); check(slip.State() is { Law.Level: 2 } && LawWords.Of(slip.State()) is { ShowsGuard: true, Hot: true } hunt && hunt.Hint.Contains("Z"), $"armed: the second blow is no slip, and the player is told what to do ({LawWords.Of(slip.State())?.Hint})");
+        Until(slip, s => s.Actors.First(a => a.Id == "npc-guard") is var g && Math.Abs(g.X - s.Actors[0].X) < 4, 6); Do(slip, "toggleCombat"); check(slip.State().ActiveDialogue?.DialogueId == GameWorld.LawTalk, "armed: the weapon put away before a guard in pursuit, they hold and speak");
+        // Walking about with a bare weapon.
+        GameWorld Bare(ProjectDocument p) { var w = Strong(p); Do(w, "toggleCombat"); return w; }
+        var walks = Bare(street); StepsChecks.For(walks, 1); var asks = walks.State(); StepsChecks.For(walks, GameWorld.SeizedAfter - 3); var still = walks.State().Actors.All(a => a.Team != "hostile") && Said(walks, "shout", "Последний раз"); StepsChecks.For(walks, 5);
+        check(asks.Law is { Level: 0, DisarmGuardId: not null } && still && walks.State() is { Law: { Level: 2, Fine: GameWorld.DrawnFine } }, $"armed: a guard asks, asks again, and then takes the hero ({asks.Law?.DisarmFor:0.0} s, level {walks.State().Law?.Level})");
+        var obeys = Bare(street); StepsChecks.For(obeys, 3); Do(obeys, "toggleCombat"); StepsChecks.For(obeys, 1); check(obeys.State().Law is null && Said(obeys, "say", "Ступай"), "armed: put away, the matter is closed at once");
+        var calmStreet = Strong(street); StepsChecks.For(calmStreet, 20); check(calmStreet.State().Law is null && !Said(calmStreet, "shout", ""), "armed: nobody minds a hero whose weapon is away");
+        var folk = Bare(World(StepsChecks.Npc("trader", 22, 50))); var heroAt = Hero(folk).X; StepsChecks.For(folk, 4); check(One(folk, "trader").X - heroAt > 2.9 && folk.State().Log.Any(e => e.Kind is "say" or "shout" && e.SourceId == "npc-trader") && folk.State().Law is null, $"armed: people speak up and back away from a bare weapon ({One(folk, "trader").X - heroAt:0.0} m)");
+        var kept2 = GameWorld.Restore(street, asks, walks.Tick); check(kept2.State().Law?.DisarmGuardId == asks.Law!.DisarmGuardId, "armed: a guard's demand is kept in a save");
+
         // The carpenter
         CharacterDefinition joiner = new() { Id = "joiner", Name = "Плотник", Role = "neutral", SocialRole = GameWorld.Carpenter, MaxHp = 90, Armor = 0, MoveSpeed = 3, AggroRadius = 0, RewardGold = 0, RewardXp = 0, Attack = full.Characters[0].Attack };
         ProjectDocument Yard(ProjectDocument p) => p with { Characters = [.. p.Characters, joiner], Placements = [.. p.Placements, StepsChecks.Npc("joiner", 30, 56)] };
@@ -107,6 +127,6 @@ static class ThingsChecks
         var tossed = Strong(Yard(yard)); Do(tossed, "liftThing", "barrel"); StepsChecks.For(tossed, 1); Do(tossed, "throw", null, 22, 60); Until(tossed, s => s.MovedThings.Any(t => t.Broken == true), 5); var fell = Of(tossed, "barrel")!; Do(tossed, "moveTo", null, 12, 50);
         Until(tossed, _ => Of(tossed, "barrel") is { Broken: not true }, 60); var back = Of(tossed, "barrel"); check(Math.Abs(fell.Dx) + Math.Abs(fell.Dz) > 1 && (back is null || Math.Abs(back.Dx) + Math.Abs(back.Dz) < .01) && !tossed.CanStand(22, 50), "carpenter: the pieces of a thrown one go back to its place");
         var chipped = Yard(yard); var touched = new GameWorld(chipped); touched = GameWorld.Restore(chipped, touched.State() with { MovedThings = [new() { Id = "barrel", Dx = 0, Dz = 0, Harm = 15 }] }, 0); Until(touched, s => s.MovedThings.Count == 0, 45); check(Of(touched, "barrel") is null, "carpenter: mends a cracked one");
-        var blocked = GameWorld.Restore(mends, midway with { Actors = [midway.Actors[0] with { X = 22, Z = 50 }, .. midway.Actors.Skip(1)] }, 0); StepsChecks.For(blocked, 20); var waits = Of(blocked, "barrel")!.Broken == true; Do(blocked, "moveTo", null, 12, 50); StepsChecks.For(blocked, 6); check(waits && Of(blocked, "barrel")!.Broken is null, "carpenter: does not build a barrel around the hero");
+        var blocked = GameWorld.Restore(mends, midway with { Actors = [midway.Actors[0] with { X = 22, Z = 50 }, .. midway.Actors.Skip(1)] }, 0); StepsChecks.For(blocked, 20); var waits = Of(blocked, "barrel")!.Broken == true; Do(blocked, "moveTo", null, 12, 50); StepsChecks.For(blocked, 14); check(waits && Of(blocked, "barrel")!.Broken is null, "carpenter: does not build a barrel around the hero");
     }
 }

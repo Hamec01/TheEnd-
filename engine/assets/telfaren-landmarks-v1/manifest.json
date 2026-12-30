@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "telfaren-landmarks-v1",
+  "name": "THE END · Башня Бездны и монументальные здания Тел’фарена и Арталона",
+  "assets": [
+    {
+      "id": "telfaren_landmarks_v1_abyss_tower_base",
+      "key": "abyss_tower_base",
+      "name": "Башня Бездны · основание (без крыши)",
+      "group": "abyss_tower",
+      "file": "abyss_tower_base.png",
+      "imageWidth": 1025,
+      "imageHeight": 1412,
+      "worldWidth": 18.0,
+      "worldHeight": 26.0,
+      "pivot": [
+        512.5,
+        1270.8
+      ],
+      "openTop": true,
+      "sha256": "e724e181c15a22e1dca300b852d74a1ff438427716646724ddf5ac2d1d5dd53a",
+      "entrance": [
+        0.5,
+        0.9
+      ],
+      "hideRoofFromGround": true,
+      "glowFile": "abyss_tower_base_glow.png",
+      "glowSha256": "e427ceeeb9045dec6ad6a709038ebe95726e729c1be104c86f9deb663e9ea6c1",
+      "glowBlend": "screen",
+      "glowNightIntensity": 1.0,
+      "glowDayIntensity": 0.15,
+      "glowPulsePeriodSec": 3.2
+    },
+    {
+      "id": "telfaren_landmarks_v1_abyss_tower_shaft",
+      "key": "abyss_tower_shaft",
+      "name": "Башня Бездны · ствол (повторяемый ярус)",
+      "group": "abyss_tower",
+      "file": "abyss_tower_shaft.png",
+      "imageWidth": 986,
+      "imageHeight": 1412,
+      "worldWidth": 18.0,
+      "worldHeight": 20.0,
+      "pivot": [
+        493.0,
+        1270.8
+      ],
+      "openTop": true,
+      "sha256": "6a95d236a98a030b705040b21eca8047faf3860e85117a3025b6e24a97a6ebe7",
+      "tileY": true,
+      "glowFile": "abyss_tower_shaft_glow.png",
+      "glowSha256": "1b9f8a1899df3e4c340fb31b94a7545934f646cf5a1766755ab447b7251cda69",
+      "glowBlend": "screen",
+      "glowNightIntensity": 1.0,
+      "glowDayIntensity": 0.15,
+      "glowPulsePeriodSec": 3.2
+    },
+    {
+      "id": "telfaren_landmarks_v1_abyss_tower_summit",
+      "key": "abyss_tower_summit",
+      "name": "Башня Бездны · круглая вершина (игровая)",
+      "group": "abyss_tower",
+      "file": "abyss_tower_summit.png",
+      "imageWidth": 1385,
+      "imageHeight": 1424,
+      "worldWidth": 18.0,
+      "worldHeight": 18.0,
+      "pivot": [
+        692.5,
+        740.5
+      ],
+      "openTop": false,
+      "sha256": "177eb826be4476625967e8f9a9183086bbcdb2f70571d2147f670575e88396fe",
+      "walkableCircleRadiusM": 7.2,
+      "stairExit": [
+        0.3,
+        0.34
+      ],
+      "revealOnAscend": true,
+      "glowFile": "abyss_tower_summit_glow.png",
+      "glowSha256": "dca2b780aabe266eaa4acf4128ff9d277010b771971027c102b5b300862fec7d",
+      "glowBlend": "screen",
+      "glowNightIntensity": 1.0,
+      "glowDayIntensity": 0.15,
+      "glowPulsePeriodSec": 3.2
+    },
+    {
+      "id": "telfaren_landmarks_v1_knowledge_tower_base",
+      "key": "knowledge_tower_base",
+      "name": "Башня Знания · основание (без крыши)",
+      "group": "landmarks",
+      "file": "knowledge_tower_base.png",
+      "imageWidth": 834,
+      "imageHeight": 1412,
+      "worldWidth": 18.0,
+      "worldHeight": 26.0,
+      "pivot": [
+        417.0,
+        1270.8
+      ],
+      "openTop": true,
+      "sha256": "917b2762d3318b5127320810fe421a4e008b1c88db7714c050051b4eab95a526",
+      "entrance": [
+        0.5,
+        0.9
+      ],
+      "hideRoofFromGround": true,
+      "glowFile": "knowledge_tower_base_glow.png",
+      "glowSha256": "d49849cdc5b0956316d841cfbcbdafe9a5686ae1388c13c92275fc973fd79750",
+      "glowBlend": "screen",
+      "glowNightIntensity": 1.0,
+      "glowDayIntensity": 0.15,
+      "glowPulsePeriodSec": 3.2
+    },
+    {
+      "id": "telfaren_landmarks_v1_knowledge_tower_summit",
+      "key": "knowledge_tower_summit",
+      "name": "Башня Знания · круглая вершина (игровая)",
+      "group": "landmarks",
+      "file": "knowledge_tower_summit.png",
+      "imageWidth": 1374,
+      "imageHeight": 1424,
+      "worldWidth": 18.0,
+      "worldHeight": 18.0,
+      "pivot": [
+        687.0,
+        740.5
+      ],
+      "openTop": false,
+      "sha256": "eb8aacba17a1fa7a175f59253c87b7f69a49f060db50576bd74f89a849945344",
+      "walkableCircleRadiusM": 7.0,
+      "stairExit": [
+        0.32,
+        0.34
+      ],
+      "revealOnAscend": true,
+      "glowFile": "knowledge_tower_summit_glow.png",
+      "glowSha256": "15de456e14ea0f4751d5b3b20e7d7f5a7934a5f2e5a3410efa2c8dc789164d60",
+      "glowBlend": "screen",
+      "glowNightIntensity": 1.0,
+      "glowDayIntensity": 0.15,
+      "glowPulsePeriodSec": 3.2
+    },
+    {
+      "id": "telfaren_landmarks_v1_aurelia_garden_temple",
+      "key": "aurelia_garden_temple",
+      "name": "Сад Аурелии · Центральный Храм (Школа Жизни)",
+      "group": "landmarks",
+      "file": "aurelia_garden_temple.png",
+      "imageWidth": 1524,
+      "imageHeight": 1311,
+      "worldWidth": 26.0,
+      "worldHeight": 22.0,
+      "pivot": [
+        762.0,
+        1179.9
+      ],
+      "openTop": false,
+      "sha256": "dee45c597b0a2cc0614303776073cced1db4e5f95bdd0dc809de090e5c88a155",
+      "entrance": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "id": "telfaren_landmarks_v1_gildenfort_palace",
+      "key": "gildenfort_palace",
+      "name": "Гилденфорт · Дворец Короны Арталона",
+      "group": "gildenfort",
+      "file": "gildenfort_palace.png",
+      "imageWidth": 1524,
+      "imageHeight": 1192,
+      "worldWidth": 34.0,
+      "worldHeight": 26.0,
+      "pivot": [
+        762.0,
+        1072.8
+      ],
+      "openTop": false,
+      "sha256": "2b0820c90ab6601ba0b7ca67c2be8474a8565744c05bbcd5f9a278e84fbc2d45",
+      "entrance": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "id": "telfaren_landmarks_v1_gildenfort_gate",
+      "key": "gildenfort_gate",
+      "name": "Гилденфорт · Главные врата",
+      "group": "gildenfort",
+      "file": "gildenfort_gate.png",
+      "imageWidth": 1224,
+      "imageHeight": 1042,
+      "worldWidth": 16.0,
+      "worldHeight": 13.0,
+      "pivot": [
+        612.0,
+        937.8
+      ],
+      "openTop": false,
+      "sha256": "b071b8d1e03c33aab330a1afeb136f4f1ef1918a4ce124ca682f7321d96290e7",
+      "entrance": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "id": "telfaren_landmarks_v1_drakkenholm_forge",
+      "key": "drakkenholm_forge",
+      "name": "Драккенхольм · Великая Кузница",
+      "group": "drakkenholm",
+      "file": "drakkenholm_forge.png",
+      "imageWidth": 1424,
+      "imageHeight": 1089,
+      "worldWidth": 26.0,
+      "worldHeight": 20.0,
+      "pivot": [
+        712.0,
+        980.1
+      ],
+      "openTop": false,
+      "sha256": "730d1a9f251c55d3c0f41d6b26341df664ded166a6a6cf169b8b81b74cc2c6d2",
+      "entrance": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "id": "telfaren_landmarks_v1_drakkenholm_gate",
+      "key": "drakkenholm_gate",
+      "name": "Драккенхольм · Врата цитадели",
+      "group": "drakkenholm",
+      "file": "drakkenholm_gate.png",
+      "imageWidth": 1224,
+      "imageHeight": 934,
+      "worldWidth": 18.0,
+      "worldHeight": 14.0,
+      "pivot": [
+        612.0,
+        840.6
+      ],
+      "openTop": false,
+      "sha256": "77dd4a5f991c919bdf702d646b694293289803971a5ecf448310e6837e27af98",
+      "entrance": [
+        0.5,
+        0.88
+      ]
+    },
+    {
+      "id": "telfaren_landmarks_v1_harrowdell_lighthouse",
+      "key": "harrowdell_lighthouse",
+      "name": "Харроуделл · Портовый маяк",
+      "group": "harrowdell",
+      "file": "harrowdell_lighthouse.png",
+      "imageWidth": 585,
+      "imageHeight": 1324,
+      "worldWidth": 9.0,
+      "worldHeight": 22.0,
+      "pivot": [
+        292.5,
+        1191.6
+      ],
+      "openTop": false,
+      "sha256": "ba3e4c4d58d8725730386a1c3b4f7dfc293f14b6defe2e747f7970eb00b7e2c0",
+      "entrance": [
+        0.5,
+        0.92
+      ]
+    }
+  ]
+}

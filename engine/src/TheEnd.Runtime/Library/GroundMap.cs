@@ -190,18 +190,18 @@ public sealed class GroundLayer(GroundMap map, double width, double depth)
         private readonly TerrainTile?[] textures = [.. layer.Map.Materials.Select(m => textureOf(m.Id))];
         private readonly double land = Math.Max(soft, Math.Min(1.5, layer.cell * .3)), water = Math.Max(soft, layer.cell * .6);
 
-        public (double R, double G, double B)? Color(double x, double z)
+        public (double R, double G, double B)? Color(double x, double z, double dry = 0)
         {
             var spot = layer.Look(x, z);
-            if (Shade(spot.Ground, spot.Inside, spot.Other, x, z) is not { } own) return null;
+            if (Shade(spot.Ground, spot.Inside, spot.Other, x, z, dry) is not { } own) return null;
             if (spot.Other < 0) return own;
             bool wet = materials[spot.Ground].Water, otherWet = materials[spot.Other].Water;
             var width = wet && otherWet ? water : wet || otherWet ? soft : land;
-            if (spot.Inside >= width || Shade(spot.Other, 0, spot.Ground, x, z) is not { } other) return own;
+            if (spot.Inside >= width || Shade(spot.Other, 0, spot.Ground, x, z, dry) is not { } other) return own;
             var part = TerrainRaster.Smooth(.5 + spot.Inside / (2 * width));
             return (own.R * part + other.R * (1 - part), own.G * part + other.G * (1 - part), own.B * part + other.B * (1 - part));
         }
-        private (double R, double G, double B)? Shade(int number, double inside, int beside, double x, double z)
+        private (double R, double G, double B)? Shade(int number, double inside, int beside, double x, double z, double dry)
         {
             if (textures[number] is not { } texture) return null;
             var material = materials[number];
@@ -215,7 +215,7 @@ public sealed class GroundLayer(GroundMap map, double width, double depth)
                 return (r * (1 - deep) * (1 - foam) + 240 * foam, g * (1 - deep) * (1 - foam) + 248 * foam, b * (1 - deep * .5) * (1 - foam) + 250 * foam);
             }
             var shade = shore ? 1 - Math.Clamp(1 - inside / .35, 0, 1) * .16 : 1;
-            return (r * shade, g * shade, b * shade);
+            var tint = TerrainRaster.Grass(material, dry); return (r * shade * tint.R, g * shade * tint.G, b * shade * tint.B);
         }
     }
 }

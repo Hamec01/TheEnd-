@@ -8,10 +8,10 @@ public sealed record TargetCard(string Name, string About, string Hint, double S
 {
     public readonly record struct Places(double Scale, PlayerHud.Box Panel, PlayerHud.Box Portrait, PlayerHud.Box Bar);
 
-    /// <summary>In the upper right corner; <paramref name="below"/> is the height the small map takes there.</summary>
-    public static Places At(double width, double height, double below)
+    /// <summary>In the upper right corner, under the small map.</summary>
+    public static Places At(double width, double height)
     {
-        var s = PlayerHud.For(width, height).Scale; double w = Math.Round(292 * s), left = width - w - 12, top = below + 10;
+        var hud = PlayerHud.For(width, height); var s = hud.Scale; var below = hud.Map.Y + hud.Map.Height; double w = Math.Round(292 * s), left = width - w - 12, top = below + 10;
         PlayerHud.Box Box(double x, double y, double wide, double high) => new(left + Math.Round(x * s), top + Math.Round(y * s), Math.Round(wide * s), Math.Round(high * s));
         return new(s, new(left, top, w, Math.Round(104 * s)), Box(8, 8, 88, 88), Box(106, 34, 176, 18));
     }

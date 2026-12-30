@@ -2,6 +2,7 @@ using System.IO;
 using Microsoft.Xna.Framework.Graphics;
 using TheEnd.Contracts.Foundation;
 using TheEnd.Runtime.Foundation;
+using TheEnd.Runtime.Gameplay;
 using TheEnd.Runtime.Library;
 using XColor = Microsoft.Xna.Framework.Color;
 using XPoint = Microsoft.Xna.Framework.Vector2;
@@ -99,6 +100,8 @@ public sealed partial class NativeViewport
         {
             main = fields || bundled ? null : tool; overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = main, ["token_off"] = null }; wornKey += ";field:" + main;
         }
+        // Asleep nothing is held, and in a brawl with fists nothing is taken up.
+        if ((actor.Gesture == SleepsInBed || actor.BareHands == true) && main is not null) { overrides = new Dictionary<string, string?>(overrides ?? new Dictionary<string, string?>()) { ["token_main"] = null, ["token_off"] = null }; wornKey += ";bare"; main = null; }
         // During a blade blow the weapon leaves the side-view picture and is drawn where the game's blade is (DrawWielded): what is seen is what hits.
         // The dead let go of what they held: no weapon standing upright beside a body.
         if (actor.Action == "dead" && main is not null)
@@ -151,7 +154,8 @@ public sealed partial class NativeViewport
         else if (fields && loaded.Clip(look.Age, FieldMotion.ClipOf(actor.Work)!) is { } tilling) { clip = tilling; elapsed = FieldMotion.StrokeAt(actor.Work, actor.WorkShare ?? 0).Share * tilling.DurationMs * .999; }
         else if (bundled && actor.Moving && loaded.Clip(look.Age, "carry") is { } bearing) clip = bearing;
         if (slam is not null && SlamClip(loaded, look.Age, actor, slam) is { } blowClip) (clip, elapsed) = blowClip;
-        var frame = ChibiRig.FrameAt(clip, elapsed);
+        if (actor.Gesture is GameWorld.Hanged or SleepsInBed) { clip = StillClip(clip); elapsed = 0; }
+        var frame = ChibiRig.FrameAt(clip, elapsed); var talks = actor.Action == "idle" ? FaceInTalk(actor) : null; if (talks is { } showing) clip = WithFace(clip, showing.Face);
         var quads = loaded.ComposeCached(lookId, overrides, clip, frame, wornKey);
         var left = DrawnLeft(actor);
         var tint = character.Tint is { Length: 7 } hex ? new XColor(Convert.ToInt32(hex[1..3], 16), Convert.ToInt32(hex[3..5], 16), Convert.ToInt32(hex[5..7], 16)) : XColor.White;
@@ -163,11 +167,13 @@ public sealed partial class NativeViewport
         position += new XPoint((float)pose.Shiver, 0);
         if (blow is not null && GatheredOf(actor, project) is null)
         {
-            var (toX, toZ) = ((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)); var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(blow, actor.Action, actor.ActionTime);
+            var (toX, toZ) = ((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)); var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(blow, actor.Action, actor.ActionTime, actor.StoppedAt is not null);
             lean += (float)swing.Lean * toX; position += new XPoint(toX, toZ) * (float)swing.Step;
         }
         // A shield thrown forward: drawn back first, then out at full arm and back, the body a little after it.
         var recoil = (float)pose.Recoil; if (bash is not null) { var thrust = Thrust(actor, bash); recoil -= thrust * .62f; position += new XPoint((float)(actor.AttackFacingX ?? actor.FacingX), (float)(actor.AttackFacingZ ?? actor.FacingZ)) * thrust * .22f; }
+        if (actor.Gesture == GameWorld.Hanged) (position, lean) = OnRope(actor, position, project);
+        if (talks is { } feels && !actor.Moving) { var sway = Emotions.Sway(feels.Emotion, feels.Seconds); position += new XPoint((float)sway.X, -(float)sway.Up); lean += (float)sway.Lean * (left ? -1 : 1); }
         // Nothing until the head is ready: the stand-in token is better than a headless body.
         var ready = quads.All(q => q.Module != "head" || RigTexture(attachment, q.Texture) is not null);
         if (!ready) return false;
@@ -195,9 +201,11 @@ public sealed partial class NativeViewport
             if (quad.Module == "head") DrawWounds(actor.Id, quad, true, left, position, lean, tint, quads.Any(q => q.Module == ChibiRig.UnderHead));
             else if (IsChest(quad)) DrawWounds(actor.Id, quad, false, left, position, lean, tint);
         }
+        if (actor.Gesture == GameWorld.Hanged) { XPoint Beside(float x) => position + Turn(new XPoint(x, -.42f), lean); DrawHand(hands, Relaxed, Beside(-.42f), tint, second: true); DrawHand(hands, Relaxed, Beside(.42f), tint); }
         if (fields) DrawFieldWork(attachment, loaded, actor, position, tint, hands, lean);
         else if (bundled && actor.LoadItem is not null) DrawBurden(actor, position, tint, hands, lean);
         else if (bundled) DrawSheaves(actor, position, tint, hands, lean, front: true);
+        else if (TavernMotion.Is(actor.Gesture) && actor.Action == "idle" && !actor.Moving) DrawGuest(actor, position, tint, hands);
         else if (actor.Action != "dead" && !carries) DrawRestingHands(attachment, loaded, clip, frame, inMain, inOff, wielded ?? leapt ?? stabs, blow, actor, position, tint, hands, lean, stroke);
         if (stabs is not null) wieldedLater.Add(() => DrawStab(attachment, loaded, stabs, actor, stab!.Value, position, tint, hands));
         if (leapt is not null) DrawLeapBlade(attachment, loaded, leapt, actor, leap!, position, tint, hands);
@@ -230,14 +238,14 @@ public sealed partial class NativeViewport
         }
         if (attack is null && weapon.Category == "shield") { DrawShieldForward(attachment, loaded, weapon, actor, feet, fx, fz, tint); return; }
         if (attack is null) { DrawGuard(attachment, loaded, weapon, feet, fx, fz, tint, hands); return; }
-        var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
+        var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => actor.StoppedAt ?? 1 };
         var lift = new XPoint(0, -HandHeight);
         DrawBladeTrail(actor, attack, fx, fz, progress, lift);
         var blade = TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, fx, fz, attack, progress);
         XPoint hand = new XPoint((float)blade.Ax, (float)blade.Az) + lift, tip = new XPoint((float)blade.Bx, (float)blade.Bz) + lift;
         if (play is { } known && GatheredOf(actor, known.Project) is null)
         {
-            var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(attack, actor.Action, actor.ActionTime); var middle = new XPoint((float)actor.X, (float)actor.Z) + lift;
+            var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(attack, actor.Action, actor.ActionTime, actor.StoppedAt is not null); var middle = new XPoint((float)actor.X, (float)actor.Z) + lift;
             var turn = (float)(swing.Turn * Math.PI / 180) * ((attack.ArcTo ?? 0) < (attack.ArcFrom ?? 0) ? -1 : 1); var along = new XPoint((float)fx, (float)fz) * (float)(swing.Pull + swing.Step);
             hand = middle + Turn(hand - middle, turn) + along; tip = middle + Turn(tip - middle, turn) + along;
         }
@@ -315,7 +323,7 @@ public sealed partial class NativeViewport
 
     private static double WieldedHandZ(ActorState actor, AttackDefinition attack)
     {
-        var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => 1 };
+        var progress = actor.Action switch { "windup" => 0, "active" => Math.Clamp(actor.ActionTime / Math.Max(.001, attack.ActiveMs / 1000), 0, 1), _ => actor.StoppedAt ?? 1 };
         return TheEnd.Runtime.Gameplay.MeleeTrace.At(actor.X, actor.Z, actor.AttackFacingX ?? actor.FacingX, actor.AttackFacingZ ?? actor.FacingZ, attack, progress).Az - .05;
     }
 }

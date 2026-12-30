@@ -50,7 +50,7 @@ public static class WorldLaw
         return (category, group) switch
         {
             ("surface", _) or ("vfx", _) or ("character", _) => null,
-            (_, "roads" or "signs" or "smoke") => null,
+            (_, "roads" or "signs" or "smoke" or "tableware") => null,
             (_, "trees" or "orchard") => Circle(Math.Clamp(width * .07, .2, .8)),
             (_, "bushes") => Circle(width * .3),
             (_, "mountains") => Box(width * .8, width * .25),

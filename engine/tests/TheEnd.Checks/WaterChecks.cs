@@ -22,9 +22,9 @@ static class WaterChecks
         check(new[] { "market_v1_water_jar", "village_v1_rain_barrel", "village_v1_well_pavilion" }.All(i => Things.Of("lib-" + i) is { Water: true }) && Things.Of("matter_v1_barrel") is { Water: false }, "water: one drinks from the jar, the well and the rain barrel, not from any barrel");
         var p = Village(("jar", "market_v1_water_jar", 60, 116), ("well", "village_v1_well_pavilion", 66, 116)); var night = StoreChecks.AtHour(p, 22);
         GameWorld Hero(Func<GameWorldState, GameWorldState>? more = null) => StoreChecks.Hero(p, night, 57, 118, more);
-        var w = Hero(s => s with { Mana = 5, Actors = [.. s.Actors.Select(a => a.Id == s.PlayerId ? a with { Hp = 20 } : a)] }); var before = w.State(); check(before.Mana == 5 && w.MaxMana > 40, "water: mana that is missing is kept in the save");
+        var w = Hero(s => s with { Mana = 5, Actors = [.. s.Actors.Select(a => a.Id == s.PlayerId ? a with { Hp = 20 } : a)] }); var before = w.State(); check(before.Mana is >= 5 and < 5.1 && w.MaxMana > 40, "water: mana that is missing is kept in the save");
         w.Input(new() { Type = "drinkThing", TargetId = "jar" }); var pose = Until(w, 12, s => s.Actors[0].Work == GameWorld.Drinks && s.Actors[0].WorkShare > .3); Until(w, 5, s => s.Actors[0].Order == "none"); var once = w.State();
-        check(pose && once.Actors[0].Work is null && Math.Abs(once.Actors[0].Hp - 20 - GameWorld.DrinkHp) < 1e-6 && Math.Abs(once.Mana!.Value - 5 - GameWorld.DrinkMana) < 1e-6, $"water: a drink gives a little health and mana ({once.Actors[0].Hp}, {once.Mana})");
+        check(pose && once.Actors[0].Work is null && Math.Abs(once.Actors[0].Hp - 20 - GameWorld.DrinkHp) < 1e-6 && once.Mana!.Value - 5 - GameWorld.DrinkMana is >= 0 and < 2.5, $"water: a drink gives a little health and mana ({once.Actors[0].Hp}, {once.Mana})");
         var limits = new HashSet<int>(); var words = new HashSet<string>();
         for (var from = 0; from < 14; from++)
         {

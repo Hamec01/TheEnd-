@@ -174,6 +174,7 @@ public sealed partial class GameWorld
     private bool EndsBrawl(Actor attacker, Actor target, double damage)
     {
         if (target.Hp - damage > target.MaxHp * GivesUpBelow) return false;
+        if (brawl is not null && EndsHostFight(attacker, target)) return true;
         if (attacker.Id == PlayerId && Quarrels(target))
         {
             target.Hp = Math.Max(1, Math.Min(target.Hp, target.MaxHp * GivesUpBelow)); var theft = CaseOf(target)!; LetGo(target, theft, KnownTheft); Shout(target, "Хватит! Забирай, душегуб!"); AdjustRelationship(target.Id, PlayerId, fearDelta: 40, resentmentDelta: 20);

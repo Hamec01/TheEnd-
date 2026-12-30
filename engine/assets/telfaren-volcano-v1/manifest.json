@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "id": "telfaren-volcano-v1",
+ "name": "Тел’фарен · вулканы, пепел и туман",
+ "assets": [
+  {
+   "id": "telfaren_volcano_v1_old",
+   "key": "volcano_old",
+   "name": "Вулкан Старый",
+   "group": "mountains",
+   "file": "volcano_old.png",
+   "sourceRect": [
+    0,
+    0,
+    2194,
+    1335
+   ],
+   "pivot": [
+    1097.0,
+    1335
+   ],
+   "worldWidth": 313.43,
+   "craters": [
+    [
+     0.5011,
+     0.2195,
+     71.7
+    ]
+   ]
+  },
+  {
+   "id": "telfaren_volcano_v1_twin",
+   "key": "volcano_twin",
+   "name": "Вулкан Близнец",
+   "group": "mountains",
+   "file": "volcano_twin.png",
+   "sourceRect": [
+    0,
+    0,
+    2041,
+    1179
+   ],
+   "pivot": [
+    1020.5,
+    1179
+   ],
+   "worldWidth": 255.12,
+   "craters": [
+    [
+     0.7001,
+     0.4152,
+     40.2
+    ],
+    [
+     0.4196,
+     0.2006,
+     50.6
+    ]
+   ]
+  },
+  {
+   "id": "telfaren_volcano_v1_low",
+   "key": "volcano_low",
+   "name": "Вулкан Малый",
+   "group": "mountains",
+   "file": "volcano_low.png",
+   "sourceRect": [
+    0,
+    0,
+    1856,
+    910
+   ],
+   "pivot": [
+    928.0,
+    910
+   ],
+   "worldWidth": 185.6,
+   "craters": [
+    [
+     0.5288,
+     0.2967,
+     51.7
+    ]
+   ]
+  }
+ ]
+}

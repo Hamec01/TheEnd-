@@ -309,10 +309,11 @@ public sealed class ProjectRepository(string root)
                             "interaction.upsert" => UpsertDefinition(next, op.Interaction!.Id, n => n with { QuestInteractions = [.. n.QuestInteractions.Where(x => x.Id != op.Interaction.Id), op.Interaction] }),
                             "dynamicTemplate.upsert" => UpsertDefinition(next, op.DynamicTemplate!.Id, n => n with { DynamicQuestTemplates = [.. n.DynamicQuestTemplates.Where(x => x.Id != op.DynamicTemplate.Id), op.DynamicTemplate] }),
                             "dialogue.upsert" => UpsertDefinition(next, op.Dialogue!.Id, n => n with { Dialogues = [.. n.Dialogues.Where(x => x.Id != op.Dialogue.Id), op.Dialogue] }),
+                            "scene.upsert" => UpsertDefinition(next, op.Scene!.Id, n => n with { Scenes = [.. n.Scenes.Where(x => x.Id != op.Scene.Id), op.Scene] }),
                             "npcArchetype.upsert" => UpsertDefinition(next, op.NpcArchetype!.Id, n => n with { NpcArchetypes = [.. n.NpcArchetypes.Where(x => x.Id != op.NpcArchetype.Id), op.NpcArchetype] }),
                             "settlement.upsert" => UpsertDefinition(next, op.Settlement!.Id, n => n with { Settlements = [.. n.Settlements.Where(x => x.Id != op.Settlement.Id), op.Settlement] }),
                             "spawnSource.upsert" => UpsertDefinition(next, op.SpawnSource!.Id, n => n with { SpawnSources = [.. n.SpawnSources.Where(x => x.Id != op.SpawnSource.Id), op.SpawnSource] }),
-                            "item.remove" or "character.remove" or "arena.remove" or "quest.remove" or "skill.remove" or "zone.remove" or "habitat.remove" or "wall.remove" or "interaction.remove" or "dynamicTemplate.remove" or "dialogue.remove" or "npcArchetype.remove" or "settlement.remove" or "spawnSource.remove" => RemoveDefinition(next, op.Type, op.DefinitionId!),
+                            "item.remove" or "character.remove" or "arena.remove" or "quest.remove" or "skill.remove" or "zone.remove" or "habitat.remove" or "wall.remove" or "interaction.remove" or "dynamicTemplate.remove" or "dialogue.remove" or "scene.remove" or "npcArchetype.remove" or "settlement.remove" or "spawnSource.remove" => RemoveDefinition(next, op.Type, op.DefinitionId!),
                             "gameplay.set" => next with { Gameplay = op.Gameplay },
                             "folder.upsert" => next with { SceneFolders = [.. next.SceneFolders.Where(x => x.Id != op.Folder!.Id), op.Folder!] },
                             "folder.remove" => SceneStructure.RemoveFolder(next, op.DefinitionId!),
@@ -378,7 +379,7 @@ public sealed class ProjectRepository(string root)
         ["brush.upsert"] = ["brush"], ["brush.remove"] = ["definitionId"],
         ["interaction.upsert"] = ["interaction"], ["interaction.remove"] = ["definitionId"],
         ["dynamicTemplate.upsert"] = ["dynamicTemplate"], ["dynamicTemplate.remove"] = ["definitionId"],
-        ["dialogue.upsert"] = ["dialogue"], ["dialogue.remove"] = ["definitionId"],
+        ["dialogue.upsert"] = ["dialogue"], ["dialogue.remove"] = ["definitionId"], ["scene.upsert"] = ["scene"], ["scene.remove"] = ["definitionId"],
         ["npcArchetype.upsert"] = ["npcArchetype"], ["npcArchetype.remove"] = ["definitionId"],
         ["settlement.upsert"] = ["settlement"], ["settlement.remove"] = ["definitionId"],
         ["spawnSource.upsert"] = ["spawnSource"], ["spawnSource.remove"] = ["definitionId"],
@@ -391,7 +392,7 @@ public sealed class ProjectRepository(string root)
     private static void CheckOperationFields(EditOperation op)
     {
         if (!OperationFields.TryGetValue(op.Type, out var allowed)) throw new InvalidDataException("Неподдерживаемая операция.");
-        var present = new (string Name, bool Set)[] { ("room", op.Room is not null), ("doorShape", op.DoorShape is not null), ("pictureId", op.PictureId is not null), ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
+        var present = new (string Name, bool Set)[] { ("scene", op.Scene is not null), ("room", op.Room is not null), ("doorShape", op.DoorShape is not null), ("pictureId", op.PictureId is not null), ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
             ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("habitat", op.Habitat is not null), ("wall", op.Wall is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
@@ -402,7 +403,7 @@ public sealed class ProjectRepository(string root)
             if (name is not ("gameplay" or "assetId" or "ground") && !present.Single(x => x.Name == name).Set) throw new InvalidDataException($"Операция {op.Type} требует поле «{name}».");
     }
     private static IEnumerable<string> DefinitionIds(ProjectDocument p) =>
-        p.Items.Select(x => x.Id).Concat(p.Characters.Select(x => x.Id)).Concat(p.Arenas.Select(x => x.Id)).Concat(p.Quests.Select(x => x.Id)).Concat(p.Skills.Select(x => x.Id)).Concat(p.Zones.Select(x => x.Id)).Concat(p.QuestInteractions.Select(x => x.Id)).Concat(p.DynamicQuestTemplates.Select(x => x.Id)).Concat(p.Dialogues.Select(x => x.Id)).Concat(p.NpcArchetypes.Select(x => x.Id)).Concat(p.Settlements.Select(x => x.Id)).Concat(p.SpawnSources.Select(x => x.Id)).Concat(p.Habitats.Select(x => x.Id)).Concat(p.Walls.Select(x => x.Id));
+        p.Items.Select(x => x.Id).Concat(p.Characters.Select(x => x.Id)).Concat(p.Arenas.Select(x => x.Id)).Concat(p.Quests.Select(x => x.Id)).Concat(p.Skills.Select(x => x.Id)).Concat(p.Zones.Select(x => x.Id)).Concat(p.QuestInteractions.Select(x => x.Id)).Concat(p.DynamicQuestTemplates.Select(x => x.Id)).Concat(p.Dialogues.Select(x => x.Id)).Concat(p.Scenes.Select(x => x.Id)).Concat(p.NpcArchetypes.Select(x => x.Id)).Concat(p.Settlements.Select(x => x.Id)).Concat(p.SpawnSources.Select(x => x.Id)).Concat(p.Habitats.Select(x => x.Id)).Concat(p.Walls.Select(x => x.Id));
     private static ProjectDocument UpsertDefinition(ProjectDocument p, string id, Func<ProjectDocument, ProjectDocument> upsert)
     {
         var next = upsert(p);
@@ -415,11 +416,11 @@ public sealed class ProjectRepository(string root)
         var exists = type switch { "item.remove" => p.Items.Any(x => x.Id == id), "character.remove" => p.Characters.Any(x => x.Id == id),
             "arena.remove" => p.Arenas.Any(x => x.Id == id), "skill.remove" => p.Skills.Any(x => x.Id == id), "zone.remove" => p.Zones.Any(x => x.Id == id), "habitat.remove" => p.Habitats.Any(x => x.Id == id), "wall.remove" => p.Walls.Any(x => x.Id == id),
             "interaction.remove" => p.QuestInteractions.Any(x => x.Id == id), "dynamicTemplate.remove" => p.DynamicQuestTemplates.Any(x => x.Id == id),
-            "dialogue.remove" => p.Dialogues.Any(x => x.Id == id), "npcArchetype.remove" => p.NpcArchetypes.Any(x => x.Id == id),
+            "dialogue.remove" => p.Dialogues.Any(x => x.Id == id), "scene.remove" => p.Scenes.Any(x => x.Id == id), "npcArchetype.remove" => p.NpcArchetypes.Any(x => x.Id == id),
             "settlement.remove" => p.Settlements.Any(x => x.Id == id), "spawnSource.remove" => p.SpawnSources.Any(x => x.Id == id), _ => p.Quests.Any(x => x.Id == id) };
         if (!exists) throw new InvalidDataException("Определение не найдено.");
         var usages = TheEnd.Runtime.Gameplay.GameplayRules.Usages(p, id);
-        if (type is not ("habitat.remove" or "wall.remove" or "quest.remove" or "interaction.remove" or "dynamicTemplate.remove" or "dialogue.remove" or "spawnSource.remove") && usages.Count > 0) throw new InvalidDataException("Определение используется: " + string.Join(", ", usages.Take(5)) + ". Сначала уберите ссылки.");
+        if (type is not ("habitat.remove" or "wall.remove" or "quest.remove" or "interaction.remove" or "dynamicTemplate.remove" or "dialogue.remove" or "scene.remove" or "spawnSource.remove") && usages.Count > 0) throw new InvalidDataException("Определение используется: " + string.Join(", ", usages.Take(5)) + ". Сначала уберите ссылки.");
         return type switch
         {
             "item.remove" => p with { Items = p.Items.Where(x => x.Id != id).ToList() },
@@ -432,6 +433,7 @@ public sealed class ProjectRepository(string root)
             "interaction.remove" => p with { QuestInteractions = p.QuestInteractions.Where(x => x.Id != id).ToList() },
             "dynamicTemplate.remove" => p with { DynamicQuestTemplates = p.DynamicQuestTemplates.Where(x => x.Id != id).ToList() },
             "dialogue.remove" => p with { Dialogues = p.Dialogues.Where(x => x.Id != id).ToList() },
+            "scene.remove" => p with { Scenes = p.Scenes.Where(x => x.Id != id).ToList() },
             "npcArchetype.remove" => p with { NpcArchetypes = p.NpcArchetypes.Where(x => x.Id != id).ToList() },
             "settlement.remove" => p with { Settlements = p.Settlements.Where(x => x.Id != id).ToList() },
             "spawnSource.remove" => p with { SpawnSources = p.SpawnSources.Where(x => x.Id != id).ToList() },

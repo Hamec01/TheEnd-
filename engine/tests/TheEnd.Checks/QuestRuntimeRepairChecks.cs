@@ -165,7 +165,7 @@ internal static class QuestRuntimeRepairChecks
             Apply(world, doc.Quests[0].CompletionEffects[0]);
             check(world.State().Log.Any(e => e.Kind == "warning" && e.Text.Contains(type, StringComparison.Ordinal)), $"the game log says effect {type} was skipped");
         }
-        check(GameplayRules.Diagnose(World(Quest("q", "escort"))).Warnings.Any(w => w.Code == "quest.objective.unsupported"), "project check warns: objective escort does not work yet");
+        check(GameplayRules.Diagnose(World(Quest("q", "escort"))).Errors.Any(w => w.Code == "quest.objective.escort_where"), "project check says when an escort has no place to lead to");
 
         var working = GameplayRules.Diagnose(World(Quest("q", triggers: [new QuestTrigger { Type = "enterZone", TargetId = "far-zone" }], effects: [new QuestEffect { Type = "set_flag", TargetId = "done" }])));
         check(!working.Warnings.Any(w => w.Code.EndsWith(".unsupported", StringComparison.Ordinal)), "working triggers, objectives and effects get no such warning");

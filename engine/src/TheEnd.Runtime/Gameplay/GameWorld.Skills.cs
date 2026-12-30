@@ -14,14 +14,14 @@ public sealed partial class GameWorld
     private void FillSlots()
     {
         Array.Fill(slots, ""); var at = 0;
-        foreach (var id in characters[Player.CharacterId].SkillIds) if (at < slots.Length && skills.TryGetValue(id, out var skill) && !SkillRules.IsPassive(skill)) slots[at++] = id;
+        foreach (var id in SkillsOf(Player)) if (at < slots.Length && skills.TryGetValue(id, out var skill) && !SkillRules.IsPassive(skill)) slots[at++] = id;
     }
     /// <summary>Puts a skill on a button. One already there changes places with it; an empty skill frees the button.</summary>
     private void AssignSkill(string id, int slot)
     {
         if (slot < 0 || slot >= slots.Length) throw new InvalidDataException("Нет такого слота.");
         if (id.Length == 0) { slots[slot] = ""; return; }
-        if (!characters[Player.CharacterId].SkillIds.Contains(id) || !skills.TryGetValue(id, out var skill)) { Event("error", "Это умение не изучено."); return; }
+        if (!SkillsOf(Player).Contains(id) || !skills.TryGetValue(id, out var skill)) { Event("error", "Это умение не изучено."); return; }
         if (SkillRules.IsPassive(skill)) { Event("error", $"{skill.Name}: действует само, кнопка не нужна."); return; }
         var from = Array.IndexOf(slots, id); if (from >= 0) slots[from] = slots[slot];
         slots[slot] = id;
@@ -32,12 +32,12 @@ public sealed partial class GameWorld
         for (var i = 0; i < slots.Length; i++)
         {
             var id = i < state.SkillSlots.Count ? state.SkillSlots[i] : "";
-            slots[i] = characters[Player.CharacterId].SkillIds.Contains(id) && skills.TryGetValue(id, out var skill) && !SkillRules.IsPassive(skill) && Array.IndexOf(slots, id, 0, i) < 0 ? id : "";
+            slots[i] = SkillsOf(Player).Contains(id) && skills.TryGetValue(id, out var skill) && !SkillRules.IsPassive(skill) && Array.IndexOf(slots, id, 0, i) < 0 ? id : "";
         }
     }
 
     private IEnumerable<SkillDefinition> Passives(Actor actor) =>
-        characters[actor.CharacterId].SkillIds.Select(id => skills.GetValueOrDefault(id)).OfType<SkillDefinition>().Where(SkillRules.IsPassive);
+        SkillsOf(actor).Select(id => skills.GetValueOrDefault(id)).OfType<SkillDefinition>().Where(SkillRules.IsPassive);
     /// <summary>How much faster the hero runs and which share of the stamina it costs now.</summary>
     private (double Speed, double Cost) RunNow(Actor hero)
     {

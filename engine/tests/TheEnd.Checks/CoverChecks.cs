@@ -35,6 +35,14 @@ public static class CoverChecks
         check(trees.All(t => Math.Sqrt(Math.Pow(t.X - 250, 2) + Math.Pow(t.Z - 250, 2)) >= 12) && trees.All(t => Math.Sqrt(Math.Pow(t.X - 360, 2) + Math.Pow(t.Z - 360, 2)) >= 18), "covers: nothing grows at a house or where the brush cleared");
         check(!new CoverField([], null, null, null, [], side, side).Items(0, 0, side, side).Any() && new CoverField([], null, null, null, [], side, side).Empty, "covers: a world without forests pays nothing");
 
+        // Sand is of the ground it lies on: a dune on red clay is red, on pale sand as it was painted, and a tree keeps its colour anywhere.
+        CoverItem[] On(string ground, string cover) { var f = new CoverField([TerrainMaterials.Stroke("s", "world-main", cover, 60, [new WorldPoint { X = 200, Z = 200 }])], null, TerrainMaterials.Find(ground), null, [], 400, 400); return [.. f.Items(100, 100, 300, 300)]; }
+        // The picture as the editor loads it, times the tint: the colours it was painted in, times those of the ground.
+        var sandDot = new byte[] { 180, 140, 100, 255 }; TerrainCovers.Whiten("telfaren_desert_v1_dune_mound", sandDot); var palmDot = new byte[] { 180, 140, 100, 255 }; TerrainCovers.Whiten("pic_tree_rain_palm", palmDot);
+        bool Back(CoverItem i, float r, float g, float b) => Math.Abs(sandDot[0] * i.Tint.R - 180 * r) < 1 && Math.Abs(sandDot[1] * i.Tint.G - 140 * g) < 1 && Math.Abs(sandDot[2] * i.Tint.B - 100 * b) < 1 && palmDot[2] == 100;
+        bool Dune(CoverItem i) => i.Plant.LibraryId.Contains("_dune_", StringComparison.Ordinal); CoverItem[] pale = On("bonesand", "forest_dunes"), clay = On("redclay", "forest_dunes");
+        check(pale.Any(Dune) && pale.Where(Dune).All(i => Back(i, 1, 1, 1)) && On("saltflat", "forest_dunes").Where(Dune).All(i => i.Tint is { R: > .99f and <= 1, G: > .99f and <= 1, B: > .99f and <= 1 }) && clay.Where(Dune).All(i => Back(i, .7f, .48f, .45f)) && clay.Length == pale.Length && On("redclay", "forest_palm").Where(i => i.Plant.Group == "trees").All(i => i.Tint == (1f, 1f, 1f)),
+            "covers: a dune takes the colour of the ground it lies on, a palm does not");
         // Tel'faren: every desert is its own, its pictures are all there, one walks over a dune and not through a rock.
         var deserts = new[] { "forest_palm", "forest_sandlord", "forest_cactus", "forest_dunes", "forest_bones", "forest_ember", "forest_stones" }; var things0 = TerrainCovers.Rows.Where(r => deserts.Contains(r.Key)).SelectMany(r => r.Value).SelectMany(r => r.Plants).DistinctBy(p => p.LibraryId).Where(p => !p.LibraryId.StartsWith("nature_v1_", StringComparison.Ordinal)).ToList();
         var badly = things0.Where(p => { try { var s = library.Find(p.LibraryId); return Math.Abs(p.Aspect * s.Height / s.Width - 1) > .01; } catch (Exception e) when (e is KeyNotFoundException or InvalidDataException) { return true; } }).Select(p => p.LibraryId).ToList();

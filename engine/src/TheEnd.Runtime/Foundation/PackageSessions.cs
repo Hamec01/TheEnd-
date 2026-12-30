@@ -135,6 +135,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
         if (project.QuestInteractions.Count == 0) node.Remove("questInteractions");
         if (project.DynamicQuestTemplates.Count == 0) node.Remove("dynamicQuestTemplates");
         if (project.Dialogues.Count == 0) node.Remove("dialogues");
+        if (project.Scenes.Count == 0) node.Remove("scenes");
         if (project.NpcArchetypes.Count == 0) node.Remove("npcArchetypes");
         if (project.Settlements.Count == 0) node.Remove("settlements");
         if (project.SpawnSources.Count == 0) node.Remove("spawnSources");

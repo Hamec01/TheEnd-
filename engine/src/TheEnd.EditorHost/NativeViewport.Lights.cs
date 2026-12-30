@@ -26,7 +26,7 @@ public sealed partial class NativeViewport
     {
         // A room has its own light at any hour: a dusk of candles, a cave almost none.
         var hour = room is null ? HourOf(world) : 21; var rain = room is null ? world.Rain ?? 0 : 0;
-        var (r, g, b) = room is null ? DayLight.At(hour, rain) : room.Kind switch { "cave" => (.26, .28, .38), "forge" => (.60, .50, .43), _ => (.74, .64, .55) }; litNow.Clear(); flames.Clear(); lightReady = false;
+        var (r, g, b) = room is null ? DayLight.At(hour, rain) : room.Kind switch { "cave" => (.26, .28, .38), "ruin" => (.66, .56, .46), "forge" => (.60, .50, .43), _ => (.74, .64, .55) }; litNow.Clear(); flames.Clear(); lightReady = false;
         if (r > .995 && g > .995 && b > .995) return;
         if (room is not null || NightLights.Dusk(hour, rain) > 0)
         {
@@ -105,7 +105,7 @@ public sealed partial class NativeViewport
         int side = sheet.Height, frame = (int)(((DateTime.UtcNow - playStarted).TotalSeconds * 16 + light.Seed % 8) % 8); var (dx, dz) = MovedBy(placement);
         batch!.Draw(sheet, new XPoint((float)(light.X + dx), (float)(light.Z + dz)), new XRectangle(frame * side, 0, side, side), XColor.White, 0, new XPoint(side / 2f, side - 4), new XPoint((float)(light.Flame / side)), SpriteEffects.None, 0);
     }
-    private void ClearLight() { flameSmall?.Dispose(); flameBig?.Dispose(); flameSmall = flameBig = null; flamesAsked = false; lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
+    private void ClearLight() { sunShadows.Dispose(); flameSmall?.Dispose(); flameBig?.Dispose(); flameSmall = flameBig = null; flamesAsked = false; lightMap?.Dispose(); lightMap = null; glow?.Dispose(); glow = null; }
 
     // Loose things are drawn where the game has them now.
     private readonly Dictionary<string, (double X, double Z)> movedThings = new(StringComparer.Ordinal);

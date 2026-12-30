@@ -23,7 +23,7 @@ public sealed partial class NativeViewport
 
     private static XPoint OnQuad(in RigQuad quad, double u, double v, bool left, XPoint feet, float lean)
     {
-        var (x, y) = ChibiRig.PointOn(quad, u, v, left); return feet + Turn(new XPoint((float)x, (float)y) * RigUnit, lean);
+        var (x, y) = ChibiRig.PointOn(quad.Whole, u, v, left); return feet + Turn(new XPoint((float)x, (float)y) * RigUnit, lean);
     }
 
     /// <summary>Marks of one part, drawn right after it: what lies over the part lies over its blood too.</summary>
@@ -31,7 +31,7 @@ public sealed partial class NativeViewport
     {
         var (sideX, sideY) = ChibiRig.WayOn(quad, 1, 0, left); var turned = MathF.Atan2((float)sideY, (float)sideX) + lean; if (left) turned += MathF.PI;
         // A face takes up a quarter of its cell; a child's is smaller than a grown man's, and so are its scratches.
-        var size = (float)quad.Width * RigUnit * (face ? .085f : .2f);
+        var size = (float)quad.Whole.Width * RigUnit * (face ? .085f : .2f);
         foreach (var wound in feel.Body.Wounds(actorId, face))
         {
             if (wound.Kind == "bruise" && quad.Module != "body") continue; // Under the clothes nobody sees it.

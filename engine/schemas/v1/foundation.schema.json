@@ -321,7 +321,15 @@
             "height_smooth",
             "height_cliff",
             "height_cliff_high",
-            "field"
+            "field",
+            "pass",
+            "ash",
+            "lava",
+            "mist",
+            "stairs",
+            "ramp",
+            "ramp_left",
+            "ramp_right"
           ]
         },
         "radius": {
@@ -656,6 +664,14 @@
         },
         "onWall": {
           "type": "boolean"
+        },
+        "presence": {
+          "$ref": "#/$defs/PresenceComponent"
+        },
+        "pose": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$"
         }
       }
     },
@@ -1084,6 +1100,13 @@
             "$ref": "#/$defs/WallLine"
           },
           "maxItems": 10000
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneDefinition"
+          },
+          "maxItems": 10000
         }
       }
     },
@@ -1190,7 +1213,9 @@
             "habitat.upsert",
             "habitat.remove",
             "wall.upsert",
-            "wall.remove"
+            "wall.remove",
+            "scene.upsert",
+            "scene.remove"
           ]
         },
         "name": {
@@ -1363,6 +1388,9 @@
         },
         "wall": {
           "$ref": "#/$defs/WallLine"
+        },
+        "scene": {
+          "$ref": "#/$defs/SceneDefinition"
         }
       }
     },
@@ -2332,6 +2360,21 @@
         },
         "tallShield": {
           "type": "boolean"
+        },
+        "healPower": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "manaBonus": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "spellSaving": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       }
     },
@@ -2600,6 +2643,9 @@
         },
         "nature": {
           "$ref": "#/$defs/BeastNature"
+        },
+        "rises": {
+          "$ref": "#/$defs/RisingBones"
         }
       }
     },
@@ -2811,6 +2857,10 @@
         "summary": {
           "type": "string",
           "maxLength": 2000
+        },
+        "hailText": {
+          "type": "string",
+          "maxLength": 300
         },
         "offerText": {
           "type": "string",
@@ -3143,6 +3193,7 @@
             "stock",
             "pick",
             "deliver",
+            "sleep",
             "labor",
             "drink"
           ]
@@ -3224,6 +3275,24 @@
         "mends": {
           "type": "string",
           "maxLength": 100
+        },
+        "stuck": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "hasStuck": {
+          "type": "boolean"
+        },
+        "nextBlow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "stoppedAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
         "stunSeconds": {
           "type": "number",
@@ -3340,6 +3409,30 @@
         "bleedById": {
           "type": "string",
           "maxLength": 100
+        },
+        "bareHands": {
+          "type": "boolean"
+        },
+        "gesture": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$"
+        },
+        "falls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "scattered": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "crawls": {
+          "type": "boolean"
+        },
+        "cowers": {
+          "type": "boolean"
         }
       }
     },
@@ -3559,7 +3652,8 @@
             "look",
             "shout",
             "jail",
-            "say"
+            "say",
+            "heal"
           ]
         },
         "text": {
@@ -3815,6 +3909,10 @@
           },
           "maxItems": 1000
         },
+        "trackedQuestId": {
+          "type": "string",
+          "maxLength": 100
+        },
         "navigationHintPreference": {
           "type": "string",
           "enum": [
@@ -3976,6 +4074,9 @@
           "type": "boolean"
         },
         "sneaking": {
+          "type": "boolean"
+        },
+        "stepping": {
           "type": "boolean"
         },
         "hop": {
@@ -4172,6 +4273,51 @@
           "type": "string",
           "maxLength": 100,
           "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "brawl": {
+          "$ref": "#/$defs/BrawlState"
+        },
+        "companion": {
+          "$ref": "#/$defs/CompanionState"
+        },
+        "scene": {
+          "$ref": "#/$defs/SceneState"
+        },
+        "hunters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HunterState"
+          },
+          "maxItems": 100
+        },
+        "flagTimes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FlagTime"
+          },
+          "maxItems": 20000
+        },
+        "flyingHands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FlyingHand"
+          },
+          "maxItems": 64
+        },
+        "learnedSkillIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 64
+        },
+        "maxMana": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
         }
       }
     },
@@ -4232,6 +4378,7 @@
             "assignSkill",
             "approach",
             "jump",
+            "dodge",
             "sneak",
             "unsneak",
             "lookThing",
@@ -4257,7 +4404,9 @@
             "assignQuick",
             "useQuick",
             "setSpare",
-            "swapWeapons"
+            "swapWeapons",
+            "trackQuest",
+            "sleepThing"
           ]
         },
         "hours": {
@@ -4605,7 +4754,8 @@
             "spin",
             "lunge",
             "slam",
-            "passive"
+            "passive",
+            "heal"
           ]
         },
         "damage": {
@@ -4758,6 +4908,16 @@
           "type": "number",
           "minimum": 0,
           "maximum": 600000
+        },
+        "healShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "manaCost": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
         }
       }
     },
@@ -5316,7 +5476,12 @@
             "settlementNeedBelow",
             "spawnSourceActive",
             "spawnSourceCleared",
-            "weatherIs"
+            "weatherIs",
+            "flagOlder",
+            "flagNotOlder",
+            "heroNotTalking",
+            "heroNear",
+            "heroInRoom"
           ]
         },
         "targetId": {
@@ -5867,7 +6032,14 @@
             "enable_spawn_source",
             "disable_spawn_source",
             "set_weather",
-            "make_hungry"
+            "make_hungry",
+            "follow_hero",
+            "stop_following",
+            "play_scene",
+            "stop_scene",
+            "hunt_hero",
+            "call_guards",
+            "teach_skill"
           ]
         },
         "targetId": {
@@ -7178,6 +7350,27 @@
             "$ref": "#/$defs/DialogueChoice"
           },
           "maxItems": 20
+        },
+        "emotion": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "happy",
+            "angry",
+            "sad",
+            "surprised",
+            "pain",
+            "disgust"
+          ]
+        },
+        "answerSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "silentChoiceId": {
+          "type": "string",
+          "maxLength": 100
         }
       }
     },
@@ -8463,6 +8656,28 @@
             "$ref": "#/$defs/ActiveDialogueChoiceView"
           },
           "maxItems": 20
+        },
+        "emotion": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "happy",
+            "angry",
+            "sad",
+            "surprised",
+            "pain",
+            "disgust"
+          ]
+        },
+        "answerSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "answerLeft": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120
         }
       }
     },
@@ -9377,7 +9592,8 @@
           "enum": [
             "house",
             "forge",
-            "cave"
+            "cave",
+            "ruin"
           ]
         },
         "x": {
@@ -9932,6 +10148,17 @@
         },
         "refused": {
           "type": "boolean"
+        },
+        "disarmGuardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "disarmFor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
         }
       }
     },
@@ -10007,6 +10234,389 @@
         },
         "since": {
           "type": "integer"
+        }
+      }
+    },
+    "PresencePlace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "z",
+        "conditions"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "pose": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$"
+        },
+        "facing": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestCondition"
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "PresenceComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "places"
+      ],
+      "properties": {
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PresencePlace"
+          },
+          "maxItems": 30,
+          "minItems": 1
+        }
+      }
+    },
+    "SceneLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "speakerCharacterId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "pause": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "motion": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z_]+$"
+        },
+        "loud": {
+          "type": "boolean"
+        },
+        "within": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "emotion": {
+          "type": "string",
+          "enum": [
+            "neutral",
+            "happy",
+            "angry",
+            "sad",
+            "surprised",
+            "pain",
+            "disgust"
+          ]
+        }
+      }
+    },
+    "SceneDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "lines"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "towardsX": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "towardsZ": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "staged": {
+          "type": "boolean"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneLine"
+          },
+          "maxItems": 200,
+          "minItems": 1
+        },
+        "endEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuestEffect"
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "BrawlState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actorId",
+        "left"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "armed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CompanionState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actorId"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lostFlag": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "lostFor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "aside": {
+          "type": "boolean"
+        },
+        "called": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "SceneState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sceneId",
+        "line",
+        "rest"
+      ],
+      "properties": {
+        "sceneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rest": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "paused": {
+          "type": "boolean"
+        }
+      }
+    },
+    "HunterState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actorId",
+        "stage"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sceneId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "seek",
+            "speak",
+            "fight",
+            "lost"
+          ]
+        }
+      }
+    },
+    "FlagTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tick"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "RisingBones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "times"
+      ],
+      "properties": {
+        "times": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "riseSeconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30
+        },
+        "handDamage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "diesBesideId": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "FlyingHand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ownerId",
+        "side",
+        "x",
+        "z",
+        "up",
+        "stage",
+        "time"
+      ],
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "side": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "up": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "leaves",
+            "hovers",
+            "aims",
+            "swoops",
+            "returns",
+            "lies"
+          ]
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "dirX": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "dirZ": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "hitBy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "restFor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
         }
       }
     }

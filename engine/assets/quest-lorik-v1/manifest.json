@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "id": "quest-lorik-v1",
+ "assets": [
+  {
+   "id": "buried_house",
+   "name": "Дом, занесённый песком",
+   "group": "buildings",
+   "file": "buried_house.png",
+   "imageWidth": 1000,
+   "imageHeight": 710,
+   "sourceRect": [
+    8,
+    8,
+    984,
+    694
+   ],
+   "pivot": [
+    492.0,
+    694
+   ],
+   "worldWidth": 7.0,
+   "composerHeight": 987.4,
+   "standIn": false,
+   "sha256": "bddaf0da37800b92ea38b5bb581c0546e4d766f177b426601574e0aedbf99741"
+  },
+  {
+   "id": "ruin_wall_long",
+   "name": "Обломок длинной стены",
+   "group": "stones",
+   "file": "ruin_wall_long.png",
+   "imageWidth": 460,
+   "imageHeight": 424,
+   "sourceRect": [
+    8,
+    8,
+    444,
+    408
+   ],
+   "pivot": [
+    222.0,
+    408
+   ],
+   "worldWidth": 4.2,
+   "composerHeight": 771.9,
+   "standIn": false,
+   "sha256": "6f421688d2ab0959848284d12a09a807b9d48f1dbb14def3803de5221d65563d"
+  },
+  {
+   "id": "ruin_wall_corner",
+   "name": "Угол старой стены",
+   "group": "stones",
+   "file": "ruin_wall_corner.png",
+   "imageWidth": 348,
+   "imageHeight": 464,
+   "sourceRect": [
+    8,
+    8,
+    332,
+    448
+   ],
+   "pivot": [
+    166.0,
+    448
+   ],
+   "worldWidth": 2.6,
+   "composerHeight": 701.7,
+   "standIn": false,
+   "sha256": "531374529e392688f5e2f8874000d67645d3ba412bb9edae583ed478b1df6eff"
+  },
+  {
+   "id": "ruin_column",
+   "name": "Обломок столба",
+   "group": "stones",
+   "file": "ruin_column.png",
+   "imageWidth": 169,
+   "imageHeight": 183,
+   "sourceRect": [
+    8,
+    8,
+    153,
+    167
+   ],
+   "pivot": [
+    76.5,
+    167
+   ],
+   "worldWidth": 1.1,
+   "composerHeight": 240.1,
+   "standIn": false,
+   "sha256": "6cc95544ae37bc723d52fe28abea74b946dfec12f4bf0696c2d685cbe6d7ddaa"
+  },
+  {
+   "id": "mage_body",
+   "name": "Останки мага",
+   "group": "remains",
+   "file": "mage_body.png",
+   "imageWidth": 512,
+   "imageHeight": 204,
+   "sourceRect": [
+    8,
+    8,
+    496,
+    188
+   ],
+   "pivot": [
+    248.0,
+    188
+   ],
+   "worldWidth": 1.6,
+   "composerHeight": 121.3,
+   "standIn": false,
+   "sha256": "03617ff9872c2881e298232828fef5ed57532014e3161837f766286b222d0c76"
+  },
+  {
+   "id": "cage_old",
+   "name": "Погнутая клетка",
+   "group": "cage",
+   "file": "cage_old.png",
+   "imageWidth": 340,
+   "imageHeight": 385,
+   "sourceRect": [
+    8,
+    8,
+    324,
+    369
+   ],
+   "pivot": [
+    162.0,
+    369
+   ],
+   "worldWidth": 1.7,
+   "composerHeight": 387.2,
+   "standIn": false,
+   "sha256": "883e6a4fb5edfc41dcc03cbf957f5a96b05de7e56a718f3f8a7b87d68320b95f"
+  },
+  {
+   "id": "sand_drift_in",
+   "name": "Нанос песка",
+   "group": "flat",
+   "file": "sand_drift_in.png",
+   "imageWidth": 380,
+   "imageHeight": 307,
+   "sourceRect": [
+    8,
+    8,
+    364,
+    291
+   ],
+   "pivot": [
+    182.0,
+    291
+   ],
+   "worldWidth": 2.6,
+   "composerHeight": 415.7,
+   "standIn": false,
+   "sha256": "4e4bf524d22e47954d3ec35fddc823e90a06b91935c6077bd6266b05347d9334"
+  }
+ ],
+ "effects": {
+  "heal_cast": {
+   "file": "heal_cast.png",
+   "frames": 6,
+   "cell": 224,
+   "pivot": [
+    112,
+    112
+   ],
+   "pixelsPerMetre": 128
+  },
+  "heal_burst": {
+   "file": "heal_burst.png",
+   "frames": 12,
+   "cell": 448,
+   "pivot": [
+    224,
+    252
+   ],
+   "pixelsPerMetre": 96
+  }
+ }
+}

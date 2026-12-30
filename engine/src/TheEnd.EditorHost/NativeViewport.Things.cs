@@ -116,8 +116,9 @@ public sealed partial class NativeViewport
     {
         if (thingMenu is not { } menu || !PlayThings(project).TryGetValue(menu.Id, out var thing)) return [];
         var rows = new List<(string? Order, string Text)>(); var strength = HeroRules.Value(world.SpentPoints, null, HeroRules.Strength);
-        if (thing.Rule.Water) rows.Add(("drinkThing", "Попить")); if (thing.Rule.Board) rows.Add(("readThing", "Читать")); if (thing.Rule.Seat) rows.Add(("sitThing", "Сесть")); rows.Add(("lookThing", "Посмотреть"));
+        if (thing.Rule.Water) rows.Add(("drinkThing", "Попить")); if (thing.Rule.Board) rows.Add(("readThing", "Читать")); if (thing.Rule.Bed) rows.Add(("sleepThing", "Лечь спать")); if (thing.Rule.Seat) rows.Add(("sitThing", "Сесть")); rows.Add(("lookThing", "Посмотреть"));
         if (thing.Rule.Strength > 0) rows.Add(strength >= thing.Rule.Strength ? ("liftThing", "Взять") : (null, $"Взять — нужна сила {thing.Rule.Strength}"));
+        if (thing.Rule.Health > 0) rows.Add(("smashThing", "Сломать"));
         double w = rows.Max(r => r.Text.Length) > 14 ? 236 : 178; const double h = 34; double x = Math.Clamp(menu.At.X - w / 2, 4, Math.Max(4, width - w - 4)), y = Math.Clamp(menu.At.Y + 10, 34, Math.Max(34, height - h * rows.Count - 8));
         return [.. rows.Select((r, i) => (new PlayerHud.Box(x, y + h * i, w, h), r.Order, r.Text))];
     }
@@ -126,7 +127,8 @@ public sealed partial class NativeViewport
     {
         if (thingMenu is not { } menu) return false;
         var row = ThingMenuRows(project, world, width, height).Find(r => r.Box.Has(point.X, point.Y)); if (row.Text is not null && row.Order is null) return true;
-        thingMenu = null; if (row.Order is not null) send(new() { Type = row.Order, TargetId = menu.Id }); return true;
+        thingMenu = null; if (row.Order == "smashThing" && !world.CombatMode) send(new() { Type = "toggleCombat" }); // the weapon comes out for it
+        if (row.Order is not null) send(new() { Type = row.Order, TargetId = menu.Id }); return true;
     }
     private void DrawThingWords(int width, int height, ProjectDocument project, GameWorldState world, Matrix camera)
     {
@@ -169,7 +171,7 @@ public sealed partial class NativeViewport
     private Texture2D? PackPicture(string name)
     {
         if (packPictures.TryGetValue(name, out var ready)) return ready;
-        try { using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "asset-packs", "matter-fire-v1", name + ".png")); ready = Texture2D.FromStream(device, file); }
+        try { using var file = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "asset-packs", File.Exists(Path.Combine(AppContext.BaseDirectory, "asset-packs", "matter-fire-v1", name + ".png")) ? "matter-fire-v1" : "interiors-v1", name + ".png")); ready = Texture2D.FromStream(device, file); }
         catch (Exception error) when (error is IOException or InvalidOperationException or UnauthorizedAccessException) { }
         return packPictures[name] = ready;
     }
@@ -285,7 +287,7 @@ public sealed partial class NativeViewport
         // Getting up, the hero is before the seat until they are off it.
         if (SeatSpot(world) is not { } spot) return feelNow - seatTurned < SeatSeconds ? (world.Actors[0], Math.Max(world.Actors[0].Z, seatDepth)) : null;
         seatDepth = spot.Depth;
-        return (world.Actors[0] with { FacingX = spot.Hero.FacingX, FacingZ = 0, Moving = false }, spot.Depth);
+        return (world.Actors[0] with { FacingX = spot.Hero.FacingX, FacingZ = 0, Moving = false, Gesture = spot.Hero.Gesture }, spot.Depth);
     }
     private const double SeatSeconds = .42;
     private bool? wasSitting; private double seatTurned = double.NegativeInfinity, seatDepth; private (double X, double Z) seatFrom, heroShown;
@@ -307,7 +309,9 @@ public sealed partial class NativeViewport
     private (ActorState Hero, double Depth)? SeatSpot(GameWorldState world)
     {
         if (world.Sitting is not { } seat || spriteById.GetValueOrDefault(seat.Id) is not { } sprite) return null;
-        var (mx, mz) = MovedBy(seat.Id); var pivot = PlacementPivot(sprite); var flip = sprite.FlipX == true; var u = flip ? .54 : .46;
+        var (mx, mz) = MovedBy(seat.Id); var pivot = PlacementPivot(sprite);
+        if (BedUnder(world) is not null) { double top = sprite.Z + mz - pivot.Y * sprite.Height; return (world.Actors[0] with { X = sprite.X + mx + (.5 - pivot.X) * sprite.Width, Z = top + sprite.Height * PillowShare + 1.45, FacingX = 1, FacingZ = 0, Moving = false, Gesture = SleepsInBed }, WorldLaw.SortZ(sprite.Kind, sprite.Z + mz, sprite.Height) + .001); }
+        var flip = sprite.FlipX == true; var u = flip ? .54 : .46;
         double x = sprite.X + mx + (u - pivot.X) * sprite.Width, z = sprite.Z + mz + (.7 - pivot.Y) * sprite.Height;
         return (world.Actors[0] with { X = x, Z = z, FacingX = flip ? 1 : -1, FacingZ = 0, Moving = false }, WorldLaw.SortZ(sprite.Kind, sprite.Z + mz, sprite.Height) + .001);
     }

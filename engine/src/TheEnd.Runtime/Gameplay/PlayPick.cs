@@ -12,7 +12,7 @@ public static class PlayPick
             .MinBy(a => Far(a.X, a.Z, x, z));
     /// <summary>The body under a point: of those that lie together, the one with something on it.</summary>
     public static ActorState? Body(GameWorldState world, double x, double z) => world.Actors.Skip(1)
-        .Where(a => a.Action == "dead" && a.Decay is not >= GameWorld.Gone && Math.Abs(a.X - x) < .85 && z > a.Z - .8 && z < a.Z + .3)
+        .Where(a => a.Action == "dead" && a.Gesture != GameWorld.Hanged && a.Decay is not >= GameWorld.Gone && Math.Abs(a.X - x) < .85 && z > a.Z - .8 && z < a.Z + .3)
         .OrderBy(a => HasLoot(world, a) ? 0 : 1).ThenBy(a => Far(a.X, a.Z - .25, x, z)).FirstOrDefault();
     /// <summary>The body to be searched by this click though somebody alive is near it; null when the click means the living one, or there is nothing to take.</summary>
     public static ActorState? Loot(GameWorldState world, Func<string, string?> lookOf, double x, double z)

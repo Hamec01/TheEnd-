@@ -22,8 +22,7 @@ public sealed partial class GameWorld
         "Я так лопну!", "Больше не могу.", "Во мне, наверно, уже сто процентов воды.", "Столько пить вредно.", "Нет больше сил пить.", "Сначала надо пописать."
     ];
     private double manaSpent; private WaterState? drunk; private int saidEnough = -1; private readonly Dictionary<string, long> drinkUntil = new(StringComparer.Ordinal);
-    public double MaxMana => HeroRules.MaxMana(SpentPoints);
-    /// <summary>Nothing takes mana away yet; what is missing is kept and saved all the same.</summary>
+    public double MaxMana => HeroRules.MaxMana(SpentPoints) + MagicNow.Mana;
     public double Mana => Math.Max(0, MaxMana - manaSpent);
     private long WorldNow => Tick + hourOffsetTicks;
 

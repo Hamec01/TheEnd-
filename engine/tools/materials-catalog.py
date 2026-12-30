@@ -43,6 +43,23 @@ pack('nature-expansion-v1', nature)
 pack('fantasy-village-v1', lambda a, k: {'buildings': 'houses', 'shops': 'houses', 'civic': 'houses', 'decor': 'yard', 'signs': 'yard'}.get(a['group']))
 pack('telfaren-buildings-v1', lambda a, k: 'houses')
 pack('telfaren-desert-v1', lambda a, k: 'bushes' if k == 'desert_scrub' else 'flowers' if a['group'] == 'flora' else 'ground')
+# Наборы Тел'фарена для кистей: в каталоге одна карточка на набор, а не 295 отдельных деталей.
+for section, name, text, path in (
+    ('ground', "Тел'фарен: каменистые места", 'Набор для кисти, 95 деталей: красные и пепельные скалы, плиты, осыпи, трещины, кусты, три земли.', 'rock-field-v1/red_big_1'),
+    ('mountains', "Тел'фарен: красные обрывы", 'Набор для кисти, 71 деталь: стены четырёх высот, кромки, осыпи, лестницы, подъёмы, арка, столбы.', 'ledge-kit-v1/redrock_outcrop_2'),
+    ('mountains', "Тел'фарен: песчаные горы", 'Набор для кисти, 34 детали: вершины, гребни, бока, отроги, осыпи, две земли.', 'mountain-kit-v1/sand_peak_1'),
+    ('mountains', "Тел'фарен: проходы", 'Набор для кисти, 60 деталей для песка, камня и травы. Кисть «Проход» в редакторе; лестницы и подъёмы ставятся щелчком по обрыву, арка — предмет библиотеки.', 'pass-kit-v1/sand_mouth_left_1'),
+    ('mountains', 'Вулкан Старый', 'Огромный вулкан, 313 м. Собран из частей Кодекса, стоит на карте, дымит.', 'telfaren-volcano-v1/volcano_old'),
+    ('mountains', 'Вулкан Близнец', 'Вулкан с двумя кратерами, 255 м. Стоит на карте, дымит.', 'telfaren-volcano-v1/volcano_twin'),
+    ('mountains', 'Вулкан Малый', 'Низкий вулкан, 186 м. Стоит на карте, дымит.', 'telfaren-volcano-v1/volcano_low'),
+    ('ground', 'Пепел', 'Бесшовная земля вокруг вулканов. Кисть «Пепел».', 'telfaren-volcano-v1/ground_ash'),
+    ('ground', 'Застывшая лава', 'Бесшовная земля, опасная местность. Кисть «Застывшая лава».', 'telfaren-volcano-v1/ground_lava'),
+    ('ground', 'Ветер пустыни', 'Смерчи, позёмка, перекати-поле, листья. Появляются в игре сами на сухой земле, вне городов и деревень.', 'telfaren-wind-v1/tumbleweed_2'),
+    ('ground', 'Туман', 'Низкий плывущий туман, восемь кадров. Кисть «Туман», лежит на Поле Молчания.', 'telfaren-volcano-v1/silence_mist'),
+    ('ground', "Тел'фарен: песчаная река", 'Набор, 22 детали: вода, русло, отмели, кромка берега, коряги, камыш, кости.', 'telfaren-river-v1/river_deadwood_1'),
+    ('ground', "Тел'фарен: земля", 'Шесть бесшовных плиток: тёмный песок, красная глина, базальт, соль, костяной песок, песок-стекло.', 'telfaren-ground-v1/ground_desert_dusk'),
+    ('mountains', "Тел'фарен: столбы и Лабиринт", 'Три каменных столба и четыре стены Лабиринта. Стены игра пока не умеет ставить.', 'telfaren-cliffs-v1/desert_pillar_1'),
+): add(section, name, text, f'engine/assets/{path}.png')
 pack('market-v1', lambda a, k: 'market')
 pack('field-v1', lambda a, k: 'field')
 pack('matter-fire-v1', lambda a, k: 'yard' if a['group'] in ('props', 'fire', 'icons', 'broken') or k == 'vein_empty' else 'yard' if k in ('vein_coal', 'ore_coal') else None)

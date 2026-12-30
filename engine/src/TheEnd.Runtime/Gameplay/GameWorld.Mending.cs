@@ -19,7 +19,18 @@ public sealed partial class GameWorld
 
     private bool IsCarpenter(Actor actor) => actor.Id != PlayerId && actor.ArenaRunId is null && (characters[actor.CharacterId].SocialRole == Carpenter || IsVillager(actor) && npcStates.TryGetValue(actor.Id, out var who) && who is { CurrentRole: Carpenter, CurrentActivity: "work" });
     private static bool Damaged(Body body) => body.Rule is not null && (body.Broken || body.State == BodyState.Stands && body.Harm > 0);
-    private void UpdateMending(double dt) { foreach (var body in bodies.Values) if (Damaged(body)) body.Age += dt; }
+    private void UpdateMending(double dt) { foreach (var body in bodies.Values) if (Damaged(body)) body.Age += dt; if (Tick % TicksPerHour == 0) MendRooms(); }
+    /// <summary>In a house a carpenter works while the hero is not there to see: some hours after, everything stands as it was.</summary>
+    private const double RoomMendHours = 5;
+    private void MendRooms()
+    {
+        if (!actors.Any(a => a.Alive && IsCarpenter(a))) return; var here = Player.X < 0 ? RoomAt(Player.X, Player.Z)?.Id : null;
+        foreach (var body in bodies.Values.Where(b => b.HomeX < 0 && Damaged(b) && b.Age >= RoomMendHours * TicksPerHour / 30).ToList())
+        {
+            if (RoomAt(body.HomeX, body.HomeZ) is not { } room || room.Id == here) continue;
+            if (body.Broken) body.Shape = body.Shape with { X = body.HomeX, Z = body.HomeZ }; if (!body.Broken || !InTheWay(body)) Mend(body);
+        }
+    }
 
     /// <summary>What a carpenter is at. False when there is nothing to mend and they are at home.</summary>
     private bool CarpenterBrain(Actor actor, double dt)

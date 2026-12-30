@@ -48,10 +48,19 @@ public static class MatterChecks
             check(At(Hit(1100, 80, Thing("wall", 23, 50, 1, false, 1))) < 22.2, "matter: nobody is thrown through a wall");
             var both = Hit(320, 80, Thing("box", 20.9, 50.9, 20)); check(both.MovedBy("box").Z > .3, "matter: a swing also throws loose things in its arc");
 
-            var flying = new GameWorld(With(20, 50, Foe(21.2), Thing("box", 21.2, 51, 20)) with { Characters = [hero, enemy] }); flying.Input(new() { Type = "attack", TargetId = "foe-1" }); for (var i = 0; i < 7; i++) flying.Step();
+            var flying = new GameWorld(With(20, 50, Foe(21.2), Thing("box", 21.2, 51, 20)) with { Characters = [hero, enemy] }); flying.Input(new() { Type = "attack", TargetId = "foe-1" }); for (var i = 0; i < 10; i++) flying.Step();
             var saved = flying.State(); var project = With(20, 50, Foe(21.2), Thing("box", 21.2, 51, 20)); var restored = GameWorld.Restore(project, saved, flying.Tick);
             for (var i = 0; i < 120; i++) { flying.Step(); restored.Step(); }
             check(saved.MovedThings.Count == 1 && ContractJson.Write(flying.State()) == ContractJson.Write(restored.State()), "matter: a game saved in the middle of a flight goes on the same");
+            // At any moment of a blow: raised, stuck in a body, on its way back, waiting for the next.
+            var astray = new List<int>(); var stuckSaves = 0;
+            for (var at = 1; at <= 24; at++)
+            {
+                var one = new GameWorld(With(20, 50, Foe(21.2))); one.Input(new() { Type = "attack", TargetId = "foe-1" }); for (var i = 0; i < at; i++) one.Step();
+                var kept = one.State(); if (kept.Actors[0].Stuck is not null) stuckSaves++; var two = GameWorld.Restore(With(20, 50, Foe(21.2)), kept, one.Tick); for (var i = 0; i < 40; i++) { one.Step(); two.Step(); }
+                if (ContractJson.Write(one.State()) != ContractJson.Write(two.State())) astray.Add(at);
+            }
+            check(astray.Count == 0 && stuckSaves > 0, $"matter: a fight saved at any step of a blow goes on the same ({string.Join(", ", astray)}; {stuckSaves} with the blade stuck)");
             flying.Input(new() { Type = "stop" }); for (var i = 0; i < 120; i++) flying.Step(); // no more blows
             var still = flying.State().MovedThings[0]; check(still.Vx is null && flying.State().Actors.All(a => a.PushX is null), "matter: friction brings everything to rest");
 

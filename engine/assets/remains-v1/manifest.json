@@ -165,6 +165,90 @@
         192
       ],
       "sha256": "9e3d1719a33aa41d508796c1479e0c3584e65fe08295f9b3386d877e54f7f3a4"
+    },
+    {
+      "id": "bones_viper",
+      "file": "bones_viper.png",
+      "pixelsPerMetre": 384,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "cd49ebdb14477c0d90242e6fb27a483b20685bf6d0e0fbc67998da25e69ddcf4"
+    },
+    {
+      "id": "bones_cobra",
+      "file": "bones_cobra.png",
+      "pixelsPerMetre": 256,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "f19fff21882030638325de117800fc51e249f5d946b4bc7ecc3afcdb82080cce"
+    },
+    {
+      "id": "shell_scorpion_amber",
+      "file": "shell_scorpion_amber.png",
+      "pixelsPerMetre": 384,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "a10f54a4b11b4a158b858497c75ff98a9f9c61907db28b315f9922b86a57c2c7"
+    },
+    {
+      "id": "shell_scorpion_black",
+      "file": "shell_scorpion_black.png",
+      "pixelsPerMetre": 192,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "c6d66253ceaeb35a4b6c540fc78912da12ad7c6f4ffc1a12d7c3ba6a2a19d5f1"
+    },
+    {
+      "id": "bones_lizard",
+      "file": "bones_lizard.png",
+      "pixelsPerMetre": 384,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "9c5dd19acc98b5302c375ea47e7185be5ab275f31495f8a480329026540c369a"
+    },
+    {
+      "id": "bones_monitor",
+      "file": "bones_monitor.png",
+      "pixelsPerMetre": 192,
+      "pivot": [
+        160,
+        152
+      ],
+      "frameSize": [
+        320,
+        192
+      ],
+      "sha256": "bfc47ae1fa99003918e0839274c0aeacfed8032af1c1491a1093620c5a78d7d3"
     }
   ]
 }

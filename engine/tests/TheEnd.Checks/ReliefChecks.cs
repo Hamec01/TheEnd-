@@ -43,6 +43,17 @@ public static class ReliefChecks
         check(plain.SequenceEqual(Picture(new Relief(null, [], side, side))) && lit[(24 * 64 + 24) * 4 + 1] > plain[(24 * 64 + 24) * 4 + 1] && lit[(39 * 64 + 39) * 4 + 1] < plain[(39 * 64 + 39) * 4 + 1],
             "relief: the ground picture shows the slopes, and is the same as before where the land is flat");
 
+        // A hill in one corner of a big map: far from it nothing is lit or tinted, on it only grass changes its colour, and squares side by side join.
+        var corner = new double[256 * 256]; for (var y = 0; y < 256; y++) for (var x = 0; x < 256; x++) corner[y * 256 + x] = 12 * Math.Exp(-(Math.Pow(x - 40, 2) + Math.Pow(y - 40, 2)) / 60);
+        var wide = new Relief(HeightMap.FromMetres(256, 256, corner), [], 2048, 2048); byte[] Of(string id, double x, double z, double size) => TerrainRaster.Render([], x, z, size, 64, _ => tile, TerrainMaterials.Find(id), null, null, wide);
+        check(wide.FlatIn(1200, 1200, 1500, 1500) && !wide.FlatIn(300, 300, 340, 340) && wide.Dry(1200, 1200, 64, 64) is null && Of("grass", 1200, 1200, 64).SequenceEqual(TerrainRaster.Render([], 1200, 1200, 64, 64, _ => tile, TerrainMaterials.Find("grass"))), "relief: level land far from the hills of the map costs nothing and looks as before");
+        var topDry = wide.Dry(292, 292, 64, 64)!; byte[] grass = Of("grass", 292, 292, 64), road = Of("road", 292, 292, 64); var mid = (32 * 64 + 32) * 4;
+        check(topDry[32 * 64 + 32] > .5f && grass[mid] * 1.0 / grass[mid + 1] > road[mid] * 1.0 / road[mid + 1] * 1.03 && topDry.All(v => v is >= -1 and <= 1), $"relief: grass dries on a top ({topDry[32 * 64 + 32]:0.00}), a road keeps its colour");
+        float[] left = wide.Light(256, 256, 64, 64), right = wide.Light(320, 256, 64, 64), both = wide.Light(288, 256, 64, 64);
+        check(Enumerable.Range(0, 64).All(y => Math.Abs(both[y * 64 + 31] - left[y * 64 + 63]) < .004f && Math.Abs(both[y * 64 + 32] - right[y * 64]) < .004f), "relief: the light joins between squares side by side");
+        var cliffOn = new Relief(HeightMap.FromMetres(256, 256, corner), [Stroke("c", "height_cliff", 8, (1300, 1300))], 2048, 2048); var cliffAlone = new Relief(null, [Stroke("c", "height_cliff", 8, (1300, 1300))], 2048, 2048);
+        check(cliffOn.Light(1284, 1284, 32, 64).Zip(cliffAlone.Light(1284, 1284, 32, 64)).All(p => Math.Abs(p.First - p.Second) < .001f), "relief: a cliff of the brush is lit as sharply with a height map as without one");
+
         // Walking: up is slower, down a gentle slope is not; the brushes change neither the ground nor where one may walk.
         check(land.Pace(300, 512, 1, 0) < .9 && land.Pace(900, 512, 1, 0) > .95 && land.Pace(724, 512, 1, 0) is > .65 and < .95 && land.Pace(20, 20, 1, 0) > .98, "relief: climbing is slower, a gentle way down is not, a steep one is taken with care");
         var root = Path.Combine(Path.GetTempPath(), "theend-relief-" + Guid.NewGuid().ToString("N"));

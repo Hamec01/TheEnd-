@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "telfaren-variants-v1",
+ "name": "Тел’фарен · варианты земли",
+ "pixelsPerMetre": 48,
+ "assets": [
+  {
+   "id": "telfaren_variants_v1_ground_basalt_v2",
+   "key": "ground_basalt_v2",
+   "file": "ground_basalt_v2.png",
+   "of": "ground_basalt",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_basalt_v3",
+   "key": "ground_basalt_v3",
+   "file": "ground_basalt_v3.png",
+   "of": "ground_basalt",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_bone_sand_v2",
+   "key": "ground_bone_sand_v2",
+   "file": "ground_bone_sand_v2.png",
+   "of": "ground_bone_sand",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_bone_sand_v3",
+   "key": "ground_bone_sand_v3",
+   "file": "ground_bone_sand_v3.png",
+   "of": "ground_bone_sand",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_desert_dusk_v2",
+   "key": "ground_desert_dusk_v2",
+   "file": "ground_desert_dusk_v2.png",
+   "of": "ground_desert_dusk",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_desert_dusk_v3",
+   "key": "ground_desert_dusk_v3",
+   "file": "ground_desert_dusk_v3.png",
+   "of": "ground_desert_dusk",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_red_clay_v2",
+   "key": "ground_red_clay_v2",
+   "file": "ground_red_clay_v2.png",
+   "of": "ground_red_clay",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_red_clay_v3",
+   "key": "ground_red_clay_v3",
+   "file": "ground_red_clay_v3.png",
+   "of": "ground_red_clay",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_salt_v2",
+   "key": "ground_salt_v2",
+   "file": "ground_salt_v2.png",
+   "of": "ground_salt",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_salt_v3",
+   "key": "ground_salt_v3",
+   "file": "ground_salt_v3.png",
+   "of": "ground_salt",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_rock_ash_v2",
+   "key": "ground_rock_ash_v2",
+   "file": "ground_rock_ash_v2.png",
+   "of": "ground_rock_ash",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_rock_ash_v3",
+   "key": "ground_rock_ash_v3",
+   "file": "ground_rock_ash_v3.png",
+   "of": "ground_rock_ash",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_rock_red_v2",
+   "key": "ground_rock_red_v2",
+   "file": "ground_rock_red_v2.png",
+   "of": "ground_rock_red",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_rock_red_v3",
+   "key": "ground_rock_red_v3",
+   "file": "ground_rock_red_v3.png",
+   "of": "ground_rock_red",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_rock_sand_v2",
+   "key": "ground_rock_sand_v2",
+   "file": "ground_rock_sand_v2.png",
+   "of": "ground_rock_sand",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_ground_rock_sand_v3",
+   "key": "ground_rock_sand_v3",
+   "file": "ground_rock_sand_v3.png",
+   "of": "ground_rock_sand",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_sand_ground_base_v2",
+   "key": "sand_ground_base_v2",
+   "file": "sand_ground_base_v2.png",
+   "of": "sand_ground_base",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_sand_ground_base_v3",
+   "key": "sand_ground_base_v3",
+   "file": "sand_ground_base_v3.png",
+   "of": "sand_ground_base",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_sand_ground_high_v2",
+   "key": "sand_ground_high_v2",
+   "file": "sand_ground_high_v2.png",
+   "of": "sand_ground_high",
+   "group": "ground"
+  },
+  {
+   "id": "telfaren_variants_v1_sand_ground_high_v3",
+   "key": "sand_ground_high_v3",
+   "file": "sand_ground_high_v3.png",
+   "of": "sand_ground_high",
+   "group": "ground"
+  }
+ ]
+}

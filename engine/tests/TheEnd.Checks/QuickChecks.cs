@@ -45,7 +45,7 @@ static class QuickChecks
             var jump = line.Zip(line.Skip(1), (a, b) => Math.Max(Math.Abs(a.Turn - b.Turn) / 60, Math.Max(Math.Abs(a.Lean - b.Lean), Math.Abs(a.Pull - b.Pull)))).Max(); var mid = MeleeView.SwingOf(blow, "active", .05); var up = MeleeView.SwingOf(blow, "windup", .2);
             check(jump < .06 && line[^1] is { Turn: < .01 and > -.01, Step: < .01 } && mid is { Turn: 0, Pull: 0 } && (up.Turn < -30 || up.Pull < -.3) && up.Lean < 0 && mid.Lean > 0, $"swing: {blow.Type}: drawn back, thrown through and back to rest without a jump ({jump:0.000})");
         }
-        check(BlowSounds.Names.All(n => BlowSounds.Make(n) is { Length: > 6000 } s && s.Length % 2 == 0 && s.Any(b => b != 0)), "sounds: every blow has its sound");
+        check(BlowSounds.Names.All(n => BlowSounds.Make(n) is { Length: > 3000 } s && s.Length % 2 == 0 && s.Any(b => b != 0)), "sounds: every blow has its sound");
         var cues = new SoundCues(); w = new GameWorld(p, 3); w.Input(new() { Type = "toggleCombat" }); cues.Read(w.State()); w.Input(new() { Type = "strike", X = w.State().Actors[0].X + 2, Z = w.State().Actors[0].Z }); var heard = new List<string>();
         for (var i = 0; i < 40; i++) { w.Step(); heard.AddRange(cues.Read(w.State()).Select(c => c.Name)); }
         check(heard.Count(h => h == "swing") == 1, "sounds: one swing is heard once");

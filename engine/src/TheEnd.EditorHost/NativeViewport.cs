@@ -103,7 +103,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (!double.IsFinite(angleSnap) || angleSnap is < 0 or > 180) throw new InvalidDataException("Некорректный шаг поворота.");
         activeTool = tool; terrainMaterial = material; terrainRadius = radius; terrainDrag = null; objectTransform = null; renderDirty = true;
     }
-    private readonly Dictionary<string, double> restingOn = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, double> restingOn = new(StringComparer.Ordinal); private readonly Dictionary<string, string> restingBy = new(StringComparer.Ordinal);
     private volatile int forcedFrames;
     /// <summary>Diagnostics: the map draws only on change, so measurements ask for frames.</summary>
     public void RequestFrames(int frames) => forcedFrames = Math.Clamp(frames, 0, 5000);
@@ -203,10 +203,10 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             if (placement.Components.Links?.DefinitionId is { } definition && !definitionSprite.ContainsKey(definition) && spriteById.TryGetValue(placement.Id, out var linked)) definitionSprite[definition] = linked;
         actorTextureOf = list.ActorTextures.GroupBy(t => t.CharacterId, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First().TextureId, StringComparer.Ordinal);
         // What the author raised a layer up lies on the thing under it: a candle on a table is drawn right after the table, behind whoever stands before it.
-        restingOn.Clear();
+        restingOn.Clear(); restingBy.Clear();
         foreach (var top in list.Sprites.Where(s => s.Layer > 0))
             if (list.Sprites.Where(s => s.Layer == 0 && s.Kind is not ("npc" or "spawn") && Math.Abs(s.X - top.X) <= s.Width / 2 && Math.Abs(s.Z - top.Z - top.Height / 2) <= s.Height / 2)
-                .Select(s => (double?)TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height)).Max() is { } under) restingOn[top.Id] = under + .001 * top.Layer;
+                .MaxBy(s => TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height)) is { } under) (restingOn[top.Id], restingBy[top.Id]) = (TheEnd.Runtime.Library.WorldLaw.SortZ(under.Kind, under.Z, under.Height) + .001 * top.Layer, under.Id);
         belowTerrain = [.. list.Sprites.Where(s => s.Layer < TheEnd.Runtime.Library.WorldLaw.GroundLayer)];
         ground = [.. list.Sprites.Where(s => s.Layer >= TheEnd.Runtime.Library.WorldLaw.GroundLayer && s.Layer < 0).OrderBy(s => TheEnd.Runtime.Library.WorldLaw.SortZ(s.Kind, s.Z, s.Height))];
         if (projectChanged) FrameContent();
@@ -222,7 +222,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     protected override void DestroyWindowCore(HandleRef hwnd)
     {
         CompositionTarget.Rendering -= Render; StopBeat();
-        ClearTerrain(); ClearCovers(); ClearWater(); ClearRain(); ClearDesert(); ClearFeel(); ClearHud(); ClearBows(); ClearHands(); DisposeThings(); ClearLight(); ClearDoors(); ClearRooms(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
+        ClearTerrain(); ClearCovers(); ClearWater(); ClearRain(); ClearDesert(); ClearAir(); ClearFeel(); ClearHud(); ClearBows(); ClearHands(); DisposeThings(); ClearLight(); ClearDoors(); ClearRooms(); ClearTextureCache(); textureSignatures.Clear(); whitePixel?.Dispose(); circle?.Dispose(); batch?.Dispose(); device?.Dispose();
         WriteReport(); DestroyWindow(hwnd.Handle);
     }
 
@@ -365,6 +365,27 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             CompositionTarget.Rendering -= Render; StopBeat();
         }
     }
+    /// <summary>The part of the texture that a sprite shows, without its empty edges.</summary>
+    private AtlasFrame FrameOf(DrawSprite sprite, Texture2D texture)
+    {
+        var spec = textureSpecs[sprite.TextureId];
+        var columns = (int)spec.Columns; var rows = (spec.Sources.Count + columns - 1) / columns;
+        var w = sprite.SourceWidth is { } sourceWidth ? checked((int)sourceWidth) : texture.Width / columns;
+        var h = sprite.SourceHeight is { } sourceHeight ? checked((int)sourceHeight) : texture.Height / rows;
+        var sourceX = sprite.SourceX is { } explicitX ? checked((int)explicitX) : (int)sprite.Frame % columns * w;
+        var sourceY = sprite.SourceY is { } explicitY ? checked((int)explicitY) : (int)sprite.Frame / columns * h;
+        // Stills are already cropped (and possibly downscaled) frames: use the whole texture.
+        if (stillTextures.Contains(sprite.TextureId)) { sourceX = 0; sourceY = 0; w = texture.Width; h = texture.Height; }
+        var pivotX = sprite.PivotX; var pivotY = sprite.PivotY;
+        var key = (sprite.TextureId, sourceX, sourceY, w, h, (float)pivotX, (float)pivotY);
+        if (!croppedFrames.TryGetValue(key, out var cropped))
+        {
+            var source = new XRectangle(sourceX, sourceY, w, h);
+            cropped = CropFrame(new(source, new((float)pivotX, (float)pivotY)), FindOpaqueBounds(texture, source));
+            croppedFrames[key] = cropped;
+        }
+        return cropped;
+    }
     private void DrawSprites(IEnumerable<DrawSprite> sprites)
     {
         foreach (var sprite in sprites)
@@ -387,22 +408,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                     new XPoint((float)sprite.PivotX, (float)sprite.PivotY), new XPoint((float)sprite.Width, (float)sprite.Height), SpriteEffects.None, 0);
                 continue;
             }
-            var spec = textureSpecs[sprite.TextureId];
-            var columns = (int)spec.Columns; var rows = (spec.Sources.Count + columns - 1) / columns;
-            var w = sprite.SourceWidth is { } sourceWidth ? checked((int)sourceWidth) : texture.Width / columns;
-            var h = sprite.SourceHeight is { } sourceHeight ? checked((int)sourceHeight) : texture.Height / rows;
-            var sourceX = sprite.SourceX is { } explicitX ? checked((int)explicitX) : (int)sprite.Frame % columns * w;
-            var sourceY = sprite.SourceY is { } explicitY ? checked((int)explicitY) : (int)sprite.Frame / columns * h;
-            // Stills are already cropped (and possibly downscaled) frames: use the whole texture.
-            if (stillTextures.Contains(sprite.TextureId)) { sourceX = 0; sourceY = 0; w = texture.Width; h = texture.Height; }
-            var pivotX = sprite.PivotX; var pivotY = sprite.PivotY;
-            var key = (sprite.TextureId, sourceX, sourceY, w, h, (float)pivotX, (float)pivotY);
-            if (!croppedFrames.TryGetValue(key, out var cropped))
-            {
-                var source = new XRectangle(sourceX, sourceY, w, h);
-                cropped = CropFrame(new(source, new((float)pivotX, (float)pivotY)), FindOpaqueBounds(texture, source));
-                croppedFrames[key] = cropped;
-            }
+            var cropped = FrameOf(sprite, texture); double pivotX, pivotY; int sourceX, sourceY, w, h;
             lastDrawn = (texture, cropped.Source);
             sourceX = cropped.Source.X; sourceY = cropped.Source.Y; w = cropped.Source.Width; h = cropped.Source.Height;
             pivotX = cropped.Pivot.X; pivotY = cropped.Pivot.Y;
@@ -716,6 +722,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (play is not null)
         {
             if (msg == 0x0087) { handled = true; return new IntPtr(0x0004 | 0x0001); } // WM_GETDLGCODE: keep Q/W/E/R/Z/S keys in the viewport.
+            if (msg == 0x020A && GetClientRect(hwnd, out var mapRect) && TheEnd.Runtime.Gameplay.PlayerHud.For(mapRect.Right, mapRect.Bottom).Map.Has(mouse.X, mouse.Y)) { miniMeters = TheEnd.Runtime.Gameplay.MiniMap.Zoomed(miniMeters, (short)(wParam.ToInt64() >> 16) / 120.0); handled = true; return IntPtr.Zero; } // over the small map the wheel is for it
             if (msg == 0x020A) { playViewMeters = Math.Clamp(playViewMeters * Math.Pow(1.12, -(short)(wParam.ToInt64() >> 16) / 120.0), 6, 120); handled = true; return IntPtr.Zero; }
             if (PlayInput(hwnd, msg, wParam, point, (lParam.ToInt64() & 0x40000000) != 0)) { handled = true; return IntPtr.Zero; }
             if (msg is 0x0201 or 0x0202 or 0x0204 or 0x0205) { handled = true; return IntPtr.Zero; }

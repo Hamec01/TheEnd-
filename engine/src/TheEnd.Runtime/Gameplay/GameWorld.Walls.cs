@@ -29,7 +29,7 @@ public sealed partial class GameWorld
         {
             var wall = plan.Wall; var kind = plan.Kind;
             foreach (var part in TheEnd.Runtime.Library.Walls.Spans(wall, 6))
-                obstacles.Add(new(wall.Id, "box", part.X, part.Z, 0, part.Half, plan.Thick / 2, part.Cos, part.Sin) { Wall = true, Low = kind.Height <= HopClears, Tall = kind.Height }, part.X, part.Z, part.Half + plan.Thick);
+                obstacles.Add(new(wall.Id, "box", part.X, part.Z, 0, part.Half, plan.Thick / 2, part.Cos, part.Sin) { Wall = true, Rises = kind.Height, Tall = kind.Height }, part.X, part.Z, part.Half + plan.Thick);
             foreach (var t in plan.Towers)
                 if (kind.Stone) obstacles.Add(new(wall.Id, "circle", t.X, t.Z, TheEnd.Runtime.Library.Walls.TowerSolid, 0, 0, 1, 0) { Wall = true, Tall = kind.Height }, t.X, t.Z, 3);
                 else obstacles.Add(new(wall.Id, "box", t.X, t.Z, 0, 1.4, .8, 1, 0) { Wall = true, Tall = 5 }, t.X, t.Z, 2);

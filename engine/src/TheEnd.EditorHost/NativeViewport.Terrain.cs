@@ -100,7 +100,8 @@ public sealed partial class NativeViewport
                 var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
                 var rgba = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(rgba, frame.PixelWidth * 4, 0);
                 for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
-                foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, new(frame.PixelWidth, rgba), detail); // drawn without a seam already
+                var whole = new TerrainTile(frame.PixelWidth, rgba); if (TerrainMaterials.Variants(material.Tile!).Select(v => tiles.GetValueOrDefault(v)).OfType<TerrainTile>().Where(v => v.Size == whole.Size).ToArray() is { Length: > 0 } others) whole = whole with { Others = others };
+                foreach (var detail in TerrainRaster.Details) textures[(material.Id, detail)] = TerrainRaster.AtDetail(material, whole, detail); // drawn without a seam already
             }
             catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException) { broken = true; }
         });
@@ -119,7 +120,37 @@ public sealed partial class NativeViewport
         }
         catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException or System.Text.Json.JsonException or KeyNotFoundException) { broken = true; }
         var ledgeKit = new LedgeArt(ledgeSprites);
-        Dispatcher.BeginInvoke(() => { terrainTextures = new(textures); ledgeArt = ledgeKit.Empty ? null : ledgeKit; mapBroken |= broken; terrainDirty = true; renderDirty = true; });
+        // The passage kit: the stones of its edges and the trodden ground.
+        var passSprites = new List<(string, string, LedgeSprite)>();
+        try
+        {
+            foreach (var (file, biome, part) in PassKit.Entries(PassKit.Bundled))
+            {
+                using var stream = File.OpenRead(file);
+                var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var rgba = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(rgba, frame.PixelWidth * 4, 0);
+                for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
+                passSprites.Add((biome, part, new(frame.PixelWidth, frame.PixelHeight, rgba, 0)));
+            }
+        }
+        catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException or System.Text.Json.JsonException or KeyNotFoundException) { broken = true; }
+        var passKit = new PassArt(passSprites);
+        // Stairs and ramps.
+        var climbSprites = new List<(string, LedgeSprite)>();
+        try
+        {
+            foreach (var (file, key) in ClimbKit.Entries())
+            {
+                using var stream = File.OpenRead(file);
+                var frame = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var rgba = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(rgba, frame.PixelWidth * 4, 0);
+                for (var i = 0; i < rgba.Length; i += 4) (rgba[i], rgba[i + 2]) = (rgba[i + 2], rgba[i]);
+                climbSprites.Add((key, new(frame.PixelWidth, frame.PixelHeight, rgba, 0)));
+            }
+        }
+        catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException or InvalidOperationException or UnauthorizedAccessException or System.Text.Json.JsonException or KeyNotFoundException) { broken = true; }
+        var climbKit = new ClimbArt(climbSprites, ledgeKit);
+        Dispatcher.BeginInvoke(() => { terrainTextures = new(textures); ledgeArt = ledgeKit.Empty ? null : ledgeKit; passArt = passKit.Empty ? null : passKit; climbArt = climbKit.Empty ? null : climbKit; mapBroken |= broken; terrainDirty = true; renderDirty = true; });
     });
     /// <summary>One name for all that squares are painted with: the code, the ground, the walls, every tree and rock. Null when it cannot be told.</summary>
     private string? LookOfMap(string libraryRoot)
@@ -127,8 +158,8 @@ public sealed partial class NativeViewport
         try
         {
             var files = TerrainMaterials.PackTiles(libraryRoot).Values.Select(t => t.File).Concat(TerrainMaterials.OwnTiles.Select(t => t.File)).ToList(); var notes = TerrainMaterials.PackTiles(libraryRoot).OrderBy(t => t.Key, StringComparer.Ordinal).Select(t => t.ToString()).ToList();
-            foreach (var folder in new[] { ComposerPackLibrary.BundledMountains, LedgeKit.Bundled }) if (Directory.Exists(folder)) files.AddRange(Directory.EnumerateFiles(folder));
-            foreach (var id in TerrainCovers.Rows.Values.SelectMany(rows => rows).SelectMany(row => row.Plants).Select(p => p.LibraryId).Distinct().Order(StringComparer.Ordinal))
+            foreach (var folder in new[] { ComposerPackLibrary.BundledMountains, LedgeKit.Bundled, PassKit.Bundled }) if (Directory.Exists(folder)) files.AddRange(Directory.EnumerateFiles(folder));
+            foreach (var id in TerrainCovers.Rows.Values.SelectMany(rows => rows).SelectMany(row => row.Plants).Concat(PassKit.Plants).Select(p => p.LibraryId).Distinct().Order(StringComparer.Ordinal))
                 try { var source = coverLibrary!.Find(id); files.Add(source.File); notes.Add($"{id}|{source.X},{source.Y},{source.Width},{source.Height}"); } catch (KeyNotFoundException) { notes.Add(id + "|none"); }
             return MapSquareStore.Look(files, notes, typeof(TerrainRaster).Assembly, typeof(NativeViewport).Assembly);
         }
@@ -163,12 +194,15 @@ public sealed partial class NativeViewport
             ledgesOf = (relief, covers); var coverNow = covers; var flat = land; var one = ground;
             ledges = relief is { Flat: false } lay0 ? new(lay0, coverNow is not null ? coverNow.GroundAt : (x, z) => flat?.At(x, z) ?? one, drawList.Width, drawList.Depth) : null;
         }
-        var walls = ledges; var wallArt = ledgeArt;
+        var walls = ledges; var wallArt = ledgeArt; var ways = covers is { HasPasses: true } ? covers : null; var wayArt = passArt; var stairArt = climbArt;
+        if (!ReferenceEquals(mistOf, drawList.TerrainStrokes)) { mistOf = drawList.TerrainStrokes; mist = new(drawList.TerrainStrokes); }
+        var fog = mist is { Empty: false } ? mist : null;
         var field = covers is { Empty: false } ? covers : null;
         // The rough ground under the view first: until the fine squares come there is something to show, never a hole.
         var rough = TerrainRaster.ChunkMeters(terrainWhole);
         foreach (var square in seen.Select(s => { var m = TerrainRaster.ChunkMeters(s.Detail); return (terrainWhole, (int)Math.Floor((s.X + .5) * m / rough), (int)Math.Floor((s.Z + .5) * m / rough)); }).Distinct()) Bake(square);
         foreach (var square in seen) Bake(square);
+        var small = play is null ? [] : miniSquares; foreach (var square in small) Bake(square);
         var whole = Squares(terrainWhole, 0, 0, drawList.Width, drawList.Depth);
         foreach (var square in whole) Bake(square);
         // With nothing else to do, the editor paints one step further out around the view: the next turn of the wheel finds it ready.
@@ -180,7 +214,7 @@ public sealed partial class NativeViewport
             foreach (var square in ahead) Bake(square);
         }
         // Over the limit, the squares not looked at for the longest go first. What is on screen and the rough whole map always stay.
-        terrainFrame++; foreach (var square in seen) terrainSeen[square] = terrainFrame; foreach (var square in whole.Concat(ahead)) terrainSeen[square] = terrainFrame;
+        terrainFrame++; foreach (var square in seen) terrainSeen[square] = terrainFrame; foreach (var square in whole.Concat(ahead).Concat(small)) terrainSeen[square] = terrainFrame;
         if (terrainBytes > TerrainMemory || terrainKeys.Count > 4096)
             foreach (var gone in terrainKeys.Keys.Union(terrainChunks.Keys).Where(k => terrainSeen.GetValueOrDefault(k) != terrainFrame).OrderBy(k => terrainSeen.GetValueOrDefault(k)).ToList())
             {
@@ -212,7 +246,12 @@ public sealed partial class NativeViewport
                 if (field is not null) { var beside = square.Detail <= CoverRaster.Finest ? CoverRaster.Reach(square.Detail, field) : 4; key += "|ridges" + field.RidgesKey(left - beside, top - beside, left + meters + beside, top + meters + beside); }
                 // A wall hangs below its edge: a height stroke above the square may put one into it.
                 if (walls is not null && square.Detail >= LedgeRaster.FromDetail)
-                    key += "|ledges" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 4, top - LedgeRaster.Below - 4, meters + LedgeRaster.Below + 8), null);
+                    key += "|ledges" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 12, top - LedgeRaster.Below - 12, meters + LedgeRaster.Below + 24), null);
+                // Stairs and ramps reach farther to the side than any wall.
+                if (walls is { Climbs.Count: > 0 } && square.Detail >= LedgeRaster.FromDetail && walls.Climbs.Where(c => c.Touches(left, top, left + meters, top + meters)).Select(c => c.Stroke).ToList() is { Count: > 0 } stairs)
+                    key += "|climbs" + TerrainRaster.Key(stairs, null) + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 20, top - 10, meters + 40), null);
+                // The stones along a passage lie beside its stroke, and depend on the rock and the cliffs just behind them.
+                if (ways is not null && square.Detail >= PassRaster.FromDetail) key += "|pass" + TerrainRaster.Key(TerrainRaster.Touching(drawList!.TerrainStrokes, left - 6, top - 6, meters + 12), null) + field?.RidgesKey(left - 6, top - 6, left + meters + 6, top + meters + 6);
                 terrainKeys[square] = want = (key, touching);
             }
             if (terrainChunks.TryGetValue(square, out var have) && have.Key == want.Key) return;
@@ -237,8 +276,11 @@ public sealed partial class NativeViewport
                     var picture = TerrainRaster.Render(want.Strokes, left, top, meters, TerrainRaster.ChunkPixels, id => brushes.GetValueOrDefault((id, square.Detail)), ground, bakeBuffer ??= new byte[TerrainRaster.ChunkPixels * TerrainRaster.ChunkPixels * 4], land, lay);
                     if (field is not null) MountainKit.DrawGround(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => brushes.GetValueOrDefault((id, square.Detail)));
                     if (walls is not null && wallArt is not null) LedgeRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, walls, wallArt);
+                    if (ways is not null && wayArt is not null) PassRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, ways, lay, wayArt);
+                    if (walls is not null && stairArt is not null) ClimbRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, walls, stairArt, id => brushes.GetValueOrDefault((id, TerrainRaster.Details[0])));
                     if (field is not null && !bare && square.Detail <= CoverRaster.Finest)
                         CoverRaster.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels, field, id => pictureOf.GetValueOrDefault(id));
+                    fog?.Draw(picture, left, top, meters, TerrainRaster.ChunkPixels);
                     alpha = !TextureBlocks.Opaque(picture); var packed = new List<byte[]> { TextureBlocks.Pack(picture, TerrainRaster.ChunkPixels, alpha) };
                     if (smaller) for (var size = TerrainRaster.ChunkPixels; size > 1; size /= 2) { picture = TerrainRaster.Half(picture, size); packed.Add(TextureBlocks.Pack(picture, size / 2, alpha)); }
                     pictures = packed; if (name is not null && keep) squareStore.Write(name, alpha, packed);
@@ -249,6 +291,9 @@ public sealed partial class NativeViewport
     }
 
     private bool coversStale;
+    /// <summary>What a click of the stairs brush does here.</summary>
+    internal (TerrainStroke? Put, string? Remove, string Say) ClickClimb(string spaceId, string id, string material, double x, double z) => ClimbKit.Click(ledges, spaceId, id, material, x, z);
+    private ClimbArt? climbArt; private PassArt? passArt; private MistField? mist; private object? mistOf;
     private LedgeField? ledges; private LedgeArt? ledgeArt; private (Relief? Relief, CoverField? Covers) ledgesOf;
     private (string File, HeightMap? Map)? heightMap; private Relief? relief; private (object? Strokes, HeightMap? Map) reliefOf;
     /// <summary>Keeps the height map in step with the draw list, reading it off the window thread.</summary>

@@ -427,11 +427,23 @@
       "height": 61,
       "metres": 0.24,
       "pivot": [
-        28.0,
-        57
+        24.0,
+        53
       ],
       "source": "Planetki/Assets/buildings/foraging/image-gen-1(20260924-222847).png",
-      "sha256": "b2431dade9f1e824155c2c3144bad51b58131136d30b4368b09922b3549101ea"
+      "sha256": "b2431dade9f1e824155c2c3144bad51b58131136d30b4368b09922b3549101ea",
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        48,
+        53
+      ],
+      "worldWidth": 0.24,
+      "composerHeight": 26.5,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "flatbread",
@@ -441,11 +453,23 @@
       "height": 58,
       "metres": 0.42,
       "pivot": [
-        46.0,
-        54
+        42.0,
+        50
       ],
       "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
-      "sha256": "57858fb08bc543ccf25ac1354e42a4d154b9349c31b9838e8513ee631804a274"
+      "sha256": "57858fb08bc543ccf25ac1354e42a4d154b9349c31b9838e8513ee631804a274",
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        84,
+        50
+      ],
+      "worldWidth": 0.42,
+      "composerHeight": 25.0,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "stack_flatbread",
@@ -469,11 +493,23 @@
       "height": 65,
       "metres": 0.4,
       "pivot": [
-        44.0,
-        61
+        40.0,
+        51
       ],
       "source": "Planetki/Assets/buildings/foraging/Изображение ChatGPT 28 сент. 2026 г., 20_56_06-4.png",
-      "sha256": "ace5ac3c46b888c7caa7fc7907db44b104c0db6653200449a5b85c9608f834bc"
+      "sha256": "ace5ac3c46b888c7caa7fc7907db44b104c0db6653200449a5b85c9608f834bc",
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        80,
+        51
+      ],
+      "worldWidth": 0.4,
+      "composerHeight": 25.5,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "pie_berry",
@@ -483,12 +519,24 @@
       "height": 78,
       "metres": 0.52,
       "pivot": [
-        56.0,
-        74
+        52.0,
+        70
       ],
       "source": "нарисовано программой, ждёт художника",
       "sha256": "6de5a6833728404618d7c64987ae4c13eee27f8e95714b1b498af1b2141dca00",
-      "temporary": true
+      "temporary": true,
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        104,
+        70
+      ],
+      "worldWidth": 0.52,
+      "composerHeight": 35.0,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "pie_apple",
@@ -498,12 +546,24 @@
       "height": 78,
       "metres": 0.52,
       "pivot": [
-        56.0,
-        74
+        52.0,
+        70
       ],
       "source": "нарисовано программой, ждёт художника",
       "sha256": "c32ed408ee31aa36d863bd8a4114545a187159dc2d90aef2c0f852e0353cced4",
-      "temporary": true
+      "temporary": true,
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        104,
+        70
+      ],
+      "worldWidth": 0.52,
+      "composerHeight": 35.0,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "pie_mushroom",
@@ -513,12 +573,24 @@
       "height": 78,
       "metres": 0.52,
       "pivot": [
-        56.0,
-        74
+        52.0,
+        70
       ],
       "source": "нарисовано программой, ждёт художника",
       "sha256": "002a4567a18367305e31aef3cbf4d72f41c0e688e0fd94792b139242bc61b6ef",
-      "temporary": true
+      "temporary": true,
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        104,
+        70
+      ],
+      "worldWidth": 0.52,
+      "composerHeight": 35.0,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "vatrushka",
@@ -528,12 +600,24 @@
       "height": 54,
       "metres": 0.38,
       "pivot": [
-        42.0,
-        50
+        38.0,
+        46
       ],
       "source": "нарисовано программой, ждёт художника",
       "sha256": "004d08f17f9817df1b3d9176838bca9c1b15944d73a63d456ab459883ac522fe",
-      "temporary": true
+      "temporary": true,
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        76,
+        46
+      ],
+      "worldWidth": 0.38,
+      "composerHeight": 23.0,
+      "collisionRadius": 0,
+      "library": true
     },
     {
       "id": "basket_berries",
@@ -571,12 +655,24 @@
       "height": 64,
       "metres": 0.32,
       "pivot": [
-        32,
-        60
+        28.0,
+        56
       ],
       "source": "engine/tools/farm-authoring/continuation-final-20261229/wooden_mug.png",
       "sha256": "cc97e666058f531945a6aacbc7c1df523ee06e0d40984a35205a34587611baf5",
-      "temporary": false
+      "temporary": false,
+      "category": "environment",
+      "group": "tableware",
+      "sourceRect": [
+        4,
+        4,
+        56,
+        56
+      ],
+      "worldWidth": 0.28,
+      "composerHeight": 28.0,
+      "collisionRadius": 0,
+      "library": true
     }
   ]
 }

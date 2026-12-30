@@ -530,7 +530,7 @@ public sealed class EditorShell : Window
         "", "Карта", "  Клик по ассету в Библиотеке — взять в кисть; Ctrl+клик — смешать несколько", "  ЛКМ — поставить · Alt+ЛКМ и вести — рисовать · ПКМ или Esc — снять кисть",
         "  Клик — выбрать · Ctrl+клик — добавить или убрать · протянуть по пустому месту — рамка", "  Группа: клик берёт её целиком, второй клик — один объект",
         "  Колесо — масштаб · Средняя кнопка или Пробел+ЛКМ — двигать камеру",
-        "", "Игра", "  ПКМ — идти / подойти / атаковать, по человеку ещё раз — говорить · ЛКМ — рассмотреть · левый Shift (держать) — бежать · левый Ctrl (держать) — красться · пробел — прыжок · Q W E R A S D F — умения: зажать прицел, отпустить · K — умения и навыки · T — ждать · Z — оружие · X — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
+        "", "Игра", "  ПКМ — идти / подойти / атаковать, по человеку ещё раз — говорить · ЛКМ — рассмотреть · левый Shift (держать) — бежать · левый Ctrl (держать) — красться · пробел — прыжок · V — отскок к курсору · Q W E R A S D F — умения: зажать прицел, отпустить · K — умения и навыки · T — ждать · Z — оружие · X — стоп · Esc — выйти · Tab — панель игры · колесо — масштаб"])), "Горячие клавиши", MessageBoxButton.OK, MessageBoxImage.Information);
 
     // ---------- Arrangements of panels ----------
     private static readonly Dictionary<string, (string[] LeftTop, string[] LeftBottom, string[] RightTop, string[] RightBottom, string[] Bottom)> LayoutPresets = new()
@@ -637,6 +637,13 @@ public sealed class EditorShell : Window
         Viewport.StrokeCommitted += (points, material, radius) =>
         {
             if (session.Project is not { } p) return;
+            // Stairs and ramps are set with a click: they find the wall themselves, a second click takes them away.
+            if (ClimbKit.Is(material))
+            {
+                if (points.Count == 0) return; var (put, remove, say) = Viewport.ClickClimb(p.Spaces[0].Id, "terrain-" + Guid.NewGuid().ToString("N"), material, points[0].X, points[0].Y);
+                var changes = new List<EditOperation>(); if (remove is not null) changes.Add(EditorSession.Op("terrain.remove") with { TerrainStrokeId = remove }); if (put is not null) changes.Add(EditorSession.Op("terrain.paint") with { TerrainStroke = put });
+                if (changes.Count > 0) session.Apply(changes, say); else status.Text = say; return;
+            }
             // The material's rules (passability, speed, danger) are written into the stroke by the runtime: Play reads them without the brush.
             session.Apply([EditorSession.Op("terrain.paint") with { TerrainStroke = TerrainMaterials.Stroke("terrain-" + Guid.NewGuid().ToString("N"), p.Spaces[0].Id, material, radius,
                 points.Select(x => new WorldPoint { X = x.X, Z = x.Y }), terrainPanel.MountainFor(material)) }], "Мазок поверхности сохранён.");

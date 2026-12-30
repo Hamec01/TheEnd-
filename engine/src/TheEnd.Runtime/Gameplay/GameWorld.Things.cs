@@ -34,13 +34,14 @@ public sealed partial class GameWorld
 
     // ---------- Orders ----------
     /// <summary>Everything the hands or the legs are needed for is refused with a barrel over the head.</summary>
-    private bool HandsBusy(string type) => carrying is not null && type is "strike" or "charge" or "cast" or "guard" or "attack" or "toggleCombat" or "jump" or "liftThing" or "smashThing" or "sitThing" or "drinkThing" or "takeItem" or "takeAll" or "takeStock";
-    private static bool NeedsLegs(string type) => type is "moveTo" or "strike" or "charge" or "cast" or "guard" or "attack" or "jump" or "approach" or "interact" or "openDoor" or "knockDoor" or "leaveRoom" or "takeItem" or "takeAll" or "stop"
-        or "lookThing" or "sitThing" or "drinkThing" or "readThing" or "liftThing" or "smashThing" or "takeStock";
+    private bool HandsBusy(string type) => carrying is not null && type is "strike" or "charge" or "cast" or "guard" or "attack" or "toggleCombat" or "jump" or "liftThing" or "smashThing" or "sitThing" or "sleepThing" or "drinkThing" or "takeItem" or "takeAll" or "takeStock";
+    private static bool NeedsLegs(string type) => type is "moveTo" or "strike" or "charge" or "cast" or "guard" or "attack" or "jump" or "dodge" or "approach" or "interact" or "openDoor" or "knockDoor" or "leaveRoom" or "takeItem" or "takeAll" or "stop"
+        or "lookThing" or "sitThing" or "drinkThing" or "sleepThing" or "readThing" or "liftThing" or "smashThing" or "takeStock";
     private void OrderThing(Actor hero, string order, string? id, bool held = false)
     {
         if (!hero.Alive) return;
         if (ThingOf(id) is not { } body || order == "sit" && !body.Rule!.Seat || order == "read" && !body.Rule!.Board || order == "lift" && body.Rule!.Strength == 0 || order == Drinks && !body.Rule!.Water || order == "smash" && body.Rule!.Health <= 0) { Event("error", "С этим ничего не сделать."); return; }
+        if (order == "sleep" && !body.Rule!.Bed) { Event("error", "На этом не спят."); return; }
         if (order == "smash" && !CombatMode) { Event("info", "Оружие убрано: Z — достать."); return; }
         if (order == "lift" && HeroStat(HeroRules.Strength) < body.Rule!.Strength) { Say($"Не поднять: нужна сила {body.Rule.Strength}, а у вас {HeroStat(HeroRules.Strength)}."); return; }
         if (order == Drinks && HadEnough()) { SayEnough(); return; }
@@ -60,6 +61,7 @@ public sealed partial class GameWorld
             else if (hero.Action == "idle")
             {
                 if (!HasAmmo(hero, AttacksOf(hero)[0])) { hero.Order = "none"; return; }
+                if (hero.NextBlow > 0) return;
                 StartStrike(hero, AttacksOf(hero)[0], tx - hero.X, tz - hero.Z); hero.Held = hero.Pressed;
             }
             if (gathering) Face(hero, tx, tz);
@@ -70,8 +72,9 @@ public sealed partial class GameWorld
         var order = hero.Order; hero.Order = "none"; Face(hero, body.Shape.X, body.Shape.Z);
         switch (order)
         {
-            case "look": Say(Told(body)); QuestEvent("inspect", body.Id); break;
+            case "look": if (body.Rule!.Hollow && Inside(body).Count > 0) OpenThing(body); else Say(Told(body)); QuestEvent("inspect", body.Id); break;
             case "read": boardId = body.Id; QuestEvent("inspect", body.Id); break;
+            case "sleep": LieDown(hero, body); break;
             case "sit": CombatMode = false; sitting = new() { Id = body.Id, BackX = hero.X, BackZ = hero.Z }; (hero.X, hero.Z) = (body.Shape.X, body.Shape.Z); (hero.FacingX, hero.FacingZ) = (hero.FacingX < 0 ? -1 : 1, 0); break;
             case "lift":
                 CombatMode = false; carrying = new() { Id = body.Id }; bodyCells[body.Cell].Remove(body); body.State = BodyState.Carried; body.Lifted = true; body.VX = body.VZ = 0; break;
@@ -81,11 +84,37 @@ public sealed partial class GameWorld
     {
         var rule = body.Rule!; var words = body.Harm <= 0 ? "целая вещь" : body.Harm < rule.Health / 2 ? "потрескалась" : "еле держится";
         var told = $"{body.Name}: {words}, около {body.Mass:0} кг.";
+        if (rule.Told is { } own) return body.Harm > 0 ? $"{body.Name}: {words}." : own;
         if (rule.Water) told += " Вода чистая, можно попить."; if (rule.Hollow) told += Inside(body).Count > 0 ? " Внутри что-то есть." : " Внутри пусто.";
         if (rule.Strength > 0) told += $" Поднять — сила {rule.Strength}.";
         return told + (PushNeeds(body) is { } might ? $" Сдвинуть — сила и телосложение вместе {might} (у вас {HeroStat(HeroRules.Strength) + HeroStat(HeroRules.Constitution)})." : " С места не сдвинуть.");
     }
     private List<PouchItem> Inside(Body body) => body.Emptied ? [] : placements.TryGetValue(body.Id, out var p) && p.Components.Contents is { } inside ? inside.Items : [];
+    // ---------- What lies inside ----------
+    public const string ThingTalk = "thing"; private const string TakeInside = "take", LeaveInside = "leave"; private string? openThingId;
+    private void OpenThing(Body body)
+    {
+        openThingId = body.Id; talkNear = false; var inside = Inside(body).Where(i => items.ContainsKey(i.ItemId)).Select(i => i.Quantity > 1 ? $"{items[i.ItemId].Name} ×{i.Quantity}" : items[i.ItemId].Name);
+        var owned = OwnerInside(body) is not null;
+        activeDialogue = new() { DialogueId = ThingTalk, NodeId = "inside", NpcId = "narrator", SpeakerName = body.Name, Text = "Внутри: " + string.Join(", ", inside) + "." + (owned ? " Это чужое." : ""),
+            Choices = [new() { Id = TakeInside, Text = owned ? "Забрать (кража)" : "Взять", Available = true }, new() { Id = LeaveInside, Text = "Оставить", Available = true }] };
+    }
+    /// <summary>The house whose people the things in this room belong to; null when nobody lives there.</summary>
+    private string? OwnerInside(Body body) => RoomAt(body.Shape.X, body.Shape.Z) is { } room && DoorsById.Values.FirstOrDefault(d => d.RoomId == room.Id) is { } door
+        ? npcStates.Values.Any(s => s.Alive && Owns(s, door.PlacementId)) ? door.PlacementId
+            // Where the story houses people they own what stands there while they live in it.
+            : actors.FirstOrDefault(a => a.Alive && a.Id != PlayerId && a.Team != "hostile" && !IsBeast(a) && LivesIn(a, room) && npcStates.ContainsKey(a.Id) && (!Homes.TryGetValue(a.Id, out var places) || PlaceNow(places) is not null))?.Id : null;
+    private void AnswerThing(string choice)
+    {
+        activeDialogue = null; if (choice != TakeInside || ThingOf(openThingId) is not { } body || Gap(body, Player.X, Player.Z) > InteractDistance) return;
+        var owner = OwnerInside(body); var inside = Inside(body); body.Emptied = true;
+        foreach (var thing in inside)
+        {
+            if (!items.TryGetValue(thing.ItemId, out var item)) continue; var stack = Make(item, thing.Quantity); if (owner is not null) stack = stack with { StolenFrom = owner };
+            var taken = TakeIn(stack, owner is null ? "Взято" : "Украдено"); if (taken < thing.Quantity) { Lay(stack with { Quantity = thing.Quantity - taken }, Player.X, Player.Z); Event("info", "Всё не унести: остальное лежит рядом."); }
+            if (owner is not null && taken > 0) Accuse(owner, item.Id, taken);
+        }
+    }
     private void TakeNote(string? questId)
     {
         if (boardId is null || questId is null || !placements.TryGetValue(boardId, out var p) || p.Components.Board?.Notes.Any(n => n.QuestId == questId) != true) return;
@@ -178,7 +207,7 @@ public sealed partial class GameWorld
         if (body.Rule is not { Health: > 0 } || body.State != BodyState.Stands || damage <= 0) return;
         if (body.Harm + damage >= body.Rule.Health) { Break(body); return; }
         body.Harm += damage; body.Age = body.Mended = 0;
-        log.Add(new() { Tick = Tick, Kind = "crack", Text = "", X = body.Shape.X, Z = body.Shape.Z, TargetId = body.Id }); TrimLog(); Heard(body.Shape.X, body.Shape.Z); Offend(Priced(body, damage));
+        log.Add(new() { Tick = Tick, Kind = "crack", Text = "", X = body.Shape.X, Z = body.Shape.Z, TargetId = body.Id }); TrimLog(); Heard(body.Shape.X, body.Shape.Z); Offend(Priced(body, damage)); HostSeesHarm(body, broken: false);
     }
     /// <summary>The part of a thing's price for this much harm: all the blows on it together cost no more than the thing.</summary>
     private static long Priced(Body body, double harm) => (long)Math.Round(body.Rule!.Fine * Math.Max(0, harm) / body.Rule.Health);
@@ -189,7 +218,7 @@ public sealed partial class GameWorld
         log.Add(new() { Tick = Tick, Kind = "smash", Text = body.Rule!.Wood ? $"{body.Name}: в щепки!" : $"{body.Name}: вдребезги!", X = body.Shape.X, Z = body.Shape.Z, TargetId = body.Id }); TrimLog();
         foreach (var thing in Inside(body)) if (items.TryGetValue(thing.ItemId, out var item)) Lay(Make(item, thing.Quantity), body.Shape.X, body.Shape.Z);
         body.Emptied = Inside(body).Count > 0 || body.Emptied; body.Age = body.Mended = 0;
-        QuestEvent("destroy", body.Id); Heard(body.Shape.X, body.Shape.Z); Offend(Priced(body, body.Rule.Health - body.Harm));
+        QuestEvent("destroy", body.Id); Heard(body.Shape.X, body.Shape.Z); Offend(Priced(body, body.Rule.Health - body.Harm)); HostSeesHarm(body, broken: true);
     }
 
     private void RestoreThings(GameWorldState state)

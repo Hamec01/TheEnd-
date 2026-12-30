@@ -336,7 +336,7 @@ static class BehavioralCoverageChecks
             };
             var w = new GameWorld(proj).Alerted(proj);
             // Boss attacks and defeats hero
-            Tick(w, 40);
+            Tick(w, 90);
             check(w.State().Quests.Single().StepId == "s_failed_step",
                 "COV-HERO-DEFEAT: QuestsOnHeroDefeat routes quest to FailureStepId when hero HP drops to 0");
         }

@@ -10,7 +10,7 @@ public sealed partial class GameWorld
 {
     /// <summary>The pace of one who sneaks against a walk.</summary>
     public const double SneakPace = .5;
-    /// <summary>A hop: seconds in the air, metres covered at a walk, stamina. Things no higher than <see cref="HopClears"/> are jumped over.</summary>
+    /// <summary>A hop: seconds in the air, metres covered at a walk, stamina. Things no higher than <see cref="HopClears"/> are jumped over by anybody, higher ones with points (<see cref="HeroRules.Hop"/>).</summary>
     public const double HopSeconds = .42, HopMetres = 1.8, HopCost = 8, HopClears = 1.5;
     /// <summary>How near the hero comes to whoever they walk up to, metres.</summary>
     public const double BesideDistance = 1.6;
@@ -21,11 +21,11 @@ public sealed partial class GameWorld
 
     private void Hop(Actor hero)
     {
-        if (!hero.Alive || hop is not null || hero.Action != "idle" || hero.Thrown) return;
+        if (!hero.Alive || hop is not null || hero.StepFor > 0 || hero.Action != "idle" || hero.Thrown) return;
         if (Overweight) { Event("error", "С такой ношей не прыгнуть."); return; }
         if (Stamina < HopCost) { Event("error", "Не хватает сил на прыжок."); return; }
         // On the move it carries the hero on, on the spot it goes up and down.
-        var far = !hero.Moving ? 0 : HopMetres * (Sprinting ? SprintFactor : Sneaking ? SneakPace : 1);
+        var far = !hero.Moving ? 0 : HeroRules.Hop(SpentPoints, null, BodyWeight).Metres * (Sprinting ? 1 : (Sneaking ? SneakPace : 1) / SprintFactor);
         if (hero.Order == "move") far = Math.Min(far, Distance(hero.X, hero.Z, hero.OrderX, hero.OrderZ));
         double x = hero.X, z = hero.Z;
         for (; far > .1; far -= .1)
@@ -42,12 +42,13 @@ public sealed partial class GameWorld
     {
         if (hero.Up > 0) return WalkClear(hero, hero.X, hero.Z, x, z);
         var parts = Math.Max(1, (int)Math.Ceiling(Distance(hero.X, hero.Z, x, z) / .15)); var onEdge = ledges is { Empty: false } && ledges.Blocks(hero.X, hero.Z, LedgeReach);
+        var clears = HeroRules.Hop(SpentPoints, null, BodyWeight).Clears;
         for (var i = 1; i < parts; i++)
         {
             double ax = hero.X + (x - hero.X) * i / parts, az = hero.Z + (z - hero.Z) * i / parts;
             if (MountainAt(ax, az) || ax < 0 && RoomAt(ax, az) is null || !ZonesAllow(hero, ax, az)) return false;
             if (!onEdge && ledges is { Empty: false } && ledges.Blocks(ax, az, LedgeReach)) return false;
-            foreach (var o in ObstaclesNear(ax, az, .2)) if (!o.Low && Inside(o, ax, az, .2)) return false;
+            foreach (var o in ObstaclesNear(ax, az, .2)) if (o.Rises > clears && Inside(o, ax, az, .2)) return false;
         }
         return true;
     }
@@ -56,7 +57,7 @@ public sealed partial class GameWorld
     {
         if (hop is not { } now) return false;
         // Put somewhere else meanwhile (a door, an arena): it ends there.
-        if (Distance(hero.X, hero.Z, now.X, now.Z) > HopMetres * SprintFactor + .5) { hop = null; return false; }
+        if (Distance(hero.X, hero.Z, now.X, now.Z) > HeroRules.FarthestHop + .5) { hop = null; return false; }
         var left = HopSeconds - now.Time; var share = left <= dt + 1e-9 ? 1 : dt / left; hero.Moving = Distance(hero.X, hero.Z, now.X, now.Z) > .05;
         (hero.X, hero.Z) = (hero.X + (now.X - hero.X) * share, hero.Z + (now.Z - hero.Z) * share);
         if (share >= 1) landingFor = .3;

@@ -39,7 +39,7 @@ public sealed partial class GameWorld
     /// <summary>The attacks of a fighter now: the hero's from the weapon in the right hand, an NPC's from its weapon or its own.</summary>
     private IReadOnlyList<AttackDefinition> AttacksOf(Actor actor)
     {
-        var weapon = actor.Id == PlayerId ? EquippedWeaponId : characters[actor.CharacterId].WeaponItemId;
+        var weapon = actor.Id == PlayerId ? EquippedWeaponId : FistsOnly(actor) ? null : characters[actor.CharacterId].WeaponItemId;
         return MeleeTrace.Attacks(weapon is not null && items.TryGetValue(weapon, out var item) ? item : null, characters[actor.CharacterId].Attack);
     }
     /// <summary>The blow under way, chosen when it began: changing weapons mid-swing changes nothing.</summary>
@@ -51,14 +51,39 @@ public sealed partial class GameWorld
         var length = Math.Sqrt(dx * dx + dz * dz); if (length < 1e-9) (dx, dz, length) = (actor.FacingX, actor.FacingZ, 1);
         actor.FacingX = actor.AttackFacingX = dx / length; actor.FacingZ = actor.AttackFacingZ = dz / length;
         actor.Action = "windup"; actor.ActionTime = 0; actor.ActionId = ++serial; actor.HitIds.Clear();
-        actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null; actor.Held = actor.Heavy = false;
+        actor.Attack = attack; actor.HasBlade = false; actor.CastSkillId = null; actor.Held = actor.Heavy = false; actor.StoppedAt = null;
     }
+
+    // ---------- The weight of a blow ----------
+    /// <summary>How long a weapon stays in a body it has cut, in a heavy blow, and in a guard or a thing; a fist hardly at all. Seconds.</summary>
+    public const double BiteSeconds = .07, BiteHeavySeconds = .13, BiteHardSeconds = .05;
+    /// <summary>A heavy blow that lands on one who is raising a weapon throws them off it for this long, seconds.</summary>
+    public const double BeatenSeconds = .45;
+    /// <summary>Once in a blow, in the first thing it meets: a sweep through three bodies does not stop three times.</summary>
+    private void Stick(Actor actor, double seconds)
+    {
+        if (IsBeast(actor) || actor.StuckIn == actor.ActionId || actor.CastSkillId is { } id && skills[id].Shape == SkillBlow.Lunge) return;
+        actor.StuckIn = actor.ActionId; actor.Stuck = seconds;
+    }
+    /// <summary>True while the weapon is held in what it met: the blow waits. A guard asked for meanwhile does not.</summary>
+    private static bool Sticks(Actor actor, double dt)
+    {
+        if (actor.Stuck <= 0) return false;
+        if (actor.Action is not ("active" or "recovery") || actor.GuardQueued) { actor.Stuck = 0; return false; }
+        actor.Stuck -= dt; if (actor.Stuck < 1e-9) actor.Stuck = 0; return true;
+    }
+    /// <summary>A guard throws an ordinary blow back: it goes no further, and its striker has all of the recovery before them.</summary>
+    private void ThrowBack(Actor striker, double progress)
+    {
+        striker.StoppedAt = Math.Clamp(progress, 0, 1); striker.Action = "recovery"; striker.ActionTime = 0; striker.HasBlade = false;
+    }
+
     /// <summary>The hero strikes towards a point with the attack asked for (by id, or by kind: slash, thrust). At peace nothing happens: the weapon is drawn on purpose (Z).</summary>
     private void Strike(Actor player, string? attackId, double x, double z)
     {
         if (!player.Alive) return;
         if (!CombatMode) { Event("info", "Оружие убрано: Z — достать."); return; }
-        if (player.Action != "idle") return;
+        if (player.Action != "idle" || player.NextBlow > 0) return;
         var attacks = AttacksOf(player);
         var attack = attacks.FirstOrDefault(a => a.Id == attackId) ?? attacks.FirstOrDefault(a => a.Type == attackId) ?? attacks[0];
         if (player.Order == "attack") player.Order = "none";
@@ -238,21 +263,23 @@ public sealed partial class GameWorld
                     log.Add(new() { Tick = Tick, Kind = "break", Text = target.Id == PlayerId ? "Ваш блок пробит!" : $"Блок пробит: {Name(target)} открыт.", X = target.X, Z = target.Z - target.Up, ContactX = cx, ContactZ = cz - target.Up, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     var share = BlockShare(target); Stagger(target); target.GuardQueued = false;
                     Damage(attacker, target, damage * (1 - share), called, cx, cz); ShoveByBlow(target, px, pz, push * .6);
-                    if (attack.Type == "thrust") return;
+                    Stick(attacker, BiteHeavySeconds); if (attack.Type == "thrust") return;
                     continue;
                 case "block":
                     log.Add(new() { Tick = Tick, Kind = "block", Text = target.Id == PlayerId ? "Вы блокируете." : $"{Name(target)} блокирует.", X = target.X, Z = target.Z - target.Up, ContactX = cx, ContactZ = cz - target.Up, SourceId = attacker.Id, TargetId = target.Id }); TrimLog();
                     Damage(attacker, target, damage * (1 - BlockShare(target)), called, cx, cz); ShoveByBlow(target, px, pz, push * .3);
-                    if (attack.Type == "thrust" && skill is null) return;
+                    Stick(attacker, BiteHardSeconds); if (skill is null) { ThrowBack(attacker, progress); return; }
                     continue;
             }
-            Damage(attacker, target, damage, called, cx, cz, heavy || tip);
+            var raising = heavy && target.Action == "windup" && !IsBeast(target);
+            Damage(attacker, target, damage, called, cx, cz, heavy || tip); Stick(attacker, heavy ? BiteHeavySeconds : BiteSeconds);
+            if (raising && target.Alive) { Stagger(target); target.StunFor = BeatenSeconds; }
             ShoveByBlow(target, px, pz, push);
         }
         foreach (var body in BodiesNear(attacker.X, attacker.Z, now.Length).ToList())
         {
             if (attacker.HitIds.Contains(body.Id) || !Meets(before, now, body, attacker, thickness)) continue;
-            attacker.HitIds.Add(body.Id); var (bx, bz) = Direction(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z); Shove(body, bx, bz, push);
+            attacker.HitIds.Add(body.Id); var (bx, bz) = Direction(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z); Shove(body, bx, bz, push); Stick(attacker, BiteHardSeconds);
             if (attacker.Id == PlayerId) HarmThing(body, whole * (skill is null ? 1 : SkillBlow.Share(skill, Distance(attacker.X, attacker.Z, body.Shape.X, body.Shape.Z), now.Length)));
         }
     }

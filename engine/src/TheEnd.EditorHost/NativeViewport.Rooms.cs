@@ -72,9 +72,10 @@ public sealed partial class NativeViewport
 
     private void DrawRoom(RoomDefinition room)
     {
-        double x = room.X, z = room.Z, w = room.Width, d = room.Depth; const double wall = Rooms.WallHeight, side = .4; var cave = room.Kind == "cave"; var stone = room.Kind == "forge";
+        double x = room.X, z = room.Z, w = room.Width, d = room.Depth; const double wall = Rooms.WallHeight, side = .4; var cave = room.Kind == "cave"; var ruin = room.Kind == "ruin"; var stone = ruin || room.Kind == "forge";
         // Floor.
-        if (RoomPicture(cave ? "ground_cave" : stone ? "floor_stone" : "floor_wood") is { } floor) Tiles(floor, x, z, w, d, 4, 4);
+        if ((ruin ? RoomPicture("floor_sandstone") : null) is { } sands) Tiles(sands, x, z, w, d, 4, 4);
+        else if (RoomPicture(cave ? "ground_cave" : stone ? "floor_stone" : "floor_wood") is { } floor) Tiles(floor, x, z, w, d, 4, 4);
         else if (cave)
         {
             Block(x, z, w, d, new(74, 68, 64));
@@ -97,7 +98,8 @@ public sealed partial class NativeViewport
                 }
         }
         // The back wall.
-        if (RoomPicture(cave ? "wall_cave" : stone ? "wall_in_stone" : "wall_in_plaster") is { } back) Tiles(back, x, z - wall, w, wall, 4, wall);
+        if ((ruin ? RoomPicture("wall_in_sandstone") : null) is { } sanded) Tiles(sanded, x, z - wall, w, wall, 4, wall);
+        else if (RoomPicture(cave ? "wall_cave" : stone ? "wall_in_stone" : "wall_in_plaster") is { } back) Tiles(back, x, z - wall, w, wall, 4, wall);
         else if (cave)
         {
             Block(x, z - wall, w, wall, new(46, 43, 44));
@@ -113,6 +115,7 @@ public sealed partial class NativeViewport
             else for (var post = 0.0; post <= w - .1; post += Math.Max(1.6, w / Math.Max(1, Math.Round(w / 2.4)))) Block(x + post, z - wall, .2, wall, new(92, 58, 34));
             Block(x, z - wall, w, .28, new(84, 52, 30)); Block(x, z - wall + .28, w, .05, new(50, 30, 18)); if (!stone) Block(x, z - .3, w, .3, new(104, 66, 38));
         }
+        if (ruin && RoomPicture("floor_sandstone") is null) Block(x, z - wall, w, d + wall, new(214, 150, 78, 62)); // The sand gives its colour to the stone.
         // The shadow of the wall on the floor, so that things do not float.
         for (var i = 0; i < 6; i++) Block(x, z + i * .08, w, .08, new(0, 0, 0, 70 - i * 11));
         // Side walls from above, and the near one with the way out in it.

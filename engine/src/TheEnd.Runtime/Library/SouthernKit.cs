@@ -12,17 +12,18 @@ public static class SouthernKit
     public const string Pack = "telfaren-buildings-v1";
     private static ItemPart Of(string part, string material, long many = 1) => new() { Part = part, MaterialId = ItemCatalogue.MaterialPrefix + material, Quantity = many };
 
-    /// <summary>A cut and a thrust from the few numbers a weapon is told by, in the proportions of the weapons the game already has.</summary>
+    /// <summary>A cut and a thrust from the few numbers a weapon is told by, in the proportions of the weapons the game already has:
+    /// a short raise, so that the click is answered, and a long way back. A sword strikes once a second, an axe a little slower, a great sword in a second and a half.</summary>
     private static List<AttackDefinition> Blows(AttackProfile a, bool twoHanded, bool thrustFirst)
     {
         double wide = twoHanded ? 75 : 60, cut = thrustFirst ? Math.Round(a.Damage * .7) : a.Damage, stab = thrustFirst ? a.Damage : Math.Round(a.Damage * 1.15);
-        var slash = new AttackDefinition { Id = "slash", Name = "Рубящий", Type = "slash", Damage = cut, WindupMs = Math.Round(a.WindupMs * .6), ActiveMs = Math.Round(a.ActiveMs * .8 + 32), RecoveryMs = Math.Round(a.RecoveryMs * .6), Reach = Math.Round(a.Range + .3, 2), TraceRadius = .08, ArcFrom = -wide, ArcTo = wide, MaxTargets = 3 };
-        var thrust = new AttackDefinition { Id = "thrust", Name = "Колющий", Type = "thrust", Damage = stab, WindupMs = Math.Round(a.WindupMs * .51), ActiveMs = Math.Round(a.ActiveMs * .8), RecoveryMs = Math.Round(a.RecoveryMs * .66), Reach = Math.Round(a.Range * (thrustFirst ? 1 : 1.12), 2), ReachFrom = Math.Round(a.Range * .4, 2), TraceRadius = .06, MaxTargets = 1 };
+        var slash = new AttackDefinition { Id = "slash", Name = "Рубящий", Type = "slash", Damage = cut, WindupMs = Math.Round(a.WindupMs * .8), ActiveMs = Math.Round(a.ActiveMs * .8 + 40), RecoveryMs = Math.Round(a.RecoveryMs * 1.85), Reach = Math.Round(a.Range + .3, 2), TraceRadius = .08, ArcFrom = -wide, ArcTo = wide, MaxTargets = 3 };
+        var thrust = new AttackDefinition { Id = "thrust", Name = "Колющий", Type = "thrust", Damage = stab, WindupMs = Math.Round(a.WindupMs * .72), ActiveMs = Math.Round(a.ActiveMs * .8), RecoveryMs = Math.Round(a.RecoveryMs * 1.9), Reach = Math.Round(a.Range * (thrustFirst ? 1 : 1.12), 2), ReachFrom = Math.Round(a.Range * .4, 2), TraceRadius = .06, MaxTargets = 1 };
         return thrustFirst ? [thrust, slash] : [slash, thrust];
     }
     private static ItemDefinition Weapon(int picture, string id, string name, string about, long price, double damage, double range, double windup, double recovery, ItemPart[] parts, bool twoHanded = false, bool thrustFirst = false, string? stat = null)
     {
-        var attack = new AttackProfile { Damage = damage, Range = range, ArcDegrees = thrustFirst ? 40 : 100, WindupMs = windup, ActiveMs = 120, RecoveryMs = recovery };
+        var attack = new AttackProfile { Damage = Math.Round(damage * 1.6), Range = range, ArcDegrees = thrustFirst ? 40 : 100, WindupMs = windup, ActiveMs = 120, RecoveryMs = recovery };
         return new() { Id = "w_" + id, Name = name, Description = about, Kind = "weapon", Price = price, Attack = attack, Attacks = Blows(attack, twoHanded, thrustFirst), Slot = "mainHand", TwoHanded = twoHanded ? true : null, DamageStat = stat, VisualModuleId = "artalon_weapons_" + picture, Composition = new() { Parts = [.. parts] } };
     }
     private static ItemDefinition Worn(string atlas, int picture, string id, string name, string about, long price, double armor, string? weight, params ItemPart[] parts) =>

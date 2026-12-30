@@ -105,6 +105,14 @@ static class RigChecks
         var twoHanded = rig.Modules.Values.First(m => m.TwoHanded).Id;
         check(!rig.Compose("knight", new Dictionary<string, string?> { ["token_main"] = twoHanded }, walk, 0).Any(q => q.Module == "weapons_6"), "rig: a two-handed weapon removes the shield");
         var otherHat = rig.Modules.Values.First(m => m.Slot == "token_headgear" && m.Id != "helmets_0" && m.Local is not null).Id;
+        // The masks came after the small pack of the checks: they are asked of the pack the game plays with.
+        var realRoot = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "worlds", "materik", "asset-packs", "chibi-rig-v1"); var real = ChibiRig.Load(name => File.ReadAllText(Path.Combine(realRoot, name)), ""); var step = real.Clip("adult", "walk")!;
+        foreach (var mask in new[] { "artalon_helm", "artalon_officer_helm", "drakkenholm_mask_helm" })
+        {
+            var under = real.Compose("ranger", new Dictionary<string, string?> { ["token_headgear"] = mask }, step, 0); var face = under.Single(q => q.Module == "head"); var iron = under.Single(q => q.Module == mask);
+            var full = real.Compose("ranger", new Dictionary<string, string?> { ["token_headgear"] = null }, step, 0).Single(q => q.Module == "head"); var (wx, wy) = ChibiRig.PointOn(face.Whole, .5, .6, false); var (fx, fy) = ChibiRig.PointOn(full, .5, .6, false);
+            check(under.IndexOf(iron) > under.IndexOf(face) && face.E > iron.E && face.E + face.Width < iron.E + iron.Width && Math.Abs(wx - fx) < 1 && Math.Abs(wy - fy) < 1, $"rig: under {mask} only the face shows, no hair beside the iron, and wounds still find their place on the head");
+        }
         var loose = rig.Compose("knight", new Dictionary<string, string?> { ["token_headgear"] = otherHat }, walk, 0);
         check(loose.Any(q => q.Module == "head") && loose.Any(q => q.Module == otherHat), "rig: a hat without a prepared head is still drawn over the bare head");
         check(rig.Looks["ranger"].Heads.Count > rig.Looks["knight"].Heads.Count, "rig: the all-hats look carries more heads");

@@ -50,7 +50,9 @@ public static class Doors
         ["village_v1_thatch_cottage"] = Mark(.308, .615, .103, .215, "round", "left"),
         ["village_v1_timber_home"] = Mark(.555, .737, .087, .152, "round", "left"),
         ["village_v1_town_library"] = Mark(.56, .66, .125, .25, "round", "none"),
+        ["settlement_seed_store"] = Mark(.322, .47, .145, .195, "flat", "none"),
         ["market_v1_granary"] = Mark(.187, .405, .14, .3, "flat", "left"),
+        ["quest_lorik_buried_house"] = Mark(.34, .55, .09, .2, "round", "left"),
         ["interiors_v1_cave_entrance"] = Mark(.27, .27, .45, .73, "round", "none"),
         ["interiors_v1_door_in"] = Mark(.08, .03, .84, .95, "round", "right"),
         ["telfaren_v1_telfaren_sandstone_house"] = Mark(.285, .575, .12, .225, "round", "left"),
@@ -61,6 +63,11 @@ public static class Doors
         ["village_v1_weaver_home"] = Mark(.278, .69, .084, .185, "round", "left"),
     };
 
+    /// <summary>Where the stairs to the door begin, shares of the picture: only for houses whose stairs run aside, so the way in is not just below the door.</summary>
+    private static readonly IReadOnlyDictionary<string, (double X, double Y)> Stairs = new Dictionary<string, (double, double)>(StringComparer.Ordinal)
+    {
+        ["settlement_seed_store"] = (.2, .9), ["market_v1_granary"] = (.15, .99), ["village_v1_fisher_home"] = (.07, .89), ["village_v1_guest_cottage"] = (.13, .95),
+    };
     /// <summary>The name a picture is known by: of the library, or of the author's own file.</summary>
     public static string PictureOf(ProjectDocument project, WorldPlacement placement, PrefabComponents components) =>
         NightLights.LibraryId(project, placement, components) ?? "asset:" + (components.Graphics?.AssetId ?? placement.AssetId);
@@ -73,7 +80,8 @@ public static class Doors
     {
         if (p.Kind is "npc" or "spawn" || p.Visible == false || Math.Abs(p.Rotation) > .01 || ShapeOf(project, PictureOf(project, p, components)) is not { } shape) return null;
         var own = p.Overrides?.Door; var x = p.FlipX == true ? 1 - shape.X - shape.Width : shape.X;
-        return new(p.Id, p.Name ?? "Дверь", shape, p.X + (x - .5) * p.Width, p.Z + (shape.Y - .5) * p.Height, shape.Width * p.Width, shape.Height * p.Height, own?.Locked ?? true, own?.RoomId);
+        return new(p.Id, p.Name ?? "Дверь", shape, p.X + (x - .5) * p.Width, p.Z + (shape.Y - .5) * p.Height, shape.Width * p.Width, shape.Height * p.Height, own?.Locked ?? true, own?.RoomId)
+            { Step = Stairs.TryGetValue(shape.PictureId, out var foot) ? (p.X + ((p.FlipX == true ? 1 - foot.X : foot.X) - .5) * p.Width, p.Z + (foot.Y - .5) * p.Height) : null };
     }
     public static List<WorldDoor> All(ProjectDocument project)
     {

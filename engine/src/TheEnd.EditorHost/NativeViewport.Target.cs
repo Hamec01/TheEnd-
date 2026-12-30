@@ -13,7 +13,7 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     private TargetCard.Places? CardAt(GameWorldState world, int width, int height, bool outside) =>
-        chosenTargetId is not null && width >= 420 && height >= 300 && world.Actors.Any(a => a.Id == chosenTargetId && a.Action != "dead") ? TargetCard.At(width, height, outside && height >= 260 ? 148 : 0) : null;
+        chosenTargetId is not null && width >= 420 && height >= 300 && world.Actors.Any(a => a.Id == chosenTargetId && a.Action != "dead") ? TargetCard.At(width, height) : null;
 
     private void DrawTargetCard(int width, int height, PlayAttachment attachment, GameWorldState world, bool outside)
     {
@@ -71,6 +71,7 @@ public sealed partial class NativeViewport
             var part = (float)Math.Clamp((hop.Time + Math.Min(feelNow - hopSeenAt, GameWorld.PartSeconds)) / GameWorld.HopSeconds, 0, 1); var arc = 4 * part * (1 - part);
             return (.62f * arc, 1 + .07f * (1 - arc) - .03f * arc, 1 - .1f * (1 - arc) + .04f * arc, .06f);
         }
+        if (playWorld?.Stepping == true) return (.05f, 1.04f, .94f, .1f);
         return low <= 0 ? null : (0, 1 + .06f * low, 1 - .2f * low, .13f * low);
     }
     private bool DrawBent(ActorState actor, (float Height, float Wide, float Tall, float Lean) bend, Func<bool> draw)

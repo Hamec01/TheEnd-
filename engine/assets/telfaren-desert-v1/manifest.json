@@ -169,7 +169,7 @@
       "worldWidth": 9.0,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "b64909b2e4e016a51606317d06edcfa87a32e50969f634a2342dea4dd58a6a15"
+      "sha256": "537217f5c75d9817ba52c7c73003e1136e9c06d868e4d0dcfc4fdf9c456fc9cf"
     },
     {
       "id": "telfaren_desert_v1_dune_ridge_s",
@@ -193,7 +193,7 @@
       "worldWidth": 9.5,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "74a7d7b6588bbb537e4f2e4b5ca8fbc18957b8b01ad89b3fa64ac4dc141d34fa"
+      "sha256": "d0ea792fd75a8d04f2afb71ed3459d7031878e1cd8eb5649858e15f5e87d2e6a"
     },
     {
       "id": "telfaren_desert_v1_dune_mound",
@@ -217,7 +217,7 @@
       "worldWidth": 6.5,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "874680a00c74d430936c87b17119df6776a5c3f60ca457f21922a14ccc82ae20"
+      "sha256": "075e3efafb40cdf10d153ab695b30d3eab850b075329d9be0c84f28ece55448d"
     },
     {
       "id": "telfaren_desert_v1_dune_twin_wave",
@@ -241,7 +241,7 @@
       "worldWidth": 8.5,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "7ca852d2638f84421f22dd17dae315b60fac9b61846d8a8192f24896bc2aef86"
+      "sha256": "0f042ef339ae26120d8a9896074f71f2a1f2b87d7dbe602d6405bc959f0b1cf2"
     },
     {
       "id": "telfaren_desert_v1_sand_ripples",
@@ -265,7 +265,7 @@
       "worldWidth": 4.5,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "8c97f6088aa5d9ff1e9c6aecfcc9a39e610d557d59ade3b202469101847f7826"
+      "sha256": "d32af5da54e89190d1224d3c86191801bcaa765c5a4ec843885f7448db8cc304"
     },
     {
       "id": "telfaren_desert_v1_sand_cracked_clay",
@@ -289,7 +289,7 @@
       "worldWidth": 4.2,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "4c8b3c3592a0b2f1b0f7218f92950d715d7d2ea7a1aed1b838cb482dae8c070e"
+      "sha256": "8a362ffa0dba745ec1c20d15b108964f04d28240b8a3b99cacbf9d95619884de"
     },
     {
       "id": "telfaren_desert_v1_sand_pebbles",
@@ -313,7 +313,7 @@
       "worldWidth": 3.8,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "2e0635cfdc5a868446437c65de6667d80d56e2096996e030a0ca50d037c7a190"
+      "sha256": "b03880ab11f961674f75c409eb1fb27a40fe677181184799705701dfc54a3e64"
     },
     {
       "id": "telfaren_desert_v1_sand_beast_bones",
@@ -385,7 +385,7 @@
       "worldWidth": 2.6,
       "collisionRadius": 0.0,
       "touchesCanvasEdge": false,
-      "sha256": "b88e602d7d342e1d5eb4f3e30fe76d158f644891bf848207ed2f2b4fea7fdd5f"
+      "sha256": "999ce6a305679275eb6ecdafd6deb4720b2f50e5329cde53bbc737531518d8b6"
     }
   ]
 }

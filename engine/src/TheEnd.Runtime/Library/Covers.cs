@@ -119,6 +119,23 @@ public static class TerrainCovers
     private static CoverPlant Desert(string id, double aspect, double height, string group = Flat) => new("telfaren_desert_v1_" + id, height, aspect, group);
     /// <summary>Lies on the ground, as a dune does: one walks over it, and it is seen from afar.</summary>
     internal const string Flat = "flat";
+    /// <summary>Whether this is sand itself, a dune or ripples: it is of the ground it lies on, so it takes that ground's colour.</summary>
+    internal static bool IsSand(string id) => id.StartsWith("telfaren_desert_v1_dune_", StringComparison.Ordinal) || id.StartsWith("telfaren_desert_v1_sand_", StringComparison.Ordinal);
+    /// <summary>What the sand pictures, painted in the tone of the pale bone sand (190, 150, 112), are multiplied by to look made of another ground. None is above <see cref="Salt"/>.</summary>
+    internal static (float R, float G, float B) SandOn(string? ground) => ground switch
+    {
+        "desert" => (.89f, .75f, .61f), "redclay" => (.70f, .48f, .45f), "redstone" => (.60f, .42f, .43f), "rocksand" => (.70f, .54f, .50f), "duskdesert" => (.59f, .44f, .45f),
+        "steppe" => (1, .94f, .60f), "ashstone" => (.55f, .60f, .72f), "basalt" => (.40f, .38f, .50f), "dirt" => (.80f, .70f, .60f), "saltflat" => Salt, _ => (1, 1, 1)
+    };
+    // The palest ground. A drawn colour can only be made darker, so the sand pictures are kept in this tone and darkened for every other ground.
+    private static readonly (float R, float G, float B) Salt = (1, 1.12f, 1.36f);
+    internal static (float R, float G, float B) SandTint(string? ground) { var (r, g, b) = SandOn(ground); return (r / Salt.R, g / Salt.G, b / Salt.B); }
+    /// <summary>Makes a sand picture (RGBA) as pale as salt, for <see cref="CoverItem.Tint"/> to colour; any other picture stays as it is.</summary>
+    public static void Whiten(string id, byte[] rgba)
+    {
+        if (!IsSand(id)) return;
+        for (var i = 0; i < rgba.Length; i += 4) { rgba[i] = (byte)Math.Min(255, rgba[i] * Salt.R + .5f); rgba[i + 1] = (byte)Math.Min(255, rgba[i + 1] * Salt.G + .5f); rgba[i + 2] = (byte)Math.Min(255, rgba[i + 2] * Salt.B + .5f); }
+    }
     private static readonly CoverPlant RainPalm = Lore("tree_rain_palm", .667, 8), SaharaShade = Lore("tree_sahara_shade", 1.49, 5.6), SandLord = Lore("tree_sand_lord", 1.049, 7.4), Thorn = Lore("tree_thorntrunk", .66, 6), BloodRoot = Lore("tree_blood_root", .811, 6.4),
         Sunflame = Lore("tree_sunflame", 1.095, 6.4), Tarhol = Lore("tree_tarhol_fire", .947, 7), FlameVortex = Lore("tree_flame_vortex", .831, 6.4),
         Kalendra = Lore("plant_kalendra", .938, .8, "props"), Silidora = Lore("plant_silidora", .691, .9, "props"), Artanvaar = Lore("plant_artanvaar", .879, .8, "props"), Cinderwort = Lore("plant_cinderwort", .805, .8, "props"), WeepGrass = Lore("plant_weep_grass", .848, .9, "props"),
@@ -181,6 +198,8 @@ public readonly record struct CoverItem(CoverPlant Plant, double X, double Z, do
 {
     /// <summary>The same for the same place of the same world, so that a game can remember what was taken.</summary>
     public string Id => $"{Cover}-{Row}-{I}-{J}";
+    /// <summary>The colour the picture is multiplied by: sand is of the ground it lies on, all the rest keeps its own.</summary>
+    public (float R, float G, float B) Tint { get; init; } = (1, 1, 1);
     internal string Cover { get; init; } = ""; internal int Row { get; init; } internal int I { get; init; } internal int J { get; init; }
     /// <summary>The sides of the picture: the trunk, not the middle of the picture, stands on X, and the buried roots are below Z.</summary>
     public double Left => X - Width * (Flip ? 1 - Plant.Base.X : Plant.Base.X);
@@ -216,15 +235,65 @@ public sealed class CoverField
     {
         (this.land, this.bottom, this.area, this.width, this.depth) = (land, bottom, area, width, depth);
         // The eraser takes away everything painted before it, trees and mountains too; what is painted after it grows.
-        covers = [.. strokes.Where(s => s.Material == "erase" || TerrainMaterials.Find(s.Material)?.IsCover == true).Select(s => s.Material == "erase" ? s with { Material = TerrainCovers.None } : s)];
+        covers = [.. strokes.Where(s => s.Material == "erase" || s.Material == PassKit.Brush || ClimbKit.Is(s.Material) && s.Points.Count == 2 || TerrainMaterials.Find(s.Material)?.IsCover == true).Select(s => s.Material == "erase" ? s with { Material = TerrainCovers.None } : ClimbKit.Is(s.Material) ? new Climb(s).Room(TerrainCovers.None) : s)];
         ground = [.. strokes.Where(s => TerrainMaterials.Find(s.Material)?.Kind is "paint" or "erase")];
-        woods = [.. covers.Where(s => !MountainKit.Rocky(s.Material))]; rocks = [.. covers.Where(s => MountainKit.Rocky(s.Material) || s.Material == TerrainCovers.None).Select(MountainKit.Widened)];
-        rocky = rocks.Any(s => s.Material != TerrainCovers.None) || area?.Map.Materials.Any(m => MountainKit.Rocky(m.Id)) == true;
+        woods = [.. covers.Where(s => !MountainKit.Rocky(s.Material))]; rocks = [.. covers.Where(s => MountainKit.Rocky(s.Material) || Clears(s.Material)).Select(MountainKit.Widened)];
+        Passes = [.. covers.Where(s => s.Material == PassKit.Brush && s.Points.Count > 0).Select(s => new PassLine(s))]; dressed = [.. Passes.Select(p => new Lazy<CoverItem[]>(() => Dress(p)))];
+        rocky = rocks.Any(s => MountainKit.Rocky(s.Material)) || area?.Map.Materials.Any(m => MountainKit.Rocky(m.Id)) == true;
         foreach (var stroke in rocks) if (MountainRidge.Along(stroke)) ridges[stroke.Id] = new(stroke);
         Largest = rocks.Where(s => s.Mountain is not null).Select(s => MountainKit.SizeOf(s.Mountain)).DefaultIfEmpty(1).Max();
         Tall = Math.Max(TerrainCovers.Tall, MountainKit.Tallest * Largest); Wide = Math.Max(TerrainCovers.Wide, MountainKit.Widest * Largest);
         allFree = [.. keepFree]; foreach (var free in allFree) clearings.Add(free, free.X, free.Z, free.Radius + Tall);
-        Empty = area is null && covers.All(s => s.Material == TerrainCovers.None);
+        Empty = area is null && covers.All(s => Clears(s.Material));
+    }
+    /// <summary>A stroke that takes forests and mountains away and puts nothing in their place.</summary>
+    private static bool Clears(string material) => material is TerrainCovers.None or PassKit.Brush;
+    /// <summary>The passages of this world, in the order they were cut.</summary>
+    internal IReadOnlyList<PassLine> Passes { get; } public bool HasPasses => Passes.Count > 0; private readonly Lazy<CoverItem[]>[] dressed;
+    /// <summary>Every picture this world can need.</summary>
+    public IEnumerable<CoverPlant> Pictures => Kinds.SelectMany(k => TerrainCovers.Rows[k]).SelectMany(r => r.Plants).Concat(Passes.Count == 0 ? [] : PassKit.Plants.Concat(MountainKit.Crags));
+    /// <summary>
+    /// What stands along one passage where it was cut through a mountain: a rock at each side of its entrances, low crags along its edges so
+    /// that the only way is the passage, and a few fallen stones. None of it reaches into the passage.
+    /// </summary>
+    private CoverItem[] Dress(PassLine line)
+    {
+        if (line.Dot || line.Length < 2) return []; var box = line.Stroke.Points; var r = line.Radius; var found = new List<CoverItem>(); const double near = 40;
+        var region = new Region(this, box.Min(p => p.X) - near, box.Min(p => p.Z) - near, box.Max(p => p.X) + near, box.Max(p => p.Z) + near, 4); var steps = (int)Math.Floor(line.Length);
+        // Where the way runs through rock, metre by metre; short openings between two rocks belong to it.
+        var stony = new bool[steps + 1]; for (var s = 0; s <= steps; s++) { var p = line.At(s); stony[s] = region.StoneAt(p.X - p.AlongZ * (r + 2.5), p.Z + p.AlongX * (r + 2.5)) is not null || region.StoneAt(p.X + p.AlongZ * (r + 2.5), p.Z - p.AlongX * (r + 2.5)) is not null; }
+        for (int s = 0, last = -100; s <= steps; s++) if (stony[s]) { if (s - last is > 1 and < 9) for (var k = last + 1; k < s; k++) stony[k] = true; last = s; }
+        for (var s = 1; s <= steps; s++)
+            if (stony[s] != stony[s - 1])
+                foreach (var side in new[] { 1, -1 })
+                {
+                    var p = line.At(s); double nx = -p.AlongZ * side, nz = p.AlongX * side; var turn = (int)(PassKit.Roll(s, line.Salt + side) * 6); var biome = PassKit.Biome(region.GroundAt(p.X, p.Z)?.Id);
+                    var high = region.MountainAt(p.X + nx * (r + 2.5), p.Z + nz * (r + 2.5), out _) is not null;
+                    // Big rocks only left and right of the way and only at mountains; a way that runs across the screen has low stones, or they would hide it.
+                    if (high && Math.Abs(nx) > .55) Put(PassKit.Plant(biome, nx < 0 ? "mouth_left" : "mouth_right", turn), p, nx, nz, 1, false, s, 0);
+                    else Put(PassKit.Plant(biome, turn < 3 ? "marker" : "fallen", turn), p, nx, nz, 1, turn % 2 == 0, s, 0);
+                }
+        foreach (var side in new[] { 1, -1 })
+            for (var s = 1.0; s < steps; )
+            {
+                var p = line.At(s); double nx = -p.AlongZ * side, nz = p.AlongX * side; var step = 1.0; var i = (int)(s * 2);
+                if (stony[(int)s] && region.MountainAt(p.X + nx * (r + 1.5), p.Z + nz * (r + 1.5), out _) is { } cover)
+                {
+                    var crags = MountainKit.CragsOf(cover); var part = crags[(int)(PassKit.Roll(i, line.Salt + side * 3) * crags.Length)];
+                    // In front of the way only low rocks: a tall one would stand far from the edge and hide it.
+                    foreach (var tall in nz > .35 ? new[] { 1.8 + PassKit.Roll(i, line.Salt + 13) * 2.4, 1.8 } : [3.5 + PassKit.Roll(i, line.Salt + 13) * 5, 3.5, 2.0])
+                        if (Put(part, p, nx, nz, tall * (.85 + PassKit.Roll(i, line.Salt + 11) * .3) / part.Height, PassKit.Roll(i, line.Salt + 12) < .5, i, 1) is { } put) { step = Math.Max(1, put.Width * (Math.Abs(p.AlongX) * .45 + Math.Abs(p.AlongZ) * .28)); break; }
+                }
+                s += step;
+            }
+        return [.. found];
+        CoverItem? Put(CoverPlant plant, PassLine.Spot p, double nx, double nz, double scale, bool flip, int i, int row)
+        {
+            double height = plant.Height * scale, width = height * plant.Aspect, away = r + Math.Abs(nx) * width * .5 + Math.Max(0, nz) * height * plant.Base.Ground + Math.Max(0, -nz) * height * (1 - plant.Base.Ground) + .15;
+            var item = new CoverItem(plant, p.X + nx * away, p.Z + nz * away, height, flip) { Cover = PassKit.Brush, Row = row, I = i, J = (int)Math.Floor(p.X + nz * 9) + (int)Math.Floor(p.Z + nx * 9) * 65536 };
+            if (item.X < 0 || item.Z < 0 || item.X >= this.width || item.Z >= depth || region.GroundAt(item.X, item.Z) is { Water: true } || !region.Open(item, Math.Min(1, height / 6))) return null;
+            found.Add(item); return item;
+        }
     }
     /// <summary>The most a picture of this world can reach above its ground line and to its side, metres; how many times larger than drawn its largest mountains are.</summary>
     public double Tall { get; } public double Wide { get; } internal double Largest { get; }
@@ -292,7 +361,7 @@ public sealed class CoverField
     private CoverItem[] Chunk(int cx, int cz)
     {
         double x = cx * ChunkMeters, z = cz * ChunkMeters; Region Here() => new(this, x, z, x + ChunkMeters, z + ChunkMeters, MountainKit.Deepest * Largest);
-        if (!rocky) return [.. Here().Grow(row => row)];
+        if (!rocky) return Passes.Count == 0 ? [.. Here().Grow(row => row)] : [.. Here().Grow(row => row), .. Here().Dressing()];
         // No tree stands on the drawing of a mountain: it would hang on the rock.
         var trees = Here().Grow(row => row, false).ToList(); if (trees.Count == 0) return Peaks(cx, cz);
         var near = new List<CoverItem>(); int side = (int)Math.Ceiling(Wide / ChunkMeters), down = (int)Math.Ceiling(Tall / ChunkMeters);
@@ -301,7 +370,7 @@ public sealed class CoverField
         CoverItem[] Peaks(int i, int j)
         {
             if (peaks.TryGetValue((i, j), out var found)) return found; if (peaks.Count > Kept * 2) peaks.Clear();
-            return peaks[(i, j)] = [.. new Region(this, i * ChunkMeters, j * ChunkMeters, (i + 1) * ChunkMeters, (j + 1) * ChunkMeters, MountainKit.Deepest * Largest).Grow(row => row, true)];
+            return peaks[(i, j)] = [.. new Region(this, i * ChunkMeters, j * ChunkMeters, (i + 1) * ChunkMeters, (j + 1) * ChunkMeters, MountainKit.Deepest * Largest)is var here ? here.Grow(row => row, true).Concat(here.Dressing()) : []];
         }
     }
     /// <summary>The same without keeping anything: for pictures of large squares.</summary>
@@ -310,19 +379,38 @@ public sealed class CoverField
     /// <summary>The strokes near one rectangle, so that a point is not asked against the whole world.</summary>
     internal sealed class Region
     {
-        private readonly CoverField field; private readonly double x0, z0, x1, z1; private readonly TerrainStroke[] ground, rocks, woods;
+        private readonly CoverField field; private readonly double x0, z0, x1, z1; private readonly TerrainStroke[] ground, rocks, woods, cuts;
         /// <param name="around">How far outside the rectangle <see cref="CoverAt"/> will be asked, metres.</param>
         public Region(CoverField field, double x0, double z0, double x1, double z1, double around = 0)
         {
             (this.field, this.x0, this.z0, this.x1, this.z1) = (field, x0, z0, x1, z1);
             TerrainStroke[] Near(IReadOnlyList<TerrainStroke> all, double more) => [.. all.Where(s => TerrainRaster.Reaches(s, x0 - more, z0 - more, x1 + more, z1 + more))];
             rocks = Near(field.rocks, around); woods = Near(field.woods, around); ground = Near(field.ground, Math.Max(around * 1.5, (x1 - x0) / 4 + Math.Max(field.Wide, field.Tall)));
+            // A picture reaches far above its foot: whether it would hang over a passage is asked farther away than what is painted there.
+            cuts = field.Passes.Count == 0 ? [] : Near(field.rocks, Math.Max(around * 1.5, (x1 - x0) / 4 + Math.Max(field.Wide, field.Tall))); if (!cuts.Any(s => s.Material == PassKit.Brush)) cuts = [];
             var more = Math.Max(around * 1.5, 1); Wet = ground.Any(Bars); if (Wet || field.land is null) return;
             var under = new HashSet<string>(StringComparer.Ordinal); field.land.Collect(x0 - more, z0 - more, x1 + more, z1 + more, under); Wet = under.Any(id => TerrainMaterials.Kept(id) || TerrainMaterials.Find(id)?.Water == true);
             static bool Bars(TerrainStroke s) => TerrainMaterials.Kept(s.Material) || TerrainMaterials.Find(s.Material)?.Water == true;
         }
         /// <summary>There may be water or a road here or near.</summary>
         internal bool Wet { get; }
+        /// <summary>Whether a passage is open at a point: a mountain, a clearing or the eraser painted over it later takes it away.</summary>
+        internal bool PassAt(double x, double z)
+        {
+            for (var i = cuts.Length - 1; i >= 0; i--) if (TerrainRaster.Under(cuts[i], x, z)) return cuts[i].Material == PassKit.Brush;
+            return false;
+        }
+        /// <summary>Whether a picture would lie over a passage.</summary>
+        private bool HidesPass(in CoverItem item)
+        {
+            foreach (var cut in cuts)
+            {
+                if (cut.Material != PassKit.Brush || !TerrainRaster.Reaches(cut, item.Left, item.Top, item.Left + item.Width, item.Bottom)) continue;
+                double step = Math.Clamp(cut.Radius * .45, .4, 1.5), reach = cut.Radius + step, x0 = Math.Max(item.Left, cut.Points.Min(p => p.X) - reach), x1 = Math.Min(item.Left + item.Width, cut.Points.Max(p => p.X) + reach), z0 = Math.Max(item.Top, cut.Points.Min(p => p.Z) - reach), z1 = Math.Min(item.Bottom, cut.Points.Max(p => p.Z) + reach);
+                for (var z = z0; z <= z1; z += step) for (var x = x0; x <= x1; x += step) if (TerrainRaster.Under(cut, x, z) && PassAt(x, z) && (item.Plant.Shape is null || item.Covers(x, z))) return true;
+            }
+            return false;
+        }
         /// <summary>Whether a part of a mountain may stand there: not over a road, not in water, not over a house.</summary>
         internal bool Open(in CoverItem item, double scale)
         {
@@ -333,6 +421,7 @@ public sealed class CoverField
                     for (var u = 0; u <= wide; u++)
                         if (GroundAt(item.X + item.Width * .92 * ((double)u / wide - .5), item.Bottom - item.Height * v / tall) is { } here && (TerrainMaterials.Kept(here.Id) || here.Water && v * step < item.Height * .4)) return false;
             }
+            if (cuts.Length > 0 && HidesPass(item)) return false;
             foreach (var free in field.clearings.Near(item.X, item.Z, 0))
                 if (Math.Abs(free.X - item.X) < item.Width / 2 + free.Radius && free.Z < item.Bottom + free.Radius && free.Z > item.Top - free.Radius) return false;
             return true;
@@ -343,14 +432,14 @@ public sealed class CoverField
         internal string? MountainAt(double x, double z, out TerrainStroke? stroke)
         {
             stroke = null; if (!field.rocky) return null;
-            for (var i = rocks.Length - 1; i >= 0; i--) if (TerrainRaster.Under(rocks[i], x, z)) { if (rocks[i].Material == TerrainCovers.None) return null; stroke = rocks[i]; return stroke.Material; }
+            for (var i = rocks.Length - 1; i >= 0; i--) if (TerrainRaster.Under(rocks[i], x, z)) { if (Clears(rocks[i].Material)) return null; stroke = rocks[i]; return stroke.Material; }
             return field.area?.At(x, z).Id is { } drawn && MountainKit.Rocky(drawn) ? drawn : null;
         }
         /// <summary>The mountain whose stone lies here: under a brushed ridge only at the feet of its own rocks, not as wide as the stroke.</summary>
         internal string? StoneAt(double x, double z) => MountainAt(x, z, out var stroke) is { } cover && (stroke is null || !field.ridges.TryGetValue(stroke.Id, out var ridge) || ridge.Stone(x, z)) ? cover : null;
         private string? ForestAt(double x, double z)
         {
-            for (var i = woods.Length - 1; i >= 0; i--) if (TerrainRaster.Under(woods[i], x, z)) return woods[i].Material is var id && id != TerrainCovers.None ? id : null;
+            for (var i = woods.Length - 1; i >= 0; i--) if (TerrainRaster.Under(woods[i], x, z)) return woods[i].Material is var id && !Clears(id) ? id : null;
             return field.area?.At(x, z).Id is { } drawn && drawn != TerrainCovers.None && !MountainKit.Rocky(drawn) ? drawn : null;
         }
         internal TerrainMaterial? GroundAt(double x, double z)
@@ -386,13 +475,32 @@ public sealed class CoverField
                     }
                     for (var j = (int)Math.Floor(z0 / s) - 1; j * s < z1 + s; j++)
                         for (var i = (int)Math.Floor(x0 / s) - 1; i * s < x1 + s; i++)
-                            if (Plant(row, i, j, r) is { } item && item.X >= x0 && item.X < x1 && item.Z >= z0 && item.Z < z1 && CoverAt(item.X, item.Z) == cover && Free(item)) yield return item with { Cover = cover, Row = r, I = i, J = j };
+                            if (Plant(row, i, j, r) is { } item && item.X >= x0 && item.X < x1 && item.Z >= z0 && item.Z < z1 && CoverAt(item.X, item.Z) == cover && Free(item)) yield return item with { Cover = cover, Row = r, I = i, J = j, Tint = TintOf(item) };
                 }
             }
+        }
+        /// <summary>What stands along the passages here.</summary>
+        internal IEnumerable<CoverItem> Dressing()
+        {
+            for (var n = 0; n < field.Passes.Count; n++)
+                if (TerrainRaster.Reaches(field.Passes[n].Stroke, x0 - 12, z0 - 12, x1 + 12, z1 + 12)) foreach (var item in field.dressed[n].Value) if (item.X >= x0 && item.X < x1 && item.Z >= z0 && item.Z < z1) yield return item;
+        }
+        // Over the edge of two grounds the colour is between them.
+        private (float, float, float) TintOf(in CoverItem item)
+        {
+            if (!TerrainCovers.IsSand(item.Plant.LibraryId)) return (1, 1, 1);
+            float r = 0, g = 0, b = 0; for (var k = -1; k <= 1; k++) { var t = TerrainCovers.SandTint(GroundAt(item.X + item.Width * .3 * k, item.Z)?.Id); r += t.R / 3; g += t.G / 3; b += t.B / 3; }
+            return (r, g, b);
         }
         private bool Free(in CoverItem item)
         {
             if (GroundAt(item.X, item.Z) is { } here && (here.Water || TerrainMaterials.Kept(here.Id))) return false;
+            if (cuts.Length > 0)
+            {
+                // A stone beside the passage must not stop who walks in it; a crown may lean over.
+                if (item.Plant.Mountain) { if (HidesPass(item)) return false; }
+                else if (item.Footprint is { } foot) for (var k = 0; k < 8; k++) if (PassAt(item.X + Math.Cos(k * Math.PI / 4) * (foot.Radius + .5), item.Z + Math.Sin(k * Math.PI / 4) * (foot.Radius + .5))) return false;
+            }
             if (item.Plant.Mountain)
             {
                 // A road through the mountains is a pass: nothing stands on it nor hides it.
@@ -426,7 +534,7 @@ public sealed class CoverField
             massifs[key] = here = peaks.Length == 0 ? null : (new Region(this, x0, z0, x0 + side, z0 + side), peaks);
         }
         if (here is not { } massif) return false;
-        foreach (var peak in massif.Peaks) if (peak.Covers(x, z)) return !TerrainMaterials.Kept(massif.Near.GroundAt(x, z)?.Id);
+        foreach (var peak in massif.Peaks) if (peak.Covers(x, z)) return !TerrainMaterials.Kept(massif.Near.GroundAt(x, z)?.Id) && !massif.Near.PassAt(x, z);
         return false;
     }
     /// <summary>The ground drawn at a point; null where nothing is.</summary>
@@ -513,7 +621,7 @@ public static class CoverRaster
     {
         if (field.Empty) return;
         double detail = pixels / size, reach = Reach(detail, field);
-        var items = field.Over(x0 - reach, z0 - reach / 10, x0 + size + reach, z0 + size + reach, MountainKit.Deepest * Math.Max(field.Largest, Scale(TerrainCovers.Rows["mount_rock"][0], detail))).Grow(row =>
+        var items = field.Over(x0 - reach, z0 - reach / 10, x0 + size + reach, z0 + size + reach, MountainKit.Deepest * Math.Max(field.Largest, Scale(TerrainCovers.Rows["mount_rock"][0], detail))) is var seen ? seen.Grow(row =>
         {
             if (row.Plants[0].Group == "props") return detail < 8 ? null : row;
             if (row.Plants[0].Group == "bushes" && detail < 4) return null;
@@ -521,12 +629,12 @@ public static class CoverRaster
             // From afar only the large rocks of a group are drawn: enlarged pebbles would look like more of them.
             if (row.Rare > 0 && scale > 1.5 && row.Plants[0].Height < 3) return null;
             return scale == 1 ? row : row.Life > 0 ? row with { Spacing = row.Spacing * scale } : new(row.Spacing * scale, row.Density, [.. row.Plants.Select(p => p with { Height = p.Height * scale })]) { Patch = row.Rare > 0 ? row.Patch : 0, Rare = row.Rare };
-        }).ToList();
+        }).Concat(detail >= 2 ? seen.Dressing() : []).ToList() : [];
         items.Sort((a, b) => a.Z.CompareTo(b.Z));
-        foreach (var item in items) if (pictureOf(item.Plant.LibraryId) is { } picture) Put(rgba, pixels, picture, (item.Left - x0) * detail, (item.Top - z0) * detail, item.Width * detail, item.Height * detail, item.Flip);
+        foreach (var item in items) if (pictureOf(item.Plant.LibraryId) is { } picture) Put(rgba, pixels, picture, (item.Left - x0) * detail, (item.Top - z0) * detail, item.Width * detail, item.Height * detail, item.Flip, item.Tint);
     }
 
-    private static void Put(byte[] rgba, int pixels, CoverPicture picture, double left, double top, double width, double height, bool flip)
+    private static void Put(byte[] rgba, int pixels, CoverPicture picture, double left, double top, double width, double height, bool flip, (float R, float G, float B) tint)
     {
         int x0 = Math.Max(0, (int)Math.Floor(left)), x1 = Math.Min(pixels, (int)Math.Ceiling(left + width)), y0 = Math.Max(0, (int)Math.Floor(top)), y1 = Math.Min(pixels, (int)Math.Ceiling(top + height));
         if (x0 >= x1 || y0 >= y1) return;
@@ -542,7 +650,7 @@ public static class CoverRaster
                     int sx = ix + (k & 1), sy = iy + (k >> 1); if (sx < 0 || sy < 0 || sx >= side || sy >= side) continue;
                     var i = (sy * side + sx) * 4; var part = ((k & 1) == 0 ? 1 - fx : fx) * ((k >> 1) == 0 ? 1 - fy : fy) * source[i + 3]; r += source[i] * part; g += source[i + 1] * part; b += source[i + 2] * part; a += part;
                 }
-                if (a >= 1) Mix(rgba, (y * pixels + px) * 4, r / a, g / a, b / a, a / 255);
+                if (a >= 1) Mix(rgba, (y * pixels + px) * 4, r / a * tint.R, g / a * tint.G, b / a * tint.B, a / 255);
             }
     }
     private static void Mix(byte[] rgba, int o, double r, double g, double b, double a)

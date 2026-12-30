@@ -37,7 +37,7 @@ public sealed partial class NativeViewport
     {
         covers = new(drawList!.TerrainStrokes, land, ground, coverMap?.Map?.Over(drawList.Width, drawList.Depth), coverClearings, drawList.Width, drawList.Depth);
         if (covers.Empty || coverLibrary is not { } library) return;
-        var wanted = covers.Kinds.SelectMany(k => TerrainCovers.Rows[k]).SelectMany(r => r.Plants).DistinctBy(p => p.LibraryId).Where(p => coverAsked.Add(p.LibraryId)).ToList();
+        var wanted = covers.Pictures.DistinctBy(p => p.LibraryId).Where(p => coverAsked.Add(p.LibraryId)).ToList();
         if (wanted.Count == 0) return;
         coversLoading++;
         _ = Task.Run(async () =>
@@ -57,6 +57,7 @@ public sealed partial class NativeViewport
                         var frame = new FormatConvertedBitmap(BitmapDecoder.Create(bytes, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], System.Windows.Media.PixelFormats.Bgra32, null, 0);
                         var pixels = new byte[frame.PixelWidth * frame.PixelHeight * 4]; frame.CopyPixels(pixels, frame.PixelWidth * 4, 0);
                         for (var i = 0; i < pixels.Length; i += 4) (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]);
+                        TerrainCovers.Whiten(plant.LibraryId, pixels);
                         CoverRoots.Bury(pixels, frame.PixelWidth, frame.PixelHeight, plant.Base);
                         return CoverPicture.Make(pixels, frame.PixelWidth, frame.PixelHeight, canvas);
                     }
@@ -127,7 +128,7 @@ public sealed partial class NativeViewport
         if (!coverSprites.TryGetValue(item.Plant.LibraryId, out var look) || item.Left + item.Width < seen.Left || item.Left > seen.Right || item.Bottom < seen.Top || item.Top > seen.Bottom) return;
         // A tree in the wind turns around the foot of its trunk.
         var foot = lean == 0 ? XPoint.Zero : new XPoint((float)((item.X - item.Left) / item.Width * look.Source.Width), (float)(item.Plant.Base.Ground * look.Source.Height));
-        batch!.Draw(look.Texture, lean == 0 ? new XPoint((float)item.Left, (float)item.Top) : new((float)item.X, (float)item.Z), look.Source, new XColor(255, 255, 255, (int)(alpha * 255)), (float)lean, foot,
+        batch!.Draw(look.Texture, lean == 0 ? new XPoint((float)item.Left, (float)item.Top) : new((float)item.X, (float)item.Z), look.Source, new XColor((int)(item.Tint.R * 255), (int)(item.Tint.G * 255), (int)(item.Tint.B * 255), (int)(alpha * 255)), (float)lean, foot,
             new XPoint((float)(item.Width / look.Source.Width), (float)(item.Height / look.Source.Height)), item.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
     }
     /// <summary>A tree or mountain that would hide the hero turns glassy, so the player never loses them.</summary>

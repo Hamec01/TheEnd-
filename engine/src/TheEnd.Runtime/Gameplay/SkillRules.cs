@@ -28,7 +28,7 @@ public static class SkillRules
     public static IEnumerable<SkillDefinition> Of(ProjectDocument project, GameWorldState world)
     {
         var hero = project.Characters.FirstOrDefault(c => c.Id == world.Actors[0].CharacterId); if (hero is null) yield break;
-        foreach (var id in hero.SkillIds) if (project.Skills.FirstOrDefault(s => s.Id == id) is { } skill) yield return skill;
+        foreach (var id in hero.SkillIds.Concat(world.LearnedSkillIds).Distinct()) if (project.Skills.FirstOrDefault(s => s.Id == id) is { } skill) yield return skill;
     }
     public static SkillDefinition? At(ProjectDocument project, GameWorldState world, int slot) =>
         slot >= 0 && slot < world.SkillSlots.Count && world.SkillSlots[slot] is { Length: > 0 } id ? project.Skills.FirstOrDefault(s => s.Id == id) : null;
@@ -66,6 +66,11 @@ public static class SkillRules
             if (s.CooldownMs > 0) yield return $"Перезарядка: {s.CooldownMs / 1000:0.#} с";
             yield break;
         }
+        if (s.Shape == GameWorld.Heal)
+        {
+            yield return $"Возвращает {(s.HealShare ?? 0) * 100:0}% вашего здоровья и останавливает кровь"; yield return $"Мана: {s.ManaCost ?? 0:0}"; yield return $"Чтение: {s.WindupMs / 1000:0.#} с";
+            if (s.CooldownMs > 0) yield return $"Перезарядка: {s.CooldownMs / 1000:0.#} с"; yield return "Жезл и мантия целителя делают его сильнее и дешевле"; yield break;
+        }
         if (s.Shape == GameWorld.Slam)
         {
             yield return $"Щит об землю: урон {s.Damage:0}, поднятый {GameWorld.SlamFullSeconds(s):0.#} с: {s.Damage * (s.HeldFactor ?? GameWorld.SlamHeldFactor):0}";
@@ -85,7 +90,8 @@ public static class SkillRules
         if (IsPassive(s)) yield break;
         if (s.Shape == GameWorld.Leap) yield return $"Урон в центре: {s.WeaponFactor ?? GameWorld.LeapWeaponFactor:0.##} удара оружием + {s.Damage:0}"; else if (s.Damage > 0) yield return $"Урон: {s.Damage:0}";
         if (s.WindupMs >= 300) yield return $"Подготовка: {s.WindupMs / 1000:0.#} с";
-        yield return $"Дальность: {s.Range:0.#} м";
+        if (s.HealShare is > 0 and var heals) yield return $"Возвращает {heals * 100:0}% здоровья и останавливает кровь"; else yield return $"Дальность: {s.Range:0.#} м";
+        if (s.ManaCost is > 0 and var mana) yield return $"Мана: {mana:0}";
         if (s.Shape is "area" or GameWorld.Leap) yield return $"Радиус удара: {s.Radius:0.#} м";
         if (s.StunMs is > 0 and var stun) yield return $"Оглушение: {stun / 1000:0.#} с";
         if (s.Shape == Bash) yield return "Отбрасывает врагов";

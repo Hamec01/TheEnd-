@@ -82,7 +82,7 @@ public static class DoorForms
         if (changed is not null) box.SelectionChanged += (_, _) => { if (box.SelectedIndex >= 0 && options[box.SelectedIndex].Id != selected) box.Dispatcher.BeginInvoke(() => changed(options[box.SelectedIndex].Id)); };
         return box;
     }
-    private static readonly (string, string)[] Kinds = [("house", "Дом: доски и штукатурка"), ("forge", "Кузница: каменный пол"), ("cave", "Пещера: скала, темно")];
+    private static readonly (string, string)[] Kinds = [("house", "Дом: доски и штукатурка"), ("forge", "Кузница: каменный пол"), ("cave", "Пещера: скала, темно"), ("ruin", "Развалины: песчаник")];
 
     public static GroupBox Door(EditorSession session, ProjectDocument project, WorldPlacement p)
     {

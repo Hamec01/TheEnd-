@@ -5,7 +5,8 @@ namespace TheEnd.Runtime.Library;
 /// <summary>
 /// A ground the terrain brush paints. <see cref="Kind"/>: "paint" is drawn with its texture, "mask" (walkable, blocked,
 /// danger) only changes the rules and shows as a tint in the editor, "erase" cuts strokes below,
-/// "forest" and "mountain" grow things over the ground (<see cref="TerrainCovers"/>), "cover_erase" clears those, "height" moves the land up or down (<see cref="Relief"/>).
+/// "forest" and "mountain" grow things over the ground (<see cref="TerrainCovers"/>), "cover_erase" clears those, "height" moves the land up or down (<see cref="Relief"/>),
+/// "pass" cuts a way through mountains, forests and cliffs (<see cref="PassKit"/>), "mist" lays fog over the land (<see cref="MistField"/>), "climb" sets stairs or a ramp on a cliff with a click (<see cref="ClimbKit"/>).
 /// <see cref="Tile"/> is the terrain pack tile the texture comes from; <see cref="Recipe"/> changes it so a ground the pack
 /// does not have (snow, mud, swamp, road) keeps the pack's painted style. The colours are the fallback without the pack.
 /// </summary>
@@ -16,6 +17,8 @@ public sealed record TerrainMaterial(string Id, string Name, string Kind, string
     public bool IsCover => Kind is "forest" or "mountain" or "cover_erase";
     /// <summary>A height brush (raise, lower, flatten, smooth): it moves the land up or down and changes neither the ground nor the forests.</summary>
     public bool IsHeight => Kind == "height";
+    /// <summary>Whatever lies over the ground and leaves the ground itself as it is.</summary>
+    public bool Overlays => IsCover || IsHeight || Kind is "pass" or "mist" or "climb";
 }
 
 /// <summary>Every ground of the terrain brush, its rules (passability, speed) and where its look comes from. One source for the panel, the map and Play.</summary>
@@ -25,7 +28,11 @@ public static class TerrainMaterials
     /// <summary>Metres across one of the grounds of Tel'faren: 1024 pixels drawn at 48 a metre, without a seam.</summary>
     private const double OwnTile = 1024 / 48.0;
     /// <summary>The grounds shipped with the engine, one picture each: a tile named "pack/picture".</summary>
-    public static IEnumerable<(string Tile, string File)> OwnTiles => All.Where(m => m.Tile?.Contains('/') == true).Select(m => (m.Tile!, Path.Combine([AppContext.BaseDirectory, "asset-packs", .. (m.Tile + ".png").Split('/')])));
+    public static IEnumerable<(string Tile, string File)> OwnTiles => All.Where(m => m.Tile?.Contains('/') == true).SelectMany(m => Variants(m.Tile!).Prepend(m.Tile!)).Concat(MountainKit.Grounds.SelectMany(m => Variants(m.Tile!))).Distinct().Select(tile => (tile, Path.Combine([AppContext.BaseDirectory, "asset-packs", .. (tile + ".png").Split('/')])));
+    private const string VariantPack = "telfaren-variants-v1";
+    private static readonly HashSet<string> Varied = ["ground_basalt", "ground_bone_sand", "ground_desert_dusk", "ground_red_clay", "ground_salt", "ground_rock_ash", "ground_rock_red", "ground_rock_sand", "sand_ground_base", "sand_ground_high"];
+    /// <summary>Other drawings of the same ground: the same colours and the same edges, other details inside. The map takes them in turn, so a desert does not repeat itself.</summary>
+    public static IEnumerable<string> Variants(string tile) => tile[(tile.LastIndexOf('/') + 1)..] is var picture && Varied.Contains(picture) ? [$"{VariantPack}/{picture}_v2", $"{VariantPack}/{picture}_v3"] : [];
 
     /// <summary>Land for crops: a village near it ploughs and sows it (GameWorld.Fields).</summary>
     public const string Field = "field";
@@ -51,6 +58,8 @@ public static class TerrainMaterials
         new("duskdesert", "Сумрачная пустыня", "paint", "sand", .85, "telfaren-ground-v1/ground_desert_dusk", "even", (95, 53, 44), (106, 61, 48), (117, 68, 52), OwnTile),
         new("saltflat", "Соляная корка", "paint", "walkable", null, "telfaren-ground-v1/ground_salt", null, (173, 152, 135), (186, 166, 150), (200, 181, 165), OwnTile),
         new("basalt", "Базальт", "paint", "walkable", null, "telfaren-ground-v1/ground_basalt", null, (48, 38, 42), (59, 45, 48), (70, 51, 54), OwnTile),
+        new("ash", "Пепел", "paint", "sand", .9, "telfaren-volcano-v1/ground_ash", null, (48, 38, 39), (57, 45, 45), (68, 55, 54), OwnTile),
+        new("lava", "Застывшая лава", "paint", "danger", .8, "telfaren-volcano-v1/ground_lava", null, (28, 20, 21), (45, 29, 28), (96, 38, 26), OwnTile, Danger: 5),
         new("snow", "Снег", "paint", "walkable", .8, "terrain_v1_desert_sand", "snow", (176, 192, 214), (222, 230, 240), (252, 252, 255), 5),
         new("mud", "Грязь", "paint", "swamp", .7, "terrain_v1_earth", "mud", (50, 36, 24), (80, 60, 40), (110, 88, 62)),
         new("field", "Пашня", "paint", "walkable", .9, "terrain_v1_earth", "field", (66, 44, 28), (112, 76, 48), (146, 106, 70)),
@@ -58,7 +67,7 @@ public static class TerrainMaterials
         new("shallow", "Мелководье", "paint", "swamp", .6, "terrain_v1_water_shallow", null, (60, 140, 160), (96, 176, 186), (170, 220, 220), 5, Water: true),
         new("water", "Вода", "paint", "water", .45, "terrain_v1_water_river", null, (30, 90, 140), (53, 117, 170), (140, 200, 230), 5, Water: true),
         new("deepwater", "Глубокая вода", "paint", "water", .45, "terrain_v1_water_sea", null, (14, 52, 110), (28, 80, 150), (110, 170, 220), 6, Water: true),
-        new("walkable", "Проход", "mask", "walkable", null, null, null, (0, 0, 0), (120, 190, 100), (0, 0, 0)),
+        new("walkable", "Проходимо", "mask", "walkable", null, null, null, (0, 0, 0), (120, 190, 100), (0, 0, 0)),
         new("blocked", "Преграда", "mask", "blocked", null, null, null, (0, 0, 0), (140, 40, 40), (0, 0, 0)),
         new("danger", "Опасность", "mask", "danger", .9, null, null, (0, 0, 0), (210, 80, 30), (0, 0, 0), Danger: 5),
         new("erase", "Ластик", "erase", "automatic", null, null, null, (0, 0, 0), (47, 66, 59), (0, 0, 0)),
@@ -86,6 +95,12 @@ public static class TerrainMaterials
         new("mount_mesa", "Столовые горы", "mountain", "automatic", null, null, null, (0, 0, 0), (214, 104, 44), (0, 0, 0)),
         new("mount_volcano", "Вулканические горы", "mountain", "automatic", null, null, null, (0, 0, 0), (96, 36, 30), (0, 0, 0)),
         new("cover_erase", "Убрать лес и горы", "cover_erase", "automatic", null, null, null, (0, 0, 0), (255, 255, 255), (0, 0, 0)),
+        new("pass", "Проход", "pass", "automatic", null, null, null, (0, 0, 0), (232, 206, 120), (0, 0, 0)),
+        new("stairs", "Лестница", "climb", "automatic", null, null, null, (0, 0, 0), (168, 90, 58), (0, 0, 0)),
+        new("ramp", "Подъём", "climb", "automatic", null, null, null, (0, 0, 0), (208, 138, 90), (0, 0, 0)),
+        new("ramp_right", "Подъём вдоль стены →", "climb", "automatic", null, null, null, (0, 0, 0), (189, 111, 69), (0, 0, 0)),
+        new("ramp_left", "Подъём вдоль стены ←", "climb", "automatic", null, null, null, (0, 0, 0), (189, 111, 69), (0, 0, 0)),
+        new("mist", "Туман", "mist", "automatic", null, null, null, (0, 0, 0), (176, 172, 188), (0, 0, 0)),
         new("height_raise", "Поднять", "height", "automatic", null, null, null, (0, 0, 0), (214, 176, 110), (0, 0, 0)),
         new("height_lower", "Опустить", "height", "automatic", null, null, null, (0, 0, 0), (84, 110, 150), (0, 0, 0)),
         new("height_flat", "Выровнять", "height", "automatic", null, null, null, (0, 0, 0), (150, 150, 120), (0, 0, 0)),

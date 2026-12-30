@@ -117,7 +117,12 @@ public sealed partial class NativeViewport
     {
         if (world.HelpOwed is not > 0 || world.Actors[0].X < 0) return; var hero = world.Actors[0];
         if (PlayDoors(project).Values.Where(d => IsBarn(project, d.PlacementId)).MinBy(d => Math.Abs(d.Foot.X - hero.X) + Math.Abs(d.Foot.Z - hero.Z)) is not { } door) return;
-        var top = XPoint.Transform(new XPoint((float)(door.Left + door.Width / 2), (float)door.Top - .5f), camera); var bob = MathF.Sin((float)feelNow * 4) * 5; var gold = new XColor(255, 206, 92); var dark = new XColor(40, 26, 10, 230);
+        DrawArrowTo(camera, width, height, new((float)(door.Left + door.Width / 2), (float)door.Top - .5f), $"Снопы сюда ({world.HelpOwed})", new XColor(255, 206, 92));
+    }
+    /// <summary>An arrow over a place, or at the edge of the picture when the place is beyond it.</summary>
+    private void DrawArrowTo(Microsoft.Xna.Framework.Matrix camera, int width, int height, XPoint place, string words, XColor gold)
+    {
+        var top = XPoint.Transform(place, camera); var bob = MathF.Sin((float)feelNow * 4) * 5; var dark = new XColor(40, 26, 10, 230);
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
         const float edge = 74; var seen = top.X > edge && top.X < width - edge && top.Y > edge && top.Y < height - edge; XPoint tip, way;
         if (seen) (tip, way) = (top + new XPoint(0, bob - 4), new XPoint(0, 1));
@@ -126,6 +131,6 @@ public sealed partial class NativeViewport
             var middle = new XPoint(width / 2f, height / 2f); way = top - middle; var share = Math.Min((width / 2f - edge) / Math.Max(1, Math.Abs(way.X)), (height / 2f - edge - 40) / Math.Max(1, Math.Abs(way.Y))); tip = middle + way * share; way.Normalize(); tip += way * bob;
         }
         var across = new XPoint(-way.Y, way.X); foreach (var (thick, colour) in new[] { (11f, dark), (6f, gold) }) { DrawLine(tip - way * 34, tip, thick, colour); DrawLine(tip, tip - way * 14 + across * 12, thick, colour); DrawLine(tip, tip - way * 14 - across * 12, thick, colour); }
-        Words($"Снопы сюда ({world.HelpOwed})", 15, tip - way * 34 + new XPoint(0, way.Y > .3f || seen ? -16 : 18), gold); batch.End();
+        Words(words, 15, tip - way * 34 + new XPoint(0, way.Y > .3f || seen ? -16 : 18), gold); batch.End();
     }
 }

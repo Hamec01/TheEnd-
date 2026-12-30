@@ -62,7 +62,7 @@ public sealed class ConversationOverlay
                 ? $"i|{interaction.InteractionId}|{string.Join(",", interaction.Choices.Select(c => c.Id + (c.Available ? "+" : "-")))}"
                 : offers.Count > 0 ? "q|" + string.Join(",", offers.Select(o => o.Id)) : "";
         if (sig == signature && (sig == "" || popup.IsOpen)) return;
-        signature = sig;
+        signature = sig; if (dialogue is null) TalkPace.Over();
         if (sig == "") { popup.IsOpen = false; return; }
         if (dialogue is not null && shop is null)
         {

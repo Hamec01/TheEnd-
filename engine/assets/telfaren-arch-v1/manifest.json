@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "id": "telfaren-arch-v1",
+ "name": "Тел’фарен · Арка",
+ "assets": [
+  {
+   "id": "telfaren_arch_v1_redrock",
+   "key": "redrock_arch",
+   "name": "Скальная арка",
+   "group": "stones",
+   "file": "redrock_arch.png",
+   "sourceRect": [
+    0,
+    0,
+    758,
+    518
+   ],
+   "pivot": [
+    379.0,
+    518
+   ],
+   "worldWidth": 15.792
+  }
+ ]
+}

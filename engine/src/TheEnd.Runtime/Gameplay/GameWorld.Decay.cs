@@ -18,7 +18,7 @@ public sealed partial class GameWorld
         var player = Player; List<Actor>? gone = null;
         foreach (var body in actors)
         {
-            if (body.Alive || body.Id == PlayerId || body.Decay >= Gone) continue;
+            if (body.Alive || body.Id == PlayerId || body.Decay >= Gone || body.Pose is Hanged or Lying || Indoors(body)) continue;
             body.Decay = Math.Min(Gone, body.Decay + DecayPerTick * (Distance(body, player) > SeenMetres ? UnseenDecay : 1));
             if (body.Decay >= Gone && (IsCorpse(body) || body.HabitatId is not null)) (gone ??= []).Add(body);
         }

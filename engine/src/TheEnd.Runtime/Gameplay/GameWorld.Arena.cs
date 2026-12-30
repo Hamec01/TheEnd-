@@ -71,7 +71,8 @@ public sealed partial class GameWorld
     private void StartArena(WorldPlacement placement, ArenaDefinition definition)
     {
         if (arena is not null) { Event("error", "Бой на арене уже идёт."); return; }
-        if (lawLevel > 0) { Event("error", "Сначала разберитесь со стражей."); return; }
+        if (summoner is not null) { Event("error", "К вам идёт стражник: сначала поговорите с ним."); return; }
+        if (lawLevel == 2) { Event("error", $"Вас ищет стража, на арену не пустят. Уберите оружие (Z) и щёлкните по стражнику — или переждите: ещё {LawWords.Left(lawLeft)}."); return; }
         foreach (var dead in actors.Where(a => a.ArenaRunId is not null && a.Id != PlayerId && !a.Alive).ToList()) RemoveActor(dead);
         var player = Player;
         arena = new() { Id = "arena-run-" + (++serial), ArenaId = definition.Id, PlacementId = placement.Id, Wave = 0, CenterX = placement.X, CenterZ = placement.Z,
@@ -130,6 +131,8 @@ public sealed partial class GameWorld
         // The fallen stay on the sand; only fighters still standing leave with the arena.
         foreach (var standing in actors.Where(a => a.ArenaRunId == run.Id && a.Id != PlayerId && a.Alive).ToList()) RemoveActor(standing);
         Player.ArenaRunId = null; arena = null;
+        // The fight is over: the weapon goes away by itself.
+        CombatMode = false; aimedPeaceful = null; Player.Pressed = Player.GuardQueued = false; if (Player.Order is "attack" or "smash") Player.Order = "none"; if (Player.Action == "guard") { Player.Action = "idle"; Player.ActionTime = 0; }
     }
 
     // ---------- What an enemy has on ----------

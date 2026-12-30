@@ -15,7 +15,7 @@ public sealed partial class GameWorld
     /// <summary>The first moments of a step back are a spring, this many times quicker than a walk.</summary>
     public const double Spring = 2.3, AfterSpring = .17;
     /// <summary>How much longer an armed enemy raises its weapon than the hero does: it must be seen coming. How often a second blow follows the first at once, percent, and which share of the recovery it waits.</summary>
-    public const double SlowRaise = 1.7, FollowAfter = .35; public const int FollowPercent = 45, OtherBlowPercent = 35;
+    public const double SlowRaise = 1.7, FollowAfter = .6; public const int FollowPercent = 45, OtherBlowPercent = 35;
     /// <summary>How far outside its own reach a waiting fighter keeps; from how much farther still it goes for one who is open. Metres.</summary>
     public const double WaitGap = 1, PunishGap = 1.8;
     /// <summary>A guard held this long is seen as such; how long a fighter tries to walk round it before it strikes at it; how often that blow is heavy, percent.</summary>
@@ -58,7 +58,11 @@ public sealed partial class GameWorld
         }
         // A blow is coming: some step out of its way, and then find the striker open.
         if (actor.BackOff <= 0 && target.Action == "windup" && target.CastSkillId is null && target.Attack is { } blow && !IsShot(blow)
-            && distance <= blow.Reach + ActorRadius + .3 && Roll(target.ActionId, actor, 3) < StepOutPercent) StepAway(actor, StepOutSeconds, .1);
+            && distance <= blow.Reach + ActorRadius + .3 && actor.SeenId != target.ActionId)
+        {
+            actor.SeenId = target.ActionId;
+            if (Roll(target.ActionId, actor, 3) < StepOutPercent + Over(actor, HeroRules.Dexterity) * .4) { if (StepsOut(actor, target)) return true; StepAway(actor, StepOutSeconds, .1); }
+        }
         if (open && distance <= reach + PunishGap) actor.BackOff = actor.Wait = 0;
         if (actor.BackOff > 0)
         {
@@ -86,7 +90,7 @@ public sealed partial class GameWorld
     /// <summary>A blow of an armed enemy is raised slowly up to its ordinary windup; the gathering of a heavy one runs as the hero's does.</summary>
     private double Raising(Actor actor, AttackDefinition attack) => actor.Id != PlayerId && actor.Action == "windup" && actor.CastSkillId is null && actor.ActionTime < attack.WindupMs / 1000 && Fences(actor) ? 1 / SlowRaise : 1;
     /// <summary>Whether another blow follows this one without a step back.</summary>
-    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && Fences(actor) && Roll(actor.ActionId, actor, 7) < FollowPercent;
+    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && actor.StoppedAt is null && Fences(actor) && Roll(actor.ActionId, actor, 7) < FollowPercent;
     /// <summary>An armed enemy does not strike one way only: some of its blows are the weapon's other one.</summary>
     private AttackDefinition ChooseBlow(Actor actor, Actor target)
     {

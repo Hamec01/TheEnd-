@@ -1,0 +1,49 @@
+{
+ "schemaVersion": 1,
+ "id": "telfaren-wind-v1",
+ "name": "Тел’фарен · ветер пустыни",
+ "assets": [
+  {
+   "key": "dust_devil",
+   "file": "dust_devil.png",
+   "frames": 12,
+   "frameWidth": 256,
+   "frameHeight": 512
+  },
+  {
+   "key": "sand_drift",
+   "file": "sand_drift.png",
+   "frames": 8,
+   "frameWidth": 512,
+   "frameHeight": 128
+  },
+  {
+   "key": "blown_leaf",
+   "file": "blown_leaf.png",
+   "frames": 4,
+   "frameWidth": 64,
+   "frameHeight": 64
+  },
+  {
+   "key": "blown_rag",
+   "file": "blown_rag.png",
+   "frames": 4,
+   "frameWidth": 64,
+   "frameHeight": 64
+  },
+  {
+   "key": "tumbleweed_1",
+   "file": "tumbleweed_1.png",
+   "frames": 1,
+   "frameWidth": 144,
+   "frameHeight": 144
+  },
+  {
+   "key": "tumbleweed_2",
+   "file": "tumbleweed_2.png",
+   "frames": 1,
+   "frameWidth": 144,
+   "frameHeight": 144
+  }
+ ]
+}

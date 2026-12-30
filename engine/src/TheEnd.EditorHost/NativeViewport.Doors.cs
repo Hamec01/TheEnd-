@@ -90,7 +90,8 @@ public sealed partial class NativeViewport
     /// <summary>One going in or out: first the place left behind, then the new one.</summary>
     private sealed record Passage(double Start, GameWorldState Before, WorldDoor? Door, RoomDefinition? From, bool In, bool Dark)
     {
-        public const double Leaving = .55, Coming = .6;
+        /// <summary>Up a staircase one goes longer than over a threshold.</summary>
+        public double Leaving => In && Door?.Step is not null ? 1.15 : .55; public const double Coming = .6;
         public bool Behind(double now) => now - Start < Leaving;
         public bool Over(double now) => now - Start >= Leaving + Coming;
         /// <summary>How open the leaf is: it swings wide on the way in, and falls to on the way out.</summary>
@@ -122,13 +123,16 @@ public sealed partial class NativeViewport
         }
         if (passage is not { } p) return world;
         if (p.Over(now)) { passage = null; return world; }
-        if (!p.Behind(now)) { if (!passageSlam) { passageSlam = true; PlaySound("slam", .75); } return world; }
+        if (!p.Behind(now)) { if (!passageSlam) { passageSlam = true; PlaySound("slam", .75); }
+            // Out of a house on stairs one comes down them.
+            if (p.In || p.Door is not { Step: not null } high || world.Actors[0] is not { Moving: false } comes || Math.Abs(comes.X - high.Foot.X) + Math.Abs(comes.Z - high.Foot.Z) > 9) return world;
+            var down = Ease((now - p.Start - p.Leaving) / Passage.Coming); return world with { Actors = [comes with { X = high.Foot.X + (comes.X - high.Foot.X) * down, Z = high.Foot.Z + (comes.Z - high.Foot.Z) * down, Moving = true, FacingX = Math.Sign(comes.X - high.Foot.X), FacingZ = 1 }, .. world.Actors.Skip(1)] }; }
         passageSlam = false;
         // The hero of the old picture goes on into the doorway.
         var walker = p.Before.Actors[0]; var goal = p.In ? p.Door is { } into ? (into.Foot.X, into.Foot.Z - into.Up) : ((double X, double Z)?)null : p.From is { } room ? Rooms.Exit(room) : null;
         if (goal is not { } g) return p.Before;
-        var part = Ease((now - p.Start) / Passage.Leaving) * .85;
-        return p.Before with { Actors = [walker with { X = walker.X + (g.X - walker.X) * part, Z = walker.Z + (g.Z - walker.Z) * part, Moving = true, Action = "idle", Order = "none", FacingX = 0, FacingZ = p.In ? -1 : 1 }, .. p.Before.Actors.Skip(1)] };
+        var part = Ease((now - p.Start) / p.Leaving) * .85;
+        return p.Before with { Actors = [walker with { X = walker.X + (g.X - walker.X) * part, Z = walker.Z + (g.Z - walker.Z) * part, Moving = true, Action = "idle", Order = "none", FacingX = p.In && p.Door?.Step is not null ? Math.Sign(g.X - walker.X) : 0, FacingZ = p.In ? -1 : 1 }, .. p.Before.Actors.Skip(1)] };
     }
     private bool passageSlam;
     /// <summary>The camera comes up to the door while the old place is shown, and settles in the new one.</summary>
@@ -138,13 +142,13 @@ public sealed partial class NativeViewport
         var t = feelNow - p.Start; double zoomed; XPoint at;
         if (p.Behind(feelNow))
         {
-            var e = Ease(t / Passage.Leaving); zoomed = 1 + (p.In ? 1.9 : .5) * e;
+            var e = Ease(t / p.Leaving); zoomed = 1 + (p.In ? 1.9 : .5) * e;
             var goal = p.In && p.Door is { } d ? new XPoint((float)(d.Left + d.Width / 2), (float)(d.Top + d.Height / 2)) : p.From is { } room ? new XPoint((float)Rooms.Exit(room).X, (float)Rooms.Exit(room).Z) : XPoint.Zero;
             at = goal == XPoint.Zero ? new(width / 2f, height / 2f) : XPoint.Transform(goal, camera);
             var to = XPoint.Lerp(at, new(width / 2f, height / 2f), (float)e);
             return camera * Matrix.CreateTranslation(-at.X, -at.Y, 0) * Matrix.CreateScale((float)zoomed, (float)zoomed, 1) * Matrix.CreateTranslation(to.X, to.Y, 0);
         }
-        zoomed = 1 + .25 * (1 - Ease((t - Passage.Leaving) / Passage.Coming)); at = new(width / 2f, height / 2f);
+        zoomed = 1 + .25 * (1 - Ease((t - p.Leaving) / Passage.Coming)); at = new(width / 2f, height / 2f);
         return camera * Matrix.CreateTranslation(-at.X, -at.Y, 0) * Matrix.CreateScale((float)zoomed, (float)zoomed, 1) * Matrix.CreateTranslation(at.X, at.Y, 0);
     }
     /// <summary>What lies over the picture: the colour of the doorway, and then a doorway in it growing to the edges.</summary>
@@ -154,7 +158,7 @@ public sealed partial class NativeViewport
         var t = feelNow - p.Start; var day = Math.Clamp(1 - Math.Abs(hour - 13) / 8, 0, 1);
         var colour = p.In ? p.Dark ? new XColor(8, 8, 11) : new XColor(58, 34, 18) : new XColor((int)(16 + 150 * day), (int)(20 + 160 * day), (int)(34 + 140 * day));
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
-        if (p.Behind(feelNow)) { var a = Ease((t / Passage.Leaving - .45) / .55); batch.Draw(whitePixel!, new XRectangle(0, 0, width, height), new XColor(colour.R, colour.G, colour.B, (byte)(a * 255))); }
+        if (p.Behind(feelNow)) { var a = Ease((t / p.Leaving - .45) / .55); batch.Draw(whitePixel!, new XRectangle(0, 0, width, height), new XColor(colour.R, colour.G, colour.B, (byte)(a * 255))); }
         else
         {
             const int w = 128, h = 192;
@@ -169,7 +173,7 @@ public sealed partial class NativeViewport
                 }
                 doorway = new(device, w, h); doorway.SetData(pixels);
             }
-            var e = Math.Pow(Math.Clamp((t - Passage.Leaving) / Passage.Coming, 0, 1), 1.7); int high = (int)(height * (.12 + 3.6 * e)), wide = high * w / h;
+            var e = Math.Pow(Math.Clamp((t - p.Leaving) / Passage.Coming, 0, 1), 1.7); int high = (int)(height * (.12 + 3.6 * e)), wide = high * w / h;
             // The threshold stays under the hero's feet while the arch rises.
             int left = width / 2 - wide / 2, top2 = (int)(height * .56 - high * .62);
             batch.Draw(doorway, new XRectangle(left, top2, wide, high), colour);

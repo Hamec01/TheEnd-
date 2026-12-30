@@ -186,7 +186,8 @@ public sealed partial class GameWorld
                 Industriousness = Math.Clamp(authored.Industriousness, -100, 100),
                 Curiosity = Math.Clamp(authored.Curiosity, -100, 100),
                 Loyalty = Math.Clamp(authored.Loyalty, -100, 100),
-                Suspicion = Math.Clamp(authored.Suspicion, -100, 100)
+                Suspicion = Math.Clamp(authored.Suspicion, -100, 100),
+                Kindness = authored.Kindness, Temper = authored.Temper, Whim = authored.Whim, PersonalGoal = authored.PersonalGoal
             };
         }
         return new NpcPersonalityProfile
@@ -487,7 +488,7 @@ public sealed partial class GameWorld
             var effectiveDt = isDistant ? dt * 3.0 : dt;
 
             var actor = ResolveNpcActor(state);
-            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null || IsBeast(actor)) continue; // An animal lives by its own ways.
+            if (actor is null || !actor.Alive || actor.Team == "hostile" || actor.Action != "idle" || actor.Scared || actor.Quarry is not null || IsBeast(actor) || InTale(actor)) continue; // An animal lives by its own ways.
             if (Indoors(actor) || Attends(actor) || Talking(actor.Id) || actor.JobId is not null || actor.GoesHome && (IsCarpenter(actor) || IsGuard(actor))) continue; // Away at work, or on their own way back.
             var dist = Distance(actor.X, actor.Z, actor.HomeX, actor.HomeZ);
             if (dist > 0.35)
@@ -1407,9 +1408,9 @@ public sealed partial class GameWorld
         {
             foreach (var dId in cDef.DialogueIds)
             {
-                if (dialogues.TryGetValue(dId, out var candidate)) { dlg = candidate; break; }
+                if (dialogues.TryGetValue(dId, out var candidate) && EvaluateDialogueConditions(candidate.Conditions, speakerId)) { dlg = candidate; break; }
             }
-            dlg ??= dialogues.Values.FirstOrDefault(d => d.NpcCharacterId == cDef.Id);
+            dlg ??= dialogues.Values.FirstOrDefault(d => d.NpcCharacterId == cDef.Id && EvaluateDialogueConditions(d.Conditions, speakerId));
         }
 
         // Check if NPC's shop/work is closed by schedule when no authored dialogue handles it
@@ -1449,9 +1450,17 @@ public sealed partial class GameWorld
     public const string NextLine = "next_line";
     private bool talkNear;
     private Actor? Talker(string speakerId) => actors.FirstOrDefault(a => a.Id != PlayerId && a.Alive && (a.Id == speakerId || a.CharacterId == (ResolveNpcState(speakerId)?.CharacterId ?? speakerId)));
+    /// <summary>The time for an answer is over: the author's own way on for one who says nothing, else the talk ends.</summary>
+    private void KeptSilent(ActiveDialogueState talk)
+    {
+        var silent = dialogues.GetValueOrDefault(talk.DialogueId)?.Nodes.FirstOrDefault(n => n.Id == talk.NodeId)?.SilentChoiceId;
+        if (string.IsNullOrEmpty(silent)) { activeDialogue = null; talkNear = false; Event("info", "Вы промолчали."); return; }
+        ChooseDialogue(talk.DialogueId, silent); if (ReferenceEquals(activeDialogue, null) || activeDialogue.NodeId != talk.NodeId) return; activeDialogue = null; talkNear = false; // that answer was not to be had
+    }
     /// <summary>A talk goes on while the hero stands by the one spoken to.</summary>
     private void KeepTalk()
     {
+        if (activeDialogue is { AnswerLeft: { } left } asked) { if ((left -= TickSeconds) > 0) activeDialogue = asked with { AnswerLeft = left }; else { KeptSilent(asked); return; } }
         if (activeDialogue is not { } talk || !talkNear) return;
         if (Player.Alive && Talker(talk.NpcId) is { } npc && Distance(Player, npc) <= ShopReach) return;
         activeDialogue = null; talkNear = false; Event("info", "Разговор прерван.");
@@ -1531,7 +1540,8 @@ public sealed partial class GameWorld
             SpeakerName = saysName,
             Participants = present,
             PortraitAssetId = portraitAssetId,
-            Text = renderedText,
+            Text = renderedText, Emotion = says is null ? null : Emotions.Of(renderedText, current.Emotion),
+            AnswerSeconds = choicesView.Count > 0 ? current.AnswerSeconds : null, AnswerLeft = choicesView.Count > 0 ? current.AnswerSeconds : null,
             Choices = choicesView
         };
 
@@ -1542,9 +1552,9 @@ public sealed partial class GameWorld
     {
         if (activeDialogue is null || string.IsNullOrEmpty(choiceId)) return;
         if (!string.IsNullOrEmpty(dialogueId) && activeDialogue.DialogueId != dialogueId) return;
-        if (activeDialogue.DialogueId == LawTalk) { AnswerLaw(choiceId); return; }
+        if (activeDialogue.DialogueId == LawTalk) { AnswerLaw(choiceId); return; } if (activeDialogue.DialogueId == HostTalk) { AnswerHost(choiceId); return; }
         if (activeDialogue.DialogueId == TheftTalk) { AnswerTheft(choiceId); return; } if (activeDialogue.DialogueId == HelpTalk) { AnswerWork(choiceId); return; } if (activeDialogue.DialogueId == ArenaTalk) { AnswerFight(choiceId); return; }
-        if (activeDialogue.DialogueId == SearchTalk) { AnswerSearch(choiceId); return; }
+        if (activeDialogue.DialogueId == SearchTalk) { AnswerSearch(choiceId); return; } if (activeDialogue.DialogueId == ThingTalk) { AnswerThing(choiceId); return; }
         if (!dialogues.TryGetValue(activeDialogue.DialogueId, out var dlg)) { activeDialogue = null; return; }
         var node = dlg.Nodes.FirstOrDefault(n => n.Id == activeDialogue.NodeId);
         if (choiceId == NextLine && node is { Choices.Count: 0 })
@@ -2391,7 +2401,7 @@ public sealed partial class GameWorld
             : (state.WorldDay is > 0 and var d ? (d - 1) * 24 * TicksPerHour : 0)
                 + (state.WorldHour ?? 8) * TicksPerHour
                 - Tick;
-        activeDialogue = state.ActiveDialogue; talkNear = activeDialogue is { } talk && Talker(talk.NpcId) is { } npc && Distance(Player, npc) <= ShopReach;
+        activeDialogue = state.ActiveDialogue is { } told && told.DialogueId.StartsWith(SceneTalk, StringComparison.Ordinal) ? null : state.ActiveDialogue; talkNear = activeDialogue is { } talk && Talker(talk.NpcId) is { } npc && Distance(Player, npc) <= ShopReach;
 
         if (state.NpcSocialStates.Count > 0)
         {

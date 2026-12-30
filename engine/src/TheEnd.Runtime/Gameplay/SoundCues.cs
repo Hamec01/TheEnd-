@@ -63,6 +63,8 @@ public sealed class SoundCues
         }
         foreach (var actor in now.Actors.Where(a => a.Action == "active"))
             if (Math.Abs(actor.X - hero.X) < Earshot && before.Actors.FirstOrDefault(a => a.Id == actor.Id) is { } was && (was.Action != "active" || was.ActionId != actor.ActionId)) Near(actor.Heavy == true ? "swing_heavy" : "swing", actor.Heavy == true ? .6 : .4, actor.X, actor.Z);
+        // The hero's own weapon is heard the moment it is raised: the answer to the click.
+        if (hero is { Action: "windup", CastSkillId: null, AttackId: not "shot" } && before.Actors[0] is var held && (held.Action != "windup" || held.ActionId != hero.ActionId)) once("raise", .3, 0);
         foreach (var effect in now.Effects.Where(e => e.Kind == "arrow")) if (!before.Effects.Any(e => e.Id == effect.Id)) Near("bow", .5, effect.X, effect.Z);
         for (var i = from; i < now.Log.Count; i++)
         {

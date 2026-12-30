@@ -1,0 +1,109 @@
+{
+ "pack": "skeleton-v1",
+ "parts": {
+  "skull": {
+   "file": "skull.png",
+   "pivot": [
+    116.5,
+    234.4
+   ],
+   "metres": 1.12
+  },
+  "skull_angry": {
+   "file": "skull_angry.png",
+   "pivot": [
+    109.5,
+    234.4
+   ],
+   "metres": 1.12
+  },
+  "skull_sad": {
+   "file": "skull_sad.png",
+   "pivot": [
+    115.5,
+    234.4
+   ],
+   "metres": 1.12
+  },
+  "skull_pain": {
+   "file": "skull_pain.png",
+   "pivot": [
+    118.0,
+    234.4
+   ],
+   "metres": 1.12
+  },
+  "ribs": {
+   "file": "ribs.png",
+   "pivot": [
+    85.5,
+    220
+   ],
+   "metres": 0.72
+  },
+  "arm": {
+   "file": "arm.png",
+   "pivot": [
+    16.8,
+    41.0
+   ],
+   "metres": 0.8
+  },
+  "arm_fist": {
+   "file": "arm_fist.png",
+   "pivot": [
+    16.8,
+    35.5
+   ],
+   "metres": 0.8
+  },
+  "bone": {
+   "file": "bone.png",
+   "pivot": [
+    74.0,
+    74.0
+   ],
+   "metres": 0.42
+  },
+  "bone_1": {
+   "file": "bone_1.png",
+   "pivot": [
+    74.0,
+    74.0
+   ],
+   "metres": 0.42
+  },
+  "bone_2": {
+   "file": "bone_2.png",
+   "pivot": [
+    74.0,
+    70.0
+   ],
+   "metres": 0.42
+  },
+  "bone_3": {
+   "file": "bone_3.png",
+   "pivot": [
+    74.0,
+    61.0
+   ],
+   "metres": 0.42
+  },
+  "bone_4": {
+   "file": "bone_4.png",
+   "pivot": [
+    74.0,
+    71.0
+   ],
+   "metres": 0.42
+  },
+  "bone_5": {
+   "file": "bone_5.png",
+   "pivot": [
+    72.5,
+    74.0
+   ],
+   "metres": 0.42
+  }
+ }
+}

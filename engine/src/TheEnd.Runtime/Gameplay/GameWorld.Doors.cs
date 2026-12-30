@@ -36,7 +36,7 @@ public sealed partial class GameWorld
     {
         if (door.Up > 0) return door.Foot; if (door.Step is { } step && CanStand(step.X, step.Z)) return step;
         if (doorSteps.TryGetValue(door.PlacementId, out var known)) return known;
-        var (x, z) = door.Foot; var found = (x, z);
+        var (x, z) = door.Step ?? door.Foot; var found = (x, z);
         for (var down = .1; down <= 8; down += .25)
             foreach (var aside in (ReadOnlySpan<double>)[0, .5, -.5, 1, -1, 1.5, -1.5])
                 if (CanStand(x + aside, z + down)) { found = (x + aside, z + down); goto done; }
@@ -80,17 +80,17 @@ public sealed partial class GameWorld
         if (BarnShut(door.PlacementId)) { Event("locked", "Амбар на ночь заперт.", door.Foot.X, door.Foot.Z); return; }
         if (!door.Open || project.Rooms.Find(r => r.Id == door.RoomId) is not { } room) { Event("locked", "Заперто.", door.Foot.X, door.Foot.Z); return; }
         if (player.ArenaRunId is not null) { Event("error", "Сначала закончите бой на арене."); return; }
-        var (x, z) = Rooms.Exit(room); enteredDoorId = door.PlacementId; MoveHero(player, x, z - .9, 0, -1);
+        var (x, z) = Rooms.Exit(room); var (wasX, wasZ) = (player.X, player.Z); enteredDoorId = door.PlacementId; MoveHero(player, x, z - .9, 0, -1); BringCompanion(wasX, wasZ);
         Event("door", room.Name, player.X, player.Z);
     }
     private void Leave(Actor player, RoomDefinition room)
     {
         var door = TowerExit(room) ?? (enteredDoorId is { } id && DoorsById.TryGetValue(id, out var through) && through.RoomId == room.Id ? through : DoorsById.Values.FirstOrDefault(d => d.RoomId == room.Id));
-        if (door is null) MoveHero(player, spawnX, spawnZ, 0, 1);
+        var (wasX, wasZ) = (player.X, player.Z); if (door is null) MoveHero(player, spawnX, spawnZ, 0, 1);
         else { var (x, z) = StepOf(door); MoveHero(player, x, z, 0, 1); }
         // Out of an inner room into an outer one: that one has a door of its own to leave by.
         enteredDoorId = RoomAt(player.X, player.Z) is { } outer ? DoorsById.Values.FirstOrDefault(d => d.RoomId == outer.Id)?.PlacementId : null;
-        Event("door", "", player.X, player.Z);
+        BringCompanion(wasX, wasZ); Event("door", "", player.X, player.Z);
     }
     /// <summary>Puts the hero into another place, free of what is standing there.</summary>
     private void MoveHero(Actor player, double x, double z, double facingX, double facingZ, double up = 0)

@@ -9,11 +9,14 @@ if (args is ["--things"]) { ThingsChecks.Run((ok, name) => Console.WriteLine((ok
 if (args is ["--fields"]) { HouseChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); FieldChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); TheftChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--south"]) { SouthernChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name), TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }); return; }
 if (args is ["--quick"]) { QuickChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--talk"]) { TalkChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--bones"]) { BonesChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--slam"]) { SlamChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--water"]) { WaterChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--labour"]) { LabourChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--stores"]) { StoreChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--market"]) { MarketChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--tales"]) { TaleChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--theft"]) { TheftChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--village"]) { LivingVillageChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--beasts"]) { BeastChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
@@ -26,6 +29,9 @@ if (args is ["--paths"]) { PathChecks.Run((ok, name) => Console.WriteLine((ok ? 
 if (args is ["--bag"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); InventoryWorldChecks.Run(Say); HeroChecks.Run(Say); ShopChecks.Run(Say); return; }
 if (args is ["--land"]) { void Tell(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ReliefChecks.Run(Tell); LedgeChecks.Run(Tell); TerrainChecks.Run(Tell); MotionChecks.Run(Tell); return; }
 if (args is ["--covers"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); MountainBrushChecks.Run(Say); CoverChecks.Run(Say); return; }
+if (args is ["--air"]) { AirChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--climb"]) { ClimbChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--pass"]) { PassChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 var checks = 0;
 void Check(bool value, string message) { if (!value) throw new Exception(message); checks++; Console.WriteLine($"PASS {message}"); }
 void Reject(Action action, string message)
@@ -116,6 +122,7 @@ Action[] suites =
     () => TerrainChecks.Run(Check),
     () => CoverChecks.Run(Check),
     () => MountainBrushChecks.Run(Check),
+    () => PassChecks.Run(Check), () => AirChecks.Run(Check), () => ClimbChecks.Run(Check),
     () => ReliefChecks.Run(Check),
     () => LedgeChecks.Run(Check),
     () => WeatherChecks.Run(Check),
@@ -128,9 +135,10 @@ Action[] suites =
     () => MarketChecks.Run(Check),
     () => StoreChecks.Run(Check),
     () => LabourChecks.Run(Check),
-    () => WaterChecks.Run(Check), () => SlamChecks.Run(Check),
+    () => WaterChecks.Run(Check), () => SlamChecks.Run(Check), () => BonesChecks.Run(Check), () => TalkChecks.Run(Check),
     () => QuickChecks.Run(Check),
     () => TheftChecks.Run(Check),
+    () => TaleChecks.Run(Check),
     () => SouthernChecks.Run(Check, TheftChecks.World() with { Items = [], Assets = [], Placements = [], Habitats = [], Characters = [.. TheftChecks.World().Characters.Where(c => c.Role != "trader")] }),
     () => HouseChecks.Run(Check),
     Benchmark

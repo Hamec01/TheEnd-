@@ -54,7 +54,7 @@ public sealed class PlayerWindows
             : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
             : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
             : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
-            : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
+            : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{q.QuestId == now.TrackedQuestId}{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
         shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
         // The hero's windows are wide, but never wider than the map.
@@ -257,7 +257,7 @@ public sealed class PlayerWindows
     {
         HeroRules.Strength => "Урон оружия: +2% за очко, луки +1%", HeroRules.Constitution => "+8 здоровья, +3 стамины; выше 20 замедляет", HeroRules.Dexterity => "+1% к бегу и скорости удара, −0,25% к урону оружия",
         HeroRules.Intelligence => "+6 маны, +2% к умениям и посохам", HeroRules.Willpower => "+2 маны, +2% к бубнам", HeroRules.Perception => "Пока только для требований вещей", HeroRules.Luck => "Пока только для требований вещей",
-        HeroRules.Hp => "+5 за очко, без потолка", HeroRules.Mana => "+4 за очко; траты маны ещё нет", _ => "+4 за очко; траты стамины ещё нет"
+        HeroRules.Hp => "+5 за очко, без потолка", HeroRules.Mana => "+4 за очко", _ => "+4 за очко; траты стамины ещё нет"
     };
     private void BuildHero(GameWorldState now, ProjectDocument of)
     {
@@ -316,7 +316,7 @@ public sealed class PlayerWindows
     }
     private void BuildWait(GameWorldState now)
     {
-        var hour = now.WorldHour ?? 8; body.Children.Add(Heading("Ждать", $"Сейчас {hour:00}:00, {TheEnd.Runtime.Library.DayLight.Name(hour)}"));
+        var hour = now.WorldHour ?? 8; body.Children.Add(Heading("Ждать", $"Сейчас {hour:00}:00, {TheEnd.Runtime.Library.DayLight.Name(hour)}, светит {TheEnd.Runtime.Library.Suns.At(hour).Name}"));
         void Row(string title, IEnumerable<(string Name, PlayerInput Order)> choices)
         {
             body.Children.Add(Ui.Label(title, true)); var row = new WrapPanel { Margin = new Thickness(0, 2, 0, 8) }; body.Children.Add(row);
@@ -338,6 +338,8 @@ public sealed class PlayerWindows
             var active = (quest.KnownStatus ?? quest.Status) == "active"; var step = about.Steps.FirstOrDefault(x => x.Id == (quest.KnownStepId ?? quest.StepId));
             list.Children.Add(new TextBlock { Text = (active ? "• " : "✓ ") + (quest.TitleOverride ?? about.Name) + (active && step is { Title.Length: > 0 } ? " — " + step.Title : ""), TextWrapping = TextWrapping.Wrap, FontWeight = FontWeights.SemiBold, Foreground = active ? Ui.Text : Ui.Muted, Margin = new Thickness(0, 6, 0, 0) });
             if (!active) continue;
+            var led = quest.QuestId == now.TrackedQuestId; var follow = Ui.Button(led ? "➤ Стрелка ведёт сюда (убрать)" : "Вести стрелкой", () => { send(new() { Type = "trackQuest", QuestId = quest.QuestId }); map.FocusMap(); });
+            follow.HorizontalAlignment = HorizontalAlignment.Left; follow.Margin = new Thickness(14, 2, 0, 4); if (led) follow.Foreground = Ui.Accent; list.Children.Add(follow);
             foreach (var goal in step?.Objectives ?? (quest.ObjectiveIndex < about.Objectives.Count ? [about.Objectives[(int)quest.ObjectiveIndex]] : []))
             {
                 var count = quest.Counts.FirstOrDefault(c => c.ObjectiveId == goal.Id)?.Count ?? (step is null ? quest.Count : 0); var done = quest.DoneObjectiveIds.Contains(goal.Id);

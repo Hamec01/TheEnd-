@@ -47,7 +47,7 @@ public static class ProjectPresentation
                 // Authoring uses a single still sprite. Animation manifests and
                 // clips stay in the project/package for Play, but the editor
                 // never parses or uploads them to the GPU.
-                textures.Add(new() { Id = asset.Id, Columns = 1, CellPixels = 256,
+                textures.Add(new() { Id = asset.Id, Columns = 1, CellPixels = placement.PrefabId?.StartsWith("prefab-lib-telfaren_volcano_", StringComparison.Ordinal) == true ? 2048 : 256, // a volcano is hundreds of metres wide
                     Sources = [$"/api/foundation/projects/{project.Id}/assets/{asset.Id}"] });
             }
             sprites.Add(new() { Id = placement.Id, TextureId = assetId, X = placement.X, Z = placement.Z, Width = placement.Width, Height = placement.Height,

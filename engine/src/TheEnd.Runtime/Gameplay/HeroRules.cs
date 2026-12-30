@@ -106,6 +106,22 @@ public static class HeroRules
     public static (double Slow, double Absorb) Weight(string? weight) => weight switch { "light" => (0, .08), "medium" => (.10, .20), "heavy" => (.25, .35), _ => (0, 0) };
     public static string WeightName(string? weight) => weight switch { "light" => "лёгкая", "medium" => "средняя", "heavy" => "тяжёлая", _ => "без веса" };
 
+    /// <summary>How well the body jumps, 0..1: dexterity counts for more, constitution for less; 1 only with both at their ceiling.</summary>
+    private static double Spring(StatPoints? spent, StatPoints? bonus) => (.6 * Math.Clamp(Value(spent, bonus, Dexterity) - StartStat, 0, MaxStat - StartStat) + .4 * Math.Clamp(Value(spent, bonus, Constitution) - StartStat, 0, MaxStat - StartStat)) / (MaxStat - StartStat);
+    /// <summary>The highest thing that can ever be jumped over and the farthest jump at a run, metres: under every cliff (2.5 m), whatever the points.</summary>
+    public const double HighestHop = 2.3, FarthestHop = 4;
+    /// <summary>A jump: metres covered at a run, and the height of what is cleared. Armour shortens it.</summary>
+    public static (double Metres, double Clears) Hop(StatPoints? spent, StatPoints? bonus, string? weight)
+    {
+        double spring = Spring(spent, bonus), slow = 1 - Weight(weight).Slow, first = GameWorld.HopMetres * GameWorld.SprintFactor;
+        return ((first + (FarthestHop - first) * spring) * slow, GameWorld.HopClears + (HighestHop - GameWorld.HopClears) * spring * slow);
+    }
+    /// <summary>A quick step out of a blow's way: metres and stamina. Heavy armour makes it shorter and dearer.</summary>
+    public static (double Metres, double Cost) QuickStep(StatPoints? spent, StatPoints? bonus, string? weight)
+    {
+        var slow = Weight(weight).Slow; return ((1.5 + .9 * Math.Clamp((Value(spent, bonus, Dexterity) - StartStat) / (double)(MaxStat - StartStat), 0, 1)) * (1 - slow * 1.2), 10 * (1 + slow * 2));
+    }
+
     /// <summary>What a weapon's blow is multiplied by. A staff or a drum strikes by the mind, and dexterity does not weaken it.</summary>
     public static double WeaponPower(StatPoints? spent, StatPoints? bonus, string? damageStat, bool shot) => damageStat switch
     {
@@ -131,6 +147,11 @@ public static class HeroRules
         return missing.Count == 0 ? null : $"Не хватает для «{item.Name}»: {string.Join(", ", missing)}.";
     }
 
+    // ---------- Things of mages ----------
+    /// <summary>What the things worn do for magic: how much more healing gives, how much mana they add, which share of its cost they spare (never all of it).</summary>
+    public readonly record struct Magic(double Heals, double Mana, double Saving);
+    public static Magic MagicOf(IEnumerable<ItemDefinition> worn) { var things = worn.ToList(); return new(things.Sum(i => i.HealPower ?? 0), things.Sum(i => i.ManaBonus ?? 0), Math.Min(.75, things.Sum(i => i.SpellSaving ?? 0))); }
+
     // ---------- The whole hero, and one thing against another ----------
     public sealed record Worn(ItemDefinition? MainHand, ItemDefinition? OffHand, ItemDefinition? Body, ItemDefinition? Head, ItemDefinition? Hands = null)
     {
@@ -152,16 +173,23 @@ public static class HeroRules
     /// <summary>Damage, AttackSeconds and Reach are of the weapon's first attack, the one the right button strikes with.</summary>
     public sealed record Sheet(double MaxHp, double MaxMana, double MaxStamina, double Damage, double AttackSeconds, double Reach, double Armor, double Absorb, double Speed, double MoveSpeed, double SkillPower)
     {
+        /// <summary>The jump at a run, the height it clears and the quick step, metres.</summary>
+        public double Jump { get; init; }
+        public double Clears { get; init; }
+        public double Step { get; init; }
+        /// <summary>How strong healing is, 1 with nothing worn for it, and the share of a skill's mana spared.</summary>
+        public double Heals { get; init; } = 1;
+        public double Saves { get; init; }
         public double DamagePerSecond => Damage / Math.Max(.01, AttackSeconds);
         /// <summary>The share of an ordinary blow that does not reach the hero.</summary>
         public double Protection => 1 - 100 / (100 + Armor) * (1 - Absorb);
     }
     public static Sheet Of(CharacterDefinition hero, long level, StatPoints? spent, Worn worn, StatPoints? bonus = null, double compensation = 0)
     {
-        var attack = MeleeTrace.Attacks(worn.MainHand, hero.Attack)[0]; var speed = Speed(spent, bonus, worn.Body?.Weight, compensation);
-        return new(MaxHp(hero.MaxHp, level, spent, bonus), MaxMana(spent, bonus), MaxStamina(spent, bonus),
+        var magic = MagicOf(worn.Things); var attack = MeleeTrace.Attacks(worn.MainHand, hero.Attack)[0]; var speed = Speed(spent, bonus, worn.Body?.Weight, compensation);
+        return new(MaxHp(hero.MaxHp, level, spent, bonus), MaxMana(spent, bonus) + magic.Mana, MaxStamina(spent, bonus),
             attack.Damage * WeaponPower(spent, bonus, worn.MainHand?.DamageStat, attack.Type == GameWorld.Shot), (attack.WindupMs + (attack.Type == GameWorld.Shot ? 0 : attack.ActiveMs) + attack.RecoveryMs) / 1000 / speed, attack.Reach,
-            hero.Armor + worn.Things.Sum(i => i.Armor ?? 0), Weight(worn.Body?.Weight).Absorb, speed, hero.MoveSpeed * speed, SkillPower(spent, bonus));
+            hero.Armor + worn.Things.Sum(i => i.Armor ?? 0), Weight(worn.Body?.Weight).Absorb, speed, hero.MoveSpeed * speed, SkillPower(spent, bonus)) { Heals = 1 + magic.Heals, Saves = magic.Saving, Jump = Hop(spent, bonus, worn.Body?.Weight).Metres, Clears = Hop(spent, bonus, worn.Body?.Weight).Clears, Step = QuickStep(spent, bonus, worn.Body?.Weight).Metres };
     }
     /// <summary>One line of a comparison. Better: 1 for a gain, -1 for a loss, 0 for no change.</summary>
     public readonly record struct Row(string Name, string Before, string After, string Change, int Better);
@@ -178,7 +206,9 @@ public static class HeroRules
             Line("Здоровье", now.MaxHp, then.MaxHp), Line("Мана", now.MaxMana, then.MaxMana), Line("Стамина", now.MaxStamina, then.MaxStamina),
             Line("Урон удара", now.Damage, then.Damage), Line("Время удара", now.AttackSeconds, then.AttackSeconds, " с", digits: 2, less: true), Line("Урон в секунду", now.DamagePerSecond, then.DamagePerSecond),
             Line("Дальность", now.Reach, then.Reach, " м"), Line("Сила умений", now.SkillPower, then.SkillPower, "%", 100, 0),
-            Line("Броня", now.Armor, then.Armor), Line("Защита от удара", now.Protection, then.Protection, "%", 100, 0), Line("Скорость бега", now.MoveSpeed, then.MoveSpeed, " м/с", digits: 2)
+            Line("Сила лечения", now.Heals, then.Heals, "%", 100, 0), Line("Экономия маны", now.Saves, then.Saves, "%", 100, 0),
+            Line("Броня", now.Armor, then.Armor), Line("Защита от удара", now.Protection, then.Protection, "%", 100, 0), Line("Скорость бега", now.MoveSpeed, then.MoveSpeed, " м/с", digits: 2),
+            Line("Прыжок в длину", now.Jump, then.Jump, " м", digits: 2), Line("Прыжок в высоту", now.Clears, then.Clears, " м", digits: 2), Line("Отскок", now.Step, then.Step, " м", digits: 2)
         ];
     }
 }

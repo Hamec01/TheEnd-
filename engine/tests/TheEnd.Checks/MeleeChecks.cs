@@ -258,7 +258,7 @@ static class MeleeChecks
         // Time: walking and blows go in halves of a tick, an order is answered in the first of them, the rest of the world keeps its tick.
         var prompt = World(); var stood = prompt.State().Actors[0]; prompt.Input(new() { Type = "moveTo", X = stood.X - 5, Z = stood.Z }); var over = prompt.StepPart(); var set = prompt.State().Actors[0];
         check(!over && set.X < stood.X && prompt.StepPart() && prompt.Tick == 1, $"time: an order is answered within {GameWorld.PartSeconds * 1000:0} ms, two parts are one tick");
-        var timed = World(); timed.Input(new() { Type = "toggleCombat" }); Strike(timed, "slash", 11.2, 30); var parts = 0;
+        var timed = World(); timed.Input(new() { Type = "toggleCombat" }); Strike(timed, "slash", 8, 30); var parts = 0; // Into the air: nothing holds the blade.
         while (parts < 200 && timed.State().Actors[0].Action != "idle") { timed.StepPart(); parts++; }
         var asked = Slash; var asks = (asked.WindupMs + asked.ActiveMs + asked.RecoveryMs) / 1000 / pace;
         check(Math.Abs(parts * GameWorld.PartSeconds - asks) <= GameWorld.PartSeconds + 1e-9, $"time: a blow lasts what its phases say, {asks * 1000:0} ms, not whole steps for each ({parts * GameWorld.PartSeconds * 1000:0} ms)");
@@ -289,5 +289,51 @@ static class MeleeChecks
         var mid = World(); mid.Input(new() { Type = "toggleCombat" }); Strike(mid, "thrust", 11.2, 30); Steps(mid, 10);
         var saved = GameWorld.Restore(project, mid.State(), mid.Tick);
         check(mid.State().Actors[0].AttackId == "thrust" && saved.State().Actors[0].AttackId == "thrust", "melee: a blow under way survives a save");
+        Weight(World, Strike, check, pace, project);
+    }
+
+    /// <summary>The weight of a blow: the arm has its pace whatever is clicked, the blade stays in what it met, a guard throws it back.</summary>
+    static void Weight(Func<double, double, long, GameWorld> world, Action<GameWorld, string, double, double> strike, Action<bool, string> check, double pace, ProjectDocument project)
+    {
+        const double part = GameWorld.PartSeconds; var whole = (Slash.WindupMs + Slash.ActiveMs + Slash.RecoveryMs) / 1000 / pace;
+        static ActorState Hero(GameWorld w) => w.State().Actors[0];
+        // The trick: a click on the ground after every hit, then on the enemy again.
+        double Between(bool tricky)
+        {
+            var w = world(10, 30, 0); w.Input(new() { Type = "toggleCombat" }); w.Input(new() { Type = "attack", TargetId = "d1" }); var starts = new List<double>(); long last = 0; var skipped = 0L;
+            for (var i = 0; i < 6 / part; i++)
+            {
+                w.StepPart(); var h = Hero(w); if (h.Action == "active" && h.ActionId != last) { last = h.ActionId; starts.Add(i * part); }
+                if (tricky && h.Action == "recovery" && skipped != last) { skipped = last; w.Input(new() { Type = "moveTo", X = h.X, Z = h.Z }); w.Input(new() { Type = "attack", TargetId = "d1" }); }
+            }
+            return starts.Zip(starts.Skip(1), (a, b) => b - a).Min();
+        }
+        double honest = Between(false), sly = Between(true);
+        check(sly >= whole - 2 * part && honest >= whole - 2 * part, $"weight: blows come no closer than the weapon allows, {whole:0.00} s; clicking the ground between them wins nothing ({honest:0.00} and {sly:0.00} s)");
+
+        // The blade stays in the body it cut, once a blow, and the picture knows it.
+        (double Stay, int Hits) Stay(double x) { var w = world(10, 30, 0); w.Input(new() { Type = "toggleCombat" }); strike(w, "slash", x, 30); var n = 0; for (var i = 0; i < 2 / part; i++) { w.StepPart(); if (Hero(w).Stuck is not null) n++; } return (n * part, w.State().Log.Count(e => e.Kind == "hit")); }
+        var met = Stay(11.2); var air = Stay(8);
+        check(met.Hits == 2 && Math.Abs(met.Stay - GameWorld.BiteSeconds) <= 2 * part && air is { Stay: 0, Hits: 0 }, $"weight: the blade stays {met.Stay * 1000:0} ms in the first of two bodies, not at all in the air");
+
+        // A guard throws the blow back.
+        GameWorld Facing(string action, double time, bool guard)
+        {
+            var w = world(148.8, 30, 0); w.Input(new() { Type = "toggleCombat" }); var s = w.State(); var i = s.Actors.FindIndex(a => a.Id == "sparring");
+            s.Actors[i] = s.Actors[i] with { X = 150, Z = 30, FacingX = -1, FacingZ = 0, AttackFacingX = -1, AttackFacingZ = 0, Action = action, ActionTime = time, AttackId = guard ? null : "slash", ActionId = 900 };
+            return GameWorld.Restore(project, s, w.Tick);
+        }
+        var blocked = Facing("guard", .5, true); strike(blocked, "slash", 150, 30); ActorState? thrown = null; for (var i = 0; i < 1 / part && thrown is null; i++) { blocked.StepPart(); if (Hero(blocked).StoppedAt is not null) thrown = Hero(blocked); }
+        check(thrown is { Action: "recovery", StoppedAt: > 0 and < 1 } && blocked.State().Log.Any(e => e.Kind == "block"), $"weight: a blow met by a guard goes no further and springs back ({thrown?.StoppedAt:0.00} of its way)");
+        // A heavy blow beats down a weapon being raised, an ordinary one does not.
+        string After(bool heavy)
+        {
+            var w = Facing("windup", 0, false); var s = w.State(); s.Actors[0] = s.Actors[0] with { Action = "active", ActionTime = 0, AttackId = "slash", ActionId = 901, FacingX = 1, FacingZ = 0, AttackFacingX = 1, AttackFacingZ = 0, Heavy = heavy ? true : null };
+            w = GameWorld.Restore(project, s, w.Tick); for (var i = 0; i < 1 / part && !w.State().Log.Any(e => e.Kind == "hit"); i++) w.StepPart(); return w.State().Actors.Single(a => a.Id == "sparring").Action;
+        }
+        string hard = After(true), light = After(false); check(hard == "stagger" && light == "windup", $"weight: a heavy blow beats down a weapon being raised ({hard}), an ordinary one does not ({light})");
+        // Struck and gone: the quick step leaves the recovery at once, and the arm still needs its time.
+        var gone = world(10, 30, 0); gone.Input(new() { Type = "toggleCombat" }); strike(gone, "slash", 11.2, 30); for (var i = 0; i < 2 / part && Hero(gone).Action != "recovery"; i++) gone.StepPart();
+        gone.Input(new() { Type = "dodge", X = 5, Z = 30 }); gone.StepPart(); var left = gone.Stepping; strike(gone, "slash", 11.2, 30); check(left && Hero(gone).Action == "idle", "weight: after a hit one may step out at once, but not strike again sooner");
     }
 }

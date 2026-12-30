@@ -26,6 +26,8 @@ public sealed partial class GameWorld
     {
         if (SkillRules.Lacks(skill, Held(EquippedWeaponId), Held(EquippedOffHandId)) is { } lacks) return $"{skill.Name}: {lacks}.";
         if (skill.Shape == Leap && Overweight) return $"{skill.Name}: с такой ношей не прыгнуть.";
+        if (skill.ManaCost is > 0 && Mana < ManaFor(skill)) return $"{skill.Name}: не хватает маны ({Math.Floor(Mana):0} из {Math.Ceiling(ManaFor(skill)):0}).";
+        if (skill.Shape == Heal && Player.Hp >= Player.MaxHp - .5) return $"{skill.Name}: вы и так здоровы.";
         return Stamina < (skill.StaminaCost ?? 0) ? $"{skill.Name}: не хватает стамины ({Math.Floor(Stamina):0} из {skill.StaminaCost:0})." : null;
     }
     private void PayStamina(SkillDefinition skill)

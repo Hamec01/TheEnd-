@@ -38,17 +38,19 @@ public sealed partial class GameWorld
     private void Shout(Actor who, string text) { log.Add(new() { Tick = Tick, Kind = "shout", Text = text, X = who.X, Z = who.Z - who.Up, SourceId = who.Id }); TrimLog(); }
 
     /// <summary>The hero has done harm to somebody's goods, or to somebody.</summary>
-    private void Offend(long fine, bool grave = false, string? news = "hero_smashed")
+    private void Offend(long fine, bool grave = false, string? news = "hero_smashed", bool slip = false)
     {
         var hero = Player; if (hero.ArenaRunId is not null || lawGuard is not null) return;
         if (!grave && news is not null) News(news, hero.X, hero.Z, "hero", 14);
         var guard = actors.Where(a => IsGuard(a) && Witnesses(a)).MinBy(a => Distance(a, hero)); if (guard is null) return;
-        lawFine += fine; if (lawGrace > 0 && !grave) return; // The swing that was on its way when they called.
+        lawFine += fine; if (lawGrace > 0 && (!grave || slip)) return; // The swing that was on its way when they called.
         if (lawLevel == 2) { lawLeft = WantedFor; return; }
         Face(guard, hero.X, hero.Z);
-        if (lawLevel == 0 && !grave)
+        if (lawLevel == 0 && (!grave || slip))
         {
-            lawLevel = 1; lawLeft = WarnedFor; lawGrace = 1.2; if (hero.Order == "smash") hero.Order = "none"; hero.Pressed = false;
+            lawLevel = 1; lawLeft = WarnedFor; lawGrace = 1.2; if (hero.Order is "smash" || slip && hero.Order == "attack") hero.Order = "none"; hero.Pressed = false;
+            // One blow at a guard may have been a slip of the hand: the weapon away, and it stays at that.
+            if (slip) { aimedPeaceful = null; disarmer = guard.Id; disarmFor = 0; Shout(guard, "Ты на кого руку поднял?! Убери оружие, живо!"); return; }
             Shout(guard, "Эй! Не тронь чужое добро! Ещё раз — и возьмём тебя!"); return;
         }
         Shout(guard, grave ? "Ах ты разбойник! Стража, ко мне!" : "Тебя предупреждали! Взять его!"); Pursue();
@@ -68,7 +70,7 @@ public sealed partial class GameWorld
         foreach (var guard in actors) if (guard.Alive && Chases(guard)) StandDown(guard);
         if (activeDialogue?.DialogueId == LawTalk) activeDialogue = null;
         var hero = Player; if (hero.Order == "attack") hero.Order = "none"; hero.HitIds.Clear();
-        summoner = null; lawLevel = lawFine = 0; lawLeft = lawGrace = 0; lawGuard = null; lawRefused = false; lawDeaf = 0;
+        summoner = null; lawLevel = lawFine = 0; lawLeft = lawGrace = 0; lawGuard = null; lawRefused = false; lawDeaf = 0; disarmer = null;
     }
 
     /// <summary>What a guard does about the hero. False when there is nothing, and it goes about its own business.</summary>
@@ -90,13 +92,14 @@ public sealed partial class GameWorld
             Fight(guard, character, hero, dt); return true;
         }
         if (lawLevel == 2 && lawGuard is null && hero.Alive && Distance(hero.X, hero.Z, guard.HomeX, guard.HomeZ) <= GuardLeash && Witnesses(guard)) { Shout(guard, "Вот он! Держи!"); Pursue(); return true; }
+        if (Disarms(guard, dt)) return true;
         if (!guard.GoesHome || Defends(guard, dt) is not null) return false;
         if (Distance(guard.X, guard.Z, guard.HomeX, guard.HomeZ) > .3 && (guard.Action != "idle" || GoTo(guard, guard.HomeX, guard.HomeZ, dt))) return true;
         guard.GoesHome = false; guard.Hp = guard.MaxHp; guard.HeroDamage = 0; return true;
     }
     private void UpdateLaw(double dt)
     {
-        if (lawGrace > 0) lawGrace -= dt; if (lawDeaf > 0 && lawGuard is null) lawDeaf = Math.Max(0, lawDeaf - dt);
+        KeepDisarm(); if (lawGrace > 0) lawGrace -= dt; if (lawDeaf > 0 && lawGuard is null) lawDeaf = Math.Max(0, lawDeaf - dt);
         // An accuser is answered by walking away too.
         if (activeDialogue?.DialogueId == TheftTalk && (thefts.Find(t => t.Stage == Asks)?.AccuserId is not { } asking || Find(asking) is not { Alive: true } one || Distance(one, Player) > 5 || Player.Action is "windup" or "active")) AnswerTheft("refuse");
         if (lawLevel == 0) return;
@@ -150,10 +153,10 @@ public sealed partial class GameWorld
         lawGuard = null; if (lawDeaf <= 0) lawRefused = true; lawLeft = WantedFor; if (activeDialogue?.DialogueId == LawTalk) activeDialogue = null;
     }
 
-    private LawState? LawNow() => lawLevel == 0 && lawFine == 0 ? null : new() { Level = lawLevel, Fine = lawFine, Left = Math.Max(0, lawLeft), GuardId = lawGuard ?? summoner, Summons = summoner is null ? null : true, Refused = lawRefused ? true : null, Deaf = lawDeaf > 0 ? lawDeaf : null };
+    private LawState? LawNow() => lawLevel == 0 && lawFine == 0 && disarmer is null ? null : new() { Level = lawLevel, Fine = lawFine, Left = Math.Max(0, lawLeft), GuardId = lawGuard ?? summoner, Summons = summoner is null ? null : true, Refused = lawRefused ? true : null, Deaf = lawDeaf > 0 ? lawDeaf : null, DisarmGuardId = disarmer, DisarmFor = disarmer is null ? null : disarmFor };
     private void RestoreLaw(GameWorldState state)
     {
-        if (state.Law is { } law) (lawLevel, lawFine, lawLeft, lawGuard, lawRefused) = (law.Level, law.Fine, law.Left, law.GuardId, law.Refused == true); lawDeaf = state.Law?.Deaf ?? 0;
+        if (state.Law is { } law) (lawLevel, lawFine, lawLeft, lawGuard, lawRefused) = (law.Level, law.Fine, law.Left, law.GuardId, law.Refused == true); lawDeaf = state.Law?.Deaf ?? 0; disarmer = state.Law?.DisarmGuardId; disarmFor = state.Law?.DisarmFor ?? 0;
         // A guard caught on the way home when the game was saved finds the way after it too.
         foreach (var guard in actors) if (guard.Alive && (IsGuard(guard) || IsCarpenter(guard)) && guard.Team != "hostile" && Distance(guard.X, guard.Z, guard.HomeX, guard.HomeZ) > .3 && (ResolveNpcState(guard.Id) is not { } npc || GetScheduleFor(npc).Count == 0)) guard.GoesHome = true;
     }

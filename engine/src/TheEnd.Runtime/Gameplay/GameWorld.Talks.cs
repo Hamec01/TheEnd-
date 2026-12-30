@@ -18,7 +18,7 @@ public sealed partial class GameWorld
     private readonly List<Conversation> conversations = []; private readonly Queue<string> saidLately = []; private readonly Dictionary<string, long> spokeAt = new(StringComparer.Ordinal);
     private long talksRestUntil; private int spoken;
 
-    private void Speak(Actor who, string text) { log.Add(new() { Tick = Tick, Kind = "say", Text = text, X = who.X, Z = who.Z - who.Up, SourceId = who.Id }); TrimLog(); }
+    private void Speak(Actor who, string text) { if (OnStage is not null) return; log.Add(new() { Tick = Tick, Kind = "say", Text = text, X = who.X, Z = who.Z - who.Up, SourceId = who.Id }); TrimLog(); }
     private bool Talking(string actorId) => conversations.Any(c => c.A == actorId || c.B == actorId);
     private double Dice(int salt) => Chance(Tick, ++spoken, salt) / 100.0 + Chance(Tick, spoken, salt + 1) / 10000.0;
     private void Remember(Speech speech) { saidLately.Enqueue(speech.Id); while (saidLately.Count > 30) saidLately.Dequeue(); }
@@ -106,7 +106,7 @@ public sealed partial class GameWorld
         Remember(speech); var (names, women) = WordsFor(a, b, third);
         conversations.Add(new(one.Id, two.Id, [.. speech.Lines.Select(l => (l.StartsWith("а:", StringComparison.Ordinal), Talks.Fill(l[2..].Trim(), names, women)))]) { At = Tick + 6, Began = Tick });
     }
-    private bool Free(Actor actor) => actor.Action == "idle" && !actor.Scared && actor.Quarry is null && !Indoors(actor) && actor.Mends is null && actor.Work is null && !Talking(actor.Id) && !(activeDialogue is not null && Distance(actor, Player) < InteractDistance + 1);
+    private bool Free(Actor actor) => OnStage is null && actor.Action == "idle" && !actor.Scared && actor.Quarry is null && !Indoors(actor) && actor.Mends is null && actor.Work is null && !Talking(actor.Id) && !(activeDialogue is not null && Distance(actor, Player) < InteractDistance + 1);
     private void KeepTalks()
     {
         for (var i = conversations.Count - 1; i >= 0; i--)

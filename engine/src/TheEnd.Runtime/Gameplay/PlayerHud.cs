@@ -25,6 +25,8 @@ public static class PlayerHud
         public required Box Swap { get; init; }
         /// <summary>The purse, beside the portrait's panel.</summary>
         public required Box Gold { get; init; }
+        /// <summary>The small map, in the upper right corner.</summary>
+        public required Box Map { get; init; }
     }
 
     public const string Bag = "bag", Hero = "hero", Quests = "quests", Skills = "skills", Weapon = "weapon", Wait = "wait", Cheats = "cheats";
@@ -42,9 +44,9 @@ public static class PlayerHud
         return new(s, At(12, 12, 334, 108), At(20, 20, 92, 92), bars,
             [new(Bag, "🎒", "I", "Сумка и снаряжение", At(12, 126, 46, 46)), new(Hero, "💪", "C", "Характеристики", At(64, 126, 46, 46)), new(Quests, "📜", "J", "Задания", At(116, 126, 46, 46)), new(Skills, "✨", "K", "Умения и навыки", At(168, 126, 46, 46)), new(Weapon, "⚔", "Z", "Оружие", At(220, 126, 46, 46)), new(Wait, "⏳", "T", "Ждать", At(272, 126, 46, 46)), new(Cheats, "🧪", "Y", "Читы для проверки", At(324, 126, 46, 46))])
         { Bar = new(left, top, wide, cell + 2 * gap), Slots = [.. Enumerable.Range(0, SkillRules.Slots).Select(i => new Box(left + gap + i * (cell + gap), top + gap, cell, cell))],
-            Quick = [.. Enumerable.Range(0, GameWorld.QuickPlaces).Select(i => new Box(left + i * (small + gap), row, small, small))], Swap = new(left + wide - small, row, small, small), Gold = At(354, 12, 124, 36) };
+            Quick = [.. Enumerable.Range(0, GameWorld.QuickPlaces).Select(i => new Box(left + i * (small + gap), row, small, small))], Swap = new(left + wide - small, row, small, small), Gold = At(354, 12, 124, 36), Map = new(width - Math.Round(210 * s) - 12, 12, Math.Round(210 * s), Math.Round(210 * s)) };
     }
-    public static bool Covers(Layout layout, double x, double y) => layout.Panel.Has(x, y) || layout.Bar.Has(x, y) || layout.Gold.Has(x, y) || layout.Swap.Has(x, y) || QuickAt(layout, x, y) is not null || layout.Buttons.Any(b => b.At.Has(x, y));
+    public static bool Covers(Layout layout, double x, double y) => layout.Panel.Has(x, y) || layout.Bar.Has(x, y) || layout.Gold.Has(x, y) || layout.Map.Has(x, y) || layout.Swap.Has(x, y) || QuickAt(layout, x, y) is not null || layout.Buttons.Any(b => b.At.Has(x, y));
     public static int? SlotAt(Layout layout, double x, double y) { for (var i = 0; i < layout.Slots.Count; i++) if (layout.Slots[i].Has(x, y)) return i; return null; }
     public static int? QuickAt(Layout layout, double x, double y) { for (var i = 0; i < layout.Quick.Count; i++) if (layout.Quick[i].Has(x, y)) return i; return null; }
     /// <summary>The key of a quick place: 1 to 9 and 0.</summary>
@@ -53,7 +55,7 @@ public static class PlayerHud
 
     public static IReadOnlyList<Bar> Bars(GameWorldState world)
     {
-        var hero = world.Actors[0]; var (into, needed) = HeroRules.Progress(world.Xp); double mana = HeroRules.MaxMana(world.SpentPoints), stamina = HeroRules.MaxStamina(world.SpentPoints);
+        var hero = world.Actors[0]; var (into, needed) = HeroRules.Progress(world.Xp); double mana = world.MaxMana ?? HeroRules.MaxMana(world.SpentPoints), stamina = HeroRules.MaxStamina(world.SpentPoints);
         return [new("hp", Math.Clamp(hero.Hp / Math.Max(1, hero.MaxHp), 0, 1), $"{Math.Ceiling(hero.Hp):0} / {hero.MaxHp:0}", true), new("mana", Math.Clamp((world.Mana ?? mana) / mana, 0, 1), $"{Math.Floor(world.Mana ?? mana):0} / {mana:0}", false), new("stamina", Math.Clamp((world.Stamina ?? stamina) / stamina, 0, 1), $"{Math.Floor(world.Stamina ?? stamina):0} / {stamina:0}", true),
             new("xp", needed == 0 ? 1 : into / (double)needed, needed == 0 ? "Высший уровень" : $"Опыт {into} / {needed}", true)];
     }

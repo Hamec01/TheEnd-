@@ -3,12 +3,13 @@ namespace TheEnd.Runtime.Library;
 /// <summary>The sounds of a fight, worked out as those of the doors are, until they have recordings: the air cut by a weapon, flesh, wood and iron.</summary>
 public static class BlowSounds
 {
-    public static readonly IReadOnlyList<string> Names = ["swing", "swing_heavy", "hit", "hit_heavy", "punch", "clang", "parry", "guard_break", "bow", "arrow_hit"];
+    public static readonly IReadOnlyList<string> Names = ["raise", "swing", "swing_heavy", "hit", "hit_heavy", "punch", "clang", "parry", "guard_break", "bow", "arrow_hit"];
     public static byte[] Make(string name) => name switch
     {
+        "raise" => DoorSounds.Swish(.09, .55, .35),
         "swing" => DoorSounds.Swish(.2, .5, .6),
         "swing_heavy" => DoorSounds.Swish(.36, .6, .28),
-        "hit" => DoorSounds.Mix(.24, (0, 112, .035, 1, 2.4), (.014, 190, .02, .5, 2.2)),
+        "hit" => DoorSounds.Mix(.3, (0, 74, .06, 1, 1.6), (0, 128, .035, .8, 2.6), (.014, 190, .02, .5, 2.2)),
         "hit_heavy" => DoorSounds.Mix(.42, (0, 58, .085, 1, 1.8), (.01, 130, .04, .7, 2.4), (.05, 240, .02, .3, 2)),
         "punch" => DoorSounds.Mix(.18, (0, 135, .028, .9, 1.3)),
         "arrow_hit" => DoorSounds.Mix(.2, (0, 170, .025, .9, 2), (.008, 420, .012, .4, 1.4)),

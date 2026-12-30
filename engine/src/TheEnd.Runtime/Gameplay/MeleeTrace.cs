@@ -85,7 +85,7 @@ public static class MeleeView
         if (actor.Action is not ("windup" or "active" or "recovery")) return null;
         SkillDefinition? skill = null; if (actor.CastSkillId is { } cast && ((skill = project.Skills.FirstOrDefault(s => s.Id == cast)) is null || !SkillBlow.Is(skill))) return null;
         var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId); if (character is null) return null;
-        var weaponId = actor.Id == world.PlayerId ? world.EquippedWeaponId : character.WeaponItemId;
+        var weaponId = actor.Id == world.PlayerId ? world.EquippedWeaponId : actor.BareHands == true ? null : character.WeaponItemId;
         var attacks = MeleeTrace.Attacks(weaponId is null ? null : project.Items.FirstOrDefault(i => i.Id == weaponId), character.Attack);
         var own = attacks.FirstOrDefault(a => a.Id == actor.AttackId);
         return skill is null ? own ?? attacks[0] : SkillBlow.Of(skill, own ?? SkillBlow.Base(skill, attacks), actor.Heavy == true);
@@ -97,12 +97,12 @@ public static class MeleeView
     /// Step: metres the body goes with it. While the blade can hurt it comes to the game's own place at once: what is seen is what hits.
     /// </summary>
     public readonly record struct Swing(double Turn, double Pull, double Lean, double Step);
-    public static Swing SwingOf(AttackDefinition attack, string action, double time)
+    public static Swing SwingOf(AttackDefinition attack, string action, double time, bool thrownBack = false)
     {
         if (attack.Type == GameWorld.Shot) return default;
         var thrust = attack.Type == "thrust"; double windup = Math.Max(.001, attack.WindupMs / 1000), full = Math.Clamp((time - windup) / GameWorld.ChargeSeconds, 0, 1);
         double turned = thrust ? 0 : -44 - 22 * full, pulled = thrust ? -.42 - .16 * full : -.1, leant = -.15 - .06 * full, stepped = -.1 - .04 * full;
-        if (action == "windup") { var part = Math.Clamp(time / windup, 0, 1); part = 1 - (1 - part) * (1 - part); return new(turned * part, pulled * part, leant * part, stepped * part); }
+        if (action == "windup") { var part = Math.Clamp(time / windup, 0, 1); part = 1 - Math.Pow(1 - part, 3); return new(turned * part, pulled * part, leant * part, stepped * part); }
         if (action == "active")
         {
             var t = Math.Clamp(time / Math.Max(.001, attack.ActiveMs / 1000), 0, 1); var back = 1 - Math.Min(1, t / .25); back *= back; var on = Math.Min(1, t / .4);
@@ -111,6 +111,8 @@ public static class MeleeView
         if (action == "recovery")
         {
             var t = Math.Clamp(time / Math.Max(.001, attack.RecoveryMs / 1000), 0, 1); var rest = (1 - t) * (1 - t); var past = Math.Sin(Math.PI * Math.Min(1, t * 1.3));
+            // Off a guard the weapon springs back the way it came, and the body with it; then both come to rest.
+            if (thrownBack) { var kick = Math.Sin(Math.PI * Math.Sqrt(t)); return new(thrust ? 0 : -58 * kick, (thrust ? -.5 : -.22) * kick, -.26 * kick, -.16 * kick); }
             return new(thrust ? 0 : 24 * past, thrust ? -.2 * past : 0, .2 * rest, .17 * rest);
         }
         return default;

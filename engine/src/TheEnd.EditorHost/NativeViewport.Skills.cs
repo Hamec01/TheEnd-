@@ -59,15 +59,16 @@ public sealed partial class NativeViewport
             Fill(at, new(12, 11, 11, 235));
             if (skill is not null && !(barDrag == i))
             {
-                var wait = hero.Cooldowns.FirstOrDefault(c => c.SkillId == skill.Id)?.Remaining ?? 0; var lacks = LacksFor(project, world, skill); var tired = stamina < (skill.StaminaCost ?? 0);
-                DrawSkillFace(at, skill, s, lacks is not null || tired || wait > 0);
+                var wait = hero.Cooldowns.FirstOrDefault(c => c.SkillId == skill.Id)?.Remaining ?? 0; var lacks = LacksFor(project, world, skill); var tired = stamina < (skill.StaminaCost ?? 0); var drained = (skill.ManaCost ?? 0) * (1 - HeroRules.MagicOf(HeroRules.Worn.Of(world, project.Items).Things).Saving) > (world.Mana ?? double.MaxValue);
+                DrawSkillFace(at, skill, s, lacks is not null || tired || drained || wait > 0);
                 if (wait > 0)
                 {
                     var share = Math.Clamp(wait / Math.Max(.1, skill.CooldownMs / 1000), 0, 1); Fill(at with { Height = at.Height * share }, new(0, 0, 0, 165));
                     Words(wait < 1 ? wait.ToString("0.0") : Math.Ceiling(wait).ToString("0"), 21 * s, Middle(at), XColor.White);
                 }
                 else if (tired) Fill(at with { Y = at.Y + at.Height - 4 * s, Height = 4 * s }, new(66, 140, 58));
-                if (under == i) told = skill.Name + (lacks is not null ? $" ({lacks})" : tired ? " (не хватает стамины)" : "");
+                else if (drained) Fill(at with { Y = at.Y + at.Height - 4 * s, Height = 4 * s }, new(44, 98, 190));
+                if (under == i) told = skill.Name + (lacks is not null ? $" ({lacks})" : tired ? " (не хватает стамины)" : drained ? " (не хватает маны)" : "");
             }
             var lit = held || placing && under == i && (PickedSkill is not null || barDrag is not null);
             Frame(at, lit ? new(255, 214, 110) : placing ? new(200, 158, 78) : new(104, 82, 48), Math.Max(1, (lit ? 2.5f : 1.5f) * s));

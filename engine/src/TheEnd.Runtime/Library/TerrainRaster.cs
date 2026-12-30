@@ -3,7 +3,11 @@ using TheEnd.Contracts.Foundation;
 namespace TheEnd.Runtime.Library;
 
 /// <summary>A square RGBA picture (straight alpha), row by row.</summary>
-public sealed record TerrainTile(int Size, byte[] Rgba);
+public sealed record TerrainTile(int Size, byte[] Rgba)
+{
+    /// <summary>Other drawings of the same ground with the same edges, laid in turn with this one; null: this one alone.</summary>
+    public TerrainTile[]? Others { get; init; }
+}
 
 /// <summary>
 /// Paints terrain strokes into pictures of the map, a square piece (chunk) at a time, the way the game shows the ground:
@@ -47,7 +51,7 @@ public static class TerrainRaster
     /// <summary>The texture at its full size shrunk to what one detail shows. Details that need it whole share the same picture.</summary>
     public static TerrainTile AtDetail(TerrainMaterial material, TerrainTile full, double detail) =>
         // Shrunk once, averaging, to the size it is drawn at: sampling a big tile pixel by pixel would sparkle.
-        Shrink(full, Math.Max(1, (int)Math.Round(material.TileMeters * detail)));
+        Shrink(full, Math.Max(1, (int)Math.Round(material.TileMeters * detail))) is var one && full.Others is { } others ? one with { Others = [.. others.Select(o => Shrink(o, one.Size))] } : one;
 
     /// <summary>The material's texture as large as the pack has it.</summary>
     public static TerrainTile? FullTexture(TerrainMaterial material, Func<string, TerrainTile?> packTile)
@@ -55,6 +59,12 @@ public static class TerrainRaster
         if (material.Kind != "paint") return null;
         var source = material.Tile is { } id ? packTile(id) : null;
         var tile = source is null ? Painted(material) : material.Tile!.Contains('/') ? source : Seamless(source); // the grounds of a pack of their own are drawn without a seam
+        // A recipe that evens the light would bend the edges of every variant differently: they all take the change of the first.
+        if (source is not null && TerrainMaterials.Variants(material.Tile!).Select(packTile).OfType<TerrainTile>().Where(v => v.Size == source.Size).ToArray() is { Length: > 0 } others)
+        {
+            var first = material.Recipe == "even" ? Even(source) : source;
+            return first with { Others = [.. others.Select(v => { if (ReferenceEquals(first, source)) return v; var made = (byte[])v.Rgba.Clone(); for (var i = 0; i < made.Length; i++) if ((i & 3) != 3) made[i] = Byte(made[i] + first.Rgba[i] - source.Rgba[i]); return new TerrainTile(v.Size, made); })] };
+        }
         return material.Recipe switch
         {
             "snow" => Snow(tile), "even" => Even(tile),
@@ -299,7 +309,7 @@ public static class TerrainRaster
         foreach (var stroke in Touching(strokes, x0, z0, size, pixels))
         {
             var material = TerrainMaterials.Find(stroke.Material);
-            if (material is null || material.Kind == "mask" || material.IsCover || material.IsHeight) continue;
+            if (material is null || material.Kind == "mask" || material.Overlays) continue;
             var texture = material.Kind == "paint" ? textureOf(material.Id) : null;
             if (material.Kind == "paint" && texture is null) continue;
             var jitter = Jitter(stroke.Radius); var coast = CoastReach(stroke.Radius); var reach = stroke.Radius + coast + jitter + soft;
@@ -308,6 +318,7 @@ public static class TerrainRaster
         }
         // Light and shade of the slopes, when the land has height: the same sun as the trees and mountains.
         var light = relief is not null && !relief.FlatIn(x0 - 4 * metre - 4, z0 - 4 * metre - 4, x0 + size + 4 * metre + 4, z0 + size + 4 * metre + 4) ? relief.Light(x0, z0, size, pixels) : null;
+        var dry = light is null ? null : relief!.Dry(x0, z0, size, pixels);
         var output = buffer is not null && buffer.Length == pixels * pixels * 4 ? buffer : new byte[pixels * pixels * 4];
         if (output == buffer) Array.Clear(output); // the caller reuses one picture for many squares
         // Small blocks: whole strokes are skipped where they do not reach or where a later one hides them, and only the parts of
@@ -367,7 +378,7 @@ public static class TerrainRaster
                             else
                             {
                                 var shade = 1 - Math.Clamp(1 - inside / .35, 0, 1) * .16; // a soft shadow under the rim of the ground
-                                fr *= shade; fg *= shade; fb *= shade;
+                                var tint = dry is null ? (1, 1, 1) : Grass(material, dry[(by + y) * pixels + bx + x]); fr *= shade * tint.R; fg *= shade * tint.G; fb *= shade * tint.B;
                             }
                             r[i] = fr * cover + r[i] * rest; g[i] = fg * cover + g[i] * rest; b[i] = fb * cover + b[i] * rest; a[i] = cover + a[i] * rest; wet[i] = (material.Water ? cover : 0) + wet[i] * rest;
                         }
@@ -377,7 +388,7 @@ public static class TerrainRaster
                     for (var x = 0; x < block && bx + x < pixels; x++)
                     {
                         var i = y * block + x;
-                        if (drawn is not null && a[i] < 1 && drawn.Color(x0 + (bx + x + .5) * metre, z0 + (by + y + .5) * metre) is { } land)
+                        if (drawn is not null && a[i] < 1 && drawn.Color(x0 + (bx + x + .5) * metre, z0 + (by + y + .5) * metre, dry?[(by + y) * pixels + bx + x] ?? 0) is { } land)
                         {
                             var rest = 1 - a[i]; r[i] += land.R * rest; g[i] += land.G * rest; b[i] += land.B * rest; a[i] = 1;
                         }
@@ -385,7 +396,8 @@ public static class TerrainRaster
                         {
                             var (gr, gg, gb) = Sample(bottom, (x0 + (bx + x + .5) * metre) / ground!.TileMeters * bottom.Size - .5, (z0 + (by + y + .5) * metre) / ground.TileMeters * bottom.Size - .5, true);
                             var rest = 1 - a[i]; double far = ground.Water ? .82 : 1; // open water, as deep as a wide river
-                            r[i] += gr * far * rest; g[i] += gg * far * rest; b[i] += gb * (ground.Water ? .91 : 1) * rest; a[i] = 1;
+                            var tint = Grass(ground, dry?[(by + y) * pixels + bx + x] ?? 0);
+                            r[i] += gr * far * tint.R * rest; g[i] += gg * far * tint.G * rest; b[i] += gb * (ground.Water ? .91 : 1) * tint.B * rest; a[i] = 1;
                         }
                         if (a[i] <= 0) continue;
                         var o = ((by + y) * pixels + bx + x) * 4;
@@ -424,10 +436,22 @@ public static class TerrainRaster
 
     // ---------- Helpers ----------
 
-    internal static (byte, byte, byte) Sample(TerrainTile tile, double u, double v, bool wrap)
+    /// <summary>Grass on tops is drier and yellower, in hollows darker and greener; roads, sand, stone and fields keep their colour. Dry: -1 to 1.</summary>
+    internal static (double R, double G, double B) Grass(TerrainMaterial material, double dry) => dry == 0 || material.Id is not ("grass" or "meadow" or "steppe") ? (1, 1, 1)
+        : dry > 0 && material.Id == "steppe" ? (1 + .03 * dry, 1 + .03 * dry, 1 + .12 * dry) // yellow as it is: redder it would glow orange
+        : dry > 0 ? (1 + .22 * dry, 1 + .08 * dry, 1 + .1 * dry) : (1 + .28 * dry, 1 + .08 * dry, 1 - .1 * dry);
+
+    public static (byte, byte, byte) Sample(TerrainTile tile, double u, double v, bool wrap)
     {
         var n = tile.Size;
-        int x0 = (int)Math.Floor(u), y0 = (int)Math.Floor(v); double fx = u - x0, fy = v - y0;
+        int x0 = (int)Math.Floor(u), y0 = (int)Math.Floor(v);
+        if (wrap && tile.Others is { } others)
+        {
+            // Which drawing lies on this square of the land: always the same one.
+            int cx = (int)Math.Floor((double)x0 / n), cy = (int)Math.Floor((double)y0 / n); uint h; unchecked { h = (uint)(cx * 374761393 + cy * 668265263); h = (h ^ (h >> 13)) * 1274126177; h ^= h >> 16; }
+            if (h % (uint)(others.Length + 1) is > 0 and var pick) tile = others[pick - 1];
+        }
+        double fx = u - x0, fy = v - y0;
         int Wrap(int i) => wrap ? ((i % n) + n) % n : Math.Clamp(i, 0, n - 1);
         int a = (Wrap(y0) * n + Wrap(x0)) * 4, b = (Wrap(y0) * n + Wrap(x0 + 1)) * 4, c = (Wrap(y0 + 1) * n + Wrap(x0)) * 4, d = (Wrap(y0 + 1) * n + Wrap(x0 + 1)) * 4;
         byte Channel(int k) => Byte((tile.Rgba[a + k] * (1 - fx) + tile.Rgba[b + k] * fx) * (1 - fy) + (tile.Rgba[c + k] * (1 - fx) + tile.Rgba[d + k] * fx) * fy);

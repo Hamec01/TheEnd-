@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "game": "TheEnd",
-  "exportedAt": "2026-06-17T04:23:46.438Z",
+  "exportedAt": "2026-10-21T09:58:39.258Z",
   "exportedBy": "admin",
   "appEnv": "development",
   "contentCounts": {
@@ -15,7 +15,7 @@
     "lootTables": 0,
     "images": 579,
     "dialogues": 28,
-    "npcs": 34,
+    "npcs": 38,
     "quests": 12,
     "questInteractions": 1,
     "questItems": 4,
@@ -44,6 +44,8 @@
     "professionSkills": 107,
     "spriteBodyTemplates": 7,
     "spriteAnimationSets": 6,
+    "spriteVectorDocuments": 0,
+    "spriteVisualAssets": 0,
     "equipmentVisualBindings": 9,
     "spriteProfiles": 3,
     "skillAnimationBindings": 0,
@@ -10675,7 +10677,7 @@
           "projectile"
         ],
         "createdAt": "2026-05-23T22:43:53.027Z",
-        "updatedAt": "2026-06-17T04:14:47.409Z",
+        "updatedAt": "2026-10-21T09:53:02.125Z",
         "kind": "single",
         "stages": []
       },
@@ -10731,7 +10733,7 @@
           "fireball"
         ],
         "createdAt": "2026-05-24T07:41:54.235Z",
-        "updatedAt": "2026-06-17T04:14:47.409Z",
+        "updatedAt": "2026-10-21T09:53:02.125Z",
         "kind": "single",
         "stages": []
       },
@@ -10790,7 +10792,7 @@
           "linger"
         ],
         "createdAt": "2026-05-24T19:27:12.718Z",
-        "updatedAt": "2026-06-17T04:14:47.410Z",
+        "updatedAt": "2026-10-21T09:53:02.125Z",
         "kind": "single",
         "stages": []
       }
@@ -43155,7 +43157,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/body/img_sprite_studio_body_human_male_basic_body-sprite-studio-body-human-male-basic-body.png",
         "createdAt": "2026-06-16T20:27:25.935Z",
-        "updatedAt": "2026-06-17T04:23:36.896Z"
+        "updatedAt": "2026-06-17T11:23:58.012Z"
       },
       {
         "id": "img_sprite_studio_body_elf_male_basic_body",
@@ -43165,7 +43167,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/body/img_sprite_studio_body_elf_male_basic_body-sprite-studio-body-elf-male-basic-body.png",
         "createdAt": "2026-06-16T20:27:26.089Z",
-        "updatedAt": "2026-06-17T04:23:37.339Z"
+        "updatedAt": "2026-06-17T11:23:58.450Z"
       },
       {
         "id": "img_sprite_studio_body_dwarf_basic_body",
@@ -43175,7 +43177,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/body/img_sprite_studio_body_dwarf_basic_body-sprite-studio-body-dwarf-basic-body.png",
         "createdAt": "2026-06-16T20:27:26.217Z",
-        "updatedAt": "2026-06-17T04:23:37.603Z"
+        "updatedAt": "2026-06-17T11:23:58.717Z"
       },
       {
         "id": "img_sprite_studio_monster_wolf_basic_sprite",
@@ -43185,7 +43187,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/monsters/img_sprite_studio_monster_wolf_basic_sprite-sprite-studio-monster-wolf-basic-sprite.png",
         "createdAt": "2026-06-16T20:27:26.665Z",
-        "updatedAt": "2026-06-17T04:23:37.822Z"
+        "updatedAt": "2026-06-17T11:23:58.888Z"
       },
       {
         "id": "img_sprite_studio_monster_basic_sprite",
@@ -43195,7 +43197,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/monsters/img_sprite_studio_monster_basic_sprite-sprite-studio-monster-basic-sprite.png",
         "createdAt": "2026-06-16T20:27:26.934Z",
-        "updatedAt": "2026-06-17T04:23:38.288Z"
+        "updatedAt": "2026-06-17T11:23:59.137Z"
       },
       {
         "id": "img_sprite_studio_equipment_starter_sword_visual",
@@ -43205,7 +43207,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/equipment/img_sprite_studio_equipment_starter_sword_visual-sprite-studio-equipment-starter-sword-visual.png",
         "createdAt": "2026-06-16T20:27:27.109Z",
-        "updatedAt": "2026-06-17T04:23:38.553Z"
+        "updatedAt": "2026-06-17T11:23:59.308Z"
       },
       {
         "id": "img_sprite_studio_equipment_starter_shield_visual",
@@ -43215,7 +43217,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/equipment/img_sprite_studio_equipment_starter_shield_visual-sprite-studio-equipment-starter-shield-visual.png",
         "createdAt": "2026-06-16T20:27:27.374Z",
-        "updatedAt": "2026-06-17T04:23:38.725Z"
+        "updatedAt": "2026-06-17T11:23:59.580Z"
       },
       {
         "id": "img_sprite_studio_equipment_starter_helmet_visual",
@@ -43225,7 +43227,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/equipment/img_sprite_studio_equipment_starter_helmet_visual-sprite-studio-equipment-starter-helmet-visual.png",
         "createdAt": "2026-06-16T20:27:27.532Z",
-        "updatedAt": "2026-06-17T04:23:38.992Z"
+        "updatedAt": "2026-06-17T11:23:59.729Z"
       },
       {
         "id": "img_sprite_studio_equipment_starter_chest_armor_visual",
@@ -43235,7 +43237,7 @@
         "height": 128,
         "dataUrl": "/assets/upload/images/sprite-studio/equipment/img_sprite_studio_equipment_starter_chest_armor_visual-sprite-studio-equipment-starter-chest-armor-visual.png",
         "createdAt": "2026-06-16T20:27:27.797Z",
-        "updatedAt": "2026-06-17T04:23:39.150Z"
+        "updatedAt": "2026-06-17T11:23:59.979Z"
       },
       {
         "id": "img_sprite_studio_sheet_humanoid_basic_battle",
@@ -43245,7 +43247,7 @@
         "height": 384,
         "dataUrl": "/assets/upload/images/sprite-studio/sheets/img_sprite_studio_sheet_humanoid_basic_battle-sprite-studio-sheet-humanoid-basic-battle.png",
         "createdAt": "2026-06-16T20:27:27.972Z",
-        "updatedAt": "2026-06-17T04:23:39.434Z"
+        "updatedAt": "2026-06-17T11:24:00.134Z"
       },
       {
         "id": "img_sprite_studio_sheet_elf_basic_battle",
@@ -43255,7 +43257,7 @@
         "height": 384,
         "dataUrl": "/assets/upload/images/sprite-studio/sheets/img_sprite_studio_sheet_elf_basic_battle-sprite-studio-sheet-elf-basic-battle.png",
         "createdAt": "2026-06-16T20:27:28.225Z",
-        "updatedAt": "2026-06-17T04:23:39.606Z"
+        "updatedAt": "2026-06-17T11:24:00.403Z"
       },
       {
         "id": "img_sprite_studio_sheet_wolf_basic_battle",
@@ -43265,7 +43267,7 @@
         "height": 384,
         "dataUrl": "/assets/upload/images/sprite-studio/sheets/img_sprite_studio_sheet_wolf_basic_battle-sprite-studio-sheet-wolf-basic-battle.png",
         "createdAt": "2026-06-16T20:27:28.544Z",
-        "updatedAt": "2026-06-17T04:23:39.873Z"
+        "updatedAt": "2026-06-17T11:24:00.568Z"
       },
       {
         "id": "img_sprite_studio_sheet_monster_basic_battle",
@@ -43275,7 +43277,7 @@
         "height": 384,
         "dataUrl": "/assets/upload/images/sprite-studio/sheets/img_sprite_studio_sheet_monster_basic_battle-sprite-studio-sheet-monster-basic-battle.png",
         "createdAt": "2026-06-16T20:27:28.665Z",
-        "updatedAt": "2026-06-17T04:23:40.062Z"
+        "updatedAt": "2026-06-17T11:24:00.857Z"
       }
     ],
     "dialogues": [
@@ -50803,6 +50805,162 @@
           "city_razugar"
         ],
         "conditions": []
+      },
+      {
+        "id": "npc_village_blacksmith_v1",
+        "name": "Кузнец",
+        "status": "active",
+        "kind": "civilian",
+        "race": "human",
+        "gender": "male",
+        "description": "Кузнец в рабочей рубахе и кожаном фартуке.",
+        "adminNotes": "Создано из Asset Composer chibi-tokens-v1. Исходник: assets/village-characters-v1/source-appearances.json. В новой сцене подключены имя/описание/спрайты; сервисы пока задаются ролью экземпляра. Полный перенос NPC combat/quest/trader ещё не выполнен.",
+        "worldSpriteRightUrl": "/assets/village-characters-v1/blacksmith-right.png",
+        "worldSpriteLeftUrl": "/assets/village-characters-v1/blacksmith-left.png",
+        "portraitUrl": "/assets/village-characters-v1/blacksmith-right.png",
+        "portraitImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/blacksmith-right.png"
+        },
+        "fullImageUrl": "/assets/village-characters-v1/blacksmith-right.png",
+        "fullImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/blacksmith-right.png"
+        },
+        "mapBindings": [],
+        "defaultDisposition": "neutral",
+        "isUnique": true,
+        "canRespawn": false,
+        "canFight": false,
+        "canTalk": true,
+        "canTrade": false,
+        "canTrain": false,
+        "canGiveQuests": false,
+        "canBeKilled": false,
+        "dialogues": [],
+        "questBindings": [],
+        "createdAt": "2026-10-21T09:58:38.747223+00:00",
+        "updatedAt": "2026-10-21T09:58:38.747223+00:00",
+        "worldSimTrader": false
+      },
+      {
+        "id": "npc_village_elder_v1",
+        "name": "Старик",
+        "status": "active",
+        "kind": "quest_giver",
+        "race": "human",
+        "gender": "male",
+        "description": "Пожилой житель в зелёном одеянии с седой бородой.",
+        "adminNotes": "Создано из Asset Composer chibi-tokens-v1. Исходник: assets/village-characters-v1/source-appearances.json. В новой сцене подключены имя/описание/спрайты; сервисы пока задаются ролью экземпляра. Полный перенос NPC combat/quest/trader ещё не выполнен.",
+        "worldSpriteRightUrl": "/assets/village-characters-v1/elder-right.png",
+        "worldSpriteLeftUrl": "/assets/village-characters-v1/elder-left.png",
+        "portraitUrl": "/assets/village-characters-v1/elder-right.png",
+        "portraitImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/elder-right.png"
+        },
+        "fullImageUrl": "/assets/village-characters-v1/elder-right.png",
+        "fullImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/elder-right.png"
+        },
+        "mapBindings": [],
+        "defaultDisposition": "neutral",
+        "isUnique": true,
+        "canRespawn": false,
+        "canFight": false,
+        "canTalk": true,
+        "canTrade": false,
+        "canTrain": false,
+        "canGiveQuests": false,
+        "canBeKilled": false,
+        "dialogues": [],
+        "questBindings": [],
+        "createdAt": "2026-10-21T09:58:38.747223+00:00",
+        "updatedAt": "2026-10-21T09:58:38.747223+00:00",
+        "worldSimTrader": false
+      },
+      {
+        "id": "npc_village_guard_v1",
+        "name": "Страж арены",
+        "status": "active",
+        "kind": "guard",
+        "race": "human",
+        "gender": "male",
+        "description": "Страж в кольчуге, синем табарде и открытом стальном шлеме.",
+        "adminNotes": "Создано из Asset Composer chibi-tokens-v1. Исходник: assets/village-characters-v1/source-appearances.json. В новой сцене подключены имя/описание/спрайты; сервисы пока задаются ролью экземпляра. Полный перенос NPC combat/quest/trader ещё не выполнен.",
+        "worldSpriteRightUrl": "/assets/village-characters-v1/guard-right.png",
+        "worldSpriteLeftUrl": "/assets/village-characters-v1/guard-left.png",
+        "portraitUrl": "/assets/village-characters-v1/guard-right.png",
+        "portraitImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/guard-right.png"
+        },
+        "fullImageUrl": "/assets/village-characters-v1/guard-right.png",
+        "fullImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/guard-right.png"
+        },
+        "mapBindings": [],
+        "defaultDisposition": "neutral",
+        "isUnique": true,
+        "canRespawn": false,
+        "canFight": false,
+        "canTalk": true,
+        "canTrade": false,
+        "canTrain": false,
+        "canGiveQuests": false,
+        "canBeKilled": false,
+        "dialogues": [],
+        "questBindings": [],
+        "createdAt": "2026-10-21T09:58:38.747223+00:00",
+        "updatedAt": "2026-10-21T09:58:38.747223+00:00",
+        "worldSimTrader": false
+      },
+      {
+        "id": "npc_village_enemy_v1",
+        "name": "Разбойник",
+        "status": "active",
+        "kind": "enemy",
+        "race": "human",
+        "gender": "male",
+        "description": "Разбойник в кожаной броне со щетиной.",
+        "adminNotes": "Создано из Asset Composer chibi-tokens-v1. Исходник: assets/village-characters-v1/source-appearances.json. В новой сцене подключены имя/описание/спрайты; сервисы пока задаются ролью экземпляра. Полный перенос NPC combat/quest/trader ещё не выполнен.",
+        "worldSpriteRightUrl": "/assets/village-characters-v1/enemy-right.png",
+        "worldSpriteLeftUrl": "/assets/village-characters-v1/enemy-left.png",
+        "portraitUrl": "/assets/village-characters-v1/enemy-right.png",
+        "portraitImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/enemy-right.png"
+        },
+        "fullImageUrl": "/assets/village-characters-v1/enemy-right.png",
+        "fullImageRef": {
+          "type": "image",
+          "src": "/assets/village-characters-v1/enemy-right.png"
+        },
+        "mapBindings": [],
+        "defaultDisposition": "hostile",
+        "isUnique": false,
+        "canRespawn": false,
+        "canFight": true,
+        "canTalk": false,
+        "canTrade": false,
+        "canTrain": false,
+        "canGiveQuests": false,
+        "canBeKilled": true,
+        "dialogues": [],
+        "questBindings": [],
+        "createdAt": "2026-10-21T09:58:38.747223+00:00",
+        "updatedAt": "2026-10-21T09:58:38.747223+00:00",
+        "combat": {
+          "level": 1,
+          "role": "melee",
+          "hp": 36,
+          "damageMin": 6,
+          "damageMax": 6,
+          "skillIds": []
+        },
+        "worldSimTrader": false
       }
     ],
     "quests": [
@@ -88867,8 +89025,8 @@
           "sprite-studio",
           "generated"
         ],
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Starter Sprite Studio V0 visual asset."
       },
       {
@@ -89096,8 +89254,8 @@
           "sprite-studio",
           "generated"
         ],
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Starter Sprite Studio V0 visual asset."
       },
       {
@@ -89213,8 +89371,8 @@
           "sprite-studio",
           "generated"
         ],
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Starter Sprite Studio V0 visual asset."
       },
       {
@@ -89428,7 +89586,7 @@
         },
         "notes": "Starter Sprite Studio V0 visual asset.",
         "schemaVersion": 1,
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "paperdoll": {
           "imageRef": {
             "type": "image",
@@ -89441,7 +89599,7 @@
           "rotation": 0,
           "zLayer": 0
         },
-        "createdAt": "2026-06-17T04:23:42.008Z"
+        "createdAt": "2026-06-17T11:24:02.668Z"
       },
       {
         "id": "body_monster_basic",
@@ -89544,7 +89702,7 @@
         },
         "notes": "Starter Sprite Studio V0 visual asset.",
         "schemaVersion": 1,
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "paperdoll": {
           "imageRef": {
             "type": "image",
@@ -89557,7 +89715,7 @@
           "rotation": 0,
           "zLayer": 0
         },
-        "createdAt": "2026-06-17T04:23:42.008Z"
+        "createdAt": "2026-06-17T11:24:02.668Z"
       }
     ],
     "spriteAnimationSets": [
@@ -89633,8 +89791,8 @@
             "notes": "Source action: attack"
           }
         ],
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Source sheet generated from legacy humanoid drawing module."
       },
       {
@@ -89709,8 +89867,8 @@
             "notes": "Source action: attack"
           }
         ],
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Source sheet generated from legacy humanoid drawing module."
       },
       {
@@ -89785,8 +89943,8 @@
             "notes": "Source action: attack"
           }
         ],
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Source sheet generated from legacy humanoid drawing module."
       },
       {
@@ -89860,8 +90018,8 @@
           }
         ],
         "notes": "Source sheet generated from legacy elf drawing module.",
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z"
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z"
       },
       {
         "id": "animset_wolf_basic_battle",
@@ -89935,8 +90093,8 @@
           }
         ],
         "notes": "Source sheet generated from legacy wolf drawing module.",
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z"
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z"
       },
       {
         "id": "animset_monster_basic_battle",
@@ -90009,10 +90167,12 @@
           }
         ],
         "notes": "Source sheet generated from legacy monster drawing module.",
-        "createdAt": "2026-06-17T04:23:42.008Z",
-        "updatedAt": "2026-06-17T04:23:42.008Z"
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z"
       }
     ],
+    "spriteVectorDocuments": [],
+    "spriteVisualAssets": [],
     "equipmentVisualBindings": [
       {
         "id": "equipment_visual_binding_wpn_axe_wood_01",
@@ -90063,7 +90223,9 @@
           "offsetY": 0
         },
         "createdAt": "2026-06-16T11:59:13.002450Z",
-        "updatedAt": "2026-06-16T11:59:13.002450Z"
+        "updatedAt": "2026-06-16T11:59:13.002450Z",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_wpn_bow_wood_01",
@@ -90114,7 +90276,9 @@
           "offsetY": 0
         },
         "createdAt": "2026-06-16T11:59:13.002450Z",
-        "updatedAt": "2026-06-16T11:59:13.002450Z"
+        "updatedAt": "2026-06-16T11:59:13.002450Z",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_arm_head_cloth_01",
@@ -90165,7 +90329,9 @@
           "offsetY": 0
         },
         "createdAt": "2026-06-16T11:59:13.002450Z",
-        "updatedAt": "2026-06-16T11:59:13.002450Z"
+        "updatedAt": "2026-06-16T11:59:13.002450Z",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_arm_chest_cloth_01",
@@ -90216,7 +90382,9 @@
           "offsetY": 0
         },
         "createdAt": "2026-06-16T11:59:13.002450Z",
-        "updatedAt": "2026-06-16T11:59:13.002450Z"
+        "updatedAt": "2026-06-16T11:59:13.002450Z",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_arm_chest_leather_01",
@@ -90267,7 +90435,9 @@
           "offsetY": 0
         },
         "createdAt": "2026-06-16T11:59:13.002450Z",
-        "updatedAt": "2026-06-16T11:59:13.002450Z"
+        "updatedAt": "2026-06-16T11:59:13.002450Z",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_shield_argos_private_01",
@@ -90323,9 +90493,11 @@
           "rotation": 0,
           "zLayer": 0
         },
-        "createdAt": "2026-06-17T04:23:42.009Z",
-        "updatedAt": "2026-06-17T04:23:42.009Z",
-        "notes": "Starter Sprite Studio V0 equipment visual asset."
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
+        "notes": "Starter Sprite Studio V0 equipment visual asset.",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_helmet_argos_private_01",
@@ -90381,9 +90553,11 @@
           "rotation": 0,
           "zLayer": 0
         },
-        "createdAt": "2026-06-17T04:23:42.009Z",
-        "updatedAt": "2026-06-17T04:23:42.009Z",
-        "notes": "Starter Sprite Studio V0 equipment visual asset."
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
+        "notes": "Starter Sprite Studio V0 equipment visual asset.",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "id": "equipment_visual_binding_starter_sword_01",
@@ -90394,7 +90568,7 @@
         ],
         "weaponGripType": "one_handed",
         "equipmentSlot": "rightHand",
-        "createdAt": "2026-06-17T04:23:42.008Z",
+        "createdAt": "2026-06-17T11:24:02.668Z",
         "defaultForItem": true,
         "paperdoll": {
           "imageRef": {
@@ -90423,7 +90597,7 @@
           "rotation": 0,
           "zLayer": 0
         },
-        "updatedAt": "2026-06-17T04:23:42.008Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "schemaVersion": 1,
         "itemId": "starter_sword_01",
         "name": "Starter Sword Binding",
@@ -90441,7 +90615,9 @@
           "zLayer": 0
         },
         "compatibleRaceIds": [],
-        "notes": "Starter Sprite Studio V0 equipment visual asset."
+        "notes": "Starter Sprite Studio V0 equipment visual asset.",
+        "supportedActions": [],
+        "twoHanded": false
       },
       {
         "compatibleBodyTypes": [
@@ -90496,10 +90672,12 @@
         "schemaVersion": 1,
         "notes": "Starter Sprite Studio V0 equipment visual asset.",
         "itemId": "starter_leather_armor_01",
-        "updatedAt": "2026-06-17T04:23:42.009Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "name": "Starter Leather Armor Binding",
         "id": "equipment_visual_binding_starter_leather_armor_01",
-        "createdAt": "2026-06-17T04:23:42.009Z"
+        "createdAt": "2026-06-17T11:24:02.668Z",
+        "supportedActions": [],
+        "twoHanded": false
       }
     ],
     "spriteProfiles": [
@@ -90526,7 +90704,7 @@
           "generated"
         ],
         "createdAt": "2026-06-16T11:59:13.002450Z",
-        "updatedAt": "2026-06-17T04:23:42.009Z",
+        "updatedAt": "2026-06-17T11:24:02.668Z",
         "notes": "Starter Sprite Studio V0 demo profile backed by generated visual assets."
       },
       {

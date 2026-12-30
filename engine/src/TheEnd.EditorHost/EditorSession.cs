@@ -231,7 +231,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
         if (Project is not { } p) return null;
         entry = ChibiScale.Sized(entry, p); // new objects come at the height the project's chibi table gives
         var source = Library.Find(entry.Id);
-        var png = await Stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, 1024);
+        var png = await Stills.StillAsync(source.File, source.X, source.Y, source.Width, source.Height, VolcanoKit.Craters(entry.Id).Length > 0 ? 2560 : 1024); // a whole volcano at the size of a tree would be a blur
         var asset = Repository.ImportLibraryStill(p.Id, png);
         var prefabId = ("prefab-lib-" + entry.Id)[..Math.Min(100, ("prefab-lib-" + entry.Id).Length)];
         var layer = entry.Category == "surface" ? WorldLaw.GroundLayer : 0;

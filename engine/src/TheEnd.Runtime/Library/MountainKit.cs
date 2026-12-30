@@ -28,6 +28,9 @@ public static class MountainKit
 
     private static readonly Dictionary<string, Dictionary<string, CoverPlant[]>> Kits = Read();
     private const string Pack_ = "mount_kit_v1_";
+    /// <summary>Single rocks for the edges of a passage: of the mountain itself where its kit is drawn.</summary>
+    internal static CoverPlant[] CragsOf(string cover) => Kits.ContainsKey(cover) ? Parts(cover, "crag") : Kits.Values.First()["crag"];
+    internal static IEnumerable<CoverPlant> Crags => Kits.Values.SelectMany(k => k["crag"]);
     /// <summary>The parts of one role of a kit.</summary>
     internal static CoverPlant[] Parts(string cover, string role) => Kits[cover][role];
     private static Dictionary<string, Dictionary<string, CoverPlant[]>> Read()

@@ -47,7 +47,7 @@ public sealed class MotionView
                     // Up and down stairs smoothly too; through a door at once, as the place itself.
                     double a = Find(before.World.Actors, i, actor.Id)?.Up ?? 0, b = Find(after.World.Actors, i, actor.Id)?.Up ?? 0; up = Math.Abs(b - a) > 1 ? b : a + (b - a) * part;
                 }
-                return actor with { X = x, Z = z, Up = up is > 0 ? up : null, ActionTime = actor.Action is "idle" or "dead" ? actor.ActionTime : actor.ActionTime + ahead };
+                return actor with { X = x, Z = z, Up = up is > 0 ? up : null, ActionTime = actor.Action is "idle" or "dead" || actor.Stuck is not null ? actor.ActionTime : actor.ActionTime + ahead };
             })],
             Effects = newest.Effects.Count == 0 ? newest.Effects : [.. newest.Effects.Select(effect =>
             {

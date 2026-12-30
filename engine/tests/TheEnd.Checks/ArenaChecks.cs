@@ -54,11 +54,11 @@ static class ArenaChecks
         // Lots one after another, a mixed one last.
         w = Begin("waves"); check(Foes(w).Count == 1, "arena in waves: the first lot is alone");
         void Kill(GameWorld at, double most) { for (var t = 0.0; t < most && at.State().Arena is not null; t += .2) { if (Foes(at).Find(a => a.Action != "dead") is { } foe && at.State().Actors[0].Order == "none") at.Input(new() { Type = "attack", TargetId = foe.Id }); For(at, .2); } }
-        Kill(w, 120); check(w.State().Arena is null && w.State().Gold == 10 && Foes(w).Count == 3 && w.State().Log.Any(e => e.Text.Contains("Волна 2/2")), "arena in waves: the second lot is of two, and the win pays once");
+        Kill(w, 120); check(!w.CombatMode, "arena: with the win the weapon is put away"); check(w.State().Arena is null && w.State().Gold == 10 && Foes(w).Count == 3 && w.State().Log.Any(e => e.Text.Contains("Волна 2/2")), "arena in waves: the second lot is of two, and the win pays once");
 
         // Beaten: stopped by the master, back beside them, nothing lost.
         w = Begin("clad1", 30); var before = w.State().Actors[0]; for (var t = 0; t < 60 && w.State().Arena is not null; t++) For(w, 1); var after = w.State().Actors[0];
-        check(w.State().Arena is null && after.Hp == after.MaxHp && Math.Abs(after.X - 20) < 3 && w.State().Gold == 0 && Foes(w).All(a => a.Action == "dead") && w.State().Log.Any(e => e.Text.Contains("Стой")), "arena: a beaten hero stands beside the master again, whole, and gets nothing");
+        check(!w.CombatMode, "arena: so it is with a defeat"); check(w.State().Arena is null && after.Hp == after.MaxHp && Math.Abs(after.X - 20) < 3 && w.State().Gold == 0 && Foes(w).All(a => a.Action == "dead") && w.State().Log.Any(e => e.Text.Contains("Стой")), "arena: a beaten hero stands beside the master again, whole, and gets nothing");
         For(w, 1); w.Input(new() { Type = "interact", TargetId = "master-1" }); For(w, 2); check(w.State().ActiveDialogue is not null, "arena: one can ask for another fight at once");
         w = Begin("pair"); For(w, 3); var again = GameWorld.Restore(World(), w.State(), 0); For(again, 1); check(again.State().Arena is not null && Foes(again).Count == 2, "arena: a game saved in the middle of a fight goes on with it");
 

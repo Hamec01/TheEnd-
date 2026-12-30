@@ -772,7 +772,8 @@ public sealed class TerrainPanel : ContentControl
     {
         var stack = new StackPanel();
         stack.Children.Add(Ui.Title("Ландшафт и проходимость"));
-        var material = "grass"; double radius = 2; var active = false;
+        var material = "grass"; double radius = 2; var active = false; Slider? radiusSlider = null;
+        void SetRadius(double metres) { if (radiusSlider is not null) radiusSlider.Value = Math.Log(metres); }
         var state = Ui.Label("Кисть земли выключена.", true);
         string NameOf(string id) => TerrainMaterials.Find(id)?.Name ?? id;
         void Push() { viewport.SetTool(active ? "terrain" : "select", material, radius, 0, 15); state.Text = active ? $"Кисть: {NameOf(material)}, радиус {radius:0.0} м. Ведите левой кнопкой по карте." : "Кисть земли выключена."; }
@@ -880,17 +881,17 @@ public sealed class TerrainPanel : ContentControl
         // Choosing what ridge to draw means wanting to draw it: the brush of the mountains is taken up, whatever was in hand.
         void TakeRidge() { if (rockBrush is not null) rockBrush.IsChecked = true; toggle.IsChecked = true; }
         // Grounds drawn with the terrain pack's tiles; below them the rule brushes, which change only how the ground is walked.
-        foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Лес", new[] { "forest" }), ("Горы", new[] { "mountain", "cover_erase" }), ("Высота", new[] { "height" }), ("Правила и ластик", new[] { "mask", "erase" }) })
+        foreach (var (title, kinds) in new[] { ("Земля", new[] { "paint" }), ("Лес", new[] { "forest" }), ("Горы", new[] { "mountain", "cover_erase" }), ("Проход", new[] { "pass" }), ("Подъём на обрыв (щелчок по стене)", new[] { "climb" }), ("Туман", new[] { "mist" }), ("Высота", new[] { "height" }), ("Правила и ластик", new[] { "mask", "erase" }) })
         {
             var group = new GroupBox { Header = title }; var materials = new WrapPanel(); group.Content = materials; stack.Children.Add(group);
             foreach (var m in TerrainMaterials.All.Where(m => kinds.Contains(m.Kind) && !(m.Kind == "mountain" && TerrainCovers.Rows[m.Id].Length == 0)))
             {
                 var swatch = new System.Windows.Shapes.Rectangle { Width = 10, Height = 10, Margin = new Thickness(0, 0, 4, 0), Fill = new SolidColorBrush(Color.FromRgb(m.Base.R, m.Base.G, m.Base.B)) };
                 var label = new StackPanel { Orientation = Orientation.Horizontal }; label.Children.Add(swatch); label.Children.Add(new TextBlock { Text = m.Name, Foreground = Ui.Text });
-                var rules = m.Kind == "height" ? m.Id switch { "height_raise" => $"поднимает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_lower" => $"опускает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_flat" => "ровняет до высоты, где начат мазок", "height_cliff" => $"стенка {Relief.Cliff:0.#} м по краю мазка, не пройти; новый мазок рядом продолжает ту же стенку, на воде — водопад", "height_cliff_high" => $"стенка {Relief.HighCliff:0.#} м по краю мазка, не пройти; новый мазок рядом продолжает ту же стенку, на воде — водопад", _ => "сглаживает бугры и ямы" } : m.Kind == "forest" ? "растёт поверх земли, деревья не пускают" : m.Kind == "mountain" ? "стоят поверх земли, не пройти" : m.Kind == "cover_erase" ? "стирает лес и горы, землю не трогает" : m.Kind == "erase" ? "стирает всё, что нарисовано раньше: землю, дороги, лес, горы, подъёмы и обрывы" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
+                var rules = m.Kind == "climb" ? "щёлкните по стене обрыва, обращённой вниз экрана: встанет у её края и откроет путь наверх; ещё один щелчок по ней убирает, щелчок другим видом заменяет" : m.Kind == "mist" ? "низкий туман, медленно плывёт в игре; в редакторе видна бледная дымка; ходить не мешает; «Ластик» убирает" : m.Kind == "pass" ? "прорезает горы, камни, лес и обрывы; земля остаётся своей; воду, дома и стены не трогает. Гора или обрыв поверх снова закроет" : m.Kind == "height" ? m.Id switch { "height_raise" => $"поднимает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_lower" => $"опускает землю: на {Relief.Push * 100:0}% радиуса за мазок", "height_flat" => "ровняет до высоты, где начат мазок", "height_cliff" => $"стенка {Relief.Cliff:0.#} м по краю мазка, не пройти; новый мазок рядом продолжает ту же стенку, на воде — водопад", "height_cliff_high" => $"стенка {Relief.HighCliff:0.#} м по краю мазка, не пройти; новый мазок рядом продолжает ту же стенку, на воде — водопад", _ => "сглаживает бугры и ямы" } : m.Kind == "forest" ? "растёт поверх земли, деревья не пускают" : m.Kind == "mountain" ? "стоят поверх земли, не пройти" : m.Kind == "cover_erase" ? "стирает лес и горы, землю не трогает" : m.Kind == "erase" ? "стирает всё, что нарисовано раньше: землю, дороги, лес, горы, подъёмы и обрывы" : (m.Passability switch { "water" => "не пройти", "blocked" => "не пройти", _ => "проходимо" }) + (m.Speed is { } speed ? $", скорость ×{speed:0.##}" : "");
                 var button = new RadioButton { Content = label, GroupName = "terrain", IsChecked = m.Id == material, Margin = new Thickness(4), ToolTip = $"{m.Name}: {rules}" };
                 System.Windows.Automation.AutomationProperties.SetName(button, m.Name);
-                var key = m.Id; button.Checked += (_, _) => { material = key; Push(); }; if (key == "mount_rock") rockBrush = button;
+                var key = m.Id; button.Checked += (_, _) => { material = key; if (key == PassKit.Brush && radius is < PassKit.Narrowest or > PassKit.Widest) SetRadius(PassKit.Usual); if (ClimbKit.Is(key)) SetRadius(ClimbKit.Radius); Push(); }; if (key == "mount_rock") rockBrush = button;
                 materials.Children.Add(button);
             }
             if (title == "Горы") stack.Children.Add(Mountains());
@@ -922,10 +923,10 @@ public sealed class TerrainPanel : ContentControl
         }
         // Each step of the slider multiplies: fine for a path, and still reaching the size of a continent's coast.
         var size = Ui.Label($"{radius:0.0} м");
-        stack.Children.Add(Ui.SliderRow("Радиус", Math.Log(.2), Math.Log(500), Math.Log(radius), "", v => { var r = Math.Exp(v); radius = r < 10 ? Math.Round(r, 1) : Math.Round(r); size.Text = $"{radius:0.#} м"; Push(); }).Element);
+        var radiusRow = Ui.SliderRow("Радиус", Math.Log(.2), Math.Log(500), Math.Log(radius), "", v => { var r = Math.Exp(v); radius = r < 10 ? Math.Round(r, 1) : Math.Round(r); size.Text = $"{radius:0.#} м"; Push(); }); radiusSlider = radiusRow.Slider; stack.Children.Add(radiusRow.Element);
         stack.Children.Add(size);
         stack.Children.Add(state);
-        stack.Children.Add(Ui.Label("Земля рисуется тайлами пака terrain-pack-v1 с живым краем; поздний мазок ложится поверх. «Вода» и «Глубокая вода» не пускают; «Мелководье», «Болото», «Грязь», «Снег», «Песок» замедляют; «Дорога» ускоряет (×1.25). «Проход» открывает путь поверх воды и преград, «Преграда» закрывает, «Опасность» предупреждает — их видно только в редакторе. «Ластик» стирает мазки. Один мазок — одно «Отменить». Кисти «Высота» двигают землю вверх и вниз: на склонах ложатся свет и тень, в гору герой идёт медленнее. Лес и горы — области: каждое дерево движок ставит сам, на одном месте всегда одно и то же; в воде, на дороге и у домов ничего не растёт.", true, 11));
+        stack.Children.Add(Ui.Label("Земля рисуется тайлами пака terrain-pack-v1 с живым краем; поздний мазок ложится поверх. «Вода» и «Глубокая вода» не пускают; «Мелководье», «Болото», «Грязь», «Снег», «Песок» замедляют; «Дорога» ускоряет (×1.25). «Проход» прорезает горы, камни, лес и обрывы полосой 2–12 м. «Проходимо» открывает путь поверх воды и преград, «Преграда» закрывает, «Опасность» предупреждает — их видно только в редакторе. «Ластик» стирает мазки. Один мазок — одно «Отменить». Кисти «Высота» двигают землю вверх и вниз: на склонах ложатся свет и тень, в гору герой идёт медленнее. Лес и горы — области: каждое дерево движок ставит сам, на одном месте всегда одно и то же; в воде, на дороге и у домов ничего не растёт.", true, 11));
         Content = Ui.Scroll(stack);
     }
 }

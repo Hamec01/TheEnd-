@@ -34,7 +34,7 @@ public static class TalkView
         var front = speaking is not null && others.Contains(speaking) ? speaking : others[0];
         var back = others.Where(o => o != front).Take(Behind).ToList();
         for (var i = back.Count - 1; i >= 0; i--) root.Children.Add(Circle(back[i], NameOf(back[i], project), face, circle, left: false, lit: false, 8 + (i + 1) * circle * .1, 8 + (i + 1) * circle * .34));
-        root.Children.Add(Circle(front, NameOf(front, project), face, circle, left: false, lit: speaking == front, 8, 8));
+        if (project.Characters.Any(c => c.Id == front)) root.Children.Add(Circle(front, NameOf(front, project), face, circle, left: false, lit: speaking == front, 8, 8)); // the author alone has no face
         root.Children.Add(Circle(GameWorld.PlayerId, project.Characters.FirstOrDefault(c => c.Role == "player")?.Name ?? "Герой", face, circle, left: true, lit: speaking == GameWorld.PlayerId, 8, 8));
         AutomationProperties.SetName(root, "Разговор");
         return root;
@@ -60,16 +60,35 @@ public static class TalkView
 
     private static StackPanel Words(ActiveDialogueState talk, Action<string> choose, Action leave)
     {
-        var stack = new StackPanel { MaxWidth = 1000, HorizontalAlignment = HorizontalAlignment.Left };
+        var stack = new StackPanel { MaxWidth = 1000, HorizontalAlignment = HorizontalAlignment.Left }; var answers = new StackPanel();
         if (talk.SpeakerName.Length > 0) stack.Children.Add(new TextBlock { Text = talk.SpeakerName, FontSize = 18, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, Margin = new Thickness(8, 0, 0, 4) });
         stack.Children.Add(new TextBlock { Text = talk.Text, FontSize = 18, TextWrapping = TextWrapping.Wrap, Foreground = Ui.Text, FontStyle = talk.SpeakerId is null ? FontStyles.Italic : FontStyles.Normal, Margin = new Thickness(8, 0, 0, 10) });
+        stack.Children.Add(Gauge(talk, answers)); stack.Children.Add(answers);
         for (var i = 0; i < talk.Choices.Count; i++)
         {
             var choice = talk.Choices[i];
-            stack.Children.Add(Answer(choice.Available ? $"{i + 1}. {choice.Text}" : $"{i + 1}. 🔒 {choice.Text} — {choice.LockedReason ?? "сейчас недоступно"}", choice.Available, () => choose(choice.Id)));
+            answers.Children.Add(Answer(choice.Available ? $"{i + 1}. {choice.Text}" : $"{i + 1}. 🔒 {choice.Text} — {choice.LockedReason ?? "сейчас недоступно"}", choice.Available, () => { if (TalkPace.Ready(talk)) choose(choice.Id); }));
         }
-        if (talk.Choices.Count == 0) stack.Children.Add(Answer("1. Закончить разговор", true, leave));
+        if (talk.Choices.Count == 0) answers.Children.Add(Answer("1. Закончить разговор", true, () => { if (TalkPace.Ready(talk)) leave(); }));
         return stack;
+    }
+    /// <summary>The bar over the answers: it fills while the line may not be passed yet; where the answer is awaited, it runs out after that.</summary>
+    private static FrameworkElement Gauge(ActiveDialogueState talk, StackPanel answers)
+    {
+        const double wide = 260; var hurried = talk.AnswerSeconds is not null; var gold = Ui.Accent; var red = Frozen(Color.FromRgb(214, 78, 52));
+        var fill = new Rectangle { Fill = gold, Width = 0, HorizontalAlignment = HorizontalAlignment.Left, RadiusX = 2, RadiusY = 2 };
+        var bar = new Border { Width = hurried ? wide * 2 : wide, Height = hurried ? 8 : 5, Background = Shade, BorderBrush = Edge, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(8, 0, 0, 6), Child = fill };
+        AutomationProperties.SetName(bar, hurried ? "Время на ответ" : "Можно отвечать");
+        var ended = System.Diagnostics.Stopwatch.StartNew(); var had = talk.AnswerLeft ?? talk.AnswerSeconds ?? 0; var full = bar.Width - 2;
+        void Show()
+        {
+            var share = TalkPace.Share(talk); answers.Opacity = .4 + .6 * share;
+            if (hurried) { var left = Math.Clamp((had - ended.Elapsed.TotalSeconds) / talk.AnswerSeconds!.Value, 0, 1); fill.Width = full * left; fill.Fill = left < .35 ? red : gold; }
+            else { fill.Width = full * share; bar.Opacity = share >= 1 ? .25 : 1; if (share >= 1) CompositionTarget.Rendering -= Frame; }
+        }
+        void Frame(object? sender, EventArgs e) => Show();
+        bar.Loaded += (_, _) => CompositionTarget.Rendering += Frame; bar.Unloaded += (_, _) => CompositionTarget.Rendering -= Frame; Show();
+        return bar;
     }
     /// <summary>An answer is a line of text that lights up under the mouse.</summary>
     private static Button Answer(string text, bool available, Action act)

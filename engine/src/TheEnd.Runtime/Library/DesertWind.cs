@@ -7,7 +7,7 @@ public readonly record struct Tumbleweed(double X, double Z, double High, double
 /// The wind of the desert, worked out from the place and the time alone: nothing is kept, so it costs the same on any map.
 /// It comes in gusts from the west, as <see cref="WindLaw"/> bends the trees, and between them the desert is still.
 /// </summary>
-public static class DesertWind
+public static partial class DesertWind
 {
     /// <summary>Metres a second the gusts travel.</summary>
     public const double Speed = 6;

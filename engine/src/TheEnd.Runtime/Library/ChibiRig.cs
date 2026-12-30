@@ -8,7 +8,12 @@ public sealed record RigMouth(int[] Rect, double[] Local, double[] Size);
 public sealed record RigLook(string Id, string Name, string Age, int Skin, IReadOnlyDictionary<string, string> Slots, string Sheet, IReadOnlyDictionary<string, int[]> Heads, string? MouthSheet = null, IReadOnlyDictionary<string, RigMouth>? Mouths = null);
 public sealed record RigClip(string Name, string Label, double Fps, double DurationMs, bool Loops, IReadOnlyList<IReadOnlyDictionary<string, double[]>> Frames, IReadOnlyList<string> Faces, IReadOnlyDictionary<string, IReadOnlyList<(double TimeMs, string Slot)>> Depth);
 /// <summary>A quad in Composer units, feet at the origin: a..f map its local (0..Width, 0..Height) to the character's space.</summary>
-public readonly record struct RigQuad(string Module, string Texture, int SourceX, int SourceY, int SourceWidth, int SourceHeight, bool Mirror, double A, double B, double C, double D, double E, double F, double Width, double Height);
+public readonly record struct RigQuad(string Module, string Texture, int SourceX, int SourceY, int SourceWidth, int SourceHeight, bool Mirror, double A, double B, double C, double D, double E, double F, double Width, double Height)
+{
+    /// <summary>For a picture cut out of a larger one: where it lies in it and how large that one is. A face under a mask is the face of a whole head: wounds and the portrait go by the head.</summary>
+    public (double X, double Y, double Width, double Height)? CutFrom { get; init; }
+    public RigQuad Whole => CutFrom is not { } cut ? this : this with { CutFrom = null, E = E - A * cut.X - C * cut.Y, F = F - B * cut.X - D * cut.Y, Width = cut.Width, Height = cut.Height };
+}
 /// <summary>What a sprite batch needs: top-left corner, rotation and per-pixel scale, in Composer units.</summary>
 public readonly record struct RigSprite(double X, double Y, double Rotation, double ScaleX, double ScaleY, bool FlipHorizontally);
 
@@ -191,13 +196,21 @@ public sealed class ChibiRig
             Add("", DepthSlots["BODY_FRONT"], Placed(UnderHead, "head", [1, 0, 0, 1, headRect[0] + headRect[2] * from / bare[2], headRect[1] + headRect[3] * down / bare[3]], look.Sheet,
                 [bare[0] + from, bare[1] + down, wide, bare[3] - down], false, headRect[2] * wide / bare[2], headRect[3] * (bare[3] - down) / bare[3]), HeadOrder - .5);
         }
-        if (cell is not null)
+        // A loose mask closes the head: only the face shows from under it, for hair would stick out through the iron and brows over the slits.
+        if (!baked && cell is not null && hat is not null && Modules.TryGetValue(hat, out var mask) && mask.Head && mask.Local is not null)
+        {
+            var right = Math.Min(FaceRight, (mask.Local[4] + mask.Size[0] - 5 - headRect[0]) / headRect[2]); int down = (int)(cell[3] * FaceTop), from = (int)(cell[2] * FaceLeft), wide = (int)(cell[2] * right) - from;
+            Add("", DepthSlots["BODY_FRONT"], Placed("head", "head", [1, 0, 0, 1, headRect[0] + headRect[2] * from / cell[2], headRect[1] + headRect[3] * down / cell[3]], look.Sheet,
+                [cell[0] + from, cell[1] + down, wide, cell[3] - down], false, headRect[2] * wide / cell[2], headRect[3] * (cell[3] - down) / cell[3])
+                with { CutFrom = (headRect[2] * from / cell[2], headRect[3] * down / cell[3], headRect[2], headRect[3]) }, HeadOrder);
+        }
+        else if (cell is not null)
             Add("", DepthSlots["BODY_FRONT"], Placed("head", "head", [1, 0, 0, 1, headRect[0], headRect[1]], look.Sheet, cell, false, headRect[2], headRect[3]), HeadOrder);
         if (look.Mouths is not null && look.MouthSheet is not null)
         {
             // A known closed helmet has no mouth cell. Unknown loose hats cover the bare mouth as they cover the bare head.
             var mouthHat = look.Heads.ContainsKey((hat ?? "") + "/neutral") ? hat ?? "" : "";
-            var mouth = look.Mouths.GetValueOrDefault(mouthHat + "/" + face) ?? look.Mouths.GetValueOrDefault(mouthHat + "/" + headFace);
+            var mouth = look.Mouths.GetValueOrDefault(mouthHat + "/" + face) ?? (face.Contains(':') ? look.Mouths.GetValueOrDefault(mouthHat + "/neutral" + face[face.IndexOf(':')..]) : null) ?? look.Mouths.GetValueOrDefault(mouthHat + "/" + headFace);
             if (mouth is not null) Add("", DepthSlots["BODY_FRONT"], Placed("mouth", "head", mouth.Local, look.MouthSheet, mouth.Rect, false, mouth.Size[0], mouth.Size[1]), HeadOrder + .25);
         }
         if (!baked && hat is not null && Modules.TryGetValue(hat, out var loose) && loose.Local is not null)

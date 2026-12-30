@@ -16,6 +16,7 @@ public static class GameplayRules
         var zoneIds = p.Zones.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var questIds = p.Quests.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var interactionIds = p.QuestInteractions.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        var sceneIds = p.Scenes.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var dialogueIds = p.Dialogues.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var archetypeIds = p.NpcArchetypes.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
         var settlementIds = p.Settlements.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
@@ -43,6 +44,8 @@ public static class GameplayRules
         foreach (var s in p.Skills.Where(s => s.Shape == GameWorld.Leap && (s.Radius <= 0 || s.Range <= 0))) Error($"skills[{s.Id}].radius", $"Прыжку «{s.Name}» нужны дальность и круг удара больше нуля.");
         foreach (var s in p.Skills.Where(s => s.Shape == GameWorld.Slam && (s.Radius <= 0 || s.Range <= 0))) Error($"skills[{s.Id}].radius", $"Удару «{s.Name}» нужны дальность и круг удара больше нуля.");
         foreach (var s in p.Skills.Where(s => SkillRules.IsPassive(s) && s is not ({ RunSpeed: > 0 } or { RunSaving: > 0 } or { EveryShot: > 1, ShotFactor: > 1 }))) Warn($"skills[{s.Id}]", $"Пассивное умение «{s.Name}» ничего не меняет.");
+        foreach (var s in p.Skills.Where(s => s.Shape == GameWorld.Heal && (s.HealShare ?? 0) <= 0)) Error($"skills[{s.Id}].healShare", $"Лечение «{s.Name}» ничего не возвращает: задайте долю здоровья.");
+        foreach (var c in p.Characters.Where(c => c.Rises?.DiesBesideId is { Length: > 0 } beside && !p.Placements.Any(q => q.Id == beside))) Error($"characters[{c.Id}].rises.diesBesideId", $"«{c.Name}» должен умереть рядом с тем, чего нет на карте.");
         foreach (var c in p.Characters)
         {
             if (c.Role == "hostile" && c.RewardXp > 0 && c.Level is null) Warn($"characters[{c.Id}].level", $"У врага «{c.Name}» не задан уровень: он считается врагом 1 уровня, и опыт за него падает, как только герой вырастет.");
@@ -171,6 +174,9 @@ public static class GameplayRules
                 case "start_dialogue":
                     if (!dialogueIds.Contains(eff.TargetId)) Error(path, $"«{ownerName}»: эффект 'start_dialogue' ссылается на неизвестный диалог «{eff.TargetId}».");
                     break;
+                case "follow_hero" or "hunt_hero" when !characters.ContainsKey(eff.TargetId): Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестного персонажа «{eff.TargetId}»."); break;
+                case "play_scene" when !sceneIds.Contains(eff.TargetId): Error(path, $"«{ownerName}»: сцены «{eff.TargetId}» нет."); break;
+                case "hunt_hero" when !string.IsNullOrEmpty(eff.SecondaryId) && !sceneIds.Contains(eff.SecondaryId): Error(path, $"«{ownerName}»: сцены «{eff.SecondaryId}» нет."); break;
                 case "open_vacancy" or "assign_vacancy" or "change_settlement_metric":
                     if (!settlementIds.Contains(eff.TargetId)) Error(path, $"«{ownerName}»: эффект '{eff.Type}' ссылается на неизвестное поселение «{eff.TargetId}».");
                     break;
@@ -342,8 +348,7 @@ public static class GameplayRules
             foreach (var o in q.Objectives.Concat(q.Steps.SelectMany(s => s.Objectives)))
             {
                 var at = $"{path}.objectives[{o.Id}]";
-                if (o.Type == GameWorld.UnsupportedQuestObjective)
-                    Warn(at, $"Квест «{q.Name}»: цель '{o.Type}' пока не работает: выполнить её в игре нельзя.", "quest.objective.unsupported");
+                if (o.Type == "escort" && (o.TargetX is null || o.TargetZ is null)) Error(at, $"Квест «{q.Name}»: у цели «{o.Text}» не сказано, куда вести.", "quest.objective.escort_where");
                 switch (o.Type)
                 {
                     case "talk" or "defeat" or "kill" or "escort" when !characters.ContainsKey(o.TargetId) && !(o.Type == "kill" && o.TargetId.StartsWith(GameWorld.KindTarget, StringComparison.Ordinal) && characters.Values.Any(c => Library.Beasts.BeastOf(c.MotionSet) is { } b && GameWorld.KindTarget + Library.Beasts.KindOf(b) == o.TargetId)): Error(at, $"Квест «{q.Name}»: персонаж «{o.TargetId}» не существует."); break;
@@ -509,6 +514,12 @@ public static class GameplayRules
             }
         }
 
+        foreach (var told in p.Scenes)
+        {
+            foreach (var line in told.Lines) if (!string.IsNullOrEmpty(line.SpeakerCharacterId) && !characters.ContainsKey(line.SpeakerCharacterId)) Error($"scenes[{told.Id}]", $"Сцена «{told.Name}»: говорит неизвестный персонаж «{line.SpeakerCharacterId}».");
+            for (var i = 0; i < told.EndEffects.Count; i++) CheckEffect(told.EndEffects[i], $"scenes[{told.Id}].endEffects[{i}]", told.Name);
+        }
+        foreach (var home in p.Placements) if (home.Overrides?.Presence is { } lives) foreach (var place in lives.Places) foreach (var c in place.Conditions) CheckCondition(c, $"placements[{home.Id}].presence", home.Name ?? home.Id);
         // Validate Dialogues (P3-004 / P3-005 / DLG-01..DLG-06)
         var allowedDialogueTokens = new HashSet<string>(StringComparer.Ordinal)
         {

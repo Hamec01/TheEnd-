@@ -14,6 +14,11 @@ public static class WeatherChecks
         check(jump < .03 && Bright(0) > 1.3, "weather: the light changes without jumps and a night can be seen through");
         check(new long[] { 4, 5, 9, 10, 17, 18, 21, 22 }.Select(DayLight.Name).SequenceEqual(["ночь", "утро", "утро", "день", "день", "вечер", "вечер", "ночь"]), "weather: parts of the day have names");
 
+        // The suns and the moon: there and back in a day, no jump while anything can be seen of it.
+        var leap = 0.0; for (var h = 0.0; h < 24; h += .01) { SkyLight a = Suns.At(h), b = Suns.At(h + .01); leap = Math.Max(leap, Math.Max(Math.Abs(a.Strength - b.Strength), Math.Min(a.Strength, b.Strength) < .002 ? 0 : Math.Abs(a.Along - b.Along) * .3)); }
+        check(leap < .01 && Suns.At(7).Along < -.7 && Math.Abs(Suns.At(9.75).Along) < .01 && Suns.At(13).Along > .9 && Suns.At(14).Along > .9 && Math.Abs(Suns.At(17.25).Along) < .01 && Suns.At(20).Along < -.7, $"suns: the shadow swings to the right and back without a jump ({leap:0.0000})");
+        check((Suns.At(8).Name, Suns.At(16).Name, Suns.At(23).Name, Suns.At(3).Name) == ("Солариус", "Люминор", "Аргентия", "Аргентия") && Suns.At(12).Strength > Suns.At(1).Strength * 1.8 && Suns.At(1).Strength > .1 && Suns.At(12, 1).Strength < .1 && Suns.At(0) == Suns.At(24), "suns: Solarius, then Luminor, at night Argentia with a weaker shadow; rain takes them away");
+
         long longest = 0, raining = 0, showers = 0, periods = 400, gap = long.MaxValue;
         for (ulong seed = 1; seed <= 5; seed++)
         {
