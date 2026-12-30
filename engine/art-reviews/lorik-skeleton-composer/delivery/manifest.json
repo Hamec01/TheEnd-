@@ -1,0 +1,1159 @@
+{
+  "pack": "lorik-skeleton-v1",
+  "parts": {
+    "skull": {
+      "file": "skull.png",
+      "pivot": [
+        116.5,
+        234.4
+      ],
+      "metres": 1.12,
+      "width": 233,
+      "height": 264
+    },
+    "skull_angry": {
+      "file": "skull_angry.png",
+      "pivot": [
+        109.5,
+        234.4
+      ],
+      "metres": 1.12,
+      "width": 219,
+      "height": 264
+    },
+    "skull_sad": {
+      "file": "skull_sad.png",
+      "pivot": [
+        115.5,
+        234.4
+      ],
+      "metres": 1.12,
+      "width": 231,
+      "height": 264
+    },
+    "skull_pain": {
+      "file": "skull_pain.png",
+      "pivot": [
+        118,
+        234.4
+      ],
+      "metres": 1.12,
+      "width": 236,
+      "height": 264
+    },
+    "ribs": {
+      "file": "ribs.png",
+      "pivot": [
+        85.5,
+        220
+      ],
+      "metres": 0.72,
+      "width": 171,
+      "height": 224
+    },
+    "arm": {
+      "file": "arm.png",
+      "pivot": [
+        16.8,
+        41
+      ],
+      "metres": 0.8,
+      "width": 264,
+      "height": 82
+    },
+    "arm_fist": {
+      "file": "arm_fist.png",
+      "pivot": [
+        16.8,
+        35.5
+      ],
+      "metres": 0.8,
+      "width": 264,
+      "height": 71
+    },
+    "bone": {
+      "file": "bone.png",
+      "pivot": [
+        74,
+        74
+      ],
+      "metres": 0.42,
+      "width": 148,
+      "height": 148
+    },
+    "bone_1": {
+      "file": "bone_1.png",
+      "pivot": [
+        74,
+        74
+      ],
+      "metres": 0.42,
+      "width": 148,
+      "height": 148
+    },
+    "bone_2": {
+      "file": "bone_2.png",
+      "pivot": [
+        74,
+        70
+      ],
+      "metres": 0.42,
+      "width": 148,
+      "height": 140
+    },
+    "bone_3": {
+      "file": "bone_3.png",
+      "pivot": [
+        74,
+        61
+      ],
+      "metres": 0.42,
+      "width": 148,
+      "height": 122
+    },
+    "bone_4": {
+      "file": "bone_4.png",
+      "pivot": [
+        74,
+        71
+      ],
+      "metres": 0.42,
+      "width": 148,
+      "height": 142
+    },
+    "bone_5": {
+      "file": "bone_5.png",
+      "pivot": [
+        72.5,
+        74
+      ],
+      "metres": 0.42,
+      "width": 145,
+      "height": 148
+    },
+    "mage_body": {
+      "file": "mage_body.png",
+      "width": 512,
+      "height": 204,
+      "pivot": [
+        256,
+        177.48
+      ],
+      "metres": 1.6
+    },
+    "thigh": {
+      "file": "thigh.png",
+      "width": 54,
+      "height": 200,
+      "pivot": [
+        27,
+        7
+      ],
+      "metres": 0.04882978723404256
+    },
+    "shin": {
+      "file": "shin.png",
+      "width": 53,
+      "height": 200,
+      "pivot": [
+        26.5,
+        7
+      ],
+      "metres": 0.04792553191489361
+    },
+    "foot": {
+      "file": "foot.png",
+      "width": 347,
+      "height": 200,
+      "pivot": [
+        93.69000000000001,
+        24
+      ],
+      "metres": 0.2
+    }
+  },
+  "schemaVersion": 1,
+  "id": "lorik-skeleton-v1",
+  "status": "composer-authoring",
+  "animations": [
+    {
+      "id": "skeleton_mourn",
+      "label": "Начало квеста · сидит и будто плачет",
+      "frames": 16,
+      "fps": 12,
+      "durationMs": 1333.3333333333333,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_mourn",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_mourn-right.png",
+          "sha256": "dd1d7c5122e8b9612744c6f1b25dd3b60e6af9dd1903434cf040cce8ea265e50"
+        },
+        "left": {
+          "file": "skeleton_mourn-left.png",
+          "sha256": "e2308aed5e0c75aeb633a67e50a9c122c0fc87efb4aaff48ca2326bb7f3f7392"
+        }
+      }
+    },
+    {
+      "id": "skeleton_sit_guard",
+      "label": "Охраняет тело мага",
+      "frames": 12,
+      "fps": 8,
+      "durationMs": 1500,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_sit_guard",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_sit_guard-right.png",
+          "sha256": "9baa15f5cfb28cc0440567f83aa3b333cea3e49f26005bde8ff98c58e45d0c52"
+        },
+        "left": {
+          "file": "skeleton_sit_guard-left.png",
+          "sha256": "68a22b716e3188160689b98e0cc8d387b89d5c290d532240f26d97868577c1a6"
+        }
+      }
+    },
+    {
+      "id": "skeleton_notice",
+      "label": "Замечает героя и встаёт",
+      "frames": 10,
+      "fps": 10,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_notice",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_notice-right.png",
+          "sha256": "f42050d9e7a0c645f8ab3793d6a16b4c8eda0c3fd4580d17cda74b430d92e99d"
+        },
+        "left": {
+          "file": "skeleton_notice-left.png",
+          "sha256": "c5b9534525061cf4a50c70f42157e16dfec398747e8cc184d21f69600f83fbef"
+        }
+      }
+    },
+    {
+      "id": "skeleton_idle",
+      "label": "Боевой покой",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_idle",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_idle-right.png",
+          "sha256": "ca9368144c4cb34b36f795b3f1b56c2bbc7f510c53f383ceadaf8b2e7d661d60"
+        },
+        "left": {
+          "file": "skeleton_idle-left.png",
+          "sha256": "97bb5748521d387d43a2c09af8be64b83cf876c1ca5cd2b21557e23d3f90400a"
+        }
+      }
+    },
+    {
+      "id": "skeleton_walk",
+      "label": "Движение к герою",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_walk",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_walk-right.png",
+          "sha256": "27f04411d08fcbe4991d8fb4c83931b7a26e56628e57a16c5ac2835173acebdc"
+        },
+        "left": {
+          "file": "skeleton_walk-left.png",
+          "sha256": "fa0c5b04470e1e2ae89e0356554cd6ed7077f86fb0a40dabfd7f060687d8ceef"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack",
+      "label": "Удар костяным кулаком",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack",
+      "hitFrames": [
+        [
+          6,
+          8
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack-right.png",
+          "sha256": "799938718ab03a532d08f50cf52535d38a11cd8a551d48b51cb03123f02f08e1"
+        },
+        "left": {
+          "file": "skeleton_attack-left.png",
+          "sha256": "5d9d94bf92739176304ff4126d6d95c29715042bb089121dbe9645097da1669c"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_arm_club",
+      "label": "Отрывает руку, бьёт ею и крепит обратно",
+      "frames": 18,
+      "fps": 12,
+      "durationMs": 1500,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_arm_club",
+      "hitFrames": [
+        [
+          13,
+          15
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_arm_club-right.png",
+          "sha256": "4baecb7bd41ede27a7abb750adb12316b99cd6212be4b3a2ef54304721832cd0"
+        },
+        "left": {
+          "file": "skeleton_attack_arm_club-left.png",
+          "sha256": "e9253d50bcd81468a708bf9fd98c4243d05917f8241139823398b3f1eced2721"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_overhead",
+      "label": "Двумя руками сверху вниз",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_overhead",
+      "hitFrames": [
+        [
+          6,
+          8
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_overhead-right.png",
+          "sha256": "17781e1969c3ff5fce08827a7b3cf38c5dc45d5ca164e83980222725f2d2959f"
+        },
+        "left": {
+          "file": "skeleton_attack_overhead-left.png",
+          "sha256": "872bf6e1123688c77a5f89a8d783a7a540bfbde6b6827e47085bade393de421c"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_scratch",
+      "label": "Быстро царапает",
+      "frames": 8,
+      "fps": 16,
+      "durationMs": 500,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_scratch",
+      "hitFrames": [
+        [
+          3,
+          5
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_scratch-right.png",
+          "sha256": "b5cc25e54f9e8c8689c3be27eec559e8a5040c7779fec518b2bf1d3799151724"
+        },
+        "left": {
+          "file": "skeleton_attack_scratch-left.png",
+          "sha256": "89380bd163a4d3a6b6edf068bb02005358de527ac9e0a2c3b57c68ca7a815dc6"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_haymaker",
+      "label": "Размашистые неумелые удары",
+      "frames": 16,
+      "fps": 12,
+      "durationMs": 1333.3333333333333,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_haymaker",
+      "hitFrames": [
+        [
+          5,
+          7
+        ],
+        [
+          11,
+          13
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_haymaker-right.png",
+          "sha256": "5aa45b15ae5c93aa946261d4b92738430f4048942a13dc3ba154bd6e1b680394"
+        },
+        "left": {
+          "file": "skeleton_attack_haymaker-left.png",
+          "sha256": "fc8166c73c53a42306fa528a509664838bc31b7406a55209720ad67d5513bc67"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_kick",
+      "label": "Удар костяной ногой",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_kick",
+      "hitFrames": [
+        [
+          6,
+          8
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_kick-right.png",
+          "sha256": "8fa1b34a5efef79ffbccf1a0ba7774aedfd6ea0ed3dbf27ac9ba041bde45612a"
+        },
+        "left": {
+          "file": "skeleton_attack_kick-left.png",
+          "sha256": "833b73822474335b87ddefed004053379c66ca63bc56def41cc07b27f1d70504"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_kick_no_arms",
+      "label": "Без рук · удар ногой",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_kick_no_arms",
+      "hitFrames": [
+        [
+          6,
+          8
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_kick_no_arms-right.png",
+          "sha256": "abcff30a5ac8e974ed53e51fb807511fdb24270517e0ee305f4ea2049ed3a860"
+        },
+        "left": {
+          "file": "skeleton_attack_kick_no_arms-left.png",
+          "sha256": "7777cf8584d4fb56845378ffb9b57278a2cde0d58e9060a510df125d98ab935f"
+        }
+      }
+    },
+    {
+      "id": "skeleton_run",
+      "label": "Бег",
+      "frames": 10,
+      "fps": 12,
+      "durationMs": 833.3333333333334,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_run",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_run-right.png",
+          "sha256": "36d10e95cdaef3657c9e35c7bf205c6e60360a271b882028cf845cf45749b549"
+        },
+        "left": {
+          "file": "skeleton_run-left.png",
+          "sha256": "37164ff0b256b6965bfd7b6568abb6b2475a05518966fc8f1b67eb2b150a081c"
+        }
+      }
+    },
+    {
+      "id": "skeleton_dodge_back",
+      "label": "Отпрыгивает от удара",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_dodge_back",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_dodge_back-right.png",
+          "sha256": "22d6224b74d7af7874f5e81bb442b3d94b650f572efb161f6bf3240011270b69"
+        },
+        "left": {
+          "file": "skeleton_dodge_back-left.png",
+          "sha256": "2f3b22b4e798d64879a4b0048d6959a8b26c30e5b00806aaa0e7eeea701da29a"
+        }
+      }
+    },
+    {
+      "id": "skeleton_guard",
+      "label": "Закрывается руками",
+      "frames": 10,
+      "fps": 12,
+      "durationMs": 833.3333333333334,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_guard",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_guard-right.png",
+          "sha256": "d540b16c3596b703ade364fe1b0d2d44e38e66932d4713cd7282e910f87717d0"
+        },
+        "left": {
+          "file": "skeleton_guard-left.png",
+          "sha256": "2c3d01337e65a889ffbf57afd1ddfcbc3ace2f0b3a0cd5ef20203c03a8c07dad"
+        }
+      }
+    },
+    {
+      "id": "skeleton_hurt",
+      "label": "Получает удар",
+      "frames": 8,
+      "fps": 12,
+      "durationMs": 666.6666666666666,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_hurt",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_hurt-right.png",
+          "sha256": "856015088d985b73f7e90292a5ea92b832bdbbe1a3729b63b9fcece75a165f85"
+        },
+        "left": {
+          "file": "skeleton_hurt-left.png",
+          "sha256": "f403e134c1cc768fe19d2fc2c8aa29edf2da0e9dd43fc6ede606d6b58de42dad"
+        }
+      }
+    },
+    {
+      "id": "skeleton_scatter",
+      "label": "Первый разлёт · отрывается левая рука",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_scatter",
+      "hitFrames": [],
+      "detach": {
+        "anatomicalSide": "left",
+        "frame": 6
+      },
+      "files": {
+        "right": {
+          "file": "skeleton_scatter-right.png",
+          "sha256": "c399102abad46cefc8e2743ce60c4f86d1c89e3dd364e65edb4c5737d699b280"
+        },
+        "left": {
+          "file": "skeleton_scatter-left.png",
+          "sha256": "a585b4ea27e114b331a9704cc2ea1ab3352581d80c406603c568dbe7894e0351"
+        }
+      }
+    },
+    {
+      "id": "skeleton_gather_one_arm",
+      "label": "Поднимается с одной рукой",
+      "frames": 14,
+      "fps": 12,
+      "durationMs": 1166.6666666666667,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_gather_one_arm",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_gather_one_arm-right.png",
+          "sha256": "19534ae5b1b9f94a94d429e74f2d87e7a65b3fec621e026ee9eea41e689c82c3"
+        },
+        "left": {
+          "file": "skeleton_gather_one_arm-left.png",
+          "sha256": "e1a6c4c5f5c73096b0c422f204e0e88b460be5233b73ee17bfd171c31a6f55d2"
+        }
+      }
+    },
+    {
+      "id": "skeleton_attack_one_arm",
+      "label": "Удар оставшейся рукой",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_attack_one_arm",
+      "hitFrames": [
+        [
+          6,
+          8
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_attack_one_arm-right.png",
+          "sha256": "396b6c05b0abd5f835893f98b44ec097b2cae28518247bbc4902d7954c388609"
+        },
+        "left": {
+          "file": "skeleton_attack_one_arm-left.png",
+          "sha256": "82965c5917b146bbda31b35da10d48cf75e669d3f21ca76f7b6c4e4b21217bc0"
+        }
+      }
+    },
+    {
+      "id": "skeleton_scatter_one_arm",
+      "label": "Второй разлёт · отрывается правая рука",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_scatter_one_arm",
+      "hitFrames": [],
+      "detach": {
+        "anatomicalSide": "right",
+        "frame": 6
+      },
+      "files": {
+        "right": {
+          "file": "skeleton_scatter_one_arm-right.png",
+          "sha256": "9ba9c60c328d0673d033b2d584e3834183cb8d9d1dbf510013067908eec16f3c"
+        },
+        "left": {
+          "file": "skeleton_scatter_one_arm-left.png",
+          "sha256": "ff15a69da5ec4f2cc5ffacab5e6e47e92ea75381e074c810a63184c58cfd68fd"
+        }
+      }
+    },
+    {
+      "id": "skeleton_gather_no_arms",
+      "label": "Поднимается без рук",
+      "frames": 14,
+      "fps": 12,
+      "durationMs": 1166.6666666666667,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_gather_no_arms",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_gather_no_arms-right.png",
+          "sha256": "1ff57710bedd665d31378d28f24e53fcbf1015e210730676aa4d7edad4e80763"
+        },
+        "left": {
+          "file": "skeleton_gather_no_arms-left.png",
+          "sha256": "3a15f43a4abefecdff423d46919576d6e3ad738eaf850e75ee814d87b2f36b84"
+        }
+      }
+    },
+    {
+      "id": "skeleton_gather",
+      "label": "Собирается с двумя руками · сброс боя",
+      "frames": 14,
+      "fps": 12,
+      "durationMs": 1166.6666666666667,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_gather",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_gather-right.png",
+          "sha256": "1b8a2620f210398db5d09580b46827df0c1c1e498a1bfd2c32e8005b4ee3bd06"
+        },
+        "left": {
+          "file": "skeleton_gather-left.png",
+          "sha256": "645710fbb7e1f9fd1d38a863bfcbd4b5dc2c0c18066acd8fa3437e7f3d68f851"
+        }
+      }
+    },
+    {
+      "id": "skeleton_flee",
+      "label": "Убегает без рук и оглядывается",
+      "frames": 10,
+      "fps": 12,
+      "durationMs": 833.3333333333334,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_flee",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_flee-right.png",
+          "sha256": "868f5910f65f53b2aab5a55358aafad242b8b7b2d6c9def6a1e65b523504f63f"
+        },
+        "left": {
+          "file": "skeleton_flee-left.png",
+          "sha256": "bcb4c9a092811c48ed99ea94e2754cc6f953f80d6abc7d00d299c0122d8b10b5"
+        }
+      }
+    },
+    {
+      "id": "skeleton_crawl",
+      "label": "Ползёт к магу без рук",
+      "frames": 12,
+      "fps": 10,
+      "durationMs": 1200,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_crawl",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_crawl-right.png",
+          "sha256": "d3ad64d7f34d4829ab05b4f1dda3cbeca1d5bc2fefd48c21b4652ec8c14ec542"
+        },
+        "left": {
+          "file": "skeleton_crawl-left.png",
+          "sha256": "96a58c13dde0fde588e165094b444850cae4c9cad0bfca5e196f0a9f39a18b52"
+        }
+      }
+    },
+    {
+      "id": "skeleton_last",
+      "label": "Последнее движение у тела мага",
+      "frames": 14,
+      "fps": 8,
+      "durationMs": 1750,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_last",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_last-right.png",
+          "sha256": "6974e128fc330ab78f4d0ff2e6f5c64d44a280350654560530d4ed57944bf4e8"
+        },
+        "left": {
+          "file": "skeleton_last-left.png",
+          "sha256": "2a155aaaa4cb62a8764d60248c8072662903943c5c7ed983331dacb7bb926273"
+        }
+      }
+    },
+    {
+      "id": "skeleton_arm_l_hover",
+      "label": "Левая рука · зависание",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_arm_l_hover",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_arm_l_hover-right.png",
+          "sha256": "362b8e1d3d68ee5e2996079c80932be5b5bbd325b0ba12b93eb39439ad16d5b1"
+        },
+        "left": {
+          "file": "skeleton_arm_l_hover-left.png",
+          "sha256": "d849d836f2b13a1d52e52e82091bb2b14f4572277cf58649b6fcb965d0fbbc6a"
+        }
+      }
+    },
+    {
+      "id": "skeleton_arm_l_swoop",
+      "label": "Левая рука · замах, удар и возврат",
+      "frames": 8,
+      "fps": 14,
+      "durationMs": 571.4285714285714,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_arm_l_swoop",
+      "hitFrames": [
+        [
+          3,
+          5
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_arm_l_swoop-right.png",
+          "sha256": "6ea99d49f4f87391cbb44adbe181b7f1c53a4d6bbfc640ff26455564742b7146"
+        },
+        "left": {
+          "file": "skeleton_arm_l_swoop-left.png",
+          "sha256": "bc524d7819b8be544b95daa06566de46480951307d39915bb13a3813d2223a5b"
+        }
+      }
+    },
+    {
+      "id": "skeleton_arm_l_fall",
+      "label": "Левая рука · сбита на землю",
+      "frames": 10,
+      "fps": 12,
+      "durationMs": 833.3333333333334,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_arm_l_fall",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_arm_l_fall-right.png",
+          "sha256": "fb2f561db4143c75113a5d51cde96087310f7518cedc88b5083cf07ba8de0ac3"
+        },
+        "left": {
+          "file": "skeleton_arm_l_fall-left.png",
+          "sha256": "6ddc5695f8dae5ca4781a9e5a165943ea3782ce92fb2daff8a00f6d54d815c90"
+        }
+      }
+    },
+    {
+      "id": "skeleton_arm_r_hover",
+      "label": "Правая рука · зависание",
+      "frames": 12,
+      "fps": 12,
+      "durationMs": 1000,
+      "loop": true,
+      "holdLast": false,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_arm_r_hover",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_arm_r_hover-right.png",
+          "sha256": "362b8e1d3d68ee5e2996079c80932be5b5bbd325b0ba12b93eb39439ad16d5b1"
+        },
+        "left": {
+          "file": "skeleton_arm_r_hover-left.png",
+          "sha256": "d849d836f2b13a1d52e52e82091bb2b14f4572277cf58649b6fcb965d0fbbc6a"
+        }
+      }
+    },
+    {
+      "id": "skeleton_arm_r_swoop",
+      "label": "Правая рука · замах, удар и возврат",
+      "frames": 8,
+      "fps": 14,
+      "durationMs": 571.4285714285714,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_arm_r_swoop",
+      "hitFrames": [
+        [
+          3,
+          5
+        ]
+      ],
+      "files": {
+        "right": {
+          "file": "skeleton_arm_r_swoop-right.png",
+          "sha256": "6ea99d49f4f87391cbb44adbe181b7f1c53a4d6bbfc640ff26455564742b7146"
+        },
+        "left": {
+          "file": "skeleton_arm_r_swoop-left.png",
+          "sha256": "bc524d7819b8be544b95daa06566de46480951307d39915bb13a3813d2223a5b"
+        }
+      }
+    },
+    {
+      "id": "skeleton_arm_r_fall",
+      "label": "Правая рука · сбита на землю",
+      "frames": 10,
+      "fps": 12,
+      "durationMs": 833.3333333333334,
+      "loop": false,
+      "holdLast": true,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "pivot": [
+        256,
+        336
+      ],
+      "pixelsPerMetre": 128,
+      "nativeClipId": "lorik_skeleton_composer_v1__skeleton_arm_r_fall",
+      "hitFrames": [],
+      "files": {
+        "right": {
+          "file": "skeleton_arm_r_fall-right.png",
+          "sha256": "fb2f561db4143c75113a5d51cde96087310f7518cedc88b5083cf07ba8de0ac3"
+        },
+        "left": {
+          "file": "skeleton_arm_r_fall-left.png",
+          "sha256": "6ddc5695f8dae5ca4781a9e5a165943ea3782ce92fb2daff8a00f6d54d815c90"
+        }
+      }
+    }
+  ],
+  "entryAction": "skeleton_mourn",
+  "directions": [
+    "right",
+    "left"
+  ],
+  "deathStages": [
+    {
+      "defeat": 1,
+      "collapse": "skeleton_scatter",
+      "rise": "skeleton_gather_one_arm",
+      "detachedArms": [
+        "left"
+      ],
+      "spawnFrame": 6,
+      "torsoAttack": "skeleton_attack_one_arm"
+    },
+    {
+      "defeat": 2,
+      "collapse": "skeleton_scatter_one_arm",
+      "rise": "skeleton_gather_no_arms",
+      "detachedArms": [
+        "left",
+        "right"
+      ],
+      "spawnFrame": 6,
+      "torsoAttack": "skeleton_attack_kick_no_arms",
+      "movement": "skeleton_flee"
+    },
+    {
+      "defeat": 3,
+      "movement": "skeleton_crawl",
+      "final": "skeleton_last",
+      "revive": false,
+      "stopHandsOnFinalDeath": true
+    }
+  ],
+  "armActors": {
+    "left": {
+      "idle": "skeleton_arm_l_hover",
+      "attack": "skeleton_arm_l_swoop",
+      "hit": "skeleton_arm_l_fall"
+    },
+    "right": {
+      "idle": "skeleton_arm_r_hover",
+      "attack": "skeleton_arm_r_swoop",
+      "hit": "skeleton_arm_r_fall"
+    }
+  },
+  "sourceProject": "engine/art-reviews/lorik-skeleton-composer/asset-composer-project.json"
+}

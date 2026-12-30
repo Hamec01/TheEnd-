@@ -1,0 +1,8071 @@
+{
+  "supported": false,
+  "reason": "Animation X-Ray requires separate anatomical body parts; this artwork has no complete segmented body.",
+  "anatomy": "Painted skull and ribs, whole detached forearms, segmented legs. Shared anatomical X-Ray does not support this custom token. No substituted anatomy.",
+  "nativeFrames": [
+    {
+      "frame": 0,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 0,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -8,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -8,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            -87.47368421052632
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            2,
+            -171.22231759656654
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            -8,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            -8,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            -3.4000000000000012,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -1,
+          "y": -42,
+          "rotation": 1.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": 15,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -12.399923766742852,
+          "y": -25.57926095308584,
+          "rotation": 52.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -24.300223871111378,
+          "y": -16.447839517955032,
+          "rotation": 37.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9996573249755573,
+            0.02617694830787315,
+            -0.02617694830787315,
+            0.9996573249755573,
+            0.19036228094749474,
+            -87.45810151467796
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            2,
+            -171.22231759656654
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.9659258262890683,
+            0.25881904510252074,
+            -0.25881904510252074,
+            0.9659258262890683,
+            -10.176558033548327,
+            -33.87697483317544
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.6087614290087207,
+            0.7933533402912352,
+            -0.7933533402912352,
+            0.6087614290087207,
+            -19.07168776142606,
+            -20.4598363825391
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.7933533402912352,
+            0.6087614290087207,
+            -0.6087614290087207,
+            0.7933533402912352,
+            -23.31741917462834,
+            -10.172329229118153
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -2,
+          "y": -42,
+          "rotation": 3,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": 30,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -16.5,
+          "y": -27.27756813566454,
+          "rotation": 105,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -30.988887394336025,
+          "y": -31.159853812202353,
+          "rotation": 75,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9986295347545738,
+            0.05233595624294383,
+            -0.05233595624294383,
+            0.9986295347545738,
+            0.37990874704755084,
+            -87.41136410673431
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            2,
+            -171.22231759656654
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.8660254037844387,
+            0.49999999999999994,
+            -0.49999999999999994,
+            0.8660254037844387,
+            -12.204787234042552,
+            -34.717094875621285
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.25881904510252074,
+            0.9659258262890683,
+            -0.9659258262890683,
+            -0.25881904510252074,
+            -24.623025166824558,
+            -29.454126169212866
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.25881904510252074,
+            0.9659258262890683,
+            -0.9659258262890683,
+            0.25881904510252074,
+            -34.02946461671856,
+            -25.582863171054107
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -3,
+          "y": -42,
+          "rotation": -1.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 2,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": 47.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -20.533714725772107,
+          "y": -30.51496647053378,
+          "rotation": 142.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -29.665136160902914,
+          "y": -42.415266574902304,
+          "rotation": 92.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9996573249755573,
+            -0.02617694830787315,
+            0.02617694830787315,
+            0.9996573249755573,
+            -4.190362280947495,
+            -87.45810151467796
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.9993908270190958,
+            0.03489949670250097,
+            -0.03489949670250097,
+            0.9993908270190958,
+            3.7178341106508292,
+            -171.1923326906292
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.6755902076156602,
+            0.7372773368101241,
+            -0.7372773368101241,
+            0.6755902076156602,
+            -14.200188667536203,
+            -36.31857383914703
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.7933533402912353,
+            0.6087614290087205,
+            -0.6087614290087205,
+            -0.7933533402912353,
+            -25.653139296318848,
+            -37.18673046521698
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.04361938736533616,
+            0.9990482215818578,
+            -0.9990482215818578,
+            -0.04361938736533616,
+            -34.24201962752243,
+            -38.010715270886024
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -4,
+          "y": -42,
+          "rotation": -6,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": 65,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -23.407232379623046,
+          "y": -34.81548955040811,
+          "rotation": 180,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -23.40723237962305,
+          "y": -49.81548955040811,
+          "rotation": 110,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9945218953682733,
+            -0.10452846326765346,
+            0.10452846326765346,
+            0.9945218953682733,
+            -8.753294329644874,
+            -87.22457461043095
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.9975640502598242,
+            0.0697564737441253,
+            -0.0697564737441253,
+            0.9975640502598242,
+            5.4335753050498905,
+            -171.10241450480632
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.42261826174069944,
+            0.9063077870366499,
+            -0.9063077870366499,
+            0.42261826174069944,
+            -15.621662826090127,
+            -38.445960256318905
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -1,
+            1.6653345369377348e-16,
+            -1.6653345369377348e-16,
+            -1,
+            -23.407232379623046,
+            -43.225064018493214
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.34202014332566866,
+            0.9396926207859084,
+            -0.9396926207859084,
+            -0.34202014332566866,
+            -29.096757844669195,
+            -46.99108971339528
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -6.5,
+          "y": -42,
+          "rotation": -10.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 7,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -7.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -5.781054732259124,
+          "y": -25.145437356645225,
+          "rotation": 54,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -17.916309647883335,
+          "y": -16.328658572258128,
+          "rotation": 21.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9832549075639546,
+            -0.18223552549214747,
+            0.18223552549214747,
+            0.9832549075639546,
+            -14.786920738169233,
+            -86.71222316501351
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.992546151641322,
+            0.12186934340514748,
+            -0.12186934340514748,
+            0.992546151641322,
+            7.9986915263732,
+            -170.85542190533903
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.9914448613738104,
+            -0.13052619222005157,
+            0.13052619222005157,
+            0.9914448613738104,
+            -6.902330266489885,
+            -33.66237060727663
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.5877852522924731,
+            0.8090169943749473,
+            -0.8090169943749473,
+            0.5877852522924731,
+            -12.584543392401633,
+            -20.20241350624948
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.9304175679820246,
+            0.36650122672429725,
+            -0.36650122672429725,
+            0.9304175679820246,
+            -15.241812076148534,
+            -10.567148596955533
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -9,
+          "y": -42,
+          "rotation": -15,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 10,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -80,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 8.741731801207536,
+          "y": -39.047980979662185,
+          "rotation": -72,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 23.00757954563484,
+          "y": -34.412726064037976,
+          "rotation": -67,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9659258262890683,
+            -0.25881904510252074,
+            0.25881904510252074,
+            0.9659258262890683,
+            -20.769455524661996,
+            -85.9242059954608
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.984807753012208,
+            0.17364817766693033,
+            -0.17364817766693033,
+            0.984807753012208,
+            10.547365751186657,
+            -170.47451999032796
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.17364817766693041,
+            -0.984807753012208,
+            0.984807753012208,
+            0.17364817766693041,
+            0.2818141357037298,
+            -40.53969271866268
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.30901699437494745,
+            -0.9510565162951535,
+            0.9510565162951535,
+            0.30901699437494745,
+            16.739712398349226,
+            -36.44927955356223
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.39073112848927377,
+            -0.9205048534524403,
+            0.9205048534524403,
+            0.39073112848927377,
+            28.837125380050654,
+            -36.93548840345322
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -9.5,
+          "y": -42,
+          "rotation": -15.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 11,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -84,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 8.906872221260645,
+          "y": -40.22301612444989,
+          "rotation": -82,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 23.7608932523842,
+          "y": -38.13541961004891,
+          "rotation": -77.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.963630453208623,
+            -0.26723837607825685,
+            0.26723837607825685,
+            0.963630453208623,
+            -21.652313522716522,
+            -85.81982692485528
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.981627183447664,
+            0.1908089953765448,
+            -0.1908089953765448,
+            0.981627183447664,
+            11.392060970706083,
+            -170.317964985084
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.10452846326765346,
+            -0.9945218953682733,
+            0.9945218953682733,
+            0.10452846326765346,
+            0.3635059392406408,
+            -41.12096010411617
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.1391731009600654,
+            -0.9902680687415704,
+            0.9902680687415704,
+            0.1391731009600654,
+            17.2346052887097,
+            -39.05262956797189
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.21643961393810285,
+            -0.9762960071199335,
+            0.9762960071199335,
+            0.21643961393810285,
+            29.033085882327423,
+            -41.6782884094118
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -10,
+          "y": -42,
+          "rotation": -16,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 12,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -88,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 8.989644059324629,
+          "y": -41.40670855605748,
+          "rotation": -92,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 23.980506464611064,
+          "y": -41.93020100659499,
+          "rotation": -88,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9612616959383189,
+            -0.27563735581699916,
+            0.27563735581699916,
+            0.9612616959383189,
+            -22.5342460750467,
+            -85.71211080477408
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.9781476007338057,
+            0.20791169081775931,
+            -0.20791169081775931,
+            0.9781476007338057,
+            12.233895277470895,
+            -170.14669185963893
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.03489949670250108,
+            -0.9993908270190958,
+            0.9993908270190958,
+            0.03489949670250108,
+            0.40445158253824864,
+            -41.70651008358163
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.034899496702500865,
+            -0.9993908270190957,
+            0.9993908270190957,
+            -0.034899496702500865,
+            17.394095641862876,
+            -41.700198472475854
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.03489949670250108,
+            -0.9993908270190955,
+            0.9993908270190955,
+            0.03489949670250108,
+            28.51877918422362,
+            -46.37452493483729
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -7,
+          "y": -42,
+          "rotation": -11.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 9,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -62,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 7.010109078601756,
+          "y": -34.01898343263986,
+          "rotation": -55,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 19.29738974293663,
+          "y": -25.415336887374167,
+          "rotation": -53,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9799247046208296,
+            -0.19936793441719716,
+            0.19936793441719716,
+            0.9799247046208296,
+            -16.065994491392544,
+            -86.56078656802089
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.9876883405951378,
+            0.15643446504023087,
+            -0.15643446504023087,
+            0.9876883405951378,
+            9.700066921259229,
+            -170.61630918719965
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.46947156278589086,
+            -0.8829475928589269,
+            0.8829475928589269,
+            0.46947156278589086,
+            -0.5747864664363638,
+            -38.05194393210376
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.5735764363510462,
+            -0.8191520442889917,
+            0.8191520442889917,
+            0.5735764363510462,
+            13.89882919573418,
+            -29.195449678006856
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.6018150231520483,
+            -0.7986355100472927,
+            0.7986355100472927,
+            0.6018150231520483,
+            25.564084599499118,
+            -26.45286762497179
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -4,
+          "y": -42,
+          "rotation": -7,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 6,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -36,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 1.9923492889720436,
+          "y": -28.246711095625894,
+          "rotation": -18,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 6.627604204596255,
+          "y": -13.98086335119859,
+          "rotation": -18,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.992546151641322,
+            -0.12186934340514748,
+            0.12186934340514748,
+            0.992546151641322,
+            -9.541848036949865,
+            -87.13473026411064
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.9945218953682733,
+            0.10452846326765346,
+            -0.10452846326765346,
+            0.9945218953682733,
+            7.145133216841478,
+            -170.95267259055646
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.8090169943749475,
+            -0.5877852522924731,
+            0.5877852522924731,
+            0.8090169943749475,
+            -3.056976149604254,
+            -35.19651133985749
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.9510565162951536,
+            -0.30901699437494745,
+            0.30901699437494745,
+            0.9510565162951536,
+            4.591050715072001,
+            -20.248730498484203
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.9510565162951536,
+            -0.30901699437494745,
+            0.30901699437494745,
+            0.9510565162951536,
+            12.356083290360647,
+            -11.236330272387804
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "facing": "right",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": -2,
+          "y": -42,
+          "rotation": -3.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": 2,
+          "y": -122,
+          "rotation": 3,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": -10,
+          "y": -108,
+          "rotation": 78,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": 20,
+          "y": -108,
+          "rotation": 95,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": -8,
+          "y": -42,
+          "rotation": -18,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -2.746711095625894,
+          "y": -25.83203922298239,
+          "rotation": -9,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -0.4001941200224315,
+          "y": -11.016714114055327,
+          "rotation": -9,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": 15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": 15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": 15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            1,
+            0,
+            0,
+            1,
+            19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            -0.08715574274765824,
+            0.9961946980917455,
+            -0.9961946980917455,
+            -0.08715574274765824,
+            16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            0.9981347984218669,
+            -0.06104853953485687,
+            0.06104853953485687,
+            0.9981347984218669,
+            -4.776102008321912,
+            -87.38886662297332
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            0.9986295347545738,
+            0.05233595624294383,
+            -0.05233595624294383,
+            0.9986295347545738,
+            4.57609705991019,
+            -171.1548601210011
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            0.9510565162951535,
+            -0.3090169943749474,
+            0.3090169943749474,
+            0.9510565162951535,
+            -5.401298573900043,
+            -34.00201940285831
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.9876883405951377,
+            -0.15643446504023084,
+            0.15643446504023084,
+            0.9876883405951377,
+            -1.4311638124950168,
+            -17.526000571488176
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.9876883405951377,
+            -0.15643446504023084,
+            0.15643446504023084,
+            0.9876883405951377,
+            4.828418318361168,
+            -7.409839230460536
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            0.20791169081775945,
+            0.9781476007338056,
+            -0.9781476007338056,
+            0.20791169081775945,
+            -2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 0,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 0,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 8,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 8,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            0,
+            -87.47368421052632
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -2,
+            -171.22231759656654
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            8,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            8,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            3.4000000000000012,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 1,
+          "y": -42,
+          "rotation": -1.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": -15,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 12.399923766742852,
+          "y": -25.57926095308584,
+          "rotation": -52.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 24.300223871111378,
+          "y": -16.447839517955032,
+          "rotation": -37.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9996573249755573,
+            0.02617694830787315,
+            0.02617694830787315,
+            0.9996573249755573,
+            -0.19036228094749474,
+            -87.45810151467796
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -2,
+            -171.22231759656654
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.9659258262890683,
+            0.25881904510252074,
+            0.25881904510252074,
+            0.9659258262890683,
+            10.176558033548327,
+            -33.87697483317544
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.6087614290087207,
+            0.7933533402912352,
+            0.7933533402912352,
+            0.6087614290087207,
+            19.07168776142606,
+            -20.4598363825391
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.7933533402912352,
+            0.6087614290087207,
+            0.6087614290087207,
+            0.7933533402912352,
+            23.31741917462834,
+            -10.172329229118153
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 2,
+          "y": -42,
+          "rotation": -3,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": -30,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 16.5,
+          "y": -27.27756813566454,
+          "rotation": -105,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 30.988887394336025,
+          "y": -31.159853812202353,
+          "rotation": -75,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9986295347545738,
+            0.05233595624294383,
+            0.05233595624294383,
+            0.9986295347545738,
+            -0.37990874704755084,
+            -87.41136410673431
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -2,
+            -171.22231759656654
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.8660254037844387,
+            0.49999999999999994,
+            0.49999999999999994,
+            0.8660254037844387,
+            12.204787234042552,
+            -34.717094875621285
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.25881904510252074,
+            0.9659258262890683,
+            0.9659258262890683,
+            -0.25881904510252074,
+            24.623025166824558,
+            -29.454126169212866
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.25881904510252074,
+            0.9659258262890683,
+            0.9659258262890683,
+            0.25881904510252074,
+            34.02946461671856,
+            -25.582863171054107
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 3,
+          "y": -42,
+          "rotation": 1.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -2,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": -47.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 20.533714725772107,
+          "y": -30.51496647053378,
+          "rotation": -142.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 29.665136160902914,
+          "y": -42.415266574902304,
+          "rotation": -92.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9996573249755573,
+            -0.02617694830787315,
+            -0.02617694830787315,
+            0.9996573249755573,
+            4.190362280947495,
+            -87.45810151467796
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.9993908270190958,
+            0.03489949670250097,
+            0.03489949670250097,
+            0.9993908270190958,
+            -3.7178341106508292,
+            -171.1923326906292
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.6755902076156602,
+            0.7372773368101241,
+            0.7372773368101241,
+            0.6755902076156602,
+            14.200188667536203,
+            -36.31857383914703
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.7933533402912353,
+            0.6087614290087205,
+            0.6087614290087205,
+            -0.7933533402912353,
+            25.653139296318848,
+            -37.18673046521698
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.04361938736533616,
+            0.9990482215818578,
+            0.9990482215818578,
+            -0.04361938736533616,
+            34.24201962752243,
+            -38.010715270886024
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 4,
+          "y": -42,
+          "rotation": 6,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -4,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": -65,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 23.407232379623046,
+          "y": -34.81548955040811,
+          "rotation": -180,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 23.40723237962305,
+          "y": -49.81548955040811,
+          "rotation": -110,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9945218953682733,
+            -0.10452846326765346,
+            -0.10452846326765346,
+            0.9945218953682733,
+            8.753294329644874,
+            -87.22457461043095
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.9975640502598242,
+            0.0697564737441253,
+            0.0697564737441253,
+            0.9975640502598242,
+            -5.4335753050498905,
+            -171.10241450480632
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.42261826174069944,
+            0.9063077870366499,
+            0.9063077870366499,
+            0.42261826174069944,
+            15.621662826090127,
+            -38.445960256318905
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            1,
+            1.6653345369377348e-16,
+            1.6653345369377348e-16,
+            -1,
+            23.407232379623046,
+            -43.225064018493214
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            0.34202014332566866,
+            0.9396926207859084,
+            0.9396926207859084,
+            -0.34202014332566866,
+            29.096757844669195,
+            -46.99108971339528
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 6.5,
+          "y": -42,
+          "rotation": 10.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -7,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 7.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 5.781054732259124,
+          "y": -25.145437356645225,
+          "rotation": -54,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 17.916309647883335,
+          "y": -16.328658572258128,
+          "rotation": -21.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9832549075639546,
+            -0.18223552549214747,
+            -0.18223552549214747,
+            0.9832549075639546,
+            14.786920738169233,
+            -86.71222316501351
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.992546151641322,
+            0.12186934340514748,
+            0.12186934340514748,
+            0.992546151641322,
+            -7.9986915263732,
+            -170.85542190533903
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.9914448613738104,
+            -0.13052619222005157,
+            -0.13052619222005157,
+            0.9914448613738104,
+            6.902330266489885,
+            -33.66237060727663
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.5877852522924731,
+            0.8090169943749473,
+            0.8090169943749473,
+            0.5877852522924731,
+            12.584543392401633,
+            -20.20241350624948
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.9304175679820246,
+            0.36650122672429725,
+            0.36650122672429725,
+            0.9304175679820246,
+            15.241812076148534,
+            -10.567148596955533
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 9,
+          "y": -42,
+          "rotation": 15,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -10,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 80,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -8.741731801207536,
+          "y": -39.047980979662185,
+          "rotation": 72,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -23.00757954563484,
+          "y": -34.412726064037976,
+          "rotation": 67,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9659258262890683,
+            -0.25881904510252074,
+            -0.25881904510252074,
+            0.9659258262890683,
+            20.769455524661996,
+            -85.9242059954608
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.984807753012208,
+            0.17364817766693033,
+            0.17364817766693033,
+            0.984807753012208,
+            -10.547365751186657,
+            -170.47451999032796
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.17364817766693041,
+            -0.984807753012208,
+            -0.984807753012208,
+            0.17364817766693041,
+            -0.2818141357037298,
+            -40.53969271866268
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.30901699437494745,
+            -0.9510565162951535,
+            -0.9510565162951535,
+            0.30901699437494745,
+            -16.739712398349226,
+            -36.44927955356223
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.39073112848927377,
+            -0.9205048534524403,
+            -0.9205048534524403,
+            0.39073112848927377,
+            -28.837125380050654,
+            -36.93548840345322
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 9.5,
+          "y": -42,
+          "rotation": 15.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -11,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 84,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -8.906872221260645,
+          "y": -40.22301612444989,
+          "rotation": 82,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -23.7608932523842,
+          "y": -38.13541961004891,
+          "rotation": 77.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.963630453208623,
+            -0.26723837607825685,
+            -0.26723837607825685,
+            0.963630453208623,
+            21.652313522716522,
+            -85.81982692485528
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.981627183447664,
+            0.1908089953765448,
+            0.1908089953765448,
+            0.981627183447664,
+            -11.392060970706083,
+            -170.317964985084
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.10452846326765346,
+            -0.9945218953682733,
+            -0.9945218953682733,
+            0.10452846326765346,
+            -0.3635059392406408,
+            -41.12096010411617
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.1391731009600654,
+            -0.9902680687415704,
+            -0.9902680687415704,
+            0.1391731009600654,
+            -17.2346052887097,
+            -39.05262956797189
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.21643961393810285,
+            -0.9762960071199335,
+            -0.9762960071199335,
+            0.21643961393810285,
+            -29.033085882327423,
+            -41.6782884094118
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 10,
+          "y": -42,
+          "rotation": 16,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -12,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 88,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -8.989644059324629,
+          "y": -41.40670855605748,
+          "rotation": 92,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -23.980506464611064,
+          "y": -41.93020100659499,
+          "rotation": 88,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9612616959383189,
+            -0.27563735581699916,
+            -0.27563735581699916,
+            0.9612616959383189,
+            22.5342460750467,
+            -85.71211080477408
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.9781476007338057,
+            0.20791169081775931,
+            0.20791169081775931,
+            0.9781476007338057,
+            -12.233895277470895,
+            -170.14669185963893
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.03489949670250108,
+            -0.9993908270190958,
+            -0.9993908270190958,
+            0.03489949670250108,
+            -0.40445158253824864,
+            -41.70651008358163
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            0.034899496702500865,
+            -0.9993908270190957,
+            -0.9993908270190957,
+            -0.034899496702500865,
+            -17.394095641862876,
+            -41.700198472475854
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.03489949670250108,
+            -0.9993908270190955,
+            -0.9993908270190955,
+            0.03489949670250108,
+            -28.51877918422362,
+            -46.37452493483729
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 7,
+          "y": -42,
+          "rotation": 11.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -9,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 62,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -7.010109078601756,
+          "y": -34.01898343263986,
+          "rotation": 55,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -19.29738974293663,
+          "y": -25.415336887374167,
+          "rotation": 53,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9799247046208296,
+            -0.19936793441719716,
+            -0.19936793441719716,
+            0.9799247046208296,
+            16.065994491392544,
+            -86.56078656802089
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.9876883405951378,
+            0.15643446504023087,
+            0.15643446504023087,
+            0.9876883405951378,
+            -9.700066921259229,
+            -170.61630918719965
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.46947156278589086,
+            -0.8829475928589269,
+            -0.8829475928589269,
+            0.46947156278589086,
+            0.5747864664363638,
+            -38.05194393210376
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.5735764363510462,
+            -0.8191520442889917,
+            -0.8191520442889917,
+            0.5735764363510462,
+            -13.89882919573418,
+            -29.195449678006856
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.6018150231520483,
+            -0.7986355100472927,
+            -0.7986355100472927,
+            0.6018150231520483,
+            -25.564084599499118,
+            -26.45286762497179
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 4,
+          "y": -42,
+          "rotation": 7,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -6,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 36,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": -1.9923492889720436,
+          "y": -28.246711095625894,
+          "rotation": 18,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": -6.627604204596255,
+          "y": -13.98086335119859,
+          "rotation": 18,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.992546151641322,
+            -0.12186934340514748,
+            -0.12186934340514748,
+            0.992546151641322,
+            9.541848036949865,
+            -87.13473026411064
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.9945218953682733,
+            0.10452846326765346,
+            0.10452846326765346,
+            0.9945218953682733,
+            -7.145133216841478,
+            -170.95267259055646
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.8090169943749475,
+            -0.5877852522924731,
+            -0.5877852522924731,
+            0.8090169943749475,
+            3.056976149604254,
+            -35.19651133985749
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.9510565162951536,
+            -0.30901699437494745,
+            -0.30901699437494745,
+            0.9510565162951536,
+            -4.591050715072001,
+            -20.248730498484203
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.9510565162951536,
+            -0.30901699437494745,
+            -0.30901699437494745,
+            0.9510565162951536,
+            -12.356083290360647,
+            -11.236330272387804
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "facing": "left",
+      "bones": [
+        {
+          "id": "root",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "chest",
+          "x": 2,
+          "y": -42,
+          "rotation": 3.5,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "head",
+          "x": -2,
+          "y": -122,
+          "rotation": -3,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_l",
+          "x": 10,
+          "y": -108,
+          "rotation": -78,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "arm_r",
+          "x": -20,
+          "y": -108,
+          "rotation": -95,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_l",
+          "x": 8,
+          "y": -42,
+          "rotation": 18,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_l",
+          "x": 2.746711095625894,
+          "y": -25.83203922298239,
+          "rotation": 9,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_l",
+          "x": 0.4001941200224315,
+          "y": -11.016714114055327,
+          "rotation": 9,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "thigh_r",
+          "x": -15,
+          "y": -42,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "shin_r",
+          "x": -15,
+          "y": -25,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "foot_r",
+          "x": -15,
+          "y": -10,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        {
+          "id": "loose_1",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_2",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_3",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_4",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "loose_5",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        },
+        {
+          "id": "beloved",
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 0,
+          "scaleY": 0
+        }
+      ],
+      "visuals": [
+        {
+          "id": "part__lorik_beloved",
+          "zIndex": -940,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_r",
+          "zIndex": -935,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -33.59042553191489
+          ]
+        },
+        {
+          "id": "part__lorik_shin_r",
+          "zIndex": -934,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -15,
+            -16.590425531914896
+          ]
+        },
+        {
+          "id": "part__lorik_foot_r",
+          "zIndex": -933,
+          "matrix": [
+            -1,
+            0,
+            0,
+            1,
+            -19.599999999999998,
+            -5.619596541786744
+          ]
+        },
+        {
+          "id": "part__lorik_loose_1",
+          "zIndex": -920,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_2",
+          "zIndex": -919,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_3",
+          "zIndex": -918,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_4",
+          "zIndex": -917,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_loose_5",
+          "zIndex": -916,
+          "matrix": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "part__lorik_far_arm",
+          "zIndex": -910,
+          "matrix": [
+            0.08715574274765824,
+            0.9961946980917455,
+            0.9961946980917455,
+            -0.08715574274765824,
+            -16.957472253172657,
+            -73.22374872116089
+          ]
+        },
+        {
+          "id": "part__lorik_ribs",
+          "zIndex": -900,
+          "matrix": [
+            -0.9981347984218669,
+            -0.06104853953485687,
+            -0.06104853953485687,
+            0.9981347984218669,
+            4.776102008321912,
+            -87.38886662297332
+          ]
+        },
+        {
+          "id": "part__lorik_skull",
+          "zIndex": -790,
+          "matrix": [
+            -0.9986295347545738,
+            0.05233595624294383,
+            0.05233595624294383,
+            0.9986295347545738,
+            -4.57609705991019,
+            -171.1548601210011
+          ]
+        },
+        {
+          "id": "part__lorik_thigh_l",
+          "zIndex": -615,
+          "matrix": [
+            -0.9510565162951535,
+            -0.3090169943749474,
+            -0.3090169943749474,
+            0.9510565162951535,
+            5.401298573900043,
+            -34.00201940285831
+          ]
+        },
+        {
+          "id": "part__lorik_shin_l",
+          "zIndex": -614,
+          "matrix": [
+            -0.9876883405951377,
+            -0.15643446504023084,
+            -0.15643446504023084,
+            0.9876883405951377,
+            1.4311638124950168,
+            -17.526000571488176
+          ]
+        },
+        {
+          "id": "part__lorik_foot_l",
+          "zIndex": -613,
+          "matrix": [
+            -0.9876883405951377,
+            -0.15643446504023084,
+            -0.15643446504023084,
+            0.9876883405951377,
+            -4.828418318361168,
+            -7.409839230460536
+          ]
+        },
+        {
+          "id": "part__lorik_near_arm",
+          "zIndex": -600,
+          "matrix": [
+            -0.20791169081775945,
+            0.9781476007338056,
+            0.9781476007338056,
+            0.20791169081775945,
+            2.741991884180033,
+            -73.85375648347443
+          ]
+        }
+      ]
+    }
+  ]
+}

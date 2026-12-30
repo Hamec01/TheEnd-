@@ -1,0 +1,11 @@
+{
+  "nativeProjectSha256": "16c06ed20071169b1743a0873d9e5601bb9ea15683c71e353326e723d88bdbcc",
+  "clips": 32,
+  "gameAnimations": 31,
+  "transparentStrips": 62,
+  "animatedPreviews": 64,
+  "initialAction": "skeleton_mourn",
+  "resurrections": 2,
+  "gameIntegration": false,
+  "anatomicalXray": "Unsupported custom token. Shared generator attempted. Native transforms and draw order recorded; no anatomy substituted."
+}

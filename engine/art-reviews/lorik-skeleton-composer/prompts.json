@@ -1,0 +1,6 @@
+{
+  "method": "built-in image_gen",
+  "reference": "engine/art-reviews/quest-lorik/delivery/skeleton_body.png",
+  "output": "leg-parts-source.png",
+  "prompt": "A transparent sprite sheet of precisely three separated skeletal leg parts, each in its own equal-width cell in one horizontal row with generous padding. Match the reference skeleton's painted dark fantasy RPG style, old dry yellow ivory bone, warm highlights, deep brown cracks and dark brown contours. Left cell a vertical femur with rounded hip ball and knee knuckles. Middle cell a vertical tibia and fibula pair with knee at the top and ankle at the bottom. Right cell a human bony foot facing right in side three-quarter profile, heel left and five short skeletal toes extending right, recognizable ankle bones. No pelvis, ribs, skulls, people, full legs, shoes, skin, weapons, glow, ground shadow, captions or borders. True transparent background. Landscape 3:2."
+}
