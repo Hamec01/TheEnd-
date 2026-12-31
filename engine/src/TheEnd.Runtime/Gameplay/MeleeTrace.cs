@@ -12,7 +12,11 @@ public static class MeleeTrace
 {
     /// <summary>Where the blade starts: the hand, an arm's length in front of the fighter's middle (just past the body), metres.</summary>
     public const double Hand = .45;
+    /// <summary>The law of the held weapon: the fist goes no further than <see cref="Hand"/> from the body's middle in a blow and a block, than this in a lunge, a leap and a stab. Only the blade reaches further. Asset Composer keeps the same numbers (src/data/weaponReach.ts).</summary>
+    public const double LungeHand = .6;
     public const double DefaultTraceRadius = .08;
+    /// <summary>A fist's place from the body's middle, brought back to the limit when it is beyond it.</summary>
+    public static (double X, double Y) Held(double x, double y, double limit) { var far = Math.Sqrt(x * x + y * y); return far <= limit ? (x, y) : (x * limit / far, y * limit / far); }
 
     /// <summary>The blade at one moment: from A (the hand) to B (the tip); O is the fighter's middle, the angle and length are measured from it.</summary>
     public readonly record struct Blade(double Ox, double Oz, double Ax, double Az, double Bx, double Bz, double Angle, double Length);
@@ -86,7 +90,7 @@ public static class MeleeView
         SkillDefinition? skill = null; if (actor.CastSkillId is { } cast && ((skill = project.Skills.FirstOrDefault(s => s.Id == cast)) is null || !SkillBlow.Is(skill))) return null;
         var character = project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId); if (character is null) return null;
         var weaponId = actor.Id == world.PlayerId ? world.EquippedWeaponId : actor.BareHands == true ? null : character.WeaponItemId;
-        var attacks = character.Rises is not null ? BoneBlows.Of(character.Attack) : MeleeTrace.Attacks(weaponId is null ? null : project.Items.FirstOrDefault(i => i.Id == weaponId), character.Attack);
+        var attacks = character.Rises is not null ? BoneBlows.Of(character.Attack) : MeleeTrace.Attacks(TheEnd.Runtime.Library.Goods.Item(project, weaponId), character.Attack);
         var own = attacks.FirstOrDefault(a => a.Id == actor.AttackId);
         return skill is null ? own ?? attacks[0] : SkillBlow.Of(skill, own ?? SkillBlow.Base(skill, attacks), actor.Heavy == true);
     }

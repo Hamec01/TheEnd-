@@ -128,7 +128,7 @@ public sealed partial class GameWorld
 
     private readonly ProjectDocument project;
     private readonly Dictionary<string, CharacterDefinition> characters = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, ItemDefinition> items = new(StringComparer.Ordinal);
+    private readonly TheEnd.Runtime.Library.SmithGoods.Book items = new();
     private readonly Dictionary<string, ArenaDefinition> arenas = new(StringComparer.Ordinal);
     private readonly Dictionary<string, SkillDefinition> skills = new(StringComparer.Ordinal);
     private readonly List<Effect> effects = [];
@@ -439,6 +439,7 @@ public sealed partial class GameWorld
             case "wait" when input.Hours is not null || input.WorldHour is not null: Wait(input.Hours, input.WorldHour); break;
             case "stopWait": break;
             case "cheat": Cheat(input.TargetId); break;
+            case "forge" or "forgeAim" or "forgeDo": WorkForge(input); break;
             case "assignVacancy" when input.SettlementId is { } sid && input.VacancyId is { } vid && input.TargetId is { } tid: AssignVacancy(sid, vid, tid, input.Forced == true); break;
             case "reportSettlementDeficit" when input.SettlementId is { } sid && input.DeficitKind is { } dk: ReportSettlementDeficit(sid, dk, 30); break;
             case "resolveSettlementDeficit" when input.SettlementId is { } sid && input.DeficitKind is { } dk: ResolveSettlementDeficit(sid, dk, 30); break;
@@ -465,7 +466,7 @@ public sealed partial class GameWorld
     {
         if (part == 0) { Tick++; KeepShop(); KeepStable(); Chew(TickSeconds); KeepTalk(); UpdateBands(); meleeAttackers = meleeQueries = meleeCandidates = meleeHits = 0; }
         StepActors(PartSeconds); if (!tops.Empty) foreach (var actor in actors) Settle(actor);
-        KeepHorse(PartSeconds); UpdateEffects(PartSeconds); UpdateHands(PartSeconds); UpdateBones(PartSeconds); UpdateFires(PartSeconds);
+        KeepHorse(PartSeconds); UpdateEffects(PartSeconds); UpdateHands(PartSeconds); UpdateBones(PartSeconds); UpdateFires(PartSeconds); UpdateForge(PartSeconds);
         if (++part < PartsPerTick) return false;
         part = 0;
         MeleeCounters = new() { Attackers = meleeAttackers, Queries = meleeQueries, Candidates = meleeCandidates, Hits = meleeHits };
@@ -533,6 +534,7 @@ public sealed partial class GameWorld
                 break;
             case "approach": Approach(player, dt); break;
             case MountOrder: MountOrders(player, dt); break;
+            case ForgeOrder: ForgeOrders(player, dt); break;
             case "pickup": Pickup(player, dt); break;
             case "look" or "sit" or "sleep" or "read" or "lift" or "smash" or Drinks: ThingOrders(player, dt); break;
             case "door" or "knock" or "leave" or "deliver": DoorOrders(player, dt); break;
@@ -1141,7 +1143,7 @@ public sealed partial class GameWorld
     // ---------- State transport and saves ----------
     public GameWorldState State() => new()
     {
-        Cheats = CheatsNow(), Stepping = Stepping ? true : null, PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, EquippedHandsId = EquippedHandsId, Stamina = Stamina < MaxStamina ? Stamina : null, Mana = manaSpent > 0 ? Mana : null, Water = drunk, Sprinting = Sprinting ? true : null, Sneaking = Sneaking ? true : null, Hop = hop, SkillSlots = slots.Any(s => s.Length > 0) ? [.. slots] : [], ShotCount = shots > 0 ? shots : null, QuickSlots = quick.Any(q => q.Length > 0) ? [.. quick] : [], SpareWeaponId = spareWeapon, SpareOffHandId = spareOffHand, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
+        Crafts = [.. crafts], Forge = forge, Cheats = CheatsNow(), Stepping = Stepping ? true : null, PlayerId = PlayerId, Gold = Gold, Xp = Xp, SpentPoints = HeroRules.Total(SpentPoints) > 0 ? SpentPoints : null, Bag = [.. Bag], EquippedWeaponId = EquippedWeaponId, EquippedArmorId = EquippedArmorId, EquippedOffHandId = EquippedOffHandId, EquippedHeadId = EquippedHeadId, EquippedHandsId = EquippedHandsId, Stamina = Stamina < MaxStamina ? Stamina : null, Mana = manaSpent > 0 ? Mana : null, Water = drunk, Sprinting = Sprinting ? true : null, Sneaking = Sneaking ? true : null, Hop = hop, SkillSlots = slots.Any(s => s.Length > 0) ? [.. slots] : [], ShotCount = shots > 0 ? shots : null, QuickSlots = quick.Any(q => q.Length > 0) ? [.. quick] : [], SpareWeaponId = spareWeapon, SpareOffHandId = spareOffHand, ShopNpcId = ShopNpcId, CombatMode = CombatMode,
         BagStacks = [.. bag], WornStacks = [.. EquipmentSlots.All.Where(worn.ContainsKey).Select(slot => worn[slot])], GroundPouches = PouchStates(), EmptiedPouchIds = [.. emptiedPouches], EnteredDoorId = enteredDoorId,
         Arena = arena, Log = [.. log], NextSerial = serial,
         Effects = effects.Select(e => new EffectState { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z, Up = Math.Abs(e.Up) > .001 ? Math.Clamp(e.Up, -20, 40) : null,
@@ -1217,7 +1219,7 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z, Up = e.Up ?? 0,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
             Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true, Strong = e.Strong == true }));
-        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.RestoreCheats(state); world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreWater(state); world.hop = state.Hop; world.RestoreLearned(state); world.RestoreSkills(state); world.RestoreBones(state); world.fires.AddRange(state.Fires); world.readBooks.AddRange(state.ReadBookIds);
+        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.RestoreCheats(state); world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreWater(state); world.hop = state.Hop; world.RestoreLearned(state); world.RestoreCrafts(state); world.forge = state.Forge; world.RestoreSkills(state); world.RestoreBones(state); world.fires.AddRange(state.Fires); world.readBooks.AddRange(state.ReadBookIds);
         world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;

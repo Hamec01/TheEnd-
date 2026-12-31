@@ -28,6 +28,7 @@ if (args is ["--walls", ..]) { WallChecks.Run((ok, name) => Console.WriteLine((o
 if (args is ["--arena"]) { ArenaChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--blows"]) { SkillBlowChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--paths"]) { PathChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--forge"]) { ForgeChecks.Table(); return; }
 if (args is ["--bag"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); InventoryWorldChecks.Run(Say); HeroChecks.Run(Say); ShopChecks.Run(Say); return; }
 if (args is ["--land"]) { void Tell(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ReliefChecks.Run(Tell); LedgeChecks.Run(Tell); TerrainChecks.Run(Tell); MotionChecks.Run(Tell); return; }
 if (args is ["--covers"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); MountainBrushChecks.Run(Say); CoverChecks.Run(Say); return; }

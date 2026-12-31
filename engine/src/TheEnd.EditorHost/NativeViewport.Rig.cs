@@ -34,7 +34,7 @@ public sealed partial class NativeViewport
         if (ItemPicture.Of(attachment.Project, RigFor(attachment), item) is not { } picture)
             // A material: its picture from the library, packed with the game. Until it is drawn there is a sign instead.
             return attachment.Package.Visuals.FirstOrDefault(v => v.EntryId == item.PictureId) is { } drawn && attachment.Sessions.VisualFile(drawn.Image) is { } packed ? (packed, new ItemPicture(null, null, [(int)drawn.X, (int)drawn.Y, (int)drawn.Width, (int)drawn.Height])) : null;
-        var file = picture.Icon is { } icon ? attachment.Sessions.VisualFile(icon) : attachment.Sessions.RigFile(attachment.Package, picture.RigFile!);
+        var file = picture.Icon is { } icon ? attachment.Sessions.VisualFile(icon) : (SmithPictures.FileOf(picture.RigFile!) ?? attachment.Sessions.RigFile(attachment.Package, picture.RigFile!));
         return file is null ? null : (file, picture);
     });
     private ItemPictures? itemPictures;
@@ -252,10 +252,11 @@ public sealed partial class NativeViewport
             var swing = TheEnd.Runtime.Gameplay.MeleeView.SwingOf(attack, actor.Action, actor.ActionTime, actor.StoppedAt is not null); var middle = new XPoint((float)actor.X, (float)actor.Z) + lift;
             var turn = (float)(swing.Turn * Math.PI / 180) * ((attack.ArcTo ?? 0) < (attack.ArcFrom ?? 0) ? -1 : 1); var along = new XPoint((float)fx, (float)fz) * (float)(swing.Pull + swing.Step);
             hand = middle + Turn(hand - middle, turn) + along; tip = middle + Turn(tip - middle, turn) + along;
+            hand = HeldBy(middle + new XPoint((float)fx, (float)fz) * (float)swing.Step, hand, TheEnd.Runtime.Gameplay.MeleeTrace.Hand);
         }
         if (play is { } shown && LungeOf(actor, shown.Project) is { } lunge)
         {
-            var drawn = new XPoint((float)fx, (float)fz) * LungePull(actor, lunge, attack); hand += drawn; tip += drawn; DrawLungeStreaks(actor, attack, hand, tip);
+            var drawn = new XPoint((float)fx, (float)fz) * LungePull(actor, lunge, attack); hand += drawn; tip += drawn; hand = HeldBy(new XPoint((float)actor.X, (float)actor.Z) + lift, hand, TheEnd.Runtime.Gameplay.MeleeTrace.LungeHand); DrawLungeStreaks(actor, attack, hand, tip);
         }
         // The strength is gathered: the raised weapon trembles, and a glint flashes near its point at that very moment.
         var full = play is { } on && GatheredOf(actor, on.Project) is { } gathered ? TheEnd.Runtime.Gameplay.SkillBlow.FullSeconds(gathered) : TheEnd.Runtime.Gameplay.GameWorld.HeavyAt(attack);
@@ -297,6 +298,8 @@ public sealed partial class NativeViewport
             if (arrow.InShield) DrawStuck(attachment, loaded, centre + new XPoint((float)(arrow.U - .5) * size * across * side, (float)(arrow.V - .5) * size), new XPoint((float)arrow.DirX * side, (float)arrow.DirY), tint, (float)arrow.Shown);
     }
 
+    /// <summary>The fist kept by the body by the law of the held weapon; the blade's point stays where the game has it.</summary>
+    private static XPoint HeldBy(XPoint middle, XPoint hand, double limit) { var (x, y) = TheEnd.Runtime.Gameplay.MeleeTrace.Held(hand.X - middle.X, hand.Y - middle.Y, limit); return middle + new XPoint((float)x, (float)y); }
     /// <summary>A weapon in its fists: the grip at <paramref name="hand"/>, pointing along <paramref name="along"/>, as long as asked or as drawn.</summary>
     private void DrawHeld(PlayAttachment attachment, ChibiRig loaded, RigModule weapon, XPoint hand, XPoint along, float? reach, XColor tint, Hands hands)
     {

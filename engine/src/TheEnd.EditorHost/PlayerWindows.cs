@@ -14,7 +14,7 @@ namespace TheEnd.EditorHost;
 /// levels, stats and points) and the quests. All numbers come from <see cref="HeroRules"/>, the same the fight uses.
 /// A popup, as the conversation is; rebuilt only when what it shows has changed.
 /// </summary>
-public sealed class PlayerWindows
+public sealed partial class PlayerWindows
 {
     private readonly Popup popup = new() { Placement = PlacementMode.Relative, AllowsTransparency = true, StaysOpen = true };
     private readonly StackPanel body = new(); private readonly EditorSession session;
@@ -54,7 +54,8 @@ public sealed class PlayerWindows
         var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.QuickSlots)}|{now.SpareWeaponId}|{now.SpareOffHandId}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
             : id == Reading ? $"r|{reading}|{page}"
             : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
-            : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
+            : id == PlayerHud.Cheats ? $"c|{now.Cheats}|{CraftsShown(now)}|{now.Forge is not { SmithId: null }}"
+            : id == PlayerHud.Trades ? $"t|{now.Gold}|{now.Xp}|{now.SpentPoints}|{craftId}|{craftSkill}|{CraftsShown(now)}"
             : id == PlayerHud.Options ? $"o|{PlayerHud.Liked.Bottom}"
             : id == PlayerHud.Horse ? HorseSignature(now)
             : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
@@ -72,7 +73,7 @@ public sealed class PlayerWindows
         else
         {
             body.Children.Add(Tabs(id, now));
-            if (id == PlayerHud.Bag) BuildBag(now, of); else if (id == PlayerHud.Skills) BuildSkills(now, of); else BuildHero(now, of);
+            if (id == PlayerHud.Bag) BuildBag(now, of); else if (id == PlayerHud.Skills) BuildSkills(now, of); else if (id == PlayerHud.Trades) BuildTrades(now); else BuildHero(now, of);
             bagScroll?.ScrollToVerticalOffset(seen);
         }
         var close = Ui.Button("Закрыть (Esc)", () => { Toggle(""); map.FocusMap(); }); close.Margin = new Thickness(0, 10, 0, 0); body.Children.Add(close);
@@ -154,7 +155,7 @@ public sealed class PlayerWindows
         var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
         var side = new TextBlock { Text = $"Уровень {level} · Золото {now.Gold}", Foreground = Ui.Accent, VerticalAlignment = VerticalAlignment.Center }; DockPanel.SetDock(side, Dock.Right); row.Children.Add(side);
         var tabs = new StackPanel { Orientation = Orientation.Horizontal }; row.Children.Add(tabs);
-        foreach (var (tab, name) in new[] { (PlayerHud.Bag, "Снаряжение (I)"), (PlayerHud.Hero, free > 0 ? $"Характеристики (C) · +{free}" : "Характеристики (C)"), (PlayerHud.Skills, "Умения (K)") })
+        foreach (var (tab, name) in new[] { (PlayerHud.Bag, "Снаряжение (I)"), (PlayerHud.Hero, free > 0 ? $"Характеристики (C) · +{free}" : "Характеристики (C)"), (PlayerHud.Skills, "Умения (K)"), (PlayerHud.Trades, "Ремёсла (P)") })
         {
             var button = Ui.Button(name, () => { if (tab != id) Toggle(tab); map.FocusMap(); }); button.Margin = new Thickness(0, 0, 4, 0); button.Padding = new Thickness(12, 5, 12, 5);
             if (tab == id) { button.Background = Ui.Selected; button.BorderBrush = Ui.Accent; button.FontWeight = FontWeights.SemiBold; }
@@ -166,7 +167,7 @@ public sealed class PlayerWindows
     // ---------- What is worn, the bag, one thing against another ----------
     private void BuildBag(GameWorldState now, ProjectDocument of)
     {
-        ItemDefinition? Item(string? id) => id is null ? null : of.Items.FirstOrDefault(i => i.Id == id);
+        ItemDefinition? Item(string? id) => Goods.Item(of, id);
         // What was looked at may have been put on, sold or used since.
         if (picked is not null)
         {
@@ -374,6 +375,13 @@ public sealed class PlayerWindows
         Row("Бесконечная стамина", "Бег, прыжки и приёмы ничего не тратят.", GameWorld.CheatStamina, now.Cheats?.Stamina == true);
         Row("Бесконечные деньги", "Покупайте сколько угодно: золото не убывает. Выключите, и вернётся ваш кошелёк.", GameWorld.CheatGold, now.Cheats?.Gold == true);
         Row("Зоны ударов врагов", "Красным на земле видно, куда придётся удар. Выключено: следите за замахом.", GameWorld.CheatZones, now.Cheats?.Zones == true);
+        var smithy = Ui.Button(now.Forge is not { SmithId: null } ? "Черновая кузница: поставить рядом" : "Черновая кузница: убрать", () => { send(new() { Type = "cheat", TargetId = GameWorld.CheatForge }); if (now.Forge is not { SmithId: null }) Toggle(""); map.FocusMap(); });
+        smithy.Margin = new Thickness(0, 6, 0, 0); body.Children.Add(smithy);
+        foreach (var craft in Crafts.All)
+        {
+            var begun = now.Crafts.Any(c => c.Id == craft.Id); var teach = Ui.Button($"{craft.Name}: {(begun ? "+100 опыта" : "начать учиться")}", () => { send(new() { Type = "cheat", TargetId = GameWorld.CheatCraft + craft.Id }); map.FocusMap(); });
+            teach.Margin = new Thickness(0, 6, 0, 0); body.Children.Add(teach);
+        }
     }
     /// <summary>The panels as the player likes them, and the sound. Everything changes at once, under the window.</summary>
     private void BuildOptions()
@@ -409,7 +417,7 @@ public sealed class PlayerWindows
         var naming = new DockPanel { Margin = new Thickness(0, 4, 0, 0), LastChildFill = false }; side.Children.Add(naming); var name = new TextBox { Text = horse.Name, Width = 190, MaxLength = GameWorld.HorseNameMost, FontSize = 14, Padding = new Thickness(4) }; System.Windows.Automation.AutomationProperties.SetName(name, "Имя лошади");
         naming.Children.Add(name); var rename = Ui.Button("Назвать так", () => { send(new() { Type = "nameHorse", Name = name.Text }); map.FocusMap(); }); rename.Margin = new Thickness(6, 0, 0, 0); naming.Children.Add(rename);
         if (places == 0) { body.Children.Add(Note("Седельных сумок нет, складывать вещи некуда.")); return; }
-        var (left, right) = Columns(1, 1); ItemDefinition? Item(string id) => of.Items.FirstOrDefault(i => i.Id == id);
+        var (left, right) = Columns(1, 1); ItemDefinition? Item(string id) => Goods.Item(of, id);
         void Shelf(StackPanel into, string title, IReadOnlyList<ItemStack> stacks, string type)
         {
             into.Children.Add(Note(title)); var cells = new WrapPanel();
@@ -463,7 +471,7 @@ public sealed class PlayerWindows
     // ---------- Skills ----------
     private void BuildSkills(GameWorldState now, ProjectDocument of)
     {
-        var known = SkillRules.Of(of, now).ToList(); ItemDefinition? Item(string? id) => id is null ? null : of.Items.FirstOrDefault(i => i.Id == id);
+        var known = SkillRules.Of(of, now).ToList(); ItemDefinition? Item(string? id) => Goods.Item(of, id);
         body.Children.Add(Note("Перетащите умение на слот внизу экрана. Или щёлкните по нему и нажмите Q W E R A S D F. Убрать со слота: правый щелчок по слоту."));
         foreach (var (title, some) in new[] { ("Умения", known.Where(s => !SkillRules.IsPassive(s))), ("Пассивные навыки: действуют сами, слот не нужен", known.Where(SkillRules.IsPassive)) })
         {

@@ -43,7 +43,7 @@ public sealed partial class NativeViewport
         var number = (int)((actor.ActionTime - GameWorld.SlamSeconds) / GameWorld.StabSeconds); var shoulder = feet + new XPoint(.12f * side, -.95f - .07f * (number % 2));
         var way = goal - shoulder; if (way.LengthSquared() < .05f) way = new(side, .3f); way.Normalize();
         var thrown = part < .5f ? part / .5f : 1 - (part - .5f) / .5f; thrown = thrown * thrown * (3 - 2 * thrown);
-        var hand = shoulder + way * (-.3f + .85f * thrown);
+        var hand = HeldBy(feet + new XPoint(0, -HandHeight), shoulder + way * (-.3f + .85f * thrown), MeleeTrace.LungeHand);
         if (part is > .3f and < .75f) for (var i = 0; i < 3; i++) { var aside = new XPoint(-way.Y, way.X) * (i - 1) * .1f; DrawLine(hand + aside, hand + aside + way * (.8f - Math.Abs(i - 1) * .2f), .05f, Faint(new XColor(255, 240, 210), .5f * thrown)); }
         DrawHeld(attachment, loaded, spear, hand, way, null, tint, hands);
     }

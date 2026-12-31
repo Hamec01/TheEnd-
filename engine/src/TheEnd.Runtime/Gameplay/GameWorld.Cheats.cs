@@ -22,6 +22,8 @@ public sealed partial class GameWorld
         else if (what == CheatStamina) { cheatStamina = !cheatStamina; Event("info", cheatStamina ? "Чит: бесконечная стамина включена." : "Чит: стамина снова тратится."); }
         else if (what == CheatZones) { cheatZones = !cheatZones; Event("info", cheatZones ? "Чит: видно, куда ударят враги." : "Чит: зоны ударов врагов скрыты."); }
         else if (what == CheatGold) { cheatGold = !cheatGold; Event("info", cheatGold ? "Чит: бесконечные деньги включены." : "Чит: деньги снова ваши."); RecheckQuests(); }
+        else if (what?.StartsWith(CheatCraft, StringComparison.Ordinal) == true) { var id = what[CheatCraft.Length..]; TeachCraft(id, crafts.Any(c => c.Id == id) ? CheatCraftXp : 0); }
+        else if (what == CheatForge) PlaceForge();
         KeepCheats();
     }
     private void KeepCheats()

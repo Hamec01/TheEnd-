@@ -31,10 +31,11 @@ public sealed partial class NativeViewport
     {
         // Where a fist closes on each weapon of this picture is found here too: asking the graphics card for the pixels back would stall the first blow.
         var weapons = rig is { } loaded ? loaded.Modules.Values.Where(m => m.Category != "shield" && m.Slot is "token_main" or "token_off" && loaded.AtlasFile(m.Atlas) == path).ToList() : [];
+        if (rig?.Modules.GetValueOrDefault(path) is { } forged) weapons.Add(forged);
         await rigDecoding.WaitAsync();
         try
         {
-            if (rigPackageId != packageId || attachment.Sessions.RigFile(attachment.Package, path) is not { } file) return;
+            if (rigPackageId != packageId || (path.StartsWith(SmithSwords.Prefix, StringComparison.Ordinal) ? await Task.Run(() => SmithPictures.FileOf(path)) : attachment.Sessions.RigFile(attachment.Package, path)) is not { } file) return;
             await Task.Run(async () =>
             {
                 using var stream = File.OpenRead(file);

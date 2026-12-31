@@ -73,7 +73,7 @@ public sealed partial class NativeViewport
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException or JsonException or KeyNotFoundException) { stakesMissing = true; return null; }
     }
-    private void ClearWalls() { stakeSheet?.Dispose(); stakeSheet = null; stakesMissing = false; ClearCastle(); }
+    private void ClearWalls() { stakeSheet?.Dispose(); stakeSheet = null; stakesMissing = false; ClearCastle(); ClearForge(); }
 
     /// <summary>The line under the wall, its corners and the brush: only while walls are being made.</summary>
     private void DrawWallMarks(float px)

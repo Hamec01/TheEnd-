@@ -182,7 +182,7 @@ public sealed partial class GameWorld
         return target.Id == PlayerId && target.ActionTime <= ParryWindow ? "parry" : "block";
     }
     private bool HasShield(Actor actor) => actor.Id == PlayerId ? EquippedOffHandId is { } off && items.TryGetValue(off, out var item) && item.Kind != "weapon" : WornBy(actor, EquipmentSlots.OffHand) is { } held && held.Kind != "weapon";
-    private double BlockShare(Actor actor) => HasShield(actor) ? ShieldBlock : WeaponBlock;
+    private double BlockShare(Actor actor) => HasShield(actor) ? ShieldBlock : TheEnd.Runtime.Library.SmithGoods.BlockOf(Held(actor.Id == PlayerId ? EquippedWeaponId : characters[actor.CharacterId].WeaponItemId));
     /// <summary>The parried striker is thrown off balance: its blow ends and it cannot act for a moment.</summary>
     private static void Stagger(Actor actor)
     {

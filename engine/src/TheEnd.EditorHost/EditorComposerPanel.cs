@@ -234,6 +234,12 @@ public sealed class ComposerPanel : Border
                     Exported?.Invoke(id);
                     return (200, Answer(true, $"«{source.Name}» в Библиотеке THE END."));
                 }
+                case "sword":
+                {
+                    using var request = JsonDocument.Parse(body); var r = request.RootElement;
+                    var (ok, message) = session.TakeSword(r.GetProperty("id").GetString() ?? "", r.GetProperty("name").GetString() ?? "", r.GetProperty("parts").GetString() ?? "", r.GetProperty("tier").GetInt32());
+                    return (200, Answer(ok, message));
+                }
                 default: return (404, Answer(false, "Неизвестный запрос " + name));
             }
         }

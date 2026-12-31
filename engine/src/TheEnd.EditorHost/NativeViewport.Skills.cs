@@ -31,7 +31,7 @@ public sealed partial class NativeViewport
     }
     private void ClearSkillIcons() { foreach (var icon in skillIcons?.Values ?? Enumerable.Empty<Texture2D>()) icon.Dispose(); skillIcons = null; }
 
-    private static ItemDefinition? HeldItem(ProjectDocument project, string? id) => id is null ? null : project.Items.FirstOrDefault(i => i.Id == id);
+    private static ItemDefinition? HeldItem(ProjectDocument project, string? id) => TheEnd.Runtime.Library.Goods.Item(project, id);
     private static string? LacksFor(ProjectDocument project, GameWorldState world, SkillDefinition skill) => SkillRules.Lacks(skill, HeldItem(project, world.EquippedWeaponId), HeldItem(project, world.EquippedOffHandId));
 
     private void DrawSkillFace(PlayerHud.Box at, SkillDefinition skill, float s, bool pale)

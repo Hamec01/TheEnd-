@@ -89,7 +89,7 @@ public sealed class PouchWindow
         var things = new StackPanel();
         for (var i = 0; i < pouch.Stacks.Count; i++)
         {
-            var (at, stack) = (i, pouch.Stacks[i]); var item = project.Items.FirstOrDefault(x => x.Id == stack.ItemId); var name = item?.Name ?? stack.ItemId;
+            var (at, stack) = (i, pouch.Stacks[i]); var item = TheEnd.Runtime.Library.Goods.Item(project, stack.ItemId); var name = item?.Name ?? stack.ItemId;
             var row = new DockPanel { Margin = new Thickness(0, 4, 0, 4) };
             if (item is not null) { var picture = map.ItemPictures.Of(item, 48); picture.VerticalAlignment = VerticalAlignment.Top; picture.Margin = new Thickness(0, 0, 8, 0); DockPanel.SetDock(picture, Dock.Left); row.Children.Add(picture); }
             var take = Ui.Button("Взять", () => { send(new() { Type = "takeItem", TargetId = pouch.Id, StackIndex = at, ItemId = stack.ItemId }); map.FocusMap(); });

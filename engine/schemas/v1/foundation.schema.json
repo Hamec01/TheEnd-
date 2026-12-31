@@ -4411,6 +4411,16 @@
           },
           "maxItems": 64
         },
+        "forge": {
+          "$ref": "#/$defs/ForgeState"
+        },
+        "crafts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CraftState"
+          },
+          "maxItems": 64
+        },
         "learnedSkillIds": {
           "type": "array",
           "items": {
@@ -4545,7 +4555,10 @@
             "packHorse",
             "unpackHorse",
             "buyHorse",
-            "nameHorse"
+            "nameHorse",
+            "forge",
+            "forgeAim",
+            "forgeDo"
           ]
         },
         "hours": {
@@ -6183,7 +6196,8 @@
             "stop_scene",
             "hunt_hero",
             "call_guards",
-            "teach_skill"
+            "teach_skill",
+            "teach_craft"
           ]
         },
         "targetId": {
@@ -10638,6 +10652,198 @@
             "fight",
             "lost"
           ]
+        }
+      }
+    },
+    "CraftState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "xp"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "xp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      }
+    },
+    "ForgeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "z",
+        "seed",
+        "stage",
+        "heat",
+        "burnt",
+        "shape",
+        "quality",
+        "combo",
+        "folds",
+        "cracks",
+        "spotFrom",
+        "spotTo",
+        "spotTime",
+        "blows",
+        "rest",
+        "held",
+        "aim",
+        "dipped",
+        "dipHeat",
+        "edge",
+        "mark",
+        "markAt",
+        "marks",
+        "seconds"
+      ],
+      "properties": {
+        "parts": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "smithId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "x": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -10000000,
+          "maximum": 10000000
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "empty",
+            "forge",
+            "grind",
+            "fit",
+            "done",
+            "scrap"
+          ]
+        },
+        "heat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "burnt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "shape": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "combo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "folds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "cracks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "spotFrom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "spotTo": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "spotTime": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "blows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "rest": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "held": {
+          "type": "boolean"
+        },
+        "aim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dipped": {
+          "type": "boolean"
+        },
+        "dipHeat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "edge": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "maxItems": 10
+        },
+        "mark": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "markAt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "marks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
         }
       }
     },

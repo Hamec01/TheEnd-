@@ -113,7 +113,9 @@ public sealed partial class NativeViewport
             double Centre(double at, double from, double to, double pixels) => to - from <= pixels / scale + .01 ? (from + to) / 2 : Math.Clamp(at, from + pixels / scale / 2, to - pixels / scale / 2);
             return Closer(width, height, scale, new((float)Centre(hero.X, left, right, width), (float)Centre(hero.Z + taken / scale / 2, top, bottom, height)));
         }
-        return Closer(width, height, scale, new((float)hero.X, (float)hero.Z));
+        // At the smithy the eye comes nearer: the blade has to be aimed at.
+        scale += (Math.Max(scale, height / ForgeView) - scale) * forgeNear;
+        return Closer(width, height, scale, new((float)hero.X, (float)hero.Z - .35f * forgeNear));
     }
 
     private const int LeftShift = 0xA0;
@@ -144,7 +146,7 @@ public sealed partial class NativeViewport
         playWorld = world = GlideSeat(ThroughDoors(world, attachment.Project, feelNow));
         var hero = world.Actors[0]; var room = Rooms.Around(attachment.Project, hero.X, hero.Z);
         var (shakenX, shakenZ) = feel.ShakeAt(feelNow);
-        LookAtSpeaker(world);
+        LookAtSpeaker(world); ComeToForge(world);
         // Clicks go by the still camera (PlayCamera); only the picture shakes.
         var camera = Matrix.CreateTranslation((float)shakenX, (float)shakenZ, 0) * PassageCamera(PlayCamera(width, height, hero), width, height); paceHero = (hero.X, hero.Z); PaceEnd(0);
         var px = (float)(1 / camera.M11);
@@ -234,6 +236,7 @@ public sealed partial class NativeViewport
         double DepthOf(ActorState a) => a.Up is null ? Raised(a.X, a.Z, DepthAmong(trees, a.X, a.Z)) : RaisedDepth(TopsOf(attachment.Project), a);
         ReadPouchUnderMouse(world, camera, width, height);
         var heroDepth = DepthOf(hero); stoneCamera = camera; castleView = (world, new((float)hero.X, (float)hero.Z - .9f), hero.Up is null, heroDepth);
+        if (room is null) GatherForge(world, Visible);
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0; PaceEnd(3);
@@ -245,6 +248,8 @@ public sealed partial class NativeViewport
             if (isActor && index == steed) DrawHorse(world.Horse!, world.Horse!.X, world.Horse.Z, false, hero);
             else if (isActor && index >= world.Actors.Count) DrawPouch(world.GroundPouches[index - world.Actors.Count], px);
             else if (isActor) { var figure = index == 0 && seated is { } rests ? rests.Hero : world.Actors[index]; if (index == 0 && SeatHop() is > 0 and var hop) figure = figure with { Z = figure.Z - hop }; if (index == 0 && world.Horse is { Mounted: true } ridden) { DrawHorse(ridden, figure.X, figure.Z, true, figure); figure = InSaddle(figure); } DrawActor(figure, attachment.Project, px, index == 0); if (index == 0) DrawReins(); if (index == 0) DrawBlanket(world); if (index == 0) DrawCarried(attachment.Project, world, world.Actors[0]); }
+            else if (index == ForgeHearth) DrawHearth(world.Forge!, world);
+            else if (index == ForgeThings) DrawForgeThings(world.Forge!, world);
             else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1, WindLaw.Bends(trees[~index].Plant.LibraryId) ? WindLaw.Lean(trees[~index].X, trees[~index].Z, now, storm) : 0);
             else if (index >= stacks) DrawStack(world.YardStacks[index - stacks], world);
             else if (index >= wheat) DrawWheat(wheatRows[index - wheat], now);
@@ -261,14 +266,14 @@ public sealed partial class NativeViewport
         if (room is null) { DrawBlown(hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight, storm, hero.Z, true); DrawMist(hero.X - halfWidth, hero.Z - halfHeight, hero.X + halfWidth, hero.Z + halfHeight, hero.Z, true); }
         foreach (var draw in wieldedLater) draw(); wieldedLater.Clear();
         DrawPieces(attachment.Project, true, Visible); DrawFlying(attachment.Project); DrawThrowAim(attachment.Project, world, ScreenToWorld(mouse, camera), px);
-        DrawFires(world); DrawFlyingHands(world); DrawHealCast(hero, attachment.Project); DrawFeel(); DrawDoorHover(attachment.Project, room, ScreenToWorld(mouse, camera), px);
+        DrawFires(world); DrawFlyingHands(world); DrawHealCast(hero, attachment.Project); DrawForge(world, px); DrawFeel(); DrawDoorHover(attachment.Project, room, ScreenToWorld(mouse, camera), px);
         foreach (var effect in world.Effects.Where(e => e.Kind != "area")) DrawEffect(effect, attachment.Project);
         if (CombatDebug) DrawCombatDebug(world, attachment.Project, px);
         if (room is null && world.Rain > 0) DrawDrops(world, hero.X - viewWidth, hero.Z - viewHeight, hero.X + viewWidth, hero.Z + viewHeight, true);
         batch.End(); PaceEnd(4);
         DrawLight(camera, width, height); DrawSpotlight(camera, width, height);
         DrawCalls(camera, world); DrawPassage(width, height, HourOf(world)); DrawDoorWords(width, height, attachment.Project, room, ScreenToWorld(mouse, camera));
-        DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawHorseWords(world, camera); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
+        DrawForgeWords(width, world, camera); DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawHorseWords(world, camera); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
         DrawArmed(camera, width, height, world); DrawGuide(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawQuestSigns(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawPanels(width, height, camera, attachment, world, hero); DrawTargetCard(width, height, attachment, world, room is null); DrawCustody(width, height); DrawWaiting(width, height, world); PaceEnd(5);
     }
 
@@ -580,7 +585,7 @@ public sealed partial class NativeViewport
         msg = msg switch { 0x0203 => 0x0201, 0x0206 => 0x0204, _ => msg }; // A quick second press comes as a double click; for the game it is a press.
         const int WM_MOUSEMOVE = 0x0200, WM_LBUTTONDOWN = 0x0201, WM_LBUTTONUP = 0x0202, WM_RBUTTONDOWN = 0x0204, WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, MK_LBUTTON = 1, WM_RBUTTONUP = 0x0205, MK_RBUTTON = 2;
         if (msg == WM_RBUTTONUP && !charging) return false;
-        if (msg == WM_MOUSEMOVE && !guarding && !charging && leapKey is null) { mouse = point; return false; }
+        if (msg == WM_MOUSEMOVE && !guarding && !charging && !smithing && fitRow < 0 && leapKey is null) { mouse = point; return false; }
         if (msg is not (WM_MOUSEMOVE or WM_LBUTTONDOWN or WM_LBUTTONUP or WM_RBUTTONDOWN or WM_RBUTTONUP or WM_KEYDOWN or WM_KEYUP)) return false;
         GameWorldState? world;
         try { world = attachment.Sessions.Frame(attachment.SessionId); } catch (KeyNotFoundException) { world = null; }
@@ -605,6 +610,8 @@ public sealed partial class NativeViewport
             mouse = point;
             var at = Clamp(ScreenToWorld(point, camera));
             if (leapKey is not null) { Send(new() { Type = "aim", X = at.X, Z = at.Y + up }); return false; }
+            if (fitRow >= 0) { if ((wParam.ToInt64() & MK_LBUTTON) == 0 || !FitOpen(world)) fitRow = -1; else if (FitOrderAt(world.Forge!, rect.Right, point.X, fitRow) is { } pull) Send(pull); return false; }
+            if (smithing) { if ((wParam.ToInt64() & MK_LBUTTON) != 0) Send(new() { Type = "forgeAim", X = at.X }); else { smithing = false; Send(new() { Type = "forge", Held = false }); } return false; }
             if (charging && (wParam.ToInt64() & MK_RBUTTON) == 0) { charging = false; Send(new() { Type = "release" }); }
             if (!guarding) return false;
             if ((wParam.ToInt64() & MK_LBUTTON) == 0) { guarding = false; Send(new() { Type = "unguard" }); }
@@ -620,6 +627,8 @@ public sealed partial class NativeViewport
         }
         if (msg == WM_LBUTTONUP)
         {
+            if (fitRow >= 0) { fitRow = -1; ReleaseCapture(); return true; }
+            if (smithing) { smithing = false; ReleaseCapture(); Send(new() { Type = "forge", Held = false }); return true; }
             if (throwing) { throwing = false; ReleaseCapture(); var where = ScreenToWorld(point, camera); Send(new() { Type = "throw", X = where.X, Z = where.Y + up }); return true; }
             if (barDrag is { } moved)
             {
@@ -642,6 +651,14 @@ public sealed partial class NativeViewport
         }
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && heapMenu is not null) { SetFocus(hwnd); mouse = point; HeapMenuClick(world, point, rect.Right, rect.Bottom, Send); return true; }
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && thingMenu is not null) { SetFocus(hwnd); mouse = point; ThingMenuClick(attachment.Project, world, point, rect.Right, rect.Bottom, Send); return true; }
+        if (msg == WM_LBUTTONDOWN && world.Forge is { } blank && ForgeButtons(blank, world, rect.Right).FirstOrDefault(b => b.At.Has(point.X, point.Y)) is { Order: { } order }) { SetFocus(hwnd); mouse = point; Send(order == GameWorld.CheatForge ? new() { Type = "cheat", TargetId = order } : new() { Type = "forgeDo", ChoiceId = order }); return true; }
+        if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && FitOpen(world) && FitPlate(rect.Right).Has(point.X, point.Y))
+        {
+            // The window keeps the clicks on it from the map under it.
+            SetFocus(hwnd); mouse = point; if (msg == WM_LBUTTONDOWN && FitRowAt(rect.Right, point.X, point.Y) is >= 0 and var pulled) { fitRow = pulled; SetCapture(hwnd); if (FitOrderAt(world.Forge!, rect.Right, point.X, pulled) is { } set) Send(set); }
+            else if (msg == WM_LBUTTONDOWN && PaintOrderAt(rect.Right, point.X, point.Y) is { } paint) Send(paint);
+            return true;
+        }
         // The hero's corner takes its clicks: the map under it does not hear them.
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && PlayerHud.For(rect.Right, rect.Bottom) is var corner && PlayerHud.Covers(corner, point.X, point.Y))
         {
@@ -668,6 +685,7 @@ public sealed partial class NativeViewport
             if (aimingSlot is not null) return true;
             if (world.Carrying is not null) { throwing = true; SetCapture(hwnd); Send(new() { Type = "windThrow" }); return true; }
             var at = Clamp(ScreenToWorld(point, camera));
+            if (!world.CombatMode && world.Forge is { } smithy && smithy.Stage is not (Forging.Done or Forging.Scrap or Forging.Fits) && Forging.StationAt(smithy, at.X, at.Y) is { } place && (smithy.Stage != Forging.Empty || place.Id == Forging.Hearth)) { chosenTargetId = null; smithing = true; SetCapture(hwnd); Send(new() { Type = "forge", X = at.X, Z = at.Y, Held = true }); return true; }
             if (!world.CombatMode && PlayPick.Loot(world, LookOfActor, at.X, at.Y) is { } prey) { chosenTargetId = null; SearchedBody = prey.Id; Send(new() { Type = "interact", TargetId = prey.Id }); return true; }
             // At peace it only looks at whoever stands there; past them the look is dropped.
             if (!world.CombatMode && (chosenTargetId = FigureAt(world, at, hostileOnly: false)?.Id) is not null) return true;
@@ -755,7 +773,7 @@ public sealed partial class NativeViewport
             if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z, sneaking (Ctrl) as well
             // H: off the horse, onto it when it is at hand, else a whistle.
             if (key == 0x48) { if (!repeated && world.ActiveDialogue is null) Send(new() { Type = world.Horse is { } own ? own.Mounted ? "dismount" : Math.Abs(own.X - world.Actors[0].X) + Math.Abs(own.Z - world.Actors[0].Z) < 9 ? "mount" : "callHorse" : "callHorse" }); return true; }
-            if (key is 0x49 or 0x4A or 0x43 or 0x4B or 0x54 or 0x59 or 0x4F) { PlayerWindowRequested?.Invoke(key switch { 0x4F => PlayerHud.Options, 0x59 => PlayerHud.Cheats, 0x54 => PlayerHud.Wait, 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K, T
+            if (key is 0x50 or 0x49 or 0x4A or 0x43 or 0x4B or 0x54 or 0x59 or 0x4F) { PlayerWindowRequested?.Invoke(key switch { 0x50 => PlayerHud.Trades, 0x4F => PlayerHud.Options, 0x59 => PlayerHud.Cheats, 0x54 => PlayerHud.Wait, 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K, P, T
             if (key == 0x55) { if (!repeated) PanelsToggled?.Invoke(); return true; }  // U
             if (key == 0x58) { Send(new() { Type = "stop" }); return true; }           // X
             // V: a quick step toward the pointer, once for each press.

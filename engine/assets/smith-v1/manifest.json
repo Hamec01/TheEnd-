@@ -1,0 +1,3245 @@
+{
+  "schemaVersion": 1,
+  "id": "smith-v1",
+  "name": "THE END · Кузня (проба + очереди 1–4 + проба библиотеки)",
+  "status": "q5-probe-for-author-review",
+  "assets": [
+    {
+      "id": "blade_arming",
+      "file": "blade_arming.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "3682bfc85be40ab7959937676a619ed32c23dea9bdd97d684dffda9e316f028b",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 70
+    },
+    {
+      "id": "blade_sabre",
+      "file": "blade_sabre.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "c5cb3a9a1eb47af3cab864612c870a375030d53587379a12858fbaa816970be0",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75
+    },
+    {
+      "id": "blade_flame",
+      "file": "blade_flame.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "60134507cd48b4fd5931ff05e9236241df00da3035b9ed1975d42b6ff953c622",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 90
+    },
+    {
+      "id": "blade_falchion",
+      "file": "blade_falchion.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "5df51103fd18c5f781e36e2532d2fb923d2c3f76cdc57dbd9c8be2ede5d254c4",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 65
+    },
+    {
+      "id": "guard_bar",
+      "file": "guard_bar.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "f4ff5bb2cf7b295745adc0178ae249144c341e44ea63b57b95795eac038376ed",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "guard_sabre_bow",
+      "file": "guard_sabre_bow.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "3128ff50be4a540f57340bee237dae48574b247c124d0e39fda00c734dd659fe",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "guard_dragon",
+      "file": "guard_dragon.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "a49c9097cfba674734cdb6a1368c229f38e348f053c1d8b69d13e348b0ddd2de",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "hilt_leather_brown",
+      "file": "hilt_leather_brown.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "b1c92bd338938ebc9ccdd72fd5bf45dc125b3493a5d37b46dee422b804d22049",
+      "pixelsPerCm": 8,
+      "lengthCm": 22
+    },
+    {
+      "id": "hilt_sabre_bent",
+      "file": "hilt_sabre_bent.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "3212fcff5ef31c85d9023a90f0835433e6e80ea7eb2fcc0dc10bc8170038a54c",
+      "pixelsPerCm": 8,
+      "lengthCm": 22
+    },
+    {
+      "id": "hilt_scale",
+      "file": "hilt_scale.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "f01856d3ebd2a2bbf8c708f164f142b0b364d6b9fe5fe0fc5412293e497baf27",
+      "pixelsPerCm": 8,
+      "lengthCm": 22
+    },
+    {
+      "id": "cuirass_plain",
+      "file": "cuirass_plain.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "sha256": "380537df39e8d51cde4654d1f8ed74837e8002ea2f3192e1fce1f9a6db9fc6fd",
+      "layerOrder": 1
+    },
+    {
+      "id": "belt_wide",
+      "file": "belt_wide.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "sha256": "23df880dc6e0c07a784240d6c127f528ebb4dd0e424d7101534e8152f04c46a5",
+      "layerOrder": 2
+    },
+    {
+      "id": "crest_wolf",
+      "file": "crest_wolf.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "sha256": "d1573dcdc6f121bdfc5d21be70c6d3093769038249ebc8c7c6e098ac27fed249",
+      "layerOrder": 3
+    },
+    {
+      "id": "pauldrons_layers",
+      "file": "pauldrons_layers.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "sha256": "955b1ade948ec94ff04d0a93690824ae5d1d923fb34baa524d60a15b2db6e4ad",
+      "layerOrder": 4
+    },
+    {
+      "id": "forge_hearth",
+      "file": "forge_hearth.png",
+      "category": "forge",
+      "imageWidth": 520,
+      "imageHeight": 560,
+      "joint": [
+        260,
+        560
+      ],
+      "sha256": "8eb0fd0407863154507fe4ef409d59bb1052c0fc1715ff0926e29978981b2934",
+      "pixelsPerMetre": 200,
+      "worldWidth": 2.3
+    },
+    {
+      "id": "forge_coals_yellow",
+      "file": "forge_coals_yellow.png",
+      "category": "forge",
+      "imageWidth": 300,
+      "imageHeight": 120,
+      "joint": [
+        150,
+        120
+      ],
+      "sha256": "0e9a0bc704b02c3d0f06988117d836f47f1adcb4980797e46b1694e1f6930e2d",
+      "pixelsPerMetre": 200,
+      "worldWidth": 1.5
+    },
+    {
+      "id": "anvil",
+      "file": "anvil.png",
+      "category": "forge",
+      "imageWidth": 220,
+      "imageHeight": 160,
+      "joint": [
+        110,
+        160
+      ],
+      "sha256": "d7b229289462972ec55b2fdf2627203562feaf5c1e9383962660d6d8bd0a062e",
+      "pixelsPerMetre": 200,
+      "worldWidth": 1.1,
+      "worldHeight": 0.8
+    },
+    {
+      "id": "forge_coals_cold",
+      "file": "forge_coals_cold.png",
+      "category": "forge",
+      "imageWidth": 300,
+      "imageHeight": 120,
+      "joint": [
+        150,
+        120
+      ],
+      "sha256": "4256082271782cbff5427756b2d0e5d5bfb9a55e5d63c7978235d6b2bd39db47",
+      "pixelsPerMetre": 200,
+      "worldWidth": 1.5
+    },
+    {
+      "id": "forge_coals_red",
+      "file": "forge_coals_red.png",
+      "category": "forge",
+      "imageWidth": 300,
+      "imageHeight": 120,
+      "joint": [
+        150,
+        120
+      ],
+      "sha256": "cae33d4bb8c024cfc1e64f58b7fdd140118a7e34dfcd6689b74e60089d443f15",
+      "pixelsPerMetre": 200,
+      "worldWidth": 1.5
+    },
+    {
+      "id": "forge_coals_white",
+      "file": "forge_coals_white.png",
+      "category": "forge",
+      "imageWidth": 300,
+      "imageHeight": 120,
+      "joint": [
+        150,
+        120
+      ],
+      "sha256": "ffe231caf3aeb1259dc32404b553e682409c369d829b36c1ffd9e21e08496d05",
+      "pixelsPerMetre": 200,
+      "worldWidth": 1.5
+    },
+    {
+      "id": "quench_water",
+      "file": "quench_water.png",
+      "category": "forge",
+      "imageWidth": 180,
+      "imageHeight": 180,
+      "joint": [
+        90,
+        180
+      ],
+      "sha256": "f2a44ed2de91de320c4987f1978ac2cdc9466e5a591bcdf2d50d90a9cb429476",
+      "pixelsPerMetre": 200,
+      "worldWidth": 0.9,
+      "worldHeight": 0.9
+    },
+    {
+      "id": "forge_bellows",
+      "file": "forge_bellows.png",
+      "category": "forge",
+      "imageWidth": 2080,
+      "imageHeight": 210,
+      "joint": [
+        130,
+        210
+      ],
+      "sha256": "4bb6dfd8c663e7de72f990bfaacc2da952895feb09329b3fd88e37e160bb09c4",
+      "pixelsPerMetre": 200,
+      "frameWidth": 260,
+      "frameHeight": 210,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    {
+      "id": "grindstone",
+      "file": "grindstone.png",
+      "category": "forge",
+      "imageWidth": 1260,
+      "imageHeight": 210,
+      "joint": [
+        105,
+        210
+      ],
+      "sha256": "2d1b80871ef5abcd0659e9635cac3f4c14e70127e45554bed214caf2776b1f64",
+      "pixelsPerMetre": 200,
+      "frameWidth": 210,
+      "frameHeight": 210,
+      "frames": 6,
+      "fps": 12,
+      "loop": true
+    },
+    {
+      "id": "blank_bar",
+      "file": "blank_bar.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "02db444162c79d230a882c19d450f3f9e7f6f1b283729fd2b52c308e81c6f1db",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "blank_drawn",
+      "file": "blank_drawn.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "0873955379f590729278fffa334ad62d2e7a4c7cacbe27385414e465fa46db43",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "blank_rough",
+      "file": "blank_rough.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "26f002c7f29f2c728c51ad02280727ab8a51ab371201330bd08780e1c8cef003",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "blank_folded",
+      "file": "blank_folded.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "fcf0f9dba500e536e71f074dcc4bd8b9992d028f187d2335c617143acaba13af",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "scrap_bent",
+      "file": "scrap_bent.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "55b1fea769d0cb95ceec4695a42d98e2d9b1960dbdee8431ee940b3d00094de2",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "scrap_cracked",
+      "file": "scrap_cracked.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "d23fa2c7cd75ce0115652f92dc9168974934dc8400b5f48d72207b6df3bd1f9d",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "scrap_burnt",
+      "file": "scrap_burnt.png",
+      "category": "blank",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "d33a91cf5f6dd0bf6b3381887479ce9f0dab131041180a116006e58d799d01d8",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "fx_strike",
+      "file": "fx_strike.png",
+      "category": "vfx",
+      "imageWidth": 2560,
+      "imageHeight": 320,
+      "joint": [
+        160,
+        213
+      ],
+      "sha256": "ce0009d9cba11fbd10d43bbaa216bca91d14e6cfa84eeb1b34fb3f1771081975",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 8,
+      "fps": 16,
+      "loop": false
+    },
+    {
+      "id": "fx_perfect",
+      "file": "fx_perfect.png",
+      "category": "vfx",
+      "imageWidth": 3840,
+      "imageHeight": 384,
+      "joint": [
+        192,
+        256
+      ],
+      "sha256": "a6318e5e72d3925fab51627820a844ba7e4ab2e299fbeaeb839ef8d285a79dd9",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 18,
+      "loop": false
+    },
+    {
+      "id": "fx_cold",
+      "file": "fx_cold.png",
+      "category": "vfx",
+      "imageWidth": 1920,
+      "imageHeight": 320,
+      "joint": [
+        160,
+        213
+      ],
+      "sha256": "2ee2e54ecdf0c06529b95b3a963c47ac6fff801a95f7851f1a6e34e019e27ba0",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "id": "fx_burning",
+      "file": "fx_burning.png",
+      "category": "vfx",
+      "imageWidth": 2560,
+      "imageHeight": 320,
+      "joint": [
+        160,
+        213
+      ],
+      "sha256": "eff928c05e9ebb2d10c95a3bef39ad1f9f9b20baac5d4039bd2755da2e8577e8",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 8,
+      "fps": 16,
+      "loop": true
+    },
+    {
+      "id": "fx_scale",
+      "file": "fx_scale.png",
+      "category": "vfx",
+      "imageWidth": 1920,
+      "imageHeight": 320,
+      "joint": [
+        160,
+        213
+      ],
+      "sha256": "eaa3558ad2cbdd3fb84373868d367ec39812baaeb2581ad77601c5d18c701938",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "id": "fx_alloy",
+      "file": "fx_alloy.png",
+      "category": "vfx",
+      "imageWidth": 4608,
+      "imageHeight": 384,
+      "joint": [
+        192,
+        256
+      ],
+      "sha256": "afc3c9e66373b892c2bc7a80b4fee9f31d9bdc27e617a78073813eeaebf13b92",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "frames": 12,
+      "fps": 18,
+      "loop": false
+    },
+    {
+      "id": "fx_steam",
+      "file": "fx_steam.png",
+      "category": "vfx",
+      "imageWidth": 4608,
+      "imageHeight": 512,
+      "joint": [
+        192,
+        341
+      ],
+      "sha256": "4ae2f92b0e82514c20a6e297513af263f24d34f05aae3d8c12e0b27bbd85d762",
+      "frameWidth": 384,
+      "frameHeight": 512,
+      "frames": 12,
+      "fps": 14,
+      "loop": false
+    },
+    {
+      "id": "fx_oil",
+      "file": "fx_oil.png",
+      "category": "vfx",
+      "imageWidth": 3840,
+      "imageHeight": 512,
+      "joint": [
+        192,
+        341
+      ],
+      "sha256": "2cc4a4d7aa6b409b4245d86cf82eee606e4dedcacb39861d4ffc23ad1cafbc8f",
+      "frameWidth": 384,
+      "frameHeight": 512,
+      "frames": 10,
+      "fps": 16,
+      "loop": false
+    },
+    {
+      "id": "fx_grind",
+      "file": "fx_grind.png",
+      "category": "vfx",
+      "imageWidth": 1920,
+      "imageHeight": 240,
+      "joint": [
+        160,
+        160
+      ],
+      "sha256": "ed30809abc3b6f5a4216c7990e49146103673970f98e925ab3a5408bc995b770",
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "frames": 6,
+      "fps": 18,
+      "loop": true
+    },
+    {
+      "id": "blade_short_plain",
+      "file": "blade_short_plain.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "df45fbad03059f794c9fd0de3ae302e3ac065271d075810071aa3a50b664671d",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 45,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_long",
+      "file": "blade_long.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "ffce7660396b1134d6563cf172134fa59ef6aded5df39a3509576e27a26676dc",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 90,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_gladius",
+      "file": "blade_gladius.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "0539e5989f65afd7715552b460136af98dd65abb9e718a7c56ed56b9f485bb40",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 50,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_broad",
+      "file": "blade_broad.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "5665c25c5157fe785a41ecb952c2627bf95ca120b8e5b8d2ba56cfbab4a7e67e",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_narrow_thrust",
+      "file": "blade_narrow_thrust.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "dcb25f07ccdf119ae902ff5c70ba811b8082c4916ca5e47b7bc75dd2b9e0a980",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 85,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_cutlass",
+      "file": "blade_cutlass.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "cd0b378b93d1f7822723ca8ce8530403fa262fb1051b9f746cf3d09d5f809af7",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 60,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_backsword",
+      "file": "blade_backsword.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "1041a7632c28eea4e8b0830f3ed773cb6288dfcc826b3684ff2cff4628ce27f0",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_messer",
+      "file": "blade_messer.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "bbe3372e13d8b8039c87c053458773694ba1439ad8b17085d07a4109d2a35a0c",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 65,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_dagger",
+      "file": "blade_dagger.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "b3fc576755615baecf50713298bae808d97af4e8150f9afa2d4ff15c1a583334",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 28,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_knife",
+      "file": "blade_knife.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "5022cfeecc3a84faebadf3c7c15b5ed1cfc3215df2ad211a18adcebeec132206",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_seax",
+      "file": "blade_seax.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "7cd7cd1225cc9c4ba137227b2d0f27c8bad1fd8b3b38060cac1f1e86b8a4fc2e",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 40,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_yatagan",
+      "file": "blade_yatagan.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "309a5595ddff95ceb0b8d2478a1b16ad69e7e168fee6fadabbaba78b58973b01",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 65,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_great_plain",
+      "file": "blade_great_plain.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "76de0dbc9a7ed48dcadf1447f4b63a738ab9c5f84c49dfc3e079606196b440ab",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 115,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_great_heavy",
+      "file": "blade_great_heavy.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "720ef9a0e91ab3657aeec539e8b9dc463396154ec74a54e60a39353091a70244",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 105,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_estoc",
+      "file": "blade_estoc.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "bb5cc47d606b583db6922c8e0abb6e4aa9fad90645714e6b2437fe708abef782",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 120,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_bar_round",
+      "file": "guard_bar_round.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "ca29fa836dc10257220de6ed883f2009b8a8ed1a89bc28e8203ac2fb87cf0b5a",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_bar_flare",
+      "file": "guard_bar_flare.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "d7d75a9867d899c29a5e4359bf51ac4a5a2ebaddb464b0b5b45304b806dcff11",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_down",
+      "file": "guard_down.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "c9a3543c910b65155cb20a4233b310040717e7092ca9f1838835570859736a1f",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_up",
+      "file": "guard_up.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "bb16efc1cc6b4982d1730ec3d0f0ccf6e9077abe48d7c1179e38e1f76b239785",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_s_curve",
+      "file": "guard_s_curve.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "c4ec1282a38b8cd1d0ea53988d2ac12f5a9909a10abb3410888691b1dc19a29c",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_disc",
+      "file": "guard_disc.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "ad5f59f4968e5d3f5dfc1f2956e9ca864c9c46ead52a1655de25af8afd68f063",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_oval_small",
+      "file": "guard_oval_small.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "8408f5796007b8aa1bd0f2878cff08f7e8b8f81384117ff49273574446fb382c",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_ring",
+      "file": "guard_ring.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "87b17ae2190a4ad0c288928c7940b8d34a780ee781ab4beaad5a86f55d40d58f",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_basket_simple",
+      "file": "guard_basket_simple.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "c4f0a31b5dde4eea0a245fabaf8b7d7e36060be4e085357d46178d5fea721a07",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_shell",
+      "file": "guard_shell.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "4667a2c3b5b5e2ab2b0ebcec782e3c3b48d78a1a426e908afac833cf51b979ce",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_boat",
+      "file": "guard_boat.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "067add11a928cde0f041dcabe1605d0b4ee37d92dd9ac6f46243ebbf6f1e4708",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_peasant",
+      "file": "guard_peasant.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "1d06936a8ceb74cb9e8ad05507a9613977460b64bd8f734432b529e7c8182f9f",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_rivet",
+      "file": "guard_rivet.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "4e3bfe095d69b680f316e234ab99ce276ffff8c35949cc740e081353372bd3a5",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_twist",
+      "file": "guard_twist.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "90099f1515458f27ed56c22cc72178b0ee611a01e00c00d687d271bdd7054869",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_great_cross",
+      "file": "guard_great_cross.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "8d1116cc4f59425fd4c440e3d03d1f978f2194aa61a880827430feeea039ab8c",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_great_ring",
+      "file": "guard_great_ring.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "30537448f4c656b3f41ce9748c5d2bae2cd296125fbe171f21ff09d8e54b9e8c",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_leather_black",
+      "file": "hilt_leather_black.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "a8ca9ddf3ad01f6baa11c27f3042e8754ad0f1d3b8d33dd95a3cbe679cd0f9fe",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_leather_red",
+      "file": "hilt_leather_red.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "9bfeb95f0f7a3785cee973d498d118a0d7812ef88d5ad37a820abe815b978642",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_leather_blue",
+      "file": "hilt_leather_blue.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "f59b417748358903fd22035cd62d72086033fe5a257012ccd3d3dac6e5fe43c1",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_leather_green",
+      "file": "hilt_leather_green.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "62b74876fec191d9e45d9574e11a0c739d33e1660549b8e32f73791b0bf9a953",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_cord",
+      "file": "hilt_cord.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "c637744d2edf57fc69f575b4ba2c4659d2fd8c3c7e94f1404d64922428d83dc4",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_wood_oak",
+      "file": "hilt_wood_oak.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "aa3671e21b34282a26c2b5fd9d925d0602493d86df1b7a310356f2251d308d89",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_wood_walnut",
+      "file": "hilt_wood_walnut.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "c9d9afb1db9fa4dc6c75b6c0486040034974527e9f1af9cecc6459550a629eef",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_wood_ash",
+      "file": "hilt_wood_ash.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "a22bfeeb466880791f6257c114060e128b28eb8a9b53932d7e23338e1687e626",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_wire",
+      "file": "hilt_wire.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "3104e9b06526c17ac1a08f87d0b0cd96ead2abcaeea616c83cddac471bd6a19e",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_bone_plain",
+      "file": "hilt_bone_plain.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "cb93c3866d8f68f56ccd62ef1e41cc2cfbbe527ca96592e5175fe93f906e8009",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_knife",
+      "file": "hilt_knife.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "e591131775e8aafc4a4305512437c3d1df6c3c0fc11ba1fdb2f4b869e3c4886e",
+      "pixelsPerCm": 8,
+      "lengthCm": 17,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_knife_leather",
+      "file": "hilt_knife_leather.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "915d0a21bab2acc4cf788bb29630ca9d24fe36136cddc72cef3686523c863fc1",
+      "pixelsPerCm": 8,
+      "lengthCm": 17,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_great_leather",
+      "file": "hilt_great_leather.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "04a6e198299d5485561747883395e8843e8eba7be5be0d9f55ae985496f6d913",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_great_red",
+      "file": "hilt_great_red.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "8d8943f2308c306e64b3254c44ad74cdface26fbf0730863b02f52c99ec3d460",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_great_wood",
+      "file": "hilt_great_wood.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "16a9d69ed8d054159e3a4ec22ea80d40160743746a2e906fdc016ae8e9742b1a",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_rag",
+      "file": "hilt_rag.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "76cc58d4eea18e5c538cee2dfc7b78196e1675c03876101631cc2111536ca0f5",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_great_flame",
+      "file": "blade_great_flame.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "05e20c1f8e5dbecbcfcc4a8cb650fc085e6f743879e1cc4e51d837f205bea7f5",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 120,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_fang",
+      "file": "blade_fang.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "fba9f1df6c948e6da8d2862aa2f38db8cb77af4563104a537594551083225108",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 60,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_crescent",
+      "file": "blade_crescent.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "aeb0a812d116da1a87be4524ca7b6f91479aa4b84c606ee1b6171f6da970063c",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 70,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_split",
+      "file": "blade_split.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "03c112585c63e4bb56d6ebbbcf71f9bf2611c3bc2f3c9276d3713153a496d989",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_rune",
+      "file": "blade_rune.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "788097b518678c53f9cd5e12ec3000af83c093556a4ff9beb1279b5a0a29a6a1",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 85,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_leaf_elf",
+      "file": "blade_leaf_elf.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "9083314ef2e8fedf9c43d73bcab62416181d92545a4bba38d5798bdb91f5ebfb",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_rock_dwarf",
+      "file": "blade_rock_dwarf.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "291f2671b0c8b71a5eb7912f560729033861e8b518dc1e37a04768a36817d832",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 65,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_dragon",
+      "file": "blade_dragon.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "6a536b2a059ba698e2b77410412e2113c4831045eb933d997a7b873b56e15a54",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 90,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_sun",
+      "file": "blade_sun.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "e5d118d59cda67578e06d8903099352a252a9ed69817fb27267b1766d5b56688",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_bone_edge",
+      "file": "blade_bone_edge.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "a3ad49d28cee3c3455d207c56d81f6ed65701f35e6bbad38c488b97ee2a42945",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_shard",
+      "file": "blade_shard.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "6300f50b16f4c2c6115d9c294461e1368e5c9dc83096a8209a16ef88c0721333",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 95,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_wings",
+      "file": "guard_wings.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "a7bf3b22f45bc6df71c20790602eeeee9d9174aa852515d258b49f16a190e057",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_wolf",
+      "file": "guard_wolf.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "53afa5f1c79ac15f8c5dbc4711f204e8444fc182d2e1da06bcfcd73499d03083",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_skull",
+      "file": "guard_skull.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "924530d6f3d998a9944e711d23fd9b07e64b3c2951a40ef14ceb2ff008fe8ad4",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_sun",
+      "file": "guard_sun.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "ca11a387808f2bfef7135dc3c2649680e57dc8ea35173ad9ee412da81f9167c1",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_moon",
+      "file": "guard_moon.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "713bc6d1070d411f71dd398e22b1bb5bd062de0900b17a2b6f077d3a2aa97b88",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_vine",
+      "file": "guard_vine.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "cad0736dec3dcc01928f3b2c425ad3236d3d8c1365672d7d3f3a27ae61782484",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_anvil",
+      "file": "guard_anvil.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "7bcec873b3b17b062efa500b8274d9d647f5dde782a6282c482187ac6e3d566c",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_antlers",
+      "file": "guard_antlers.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "9d62b6782c3449033a1831c3832c55f30f4351f647c4ddfe3edefb5793a37912",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_serpent",
+      "file": "guard_serpent.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "518ee506972f7b812dca3f2aaf4a0aab2348477b4e16e3942b79ddc1d894cc71",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_wave",
+      "file": "guard_wave.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "a93ceac589ebc9447aaa14824dbcc9c906d5fd2165d18c87e6b4c858699f562e",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_broken_halo",
+      "file": "guard_broken_halo.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "ecbc27d4ee5a341c413e9bff3ca9c2305fe443ad44543fbf07b306fe87c9b039",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_horn",
+      "file": "hilt_horn.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "c73b01f07a8c96fbc996e53d65483a182f171f5e626cb05b5f62a6aa64ae9e8c",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_wolf_tail",
+      "file": "hilt_wolf_tail.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "ea4db41d69c4320555106ef3601006c5fe3dbdc8486d7ae8c9ddbba33507805e",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_lion",
+      "file": "hilt_lion.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "63e4b83603aae4f471fb99c80ee849d39016b5ef18fa4d2825fb07dd3c63d77c",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_elf_root",
+      "file": "hilt_elf_root.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "3453708a38f59c99d35a47fce34a5206f4e648b4b73c3c87d8c6b0f60e93c26e",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_dwarf_stone",
+      "file": "hilt_dwarf_stone.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "8fdc5d97753f945f9ef586cdd024f51b9fbd56463fb2149c5cf7f8bc46e1138a",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_bone_hand",
+      "file": "hilt_bone_hand.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "3248917c7a6cad80e17c14b757a92a8167cc70ac8fe368bd848c7397fbc5595f",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_ray",
+      "file": "hilt_ray.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "c106cbeb261b3851fff7cb4026920be74fe0106b071567b60e91846541bceafb",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_crystal",
+      "file": "hilt_crystal.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "a7dd3e641365eb39b0d3c9edfb1a9162d3178e803d4aa8978fab4887fd7621c8",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_snake",
+      "file": "hilt_snake.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "62a73012e52376df5470694ce3dcad64423bccf12fa6f95c3696f9ed8f44e952",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_great_dragon",
+      "file": "hilt_great_dragon.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "d74d20f32440952d5d51afe5de8455c9527fdb2a1c0f619ad9420f09eb50ebf8",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_great_noble",
+      "file": "hilt_great_noble.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "300edd2b0d0b777996fba2ae35c5e699abdd200c6da8e1dba7a1cf762aa937fb",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_spatha",
+      "file": "blade_spatha.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "adbeca4a4746964b8acf8833f50747d1f6cff75bab3c22b127976bfe07aa5c40",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_viking",
+      "file": "blade_viking.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "50f96992507798516018f26841488c846dbe1319d4df0ae32a38c2a034c2ba33",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 78,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_bastard",
+      "file": "blade_bastard.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "710496f8bef6f1bf61d26950a84cd0a4937623a1bd7569b51da64bcd48503a5e",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 95,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_rapier",
+      "file": "blade_rapier.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "284e8cc13c6dc8dd64c69d90cd7500f94cb1dacab1ed3df0ba3048b9a04b904c",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 95,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_smallsword",
+      "file": "blade_smallsword.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "673b0699fa3424145bc216c7970298cc3b7ad79c935f792661237344228265c5",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_katana",
+      "file": "blade_katana.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "877cc699b9b5063318cb7fe0da41d12128229128d44bb8ba10ccb5e13603579a",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 72,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_tachi",
+      "file": "blade_tachi.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "403ed8ba533ea164fe3313f1d536659d819d2f1287b1fc2f51b5e87cb6298eea",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 85,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_scimitar",
+      "file": "blade_scimitar.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "d862a68b97be1c2475dda7515be47bf5b474f23b68a8d3b7674f0dd29e384f63",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 72,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_shotel",
+      "file": "blade_shotel.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "2277c0da987635747ddfea9aa07901d2c7e0777d26ebd3115c5591f56a55ca37",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 70,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_khopesh",
+      "file": "blade_khopesh.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "2f8cec58f610c1c46198751ff6d49fc1495f4eac424983bd8b9574c4869b57d0",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 60,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_kopis",
+      "file": "blade_kopis.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "6dc3154bdb880ab490c714858bc62c12bb32f0ed4df1501c5154bda0d7e5dbb9",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 60,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_machete",
+      "file": "blade_machete.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "6d6a6b43b0814ee7b4e0393f7056839bfb75281e1bd7f2d9c2909162e5e3d94e",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 50,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_kris",
+      "file": "blade_kris.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "39c941ba67b278f707b5f15a2e3fcd9330293600cc63567602fd65e2b9c48ec9",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 35,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_great_curved",
+      "file": "blade_great_curved.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "abe4aa1106c2c141e90a015d06bd6a432c69d1cd3e6a466dde99fc37d6da770e",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 110,
+      "tier": "standard"
+    },
+    {
+      "id": "blade_feather",
+      "file": "blade_feather.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "d51a5fc1e589b847f45c48973d3de42b63f362b4b7327df15f905148ffd53678",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_thorn",
+      "file": "blade_thorn.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "f9f3dd19121611bbeae50b1585affb6a6aafe77dd3af01ece1e523f333ce5c2a",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_wave_sea",
+      "file": "blade_wave_sea.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "563da7de3f5ebfefa02ab6e84d172d7bd59957b48c8125012bfe6545206b147f",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 78,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_spine",
+      "file": "blade_spine.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "96299ee06def481f9d74d14e2909e6afab13bf8700bda082f01da3c38b640e6b",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 85,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_key",
+      "file": "blade_key.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "9e036d296162d95ba689a9c5f2e2754dbbb776e35f9fb4f442ee763e0075b33f",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_comb",
+      "file": "blade_comb.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "09f800320a6feb391d3677d46b18729fbbe297a39e709d4ddfeedf7aa28d7d61",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 70,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_tower",
+      "file": "blade_tower.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "acbdcde50620b33505eb6448d0736ac48769af6b53d92db7eafbd49d69422e8e",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 70,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_moth",
+      "file": "blade_moth.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "a9d9b7a2d99cd05a8b2e298d983c0f84025615e867a2c7ec97be378055f0f3da",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_chain",
+      "file": "blade_chain.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "923e199f3f4cec787b9552a81e8eef403fb2a19f42128ad92dfbdd25d4d9c0d8",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 90,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_hook",
+      "file": "blade_hook.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "d252e47b8ec61334a0d008c2b4a51875686621a5b0a5092a926f688b1be4aeb7",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 80,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_twin",
+      "file": "blade_twin.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "401514ca8b2114ab60720976e7138dc0e1f3f3088d5fe07634d0559707de8b8c",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 75,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_executioner",
+      "file": "blade_executioner.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "388357cd099ce3bdccf77517e0c9d397c25b59c2db14741a7ccd98777acd7e49",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 85,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_great_wing",
+      "file": "blade_great_wing.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "9fb92bca488ca4c8cce64e77a9baad61330e3d964f1d210853d410c820e57eca",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 120,
+      "tier": "unique"
+    },
+    {
+      "id": "blade_great_tooth",
+      "file": "blade_great_tooth.png",
+      "category": "blade",
+      "imageWidth": 320,
+      "imageHeight": 1200,
+      "joint": [
+        160,
+        1100
+      ],
+      "sha256": "5350c9abb9c6a45d53ffc81213a609ddc88ba1752c559f520f2833422e1620de",
+      "tangBottomY": 1140,
+      "pixelsPerCm": 8,
+      "lengthCm": 115,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_none_collar",
+      "file": "guard_none_collar.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "97f5ba0fd15b8416c7338f746aad9abaa9efd510b69896fa494cfc11e67bc03c",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_short_block",
+      "file": "guard_short_block.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "18105222c17d6d0b1f1698899007bd590d7242dba478dac748a2470aed937003",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_square_plate",
+      "file": "guard_square_plate.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "75239800947ae6a2c1763b033004198cb78a03ebde638ee85e3b1bd47c9f7cd0",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_cup",
+      "file": "guard_cup.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "454dec92935d4d418f667c399d3e2f3086a9a002171a8a01f0e6750e90d8c115",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_swept",
+      "file": "guard_swept.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "70ae536649a87005e445c480f39e6c2ed26de3aff40d92b52ac2f93408d55693",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_hook_down",
+      "file": "guard_hook_down.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "f1aef6eb8f19ea7693515b23655315227ae35f2fe5cef505ffc396ed80422e16",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_crescent_small",
+      "file": "guard_crescent_small.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "06521f877ef20d3ed2e47f355cdf8e942f8d0fa3c0a7d188a3d82af8f246bf09",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_langet",
+      "file": "guard_langet.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "7216e7ca284660a23ef916344fd4a1b6b19061df5bd2366edd00ce218b5c72cf",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "guard_eagle",
+      "file": "guard_eagle.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "9b00fa643be6954310e1bb3151b06f44d6f02d2cc0449bed845f817bc332e6ed",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_hands",
+      "file": "guard_hands.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "1f95a744cfb4b10d164aeeb6aa22d8655e75929c016bec2269ec4ee116af0737",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_bat",
+      "file": "guard_bat.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "4026d873165e38325989613ff3a5b4330ac084f61498bd3da38b811595709d57",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_crown",
+      "file": "guard_crown.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "752af442a846df97e8acaa1022508edbe9fb3cdaf4dbb455bf7c97d60b9335d4",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_thorns",
+      "file": "guard_thorns.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "bcfa13dae2f17efde4ff6335b2744924ccd5f4bdf80a55f58f8271e555cf869e",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_raven",
+      "file": "guard_raven.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "07530f777342a7b46022d911c5e9f8aada4c3a42c3dd1a78754b1582c0eae273",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_ship",
+      "file": "guard_ship.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "3d659fe70870a54ea4c49b77de52d533c8ab23a37633be3c9438557913ced2a9",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_eye",
+      "file": "guard_eye.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "8bab4e3673783686780836da375c60134dc5936ed045044615c6213f06f13a24",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_gear",
+      "file": "guard_gear.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "d09fa0893a97f3f4b7e4c9d0b57d295973f74a5253db4ed22b7bd0c7b9de7a6a",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_spider",
+      "file": "guard_spider.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "00194b4be9f5912a0397e3480938a3afeefe10564ef03a26ff0ebf34c86a5da0",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_chain",
+      "file": "guard_chain.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "c0b49fbfe5a4ba3523c8ceb62f20817ff7f1b58d39cd384d1bbc42bbf7fce5ca",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "guard_flame_iron",
+      "file": "guard_flame_iron.png",
+      "category": "guard",
+      "imageWidth": 480,
+      "imageHeight": 400,
+      "joint": {
+        "blade": [
+          240,
+          160
+        ],
+        "hilt": [
+          240,
+          200
+        ]
+      },
+      "sha256": "b45d584ca1ecf4b7ee14ce3405540e736e1d7fbc726970b9d5605babaaba16d6",
+      "pixelsPerCm": 8,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_antler",
+      "file": "hilt_antler.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "d7e561d9d6000aa03f0d74da5f36ef1fcc4bca459d7fcacc861c8c91945c897d",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_fishskin",
+      "file": "hilt_fishskin.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "657695ef1a70b84b32c906fb8822951c152bfd4bb43f6680e260cca0893a604e",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_strap",
+      "file": "hilt_strap.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "c810fda90c0ba6d91866f7661a7721638218d0efe79e58834667d6692ef717ab",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_ringpommel",
+      "file": "hilt_ringpommel.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "5ce9afa60de830cb8ddb1712354ce436715559c44c6de657e7cff14b9bb7f216",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_wheel",
+      "file": "hilt_wheel.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "34099106907365adab21e8cd2077d2478685d6029feec7584f9d028f538ad1cd",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_mushroom",
+      "file": "hilt_mushroom.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "3f332aa96c733818ff4f8e16398327922bc612be97b72a4270dd1e2496817dc3",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_rapier",
+      "file": "hilt_rapier.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "43a20c3cbe2edb96663cb30824397c48e2187c12c6a3b907ab4b2084cff7ac67",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_great_cord",
+      "file": "hilt_great_cord.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "f56ce1b2a1326ced8d92ac34a11e78cd82ee561684c306b6ea1cbbf445c89e63",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "standard"
+    },
+    {
+      "id": "hilt_bear",
+      "file": "hilt_bear.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "7895d186ede335f9586b3400035975436e6276bc668cba19bc086993df10a197",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_eagle_claw",
+      "file": "hilt_eagle_claw.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "a84ebda1f562bf96b81308d417226421d43a942e3cb329d75ab11e0f60e6bdc4",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_mermaid",
+      "file": "hilt_mermaid.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "fb525791bc17a4e843f380db0a8799cd9b6364000d5c303962c33fe9aa2c5c23",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_skull_small",
+      "file": "hilt_skull_small.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "f97e92315eafa58d6b58711e1d31ca3b5c4a4e182b9d8806802f24b1311ce1d3",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_key_ring",
+      "file": "hilt_key_ring.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "bbf4819b8e8c3f56268b6392e81c33808ef31e726904bb20b21c89022f122670",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_bell",
+      "file": "hilt_bell.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "8780284687c71306a28415db8a34bae7ac499c4a015433e9eaeee70769136035",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_owl",
+      "file": "hilt_owl.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "5965ad842faf32a0a35785bd4664da98dc47ec2b0627f1e98faad025099e7c44",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_tentacle",
+      "file": "hilt_tentacle.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "0bb9c9a7ca61dc34579be110843c8b23d7af2239c798aabe6552ffcc8464448a",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_rope_gold",
+      "file": "hilt_rope_gold.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "6c4f569ab9e3aa6e0b5b32d4a5bc1d1a2f2714b6847c9b9e1e77b46f1b74a877",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_frost",
+      "file": "hilt_frost.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "3fc0668b6bbbc07ba6ed74bfffca3bf9d5c98befc6f35ccf0918e8a9183458c1",
+      "pixelsPerCm": 8,
+      "lengthCm": 22,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_great_bone",
+      "file": "hilt_great_bone.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "224548a66c137187dd283e52647a277f0a4c9c1b7a1a9a7ce15e4fe79808ecdc",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "unique"
+    },
+    {
+      "id": "hilt_great_tree",
+      "file": "hilt_great_tree.png",
+      "category": "hilt",
+      "imageWidth": 240,
+      "imageHeight": 560,
+      "joint": [
+        120,
+        40
+      ],
+      "sha256": "437cc24d9d2fd32cbdd3070b52f7255b125e3792dd6b996e3c591e6913a4ee2c",
+      "pixelsPerCm": 8,
+      "lengthCm": 38,
+      "tier": "unique"
+    },
+    {
+      "id": "haft_long_ash",
+      "file": "haft_long_ash.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "sha256": "5facc6bd5abbf4237652b33dd811cb7fb9d3791d3ed03e89e605e57bef3fde72",
+      "pixelsPerCm": 8,
+      "lengthCm": 120,
+      "tier": "standard"
+    },
+    {
+      "id": "axe_sekira",
+      "file": "axe_sekira.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "sha256": "4519a40cb4b82e249bda8fd839b1dcc4aae4670b1362fd92a1143769f846255c",
+      "pixelsPerCm": 8,
+      "bladeCm": 30,
+      "tier": "standard"
+    },
+    {
+      "id": "hammer_square",
+      "file": "hammer_square.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "sha256": "b4c3d5fe089a2789fe5a30e08c10225173dc4b3b5e1f877e07a6f17924df987d",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "back_spike_down",
+      "file": "back_spike_down.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "sha256": "70eecb2ec79301d0141784645aecda28a8382e775f8cc68dd32ebed0e049fc16",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "top_spike_short",
+      "file": "top_spike_short.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "sha256": "dd173ccfdba376f7ef7251f98dd3121c4a372c73724fea98a55d04d5d74d3de5",
+      "pixelsPerCm": 8,
+      "lengthCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "collar_plain",
+      "file": "collar_plain.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "sha256": "6c242cad1215c6087b239ffbb67893f754d343dd4bc57efddf77899b17bf9b3e",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "mace_morningstar",
+      "file": "mace_morningstar.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "sha256": "3b2980d653bd22bc35b8ff576eaf229c7d54eb4be98e4e2ae5d1cd1ff9f61e5e",
+      "pixelsPerCm": 8,
+      "tier": "standard"
+    },
+    {
+      "id": "spear_leaf",
+      "file": "spear_leaf.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "sha256": "5e3c9e6d1bacb0b330d0344bd80c710da9b3d5b2d8136d39d9add4b338a1ada3",
+      "pixelsPerCm": 8,
+      "bladeCm": 22,
+      "tier": "standard"
+    },
+    {
+      "id": "arrow_bodkin",
+      "file": "arrow_bodkin.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "sha256": "7dff748fd851d6f3770664c7288f0cf3a862adf477c602f69ad08b64fe58e974",
+      "pixelsPerCm": 16,
+      "tier": "standard"
+    }
+  ]
+}

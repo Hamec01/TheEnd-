@@ -17,13 +17,13 @@ public static class RigWear
     /// <summary>What covers the hands (a palette of the hands' pack), or null for bare hands. Gloves put on win over those that come with the armour.</summary>
     public static string? Glove(ProjectDocument project, string? armorId, string? glovesId = null)
     {
-        string? Look(string? id) => id is null ? null : project.Items.FirstOrDefault(i => i.Id == id)?.HandsLook;
+        string? Look(string? id) => Goods.Item(project, id)?.HandsLook;
         return Look(glovesId) ?? Look(armorId);
     }
 
     public static Dictionary<string, string?>? Overrides(ChibiRig rig, ProjectDocument project, CharacterDefinition character, bool player, HeroWear? hero = null)
     {
-        string? Visual(string? itemId) => itemId is null ? null : project.Items.FirstOrDefault(i => i.Id == itemId)?.VisualModuleId;
+        string? Visual(string? itemId) => Goods.Item(project, itemId)?.VisualModuleId;
         Dictionary<string, string?>? overrides = null;
         void Wear(string? module) { if (module is not null && rig.Modules.TryGetValue(module, out var known)) (overrides ??= [])[known.Slot] = module; }
         if (player)

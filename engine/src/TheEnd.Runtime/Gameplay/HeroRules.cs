@@ -166,7 +166,7 @@ public static class HeroRules
         };
         public static Worn Of(GameWorldState world, IReadOnlyList<ItemDefinition> items)
         {
-            ItemDefinition? Item(string? id) => id is null ? null : items.FirstOrDefault(i => i.Id == id);
+            ItemDefinition? Item(string? id) => id is null ? null : items.FirstOrDefault(i => i.Id == id) ?? TheEnd.Runtime.Library.SmithGoods.Find(id);
             return new(Item(world.EquippedWeaponId), Item(world.EquippedOffHandId), Item(world.EquippedArmorId), Item(world.EquippedHeadId), Item(world.EquippedHandsId));
         }
     }

@@ -73,7 +73,7 @@ public sealed class ChibiRig
                 m.TryGetProperty("twoHanded", out var two) && two.GetBoolean(), m.TryGetProperty("head", out var head) && head.GetBoolean(),
                 m.GetProperty("local").ValueKind == JsonValueKind.Array ? Numbers(m.GetProperty("local")) : null, Numbers(m.GetProperty("size")));
         }
-        Modules = modules;
+        Modules = new SmithSwords.ModuleBook(modules);
         var looks = new Dictionary<string, RigLook>(StringComparer.Ordinal);
         foreach (var look in root.GetProperty("looks").EnumerateArray())
         {
@@ -99,7 +99,8 @@ public sealed class ChibiRig
     private static double[] Numbers(JsonElement array) => array.EnumerateArray().Select(n => n.GetDouble()).ToArray();
     private static int[] Ints(JsonElement array) => array.EnumerateArray().Select(n => n.GetInt32()).ToArray();
 
-    public string AtlasFile(string atlas) => atlases[atlas].File;
+    /// <summary>A sword of one's own forging has no sheet: its picture goes by its own name.</summary>
+    public string AtlasFile(string atlas) => atlas.StartsWith(SmithSwords.Prefix, StringComparison.Ordinal) ? atlas : atlases[atlas].File;
     public static string? LookOf(string? motionSet) => motionSet is not null && motionSet.StartsWith(LookPrefix, StringComparison.Ordinal) ? motionSet[LookPrefix.Length..] : null;
 
     /// <summary>Every file a look and the given extra modules need on screen, for a published package.</summary>
@@ -115,7 +116,7 @@ public sealed class ChibiRig
             files.Add(atlases[bodies[look.Skin].Atlas].File);
             foreach (var moduleId in look.Slots.Values) if (Modules.TryGetValue(moduleId, out var module) && !module.Head) files.Add(atlases[module.Atlas].File);
         }
-        foreach (var moduleId in extraModules) if (Modules.TryGetValue(moduleId, out var module)) files.Add(atlases[module.Atlas].File);
+        foreach (var moduleId in extraModules) if (Modules.TryGetValue(moduleId, out var module) && atlases.ContainsKey(module.Atlas)) files.Add(atlases[module.Atlas].File);
         return files;
     }
 
@@ -187,7 +188,7 @@ public sealed class ChibiRig
             if (Equipped(slot) is not { } id || !Modules.TryGetValue(id, out var module) || module.Local is null || module.Head) continue;
             if (slot == "token_off" && main is not null && Modules.TryGetValue(main, out var held) && held.TwoHanded) continue;
             if (slot == "token_projectile" && main != "weapons_0") continue;
-            Add(slot, DepthSlots["BODY"], Placed(id, module.Bone, Fitted(module.Local, module.Bone), atlases[module.Atlas].File, module.Rect, module.Mirror, module.Size[0], module.Size[1]), slotOrder[slot]);
+            Add(slot, DepthSlots["BODY"], Placed(id, module.Bone, Fitted(module.Local, module.Bone), AtlasFile(module.Atlas), module.Rect, module.Mirror, module.Size[0], module.Size[1]), slotOrder[slot]);
         }
         if (Equipped("token_torso") is null)
         {

@@ -411,6 +411,15 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
         if (Project is not { } p || ItemCatalogue.Complete(p) is not { Count: > 0 } add) return;
         Apply([.. add.Select(item => Op("item.upsert") with { Item = item })], $"Добавлены рецепты вещей ({add.Count(i => i.Kind != "material")}) и материалы ({add.Count(i => i.Kind == "material")}). Ctrl+Z отменит.");
     }
+    /// <summary>A sword put together in Asset Composer becomes a thing of the world; sent again it is the same thing with its new look and blow. One Undo.</summary>
+    public (bool Ok, string Message) TakeSword(string composerId, string name, string parts, int tier)
+    {
+        if (Project is not { } p) return (false, "В редакторе не открыт мир."); if (PlayGuard()) return (false, "В редакторе идёт игра. Остановите её и отправьте меч ещё раз.");
+        var id = TheEnd.Runtime.Library.SmithGoods.ReadyId(composerId); var before = p.Items.FirstOrDefault(i => i.Id == id); name = name.Trim(); if (name.Length == 0) name = "Меч"; if (name.Length > 120) name = name[..120];
+        if (id is null || TheEnd.Runtime.Library.SmithGoods.Ready(id, name, parts, tier, before) is not { } sword) return (false, "Игра ещё не знает одну из деталей этого меча.");
+        if (!Apply([Op("item.upsert") with { Item = sword }], $"Меч «{name}» из Asset Composer {(before is null ? "добавлен в предметы" : "обновлён")}. Ctrl+Z отменит.")) return (false, "Редактор не принял меч: " + (Errors.Count > 0 ? Errors[^1] : "мир не сохранился."));
+        return (true, before is null ? $"«{name}» теперь в предметах игры. Положите его на карту или в лавку." : $"«{name}» в игре обновлён.");
+    }
     /// <summary>Every material of the page the project does not have, and the missing recipes.</summary>
     public void AddMaterials()
     {

@@ -73,6 +73,7 @@ public sealed class DialogueGraphEditor : ContentControl
         ("grant_knowledge", "Передать слух/факт"),
         ("set_flag", "Установить флаг"),
         ("teach_skill", "Научить умению (цель — id умения)"),
+        ("teach_craft", "Начать ремесло (цель — smith; число — опыт)"),
         ("set_weather", "Погода: rain, clear, auto; число — минут")
     ];
 

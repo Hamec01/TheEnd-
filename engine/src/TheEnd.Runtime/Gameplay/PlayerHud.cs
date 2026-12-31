@@ -29,7 +29,7 @@ public static class PlayerHud
         public required Box Map { get; init; }
     }
 
-    public const string Bag = "bag", Hero = "hero", Quests = "quests", Skills = "skills", Weapon = "weapon", Wait = "wait", Cheats = "cheats", Horse = "horse", Options = "options";
+    public const string Bag = "bag", Hero = "hero", Quests = "quests", Skills = "skills", Trades = "trades", Weapon = "weapon", Wait = "wait", Cheats = "cheats", Horse = "horse", Options = "options";
 
     /// <summary>How the player likes the panels: whether the skills and the things at hand are shown, how large all of it is (1 is usual) and how much of the world is seen through (0 to <see cref="Clearest"/>).</summary>
     public sealed record Taste(bool Bottom = true, double Size = 1, double Clear = 0)

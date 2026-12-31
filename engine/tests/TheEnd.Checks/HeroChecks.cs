@@ -74,6 +74,13 @@ static class HeroChecks
         check(tooMany == HeroRules.None && HeroRules.Free(won.Level, won.SpentPoints) == 0 && won.State().Actors[0].MaxHp == 160 + 40 + 5 && won.EquippedArmorId == "plate", "hero: points go in all at once or not at all, and open the armour");
         var saved = ContractJson.Read<GameWorldState>(System.Text.Json.JsonSerializer.Serialize(won.State(), ContractJson.Options)); var back = GameWorld.Restore(project, saved, won.Tick);
         check(back.SpentPoints == won.SpentPoints && back.Level == 3 && back.State().Actors[0].MaxHp == 205 && back.State().Actors[0].Hp == won.State().Actors[0].Hp && back.EquippedArmorId == "plate", "hero: points, level and health come back from a save as they were");
+        ForgeChecks.Run(check, project);
+        // A trade: begun by its teacher, levels of its own, kept in a save.
+        var pupil = new GameWorld(project); var none = pupil.State().Crafts.Count; void Learn() => pupil.Input(new() { Type = "cheat", TargetId = GameWorld.CheatCraft + Crafts.Smith });
+        Learn(); var first = pupil.State().Crafts.Single(); for (var n = 0; n < 3; n++) Learn(); var third = pupil.State().Crafts.Single(); pupil.Input(new() { Type = "cheat", TargetId = GameWorld.CheatCraft + "nobody" });
+        check(none == 0 && first is { Id: Crafts.Smith, Xp: 0 } && Crafts.PointsAt(first.Xp) == 0 && third.Xp == 300 && HeroRules.LevelAt(third.Xp) == 3 && Crafts.PointsAt(third.Xp) == 2 && pupil.Xp == 0 && GameWorld.Restore(project, pupil.State(), 0).State().Crafts.SequenceEqual([third]),
+            "craft: absent until begun, its own experience, a point for a level, kept in a save");
+        var tree = Crafts.All.SelectMany(c => c.Branches).SelectMany(b => b.Skills).ToList(); check(Crafts.All.All(c => c.Icons is not null) && tree.Count == 38 && tree.Sum(s => s.Cost) == 59 && tree.Select(s => s.Id).Distinct().Count() == 38 && tree.Select(s => s.Icon).Distinct().Count() == 38 && tree.All(s => s.Icon < 46), "craft: the smith's 38 skills, every one with its own icon");
         var old = new GameWorld(project).State(); old.Actors[0] = old.Actors[0] with { MaxHp = 100, Hp = 60 }; var opened = GameWorld.Restore(project, old with { SpentPoints = null }, 0).State().Actors[0];
         check((opened.MaxHp, opened.Hp) == (140, 100), "hero: an older save opens, its hero gets the health of the new rules and keeps the wounds");
         var ally = Win(project, s => { var i = s.Actors.FindIndex(x => x.Id == "foe-1"); s.Actors[i] = s.Actors[i] with { Hp = 5 }; return s; }).State();

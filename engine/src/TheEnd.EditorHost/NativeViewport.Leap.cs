@@ -119,7 +119,7 @@ public sealed partial class NativeViewport
         else { var part = LeapPart(actor, skill); (a, b, t) = part < .72f ? (back, over, Math.Clamp(part / .45f, 0, 1)) : (over, down, Math.Clamp((part - .72f) / .26f, 0, 1)); }
         t = t * t * (3 - 2 * t);
         XPoint Along(float degrees) { var (sin, cos) = MathF.SinCos(degrees * MathF.PI / 180); return new(sin * side, -cos); }
-        var hand = XPoint.Lerp(a.Hand, b.Hand, t); var angle = a.Angle + (b.Angle - a.Angle) * t; hand = feet + new XPoint(hand.X * side, hand.Y);
+        var hand = XPoint.Lerp(a.Hand, b.Hand, t); var angle = a.Angle + (b.Angle - a.Angle) * t; hand = HeldBy(feet + new XPoint(0, -HandHeight), feet + new XPoint(hand.X * side, hand.Y), MeleeTrace.LungeHand);
         // The path of the falling weapon glows behind it.
         if (a == over && b == down && t > 0 || actor.Action == "recovery" && actor.ActionTime < .1)
         {

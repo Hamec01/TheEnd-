@@ -72,6 +72,7 @@ public sealed partial class GameWorld
                 if (ActorOf(effect.TargetId) is not { Alive: true } hunter) return true;
                 hunters.RemoveAll(h => h.ActorId == hunter.Id); hunters.Add(new() { ActorId = hunter.Id, SceneId = string.IsNullOrEmpty(effect.SecondaryId) ? null : effect.SecondaryId, Stage = "seek" }); return true;
             case "teach_skill": Teach(effect.TargetId); return true;
+            case "teach_craft": TeachCraft(effect.TargetId, effect.Amount ?? 0); return true;
             case "call_guards": CallGuards(effect.Amount ?? 200); return true;
         }
         return false;
