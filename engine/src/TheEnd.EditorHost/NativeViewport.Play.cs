@@ -116,12 +116,12 @@ public sealed partial class NativeViewport
             double Centre(double at, double from, double to, double pixels) => to - from <= pixels / scale + .01 ? (from + to) / 2 : Math.Clamp(at, from + pixels / scale / 2, to - pixels / scale / 2);
             var middle = new XPoint((float)Centre(hero.X, left, right, width), (float)Centre(hero.Z + taken / scale / 2, top, bottom, height));
             // At the smithy of the house the eye comes nearer, as it does at one in the open.
-            if (forgeNear > 0) { scale += (Math.Max(scale, height / ForgeView) - scale) * forgeNear; middle = XPoint.Lerp(middle, new((float)hero.X, (float)hero.Z - .35f), forgeNear); }
+            if (forgeNear > 0) { scale += (Math.Max(scale, height / ForgeView) - scale) * forgeNear; middle = XPoint.Lerp(middle, new(forgeEye, (float)hero.Z - .35f), forgeNear); }
             return Closer(width, height, scale, middle);
         }
         // At the smithy the eye comes nearer: the blade has to be aimed at.
         scale += (Math.Max(scale, height / ForgeView) - scale) * forgeNear;
-        return Closer(width, height, scale, new((float)hero.X, (float)hero.Z - .35f * forgeNear));
+        return Closer(width, height, scale, new((float)hero.X + (forgeEye - (float)hero.X) * forgeNear, (float)hero.Z - .35f * forgeNear));
     }
 
     private const int LeftShift = 0xA0;
@@ -242,7 +242,7 @@ public sealed partial class NativeViewport
         double DepthOf(ActorState a) => a.Up is null ? Raised(a.X, a.Z, DepthAmong(trees, a.X, a.Z)) : RaisedDepth(TopsOf(attachment.Project), a);
         ReadPouchUnderMouse(world, camera, width, height);
         var heroDepth = DepthOf(hero); stoneCamera = camera; castleView = (world, new((float)hero.X, (float)hero.Z - .9f), hero.Up is null, heroDepth);
-        if (room is null) GatherForge(world, Visible);
+        GatherForge(world, Visible); // in a house too: the smithy of a smith is a room
         playDrawables.Sort((x, y) => x.Z.CompareTo(y.Z));
         if (!ReferenceEquals(playCharactersOf, attachment.Project)) { playCharactersOf = attachment.Project; playCharacters = attachment.Project.Characters.GroupBy(c => c.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal); }
         double now = (DateTime.UtcNow - playStarted).TotalSeconds, storm = world.Rain ?? 0; PaceEnd(3);

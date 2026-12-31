@@ -34,6 +34,8 @@ if (args is ["--bag"]) { void Say(bool ok, string name) => Console.WriteLine((ok
 if (args is ["--land"]) { void Tell(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); ReliefChecks.Run(Tell); LedgeChecks.Run(Tell); TerrainChecks.Run(Tell); MotionChecks.Run(Tell); return; }
 if (args is ["--covers"]) { void Say(bool ok, string name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name); MountainBrushChecks.Run(Say); CoverChecks.Run(Say); return; }
 if (args is ["--air"]) { AirChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--saving"]) { SavingChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
+if (args is ["--regions"]) { RegionChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--climb"]) { ClimbChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 if (args is ["--pass"]) { PassChecks.Run((ok, name) => Console.WriteLine((ok ? "PASS " : "FAIL ") + name)); return; }
 var checks = 0;
@@ -114,7 +116,7 @@ Action[] suites =
     () => QuestRuntimeRepairChecks.Run(Check),
     () => DataModelChecks.Run(Check, Reject),
     () => WorldPartitionChecks.Run(Check, Reject),
-    () => EditorOperationChecks.Run(Check),
+    () => EditorOperationChecks.Run(Check), () => SavingChecks.Run(Check), () => RegionChecks.Run(Check),
     () => VisualChecks.Run(Check, Reject),
     () => RigChecks.Run(Check, Reject),
     () => ContentAuthoringChecks.Run(Check),

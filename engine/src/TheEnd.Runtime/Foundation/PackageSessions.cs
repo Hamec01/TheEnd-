@@ -148,6 +148,7 @@ public sealed class PackageSessions(ProjectRepository repository, TheEnd.Runtime
                 foreach (var wallField in new[] { "towers", "gates", "stairs" }) if (wall[wallField] is System.Text.Json.Nodes.JsonArray { Count: 0 }) wall.Remove(wallField);
         if (project.Rooms.Count == 0) node.Remove("rooms");
         if (project.DoorShapes.Count == 0) node.Remove("doorShapes");
+        node.Remove("mapRegions"); // the author's borders for editing: the game never reads them
         if (node["characters"] is System.Text.Json.Nodes.JsonArray chars)
             foreach (var ch in chars.OfType<System.Text.Json.Nodes.JsonObject>())
                 foreach (var chField in new[] { "dialogueIds", "schedule" })

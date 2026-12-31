@@ -181,7 +181,10 @@ public sealed class DialogueGraphEditor : ContentControl
             }
         };
 
-        session.ProjectChanged += RebuildAll;
+        // The graph is dear to draw: while nobody sees it, it waits for being shown.
+        var behind = false;
+        session.ProjectChanged += () => { if (IsVisible) RebuildAll(); else behind = true; };
+        IsVisibleChanged += (_, _) => { if (IsVisible && behind) { behind = false; RebuildAll(); } };
         RebuildAll();
     }
 

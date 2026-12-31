@@ -26,10 +26,11 @@ public sealed partial class EditorSession
     /// <summary>Opens the place where an object stands, so that it can be shown.</summary>
     public void OpenPlaceOf(string placementId)
     {
+        if (Project?.Placements.Find(p => p.Id == placementId) is { } shown) OpenRegionOf(shown.X, shown.Z);
         if (Project is { } project && project.Placements.Find(p => p.Id == placementId) is { } p && Rooms.Around(project, p.X, p.Z)?.Id is var home && home != roomId) { OpenPlace(home); Select(placementId); }
     }
     /// <summary>Whether an object belongs to the place that is open.</summary>
-    public bool InPlace(WorldPlacement p) => Project is not { } project || Rooms.Around(project, p.X, p.Z)?.Id == Room?.Id;
+    public bool InPlace(WorldPlacement p) => Project is not { } project || Rooms.Around(project, p.X, p.Z)?.Id == Room?.Id && (Room is not null || InRegion(p.X, p.Z));
 
     private static WorldPlacement WithDoor(WorldPlacement p, DoorComponent? door)
     {
@@ -107,7 +108,7 @@ public static class DoorForms
         {
             s.Children.Add(Ui.Label("Заперта: за ней нет комнаты.", true, 11));
             var name = new TextBox { Text = p.Name ?? "Комната" }; AutomationProperties.SetName(name, "Название комнаты");
-            var kind = Choice("Какая комната", Kinds, "house"); var width = Ui.Number("Ширина, м", 8); var depth = Ui.Number("Глубина, м", 6);
+            var kind = Choice("Какая комната", Kinds, "house"); var width = Ui.Number("Ширина, м", 14); var depth = Ui.Number("Глубина, м", 10);
             var likes = new List<(string, string)> { ("", "Пустая") }; likes.AddRange(project.Rooms.Select(r => (r.Id, $"Как «{r.Name}», с мебелью")));
             var like = Choice("Чем заполнить", likes, ""); var plain = new StackPanel(); plain.Children.Add(kind); plain.Children.Add(width.Element); plain.Children.Add(depth.Element);
             like.SelectionChanged += (_, _) => plain.Visibility = like.SelectedIndex > 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -143,22 +144,6 @@ public static class DoorForms
         s.Children.Add(Ui.Label("Вещи ставятся из Библиотеки так же, как на большой карте. Выход — внизу посередине.", true, 11));
         s.Children.Add(Ui.Row(Ui.Button("← На большую карту", () => session.OpenPlace(null)), Ui.Button("Удалить комнату", () => session.RemoveRoom(room), "Вместе с вещами; одно «Отменить» вернёт всё")));
         return s;
-    }
-
-    /// <summary>The line over the map that says where one is: Материк › Дом.</summary>
-    public static Border Trail(EditorSession session)
-    {
-        var row = new StackPanel { Orientation = Orientation.Horizontal }; var bar = new Border { Background = Ui.Selected, BorderBrush = Ui.Accent, BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(6, 2, 6, 2), Child = row };
-        var shown = "?";
-        void Fill()
-        {
-            var state = session.Room is { } r ? session.Project!.Name + "|" + r.Id + "|" + r.Name : ""; if (state == shown) return; shown = state;
-            row.Children.Clear(); bar.Visibility = session.Room is null ? Visibility.Collapsed : Visibility.Visible;
-            if (session.Room is not { } room) return;
-            row.Children.Add(Ui.Button("🌍 " + session.Project!.Name, () => session.OpenPlace(null), "Вернуться на большую карту"));
-            row.Children.Add(new TextBlock { Text = $"  ›  {(room.Kind == "cave" ? "⛰" : "🏠")} {room.Name}", Foreground = Ui.Text, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeights.SemiBold });
-        }
-        session.PlaceChanged += Fill; session.ProjectChanged += Fill; Fill(); return bar;
     }
 
     /// <summary>The list of places in the Scene panel: the world and its rooms.</summary>

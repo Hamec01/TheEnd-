@@ -53,13 +53,14 @@ public static class Program
         builder.WebHost.UseUrls($"http://127.0.0.1:{Port}");
         builder.Logging.ClearProviders();
         var repository = new ProjectRepository(Environment.GetEnvironmentVariable("THEEND_PROJECTS_ROOT")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects"));
+            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TheEnd", "projects")) { SavesBehind = true };
+        AppDomain.CurrentDomain.UnhandledException += (_, _) => { try { repository.Flush(limit: TimeSpan.FromSeconds(5)); } catch (IOException) { } }; // the last edits go to disk even when the editor falls
         builder.Services.AddSingleton(repository);
         builder.Services.AddSingleton<PackageSessions>();
         builder.Services.AddHostedService<FoundationClock>();
         var stills = new SpriteStills();
         builder.Services.AddSingleton<TheEnd.Runtime.Library.ISpriteStills>(stills);
-        builder.Services.AddSingleton(new TheEnd.Runtime.Library.ComposerPackLibrary(TheEnd.Runtime.Library.ComposerPackLibrary.DefaultRoot()));
+        builder.Services.AddSingleton(new TheEnd.Runtime.Library.ComposerPackLibrary(TheEnd.Runtime.Library.ComposerPackLibrary.DefaultRoot()) { LookAgainAfter = TimeSpan.FromSeconds(1) });
         var server = builder.Build();
         FoundationEndpoints.Map(server);
         LibraryEndpoints.Map(server);
@@ -111,7 +112,7 @@ public static class Program
             application.Run(window);
         }
         catch (IOException e) { MessageBox.Show("Не удалось запустить редактор: " + e.Message, "THE END"); }
-        finally { server.StopAsync().GetAwaiter().GetResult(); server.DisposeAsync().AsTask().GetAwaiter().GetResult(); }
+        finally { try { repository.Flush(limit: TimeSpan.FromSeconds(5)); } catch (IOException) { } server.StopAsync().GetAwaiter().GetResult(); server.DisposeAsync().AsTask().GetAwaiter().GetResult(); }
     }
     private static string? Value(string[] args, string key)
     {

@@ -51,8 +51,8 @@ def alone(im):
     from scipy import ndimage; import numpy as np
     a = np.array(im); marks, n = ndimage.label(a[..., 3] > 24); sizes = ndimage.sum(np.ones(marks.shape), marks, range(1, n + 1)); a[marks != 1 + int(np.argmax(sizes)), 3] = 0; return Image.fromarray(a)
 # id: title, group, metres wide, how it is made
-THINGS = {'buried_house': ('Дом, занесённый песком', 'buildings', 7.0, buried_house), 'ruin_wall_long': ('Обломок длинной стены', 'stones', 4.2, lambda: bricks(560, 200, lambda t: .15 + .5 * t)),
- 'ruin_wall_corner': ('Угол старой стены', 'stones', 2.6, lambda: bricks(340, 260, lambda t: .05 + .75 * t, 8)), 'ruin_column': ('Обломок столба', 'stones', 1.1, column),
+THINGS = {'buried_house': ('Дом, занесённый песком', 'buildings', 7.0, buried_house), 'ruin_wall_long': ('Обломок длинной стены', 'stones', 5.0, lambda: bricks(560, 200, lambda t: .15 + .5 * t)),
+ 'ruin_wall_corner': ('Угол старой стены', 'stones', 3.6, lambda: bricks(340, 260, lambda t: .05 + .75 * t, 8)), 'ruin_column': ('Обломок столба', 'stones', 1.1, column),
  'mage_body': ('Останки мага', 'remains', 1.6, mage_body), 'cage_old': ('Погнутая клетка', 'cage', 1.7, cage_old), 'sand_drift_in': ('Нанос песка', 'flat', 2.6, drift('dune_mound', 520))}
 assets = []
 for id, (title, group, metres, make) in THINGS.items():

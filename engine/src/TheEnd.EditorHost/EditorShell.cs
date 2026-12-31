@@ -99,7 +99,7 @@ public sealed class EditorShell : Window
         var root = new DockPanel();
         var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
         var tools = BuildToolbar(); DockPanel.SetDock(tools, Dock.Top); root.Children.Add(tools);
-        var trail = new Border { Child = DoorForms.Trail(session) }; DockPanel.SetDock(trail, Dock.Top); root.Children.Add(trail);
+        var trail = new Border { Child = RegionForms.Trail(session) }; DockPanel.SetDock(trail, Dock.Top); root.Children.Add(trail);
         var bar = new StatusBar(); bar.Items.Add(status); DockPanel.SetDock(bar, Dock.Bottom); root.Children.Add(bar);
         chrome = [menu, tools, trail, bar]; root.ClipToBounds = true;
         root.Children.Add(dock);
@@ -116,6 +116,12 @@ public sealed class EditorShell : Window
         session.SpawnSourceSelectionChanged += () => Viewport.SelectSpawnSource(session.SelectedSpawnSourceId);
         session.FocusRequested += FocusTarget;
         session.PlaceChanged += () => Viewport.SetPlace(session.Project, session.Room);
+        void PushRegions() { Viewport.SetRegions(session.Project?.Id, session.Project?.MapRegions ?? [], session.Region, session.RegionsShown, session.BordersEdited); if (regionButton is not null) regionButton.IsChecked = session.RegionsShown; }
+        session.RegionsChanged += PushRegions; session.ProjectChanged += PushRegions;
+        Viewport.RegionClicked += id => Dispatcher.BeginInvoke(() => session.OpenRegion(id));
+        Viewport.RegionsEdited += (next, done) => session.SaveRegions(next, done);
+        Viewport.RegionsClosed += () => Dispatcher.BeginInvoke(() => session.ShowRegions(false));
+        Viewport.RegionLeft += () => status.Text = $"Это за границей области «{session.Region?.Name}», там всё защищено. Назад — кнопками над картой.";
         session.DoorMarkRequested += id => { session.SetBrush(null); Viewport.MarkDoor(id); };
         Viewport.DoorMarked += (id, from, to) => session.DoorDrawn(id, from.X, from.Y, to.X, to.Y);
         Viewport.DoorOpened += id => session.OpenPlace(id);
@@ -132,8 +138,23 @@ public sealed class EditorShell : Window
             try { session.OpenLastOrFirst(); } catch (Exception e) when (e is IOException or InvalidDataException) { status.Text = "Проект не открыт: " + e.Message; }
             await StartContentWeb();
         };
+        // Edits are written behind the author's back: what is wrong there must be seen, and the window does not go before the last one is on disk.
+        session.Repository.SaveTrouble += (text, another) => Dispatcher.BeginInvoke(() => { session.TellSaveTrouble(text); if (another) session.Reload(); });
+        session.Repository.SaveRecovered += () => Dispatcher.BeginInvoke(() => session.Say("Записано на диск."));
+        Closing += (_, e) =>
+        {
+            while (true)
+                try { session.Repository.Flush(); return; }
+                catch (IOException error)
+                {
+                    var answer = MessageBox.Show(this, $"Последние правки ещё не на диске: {error.Message}\n\nДа — попробовать ещё раз. Нет — закрыть и потерять их. Отмена — вернуться в редактор.", "THE END", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
+                    if (answer == MessageBoxResult.No) return;
+                    if (answer != MessageBoxResult.Yes) { e.Cancel = true; return; }
+                    Thread.Sleep(1200); // the writer tries once a second
+                }
+        };
         StayBehindIfAsked();
-        Closing += (_, _) => { LeavePlayView(); SaveLayout(); }; // Hidden panels must not be remembered as the author's layout.
+        Closing += (_, e) => { if (!e.Cancel) { LeavePlayView(); SaveLayout(); } }; // Hidden panels must not be remembered as the author's layout.
         PreviewKeyDown += (_, e) =>
         {
             // The same keys while the keyboard is in the game panel; an open list keeps its own Esc.
@@ -328,6 +349,8 @@ public sealed class EditorShell : Window
         habitatButton.Click += (_, _) => SetHabitatMode(habitatButton.IsChecked == true);
         wallButton = new ToggleButton { Content = "🧱 Стены", ToolTip = "Кисть стен: вести мышью, и забор встаёт сам", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
         wallButton.Click += (_, _) => SetWallMode(wallButton.IsChecked == true);
+        regionButton = new ToggleButton { Content = "🗺 Области", ToolTip = "Показать части материка: клик открывает одну, остальное скрыто и защищено", Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
+        regionButton.Click += (_, _) => session.ShowRegions(regionButton.IsChecked == true);
         // Free placement by default; the grid is a switch, its steps are game metres and degrees at any zoom.
         var snapButton = new ToggleButton { Content = "⊞ Привязка", ToolTip = "Привязка к сетке и углу. Шаг в метрах и градусах, не зависит от масштаба карты", IsChecked = session.Snap.On, Margin = new Thickness(2), Padding = new Thickness(8, 3, 8, 3), Foreground = Ui.Text };
         var steps = new[] { .25, .5, 1, 2, 5, 10 }; var angles = new[] { 5.0, 15, 30, 45, 90 };
@@ -346,7 +369,7 @@ public sealed class EditorShell : Window
         minimap.Checked += (_, _) => { Viewport.ShowMinimap = true; session.SetMinimap(true); };
         minimap.Unchecked += (_, _) => { Viewport.ShowMinimap = false; session.SetMinimap(false); };
         bar.Items.Add(minimap);
-        bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton); bar.Items.Add(habitatButton); bar.Items.Add(wallButton);
+        bar.Items.Add(new Separator()); bar.Items.Add(regionButton); bar.Items.Add(new Separator()); bar.Items.Add(showColliders); bar.Items.Add(colliderButton); bar.Items.Add(zoneButton); bar.Items.Add(habitatButton); bar.Items.Add(wallButton);
         bar.Items.Add(new Separator());
         bar.Items.Add(Ui.Button("↶", session.Undo, "Отменить (Ctrl+Z)")); bar.Items.Add(Ui.Button("↷", session.Redo, "Повторить (Ctrl+Y)"));
         bar.Items.Add(Ui.Button("💾 Сохранить", session.Save, "Ctrl+S"));
@@ -358,7 +381,7 @@ public sealed class EditorShell : Window
         bar.Items.Add(Ui.Button("■ Стоп", playPanel.Stop, "Shift+F5"));
         return bar;
     }
-    private ToggleButton? colliderButton, zoneButton, habitatButton, wallButton; private HabitatsPanel habitatsPanel = null!; private WallsPanel wallsPanel = null!;
+    private ToggleButton? regionButton, colliderButton, zoneButton, habitatButton, wallButton; private HabitatsPanel habitatsPanel = null!; private WallsPanel wallsPanel = null!;
     private void SetWallMode(bool on)
     {
         if (on) { if (Viewport.HabitatMode) SetHabitatMode(false); if (Viewport.ZoneMode) SetZoneMode(false); if (Viewport.ColliderMode) SetColliderMode(false); session.SetBrush(null); terrainPanel.StopBrush(); }
@@ -489,12 +512,12 @@ public sealed class EditorShell : Window
         {
             var size = zone.Shape switch { "circle" => (zone.Radius ?? 5) * 2, "rect" => Math.Max(zone.Width ?? 10, zone.Depth ?? 10), _ => zone.Points.Count > 0 ? Math.Max(zone.Points.Max(x => x.X) - zone.Points.Min(x => x.X), zone.Points.Max(x => x.Z) - zone.Points.Min(x => x.Z)) : 10 };
             var (cx, cz) = zone.Shape == "polygon" && zone.Points.Count > 0 ? (zone.Points.Average(x => x.X), zone.Points.Average(x => x.Z)) : (zone.X, zone.Z);
-            Viewport.SelectZone(zone.Id); Viewport.FocusPoint(cx, cz, size); return;
+            session.OpenRegionOf(cx, cz); Viewport.SelectZone(zone.Id); Viewport.FocusPoint(cx, cz, size); return;
         }
         if (type == "enterZone") { session.SelectZone(id, focus: true); return; }
         if (type == "spawnSource" && p.SpawnSources.FirstOrDefault(s => s.Id == id) is { } sp)
         {
-            Viewport.SelectSpawnSource(sp.Id);
+            session.OpenRegionOf(sp.X, sp.Z); Viewport.SelectSpawnSource(sp.Id);
             Viewport.FocusPoint(sp.X, sp.Z, Math.Max(2, sp.Radius * 2));
             return;
         }

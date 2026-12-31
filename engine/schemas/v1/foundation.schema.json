@@ -1087,6 +1087,13 @@
           },
           "maxItems": 2000
         },
+        "mapRegions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapRegion"
+          },
+          "maxItems": 500
+        },
         "habitats": {
           "type": "array",
           "items": {
@@ -1210,6 +1217,7 @@
             "room.remove",
             "doorShape.upsert",
             "doorShape.remove",
+            "mapRegions.set",
             "habitat.upsert",
             "habitat.remove",
             "wall.upsert",
@@ -1377,6 +1385,9 @@
         },
         "doorShape": {
           "$ref": "#/$defs/DoorShape"
+        },
+        "mapRegions": {
+          "$ref": "#/$defs/MapRegionSet"
         },
         "pictureId": {
           "type": "string",
@@ -11049,6 +11060,60 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1000
+        }
+      }
+    },
+    "MapRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "points"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorldPoint"
+          },
+          "minItems": 3,
+          "maxItems": 2000
+        }
+      }
+    },
+    "MapRegionSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regions"
+      ],
+      "properties": {
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MapRegion"
+          },
+          "maxItems": 500
         }
       }
     }

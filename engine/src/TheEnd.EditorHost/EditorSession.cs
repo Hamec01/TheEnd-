@@ -95,7 +95,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
     public void Reveal(string entryId) => RevealInLibrary?.Invoke(entryId);
     /// <summary>A pack in the library changed on disk (a Composer export): the Library shows it.</summary>
     public event Action<string>? LibraryChanged;
-    public void LibraryUpdated(string entryId) => LibraryChanged?.Invoke(entryId);
+    public void LibraryUpdated(string entryId) { Library.LookAgain(); LibraryChanged?.Invoke(entryId); }
     /// <summary>Ask the Composer panel to open the asset behind a library entry.</summary>
     public event Action<string>? OpenInComposerRequested;
     public void OpenInComposer(string entryId) => OpenInComposerRequested?.Invoke(entryId);
@@ -125,6 +125,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
         var changedProject = Snapshot?.Project.Id != snapshot.Project.Id;
         Snapshot = snapshot;
         if (changedProject) { WriteSettings(); SetBrush(null); }
+        if (changedProject) { regionId = null; RegionsShown = BordersEdited = false; } else if (regionId is not null && Region is null) { regionId = null; RegionsShown = BordersEdited = false; }
         var left = roomId is not null && Room is null; if (left) roomId = null; // the room is gone: undone, removed, or another project
         Selection.Retain(snapshot.Project.Placements.Select(p => p.Id).ToHashSet(StringComparer.Ordinal));
         ProjectChanged?.Invoke(); if (left) PlaceChanged?.Invoke();
@@ -145,6 +146,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
         if (history.Count > 200) history.RemoveAt(0);
         HistoryChanged?.Invoke();
     }
+    public void TellSaveTrouble(string text) { Say(text); NoteError(text); }
     private void NoteError(string text) { errors.Add($"{DateTime.Now:HH:mm:ss} {text}"); if (errors.Count > 50) errors.RemoveAt(0); HistoryChanged?.Invoke(); }
     /// <summary>A name for the steps that have no message of their own: «Изменено объектов: 6».</summary>
     private static string Describe(IReadOnlyList<EditOperation> operations)
@@ -172,6 +174,8 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
     public bool Apply(IReadOnlyList<EditOperation> operations, string? done = null)
     {
         if (PlayGuard() || Project is not { } p || operations.Count == 0) return false;
+        // The panels show the old value again: what was asked for did not happen.
+        if (Region is { } region && MapRegions.Refusal(p, region, operations) is { } refusal) { Say(refusal); ProjectChanged?.Invoke(); return false; }
         var clock = System.Diagnostics.Stopwatch.StartNew();
         try
         {
@@ -196,6 +200,7 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
                 ExpectedRevision = p.Revision, Type = type, Operations = [] });
             Show(response.Snapshot); Say(response.Result.Accepted ? done : response.Result.Diagnostics.FirstOrDefault()?.Message ?? "Не выполнено.");
             if (response.Result.Accepted) Note(done.TrimEnd('.'), 0);
+            if (response.Result.Accepted && Region is { } region && MapRegions.OutsideDiffers(p, response.Snapshot.Project, region)) Say(done + $" Эта правка была за границей области «{region.Name}», отсюда её не видно.");
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException) { Say("Не сохранено: " + e.Message); }
     }
@@ -369,6 +374,8 @@ public sealed partial class EditorSession(ProjectRepository repository, PackageS
     public void PlaceStamps(IReadOnlyList<BrushStamp> stamps)
     {
         if (Project is not { } p) return;
+        // A wide brush reaches over the border: only what falls inside is placed.
+        if (Region is not null && Room is null) { var all = stamps.Count; stamps = [.. stamps.Where(s => InRegion(s.X, s.Z))]; if (stamps.Count == 0) { if (all > 0) Say("Это за границей области, там всё защищено."); return; } }
         var prefabs = stamps.Select(stamp => stamp.Item.Prefab).OfType<PrefabDefinition>().DistinctBy(prefab => prefab.Id)
             .Where(prefab => p.Prefabs.FirstOrDefault(x => x.Id == prefab.Id)?.Components.Graphics?.AssetId != prefab.Components.Graphics?.AssetId)
             .Select(prefab => Op("prefab.upsert") with { Prefab = prefab });

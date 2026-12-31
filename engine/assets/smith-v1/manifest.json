@@ -9091,7 +9091,7 @@
         720
       ],
       "tier": "standard",
-      "sha256": "d5f0abafe253f0eec9733ad4ecec1d3bc0b25e2d38987476365d1875b9261e77",
+      "sha256": "3907975437f26e27d1c189be33b9ef4bcabdd402a15a7deac019567bf833d6c9",
       "crest": [
         623,
         204
@@ -9125,7 +9125,7 @@
         720
       ],
       "tier": "standard",
-      "sha256": "356403321b3f09163c58f2a754b5d8f7d12637333a466c59bccdf7391260b10b"
+      "sha256": "728ffc8d90a8968c3231a6e9244160f07b7929c40cdc1f2f6b9fd1413457e9d1"
     },
     {
       "id": "helm_bascinet",
@@ -9300,7 +9300,7 @@
         720
       ],
       "tier": "standard",
-      "sha256": "6ae84f544b5fa923b8b0ad2fe439195b16054da155af9906e495cdfaeac69aea",
+      "sha256": "e89147a52487e6e8e5f955750b3f5ebd1674ccd127a22c73194ef4edebc8df78",
       "crest": [
         647,
         336
@@ -9343,7 +9343,7 @@
         720
       ],
       "tier": "unique",
-      "sha256": "12171ca27d6696092d847467d59a8fff8490554d4d3c7d6fdd922680fde1d359"
+      "sha256": "3e5bf2789918426266fb64da594aaf2ced08a95be97d2aeef265874a965010ba"
     },
     {
       "id": "helm_raven",
@@ -9369,7 +9369,7 @@
         720
       ],
       "tier": "unique",
-      "sha256": "669ba1756245c6fb70c3f2dfba9eda4a5cf89061e1be9ab0a272fe208b629815"
+      "sha256": "1f525a4dfa4dcf45e76c8ca5fdbffb46f9d105bc289dd63eae0d70c24fd3757e"
     },
     {
       "id": "helm_skull",
@@ -9473,7 +9473,7 @@
         720
       ],
       "tier": "unique",
-      "sha256": "00319bf62172493606f888f93f6aaf9a47b7383d1635f1a4c4f5e1a6d98e985d"
+      "sha256": "06775767fb35c74677668536ef91e374b5ab1c346af867c6c566b5c2090ca4b5"
     },
     {
       "id": "plume_red",

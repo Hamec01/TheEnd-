@@ -37,13 +37,13 @@ public sealed partial class NativeViewport
     private (double X, double Z, double Width, double Depth) Place => editRoom is { } r && Rooms.Box(r) is var b ? (b.Left, b.Top, b.Right - b.Left, b.Bottom - b.Top) : (0, 0, drawList?.Width ?? 1, drawList?.Depth ?? 1);
     private double Fit(double width, double height) { var p = Place; return Math.Min(width / p.Width, height / p.Depth) * .94; }
     private (double X, double Y) Origin(double width, double height, double scale) { var p = Place; return ((width - p.Width * scale) * .5 - p.X * scale, (height - p.Depth * scale) * .5 - p.Z * scale); }
-    private bool InPlace(XPoint at) { var p = Place; return at.X >= p.X && at.Y >= p.Z && at.X <= p.X + p.Width && at.Y <= p.Z + p.Depth; }
+    private bool InPlace(XPoint at) { var p = Place; return at.X >= p.X && at.Y >= p.Z && at.X <= p.X + p.Width && at.Y <= p.Z + p.Depth && InRegion(at.X, at.Y); }
     private XPoint KeepInPlace(XPoint at) { var p = Place; return new((float)Math.Clamp(at.X, p.X, p.X + p.Width), (float)Math.Clamp(at.Y, p.Z, p.Z + p.Depth)); }
 
     private List<DrawSprite>? shownSprites;
     /// <summary>What stands in the place that is open: the world does not show the furniture of its rooms, nor a room the world.</summary>
     private List<DrawSprite> ShownSprites => shownSprites ??= [.. (drawList?.Sprites ?? []).Where(InOpenPlace)];
-    private bool InOpenPlace(DrawSprite s) => editRoom is { } room ? Rooms.Holds(room, s.X, s.Z) : editProject is null || Rooms.Around(editProject, s.X, s.Z) is null;
+    private bool InOpenPlace(DrawSprite s) => editRoom is { } room ? Rooms.Holds(room, s.X, s.Z) : s.Id == "reference" || (editProject is null || Rooms.Around(editProject, s.X, s.Z) is null) && InRegion(s.X, s.Z);
 
     // ---------- How a room looks ----------
     private readonly Dictionary<string, Texture2D?> roomPictures = [];

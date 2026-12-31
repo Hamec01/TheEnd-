@@ -925,7 +925,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 <li><b>Книги — подключены.</b> Тексты и опыт в <code>Books.cs</code>, окно в <code>PlayerWindows.cs</code>. Картинки страниц, значки и перелистывание подключены.</li>
 <li><b>Полнота и рост людей.</b> Поля <code>girth</code> и <code>stature</code> у персонажа, ползунки в редакторе и в Asset Composer; одежда и руки меняются вместе с телом.</li>
 <li><b>Посох и мантия.</b> <code>milesana_staff.png</code>, <code>exile_robe.png</code> и значок <code>mage_notebook.png</code> не подключены. Пока на герое <code>materials_staff</code> и <code>work_clothes_15</code> (поле <code>visualModuleId</code>).</li>
-<li><b>Обрезаны рисунки развалин (Кодексу):</b> у <code>ruin_wall_long</code> и <code>ruin_wall_corner</code> правый край срезан ровно, <code>ruin_column</code> и угол пришли с кусками соседей. Куски убирает скрипт, срезанный край надо перерисовать. У <code>buried_house</code> по правому краю песка видны розовые точки фона.</li>
+<li><b>Обрезанные рисунки развалин: исправлено, рисовать не нужно.</b> Лист <code>ruins_3x1.png</code> целый, стены срезала нарезка на равные трети. Теперь их вырезает по контуру <code>scripts/cut-lorik-ruins.py</code>, он же убирает розовые точки с песка у <code>buried_house</code>.</li>
 <li><b>Посмотреть глазами:</b> бой со скелетом, лечение, разговор с Лориком и все концовки. Скелет: 150 здоровья, удар 13, опыт 150. Герой без оружия проигрывает за 10 секунд, с мечом побеждает.</li>
 <li><b>Редактор:</b> в окне диалога теперь есть настроение, время на ответ, ответ при молчании и действие <code>teach_skill</code>; в описании вещей видны запас маны и экономия маны.</li>
 <li><b>Лошади — подключены 30 декабря.</b> Конюх Савва у загона (южная дорога, 20556, 10857): разговор, выбор из 11 пород с описанием и характеристиками, имя, сумки, подковы, седло и броня. Езда, галоп, прыжок, бой верхом, зов (H), окно лошади. Код: <code>GameWorld.Horse.cs</code>, <code>Stables.cs</code>, <code>NativeViewport.Horse.cs</code>; проверка <code>--horse</code>. В загоне едят сено лошади, осёл и жеребёнок.</li>
@@ -2903,9 +2903,9 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | tool_nails | 800×800 | стандартная | горсть гвоздей · engine/assets/smith-v1/tool_nails.png
 # 30. Шлемы, 28: 16 стандартных и 12 уникальных
 [x] | helm_skullcap | 1240×1440 | стандартная | простой железный колпак · engine/assets/smith-v1/helm_skullcap.png
-[ ] | helm_nasal | 1240×1440 | стандартная | конический с наносником · engine/assets/smith-v1/helm_nasal.png
+[x] | helm_nasal | 1240×1440 | стандартная | конический с наносником · engine/assets/smith-v1/helm_nasal.png
 [x] | helm_kettle | 1240×1440 | стандартная | шапель с полями · engine/assets/smith-v1/helm_kettle.png
-[ ] | helm_spangen | 1240×1440 | стандартная | из четырёх пластин на полосах · engine/assets/smith-v1/helm_spangen.png
+[x] | helm_spangen | 1240×1440 | стандартная | из четырёх пластин на полосах · engine/assets/smith-v1/helm_spangen.png
 [x] | helm_bascinet | 1240×1440 | стандартная | с острым затылком, лицо открыто · engine/assets/smith-v1/helm_bascinet.png
 [x] | helm_sallet | 1240×1440 | стандартная | салад, длинный затылок · engine/assets/smith-v1/helm_sallet.png
 [x] | helm_barbute | 1240×1440 | стандартная | с вырезом буквой Т · engine/assets/smith-v1/helm_barbute.png
@@ -2916,12 +2916,12 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | helm_leather_cap | 1240×1440 | стандартная | кожаный с железным ободом · engine/assets/smith-v1/helm_leather_cap.png
 [x] | helm_gladiator | 1240×1440 | стандартная | с решёткой и широкими полями · engine/assets/smith-v1/helm_gladiator.png
 [x] | helm_visor_grid | 1240×1440 | стандартная | с решёткой на лице · engine/assets/smith-v1/helm_visor_grid.png
-[ ] | helm_round_cheeks | 1240×1440 | стандартная | круглый с нащёчниками · engine/assets/smith-v1/helm_round_cheeks.png
+[x] | helm_round_cheeks | 1240×1440 | стандартная | круглый с нащёчниками · engine/assets/smith-v1/helm_round_cheeks.png
 [x] | helm_peaked | 1240×1440 | стандартная | высокий острый, с бармицей · engine/assets/smith-v1/helm_peaked.png
 [x] | helm_wolf | 1240×1440 | уникальная | волчья морда поверх, пасть над лбом · engine/assets/smith-v1/helm_wolf.png
-[ ] | helm_dragon | 1240×1440 | уникальная | чешуя и два рога назад · engine/assets/smith-v1/helm_dragon.png
+[x] | helm_dragon | 1240×1440 | уникальная | чешуя и два рога назад · engine/assets/smith-v1/helm_dragon.png
 [x] | helm_raven | 1240×1440 | уникальная | клюв над переносицей, крылья по бокам · engine/assets/smith-v1/helm_raven.png
-[ ] | helm_bull | 1240×1440 | уникальная | широкие бычьи рога · engine/assets/smith-v1/helm_bull.png
+[x] | helm_bull | 1240×1440 | уникальная | широкие бычьи рога · engine/assets/smith-v1/helm_bull.png
 [x] | helm_skull | 1240×1440 | уникальная | железный череп, лицо внутри · engine/assets/smith-v1/helm_skull.png
 [x] | helm_elf_leaf | 1240×1440 | уникальная | тонкие листья, острые концы за ушами · engine/assets/smith-v1/helm_elf_leaf.png
 [x] | helm_dwarf_face | 1240×1440 | уникальная | забрало — бородатое гномье лицо · engine/assets/smith-v1/helm_dwarf_face.png
@@ -2929,7 +2929,7 @@ progress{width:100%;height:10px;accent-color:var(--acc)}
 [x] | helm_owl | 1240×1440 | уникальная | большие круглые глазницы, перья · engine/assets/smith-v1/helm_owl.png
 [x] | helm_sun | 1240×1440 | уникальная | лучи веером над затылком · engine/assets/smith-v1/helm_sun.png
 [x] | helm_ship | 1240×1440 | уникальная | гребень в форме ладьи · engine/assets/smith-v1/helm_ship.png
-[ ] | helm_thorn | 1240×1440 | уникальная | железный терновый венец поверх колпака · engine/assets/smith-v1/helm_thorn.png
+[x] | helm_thorn | 1240×1440 | уникальная | железный терновый венец поверх колпака · engine/assets/smith-v1/helm_thorn.png
 # 31. Верх шлема, 12: 6 стандартных и 6 уникальных
 [x] | plume_red | 1240×1440 | стандартная | конский хвост, красный · engine/assets/smith-v1/plume_red.png
 [x] | plume_black | 1240×1440 | стандартная | конский хвост, чёрный · engine/assets/smith-v1/plume_black.png

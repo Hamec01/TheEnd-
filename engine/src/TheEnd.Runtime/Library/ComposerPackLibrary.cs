@@ -98,8 +98,15 @@ public sealed class ComposerPackLibrary(string root)
         lock (gate) return Load().Sources.TryGetValue(id, out var source) ? source : throw new KeyNotFoundException("Ассет библиотеки не найден: " + id);
     }
 
+    /// <summary>How long an answer holds before the folders are walked again: zero asks the disk each time. The editor asks several times per edit.</summary>
+    public TimeSpan LookAgainAfter { get; init; } = TimeSpan.Zero;
+    private long looked;
+    /// <summary>A pack has just been written: the next question looks at the disk.</summary>
+    public void LookAgain() { lock (gate) looked = 0; }
     private ((DateTime Packs, DateTime Exports, DateTime Bundled) Stamp, LibraryIndex Index, Dictionary<string, LibrarySource> Sources) Load()
     {
+        if (cached is { } warm && looked != 0 && System.Diagnostics.Stopwatch.GetElapsedTime(looked) < LookAgainAfter) return warm;
+        looked = System.Diagnostics.Stopwatch.GetTimestamp();
         var packsStamp = Directory.Exists(Root) ? Directory.GetFiles(Root, "manifest.json", SearchOption.AllDirectories)
             .Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max() : DateTime.MinValue;
         var exportsManifest = Path.Combine(ExportsFolder, "manifest.json");

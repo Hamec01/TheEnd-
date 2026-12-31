@@ -701,7 +701,7 @@ public sealed class ScenePanel : DockPanel
     {
         if (!IsVisible && list.Items.Count > 0) return; // Nobody is looking: it catches up when shown.
         var project = session.Project;
-        var placements = project is null || project.Rooms.Count == 0 ? project?.Placements ?? [] : project.Placements.Where(session.InPlace).ToList(); // the open place only
+        var placements = project is null || project.Rooms.Count == 0 && session.Region is null ? project?.Placements ?? [] : project.Placements.Where(session.InPlace).ToList(); // the open place only
         var needle = search.Text.Trim().ToLowerInvariant();
         var kind = kindFilter.SelectedIndex switch { 1 => "object", 2 => "npc", 3 => "spawn", _ => null };
         var filtering = needle.Length > 0 || kind is not null;

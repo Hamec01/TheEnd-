@@ -22,73 +22,73 @@
    "worldWidth": 7.0,
    "composerHeight": 987.4,
    "standIn": false,
-   "sha256": "bddaf0da37800b92ea38b5bb581c0546e4d766f177b426601574e0aedbf99741"
+   "sha256": "554dc588be47c4e61a7bb9deb389da85e76bdd7174b3839c30c0320df31255d5"
   },
   {
    "id": "ruin_wall_long",
    "name": "Обломок длинной стены",
    "group": "stones",
    "file": "ruin_wall_long.png",
-   "imageWidth": 460,
-   "imageHeight": 424,
+   "imageWidth": 522,
+   "imageHeight": 406,
    "sourceRect": [
     8,
     8,
-    444,
-    408
+    506,
+    390
    ],
    "pivot": [
-    222.0,
-    408
+    253.0,
+    390
    ],
-   "worldWidth": 4.2,
-   "composerHeight": 771.9,
+   "worldWidth": 5.0,
+   "composerHeight": 770.8,
    "standIn": false,
-   "sha256": "6f421688d2ab0959848284d12a09a807b9d48f1dbb14def3803de5221d65563d"
+   "sha256": "ec8e202cd858a10fdce394d9500a25a9634d3ebd860a3d3000c83f3007792f10"
   },
   {
    "id": "ruin_wall_corner",
    "name": "Угол старой стены",
    "group": "stones",
    "file": "ruin_wall_corner.png",
-   "imageWidth": 348,
-   "imageHeight": 464,
+   "imageWidth": 561,
+   "imageHeight": 549,
    "sourceRect": [
     8,
     8,
-    332,
-    448
+    545,
+    533
    ],
    "pivot": [
-    166.0,
-    448
+    272.5,
+    533
    ],
-   "worldWidth": 2.6,
-   "composerHeight": 701.7,
+   "worldWidth": 3.6,
+   "composerHeight": 704.1,
    "standIn": false,
-   "sha256": "531374529e392688f5e2f8874000d67645d3ba412bb9edae583ed478b1df6eff"
+   "sha256": "808da953db50ccab338e25a9a33f9001679897da3b861c807fc02b206948aee8"
   },
   {
    "id": "ruin_column",
    "name": "Обломок столба",
    "group": "stones",
    "file": "ruin_column.png",
-   "imageWidth": 169,
-   "imageHeight": 183,
+   "imageWidth": 336,
+   "imageHeight": 367,
    "sourceRect": [
     8,
     8,
-    153,
-    167
+    320,
+    351
    ],
    "pivot": [
-    76.5,
-    167
+    160.0,
+    351
    ],
    "worldWidth": 1.1,
-   "composerHeight": 240.1,
+   "composerHeight": 241.3,
    "standIn": false,
-   "sha256": "6cc95544ae37bc723d52fe28abea74b946dfec12f4bf0696c2d685cbe6d7ddaa"
+   "sha256": "acdf193252cff57362d3fa0f4db8dcd53d035954711e91762c2dcdeeefbbe306"
   },
   {
    "id": "mage_body",

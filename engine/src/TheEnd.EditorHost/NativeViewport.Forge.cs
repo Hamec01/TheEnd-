@@ -13,8 +13,8 @@ namespace TheEnd.EditorHost;
 public sealed partial class NativeViewport
 {
     /// <summary>Metres of the world the window shows from top to bottom at the smithy.</summary>
-    private const float ForgeView = 6.4f; private const float BladeUp = .4f;
-    private bool smithing; private float forgeNear; private double forgeFrame, markedAt = -9, bellowsAt; private long marksSeen = -1;
+    private const float ForgeView = 10; private const float BladeUp = .4f;
+    private bool smithing; private float forgeNear, forgeEye; private double forgeFrame, markedAt = -9, bellowsAt; private long marksSeen = -1;
     /// <summary>How far the coals are blown up, 0 to 1; the turn of the grindstone in cells of its sheet and how fast it runs: it is heavy and stops by and by.</summary>
     private float blown, stoneTurn, stoneRuns;
     /// <summary>The slider of the fitting under the pressed button, -1 when none; and the last sword shown there, kept while the next one is being put together.</summary>
@@ -23,7 +23,7 @@ public sealed partial class NativeViewport
     private void ComeToForge(GameWorldState world)
     {
         var dt = (float)Math.Clamp(feelNow - forgeFrame, 0, .1); forgeFrame = feelNow; var hero = world.Actors[0];
-        var near = world.Forge is { } f && Math.Abs(hero.X - f.X) < 5.5 && Math.Abs(hero.Z - f.Z) < 2 && !world.CombatMode; forgeNear += ((near ? 1 : 0) - forgeNear) * (1 - MathF.Exp(-dt * 4)); if (!near && forgeNear < .004f) forgeNear = 0;
+        var near = world.Forge is { } f && Math.Abs(hero.X - f.X) < 5.5 && Math.Abs(hero.Z - f.Z) < 2 && !world.CombatMode; if (near) forgeEye = (float)world.Forge!.X; forgeNear += ((near ? 1 : 0) - forgeNear) * (1 - MathF.Exp(-dt * 4)); if (!near && forgeNear < .004f) forgeNear = 0;
         string? works = world.Forge is { Held: true } held && !Forging.Over(held) ? Forging.At(held, hero.X, hero.Z) : null; blown += ((works == Forging.Hearth ? 1 : 0) - blown) * (1 - MathF.Exp(-dt * 2.5f));
         stoneRuns += ((works == Forging.Stone && world.Forge!.Stage == Forging.Grinds ? StoneRun : 0) - stoneRuns) * (1 - MathF.Exp(-dt * 2.2f)); if (stoneRuns < .3f) stoneRuns = 0; stoneTurn = (stoneTurn + stoneRuns * dt) % StoneCells;
         // The swords only tried on in the fitting give their pictures back; the one that was taken is in the bag and keeps its own.

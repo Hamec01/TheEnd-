@@ -1,6 +1,6 @@
 {
   "maxBudgetUsd": 20.0,
-  "totalSpentUsd": 11.888,
+  "totalSpentUsd": 11.956,
   "calls": [
     {
       "ts": "2026-12-30T12:45:21",
@@ -2649,6 +2649,22 @@
       "aspect": "16:9",
       "estUsd": 0.115,
       "out": "C:\\Users\\Ham_h\\.gemini\\antigravity\\brain\\d3a69914-4795-4e39-b13e-343d2dbc7133\\scratch\\title_remaster_4k\\title_screen_bg_10_4k.png"
+    },
+    {
+      "ts": "2026-12-31T15:37:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources_helms6\\helm_round_cheeks.png"
+    },
+    {
+      "ts": "2026-12-31T15:39:23",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources_helms6\\helm_round_cheeks_v2.png"
     }
   ]
 }

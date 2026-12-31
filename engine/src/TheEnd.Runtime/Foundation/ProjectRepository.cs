@@ -13,7 +13,7 @@ public sealed record EditorReceipt(EditorCommand Command, CommandResult Result);
 public sealed record ProjectStore(ProjectDocument Project, List<ProjectDocument> Undo, List<ProjectDocument> Redo, List<EditorReceipt> Receipts);
 public sealed record ProjectStoreFile(int FormatVersion, ProjectDocument Project, List<string> UndoSnapshots, List<string> RedoSnapshots, List<EditorReceipt> Receipts);
 
-public sealed class ProjectRepository(string root)
+public sealed partial class ProjectRepository(string root)
 {
     private const int MaxUndoSnapshots = 50;
     private const int MaxCommandReceipts = 256;
@@ -41,6 +41,7 @@ public sealed class ProjectRepository(string root)
     private string StorePath(string id) => Path.Combine(DirectoryFor(id), "project.json");
     private WorkingStore Load(string id)
     {
+        if (waiting.ContainsKey(id) && stores.TryGetValue(id, out var ahead)) return ahead.Store; // the file is behind and catches up by itself
         var file = new FileInfo(StorePath(id));
         if (stores.TryGetValue(id, out var cached) && file.Exists && file.LastWriteTimeUtc.Ticks == cached.Ticks && file.Length == cached.Length) return cached.Store;
         var json = File.ReadAllText(file.FullName);
@@ -108,35 +109,6 @@ public sealed class ProjectRepository(string root)
         if (items.Count <= limit) return false;
         items.RemoveRange(0, items.Count - limit); return true;
     }
-    private void Persist(WorkingStore store)
-    {
-        TrimOldest(store.Undo, MaxUndoSnapshots); TrimOldest(store.Redo, MaxUndoSnapshots); TrimOldest(store.Receipts, MaxCommandReceipts);
-        var directory = DirectoryFor(store.Project.Id);
-        var historyDirectory = Path.Combine(directory, "history"); Directory.CreateDirectory(historyDirectory);
-        string History(HistoryStep step)
-        {
-            if (step.Hash is not null) return step.Hash;
-            var bytes = Encoding.UTF8.GetBytes(ContractJson.Write(step.Project!));
-            var hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
-            var path = Path.Combine(historyDirectory, hash + ".json");
-            if (!File.Exists(path)) AtomicJsonFile.WriteBytes(path, bytes);
-            return step.Hash = hash;
-        }
-        var disk = new ProjectStoreFile(2, store.Project, store.Undo.Select(History).ToList(), store.Redo.Select(History).ToList(), store.Receipts);
-        var storePath = StorePath(store.Project.Id);
-        if (legacyProjects.Contains(store.Project.Id) && File.Exists(storePath) && !File.Exists(storePath + ".legacy-backup")) File.Copy(storePath, storePath + ".legacy-backup");
-        AtomicJsonFile.Write(storePath, ContractJson.Write(disk));
-        legacyProjects.Remove(store.Project.Id);
-        foreach (var far in store.Undo.SkipLast(StepsInMemory).Concat(store.Redo.SkipLast(StepsInMemory))) far.Project = null; // safely on disk by now
-        // A step that left Undo can never be reached again: its file goes, after the project that no longer names it is safely written.
-        var kept = disk.UndoSnapshots.Concat(disk.RedoSnapshots).ToHashSet(StringComparer.Ordinal);
-        if (keptHistory.TryGetValue(store.Project.Id, out var before))
-            foreach (var gone in before.Where(hash => !kept.Contains(hash)))
-                try { File.Delete(Path.Combine(historyDirectory, gone + ".json")); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        keptHistory[store.Project.Id] = kept;
-        var file = new FileInfo(storePath);
-        stores[store.Project.Id] = (file.LastWriteTimeUtc.Ticks, file.Length, store);
-    }
     /// <summary>
     /// A defensive copy that shares the painted strokes: a stroke is never changed after it is made, and a continent has
     /// thousands, so fifty steps of Undo keep one copy of the land instead of fifty.
@@ -145,6 +117,7 @@ public sealed class ProjectRepository(string root)
     private static ProjectSnapshot Snapshot(WorkingStore s) => new() { Project = Clone(s.Project), CanUndo = s.Undo.Count > 0, CanRedo = s.Redo.Count > 0 };
     public ProjectSnapshot Create(NewProjectRequest request)
     {
+        ProjectSnapshot made;
         lock (gate)
         {
             ContractJson.Read<NewProjectRequest>(ContractJson.Write(request));
@@ -153,8 +126,9 @@ public sealed class ProjectRepository(string root)
                 Chunks = [new() { Id = "chunk-origin", SpaceId = "world-main", X = 0, Z = 0 }], Assets = [] };
             Validate(p);
             Directory.CreateDirectory(DirectoryFor(p.Id));
-            var s = new WorkingStore(p, [], [], []); Persist(s); return Snapshot(s);
+            var s = new WorkingStore(p, [], [], []); Persist(s); made = Snapshot(s);
         }
+        Flush(made.Project.Id); return made;
     }
     public List<ProjectListEntry> List()
     {
@@ -189,18 +163,6 @@ public sealed class ProjectRepository(string root)
             return damaged;
         }
     }
-    /// <summary>A copy of the project beside it, every few steps and on each Save. It never replaces the project.</summary>
-    private void WriteRecovery(ProjectDocument project, bool always)
-    {
-        if (!always && (project.Revision == 0 || project.Revision % RecoveryEveryRevisions != 0)) return;
-        try
-        {
-            var directory = Path.Combine(DirectoryFor(project.Id), "recovery"); Directory.CreateDirectory(directory);
-            AtomicJsonFile.Write(Path.Combine(directory, $"r{project.Revision:D10}.json"), ContractJson.Write(project));
-            foreach (var old in Directory.GetFiles(directory, "r*.json").Order(StringComparer.Ordinal).SkipLast(RecoveryKept)) File.Delete(old);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } // A copy that failed must not fail the author's command.
-    }
     public sealed record RecoveryPoint(string File, string Name, long Revision, int Objects, DateTime Time);
     /// <summary>The copies of a project that can be read, newest first. It works when the project itself cannot be opened.</summary>
     public List<RecoveryPoint> Recoveries(string id)
@@ -219,6 +181,7 @@ public sealed class ProjectRepository(string root)
     /// <summary>A new project from a copy, with its pictures. The original stays as it is, damaged or not.</summary>
     public ProjectSnapshot RestoreRecovery(string id, string file)
     {
+        ProjectSnapshot made;
         lock (gate)
         {
             CheckId(id);
@@ -232,20 +195,23 @@ public sealed class ProjectRepository(string root)
             Validate(restored);
             var store = new WorkingStore(restored, [], [], []);
             Persist(store);
-            return Snapshot(store);
+            made = Snapshot(store);
         }
+        Flush(made.Project.Id); return made;
     }
     private string? playLocked;
     /// <summary>While the editor runs a game of this project, commands from any source are refused; null opens it again.</summary>
     public void LockForPlay(string? projectId) { lock (gate) playLocked = projectId; }
     public ProjectSnapshot Save(string id, long expectedRevision)
     {
+        ProjectSnapshot saved;
         lock (gate)
         {
             var s = Load(id);
             if (s.Project.Revision != expectedRevision) throw new InvalidDataException("Ревизия изменилась. Откройте проект заново.");
-            Persist(s); WriteRecovery(s.Project, always: true); return Snapshot(s);
+            Persist(s, copy: true); saved = Snapshot(s);
         }
+        Flush(id); return saved;
     }
     public EditResponse Apply(EditorCommand command)
     {
@@ -260,7 +226,7 @@ public sealed class ProjectRepository(string root)
             EditResponse Remember(CommandResult result)
             {
                 s.Receipts.Add(new(command, result));
-                Persist(s); WriteRecovery(s.Project, always: false); return Reply(result);
+                Persist(s); return Reply(result);
             }
             // No trace in the project at all: the game plays its own copy, and nothing may reach the original while it runs.
             if (playLocked == command.ProjectId) return Reply(Result(false, "play.active", "Идёт игра: проект меняется после её остановки."));
@@ -322,6 +288,7 @@ public sealed class ProjectRepository(string root)
                             "room.upsert" => Rooms.Upsert(next, op.Room!), "room.remove" => Rooms.Remove(next, op.DefinitionId!),
                             "doorShape.upsert" => next with { DoorShapes = [.. next.DoorShapes.Where(x => x.PictureId != op.DoorShape!.PictureId), op.DoorShape!] },
                             "doorShape.remove" => next with { DoorShapes = [.. next.DoorShapes.Where(x => x.PictureId != op.PictureId)] },
+                            "mapRegions.set" => next with { MapRegions = [.. op.MapRegions!.Regions] },
                             "brush.upsert" => next with { BrushPresets = [.. next.BrushPresets.Where(x => x.Id != op.Brush!.Id), op.Brush!] },
                             "brush.remove" => next.BrushPresets.Any(x => x.Id == op.DefinitionId) ? next with { BrushPresets = [.. next.BrushPresets.Where(x => x.Id != op.DefinitionId)] } : throw new InvalidDataException("Набор кисти не найден."),
                             "composite.upsert" => CompositePrefabs.Upsert(next, op.Composite!).Project,
@@ -361,7 +328,7 @@ public sealed class ProjectRepository(string root)
                 s = s with { Project = next, Undo = undo, Redo = redo };
                 var result = Result(true);
                 s.Receipts.Add(new(command, result));
-                Persist(s); WriteRecovery(s.Project, always: false); return Reply(result);
+                Persist(s); return Reply(result);
             }
             catch (InvalidDataException e) { return Remember(Result(false, "edit.invalid", e.Message)); }
         }
@@ -386,13 +353,13 @@ public sealed class ProjectRepository(string root)
         ["composite.upsert"] = ["composite"], ["composite.remove"] = ["definitionId"], ["composite.place"] = ["compositeInstance"], ["composite.instance.set"] = ["compositeInstance"], ["composite.detach"] = ["definitionId"],
         ["variation.upsert"] = ["variationTemplate"], ["variation.remove"] = ["definitionId"], ["variation.place"] = ["variationInstance"], ["variation.instance.set"] = ["variationInstance"], ["variation.detach"] = ["definitionId"],
         ["scale.set"] = ["worldScale"],
-        ["room.upsert"] = ["room"], ["room.remove"] = ["definitionId"], ["doorShape.upsert"] = ["doorShape"], ["doorShape.remove"] = ["pictureId"],
+        ["room.upsert"] = ["room"], ["room.remove"] = ["definitionId"], ["doorShape.upsert"] = ["doorShape"], ["doorShape.remove"] = ["pictureId"], ["mapRegions.set"] = ["mapRegions"],
     };
     /// <summary>Each operation carries exactly its own payload; anything else is a client error, never silently ignored.</summary>
     private static void CheckOperationFields(EditOperation op)
     {
         if (!OperationFields.TryGetValue(op.Type, out var allowed)) throw new InvalidDataException("Неподдерживаемая операция.");
-        var present = new (string Name, bool Set)[] { ("scene", op.Scene is not null), ("room", op.Room is not null), ("doorShape", op.DoorShape is not null), ("pictureId", op.PictureId is not null), ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
+        var present = new (string Name, bool Set)[] { ("scene", op.Scene is not null), ("room", op.Room is not null), ("doorShape", op.DoorShape is not null), ("mapRegions", op.MapRegions is not null), ("pictureId", op.PictureId is not null), ("name", op.Name is not null), ("width", op.Width is not null), ("depth", op.Depth is not null), ("assetId", op.AssetId is not null),
             ("placement", op.Placement is not null), ("placementId", op.PlacementId is not null), ("terrainStroke", op.TerrainStroke is not null), ("terrainStrokeId", op.TerrainStrokeId is not null),
             ("prefab", op.Prefab is not null), ("prefabId", op.PrefabId is not null), ("item", op.Item is not null), ("character", op.Character is not null), ("arena", op.Arena is not null),
             ("quest", op.Quest is not null), ("skill", op.Skill is not null), ("zone", op.Zone is not null), ("habitat", op.Habitat is not null), ("wall", op.Wall is not null), ("gameplay", op.Gameplay is not null), ("definitionId", op.DefinitionId is not null), ("folder", op.Folder is not null), ("group", op.Group is not null), ("composite", op.Composite is not null), ("compositeInstance", op.CompositeInstance is not null), ("brush", op.Brush is not null), ("interaction", op.Interaction is not null), ("dynamicTemplate", op.DynamicTemplate is not null), ("dialogue", op.Dialogue is not null), ("npcArchetype", op.NpcArchetype is not null), ("settlement", op.Settlement is not null), ("spawnSource", op.SpawnSource is not null), ("variationTemplate", op.VariationTemplate is not null), ("variationInstance", op.VariationInstance is not null), ("worldScale", op.WorldScale is not null), ("ground", op.Ground is not null) };
@@ -608,10 +575,13 @@ public sealed class ProjectRepository(string root)
         var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes));
         var asset = new AssetRef { Id = prefix + "-" + hash[..16], Uri = "assets/" + hash + extension, Sha256 = hash, MediaType = mediaType };
         var path = Path.Combine(DirectoryFor(projectId), asset.Uri);
+        var notes = Path.Combine(DirectoryFor(projectId), "assets", asset.Id + ".json");
+        // The same picture is there already, whole: placing one more of a thing does not wait for the disk.
+        if (File.Exists(notes) && File.Exists(path) && new FileInfo(path).Length == bytes.Length && Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path))) == hash && File.ReadAllText(notes) == ContractJson.Write(asset)) return asset;
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         AtomicJsonFile.WriteBytes(path, bytes);
         // Staging has no authoring revision. Attach happens only through editor.batch.
-        AtomicJsonFile.Write(Path.Combine(DirectoryFor(projectId), "assets", asset.Id + ".json"), ContractJson.Write(asset));
+        AtomicJsonFile.Write(notes, ContractJson.Write(asset));
         return asset;
     }
     public ProjectSnapshot ImportComposerPackage(string projectId, long expectedRevision, string sourceProjectId, string sourceKind, string sourceAssetId, string sourceRevision, byte[] bytes)
@@ -777,7 +747,7 @@ public sealed class ProjectRepository(string root)
             ValidateGraphics(placement.Overrides?.Graphics, p, "Instance override");
             ValidateLinks(placement.Overrides?.Links, p);
         }
-        Rooms.Validate(p);
+        Rooms.Validate(p); MapRegions.Validate(p);
         foreach (var wall in p.Walls) if (TheEnd.Runtime.Library.Walls.Fault(wall) is { } fault) throw new InvalidDataException(fault);
         SceneStructure.Validate(p);
         CompositePrefabs.Validate(p);

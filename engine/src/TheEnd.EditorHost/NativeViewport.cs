@@ -107,11 +107,11 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
     private volatile int forcedFrames;
     /// <summary>Diagnostics: the map draws only on change, so measurements ask for frames.</summary>
     public void RequestFrames(int frames) => forcedFrames = Math.Clamp(frames, 0, 5000);
-    public void ResetCamera() { zoom = 1; pan = XPoint.Zero; renderDirty = true; }
+    public void ResetCamera() { if (openRegion is not null && editRoom is null) { FrameRegion(); return; } zoom = 1; pan = XPoint.Zero; renderDirty = true; }
     /// <summary>Frames the placed objects (a big empty world must not shrink them to a dot).</summary>
     public void FrameContent()
     {
-        if (editRoom is not null) { ResetCamera(); return; }
+        if (editRoom is not null || openRegion is not null) { ResetCamera(); return; }
         var sprites = drawList is null ? null : ShownSprites.Where(s => s.Id != "reference").ToList();
         if (sprites is not { Count: > 0 } || child == IntPtr.Zero || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) { pendingFrame = sprites is { Count: > 0 }; ResetCamera(); return; }
         pendingFrame = false;
@@ -282,6 +282,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (child == IntPtr.Zero || !IsVisible || !GetClientRect(child, out var rect) || rect.Right < 2 || rect.Bottom < 2) return;
         var resized = device is null || device.PresentationParameters.BackBufferWidth != rect.Right || device.PresentationParameters.BackBufferHeight != rect.Bottom;
         // Play redraws every frame: the world moves without input.
+        if (pendingRegion && drawList is not null) FrameRegion();
         if (pendingFrame && drawList is not null) FrameContent(); // first layout pass gives the real size
         if (!terrainReady.IsEmpty) renderDirty = true; // a baked piece of ground waits to be shown
         if (forcedFrames > 0) { forcedFrames--; renderDirty = true; }
@@ -327,14 +328,16 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
                 DrawSpritesAndCovers(Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
                 DrawEditorDoors((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawSnapGrid(rect.Right, rect.Bottom);
-                DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawZones((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawHabitats((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawWallMarks((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawSpawnSources((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
+                DrawRegions(Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
+                DrawSelectionHandles((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawColliders((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 DrawBrush((float)(1 / Math.Abs(Camera(rect.Right, rect.Bottom).M11)));
                 batch.End();
+                DrawRegionNames(Camera(rect.Right, rect.Bottom), rect.Right, rect.Bottom);
                 DrawMinimap(rect.Right, rect.Bottom);
             }
             var calls = device.Metrics.DrawCount;
@@ -735,6 +738,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
             else if (habitatMode && key == 0x1B) HabitatLeft?.Invoke();
             else if (wallMode && key == 0x1B) WallEscape();
             else if (ZoneKey(key)) { }
+            else if (key == 0x1B && regionsShown && play is null) RegionsClosed?.Invoke();
             else if (key == 0x1B && markDoorId is not null) MarkDoor(null);
             else if (key == 0x1B && brush is not null) { SetBrush(null); BrushCancelled?.Invoke(); }
             else if (key != 0x12) KeyPressed?.Invoke(key, (GetKeyState(0x11) & 0x8000) != 0, (GetKeyState(0x10) & 0x8000) != 0);
@@ -744,6 +748,11 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         if (msg == 0x0201 && play is null && MinimapClick(hwnd, point)) { handled = true; return IntPtr.Zero; }
         if (msg == 0x0201 && spaceHeld) { SetFocus(hwnd); drag = point; SetCapture(hwnd); handled = true; return IntPtr.Zero; }
         if (msg == 0x0202 && drag is not null) { drag = null; ReleaseCapture(); handled = true; return IntPtr.Zero; }
+        if (play is null && (regionsShown || openRegion is not null) && drag is null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && GetClientRect(hwnd, out var regionRect) && drawList is not null)
+        {
+            var camera = Camera(regionRect.Right, regionRect.Bottom);
+            if (RegionInput(hwnd, msg, XPoint.Transform(point, Matrix.Invert(camera)), (float)(1 / Math.Abs(camera.M11)))) { handled = true; return IntPtr.Zero; }
+        }
         if (play is null && drawList is not null && drag is null && msg is 0x0200 or 0x0201 or 0x0202 or 0x0203 or 0x0204 && (markDoorId is not null || msg == 0x0203 && brush is null && !zoneMode && !habitatMode && !wallMode && !colliderMode && activeTool == "select") && GetClientRect(hwnd, out var doorRect))
         {
             var at = XPoint.Transform(point, Matrix.Invert(Camera(doorRect.Right, doorRect.Bottom)));
@@ -852,7 +861,7 @@ public sealed partial class NativeViewport(string webRoot, string? reportPath, S
         {
             var world = XPoint.Transform(point, Matrix.Invert(Camera(terrainRect.Right, terrainRect.Bottom)));
             world.X = Math.Clamp(world.X, 0, (float)drawList.Width); world.Y = Math.Clamp(world.Y, 0, (float)drawList.Depth);
-            if (stroke.Count < 4096 && XPoint.DistanceSquared(stroke[^1], world) >= Math.Pow(Math.Max(.05, terrainRadius * .15), 2)) stroke.Add(world);
+            if (InPlace(world) && stroke.Count < 4096 && XPoint.DistanceSquared(stroke[^1], world) >= Math.Pow(Math.Max(.05, terrainRadius * .15), 2)) stroke.Add(world);
             renderDirty = true; handled = true;
         }
         else if (msg == 0x0200 && marqueeStart is not null && GetClientRect(hwnd, out var marqueeRect))
