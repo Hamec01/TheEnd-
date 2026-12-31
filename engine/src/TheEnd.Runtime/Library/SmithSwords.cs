@@ -30,20 +30,43 @@ public static partial class SmithSwords
     public static bool Forged(string id) => id.StartsWith(Prefix, StringComparison.Ordinal) || id.StartsWith(SmithArmour.Prefix, StringComparison.Ordinal);
 
     /// <summary>
-    /// How the finished blade was fitted: length, width, guard, each a notch from 0 to 4, the middle one as the parts are drawn. It is the fourth word of the
-    /// sword's number, "sabre-bar-scale-402"; a sword left as it was has only three. Every number of the fitting is here (docs/SMITHING.ru.md).
+    /// How the finished blade was fitted: length and width of the blade, size of the guard across, its breadth along the sword (Deep), each a notch, 2 as the
+    /// parts are drawn. It is the fourth word of the sword's number, "sabre-bar-scale-402"; a sword left as it was has only three. A notch is one sign: 0 to 9,
+    /// and a, b, c for one, two, three below 0; the guard's breadth is written only when it was changed. Every number of the fitting is here
+    /// (docs/SMITHING.ru.md), and the same in Asset Composer (src/lib/smithSword.ts).
     /// </summary>
-    public readonly record struct Fit(int Length, int Width, int Guard)
+    public readonly record struct Fit(int Length, int Width, int Guard, int Deep = Fit.Middle)
     {
-        public const int Notches = 5, Middle = 2; public static readonly Fit Plain = new(Middle, Middle, Middle);
+        public const int Middle = 2, BladeLeast = 0, BladeMost = 9, GuardLeast = -3, GuardMost = 4; public static readonly Fit Plain = new(Middle, Middle, Middle);
+        /// <summary>The rows of the fitting in their order, and how far each goes.</summary>
+        public int[] Rows => [Length, Width, Guard, Deep]; public static (int Least, int Most) Range(int row) => row < 2 ? (BladeLeast, BladeMost) : (GuardLeast, GuardMost);
+        public Fit With(int row, int notch) => row switch { 0 => this with { Length = notch }, 1 => this with { Width = notch }, 2 => this with { Guard = notch }, _ => this with { Deep = notch } };
         private static double Share(int notch) => (notch - Middle) / (double)Middle;
-        /// <summary>In parts of the plain sword's: how far it reaches, how hard it hits, how long a blow takes; and what the blade alone takes off a blow in a block, always less than a shield.</summary>
+        /// <summary>In parts of the plain sword's: how far it reaches, how hard it hits, how long a blow takes; and what the blade alone takes off a blow in a block, always less than a shield. The breadth of the guard is only looks.</summary>
         public double Reach => 1 + .2 / 1.9 * Share(Length); public double Harm => 1 + .12 * Share(Width);
         public double Time => (1 + .08 * Share(Length)) * (1 + .1 * Share(Width)) * (1 + .03 * Share(Guard)); public double Block => Gameplay.GameWorld.WeaponBlock + .08 * Share(Guard);
-        /// <summary>The same in the picture, stretched a little more than in the blow so that the eye sees it.</summary>
-        public double Longer => 1 + .15 * Share(Length); public double Wider => 1 + .2 * Share(Width); public double GuardWider => 1 + .25 * Share(Guard);
-        public string Word => this == Plain ? "" : $"-{Length}{Width}{Guard}";
-        public static Fit? Read(string word) => word.Length == 3 && word.All(c => c is >= '0' and < (char)('0' + Notches)) ? new(word[0] - '0', word[1] - '0', word[2] - '0') : null;
+        /// <summary>The same in the picture, stretched more than in the blow so that the eye sees it: up to twice as long and as wide, a guard down to a third.</summary>
+        public double Longer => Length <= 4 ? 1 + .15 * Share(Length) : 1.15 + .17 * (Length - 4); public double Wider => Width <= 4 ? 1 + .2 * Share(Width) : 1.2 + .16 * (Width - 4);
+        public double GuardWider => OfGuard(Guard); public double GuardDeeper => OfGuard(Deep);
+        private static double OfGuard(int notch) => notch >= 0 ? 1 + .25 * Share(notch) : .75 + .15 * notch;
+        /// <summary>Half the middle of the guard. It hides both joints, so a larger guard leaves it as drawn; a smaller one is made smaller whole, or its middle would look swollen.</summary>
+        public double Middling => Sleeve * Math.Min(1, GuardWider / .75);
+        /// <summary>For a distance from the axis on the sheet, the distance in the guard's own picture.</summary>
+        public double GuardAcross(double x) { double away = Math.Abs(x), half = Middling; return Math.Sign(x) * (away <= half ? away * Sleeve / half : Sleeve + (away - half) / GuardWider); }
+        private static char Sign(int notch) => (char)(notch < 0 ? 'a' - 1 - notch : '0' + notch);
+        /// <summary>The notches as written, also when nothing was changed.</summary>
+        public string Code => $"{Sign(Length)}{Sign(Width)}{Sign(Guard)}{(Deep == Middle ? "" : Sign(Deep))}";
+        public string Word => this == Plain ? "" : "-" + Code;
+        public static Fit? Read(string word)
+        {
+            if (word.Length is not (3 or 4)) return null; var fit = Plain;
+            for (var i = 0; i < word.Length; i++)
+            {
+                var notch = word[i] switch { >= '0' and <= '9' and var c => c - '0', >= 'a' and <= 'c' and var c => 'a' - 1 - c, _ => int.MaxValue }; var (least, most) = Range(i);
+                if (notch < least || notch > most) return null; fit = fit.With(i, notch);
+            }
+            return fit.Code == word ? fit : null;
+        }
     }
     /// <summary>
     /// The colour of each part, six hex digits; null leaves it as painted. The last word of the sword's number, "c5f84b4_x_8e2f2a": blade, guard, hilt. It changes
@@ -97,16 +120,16 @@ public static partial class SmithSwords
 
     // ---------- The picture ----------
     /// <summary>The sheet the parts are laid on, 8 points to a centimetre; the axis of the sword is its middle, the blade's joint is at Joint. The picture is kept at half of it.</summary>
-    public const int Width = 580, Height = 1500, Joint = 1140, Shrunk = 2; // In the hand it is a fifth larger than life, as long as the ordinary sword.
-    private const double PointsPerUnit = 6.7, HandAt = 1250, HandUnder = 8.3;
-    /// <summary>The middle of the guard is never stretched: it hides both joints. Half of it, points.</summary>
+    public const int Width = 640, Height = 2300, Joint = 1940, Shrunk = 2; // In the hand it is a fifth larger than life, as long as the ordinary sword.
+    private const double PointsPerUnit = 6.7, HandAt = Joint + 110, HandUnder = 8.3;
+    /// <summary>The middle of the guard, which hides both joints. Half of it, points; how it is sized: <see cref="Fit.Middling"/>.</summary>
     public const int Sleeve = 44;
     /// <summary>The module on the chibi: held where the ordinary sword is held, moving as it does.</summary>
     public static RigModule? ModuleOf(string id)
     {
         if (!id.StartsWith(Prefix, StringComparison.Ordinal) || Find(id[Prefix.Length..]) is not var (blade, guard, hilt)) return null;
         var fit = FitOf(id[Prefix.Length..]);
-        int half = (int)Math.Max(Sleeve + (guard.Half - Sleeve) * fit.GuardWider, blade.Half * fit.Wider) / Shrunk + 2, top = (int)(Joint - blade.Up * fit.Longer) / Shrunk - 4, bottom = (Joint + (hilt.Cm > 30 ? 344 : 216)) / Shrunk + 4, across = Width / Shrunk / 2; double unit = PointsPerUnit / Shrunk;
+        int half = (int)Math.Max(Math.Max(fit.Middling + (guard.Half - Sleeve) * fit.GuardWider, blade.Half * fit.Wider), 60) / Shrunk + 2, top = (int)(Joint - blade.Up * fit.Longer) / Shrunk - 4, bottom = (Joint + (hilt.Cm > 30 ? 344 : 216)) / Shrunk + 4, across = Width / Shrunk / 2; double unit = PointsPerUnit / Shrunk;
         return new(id, id, [across - half, top, half * 2, bottom - top], false, "token_main", "token_weapon", "Меч своей ковки", "weapon_main", "iron_sword_attack_slash", blade.TwoHanded, false, [1, 0, 0, 1, -half / unit, top / unit - HandAt / PointsPerUnit + HandUnder], [half * 2 / unit, (bottom - top) / unit]);
     }
 

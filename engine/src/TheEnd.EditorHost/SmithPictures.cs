@@ -26,7 +26,7 @@ public static class SmithPictures
         const int axis = SmithSwords.Width / 2;
         return Keep(name, SmithSwords.Width, SmithSwords.Height, SmithSwords.Shrunk, ["hilt_" + hilt, "blade_" + blade, "guard_" + guard], (sheet, files) =>
         {
-            Lay(sheet, files[0], paint.Hilt, true, axis, SmithSwords.Joint, 120, 0, x => x, y => y); Lay(sheet, files[1], paint.Blade ?? made.OfBlade.Colour, false, axis, SmithSwords.Joint, 160, 1100, x => x / fit.Wider, y => y < 0 ? y / fit.Longer : y); Lay(sheet, files[2], paint.Guard ?? made.OfGuard.Colour, false, axis, SmithSwords.Joint, 240, 160, x => Math.Abs(x) <= SmithSwords.Sleeve ? x : Math.Sign(x) * (SmithSwords.Sleeve + (Math.Abs(x) - SmithSwords.Sleeve) / fit.GuardWider), y => y);
+            Lay(sheet, files[0], paint.Hilt, true, axis, SmithSwords.Joint, 120, 0, x => x, y => y); Lay(sheet, files[1], paint.Blade ?? made.OfBlade.Colour, false, axis, SmithSwords.Joint, 160, 1100, x => x / fit.Wider, y => y < 0 ? y / fit.Longer : y); Lay(sheet, files[2], paint.Guard ?? made.OfGuard.Colour, false, axis, SmithSwords.Joint, 240, 160, fit.GuardAcross, y => y / fit.GuardDeeper);
         });
     }
     /// <summary>Armour: the artist drew its parts on one sheet, each in its place. Only the metal takes the colour; leather, cloth and wood stay.</summary>
@@ -44,7 +44,7 @@ public static class SmithPictures
         try
         {
             string[] files = [.. parts.Select(id => Path.Combine(AppContext.BaseDirectory, "asset-packs", "smith-v1", id + ".png"))];
-            var stamp = files.Aggregate(3L, (sum, f) => sum * 31 + File.GetLastWriteTimeUtc(f).Ticks + new FileInfo(f).Length); var folder = Path.Combine(Path.GetTempPath(), "TheEnd", "smith-things"); var target = Path.Combine(folder, $"{name}-{stamp:x}.png");
+            var stamp = files.Aggregate((long)w * 10007 + h, (sum, f) => sum * 31 + File.GetLastWriteTimeUtc(f).Ticks + new FileInfo(f).Length); var folder = Path.Combine(Path.GetTempPath(), "TheEnd", "smith-things"); var target = Path.Combine(folder, $"{name}-{stamp:x}.png");
             if (File.Exists(target)) return target;
             var sheet = new float[w * h * 4]; lay(sheet, files);
             int sw = w / by, sh = h / by; var small = new byte[sw * sh * 4];

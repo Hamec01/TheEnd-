@@ -54,10 +54,10 @@ public static class SmithGoods
         if (id is null || !id.StartsWith(Sword, StringComparison.Ordinal)) return null; if (made.TryGetValue(id, out var known)) return known;
         var cut = id.IndexOf('-'); if (cut < 0 || !int.TryParse(id.AsSpan(Sword.Length, cut - Sword.Length), System.Globalization.NumberStyles.None, null, out var tier) || tier >= swords.Length || SmithSwords.Find(id[(cut + 1)..]) is not var (blade, guard, hilt)) return null;
         var name = tier == swords.Length - 1 ? $"{char.ToUpperInvariant(blade.Sword[0])}{blade.Sword[1..]}-шедевр" : $"{(blade.She ? hers : his)[tier]} {blade.Sword}";
-        var fit = SmithSwords.FitOf(id[(cut + 1)..]); var metals = SmithSwords.MadeOf(id[(cut + 1)..]); string[] ways = [Way(fit.Length, "короче", "длиннее"), Way(fit.Width, "уже", "шире"), Way(fit.Guard, "гарда меньше", "гарда больше")]; var how = string.Join(", ", ways.Where(w => w.Length > 0));
+        var fit = SmithSwords.FitOf(id[(cut + 1)..]); var metals = SmithSwords.MadeOf(id[(cut + 1)..]); string[] ways = [Way(fit.Length, "короче", "длиннее"), Way(fit.Width, "уже", "шире"), Way(fit.Guard, "гарда короче", "гарда длиннее"), Way(fit.Deep, "гарда уже", "гарда шире")]; var how = string.Join(", ", ways.Where(w => w.Length > 0));
         return made[id] = Blade(tier, name, PriceOf(tier, id[(cut + 1)..]), fit, blade, metals.OfBlade) with { Id = id, VisualModuleId = SmithSwords.Prefix + id[(cut + 1)..], Description = $"Вы выковали {(blade.She ? "её" : "его")} сами. Клинок: {blade.Name}, {metals.OfBlade.Name}. Гарда: {guard.Name}, {metals.OfGuard.Name}. Рукоять: {hilt.Name}.{(how.Length > 0 ? $" Подгонка: {how}." : "")}" };
     }
-    private static string Way(int notch, string less, string more) => (notch - SmithSwords.Fit.Middle) switch { -2 => "намного " + less, -1 => less, 1 => more, 2 => "намного " + more, _ => "" };
+    private static string Way(int notch, string less, string more) => (notch - SmithSwords.Fit.Middle) switch { < -2 => "куда " + less, -2 => "намного " + less, -1 => less, 1 => more, 2 => "намного " + more, > 2 => "куда " + more, _ => "" };
     private static readonly string[] his = ["Грубый", "Обычный", "Добротный", "Отличный", "Мастерский"], hers = ["Грубая", "Обычная", "Добротная", "Отличная", "Мастерская"];
     /// <summary>The things of a world, and any sword of one's own forging asked for by its number.</summary>
     public sealed class Book : Dictionary<string, ItemDefinition>

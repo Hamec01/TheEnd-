@@ -170,7 +170,7 @@ public sealed partial class NativeViewport
             rows.Add(("again", enough ? $"{(f.Stage == Forging.Empty ? "Положить заготовку" : "Новая заготовка")} · {string.Join(", ", needs.Select(b => $"{SmithGoods.Word(b.Id)} {b.Quantity}"))}{rent}" : $"Не хватает: {string.Join(", ", needs.Where(b => Has(b.Id) < b.Quantity).Select(b => $"{SmithGoods.Word(b.Id)} {Has(b.Id)} из {b.Quantity}"))}")); if (rows[0].Text.Length > 56) w = 630; if (f.SmithId is null) rows.Add((GameWorld.CheatForge, "Убрать кузницу"));
         }
 
-        else if (f.Stage == Forging.Fits) return [new(new(width / 2.0 - w / 2, FitTop + 3 * FitStep + PaintTall + 34, w, h), GameWorld.FitDone, "Забрать меч")];
+        else if (f.Stage == Forging.Fits) return [new(new(width / 2.0 - w / 2, FitTop + FitRows * FitStep + PaintTall + 34, w, h), GameWorld.FitDone, "Забрать меч")];
         else if (f.Stage == Forging.Grinds) rows.Add(("finish", "Хватит точить"));
         else if (Forging.MayFold(f) && Forging.At(f, hero.X, hero.Z) == Forging.Anvil) rows.Add(("fold", $"Сложить ещё раз · треснет {Forging.FoldRisk(f) * 100:0}%"));
         // The thing, then its parts, are picked before the blank is laid in, a click to a part.
@@ -228,24 +228,24 @@ public sealed partial class NativeViewport
         if (SmithArmour.Find(f.Parts) is not null) { batch!.Draw(picture, middle, cell, XColor.White, 0, new XPoint(cell.Width / 2f, cell.Height / 2f), Math.Min(whole / cell.Width, wide / cell.Height), SpriteEffects.None, 0); return true; }
         batch!.Draw(picture, middle, cell, XColor.White, MathF.PI / 2, new XPoint(cell.Width / 2f, cell.Height / 2f), Math.Min(whole / cell.Height, wide / cell.Width), SpriteEffects.None, 0); return true;
     }
-    // ---------- The fitting: three sliders of five notches ----------
-    private const double FitTop = SwordRow + 176, FitStep = 38, FitWide = 580, FitTrack = 240, PaintStep = 32, PaintTall = 3 * PaintStep + 6;
-    private static readonly (string Name, string Less, string More)[] fitRows = [("Длина", "короче", "длиннее"), ("Ширина", "уже", "шире"), ("Гарда", "меньше", "больше")];
+    // ---------- The fitting: a slider for each row ----------
+    private const int FitRows = 4; private const double FitTop = SwordRow + 176, FitStep = 38, FitWide = 580, FitTrack = 240, PaintStep = 32, PaintTall = 3 * PaintStep + 6;
+    private static readonly (string Name, string Less, string More)[] fitRows = [("Длина", "короче", "длиннее"), ("Ширина", "уже", "шире"), ("Гарда, длина", "короче", "длиннее"), ("Гарда, ширина", "уже", "шире")];
     private static bool FitOpen(GameWorldState world) => world.Forge is { Stage: Forging.Fits } f && !world.CombatMode && Math.Abs(world.Actors[0].X - f.X) <= 5.5 && Math.Abs(world.Actors[0].Z - f.Z) <= 2;
-    private static PlayerHud.Box FitPlate(int width) => new(width / 2.0 - FitWide / 2, 62, FitWide, FitTop + 3 * FitStep + PaintTall + 80 - 62);
+    private static PlayerHud.Box FitPlate(int width) => new(width / 2.0 - FitWide / 2, 62, FitWide, FitTop + FitRows * FitStep + PaintTall + 80 - 62);
     /// <summary>The slider under a point; its whole row can be pressed, not only the knob.</summary>
-    private static int FitRowAt(int width, double x, double y) => Math.Abs(x - width / 2.0) <= FitTrack / 2 + 30 && (int)Math.Floor((y - FitTop) / FitStep) is >= 0 and < 3 and var row ? row : -1;
+    private static int FitRowAt(int width, double x, double y) => Math.Abs(x - width / 2.0) <= FitTrack / 2 + 30 && (int)Math.Floor((y - FitTop) / FitStep) is >= 0 and < FitRows and var row ? row : -1;
     /// <summary>The order that sets a slider where the pointer is; null when it stands there already.</summary>
     private static PlayerInput? FitOrderAt(ForgeState f, int width, double x, int row)
     {
-        const int last = SmithSwords.Fit.Notches - 1; var notch = (int)Math.Round(Math.Clamp((x - width / 2.0) / FitTrack + .5, 0, 1) * last); var fit = SmithSwords.FitOf(f.Parts); int[] at = [fit.Length, fit.Width, fit.Guard]; if (at[row] == notch) return null;
-        at[row] = notch; return new() { Type = "forgeDo", ChoiceId = GameWorld.FitOrder + string.Concat(at) };
+        var (least, most) = SmithSwords.Fit.Range(row); var notch = least + (int)Math.Round(Math.Clamp((x - width / 2.0) / FitTrack + .5, 0, 1) * (most - least)); var fit = SmithSwords.FitOf(f.Parts); if (fit.Rows[row] == notch) return null;
+        return new() { Type = "forgeDo", ChoiceId = GameWorld.FitOrder + fit.With(row, notch).Code };
     }
     private static readonly (string Order, string Name)[] paintRows = [("blade", "Клинок"), ("guard", "Гарда"), ("hilt", "Рукоять")];
     /// <summary>The squares of colour of one part: as painted first, then the smith's.</summary>
     private static IEnumerable<(PlayerHud.Box At, string? Colour, string Name)> Swatches(int width, int row)
     {
-        var y = FitTop + 3 * FitStep + row * PaintStep + 4; (string Name, string? Colour)[] all = [("как есть", null), .. (row == 2 ? SmithSwords.Windings : SmithSwords.Metals).Select(m => (m.Name, (string?)m.Colour))];
+        var y = FitTop + FitRows * FitStep + row * PaintStep + 4; (string Name, string? Colour)[] all = [("как есть", null), .. (row == 2 ? SmithSwords.Windings : SmithSwords.Metals).Select(m => (m.Name, (string?)m.Colour))];
         for (var i = 0; i < all.Length; i++) yield return (new(width / 2.0 - FitTrack / 2 - 72 + i * 32, y, 26, 24), all[i].Colour, all[i].Name);
     }
     private static PlayerInput? PaintOrderAt(int width, double x, double y)
@@ -255,18 +255,19 @@ public sealed partial class NativeViewport
     }
     private void DrawFitting(ForgeState f, int width)
     {
-        double middle = width / 2.0; var fit = SmithSwords.FitOf(f.Parts); int[] at = [fit.Length, fit.Width, fit.Guard]; DrawFitted(f, new((float)middle, (float)SwordRow + 76), 540, 160);
-        for (var row = 0; row < 3; row++)
+        double middle = width / 2.0; var fit = SmithSwords.FitOf(f.Parts); var at = fit.Rows; DrawFitted(f, new((float)middle, (float)SwordRow + 76), 540, 160);
+        for (var row = 0; row < FitRows; row++)
         {
+            var (least, most) = SmithSwords.Fit.Range(row); double On(int notch) => middle + ((notch - least) / (double)(most - least) - .5) * FitTrack;
             var y = FitTop + FitStep * (row + .5); var lit = fitRow == row || fitRow < 0 && FitRowAt(width, mouse.X, mouse.Y) == row; var words = new XColor(190, 180, 165);
             Words(fitRows[row].Name, 16, new((float)(middle - FitWide / 2 + 16), (float)y), XColor.White, true); Words(fitRows[row].Less, 14, new((float)(middle - FitTrack / 2 - 44), (float)y), words); Words(fitRows[row].More, 14, new((float)(middle + FitTrack / 2 + 48), (float)y), words);
-            Fill(new(middle - FitTrack / 2, y - 3, FitTrack, 6), new(12, 11, 11, 230)); for (var n = 0; n < SmithSwords.Fit.Notches; n++) Fill(new(middle + (n / 4.0 - .5) * FitTrack - 1, y - 8, 2, 16), n == SmithSwords.Fit.Middle ? new(228, 180, 84) : new(110, 96, 78));
-            Plate(new(middle + (at[row] / 4.0 - .5) * FitTrack - 8, y - 12, 16, 24), lit ? new(228, 180, 84) : new(150, 118, 62), new(24, 21, 19), 1);
+            Fill(new(middle - FitTrack / 2, y - 3, FitTrack, 6), new(12, 11, 11, 230)); for (var n = least; n <= most; n++) Fill(new(On(n) - 1, y - 8, 2, 16), n == SmithSwords.Fit.Middle ? new(228, 180, 84) : new(110, 96, 78));
+            Plate(new(On(at[row]) - 8, y - 12, 16, 24), lit ? new(228, 180, 84) : new(150, 118, 62), new(24, 21, 19), 1);
         }
         var paint = SmithSwords.PaintOf(f.Parts); string?[] worn = [paint.Blade, paint.Guard, paint.Hilt];
         for (var row = 0; row < 3; row++)
         {
-            string? told = null; double line = FitTop + 3 * FitStep + row * PaintStep + 16; Words(paintRows[row].Name, 16, new((float)(middle - FitWide / 2 + 16), (float)line), XColor.White, true);
+            string? told = null; double line = FitTop + FitRows * FitStep + row * PaintStep + 16; Words(paintRows[row].Name, 16, new((float)(middle - FitWide / 2 + 16), (float)line), XColor.White, true);
             foreach (var (box, colour, name) in Swatches(width, row))
             {
                 var on = worn[row] == colour; var over = box.Has(mouse.X, mouse.Y); if (over || on && told is null) told = name; var rgb = colour is null ? null : Convert.FromHexString(colour);
@@ -277,13 +278,13 @@ public sealed partial class NativeViewport
         // What it does to the blow, against the same sword left as it was: green for better, red for worse.
         if (SmithGoods.Find(SmithGoods.SwordOf(f.Quality, f.Parts))?.Attacks?[0] is not { } now || SmithGoods.Find(SmithGoods.SwordOf(f.Quality, SmithSwords.Fitted(f.Parts, SmithSwords.Fit.Plain)))?.Attacks?[0] is not { } plain) return;
         static double Time(AttackDefinition a) => (a.WindupMs + a.ActiveMs + a.RecoveryMs) / 1000; var i = 0;
-        void Say(string text, double better) => Words(text, 15, new((float)(middle - FitWide / 2 + FitWide * (i++ + .5) / 4), (float)(FitTop + 3 * FitStep + PaintTall + 14)), better > .0005 ? new(150, 220, 120) : better < -.0005 ? new(255, 130, 105) : XColor.White);
+        void Say(string text, double better) => Words(text, 15, new((float)(middle - FitWide / 2 + FitWide * (i++ + .5) / 4), (float)(FitTop + FitRows * FitStep + PaintTall + 14)), better > .0005 ? new(150, 220, 120) : better < -.0005 ? new(255, 130, 105) : XColor.White);
         Say($"Достаёт {now.Reach:0.0} м", now.Reach - plain.Reach); Say($"Урон {now.Damage:0.#}", now.Damage - plain.Damage); Say($"Удар {Time(now):0.00} с", Time(plain) - Time(now)); Say($"Блок {(fit.Block + SmithSwords.MadeOf(f.Parts).OfGuard.Block) * 100:0}%", fit.Block - SmithSwords.Fit.Plain.Block);
     }
-    /// <summary>The sword of the fitting, point to the right: always at one scale and its guard at one place, so that what is pulled is seen to grow.</summary>
+    /// <summary>The sword of the fitting, point to the right: at one scale, so that what is pulled is seen to grow; only what would not fit the plate is shown smaller.</summary>
     private void DrawFitted(ForgeState f, XPoint middle, float whole, float wide)
     {
-        if (play is not { } attachment || rig is not { } loaded || !loaded.Modules.TryGetValue(SmithSwords.Prefix + SmithSwords.Fitted(f.Parts, new(4, 4, 4)), out var most)) return;
+        if (play is not { } attachment || rig is not { } loaded || !loaded.Modules.TryGetValue(SmithSwords.Prefix + SmithSwords.Fitted(f.Parts, SmithSwords.FitOf(f.Parts) is var now ? new(Math.Max(4, now.Length), Math.Max(4, now.Width), 4) : default), out var most)) return;
         var id = SmithSwords.Prefix + SmithGoods.PartsOf(f); fitSeen.Add(id); if (loaded.Modules.TryGetValue(id, out var sword) && RigTexture(attachment, sword.Atlas) is { } picture) fitShown = id;
         else if (fitShown is null || !loaded.Modules.TryGetValue(fitShown, out sword) || RigTexture(attachment, sword.Atlas) is not { } last) return; else picture = last;
         const float joint = SmithSwords.Joint / (float)SmithSwords.Shrunk; var scale = Math.Min(whole / most.Rect[3], wide / most.Rect[2]); var guard = middle + new XPoint((-most.Rect[3] / 2f + most.Rect[1] + most.Rect[3] - joint) * scale, 0);
