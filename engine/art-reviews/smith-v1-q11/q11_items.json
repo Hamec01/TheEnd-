@@ -1,0 +1,436 @@
+[
+  {
+    "section": 5,
+    "id": "shield_round_wood",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "круглый деревянный с железным краем"
+  },
+  {
+    "section": 5,
+    "id": "shield_round_iron",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "круглый железный"
+  },
+  {
+    "section": 5,
+    "id": "shield_heater",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "треугольный с выпуклым верхом"
+  },
+  {
+    "section": 5,
+    "id": "shield_oval",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "овальный деревянный"
+  },
+  {
+    "section": 5,
+    "id": "shield_tower",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "ростовой прямоугольный"
+  },
+  {
+    "section": 5,
+    "id": "shield_kite",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "каплевидный длинный"
+  },
+  {
+    "section": 5,
+    "id": "shield_leaf",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "эльфийский лист"
+  },
+  {
+    "section": 5,
+    "id": "shield_block",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "гномий гранёный"
+  },
+  {
+    "section": 5,
+    "id": "boss_dome",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "железный купол"
+  },
+  {
+    "section": 5,
+    "id": "boss_cone",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "конус"
+  },
+  {
+    "section": 5,
+    "id": "boss_bands",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "крестовые полосы"
+  },
+  {
+    "section": 5,
+    "id": "boss_rays",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "полосы от середины к краю"
+  },
+  {
+    "section": 5,
+    "id": "boss_wolf",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "волчья морда"
+  },
+  {
+    "section": 5,
+    "id": "boss_dragon",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "дракон кольцом"
+  },
+  {
+    "section": 5,
+    "id": "boss_sun",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "солнце"
+  },
+  {
+    "section": 5,
+    "id": "boss_eye",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "пустое гнездо под большой камень"
+  },
+  {
+    "section": 7,
+    "id": "pattern_fold",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "узорчатая сталь: плавные слои"
+  },
+  {
+    "section": 7,
+    "id": "pattern_storm",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "тонкие ломаные молнии"
+  },
+  {
+    "section": 7,
+    "id": "pattern_frost",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "иней и ледяные прожилки"
+  },
+  {
+    "section": 7,
+    "id": "pattern_vein",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "красные прожилки, как сосуды"
+  },
+  {
+    "section": 7,
+    "id": "pattern_scale",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "мелкая чешуя"
+  },
+  {
+    "section": 7,
+    "id": "pattern_star",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "редкие звёздные крапины"
+  },
+  {
+    "section": 7,
+    "id": "pattern_leaf",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "тонкие растительные линии"
+  },
+  {
+    "section": 7,
+    "id": "pattern_sun",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "волнистые лучи"
+  },
+  {
+    "section": 7,
+    "id": "pattern_hammer",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "следы молота, грубая ковка"
+  },
+  {
+    "section": 7,
+    "id": "pattern_crack",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "сетка трещин"
+  },
+  {
+    "section": 7,
+    "id": "pattern_scorch",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "чёрная окалина и синие пятна перегрева"
+  },
+  {
+    "section": 7,
+    "id": "pattern_rust",
+    "canvas": "512×512",
+    "tier": "узор",
+    "desc": "ржавые пятна"
+  },
+  {
+    "section": 8,
+    "id": "quench_oil",
+    "canvas": "180×180",
+    "tier": "мир",
+    "desc": "железный чан с тёмным маслом, 0,9 м в высоту"
+  },
+  {
+    "section": 8,
+    "id": "smith_bench",
+    "canvas": "440×300",
+    "tier": "мир",
+    "desc": "верстак с тисками, столешница пустая"
+  },
+  {
+    "section": 8,
+    "id": "tool_wall",
+    "canvas": "400×280",
+    "tier": "мир",
+    "desc": "доска на стене: молоты, клещи, зубила"
+  },
+  {
+    "section": 8,
+    "id": "ingot_shelf",
+    "canvas": "320×360",
+    "tier": "мир",
+    "desc": "пустой стеллаж для слитков"
+  },
+  {
+    "section": 8,
+    "id": "coal_bin",
+    "canvas": "260×200",
+    "tier": "мир",
+    "desc": "ящик с углём"
+  },
+  {
+    "section": 8,
+    "id": "weapon_rack",
+    "canvas": "360×340",
+    "tier": "мир",
+    "desc": "пустая стойка для мечей"
+  },
+  {
+    "section": 8,
+    "id": "armour_stand",
+    "canvas": "200×400",
+    "tier": "мир",
+    "desc": "пустая деревянная стойка для доспеха"
+  },
+  {
+    "section": 8,
+    "id": "shield_hooks",
+    "canvas": "320×280",
+    "tier": "мир",
+    "desc": "пустые крюки на стене для щитов"
+  },
+  {
+    "section": 8,
+    "id": "village_smithy",
+    "canvas": "1600×1500",
+    "tier": "мир",
+    "desc": "деревенская кузница, 8 м: камень и дерево, спереди открытый навес, труба, сбоку поленница; внутри навеса пусто"
+  },
+  {
+    "section": 8,
+    "id": "army_smithy",
+    "canvas": "2200×1800",
+    "tier": "мир",
+    "desc": "армейская кузница, 11 м: длинная, две трубы, широкие ворота"
+  },
+  {
+    "section": 32,
+    "id": "shield_buckler",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "малый кулачный, 30 см, железный"
+  },
+  {
+    "section": 32,
+    "id": "shield_round_planks",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "круглый из досок без железного края"
+  },
+  {
+    "section": 32,
+    "id": "shield_pavise",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "павеза, ростовой с гребнем посередине"
+  },
+  {
+    "section": 32,
+    "id": "shield_square",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "квадратный выпуклый"
+  },
+  {
+    "section": 32,
+    "id": "shield_lantern",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "круглый с шипом посередине"
+  },
+  {
+    "section": 32,
+    "id": "shield_hide",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "звериная шкура на раме"
+  },
+  {
+    "section": 32,
+    "id": "shield_targe",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "круглый кожаный с узором заклёпок"
+  },
+  {
+    "section": 32,
+    "id": "shield_crescent",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "с вырезом сверху"
+  },
+  {
+    "section": 32,
+    "id": "shield_dragon_wing",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "сложенное крыло дракона"
+  },
+  {
+    "section": 32,
+    "id": "shield_turtle",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "панцирь черепахи в железном крае"
+  },
+  {
+    "section": 32,
+    "id": "shield_gate",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "кованая дверь с петлями"
+  },
+  {
+    "section": 32,
+    "id": "shield_sun",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "диск с лучами по краю"
+  },
+  {
+    "section": 32,
+    "id": "shield_bark",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "толстая кора с ростками по краю"
+  },
+  {
+    "section": 32,
+    "id": "shield_skull_plate",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "щит из лобной кости великана"
+  },
+  {
+    "section": 32,
+    "id": "shield_gear",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "гномья шестерня"
+  },
+  {
+    "section": 32,
+    "id": "shield_mirror",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "гладкий полированный металл, узкая рама"
+  },
+  {
+    "section": 32,
+    "id": "boss_spike",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "длинный шип"
+  },
+  {
+    "section": 32,
+    "id": "boss_ring",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "кольцо"
+  },
+  {
+    "section": 32,
+    "id": "boss_cross",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "широкий крест"
+  },
+  {
+    "section": 32,
+    "id": "boss_studs",
+    "canvas": "880×1200",
+    "tier": "стандартная",
+    "desc": "круг из заклёпок"
+  },
+  {
+    "section": 32,
+    "id": "boss_bear",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "медвежья морда"
+  },
+  {
+    "section": 32,
+    "id": "boss_raven",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "ворон с раскрытыми крыльями"
+  },
+  {
+    "section": 32,
+    "id": "boss_tree",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "дерево с корнями"
+  },
+  {
+    "section": 32,
+    "id": "boss_face",
+    "canvas": "880×1200",
+    "tier": "уникальная",
+    "desc": "кричащее железное лицо"
+  }
+]

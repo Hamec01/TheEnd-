@@ -1,0 +1,3643 @@
+{
+  "schemaVersion": 1,
+  "status": "partial_narrator_second_batch_blocked",
+  "source": "engine/worlds/materik/projects/project-51f4b15386064edea74ba5ce84a329f1/project.json",
+  "sourceProjectId": "project-51f4b15386064edea74ba5ce84a329f1",
+  "sourceRevision": 614,
+  "sourceSha256": "fa6d7a0408886625d2a7a14a35e11ff37f4c415845c3652d8735f675db21c8ee",
+  "scope": "quest dialogue + player-facing merchant speech; exclude player speech, NPC-to-NPC ambient talk, UI choice labels, narrator/stage directions, quest journals and item/scene descriptions",
+  "voice": "one catalog narrator selected by agent; user abandoned VHS direction",
+  "clips": [
+    {
+      "id": "dlg_armorer__start--a46836c6e5",
+      "text": "Привет. Ты что-то купить хочешь или так, языком потрепать?",
+      "textSha256": "a46836c6e50eab16c03d5ba618bc93f98364eace9766352eed167712521add03",
+      "category": "merchant",
+      "speaker": "armorer",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_armorer__start",
+          "dialogueId": "dlg_armorer",
+          "nodeId": "start"
+        }
+      ],
+      "file": "lines/dlg_armorer__start--a46836c6e5.wav",
+      "mp3": "lines/dlg_armorer__start--a46836c6e5.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_armorer__news--64b4157e54",
+      "text": "В лесу волки поселились. Сами не лезут, но тронешь одного — встанет вся стая.",
+      "textSha256": "64b4157e542adca3e131f4c39e69cf895a85729e346ec58c53ddfe003883dac9",
+      "category": "merchant",
+      "speaker": "armorer",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_armorer__news",
+          "dialogueId": "dlg_armorer",
+          "nodeId": "news"
+        }
+      ],
+      "file": "lines/dlg_armorer__news--64b4157e54.wav",
+      "mp3": "lines/dlg_armorer__news--64b4157e54.mp3",
+      "estimatedSpeechSeconds": 6.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_armorer__work--8e4ca3de0d",
+      "text": "Сейчас ничего для тебя нет. Загляни попозже.",
+      "textSha256": "8e4ca3de0df086a6eb2be3a808d4979930e7ae723efb2b9dfdcd49d29535b2ea",
+      "category": "merchant",
+      "speaker": "armorer",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_armorer__work",
+          "dialogueId": "dlg_armorer",
+          "nodeId": "work"
+        }
+      ],
+      "file": "lines/dlg_armorer__work--8e4ca3de0d.wav",
+      "mp3": "lines/dlg_armorer__work--8e4ca3de0d.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_bandit__start--78ca3ac829",
+      "text": "Стой. Стрелять умеешь? Есть дело на две стрелы разговора.",
+      "textSha256": "78ca3ac829d6c706f3338d71319a937109a646a41de58efc3c40cfd7b85b7e34",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__start",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "start"
+        }
+      ],
+      "file": "lines/dlg_bandit__start--78ca3ac829.wav",
+      "mp3": "lines/dlg_bandit__start--78ca3ac829.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_bandit__job--30299f67c1",
+      "text": "Вот тебе лук и стрелы. Убей трёх зайцев и двух оленей.",
+      "textSha256": "30299f67c13be0fce73018082ddf461103d705cd478f30de8418ee9e08675e37",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__job",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "job"
+        }
+      ],
+      "file": "lines/dlg_bandit__job--30299f67c1.wav",
+      "mp3": "lines/dlg_bandit__job--30299f67c1.mp3",
+      "estimatedSpeechSeconds": 5.3,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_bandit__go--c7dd758724",
+      "text": "Луг сразу за воротами. Зайцы чуткие, подходи крадучись.",
+      "textSha256": "c7dd758724213d511ac6bf99e8495a6f7c9b3acd52ac2ec45a89cb6bc84c3f53",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__go",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "go"
+        }
+      ],
+      "file": "lines/dlg_bandit__go--c7dd758724.wav",
+      "mp3": "lines/dlg_bandit__go--c7dd758724.mp3",
+      "estimatedSpeechSeconds": 4.1,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_bandit__why--97b5ed7eac",
+      "text": "А ты прикинь, кого станут есть волки, когда зайцев не останется.",
+      "textSha256": "97b5ed7eac07a8b90e0395639a12dbdfe1d8e819d2ba09ca877aff84d9fecb56",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__why",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "why"
+        }
+      ],
+      "file": "lines/dlg_bandit__why--97b5ed7eac.wav",
+      "mp3": "lines/dlg_bandit__why--97b5ed7eac.mp3",
+      "estimatedSpeechSeconds": 5.3,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_bandit__arrows--742746911e",
+      "text": "Держи ещё. И бей точнее.",
+      "textSha256": "742746911ed53fe8ce5aad81478c624035caea1d6ecf494a634c414ab583d39a",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__arrows",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "arrows"
+        }
+      ],
+      "file": "lines/dlg_bandit__arrows--742746911e.wav",
+      "mp3": "lines/dlg_bandit__arrows--742746911e.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__offer--fc5a169b7f",
+      "text": "Стой, добрый человек. Меч при тебе, ноги целые, глаза в разные стороны не глядят. Значит, годишься. Дочь у меня есть, Марта. Замуж её выдать хочу.",
+      "textSha256": "fc5a169b7feda6e6eddf341868de446658ccb64304517c5dd728fdfbb7a161c0",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__offer",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "offer"
+        }
+      ],
+      "file": "lines/dlg_marta_father__offer--fc5a169b7f.wav",
+      "mp3": "lines/dlg_marta_father__offer--fc5a169b7f.mp3",
+      "estimatedSpeechSeconds": 10.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__o2--ea6747430a",
+      "text": "За меня, что ли?",
+      "textSha256": "ea6747430a78100e8df394d3b8a86dcf4c84a8f039e634bf76f784a40a0973c1",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__o2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "o2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__o2--ea6747430a.wav",
+      "mp3": "lines/dlg_marta_father__o2--ea6747430a.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta_father__o3--1b611a2819",
+      "text": "Тьфу на тебя! Нет. За лесом, на берегу, деревня. Там в таверне нынче конкурс невест на выдачу. Доведи её, чтоб волки да лихие люди не тронули, и побудь рядом, пока не сговорятся. Вернёшься с доброй вестью, дам пятьсот золотых. Три года копил.",
+      "textSha256": "1b611a28199002f17404685010d3947a929e2cbca6bbdab225115f53f2c04602",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__o3",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "o3"
+        }
+      ],
+      "file": "lines/dlg_marta_father__o3--1b611a2819.wav",
+      "mp3": "lines/dlg_marta_father__o3--1b611a2819.mp3",
+      "estimatedSpeechSeconds": 16.9,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__frank--796ceb0382",
+      "text": "Да всё с ней так! Работящая, не хворая, зубы все свои. Ну, не красавица. Худая, что жердь, и подержаться не за что. Зато язык есть, на троих хватит, ещё и соседям останется.",
+      "textSha256": "796ceb038249e13bd66d7c992e686dbb27ae3c5537d99574ad48c8fa2aa58ce1",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__frank",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "frank"
+        }
+      ],
+      "file": "lines/dlg_marta_father__frank--796ceb0382.wav",
+      "mp3": "lines/dlg_marta_father__frank--796ceb0382.mp3",
+      "estimatedSpeechSeconds": 13.2,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__frank2--cdc3caa7b2",
+      "text": "Я б и сам отвёл... да мне там в глаза смеяться станут. В прошлый год уже смеялись. Я тогда всю дорогу назад молчал, и она молчала. Второй раз я так не дойду.",
+      "textSha256": "cdc3caa7b2bb3c690a83e5a95852b362df22d3c17616f610540e40ea9b8c42de",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__frank2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "frank2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__frank2--cdc3caa7b2.wav",
+      "mp3": "lines/dlg_marta_father__frank2--cdc3caa7b2.mp3",
+      "estimatedSpeechSeconds": 13.2,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__refused--582bc6348f",
+      "text": "Ну и ступай. Другого найду, посговорчивее.",
+      "textSha256": "582bc6348f3ac482a7c0437e7d368a41f7550b8a2010000bf346edd2bbb694c0",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__refused",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "refused"
+        }
+      ],
+      "file": "lines/dlg_marta_father__refused--582bc6348f.wav",
+      "mp3": "lines/dlg_marta_father__refused--582bc6348f.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__again--3ee1b1f792",
+      "text": "А, вернулся. Ну что, совесть заела или кошель похудел? Марта всё ещё не выдана.",
+      "textSha256": "3ee1b1f792d2e71f4ab7ff1649e51aa7f563c62e3f79f07393b07e5abee8e77e",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__again",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "again"
+        }
+      ],
+      "file": "lines/dlg_marta_father__again--3ee1b1f792.wav",
+      "mp3": "lines/dlg_marta_father__again--3ee1b1f792.mp3",
+      "estimatedSpeechSeconds": 6.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__sent--7c48c570da",
+      "text": "Вот и договорились. Марта! Выходи, пришли за тобой!",
+      "textSha256": "7c48c570dab065acc022ca8e0878ff7eaff5ec668194c5affc29a658bd3c6e8a",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sent",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sent"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sent--7c48c570da.wav",
+      "mp3": "lines/dlg_marta_father__sent--7c48c570da.mp3",
+      "estimatedSpeechSeconds": 4.1,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__wait--3c88faeb0c",
+      "text": "Чего стоишь? По дороге на закат, краем леса, а там на берегу и деревня. Береги её.",
+      "textSha256": "3c88faeb0ca56cfbfdf5531cd8a95bf16aaee78b6f12180461c11e8f978299e3",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__wait",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "wait"
+        }
+      ],
+      "file": "lines/dlg_marta_father__wait--3c88faeb0c.wav",
+      "mp3": "lines/dlg_marta_father__wait--3c88faeb0c.mp3",
+      "estimatedSpeechSeconds": 7.1,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__cob--b6b288389e",
+      "text": "Один вернулся. Значит, взяли? Кто? Говори, не тяни!",
+      "textSha256": "b6b288389ead19d21a5ebd88ab276f3f7ca245f93f1108dc80e3f9e06689e83d",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob--b6b288389e.wav",
+      "mp3": "lines/dlg_marta_father__cob--b6b288389e.mp3",
+      "estimatedSpeechSeconds": 4.1,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__cob2--d065663744",
+      "text": "Сапожник. За корову, свинью и пятьсот золотых.",
+      "textSha256": "d0656637440ba2b8d189580677919861bef69d5163635df39ca6daf141fe1266",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob2--d065663744.wav",
+      "mp3": "lines/dlg_marta_father__cob2--d065663744.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta_father__cob3--aed132e469",
+      "text": "Сапожник? Корова и пятьсот? Я-то думал... Эх. Ладно, выдача есть выдача. Но и тебе тогда половина. Держи двести пятьдесят, и не спорь.",
+      "textSha256": "aed132e4692d661fc46b4aada06999c4f8c054b8dc1dcfff337db1f0c5162c4d",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob3",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob3"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob3--aed132e469.wav",
+      "mp3": "lines/dlg_marta_father__cob3--aed132e469.mp3",
+      "estimatedSpeechSeconds": 9.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_father__cob4--f46de24e5c",
+      "text": "Она хоть улыбалась?",
+      "textSha256": "f46de24e5c7b95120caed7c931e9dba596a2457d2c4b903751138fff8f4f3cee",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob4",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob4"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob4--f46de24e5c.wav",
+      "mp3": "lines/dlg_marta_father__cob4--f46de24e5c.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__cob5--021fc9634a",
+      "text": "Вот и я думаю, что нет.",
+      "textSha256": "021fc9634a8bb64543fddbc9588f1bd28c81ff41e1fa4fcbf53d5867e7203266",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob5",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob5"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob5--021fc9634a.wav",
+      "mp3": "lines/dlg_marta_father__cob5--021fc9634a.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__cob6--4170bade3b",
+      "text": "Обрадовал. Да... Ступай.",
+      "textSha256": "4170bade3b9f8ffd9998e3aa6085442a55b14b9f3c50b1ef4ab8fa70b195725b",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob6",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob6"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob6--4170bade3b.wav",
+      "mp3": "lines/dlg_marta_father__cob6--4170bade3b.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__sol--7bcf8d80ac",
+      "text": "Ну?! Где она? Взяли?",
+      "textSha256": "7bcf8d80acadb58ea79a253ac54f9263a995fb113da670dd9a1ca1d7d1eb8de2",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sol",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sol"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sol--7bcf8d80ac.wav",
+      "mp3": "lines/dlg_marta_father__sol--7bcf8d80ac.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__sol1--0cc3fd5b77",
+      "text": "Марта уехала с солдатом Арталона. Сама пошла, с радостью.",
+      "textSha256": "0cc3fd5b776d626cfe14da5765375b6e5df836774ff68565c78513474dbc4440",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sol1",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sol1"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sol1--0cc3fd5b77.wav",
+      "mp3": "lines/dlg_marta_father__sol1--0cc3fd5b77.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "generation_blocked",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta_father__sol2--b27a1a0cdd",
+      "text": "С солдатом?! А коровы? А деньги?",
+      "textSha256": "b27a1a0cdd2cf0156296ef5a3046fd6715689b1f8ae7f25a19d37f5a7897cf69",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sol2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sol2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sol2--b27a1a0cdd.wav",
+      "mp3": "lines/dlg_marta_father__sol2--b27a1a0cdd.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__sol3--323b65a95d",
+      "text": "Обещал отдать. Потихоньку.",
+      "textSha256": "323b65a95d2e0ef70aed1425053ebdf38997bcfd818ecd2cbd8fc2424d104137",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sol3",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sol3"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sol3--323b65a95d.wav",
+      "mp3": "lines/dlg_marta_father__sol3--323b65a95d.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "generation_blocked",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta_father__sol4--142c0b84ab",
+      "text": "Потихоньку! Я тебя зачем нанимал? Дочь увели, а в хлеву как было пусто, так и осталось! С кем мне теперь лаяться по вечерам, с печкой? Вон отсюда! Ни монеты не получишь!",
+      "textSha256": "142c0b84ab243a4dcb3de6236a7223c144d441286e279329f39c9863bf544f6c",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sol4",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sol4"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sol4--142c0b84ab.wav",
+      "mp3": "lines/dlg_marta_father__sol4--142c0b84ab.mp3",
+      "estimatedSpeechSeconds": 12.8,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__sol_after--b108144a06",
+      "text": "Я сказал: вон.",
+      "textSha256": "b108144a060ae42450f22adcead7ea587f2f18160c39eb8e7991017105a69a0d",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sol_after",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sol_after"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sol_after--b108144a06.wav",
+      "mp3": "lines/dlg_marta_father__sol_after--b108144a06.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__none--808e063106",
+      "text": "Обратно привёл? Опять?! Вся округа теперь ржать будет!",
+      "textSha256": "808e0631067da3f33e0644e40901a21d6b4ba76efd56502116b34070ed54cee0",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__none",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "none"
+        }
+      ],
+      "file": "lines/dlg_marta_father__none--808e063106.wav",
+      "mp3": "lines/dlg_marta_father__none--808e063106.mp3",
+      "estimatedSpeechSeconds": 4.1,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__none1--df871b810b",
+      "text": "Отец, я...",
+      "textSha256": "df871b810b128a35eded34ea3e2fd8308534bbbdf23ccd53a70322a9794b4bc7",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__none1",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "none1"
+        }
+      ],
+      "file": "lines/dlg_marta_father__none1--df871b810b.wav",
+      "mp3": "lines/dlg_marta_father__none1--df871b810b.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__none2--a4e31d5a2e",
+      "text": "В дом! А ты чего встал? За что тебе платить? Нет выдачи, нет и денег!",
+      "textSha256": "a4e31d5a2ec016694aa459f7352cb9b31c9501e6aef7d7613a4e79958ceae711",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__none2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "none2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__none2--a4e31d5a2e.wav",
+      "mp3": "lines/dlg_marta_father__none2--a4e31d5a2e.mp3",
+      "estimatedSpeechSeconds": 6.8,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__none_walk--e5b3ef3538",
+      "text": "Где Марта? Почему ты один?!",
+      "textSha256": "e5b3ef3538675a148d4fc1005f1a238f80a4392b2944f510be45458fda695ba1",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__none_walk",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "none_walk"
+        }
+      ],
+      "file": "lines/dlg_marta_father__none_walk--e5b3ef3538.wav",
+      "mp3": "lines/dlg_marta_father__none_walk--e5b3ef3538.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__left--6f5d926a6d",
+      "text": "Не о чем нам говорить. Иди, куда шёл.",
+      "textSha256": "6f5d926a6d28188f7f24e9813a452416ec711354178a0a8a33baa95ca4bf10e3",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__left",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "left"
+        }
+      ],
+      "file": "lines/dlg_marta_father__left--6f5d926a6d.wav",
+      "mp3": "lines/dlg_marta_father__left--6f5d926a6d.mp3",
+      "estimatedSpeechSeconds": 4.1,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta_father__cob_after--9a8a211213",
+      "text": "Весточку бы от неё... Сапожник-то грамотный, поди. Или нет?",
+      "textSha256": "9a8a211213b954ebdf4ee619ff3e8d39a6a21990c1603c3bddf01d8c5c9444c3",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob_after",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob_after"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob_after--9a8a211213.wav",
+      "mp3": "lines/dlg_marta_father__cob_after--9a8a211213.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__meet--e1bf5851ac",
+      "text": "Так это тебя отец нанял? Телка на рынок и то с меньшими хлопотами ведут.",
+      "textSha256": "e1bf5851ac9bef15859ecebfab901e8e14336d2886b61fc18368df5950bbe215",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__meet",
+          "dialogueId": "dlg_marta",
+          "nodeId": "meet"
+        }
+      ],
+      "file": "lines/dlg_marta__meet--e1bf5851ac.wav",
+      "mp3": "lines/dlg_marta__meet--e1bf5851ac.mp3",
+      "estimatedSpeechSeconds": 6.4,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__m2--d5e95d31b0",
+      "text": "Не хочешь идти, скажи сразу.",
+      "textSha256": "d5e95d31b035756c0c7e598de771685df6a0100df89529c4d7e116331fe894e1",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__m2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "m2"
+        }
+      ],
+      "file": "lines/dlg_marta__m2--d5e95d31b0.wav",
+      "mp3": "lines/dlg_marta__m2--d5e95d31b0.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "generation_blocked",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta__m3--9f579f9b88",
+      "text": "Хочу не хочу... Дома мне жизни тоже нет. Пошли. Только не беги, у меня башмаки одни.",
+      "textSha256": "9f579f9b8897b02dd8eca158f354e0182945bc3f71244eef967b93f728736b01",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__m3",
+          "dialogueId": "dlg_marta",
+          "nodeId": "m3"
+        }
+      ],
+      "file": "lines/dlg_marta__m3--9f579f9b88.wav",
+      "mp3": "lines/dlg_marta__m3--9f579f9b88.mp3",
+      "estimatedSpeechSeconds": 7.1,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__stop--b5086a171a",
+      "text": "Марта, погоди.",
+      "textSha256": "b5086a171a5aa03b7e472d2d4f2a8d44047d59a85a8e491b37305d6fc15f6a4f",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__stop",
+          "dialogueId": "dlg_marta",
+          "nodeId": "stop"
+        }
+      ],
+      "file": "lines/dlg_marta__stop--b5086a171a.wav",
+      "mp3": "lines/dlg_marta__stop--b5086a171a.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "generation_blocked",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta__stop2--b70122f087",
+      "text": "Чего? Я на самом важном месте остановилась.",
+      "textSha256": "b70122f087b8eef83554ac0f93de2c0f6219519350078426761e296a1e0ea274",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__stop2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "stop2"
+        }
+      ],
+      "file": "lines/dlg_marta__stop2--b70122f087.wav",
+      "mp3": "lines/dlg_marta__stop2--b70122f087.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__quiet--163e4bc8c5",
+      "text": "Можно и в тишине. Птиц послушаем. Конец у той легенды всё равно невесёлый.",
+      "textSha256": "163e4bc8c5cadcc8ab45fcd54a94b3708a10649a7e9bb7a84039401a7a3a27e7",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__quiet",
+          "dialogueId": "dlg_marta",
+          "nodeId": "quiet"
+        }
+      ],
+      "file": "lines/dlg_marta__quiet--163e4bc8c5.wav",
+      "mp3": "lines/dlg_marta__quiet--163e4bc8c5.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__hurt--4fd9b5da1f",
+      "text": "Ясно. Ещё и женихов не видала, а уже как замужем.",
+      "textSha256": "4fd9b5da1f1824f532d9ff2eda8edb773fc84bd3dfbda0bb6389c155c2558d7d",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hurt",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hurt"
+        }
+      ],
+      "file": "lines/dlg_marta__hurt--4fd9b5da1f.wav",
+      "mp3": "lines/dlg_marta__hurt--4fd9b5da1f.mp3",
+      "estimatedSpeechSeconds": 4.9,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__contest--8408d6a463",
+      "text": "Не сейчас. Дай людям в глаза посмотреть.",
+      "textSha256": "8408d6a463671c39804180780cd4cd040647a77fa1a9894927ed682312e0063c",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__contest",
+          "dialogueId": "dlg_marta",
+          "nodeId": "contest"
+        }
+      ],
+      "file": "lines/dlg_marta__contest--8408d6a463.wav",
+      "mp3": "lines/dlg_marta__contest--8408d6a463.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__home2--7daf2dac31",
+      "text": "Уйди. Ты своё уже сказал. То есть не сказал.",
+      "textSha256": "7daf2dac31d1e6019f2bac7de05eff4eb706bf383bde84704ac0c9e8f3d30b7f",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__home2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "home2"
+        }
+      ],
+      "file": "lines/dlg_marta__home2--7daf2dac31.wav",
+      "mp3": "lines/dlg_marta__home2--7daf2dac31.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__cob_first--b7b4b76b19",
+      "text": "Ступай, ступай. Отец ждёт. И ноги береги, обувь у меня теперь со скидкой.",
+      "textSha256": "b7b4b76b1935221f6a399c5a55e7e16b998a7b91a7812ef6a8e32e9544956e19",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__cob_first",
+          "dialogueId": "dlg_marta",
+          "nodeId": "cob_first"
+        }
+      ],
+      "file": "lines/dlg_marta__cob_first--b7b4b76b19.wav",
+      "mp3": "lines/dlg_marta__cob_first--b7b4b76b19.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "generation_blocked"
+    },
+    {
+      "id": "dlg_marta__sol_first--04b8cbb5b0",
+      "text": "Мы до утра тут побудем, а там в путь. Не поминай лихом.",
+      "textSha256": "04b8cbb5b02861082e1075e81c3473dcd7502dbfb9c88a8ebdc18fd1dac4bd22",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__sol_first",
+          "dialogueId": "dlg_marta",
+          "nodeId": "sol_first"
+        }
+      ],
+      "file": "lines/dlg_marta__sol_first--04b8cbb5b0.wav",
+      "mp3": "lines/dlg_marta__sol_first--04b8cbb5b0.mp3",
+      "estimatedSpeechSeconds": 5.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta__cob_life--f3c22921fc",
+      "text": "Живу. Шью. Он не злой, просто разговаривает только с подмётками.",
+      "textSha256": "f3c22921fc47f651f79c6ebeea3944da61085b6ece2da92faf2c7669aeee8ea6",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__cob_life",
+          "dialogueId": "dlg_marta",
+          "nodeId": "cob_life"
+        }
+      ],
+      "file": "lines/dlg_marta__cob_life--f3c22921fc.wav",
+      "mp3": "lines/dlg_marta__cob_life--f3c22921fc.mp3",
+      "estimatedSpeechSeconds": 4.9,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta__cob_life2--1f6c446d35",
+      "text": "А помнишь, я тебе про Фераласа рассказывала? Мужу начала, а он уснул. На самом пожаре.",
+      "textSha256": "1f6c446d357a542ef4f4516a20c505b20b974bab6086fc0f156a783ecc2b4f34",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__cob_life2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "cob_life2"
+        }
+      ],
+      "file": "lines/dlg_marta__cob_life2--1f6c446d35.wav",
+      "mp3": "lines/dlg_marta__cob_life2--1f6c446d35.mp3",
+      "estimatedSpeechSeconds": 6.8,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta__hate--db2467701e",
+      "text": "Ты?! У тебя хватило наглости сюда прийти?",
+      "textSha256": "db2467701eb939dc84994b8ced6e049a5db4ee3626a0d932cae624aceeffce3a",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate"
+        }
+      ],
+      "file": "lines/dlg_marta__hate--db2467701e.wav",
+      "mp3": "lines/dlg_marta__hate--db2467701e.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta__hate2--392e47b72b",
+      "text": "Я тогда спас тебя.",
+      "textSha256": "392e47b72b61e9aa07169215efc30a40ede026c2fe29f9f42ba5f36274681233",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate2"
+        }
+      ],
+      "file": "lines/dlg_marta__hate2--392e47b72b.wav",
+      "mp3": "lines/dlg_marta__hate2--392e47b72b.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta__hate3--995d445f31",
+      "text": "Спас? Я отца не любила, это правда. Боялась я его. Но тебя, убийцу, ненавижу ещё больше. У меня теперь муж и дитя, и я не хочу, чтоб дитя знало твоё лицо.",
+      "textSha256": "995d445f319a6ad80d9717e04014e74007b9a6a14cad77d6482169b49d372c0d",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate3",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate3"
+        }
+      ],
+      "file": "lines/dlg_marta__hate3--995d445f31.wav",
+      "mp3": "lines/dlg_marta__hate3--995d445f31.mp3",
+      "estimatedSpeechSeconds": 12.8,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta__hate4--3728c88eb5",
+      "text": "Вон отсюда. Вон, пока мужа не позвала!",
+      "textSha256": "3728c88eb523d495f16fd4803ef65e04725a3847c2012edb653c1a7591647064",
+      "category": "quest",
+      "speaker": "q_marta",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate4",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate4"
+        }
+      ],
+      "file": "lines/dlg_marta__hate4--3728c88eb5.wav",
+      "mp3": "lines/dlg_marta__hate4--3728c88eb5.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_innkeeper__usual--3412f89b30",
+      "text": "Заходи, грейся. Пиво тёплое, похлёбка холодная, зато честно предупреждаю.",
+      "textSha256": "3412f89b30ad3994a3661436e53fdbc6d456eb2646a5a92dd26df84fad4f770c",
+      "category": "quest",
+      "speaker": "q_innkeeper",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__usual",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "usual"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__usual--3412f89b30.wav",
+      "mp3": "lines/dlg_marta_innkeeper__usual--3412f89b30.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_innkeeper__usual2--7e793455f4",
+      "text": "Летом у нас тут невест сватают. Со всего берега едут: кто жениться, кто поржать. Вторых больше.",
+      "textSha256": "7e793455f4b203d840eb70a6a4368beeb7988738c8083a060882d5b21430a360",
+      "category": "quest",
+      "speaker": "q_innkeeper",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__usual2",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "usual2"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__usual2--7e793455f4.wav",
+      "mp3": "lines/dlg_marta_innkeeper__usual2--7e793455f4.mp3",
+      "estimatedSpeechSeconds": 7.1,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_innkeeper__busy--61ac17e550",
+      "text": "Не мешай, видишь, народ на взводе!",
+      "textSha256": "61ac17e550a2e6e57b79e9c78ecf988c04e2b1639cc5bc50539bd6750d496acd",
+      "category": "quest",
+      "speaker": "q_innkeeper",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__busy",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "busy"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__busy--61ac17e550.wav",
+      "mp3": "lines/dlg_marta_innkeeper__busy--61ac17e550.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_innkeeper__aft_c--9668647178",
+      "text": "Сапожник-то? Мужик тихий, не пьёт. Скучно ей с ним будет, но сытно.",
+      "textSha256": "966864717846a42588f7bff5a822ea30ee52b24ec6d5ac6995d8123071fdce1c",
+      "category": "quest",
+      "speaker": "q_innkeeper",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__aft_c",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "aft_c"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__aft_c--9668647178.wav",
+      "mp3": "lines/dlg_marta_innkeeper__aft_c--9668647178.mp3",
+      "estimatedSpeechSeconds": 5.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_innkeeper__aft_s--f8958f0d15",
+      "text": "Сидел в углу весь вечер, слова не сказал. А потом встал, и сразу вся таверна протрезвела. До сих пор недостачу по кружкам считаю.",
+      "textSha256": "f8958f0d15f03c39767ed87006b21bd1d9885493c2f849dd7632d87c52b6f815",
+      "category": "quest",
+      "speaker": "q_innkeeper",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__aft_s",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "aft_s"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__aft_s--f8958f0d15.wav",
+      "mp3": "lines/dlg_marta_innkeeper__aft_s--f8958f0d15.mp3",
+      "estimatedSpeechSeconds": 9.8,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_innkeeper__aft_n--290b5d131f",
+      "text": "Второй год девка ни с чем уходит. Нехорошо это. И смеяться-то никому уже не хотелось.",
+      "textSha256": "290b5d131ff8ec1a84cd327d631567a652875df533c12469e04368a46dc96e89",
+      "category": "quest",
+      "speaker": "q_innkeeper",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__aft_n",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "aft_n"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__aft_n--290b5d131f.wav",
+      "mp3": "lines/dlg_marta_innkeeper__aft_n--290b5d131f.mp3",
+      "estimatedSpeechSeconds": 6.8,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_lizbet__l--8da7051439",
+      "text": "Сапоги у порога сними. А потом разговаривай.",
+      "textSha256": "8da70514392f530ed190e40764d74ce38800339e89827c7b949001435ddb1718",
+      "category": "quest",
+      "speaker": "q_lizbet",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_lizbet__l",
+          "dialogueId": "dlg_marta_lizbet",
+          "nodeId": "l"
+        }
+      ],
+      "file": "lines/dlg_marta_lizbet__l--8da7051439.wav",
+      "mp3": "lines/dlg_marta_lizbet__l--8da7051439.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_men__m--91203752f6",
+      "text": "Не толкайся, тут все невест смотрят.",
+      "textSha256": "91203752f68f185739768fc06872df0183d2bb99a80b782796dff7fea2610dd6",
+      "category": "quest",
+      "speaker": "q_suitor",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_men__m",
+          "dialogueId": "dlg_marta_men",
+          "nodeId": "m"
+        }
+      ],
+      "file": "lines/dlg_marta_men__m--91203752f6.wav",
+      "mp3": "lines/dlg_marta_men__m--91203752f6.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_men__m2--394e70cf51",
+      "text": "Садись, коли место найдёшь. Только не на мою шляпу.",
+      "textSha256": "394e70cf517f5d5f101b21a6b31f2f5f22453056e32ea0d7a40ec8cb9ed4302c",
+      "category": "quest",
+      "speaker": "q_suitor",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_men__m2",
+          "dialogueId": "dlg_marta_men",
+          "nodeId": "m2"
+        }
+      ],
+      "file": "lines/dlg_marta_men__m2--394e70cf51.wav",
+      "mp3": "lines/dlg_marta_men__m2--394e70cf51.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_men__m3--1bffa50c7c",
+      "text": "Орали мы тогда знатно. Наутро жена спрашивает, чего хрипишь. Сказал: молился.",
+      "textSha256": "1bffa50c7cc113fc81649bc0ce3e4275d3d19241fe69a367e6830b9d2f1857d1",
+      "category": "quest",
+      "speaker": "q_suitor",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_men__m3",
+          "dialogueId": "dlg_marta_men",
+          "nodeId": "m3"
+        }
+      ],
+      "file": "lines/dlg_marta_men__m3--1bffa50c7c.wav",
+      "mp3": "lines/dlg_marta_men__m3--1bffa50c7c.mp3",
+      "estimatedSpeechSeconds": 5.3,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_guests__g--1bb087f1ca",
+      "text": "Похлёбка сегодня удалась. Вчера хуже была, но вчера я об этом молчал.",
+      "textSha256": "1bb087f1cac09b0cbf31217dcc414fc4e2493fd209e07e76807852fce5badd4b",
+      "category": "quest",
+      "speaker": "q_tavern_5",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_guests__g",
+          "dialogueId": "dlg_marta_guests",
+          "nodeId": "g"
+        }
+      ],
+      "file": "lines/dlg_marta_guests__g--1bb087f1ca.wav",
+      "mp3": "lines/dlg_marta_guests__g--1bb087f1ca.mp3",
+      "estimatedSpeechSeconds": 5.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_cobbler__c--fd4d0e44ea",
+      "text": "Подмётки у тебя худые. Это я не ругаюсь, это я цену прикидываю.",
+      "textSha256": "fd4d0e44ea1de46f883ec7e2479746a7ee8cb465ca774cb3c228a26d49de0417",
+      "category": "quest",
+      "speaker": "q_cobbler",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_cobbler__c",
+          "dialogueId": "dlg_marta_cobbler",
+          "nodeId": "c"
+        }
+      ],
+      "file": "lines/dlg_marta_cobbler__c--fd4d0e44ea.wav",
+      "mp3": "lines/dlg_marta_cobbler__c--fd4d0e44ea.mp3",
+      "estimatedSpeechSeconds": 5.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_cobbler__c2--f47ffdcbaf",
+      "text": "Руки у неё и правда рабочие. Говорит только много. А я и не против: в мастерской раньше тихо было, как в гробу.",
+      "textSha256": "f47ffdcbaf8b66d23ddbc27513897974b6c91d5abbf9f13a5a0851226d124ac9",
+      "category": "quest",
+      "speaker": "q_cobbler",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_cobbler__c2",
+          "dialogueId": "dlg_marta_cobbler",
+          "nodeId": "c2"
+        }
+      ],
+      "file": "lines/dlg_marta_cobbler__c2--f47ffdcbaf.wav",
+      "mp3": "lines/dlg_marta_cobbler__c2--f47ffdcbaf.mp3",
+      "estimatedSpeechSeconds": 9.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_soldier__s2--d9d328906a",
+      "text": "Отцу её скажи: пришлю. С каждого жалованья. Солдат сказал, солдат сделал.",
+      "textSha256": "d9d328906a45c774332a9caca12abbeafb655bec45e08269427b61938ccf5feb",
+      "category": "quest",
+      "speaker": "q_soldier",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_soldier__s2",
+          "dialogueId": "dlg_marta_soldier",
+          "nodeId": "s2"
+        }
+      ],
+      "file": "lines/dlg_marta_soldier__s2--d9d328906a.wav",
+      "mp3": "lines/dlg_marta_soldier__s2--d9d328906a.mp3",
+      "estimatedSpeechSeconds": 5.3,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w0--db54f4db60",
+      "text": "Дом нам староста отдал, пустой стоял. Прежнего хозяина, говорят, зарубили. Из-за дочери. Мы топор его в колодец... то есть старосте отнесли.",
+      "textSha256": "db54f4db60b6288a93761c8bf514a1b21cee5e3d546b6ddd346c74a163e9c8f7",
+      "category": "quest",
+      "speaker": "q_tenant_woman",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w0",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w0"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w0--db54f4db60.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w0--db54f4db60.mp3",
+      "estimatedSpeechSeconds": 9.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w1--d512b4dc9d",
+      "text": "Дом-то хороший, дёшево достался. Только прежний хозяин тут повесился. Дочь, говорят, с солдатом уехала, он и не снёс.",
+      "textSha256": "d512b4dc9d649676dbe40c76d38d5cf3520528f7a941c6831a47bdc866dcbdb1",
+      "category": "quest",
+      "speaker": "q_tenant_woman",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w1",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w1"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w1--d512b4dc9d.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w1--d512b4dc9d.mp3",
+      "estimatedSpeechSeconds": 7.9,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w2--c657d53870",
+      "text": "Не при детях, жена.",
+      "textSha256": "c657d53870703b72593d23e8e4d752decd9bf292f4ae9685b57705f98b0a2530",
+      "category": "quest",
+      "speaker": "q_tenant_man",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w2",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w2"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w2--c657d53870.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w2--c657d53870.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w3--65a4f40d83",
+      "text": "Тут до нас отец дочь порубил. Марту, кажись. Замуж её никто не взял, вот он и озверел.",
+      "textSha256": "65a4f40d83a0e4bd8073b6cb0eb766adc2b0b686fd64af9be4f471a34dcc6cbb",
+      "category": "quest",
+      "speaker": "q_tenant_man",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w3",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w3"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w3--65a4f40d83.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w3--65a4f40d83.mp3",
+      "estimatedSpeechSeconds": 7.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w4--68ac509115",
+      "text": "А ведь кто-то её на тот конкурс водил. Стоял, говорят, и слова не сказал.",
+      "textSha256": "68ac50911527ad2b4329df4123cced24aeeaeb1ac28e78e52a8093aeb2ad2094",
+      "category": "quest",
+      "speaker": "q_tenant_woman",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w4",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w4"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w4--68ac509115.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w4--68ac509115.mp3",
+      "estimatedSpeechSeconds": 6.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_tenant_man__h--b5dfac44a4",
+      "text": "Крышу вот перекрываю. С женой поговори, она про дом всё уже у соседей вызнала.",
+      "textSha256": "b5dfac44a47a60aec85256f5b5f73711bd6196ba39fb803fda99b643d556959a",
+      "category": "quest",
+      "speaker": "q_tenant_man",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_man__h",
+          "dialogueId": "dlg_marta_tenant_man",
+          "nodeId": "h"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_man__h--b5dfac44a4.wav",
+      "mp3": "lines/dlg_marta_tenant_man__h--b5dfac44a4.mp3",
+      "estimatedSpeechSeconds": 6.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_burial__g--e3334cb70c",
+      "text": "Проходи, не на что тут смотреть. Сняли мы хозяина с петли. Схороним по-людски, за оградой, под берёзой.",
+      "textSha256": "e3334cb70c4e140e952ce69797e1af15982944460d0c9756e29afbdb439b4280",
+      "category": "quest",
+      "speaker": "q_burial_guard",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_burial__g",
+          "dialogueId": "dlg_marta_burial",
+          "nodeId": "g"
+        }
+      ],
+      "file": "lines/dlg_marta_burial__g--e3334cb70c.wav",
+      "mp3": "lines/dlg_marta_burial__g--e3334cb70c.mp3",
+      "estimatedSpeechSeconds": 7.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_report_1__r1--8755ae8565",
+      "text": "Чего такой бледный? Случилось что?",
+      "textSha256": "8755ae85650457a972ad7965748f4bdab397951441ebe840e5217686fc8ed6b3",
+      "category": "quest",
+      "speaker": "guard_sword",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r1",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r1"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r1",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r1"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r1--8755ae8565.wav",
+      "mp3": "lines/dlg_marta_report_1__r1--8755ae8565.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_report_1__r2--596967d980",
+      "text": "Тот, что дочь на выдачу отправлял? Вот беда... Ты его не трогал?",
+      "textSha256": "596967d98078c65f865435852b1b56a67d35978d957cfc041c203d5b5f205b2b",
+      "category": "quest",
+      "speaker": "guard_sword",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r2",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r2"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r2",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r2"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r2--596967d980.wav",
+      "mp3": "lines/dlg_marta_report_1__r2--596967d980.mp3",
+      "estimatedSpeechSeconds": 5.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_marta_report_1__r3--6f22507936",
+      "text": "Нет. Дверь была открыта.",
+      "textSha256": "6f22507936a674c9d7a2fff47a383cce5d1f91571f2c27d2271e7422d0cbbc8f",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r3",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r3"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r3",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r3"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r3--6f22507936.wav",
+      "mp3": "lines/dlg_marta_report_1__r3--6f22507936.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_marta_report_1__r4--4cda69c9c9",
+      "text": "Ладно. Сейчас пошлю людей, снимем и схороним по-людски. Спасибо, что мимо не прошёл.",
+      "textSha256": "4cda69c9c950ccc10c2fd62f4d577147ae53165fd9dec662723db7b92b9d28ff",
+      "category": "quest",
+      "speaker": "guard_sword",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r4",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r4"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r4",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r4"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r4--4cda69c9c9.wav",
+      "mp3": "lines/dlg_marta_report_1__r4--4cda69c9c9.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik_choice__think--595cde0f68",
+      "text": "Понятно... Любовь зла.",
+      "textSha256": "595cde0f68a2fa79013a711ceb14275e3b52eb27d24c394ddab67c8a60215140",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik_choice__think",
+          "dialogueId": "dlg_lorik_choice",
+          "nodeId": "think"
+        }
+      ],
+      "file": "lines/dlg_lorik_choice__think--595cde0f68.wav",
+      "mp3": "lines/dlg_lorik_choice__think--595cde0f68.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_lorik__offer--941734feae",
+      "text": "Эй, добрый человек... Не проходи мимо. Монеты не найдётся? Старому солдату на хлеб.",
+      "textSha256": "941734feae811f42de24b16adf37f1652cebc96074f903772ddcb58a9550374e",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__offer",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "offer"
+        }
+      ],
+      "file": "lines/dlg_lorik__offer--941734feae.wav",
+      "mp3": "lines/dlg_lorik__offer--941734feae.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__no--4f566ca283",
+      "text": "И на том спасибо. Другие хоть сапогом не забывают.",
+      "textSha256": "4f566ca2835d4db4403fbac486ab32eba24228e6adceb88b46b30986a6381382",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__no",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "no"
+        }
+      ],
+      "file": "lines/dlg_lorik__no--4f566ca283.wav",
+      "mp3": "lines/dlg_lorik__no--4f566ca283.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__thanks--d0b3759900",
+      "text": "Пять золотых... Благодарю. А знаешь, у меня ведь тоже было оружие. И я мог нехило сражаться. Не веришь?",
+      "textSha256": "d0b37599007c4d5194fb6018192e455a6f5bae609c3dd8c50b02b17189c2c311",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__thanks",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "thanks"
+        }
+      ],
+      "file": "lines/dlg_lorik__thanks--d0b3759900.wav",
+      "mp3": "lines/dlg_lorik__thanks--d0b3759900.mp3",
+      "estimatedSpeechSeconds": 7.9,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__beggar--16e1b91796",
+      "text": "Ну да. Никому не интересны.",
+      "textSha256": "16e1b91796e0c8140ba438f026ea739018d92226851c1c6aa63d4101b1fd0d98",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__beggar",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "beggar"
+        }
+      ],
+      "file": "lines/dlg_lorik__beggar--16e1b91796.wav",
+      "mp3": "lines/dlg_lorik__beggar--16e1b91796.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__more--e929cd8c6a",
+      "text": "Опять ты. Монету я помню. Дослушать пришёл?",
+      "textSha256": "e929cd8c6af72364a3e8f1a4ca134bd6d4ba01494437a58cc78020d46a161be9",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__more",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "more"
+        }
+      ],
+      "file": "lines/dlg_lorik__more--e929cd8c6a.wav",
+      "mp3": "lines/dlg_lorik__more--e929cd8c6a.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__story--823bdb36fb",
+      "text": "Лет пятнадцать назад, в пустыне. Один маг попросил с ним... хотя не важно. Важно, что там скелет. Да-да, нечисть, мать его!",
+      "textSha256": "823bdb36fb1ca33b604b7273bd331d88a29306c5a4cef48c0f76d900dc075109",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__story",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "story"
+        }
+      ],
+      "file": "lines/dlg_lorik__story--823bdb36fb.wav",
+      "mp3": "lines/dlg_lorik__story--823bdb36fb.mp3",
+      "estimatedSpeechSeconds": 9.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__story2--494a00e3d3",
+      "text": "Мага он порешил, а я сбежал. Потом меня из гильдии вышвырнули, понимаешь? Вот так вся моя жизнь под откос и пошла.",
+      "textSha256": "494a00e3d311ef8d8c57ba8ff086973d9a9adf0368db4ac5fe05d377210325e1",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__story2",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "story2"
+        }
+      ],
+      "file": "lines/dlg_lorik__story2--494a00e3d3.wav",
+      "mp3": "lines/dlg_lorik__story2--494a00e3d3.mp3",
+      "estimatedSpeechSeconds": 9.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__story3--41e5a822b7",
+      "text": "Маг подох, а мантия и посох его там так и лежат. Хочешь, место покажу? Вдруг угондошишь скелета. Может, и мне что-то принесёшь?",
+      "textSha256": "41e5a822b797dff355a4322450fe2226e0cadb0725e664a20537793c8e32f812",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__story3",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "story3"
+        }
+      ],
+      "file": "lines/dlg_lorik__story3--41e5a822b7.wav",
+      "mp3": "lines/dlg_lorik__story3--41e5a822b7.mp3",
+      "estimatedSpeechSeconds": 9.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__shame--5095b22322",
+      "text": "Чести... Я её там и оставил. Рядом с магом. Может, схожу да заберу.",
+      "textSha256": "5095b223226ecfed4176550c0ec60252b27fbc88a2cd97f88fb573c36c46c7d3",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__shame",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "shame"
+        }
+      ],
+      "file": "lines/dlg_lorik__shame--5095b22322.wav",
+      "mp3": "lines/dlg_lorik__shame--5095b22322.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__attacked--fef8f965fd",
+      "text": "А... вот ты из каких. Ну давай. Хоть кто-то дело до конца доведёт.",
+      "textSha256": "fef8f965fd0a228656c25f7a93afa4550bc2ff770dc2c90a203fce9cc1b8a6ee",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__attacked",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "attacked"
+        }
+      ],
+      "file": "lines/dlg_lorik__attacked--fef8f965fd.wav",
+      "mp3": "lines/dlg_lorik__attacked--fef8f965fd.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__later--beb7382b53",
+      "text": "Хорошо. Я буду на этом же месте.",
+      "textSha256": "beb7382b53cacd2c420a6f898e9a367c0eff55128bf0c9b61ba044e61cc82b8c",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__later",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "later"
+        }
+      ],
+      "file": "lines/dlg_lorik__later--beb7382b53.wav",
+      "mp3": "lines/dlg_lorik__later--beb7382b53.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__thought--59904d0700",
+      "text": "Ну что? Подумал?",
+      "textSha256": "59904d070060f6f1e13db800bf0c4ceea9bc989e025b33643073bb1e35f1b4be",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__thought",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "thought"
+        }
+      ],
+      "file": "lines/dlg_lorik__thought--59904d0700.wav",
+      "mp3": "lines/dlg_lorik__thought--59904d0700.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__nope--a5fb7ae6b5",
+      "text": "Дело хозяйское. Скелет никуда не денется. И я тоже.",
+      "textSha256": "a5fb7ae6b5ae14cc884131a00e8daf2811366f1f4e290182f7093570b195abcb",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__nope",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "nope"
+        }
+      ],
+      "file": "lines/dlg_lorik__nope--a5fb7ae6b5.wav",
+      "mp3": "lines/dlg_lorik__nope--a5fb7ae6b5.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__show--b6cfc94a9e",
+      "text": "Вот где-то тут, далеко на юге, в песках. Развалины, а за ними дом, его песком занесло, но вход видать. Ты только поосторожней: скелет реально могучий какой-то. Магия как-никак, не фокусы там какие-то.",
+      "textSha256": "b6cfc94a9e8c246fd815b1566070defa93bf6bea4c63e4ed251ebc297ff5a751",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__show",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "show"
+        }
+      ],
+      "file": "lines/dlg_lorik__show--b6cfc94a9e.wav",
+      "mp3": "lines/dlg_lorik__show--b6cfc94a9e.mp3",
+      "estimatedSpeechSeconds": 13.2,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__wait--c58ef9726e",
+      "text": "Ещё живой? И он, выходит, тоже. Развалины далеко на юге, в песках Тел'фарена. Место я тебе отметил.",
+      "textSha256": "c58ef9726e7e4a2fb02d188d638e361d325828928dc62bd16abee80cb3e44474",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__wait",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "wait"
+        }
+      ],
+      "file": "lines/dlg_lorik__wait--c58ef9726e.wav",
+      "mp3": "lines/dlg_lorik__wait--c58ef9726e.mp3",
+      "estimatedSpeechSeconds": 7.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__back--3b31fe2bf4",
+      "text": "Вернулся... Живой. И как там? Угондошил?",
+      "textSha256": "3b31fe2bf4688b5c3845c1e10d01aecdbf0867984488ce659034377a0e92d400",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__back",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "back"
+        }
+      ],
+      "file": "lines/dlg_lorik__back--3b31fe2bf4.wav",
+      "mp3": "lines/dlg_lorik__back--3b31fe2bf4.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__took--21872d13dc",
+      "text": "Погоди... и всё? Ни о чём не спросишь?",
+      "textSha256": "21872d13dc0b156d084c5a9a7f5b35c58234958297735343416b09965ffd3578",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__took",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "took"
+        }
+      ],
+      "file": "lines/dlg_lorik__took--21872d13dc.wav",
+      "mp3": "lines/dlg_lorik__took--21872d13dc.mp3",
+      "estimatedSpeechSeconds": 4.1,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__took2--906c83eba8",
+      "text": "Тогда я сам скажу. Пятнадцать лет вру, что он был воин и нежить. А это она была. Его она. Ступай, пока я не передумал и не взвыл.",
+      "textSha256": "906c83eba85ff06213483c664861cea8cb3b6b7583fa084287b34a65f8ad6a87",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__took2",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "took2"
+        }
+      ],
+      "file": "lines/dlg_lorik__took2--906c83eba8.wav",
+      "mp3": "lines/dlg_lorik__took2--906c83eba8.mp3",
+      "estimatedSpeechSeconds": 11.3,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__truth--9fe27ab02c",
+      "text": "Нет... Откуда тебе это известно?",
+      "textSha256": "9fe27ab02cf62423734a1c36df484136b0323386bc78037abfdbbe4266928297",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth--9fe27ab02c.wav",
+      "mp3": "lines/dlg_lorik__truth--9fe27ab02c.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__truth2--3fa8f9d826",
+      "text": "Из его записной книжки. Там и твоё имя есть.",
+      "textSha256": "3fa8f9d8267cfe8ad5df612c6bd3a6a87fdfeb213711f4398e4bb35a82bb3ad3",
+      "category": "quest",
+      "speaker": "player",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth2",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth2"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth2--3fa8f9d826.wav",
+      "mp3": "lines/dlg_lorik__truth2--3fa8f9d826.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending",
+      "playbackDisabledReason": "player_voice_disabled_by_author",
+      "generationRequired": false
+    },
+    {
+      "id": "dlg_lorik__truth3--95a16464a0",
+      "text": "Моя задача была схватить этого скелета, и всё. Живьём, если так можно сказать. В клетку и на корабль. Но не вышло...",
+      "textSha256": "95a16464a0026fe9187d8ed2b8906f9d9fac61944894c272e6ca464d913ae5a0",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth3",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth3"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth3--95a16464a0.wav",
+      "mp3": "lines/dlg_lorik__truth3--95a16464a0.mp3",
+      "estimatedSpeechSeconds": 9.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__truth4--21e5ce1bae",
+      "text": "Он к ней без оружия пошёл. Руки протянул. А я увидел кости и ударил. Вот тогда она и рассыпалась в первый раз. А как собралась, никого уже не узнавала.",
+      "textSha256": "21e5ce1bae0434162dbe9c41fb4abe3418f7485f762e93f9fa6ef2464023617c",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth4",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth4"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth4--21e5ce1bae.wav",
+      "mp3": "lines/dlg_lorik__truth4--21e5ce1bae.mp3",
+      "estimatedSpeechSeconds": 12.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__things--3fbe92a4bd",
+      "text": "Её посох... Нет, пропивать я его не стану. Отнесу в Сад Аурелии, лекарям. Должен же я хоть что-то довезти до места.",
+      "textSha256": "3fbe92a4bdc94c6a10ee585b5a06905cbf8cee0b188f5a74db08460c3c926995",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__things",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "things"
+        }
+      ],
+      "file": "lines/dlg_lorik__things--3fbe92a4bd.wav",
+      "mp3": "lines/dlg_lorik__things--3fbe92a4bd.mp3",
+      "estimatedSpeechSeconds": 9.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__gold--c9042c0dad",
+      "text": "Сто золотых. Столько же он мне тогда вперёд дал... Куплю лопату. Похороню их по-людски, рядом. А на остальное и напиться не грех.",
+      "textSha256": "c9042c0dad2da6a6e76f2c8649929047cdec8feb4eb7cd82eff75eb96a149f77",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__gold",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "gold"
+        }
+      ],
+      "file": "lines/dlg_lorik__gold--c9042c0dad.wav",
+      "mp3": "lines/dlg_lorik__gold--c9042c0dad.mp3",
+      "estimatedSpeechSeconds": 9.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__nothing--f08f05cd3b",
+      "text": "И не спорю. Я себе это пятнадцать лет говорю, только молча. Спасибо, что вслух.",
+      "textSha256": "f08f05cd3b4be379f0f2678776f7ae8d1ed247a7701fc4a93660a42860a31914",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__nothing",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "nothing"
+        }
+      ],
+      "file": "lines/dlg_lorik__nothing--f08f05cd3b.wav",
+      "mp3": "lines/dlg_lorik__nothing--f08f05cd3b.mp3",
+      "estimatedSpeechSeconds": 6.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__stays--3eae8df8ca",
+      "text": "Иди. Мне тут ещё сидеть.",
+      "textSha256": "3eae8df8cafc4c6b558e60e1c5fc165efd29f85a7ffdfa3de946b30582042683",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__stays",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "stays"
+        }
+      ],
+      "file": "lines/dlg_lorik__stays--3eae8df8ca.wav",
+      "mp3": "lines/dlg_lorik__stays--3eae8df8ca.mp3",
+      "estimatedSpeechSeconds": 3.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__closed--084cbfbd2b",
+      "text": "А, это ты... Не нашёл, значит? Ну и ладно. Может, и к лучшему.",
+      "textSha256": "084cbfbd2bdc898b88da941d5e6072bdf9cad89c8ddbd8e4177b616d0f1b294d",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__closed",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "closed"
+        }
+      ],
+      "file": "lines/dlg_lorik__closed--084cbfbd2b.wav",
+      "mp3": "lines/dlg_lorik__closed--084cbfbd2b.mp3",
+      "estimatedSpeechSeconds": 6.0,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__shamed--85ce959aac",
+      "text": "Чего тебе ещё? Про честь я понял.",
+      "textSha256": "85ce959aac83aa7ca671a6735c1d0a9ec9a822a0fc1164318c93bb9449c94ce6",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__shamed",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "shamed"
+        }
+      ],
+      "file": "lines/dlg_lorik__shamed--85ce959aac.wav",
+      "mp3": "lines/dlg_lorik__shamed--85ce959aac.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "dlg_lorik__goes--75119476e1",
+      "text": "Собираюсь понемногу. Дорога длинная.",
+      "textSha256": "75119476e137e8a926d2109a936dae366bcf6ce3ee181f7f50dd3a943b740f71",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__goes",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "goes"
+        }
+      ],
+      "file": "lines/dlg_lorik__goes--75119476e1.wav",
+      "mp3": "lines/dlg_lorik__goes--75119476e1.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_bandit_hunt__offerText--6aca52536b",
+      "text": "Убей трёх зайцев и двух оленей.",
+      "textSha256": "6aca52536b4a360c9f17ff607e2fe9236c1cdf5f313ad02c4f311eef679b433e",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_bandit_hunt__offerText",
+          "questId": "quest_bandit_hunt",
+          "field": "offerText"
+        }
+      ],
+      "file": "lines/quest_bandit_hunt__offerText--6aca52536b.wav",
+      "mp3": "lines/quest_bandit_hunt__offerText--6aca52536b.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_bandit_hunt__progressText--c7e78ed3fc",
+      "text": "Зайцы и олени ещё бегают. Иди.",
+      "textSha256": "c7e78ed3fc4c6c7ab5619a7e3e68b6841ea279c665c2184b3700466d32800625",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_bandit_hunt__progressText",
+          "questId": "quest_bandit_hunt",
+          "field": "progressText"
+        }
+      ],
+      "file": "lines/quest_bandit_hunt__progressText--c7e78ed3fc.wav",
+      "mp3": "lines/quest_bandit_hunt__progressText--c7e78ed3fc.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_bandit_hunt__completeText--16a2c48334",
+      "text": "Чисто сработано. Вот твоя доля. А ночью держись подальше от свиней.",
+      "textSha256": "16a2c4833465985f97274bce38cbcf81ac77f6a9cfe6f8b20feee4c3fb822ebb",
+      "category": "quest",
+      "speaker": "bandit",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_bandit_hunt__completeText",
+          "questId": "quest_bandit_hunt",
+          "field": "completeText"
+        }
+      ],
+      "file": "lines/quest_bandit_hunt__completeText--16a2c48334.wav",
+      "mp3": "lines/quest_bandit_hunt__completeText--16a2c48334.mp3",
+      "estimatedSpeechSeconds": 5.3,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_marta_na_vydachu__offerText--e4999e432d",
+      "text": "Доведи мою Марту до деревни на берегу.",
+      "textSha256": "e4999e432d3697d992174eaa9d5f4457360126a4f59ea448555e67f42a7d38c9",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_marta_na_vydachu__offerText",
+          "questId": "quest_marta_na_vydachu",
+          "field": "offerText"
+        }
+      ],
+      "file": "lines/quest_marta_na_vydachu__offerText--e4999e432d.wav",
+      "mp3": "lines/quest_marta_na_vydachu__offerText--e4999e432d.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_marta_na_vydachu__progressText--2049da3987",
+      "text": "Береги её.",
+      "textSha256": "2049da3987466a4732f4cd8939a04c3b78056f7e27b7626489536d838d7042b7",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_marta_na_vydachu__progressText",
+          "questId": "quest_marta_na_vydachu",
+          "field": "progressText"
+        }
+      ],
+      "file": "lines/quest_marta_na_vydachu__progressText--2049da3987.wav",
+      "mp3": "lines/quest_marta_na_vydachu__progressText--2049da3987.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_marta_na_vydachu__completeText--062ab07278",
+      "text": "Выдача есть выдача.",
+      "textSha256": "062ab072786996dbf8a07c5bb8415bbe0573491b70080926587a0637ac23403a",
+      "category": "quest",
+      "speaker": "q_marta_father",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_marta_na_vydachu__completeText",
+          "questId": "quest_marta_na_vydachu",
+          "field": "completeText"
+        }
+      ],
+      "file": "lines/quest_marta_na_vydachu__completeText--062ab07278.wav",
+      "mp3": "lines/quest_marta_na_vydachu__completeText--062ab07278.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_lorik_pavshie__offerText--dd03ea7569",
+      "text": "Угондошь скелета.",
+      "textSha256": "dd03ea75692488a0693b7868175128d212453ae3ea393e5c991783ba7f176302",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_lorik_pavshie__offerText",
+          "questId": "quest_lorik_pavshie",
+          "field": "offerText"
+        }
+      ],
+      "file": "lines/quest_lorik_pavshie__offerText--dd03ea7569.wav",
+      "mp3": "lines/quest_lorik_pavshie__offerText--dd03ea7569.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_lorik_pavshie__progressText--da345585fe",
+      "text": "Развалины далеко на юге, в песках Тел'фарена.",
+      "textSha256": "da345585fe5d6226f45eeb0b03e0857627e4e12c5daeae9c23e1b4934678c57f",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_lorik_pavshie__progressText",
+          "questId": "quest_lorik_pavshie",
+          "field": "progressText"
+        }
+      ],
+      "file": "lines/quest_lorik_pavshie__progressText--da345585fe.wav",
+      "mp3": "lines/quest_lorik_pavshie__progressText--da345585fe.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "quest_lorik_pavshie__completeText--036425cb5f",
+      "text": "Любовь зла.",
+      "textSha256": "036425cb5fc896a0e0341c01a31c9293f4b58d4ac0fa0555e24da82756f63fd3",
+      "category": "quest",
+      "speaker": "q_lorik",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_lorik_pavshie__completeText",
+          "questId": "quest_lorik_pavshie",
+          "field": "completeText"
+        }
+      ],
+      "file": "lines/quest_lorik_pavshie__completeText--036425cb5f.wav",
+      "mp3": "lines/quest_lorik_pavshie__completeText--036425cb5f.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "shop_show--dbbd0677a5",
+      "text": "Посмотри мои товары.",
+      "textSha256": "dbbd0677a5d33105b898cc678985b732d5278252e05195d5b0ccc5989178df7e",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "shop_show",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.cs",
+          "event": "OpenShop"
+        }
+      ],
+      "file": "lines/shop_show--dbbd0677a5.wav",
+      "mp3": "lines/shop_show--dbbd0677a5.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stall_baker--5756d07168",
+      "text": "Ещё тёплое! Выбирай.",
+      "textSha256": "5756d0716823b8335e7b5b0531ba7c591d7ebef236437119a6dae1f64ecdf89c",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stall_baker",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "OpenStall/baker"
+        }
+      ],
+      "file": "lines/stall_baker--5756d07168.wav",
+      "mp3": "lines/stall_baker--5756d07168.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stall_trader--e46d5789ea",
+      "text": "Подходи, смотри, что есть.",
+      "textSha256": "e46d5789ea6080a2ff1a6e13b993884197b6239d1d3e0db72a573909602dd875",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stall_trader",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "OpenStall/trader"
+        }
+      ],
+      "file": "lines/stall_trader--e46d5789ea.wav",
+      "mp3": "lines/stall_trader--e46d5789ea.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stall_gatherer--1085e44af9",
+      "text": "Своё, сегодня собрано.",
+      "textSha256": "1085e44af9aaf8cc3b981cb29182a586c1b9d61272a7f7df58388317b46b0c84",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stall_gatherer",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "OpenStall/gatherer"
+        }
+      ],
+      "file": "lines/stall_gatherer--1085e44af9.wav",
+      "mp3": "lines/stall_gatherer--1085e44af9.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "trade_no_need--145406f734",
+      "text": "такое мне не нужно.",
+      "textSha256": "145406f7343704f2fdf632177c815b77c1bda35e647d76ea3a5de7403b152adb",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "trade_no_need",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "SellAt/rejected"
+        }
+      ],
+      "file": "lines/trade_no_need--145406f734.wav",
+      "mp3": "lines/trade_no_need--145406f734.mp3",
+      "estimatedSpeechSeconds": 2.6,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "trade_no_money--b38616ed3e",
+      "text": "денег больше нет.",
+      "textSha256": "b38616ed3ecd327b3edc2adb62836526688f5417694e8eac31ae454cce38e3b5",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "trade_no_money",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "SellAt/no-money"
+        }
+      ],
+      "file": "lines/trade_no_money--b38616ed3e.wav",
+      "mp3": "lines/trade_no_money--b38616ed3e.mp3",
+      "estimatedSpeechSeconds": 2.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_greeting--56b350895c",
+      "text": "Здравствуй, путник. Лошади у меня крепкие, сам растил. Хочешь купить?",
+      "textSha256": "56b350895c09956542efb6b7c32115b0ada2b18fecabf495b2f0974dd00417df",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stable_greeting",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "event": "AskGroom/no-horse"
+        }
+      ],
+      "file": "lines/stable_greeting--56b350895c.wav",
+      "mp3": "lines/stable_greeting--56b350895c.mp3",
+      "estimatedSpeechSeconds": 4.9,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_choose--800774863f",
+      "text": "Какую тебе? Смотри, вон они сено жуют.",
+      "textSha256": "800774863fe946ca1ddee9c966fbe5e47e09395408bf172a02626f2f15a7de77",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stable_choose",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "event": "AnswerGroom/horse"
+        }
+      ],
+      "file": "lines/stable_choose--800774863f.wav",
+      "mp3": "lines/stable_choose--800774863f.mp3",
+      "estimatedSpeechSeconds": 3.7,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_bought--e7779f0b99",
+      "text": "Береги её, и она тебя вынесет.",
+      "textSha256": "e7779f0b99de06f38a616e64d3492a920da2c56a6f44cc5b91e93005e5f096b3",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stable_bought",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "event": "BuyHorse/success"
+        }
+      ],
+      "file": "lines/stable_bought--e7779f0b99.wav",
+      "mp3": "lines/stable_bought--e7779f0b99.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_bay--1a1c2413b1",
+      "text": "А, Каштан! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "1a1c2413b10faf806e6c97b71af002f277b2fb700c87472f45208a0b423a81f6",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_bay",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Каштан"
+        }
+      ],
+      "file": "lines/stable_return_horse_bay--1a1c2413b1.wav",
+      "mp3": "lines/stable_return_horse_bay--1a1c2413b1.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_chestnut--1119e39cf7",
+      "text": "А, Огонёк! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "1119e39cf7d79fc887cda763129ca55401643127b4350a834a983e4c41aa50dd",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_chestnut",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Огонёк"
+        }
+      ],
+      "file": "lines/stable_return_horse_chestnut--1119e39cf7.wav",
+      "mp3": "lines/stable_return_horse_chestnut--1119e39cf7.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_grey--f1ef538ed2",
+      "text": "А, Туман! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "f1ef538ed23325e1626676debfe8d69d91ad2e73f69ee78b4c17c0df79af0315",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_grey",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Туман"
+        }
+      ],
+      "file": "lines/stable_return_horse_grey--f1ef538ed2.wav",
+      "mp3": "lines/stable_return_horse_grey--f1ef538ed2.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_black--b499ec1e2e",
+      "text": "А, Ворон! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "b499ec1e2eca51c4594d335bfe5b4050931a2d2c859aa0fefc080bee335c973c",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_black",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Ворон"
+        }
+      ],
+      "file": "lines/stable_return_horse_black--b499ec1e2e.wav",
+      "mp3": "lines/stable_return_horse_black--b499ec1e2e.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_steppe--88aa74972e",
+      "text": "А, Ветер! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "88aa74972eeb493fee40422dbbe57a2b8a38d85f1fdcea7596960b90e2413145",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_steppe",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Ветер"
+        }
+      ],
+      "file": "lines/stable_return_horse_steppe--88aa74972e.wav",
+      "mp3": "lines/stable_return_horse_steppe--88aa74972e.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_greenmane--a67fba8b19",
+      "text": "А, Листвень! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "a67fba8b19961c0a79fedd102786b5015ba85a1af22919741e156e948c8b5be4",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_greenmane",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Листвень"
+        }
+      ],
+      "file": "lines/stable_return_horse_greenmane--a67fba8b19.wav",
+      "mp3": "lines/stable_return_horse_greenmane--a67fba8b19.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_dune--200b865323",
+      "text": "А, Мираж! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "200b86532326227c1d60c0175918e86d02ff41089d68e4c42a93124160b7c330",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_dune",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Мираж"
+        }
+      ],
+      "file": "lines/stable_return_horse_dune--200b865323.wav",
+      "mp3": "lines/stable_return_horse_dune--200b865323.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_sunrunner--5df9f5f8ba",
+      "text": "А, Луч! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "5df9f5f8ba24c6dfd7ff6b801c334c9d8ac689cdc2e108b988b091d73b321d9a",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_sunrunner",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Луч"
+        }
+      ],
+      "file": "lines/stable_return_horse_sunrunner--5df9f5f8ba.wav",
+      "mp3": "lines/stable_return_horse_sunrunner--5df9f5f8ba.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_whitemist--f510f8b222",
+      "text": "А, Призрак! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "f510f8b2228180fa29261ea8e691083b6237ec730db97ce0b9030f0e71ddfcfe",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_whitemist",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Призрак"
+        }
+      ],
+      "file": "lines/stable_return_horse_whitemist--f510f8b222.wav",
+      "mp3": "lines/stable_return_horse_whitemist--f510f8b222.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_titan--059398b3a7",
+      "text": "А, Гром! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "059398b3a725bfb8272de85d14f271b340b2dd8603edc56797384eba9031a7dd",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_titan",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Гром"
+        }
+      ],
+      "file": "lines/stable_return_horse_titan--059398b3a7.wav",
+      "mp3": "lines/stable_return_horse_titan--059398b3a7.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "stable_return_horse_donkey--9da57e70d8",
+      "text": "А, Упрямец! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "9da57e70d8faf19f5dda76806fa27ce1c364e14726c0947d4c79e1663d2d000d",
+      "category": "merchant",
+      "speaker": "groom",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_donkey",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Упрямец"
+        }
+      ],
+      "file": "lines/stable_return_horse_donkey--9da57e70d8.wav",
+      "mp3": "lines/stable_return_horse_donkey--9da57e70d8.mp3",
+      "estimatedSpeechSeconds": 4.5,
+      "status": "recorded_review_pending"
+    },
+    {
+      "id": "shop_closed_8--32707d9d90",
+      "text": "Сегодня лавка закрыта. Приходи в 08:00.",
+      "textSha256": "32707d9d902022c572e105d211c0687c7cacf6d42e3e4d0de296420c80410869",
+      "category": "merchant",
+      "speaker": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "shop_closed_8",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Social.cs",
+          "event": "shop_closed",
+          "opensAt": 8
+        }
+      ],
+      "file": "lines/shop_closed_8--32707d9d90.wav",
+      "mp3": "lines/shop_closed_8--32707d9d90.mp3",
+      "estimatedSpeechSeconds": 3.4,
+      "status": "recorded_review_pending"
+    }
+  ],
+  "batches": [
+    {
+      "id": "batch-01",
+      "seconds": 144.5,
+      "lines": [
+        {
+          "clipId": "dlg_armorer__start--a46836c6e5",
+          "start": 0.4,
+          "end": 4.9,
+          "text": "Привет. Ты что-то купить хочешь или так, языком потрепать?"
+        },
+        {
+          "clipId": "dlg_armorer__news--64b4157e54",
+          "start": 6.1,
+          "end": 12.5,
+          "text": "В лесу волки поселились. Сами не лезут, но тронешь одного — встанет вся стая."
+        },
+        {
+          "clipId": "dlg_armorer__work--8e4ca3de0d",
+          "start": 13.7,
+          "end": 17.4,
+          "text": "Сейчас ничего для тебя нет. Загляни попозже."
+        },
+        {
+          "clipId": "dlg_bandit__start--78ca3ac829",
+          "start": 18.6,
+          "end": 23.1,
+          "text": "Стой. Стрелять умеешь? Есть дело на две стрелы разговора."
+        },
+        {
+          "clipId": "dlg_bandit__job--30299f67c1",
+          "start": 24.3,
+          "end": 29.6,
+          "text": "Вот тебе лук и стрелы. Убей трёх зайцев и двух оленей."
+        },
+        {
+          "clipId": "dlg_bandit__go--c7dd758724",
+          "start": 30.8,
+          "end": 34.9,
+          "text": "Луг сразу за воротами. Зайцы чуткие, подходи крадучись."
+        },
+        {
+          "clipId": "dlg_bandit__why--97b5ed7eac",
+          "start": 36.1,
+          "end": 41.4,
+          "text": "А ты прикинь, кого станут есть волки, когда зайцев не останется."
+        },
+        {
+          "clipId": "dlg_bandit__arrows--742746911e",
+          "start": 42.6,
+          "end": 45.6,
+          "text": "Держи ещё. И бей точнее."
+        },
+        {
+          "clipId": "dlg_marta_father__o2--ea6747430a",
+          "start": 46.8,
+          "end": 49.4,
+          "text": "За меня, что ли?"
+        },
+        {
+          "clipId": "dlg_marta_father__o3--1b611a2819",
+          "start": 50.6,
+          "end": 67.5,
+          "text": "Тьфу на тебя! Нет. За лесом, на берегу, деревня. Там в таверне нынче конкурс невест на выдачу. Доведи её, чтоб волки да лихие люди не тронули, и побудь рядом, пока не сговорятся. Вернёшься с доброй вестью, дам пятьсот золотых. Три года копил."
+        },
+        {
+          "clipId": "dlg_marta_father__frank--796ceb0382",
+          "start": 68.7,
+          "end": 81.9,
+          "text": "Да всё с ней так! Работящая, не хворая, зубы все свои. Ну, не красавица. Худая, что жердь, и подержаться не за что. Зато язык есть, на троих хватит, ещё и соседям останется."
+        },
+        {
+          "clipId": "dlg_marta_father__frank2--cdc3caa7b2",
+          "start": 83.1,
+          "end": 96.3,
+          "text": "Я б и сам отвёл... да мне там в глаза смеяться станут. В прошлый год уже смеялись. Я тогда всю дорогу назад молчал, и она молчала. Второй раз я так не дойду."
+        },
+        {
+          "clipId": "dlg_marta_father__refused--582bc6348f",
+          "start": 97.5,
+          "end": 100.9,
+          "text": "Ну и ступай. Другого найду, посговорчивее."
+        },
+        {
+          "clipId": "dlg_marta_father__again--3ee1b1f792",
+          "start": 102.1,
+          "end": 108.5,
+          "text": "А, вернулся. Ну что, совесть заела или кошель похудел? Марта всё ещё не выдана."
+        },
+        {
+          "clipId": "dlg_marta_father__sent--7c48c570da",
+          "start": 109.7,
+          "end": 113.8,
+          "text": "Вот и договорились. Марта! Выходи, пришли за тобой!"
+        },
+        {
+          "clipId": "dlg_marta_father__wait--3c88faeb0c",
+          "start": 115.0,
+          "end": 122.1,
+          "text": "Чего стоишь? По дороге на закат, краем леса, а там на берегу и деревня. Береги её."
+        },
+        {
+          "clipId": "dlg_marta_father__cob--b6b288389e",
+          "start": 123.3,
+          "end": 127.4,
+          "text": "Один вернулся. Значит, взяли? Кто? Говори, не тяни!"
+        },
+        {
+          "clipId": "dlg_marta_father__cob2--d065663744",
+          "start": 128.6,
+          "end": 132.3,
+          "text": "Сапожник. За корову, свинью и пятьсот золотых."
+        },
+        {
+          "clipId": "dlg_marta_father__cob3--aed132e469",
+          "start": 133.5,
+          "end": 142.9,
+          "text": "Сапожник? Корова и пятьсот? Я-то думал... Эх. Ладно, выдача есть выдача. Но и тебе тогда половина. Держи двести пятьдесят, и не спорь."
+        }
+      ]
+    },
+    {
+      "id": "batch-02",
+      "seconds": 139.7,
+      "lines": [
+        {
+          "clipId": "dlg_marta_father__cob4--f46de24e5c",
+          "start": 0.4,
+          "end": 2.8,
+          "text": "Она хоть улыбалась?"
+        },
+        {
+          "clipId": "dlg_marta_father__cob5--021fc9634a",
+          "start": 4.0,
+          "end": 7.4,
+          "text": "Вот и я думаю, что нет."
+        },
+        {
+          "clipId": "dlg_marta_father__cob6--4170bade3b",
+          "start": 8.6,
+          "end": 11.0,
+          "text": "Обрадовал. Да... Ступай."
+        },
+        {
+          "clipId": "dlg_marta_father__sol--7bcf8d80ac",
+          "start": 12.2,
+          "end": 14.8,
+          "text": "Ну?! Где она? Взяли?"
+        },
+        {
+          "clipId": "dlg_marta_father__sol1--0cc3fd5b77",
+          "start": 16.0,
+          "end": 20.5,
+          "text": "Марта уехала с солдатом Арталона. Сама пошла, с радостью."
+        },
+        {
+          "clipId": "dlg_marta_father__sol2--b27a1a0cdd",
+          "start": 21.7,
+          "end": 25.1,
+          "text": "С солдатом?! А коровы? А деньги?"
+        },
+        {
+          "clipId": "dlg_marta_father__sol3--323b65a95d",
+          "start": 26.3,
+          "end": 28.7,
+          "text": "Обещал отдать. Потихоньку."
+        },
+        {
+          "clipId": "dlg_marta_father__sol4--142c0b84ab",
+          "start": 29.9,
+          "end": 42.7,
+          "text": "Потихоньку! Я тебя зачем нанимал? Дочь увели, а в хлеву как было пусто, так и осталось! С кем мне теперь лаяться по вечерам, с печкой? Вон отсюда! Ни монеты не получишь!"
+        },
+        {
+          "clipId": "dlg_marta_father__sol_after--b108144a06",
+          "start": 43.9,
+          "end": 46.3,
+          "text": "Я сказал: вон."
+        },
+        {
+          "clipId": "dlg_marta_father__none--808e063106",
+          "start": 47.5,
+          "end": 51.6,
+          "text": "Обратно привёл? Опять?! Вся округа теперь ржать будет!"
+        },
+        {
+          "clipId": "dlg_marta_father__none1--df871b810b",
+          "start": 52.8,
+          "end": 55.2,
+          "text": "Отец, я..."
+        },
+        {
+          "clipId": "dlg_marta_father__none2--a4e31d5a2e",
+          "start": 56.4,
+          "end": 63.2,
+          "text": "В дом! А ты чего встал? За что тебе платить? Нет выдачи, нет и денег!"
+        },
+        {
+          "clipId": "dlg_marta_father__none_walk--e5b3ef3538",
+          "start": 64.4,
+          "end": 67.4,
+          "text": "Где Марта? Почему ты один?!"
+        },
+        {
+          "clipId": "dlg_marta_father__left--6f5d926a6d",
+          "start": 68.6,
+          "end": 72.7,
+          "text": "Не о чем нам говорить. Иди, куда шёл."
+        },
+        {
+          "clipId": "dlg_marta_father__cob_after--9a8a211213",
+          "start": 73.9,
+          "end": 78.4,
+          "text": "Весточку бы от неё... Сапожник-то грамотный, поди. Или нет?"
+        },
+        {
+          "clipId": "dlg_marta__meet--e1bf5851ac",
+          "start": 79.6,
+          "end": 86.0,
+          "text": "Так это тебя отец нанял? Телка на рынок и то с меньшими хлопотами ведут."
+        },
+        {
+          "clipId": "dlg_marta__m2--d5e95d31b0",
+          "start": 87.2,
+          "end": 90.2,
+          "text": "Не хочешь идти, скажи сразу."
+        },
+        {
+          "clipId": "dlg_marta__m3--9f579f9b88",
+          "start": 91.4,
+          "end": 98.5,
+          "text": "Хочу не хочу... Дома мне жизни тоже нет. Пошли. Только не беги, у меня башмаки одни."
+        },
+        {
+          "clipId": "dlg_marta__stop--b5086a171a",
+          "start": 99.7,
+          "end": 102.1,
+          "text": "Марта, погоди."
+        },
+        {
+          "clipId": "dlg_marta__stop2--b70122f087",
+          "start": 103.3,
+          "end": 107.0,
+          "text": "Чего? Я на самом важном месте остановилась."
+        },
+        {
+          "clipId": "dlg_marta__quiet--163e4bc8c5",
+          "start": 108.2,
+          "end": 114.2,
+          "text": "Можно и в тишине. Птиц послушаем. Конец у той легенды всё равно невесёлый."
+        },
+        {
+          "clipId": "dlg_marta__hurt--4fd9b5da1f",
+          "start": 115.4,
+          "end": 120.3,
+          "text": "Ясно. Ещё и женихов не видала, а уже как замужем."
+        },
+        {
+          "clipId": "dlg_marta__contest--8408d6a463",
+          "start": 121.5,
+          "end": 125.2,
+          "text": "Не сейчас. Дай людям в глаза посмотреть."
+        },
+        {
+          "clipId": "dlg_marta__home2--7daf2dac31",
+          "start": 126.4,
+          "end": 130.9,
+          "text": "Уйди. Ты своё уже сказал. То есть не сказал."
+        },
+        {
+          "clipId": "dlg_marta__cob_first--b7b4b76b19",
+          "start": 132.1,
+          "end": 138.1,
+          "text": "Ступай, ступай. Отец ждёт. И ноги береги, обувь у меня теперь со скидкой."
+        }
+      ]
+    },
+    {
+      "id": "batch-03",
+      "seconds": 139.6,
+      "lines": [
+        {
+          "clipId": "dlg_marta__sol_first--04b8cbb5b0",
+          "start": 0.4,
+          "end": 6.0,
+          "text": "Мы до утра тут побудем, а там в путь. Не поминай лихом."
+        },
+        {
+          "clipId": "dlg_marta__cob_life--f3c22921fc",
+          "start": 7.2,
+          "end": 12.1,
+          "text": "Живу. Шью. Он не злой, просто разговаривает только с подмётками."
+        },
+        {
+          "clipId": "dlg_marta__cob_life2--1f6c446d35",
+          "start": 13.3,
+          "end": 20.1,
+          "text": "А помнишь, я тебе про Фераласа рассказывала? Мужу начала, а он уснул. На самом пожаре."
+        },
+        {
+          "clipId": "dlg_marta__hate--db2467701e",
+          "start": 21.3,
+          "end": 25.0,
+          "text": "Ты?! У тебя хватило наглости сюда прийти?"
+        },
+        {
+          "clipId": "dlg_marta__hate2--392e47b72b",
+          "start": 26.2,
+          "end": 28.8,
+          "text": "Я тогда спас тебя."
+        },
+        {
+          "clipId": "dlg_marta__hate3--995d445f31",
+          "start": 30.0,
+          "end": 42.8,
+          "text": "Спас? Я отца не любила, это правда. Боялась я его. Но тебя, убийцу, ненавижу ещё больше. У меня теперь муж и дитя, и я не хочу, чтоб дитя знало твоё лицо."
+        },
+        {
+          "clipId": "dlg_marta__hate4--3728c88eb5",
+          "start": 44.0,
+          "end": 47.7,
+          "text": "Вон отсюда. Вон, пока мужа не позвала!"
+        },
+        {
+          "clipId": "dlg_marta_innkeeper__usual--3412f89b30",
+          "start": 48.9,
+          "end": 53.4,
+          "text": "Заходи, грейся. Пиво тёплое, похлёбка холодная, зато честно предупреждаю."
+        },
+        {
+          "clipId": "dlg_marta_innkeeper__usual2--7e793455f4",
+          "start": 54.6,
+          "end": 61.7,
+          "text": "Летом у нас тут невест сватают. Со всего берега едут: кто жениться, кто поржать. Вторых больше."
+        },
+        {
+          "clipId": "dlg_marta_innkeeper__busy--61ac17e550",
+          "start": 62.9,
+          "end": 66.3,
+          "text": "Не мешай, видишь, народ на взводе!"
+        },
+        {
+          "clipId": "dlg_marta_innkeeper__aft_c--9668647178",
+          "start": 67.5,
+          "end": 73.1,
+          "text": "Сапожник-то? Мужик тихий, не пьёт. Скучно ей с ним будет, но сытно."
+        },
+        {
+          "clipId": "dlg_marta_innkeeper__aft_s--f8958f0d15",
+          "start": 74.3,
+          "end": 84.1,
+          "text": "Сидел в углу весь вечер, слова не сказал. А потом встал, и сразу вся таверна протрезвела. До сих пор недостачу по кружкам считаю."
+        },
+        {
+          "clipId": "dlg_marta_innkeeper__aft_n--290b5d131f",
+          "start": 85.3,
+          "end": 92.1,
+          "text": "Второй год девка ни с чем уходит. Нехорошо это. И смеяться-то никому уже не хотелось."
+        },
+        {
+          "clipId": "dlg_marta_lizbet__l--8da7051439",
+          "start": 93.3,
+          "end": 97.0,
+          "text": "Сапоги у порога сними. А потом разговаривай."
+        },
+        {
+          "clipId": "dlg_marta_men__m--91203752f6",
+          "start": 98.2,
+          "end": 101.6,
+          "text": "Не толкайся, тут все невест смотрят."
+        },
+        {
+          "clipId": "dlg_marta_men__m2--394e70cf51",
+          "start": 102.8,
+          "end": 107.3,
+          "text": "Садись, коли место найдёшь. Только не на мою шляпу."
+        },
+        {
+          "clipId": "dlg_marta_men__m3--1bffa50c7c",
+          "start": 108.5,
+          "end": 113.8,
+          "text": "Орали мы тогда знатно. Наутро жена спрашивает, чего хрипишь. Сказал: молился."
+        },
+        {
+          "clipId": "dlg_marta_guests__g--1bb087f1ca",
+          "start": 115.0,
+          "end": 120.6,
+          "text": "Похлёбка сегодня удалась. Вчера хуже была, но вчера я об этом молчал."
+        },
+        {
+          "clipId": "dlg_marta_cobbler__c--fd4d0e44ea",
+          "start": 121.8,
+          "end": 127.4,
+          "text": "Подмётки у тебя худые. Это я не ругаюсь, это я цену прикидываю."
+        },
+        {
+          "clipId": "dlg_marta_cobbler__c2--f47ffdcbaf",
+          "start": 128.6,
+          "end": 138.0,
+          "text": "Руки у неё и правда рабочие. Говорит только много. А я и не против: в мастерской раньше тихо было, как в гробу."
+        }
+      ]
+    },
+    {
+      "id": "batch-04",
+      "seconds": 140.1,
+      "lines": [
+        {
+          "clipId": "dlg_marta_soldier__s2--d9d328906a",
+          "start": 0.4,
+          "end": 5.7,
+          "text": "Отцу её скажи: пришлю. С каждого жалованья. Солдат сказал, солдат сделал."
+        },
+        {
+          "clipId": "dlg_marta_tenant_woman__w0--db54f4db60",
+          "start": 6.9,
+          "end": 15.9,
+          "text": "Дом нам староста отдал, пустой стоял. Прежнего хозяина, говорят, зарубили. Из-за дочери. Мы топор его в колодец... то есть старосте отнесли."
+        },
+        {
+          "clipId": "dlg_marta_tenant_woman__w1--d512b4dc9d",
+          "start": 17.1,
+          "end": 25.0,
+          "text": "Дом-то хороший, дёшево достался. Только прежний хозяин тут повесился. Дочь, говорят, с солдатом уехала, он и не снёс."
+        },
+        {
+          "clipId": "dlg_marta_tenant_woman__w2--c657d53870",
+          "start": 26.2,
+          "end": 28.8,
+          "text": "Не при детях, жена."
+        },
+        {
+          "clipId": "dlg_marta_tenant_woman__w3--65a4f40d83",
+          "start": 30.0,
+          "end": 37.5,
+          "text": "Тут до нас отец дочь порубил. Марту, кажись. Замуж её никто не взял, вот он и озверел."
+        },
+        {
+          "clipId": "dlg_marta_tenant_woman__w4--68ac509115",
+          "start": 38.7,
+          "end": 45.1,
+          "text": "А ведь кто-то её на тот конкурс водил. Стоял, говорят, и слова не сказал."
+        },
+        {
+          "clipId": "dlg_marta_tenant_man__h--b5dfac44a4",
+          "start": 46.3,
+          "end": 52.7,
+          "text": "Крышу вот перекрываю. С женой поговори, она про дом всё уже у соседей вызнала."
+        },
+        {
+          "clipId": "dlg_marta_burial__g--e3334cb70c",
+          "start": 53.9,
+          "end": 61.4,
+          "text": "Проходи, не на что тут смотреть. Сняли мы хозяина с петли. Схороним по-людски, за оградой, под берёзой."
+        },
+        {
+          "clipId": "dlg_marta_report_1__r1--8755ae8565",
+          "start": 62.6,
+          "end": 65.6,
+          "text": "Чего такой бледный? Случилось что?"
+        },
+        {
+          "clipId": "dlg_marta_report_1__r2--596967d980",
+          "start": 66.8,
+          "end": 72.4,
+          "text": "Тот, что дочь на выдачу отправлял? Вот беда... Ты его не трогал?"
+        },
+        {
+          "clipId": "dlg_marta_report_1__r3--6f22507936",
+          "start": 73.6,
+          "end": 76.2,
+          "text": "Нет. Дверь была открыта."
+        },
+        {
+          "clipId": "dlg_marta_report_1__r4--4cda69c9c9",
+          "start": 77.4,
+          "end": 83.4,
+          "text": "Ладно. Сейчас пошлю людей, снимем и схороним по-людски. Спасибо, что мимо не прошёл."
+        },
+        {
+          "clipId": "dlg_lorik_choice__think--595cde0f68",
+          "start": 84.6,
+          "end": 87.0,
+          "text": "Понятно... Любовь зла."
+        },
+        {
+          "clipId": "dlg_lorik__offer--941734feae",
+          "start": 88.2,
+          "end": 94.2,
+          "text": "Эй, добрый человек... Не проходи мимо. Монеты не найдётся? Старому солдату на хлеб."
+        },
+        {
+          "clipId": "dlg_lorik__no--4f566ca283",
+          "start": 95.4,
+          "end": 99.9,
+          "text": "И на том спасибо. Другие хоть сапогом не забывают."
+        },
+        {
+          "clipId": "dlg_lorik__thanks--d0b3759900",
+          "start": 101.1,
+          "end": 109.0,
+          "text": "Пять золотых... Благодарю. А знаешь, у меня ведь тоже было оружие. И я мог нехило сражаться. Не веришь?"
+        },
+        {
+          "clipId": "dlg_lorik__beggar--16e1b91796",
+          "start": 110.2,
+          "end": 113.2,
+          "text": "Ну да. Никому не интересны."
+        },
+        {
+          "clipId": "dlg_lorik__more--e929cd8c6a",
+          "start": 114.4,
+          "end": 118.1,
+          "text": "Опять ты. Монету я помню. Дослушать пришёл?"
+        },
+        {
+          "clipId": "dlg_lorik__story--823bdb36fb",
+          "start": 119.3,
+          "end": 128.3,
+          "text": "Лет пятнадцать назад, в пустыне. Один маг попросил с ним... хотя не важно. Важно, что там скелет. Да-да, нечисть, мать его!"
+        },
+        {
+          "clipId": "dlg_lorik__story2--494a00e3d3",
+          "start": 129.5,
+          "end": 138.5,
+          "text": "Мага он порешил, а я сбежал. Потом меня из гильдии вышвырнули, понимаешь? Вот так вся моя жизнь под откос и пошла."
+        }
+      ]
+    },
+    {
+      "id": "batch-05",
+      "seconds": 139.6,
+      "lines": [
+        {
+          "clipId": "dlg_lorik__story3--41e5a822b7",
+          "start": 0.4,
+          "end": 9.8,
+          "text": "Маг подох, а мантия и посох его там так и лежат. Хочешь, место покажу? Вдруг угондошишь скелета. Может, и мне что-то принесёшь?"
+        },
+        {
+          "clipId": "dlg_lorik__shame--5095b22322",
+          "start": 11.0,
+          "end": 17.0,
+          "text": "Чести... Я её там и оставил. Рядом с магом. Может, схожу да заберу."
+        },
+        {
+          "clipId": "dlg_lorik__attacked--fef8f965fd",
+          "start": 18.2,
+          "end": 24.2,
+          "text": "А... вот ты из каких. Ну давай. Хоть кто-то дело до конца доведёт."
+        },
+        {
+          "clipId": "dlg_lorik__later--beb7382b53",
+          "start": 25.4,
+          "end": 29.1,
+          "text": "Хорошо. Я буду на этом же месте."
+        },
+        {
+          "clipId": "dlg_lorik__thought--59904d0700",
+          "start": 30.3,
+          "end": 32.7,
+          "text": "Ну что? Подумал?"
+        },
+        {
+          "clipId": "dlg_lorik__nope--a5fb7ae6b5",
+          "start": 33.9,
+          "end": 38.4,
+          "text": "Дело хозяйское. Скелет никуда не денется. И я тоже."
+        },
+        {
+          "clipId": "dlg_lorik__show--b6cfc94a9e",
+          "start": 39.6,
+          "end": 52.8,
+          "text": "Вот где-то тут, далеко на юге, в песках. Развалины, а за ними дом, его песком занесло, но вход видать. Ты только поосторожней: скелет реально могучий какой-то. Магия как-никак, не фокусы там какие-то."
+        },
+        {
+          "clipId": "dlg_lorik__wait--c58ef9726e",
+          "start": 54.0,
+          "end": 61.5,
+          "text": "Ещё живой? И он, выходит, тоже. Развалины далеко на юге, в песках Тел'фарена. Место я тебе отметил."
+        },
+        {
+          "clipId": "dlg_lorik__back--3b31fe2bf4",
+          "start": 62.7,
+          "end": 66.1,
+          "text": "Вернулся... Живой. И как там? Угондошил?"
+        },
+        {
+          "clipId": "dlg_lorik__took--21872d13dc",
+          "start": 67.3,
+          "end": 71.4,
+          "text": "Погоди... и всё? Ни о чём не спросишь?"
+        },
+        {
+          "clipId": "dlg_lorik__took2--906c83eba8",
+          "start": 72.6,
+          "end": 83.9,
+          "text": "Тогда я сам скажу. Пятнадцать лет вру, что он был воин и нежить. А это она была. Его она. Ступай, пока я не передумал и не взвыл."
+        },
+        {
+          "clipId": "dlg_lorik__truth--9fe27ab02c",
+          "start": 85.1,
+          "end": 88.1,
+          "text": "Нет... Откуда тебе это известно?"
+        },
+        {
+          "clipId": "dlg_lorik__truth2--3fa8f9d826",
+          "start": 89.3,
+          "end": 93.8,
+          "text": "Из его записной книжки. Там и твоё имя есть."
+        },
+        {
+          "clipId": "dlg_lorik__truth3--95a16464a0",
+          "start": 95.0,
+          "end": 104.0,
+          "text": "Моя задача была схватить этого скелета, и всё. Живьём, если так можно сказать. В клетку и на корабль. Но не вышло..."
+        },
+        {
+          "clipId": "dlg_lorik__truth4--21e5ce1bae",
+          "start": 105.2,
+          "end": 117.2,
+          "text": "Он к ней без оружия пошёл. Руки протянул. А я увидел кости и ударил. Вот тогда она и рассыпалась в первый раз. А как собралась, никого уже не узнавала."
+        },
+        {
+          "clipId": "dlg_lorik__things--3fbe92a4bd",
+          "start": 118.4,
+          "end": 127.4,
+          "text": "Её посох... Нет, пропивать я его не стану. Отнесу в Сад Аурелии, лекарям. Должен же я хоть что-то довезти до места."
+        },
+        {
+          "clipId": "dlg_lorik__gold--c9042c0dad",
+          "start": 128.6,
+          "end": 138.0,
+          "text": "Сто золотых. Столько же он мне тогда вперёд дал... Куплю лопату. Похороню их по-людски, рядом. А на остальное и напиться не грех."
+        }
+      ]
+    },
+    {
+      "id": "batch-06",
+      "seconds": 140.2,
+      "lines": [
+        {
+          "clipId": "dlg_lorik__nothing--f08f05cd3b",
+          "start": 0.4,
+          "end": 6.8,
+          "text": "И не спорю. Я себе это пятнадцать лет говорю, только молча. Спасибо, что вслух."
+        },
+        {
+          "clipId": "dlg_lorik__stays--3eae8df8ca",
+          "start": 8.0,
+          "end": 11.0,
+          "text": "Иди. Мне тут ещё сидеть."
+        },
+        {
+          "clipId": "dlg_lorik__closed--084cbfbd2b",
+          "start": 12.2,
+          "end": 18.2,
+          "text": "А, это ты... Не нашёл, значит? Ну и ладно. Может, и к лучшему."
+        },
+        {
+          "clipId": "dlg_lorik__shamed--85ce959aac",
+          "start": 19.4,
+          "end": 23.1,
+          "text": "Чего тебе ещё? Про честь я понял."
+        },
+        {
+          "clipId": "dlg_lorik__goes--75119476e1",
+          "start": 24.3,
+          "end": 26.9,
+          "text": "Собираюсь понемногу. Дорога длинная."
+        },
+        {
+          "clipId": "quest_bandit_hunt__offerText--6aca52536b",
+          "start": 28.1,
+          "end": 31.5,
+          "text": "Убей трёх зайцев и двух оленей."
+        },
+        {
+          "clipId": "quest_bandit_hunt__progressText--c7e78ed3fc",
+          "start": 32.7,
+          "end": 36.1,
+          "text": "Зайцы и олени ещё бегают. Иди."
+        },
+        {
+          "clipId": "quest_bandit_hunt__completeText--16a2c48334",
+          "start": 37.3,
+          "end": 42.6,
+          "text": "Чисто сработано. Вот твоя доля. А ночью держись подальше от свиней."
+        },
+        {
+          "clipId": "quest_marta_na_vydachu__offerText--e4999e432d",
+          "start": 43.8,
+          "end": 47.5,
+          "text": "Доведи мою Марту до деревни на берегу."
+        },
+        {
+          "clipId": "quest_marta_na_vydachu__progressText--2049da3987",
+          "start": 48.7,
+          "end": 51.1,
+          "text": "Береги её."
+        },
+        {
+          "clipId": "quest_marta_na_vydachu__completeText--062ab07278",
+          "start": 52.3,
+          "end": 54.7,
+          "text": "Выдача есть выдача."
+        },
+        {
+          "clipId": "quest_lorik_pavshie__offerText--dd03ea7569",
+          "start": 55.9,
+          "end": 58.3,
+          "text": "Угондошь скелета."
+        },
+        {
+          "clipId": "quest_lorik_pavshie__progressText--da345585fe",
+          "start": 59.5,
+          "end": 63.2,
+          "text": "Развалины далеко на юге, в песках Тел'фарена."
+        },
+        {
+          "clipId": "quest_lorik_pavshie__completeText--036425cb5f",
+          "start": 64.4,
+          "end": 66.8,
+          "text": "Любовь зла."
+        },
+        {
+          "clipId": "shop_show--dbbd0677a5",
+          "start": 68.0,
+          "end": 70.4,
+          "text": "Посмотри мои товары."
+        },
+        {
+          "clipId": "stall_baker--5756d07168",
+          "start": 71.6,
+          "end": 74.0,
+          "text": "Ещё тёплое! Выбирай."
+        },
+        {
+          "clipId": "stall_trader--e46d5789ea",
+          "start": 75.2,
+          "end": 77.8,
+          "text": "Подходи, смотри, что есть."
+        },
+        {
+          "clipId": "stall_gatherer--1085e44af9",
+          "start": 79.0,
+          "end": 81.4,
+          "text": "Своё, сегодня собрано."
+        },
+        {
+          "clipId": "trade_no_need--145406f734",
+          "start": 82.6,
+          "end": 85.2,
+          "text": "такое мне не нужно."
+        },
+        {
+          "clipId": "trade_no_money--b38616ed3e",
+          "start": 86.4,
+          "end": 88.8,
+          "text": "денег больше нет."
+        },
+        {
+          "clipId": "stable_greeting--56b350895c",
+          "start": 90.0,
+          "end": 94.9,
+          "text": "Здравствуй, путник. Лошади у меня крепкие, сам растил. Хочешь купить?"
+        },
+        {
+          "clipId": "stable_choose--800774863f",
+          "start": 96.1,
+          "end": 99.8,
+          "text": "Какую тебе? Смотри, вон они сено жуют."
+        },
+        {
+          "clipId": "stable_bought--e7779f0b99",
+          "start": 101.0,
+          "end": 104.4,
+          "text": "Береги её, и она тебя вынесет."
+        },
+        {
+          "clipId": "stable_return_horse_bay--1a1c2413b1",
+          "start": 105.6,
+          "end": 110.1,
+          "text": "А, Каштан! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_chestnut--1119e39cf7",
+          "start": 111.3,
+          "end": 115.8,
+          "text": "А, Огонёк! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_grey--f1ef538ed2",
+          "start": 117.0,
+          "end": 121.5,
+          "text": "А, Туман! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_black--b499ec1e2e",
+          "start": 122.7,
+          "end": 127.2,
+          "text": "А, Ворон! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_steppe--88aa74972e",
+          "start": 128.4,
+          "end": 132.9,
+          "text": "А, Ветер! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_greenmane--a67fba8b19",
+          "start": 134.1,
+          "end": 138.6,
+          "text": "А, Листвень! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        }
+      ]
+    },
+    {
+      "id": "batch-07",
+      "seconds": 33.9,
+      "lines": [
+        {
+          "clipId": "stable_return_horse_dune--200b865323",
+          "start": 0.4,
+          "end": 4.9,
+          "text": "А, Мираж! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_sunrunner--5df9f5f8ba",
+          "start": 6.1,
+          "end": 10.6,
+          "text": "А, Луч! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_whitemist--f510f8b222",
+          "start": 11.8,
+          "end": 16.3,
+          "text": "А, Призрак! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_titan--059398b3a7",
+          "start": 17.5,
+          "end": 22.0,
+          "text": "А, Гром! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "stable_return_horse_donkey--9da57e70d8",
+          "start": 23.2,
+          "end": 27.7,
+          "text": "А, Упрямец! Помнит меня, гляди-ка. Ну, с чем пришёл?"
+        },
+        {
+          "clipId": "shop_closed_8--32707d9d90",
+          "start": 28.9,
+          "end": 32.3,
+          "text": "Сегодня лавка закрыта. Приходи в 08:00."
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_peasant__start",
+        "dialogueId": "dlg_peasant",
+        "nodeId": "start"
+      },
+      "reason": "not_quest_or_merchant",
+      "text": "Здравствуй. Свиньи мои, куры мои. Чем помочь?"
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_peasant__farm",
+        "dialogueId": "dlg_peasant",
+        "nodeId": "farm"
+      },
+      "reason": "not_quest_or_merchant",
+      "text": "Свиньи поросятся, куры несутся. Был бы забор повыше, спал бы спокойно."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_peasant__wolves",
+        "dialogueId": "dlg_peasant",
+        "nodeId": "wolves"
+      },
+      "reason": "not_quest_or_merchant",
+      "text": "Пока в лесу есть зайцы, волку сюда незачем. А вот голодный ночью придёт."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_marta__mute",
+        "dialogueId": "dlg_marta",
+        "nodeId": "mute"
+      },
+      "reason": "narrator_stage_direction",
+      "text": "Марта идёт молча и глядит под ноги."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_marta__home",
+        "dialogueId": "dlg_marta",
+        "nodeId": "home"
+      },
+      "reason": "narrator_stage_direction",
+      "text": "Марта качает головой и показывает на дорогу. Говорить она не хочет."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_marta__never",
+        "dialogueId": "dlg_marta",
+        "nodeId": "never"
+      },
+      "reason": "narrator_stage_direction",
+      "text": "Марта молча отворачивается."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_marta_bid1__b",
+        "dialogueId": "dlg_marta_bid1",
+        "nodeId": "b"
+      },
+      "reason": "narrator_stage_direction",
+      "text": "Марта ищет глазами тебя. Вся таверна ждёт, что она скажет."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_marta_bid2__b",
+        "dialogueId": "dlg_marta_bid2",
+        "nodeId": "b"
+      },
+      "reason": "narrator_stage_direction",
+      "text": "Марта молчит и снова ищет глазами тебя."
+    },
+    {
+      "binding": {
+        "kind": "dialogue_node",
+        "id": "dlg_marta_soldier__s",
+        "dialogueId": "dlg_marta_soldier",
+        "nodeId": "s"
+      },
+      "reason": "narrator_stage_direction",
+      "text": "Солдат смотрит в кружку. Говорить он не настроен."
+    }
+  ],
+  "dynamicLimitations": [
+    "Custom player-given horse names require runtime TTS or text-only fallback; default breed names are queued.",
+    "New or edited quest text requires fresh clips with a new text hash."
+  ],
+  "voicePolicy": {
+    "playerVoice": false,
+    "differentNpcVoicesAllowed": true,
+    "note": "Historical requests/receipts are unchanged. Player recordings remain archived but never play; do not generate player lines in future."
+  }
+}

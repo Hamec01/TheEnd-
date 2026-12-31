@@ -1,6 +1,6 @@
 {
   "maxBudgetUsd": 20.0,
-  "totalSpentUsd": 6.766,
+  "totalSpentUsd": 11.888,
   "calls": [
     {
       "ts": "2026-12-30T12:45:21",
@@ -1537,6 +1537,1118 @@
       "aspect": "1:1",
       "estUsd": 0.034,
       "out": "C:\\theend\\engine\\art-reviews\\quest-lorik\\sources\\skill_heal.png"
+    },
+    {
+      "ts": "2026-12-31T10:01:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\blades_3x1.png"
+    },
+    {
+      "ts": "2026-12-31T10:01:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "16:9",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\guards_3x1.png"
+    },
+    {
+      "ts": "2026-12-31T10:02:00",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\hilts_3x1.png"
+    },
+    {
+      "ts": "2026-12-31T10:02:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "1:1",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\cuirass_plain.png"
+    },
+    {
+      "ts": "2026-12-31T10:02:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "16:9",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\armor_parts_3x1.png"
+    },
+    {
+      "ts": "2026-12-31T10:03:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "1:1",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\forge_hearth.png"
+    },
+    {
+      "ts": "2026-12-31T10:03:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\forge_coals_yellow.png"
+    },
+    {
+      "ts": "2026-12-31T10:03:37",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\anvil.png"
+    },
+    {
+      "ts": "2026-12-31T10:16:36",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "1:1",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\cuirass_plain.png"
+    },
+    {
+      "ts": "2026-12-31T10:16:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\belt_wide_solo.png"
+    },
+    {
+      "ts": "2026-12-31T10:23:25",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\belt_wide_v3.png"
+    },
+    {
+      "ts": "2026-12-31T10:24:33",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\belt_wide_v3.png"
+    },
+    {
+      "ts": "2026-12-31T10:31:42",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\blade_arming_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:32:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\blade_sabre_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:32:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\guard_bar_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:32:32",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\guard_dragon_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:32:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\guard_sabre_bow_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:33:05",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\forge_hearth_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:33:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "16:9",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\forge_coals_yellow_v2.png"
+    },
+    {
+      "ts": "2026-12-31T10:46:50",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\blank_bar.png"
+    },
+    {
+      "ts": "2026-12-31T10:47:06",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\blank_drawn.png"
+    },
+    {
+      "ts": "2026-12-31T10:47:18",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\blank_rough.png"
+    },
+    {
+      "ts": "2026-12-31T10:47:42",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\blank_folded.png"
+    },
+    {
+      "ts": "2026-12-31T10:47:56",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\scrap_bent.png"
+    },
+    {
+      "ts": "2026-12-31T10:48:09",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\scrap_cracked.png"
+    },
+    {
+      "ts": "2026-12-31T10:48:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\scrap_burnt.png"
+    },
+    {
+      "ts": "2026-12-31T10:48:43",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\quench_water.png"
+    },
+    {
+      "ts": "2026-12-31T10:48:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\forge_bellows.png"
+    },
+    {
+      "ts": "2026-12-31T10:49:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\grindstone.png"
+    },
+    {
+      "ts": "2026-12-31T11:02:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\hilt_leather_brown_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:02:32",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\hilt_sabre_bent_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:02:47",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\hilt_scale_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:03:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\forge_hearth_v3.png"
+    },
+    {
+      "ts": "2026-12-31T11:03:24",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\quench_water_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:03:38",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\forge_bellows_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:03:53",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q1\\sources\\grindstone_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:04:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-probe\\sources\\anvil_v2.png"
+    },
+    {
+      "ts": "2026-12-31T11:20:33",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\blade_cutlass.png"
+    },
+    {
+      "ts": "2026-12-31T11:20:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\blade_yatagan.png"
+    },
+    {
+      "ts": "2026-12-31T11:21:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\guard_down.png"
+    },
+    {
+      "ts": "2026-12-31T11:21:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\guard_basket_simple.png"
+    },
+    {
+      "ts": "2026-12-31T11:21:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\guard_twist.png"
+    },
+    {
+      "ts": "2026-12-31T11:21:55",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\hilt_cord.png"
+    },
+    {
+      "ts": "2026-12-31T11:22:10",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\hilt_knife.png"
+    },
+    {
+      "ts": "2026-12-31T11:22:27",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q2\\sources\\hilt_rag.png"
+    },
+    {
+      "ts": "2026-12-31T11:37:53",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q3\\sources\\blade_great_flame.png"
+    },
+    {
+      "ts": "2026-12-31T11:38:09",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q3\\sources\\blade_sun.png"
+    },
+    {
+      "ts": "2026-12-31T11:38:24",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q3\\sources\\guard_moon.png"
+    },
+    {
+      "ts": "2026-12-31T11:38:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q3\\sources\\guard_serpent.png"
+    },
+    {
+      "ts": "2026-12-31T11:38:58",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q3\\sources\\hilt_wolf_tail.png"
+    },
+    {
+      "ts": "2026-12-31T11:39:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q3\\sources\\hilt_snake.png"
+    },
+    {
+      "ts": "2026-12-31T11:44:05",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\blade_spatha.png"
+    },
+    {
+      "ts": "2026-12-31T11:44:30",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\blade_scimitar.png"
+    },
+    {
+      "ts": "2026-12-31T11:44:47",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\blade_great_curved.png"
+    },
+    {
+      "ts": "2026-12-31T11:45:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\blade_tower.png"
+    },
+    {
+      "ts": "2026-12-31T11:45:17",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\guard_none_collar.png"
+    },
+    {
+      "ts": "2026-12-31T11:45:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\guard_swept.png"
+    },
+    {
+      "ts": "2026-12-31T11:45:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\guard_hands.png"
+    },
+    {
+      "ts": "2026-12-31T11:46:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\guard_eye.png"
+    },
+    {
+      "ts": "2026-12-31T11:46:33",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\guard_spider.png"
+    },
+    {
+      "ts": "2026-12-31T11:46:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\hilt_bear.png"
+    },
+    {
+      "ts": "2026-12-31T11:46:59",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\hilt_bell.png"
+    },
+    {
+      "ts": "2026-12-31T11:47:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q4\\sources\\hilt_great_tree.png"
+    },
+    {
+      "ts": "2026-12-31T12:00:47",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q5-probe\\sources\\haft_long_ash.png"
+    },
+    {
+      "ts": "2026-12-31T12:01:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q5-probe\\sources\\arrow_bodkin.png"
+    },
+    {
+      "ts": "2026-12-31T12:06:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\axe_hatchet.png"
+    },
+    {
+      "ts": "2026-12-31T12:07:18",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\axe_francisca.png"
+    },
+    {
+      "ts": "2026-12-31T12:07:42",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\axe_skull.png"
+    },
+    {
+      "ts": "2026-12-31T12:08:09",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\hammer_smith.png"
+    },
+    {
+      "ts": "2026-12-31T12:08:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\hammer_fist.png"
+    },
+    {
+      "ts": "2026-12-31T12:08:49",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\back_plain.png"
+    },
+    {
+      "ts": "2026-12-31T12:09:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\back_wedge.png"
+    },
+    {
+      "ts": "2026-12-31T12:09:33",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\top_spike_long.png"
+    },
+    {
+      "ts": "2026-12-31T12:09:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\collar_rivets.png"
+    },
+    {
+      "ts": "2026-12-31T12:10:04",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\collar_scale.png"
+    },
+    {
+      "ts": "2026-12-31T12:10:23",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\haft_mid_oak.png"
+    },
+    {
+      "ts": "2026-12-31T12:10:36",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\haft_short_bone.png"
+    },
+    {
+      "ts": "2026-12-31T12:10:53",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\haft_long_spine.png"
+    },
+    {
+      "ts": "2026-12-31T12:11:05",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\butt_strap.png"
+    },
+    {
+      "ts": "2026-12-31T12:11:20",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q6\\sources\\butt_gem.png"
+    },
+    {
+      "ts": "2026-12-31T12:14:49",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\mace_wood_studs.png"
+    },
+    {
+      "ts": "2026-12-31T12:15:07",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\mace_skull.png"
+    },
+    {
+      "ts": "2026-12-31T12:15:26",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\mace_owl.png"
+    },
+    {
+      "ts": "2026-12-31T12:15:43",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\flail_triple.png"
+    },
+    {
+      "ts": "2026-12-31T12:16:05",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\flail_hand.png"
+    },
+    {
+      "ts": "2026-12-31T12:16:20",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\spear_lance.png"
+    },
+    {
+      "ts": "2026-12-31T12:16:35",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\spear_naginata.png"
+    },
+    {
+      "ts": "2026-12-31T12:16:52",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\spear_sun.png"
+    },
+    {
+      "ts": "2026-12-31T12:17:13",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q7\\sources\\spear_broken_blade.png"
+    },
+    {
+      "ts": "2026-12-31T12:18:34",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\arrow_hunting.png"
+    },
+    {
+      "ts": "2026-12-31T12:18:47",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\arrow_stone.png"
+    },
+    {
+      "ts": "2026-12-31T12:19:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\arrow_dragon.png"
+    },
+    {
+      "ts": "2026-12-31T12:19:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\arrow_sun.png"
+    },
+    {
+      "ts": "2026-12-31T12:19:38",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\fletch_red.png"
+    },
+    {
+      "ts": "2026-12-31T12:19:54",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\fletch_owl.png"
+    },
+    {
+      "ts": "2026-12-31T12:20:10",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\bow_recurve.png"
+    },
+    {
+      "ts": "2026-12-31T12:20:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\bow_dragon.png"
+    },
+    {
+      "ts": "2026-12-31T12:20:54",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\quiver_leather.png"
+    },
+    {
+      "ts": "2026-12-31T12:21:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\small_knuckles.png"
+    },
+    {
+      "ts": "2026-12-31T12:21:25",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\small_bolas.png"
+    },
+    {
+      "ts": "2026-12-31T12:21:39",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q8\\sources\\small_moon_ring.png"
+    },
+    {
+      "ts": "2026-12-31T12:23:19",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q10-armor\\sources\\cuirass_scale.png"
+    },
+    {
+      "ts": "2026-12-31T12:23:37",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q10-armor\\sources\\cuirass_dwarf.png"
+    },
+    {
+      "ts": "2026-12-31T12:23:50",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q10-armor\\sources\\pauldrons_flame.png"
+    },
+    {
+      "ts": "2026-12-31T12:24:15",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q10-armor\\sources\\belt_skirt_leather.png"
+    },
+    {
+      "ts": "2026-12-31T12:24:32",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q10-armor\\sources\\crest_tree.png"
+    },
+    {
+      "ts": "2026-12-31T12:26:02",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "3:4",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\shield_leaf.png"
+    },
+    {
+      "ts": "2026-12-31T12:26:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\boss_eye.png"
+    },
+    {
+      "ts": "2026-12-31T12:26:44",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\pattern_sun.png"
+    },
+    {
+      "ts": "2026-12-31T12:27:06",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\shield_hooks.png"
+    },
+    {
+      "ts": "2026-12-31T12:27:20",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "3:4",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\shield_turtle.png"
+    },
+    {
+      "ts": "2026-12-31T12:27:43",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\boss_ring.png"
+    },
+    {
+      "ts": "2026-12-31T12:28:11",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\boss_face.png"
+    },
+    {
+      "ts": "2026-12-31T12:29:56",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "9:16",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\work_tongs_open.png"
+    },
+    {
+      "ts": "2026-12-31T12:30:12",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\tool_saw.png"
+    },
+    {
+      "ts": "2026-12-31T12:30:25",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\helm_bascinet.png"
+    },
+    {
+      "ts": "2026-12-31T12:30:41",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\helm_leather_cap.png"
+    },
+    {
+      "ts": "2026-12-31T12:31:05",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\helm_bull.png"
+    },
+    {
+      "ts": "2026-12-31T12:31:21",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\plume_blue.png"
+    },
+    {
+      "ts": "2026-12-31T12:31:34",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q12\\sources\\plume_moon.png"
+    },
+    {
+      "ts": "2026-12-31T12:35:00",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\village_smithy_v2.png"
+    },
+    {
+      "ts": "2026-12-31T12:35:24",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\army_smithy_v2.png"
+    },
+    {
+      "ts": "2026-12-31T13:10:32",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\village_smithy_v3.png"
+    },
+    {
+      "ts": "2026-12-31T13:10:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-q11\\sources\\army_smithy_v3.png"
+    },
+    {
+      "ts": "2026-12-31T13:18:14",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\fantasy-village-v2\\sources\\poor_shack_plank.png"
+    },
+    {
+      "ts": "2026-12-31T13:18:29",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\fantasy-village-v2\\sources\\magic_school.png"
+    },
+    {
+      "ts": "2026-12-31T13:18:46",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\fantasy-village-v2\\sources\\well_wood.png"
+    },
+    {
+      "ts": "2026-12-31T13:24:19",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\axe_tabar.png"
+    },
+    {
+      "ts": "2026-12-31T13:24:32",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\axe_ship_prow.png"
+    },
+    {
+      "ts": "2026-12-31T13:24:43",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\hammer_flat.png"
+    },
+    {
+      "ts": "2026-12-31T13:24:56",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\mace_star.png"
+    },
+    {
+      "ts": "2026-12-31T13:25:16",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\boss_ring.png"
+    },
+    {
+      "ts": "2026-12-31T13:25:30",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "4:3",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\crossbow_dwarf.png"
+    },
+    {
+      "ts": "2026-12-31T13:25:59",
+      "model": "gemini-nano-banana-2.1",
+      "size": "1K",
+      "aspect": "1:1",
+      "estUsd": 0.034,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\helm_owl.png"
+    },
+    {
+      "ts": "2026-12-31T13:26:48",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "4:3",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\fx_steam_grid.png"
+    },
+    {
+      "ts": "2026-12-31T13:28:18",
+      "model": "gemini-nano-banana-2.1",
+      "size": "2K",
+      "aspect": "16:9",
+      "estUsd": 0.051,
+      "out": "C:\\theend\\engine\\art-reviews\\smith-v1-redo\\sources\\fx_oil_v2_grid.png"
+    },
+    {
+      "ts": "2026-12-31T14:07:03",
+      "model": "gemini-nano-banana-2.1",
+      "size": "4K",
+      "aspect": "16:9",
+      "estUsd": 0.115,
+      "out": "C:\\theend\\engine\\art-reviews\\title-screen-v1\\title_screen_bg_11_4k.png"
+    },
+    {
+      "ts": "2026-12-31T14:11:50",
+      "model": "gemini-nano-banana-2.1",
+      "size": "4K",
+      "aspect": "16:9",
+      "estUsd": 0.115,
+      "out": "C:\\Users\\Ham_h\\.gemini\\antigravity\\brain\\d3a69914-4795-4e39-b13e-343d2dbc7133\\scratch\\title_remaster_4k\\title_screen_bg_2_4k.png"
+    },
+    {
+      "ts": "2026-12-31T14:12:22",
+      "model": "gemini-nano-banana-2.1",
+      "size": "4K",
+      "aspect": "16:9",
+      "estUsd": 0.115,
+      "out": "C:\\Users\\Ham_h\\.gemini\\antigravity\\brain\\d3a69914-4795-4e39-b13e-343d2dbc7133\\scratch\\title_remaster_4k\\title_screen_bg_10_4k.png"
     }
   ]
 }

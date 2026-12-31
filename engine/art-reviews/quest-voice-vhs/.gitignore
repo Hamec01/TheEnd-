@@ -1,0 +1,4 @@
+.internal/
+*.dat
+sources/pilot/review-window-*.wav
+__pycache__/

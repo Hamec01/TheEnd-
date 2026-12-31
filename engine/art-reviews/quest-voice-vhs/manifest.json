@@ -1,0 +1,4195 @@
+{
+  "schemaVersion": 1,
+  "status": "partial_narrator_second_batch_blocked",
+  "voice": "catalog_narrator_1",
+  "sourceProjectId": "project-51f4b15386064edea74ba5ce84a329f1",
+  "sourceRevision": 614,
+  "sourceSha256": "fa6d7a0408886625d2a7a14a35e11ff37f4c415845c3652d8735f675db21c8ee",
+  "requestedClips": 137,
+  "recordedClips": 112,
+  "remainingClips": 25,
+  "listeningVerified": false,
+  "integrationStatus": "connected_by_user_request; listening_not_verified",
+  "scope": "quest dialogue + player-facing merchant speech; exclude NPC-to-NPC ambient talk, UI choice labels, narrator/stage directions, quest journals and item/scene descriptions",
+  "note": "User abandoned VHS brief and delegated narrator selection. Sound blocked batch 02; it was not resubmitted. Other independent batches were recorded. Listening remains unverified.",
+  "clips": [
+    {
+      "id": "dlg_armorer__start--a46836c6e5",
+      "text": "Привет. Ты что-то купить хочешь или так, языком потрепать?",
+      "textSha256": "a46836c6e50eab16c03d5ba618bc93f98364eace9766352eed167712521add03",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_armorer__start",
+          "dialogueId": "dlg_armorer",
+          "nodeId": "start"
+        }
+      ],
+      "file": "lines/dlg_armorer__start--a46836c6e5.wav",
+      "mp3": "lines/dlg_armorer__start--a46836c6e5.mp3",
+      "seconds": 5.04,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.398682,
+      "rms": 0.055,
+      "gain": 0.7174,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 0.0,
+      "sourceEnd": 5.04,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "eac898567b05e38e9af379ea565d605cbd1938f56ba760b3234d9b8022181922",
+      "asrText": "привет ты что то купить хочешь или так языком потрепать",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_armorer__news--64b4157e54",
+      "text": "В лесу волки поселились. Сами не лезут, но тронешь одного — встанет вся стая.",
+      "textSha256": "64b4157e542adca3e131f4c39e69cf895a85729e346ec58c53ddfe003883dac9",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_armorer__news",
+          "dialogueId": "dlg_armorer",
+          "nodeId": "news"
+        }
+      ],
+      "file": "lines/dlg_armorer__news--64b4157e54.wav",
+      "mp3": "lines/dlg_armorer__news--64b4157e54.mp3",
+      "seconds": 7.18,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.347198,
+      "rms": 0.055,
+      "gain": 0.63076,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 5.38,
+      "sourceEnd": 12.56,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "ae41c34ea45d59bc89f0e23be96514315586a608ec2770f1cafbd726d49fcec7",
+      "asrText": "в лесу волки поселились сами не лезут но тронешь одного встанет вся стая",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_armorer__work--8e4ca3de0d",
+      "text": "Сейчас ничего для тебя нет. Загляни попозже.",
+      "textSha256": "8e4ca3de0df086a6eb2be3a808d4979930e7ae723efb2b9dfdcd49d29535b2ea",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_armorer__work",
+          "dialogueId": "dlg_armorer",
+          "nodeId": "work"
+        }
+      ],
+      "file": "lines/dlg_armorer__work--8e4ca3de0d.wav",
+      "mp3": "lines/dlg_armorer__work--8e4ca3de0d.mp3",
+      "seconds": 4.22,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.37854,
+      "rms": 0.055,
+      "gain": 0.67461,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 13.26,
+      "sourceEnd": 17.48,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "867ce983c000261a81fd641ff659aa22f3b29af331a8fef234811264cbae8e7a",
+      "asrText": "сейчас ничего для тебя нет загляни попозже",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_bandit__start--78ca3ac829",
+      "text": "Стой. Стрелять умеешь? Есть дело на две стрелы разговора.",
+      "textSha256": "78ca3ac829d6c706f3338d71319a937109a646a41de58efc3c40cfd7b85b7e34",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__start",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "start"
+        }
+      ],
+      "file": "lines/dlg_bandit__start--78ca3ac829.wav",
+      "mp3": "lines/dlg_bandit__start--78ca3ac829.mp3",
+      "seconds": 4.62,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.302979,
+      "rms": 0.055,
+      "gain": 0.52987,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 18.4,
+      "sourceEnd": 23.02,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "d91f079d8cebe315733b1b8b60ffea30f65787b27cf08c1ff48c471102c92ea5",
+      "asrText": "стой стрелять умеешь есть дело на две стрелы разговора",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_bandit__job--30299f67c1",
+      "text": "Вот тебе лук и стрелы. Убей трёх зайцев и двух оленей.",
+      "textSha256": "30299f67c13be0fce73018082ddf461103d705cd478f30de8418ee9e08675e37",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__job",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "job"
+        }
+      ],
+      "file": "lines/dlg_bandit__job--30299f67c1.wav",
+      "mp3": "lines/dlg_bandit__job--30299f67c1.mp3",
+      "seconds": 6.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.390259,
+      "rms": 0.055,
+      "gain": 0.73439,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 23.02,
+      "sourceEnd": 29.66,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "bc540413405ba73645f2e463cdfb77ca2653b69bf57cb5f99d8424e58d6d4cc7",
+      "asrText": "вот тебе лук и стрелы убей трех зайцев и двух олений",
+      "asrRatio": 0.9091,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "оленей",
+          "recognized": "олений"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_bandit__go--c7dd758724",
+      "text": "Луг сразу за воротами. Зайцы чуткие, подходи крадучись.",
+      "textSha256": "c7dd758724213d511ac6bf99e8495a6f7c9b3acd52ac2ec45a89cb6bc84c3f53",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__go",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "go"
+        }
+      ],
+      "file": "lines/dlg_bandit__go--c7dd758724.wav",
+      "mp3": "lines/dlg_bandit__go--c7dd758724.mp3",
+      "seconds": 4.58,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.351196,
+      "rms": 0.055,
+      "gain": 0.61772,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 30.46,
+      "sourceEnd": 35.04,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a84aca40343b7c4ba9023ab96e46401a6cd2c2938750a8359a23efb683f92ea2",
+      "asrText": "лук сразу за воротами зайцы чуткие подходи к родучись",
+      "asrRatio": 0.7059,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "луг",
+          "recognized": "лук"
+        },
+        {
+          "kind": "replace",
+          "expected": "крадучись",
+          "recognized": "к родучись"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_bandit__why--97b5ed7eac",
+      "text": "А ты прикинь, кого станут есть волки, когда зайцев не останется.",
+      "textSha256": "97b5ed7eac07a8b90e0395639a12dbdfe1d8e819d2ba09ca877aff84d9fecb56",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__why",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "why"
+        }
+      ],
+      "file": "lines/dlg_bandit__why--97b5ed7eac.wav",
+      "mp3": "lines/dlg_bandit__why--97b5ed7eac.mp3",
+      "seconds": 5.5,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.411743,
+      "rms": 0.055,
+      "gain": 0.75294,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 35.92,
+      "sourceEnd": 41.42,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "7a73c1d692093384817e7300f68b87d620fc9d91088a1dd622b34f6b01ca079f",
+      "asrText": "а ты прикинь кого станут есть волки когда зайцев не останется",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_bandit__arrows--742746911e",
+      "text": "Держи ещё. И бей точнее.",
+      "textSha256": "742746911ed53fe8ce5aad81478c624035caea1d6ecf494a634c414ab583d39a",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_bandit__arrows",
+          "dialogueId": "dlg_bandit",
+          "nodeId": "arrows"
+        }
+      ],
+      "file": "lines/dlg_bandit__arrows--742746911e.wav",
+      "mp3": "lines/dlg_bandit__arrows--742746911e.mp3",
+      "seconds": 3.22,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.450226,
+      "rms": 0.055,
+      "gain": 0.92782,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 42.34,
+      "sourceEnd": 45.56,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "be687eddf19ad4dd2fb16c8a0712ec94e747ba41685faa835b6b8369bc13fc9e",
+      "asrText": "держи еще и бей точнее",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_father__o2--ea6747430a",
+      "text": "За меня, что ли?",
+      "textSha256": "ea6747430a78100e8df394d3b8a86dcf4c84a8f039e634bf76f784a40a0973c1",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__o2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "o2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__o2--ea6747430a.wav",
+      "mp3": "lines/dlg_marta_father__o2--ea6747430a.mp3",
+      "seconds": 1.56,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.453766,
+      "rms": 0.055,
+      "gain": 0.85673,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 46.5,
+      "sourceEnd": 48.06,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a1123034a636563ee58a517aeb8b955907cc3cdbda05d9b34bc0c23948c66877",
+      "asrText": "за меня что ли",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_father__o3--1b611a2819",
+      "text": "Тьфу на тебя! Нет. За лесом, на берегу, деревня. Там в таверне нынче конкурс невест на выдачу. Доведи её, чтоб волки да лихие люди не тронули, и побудь рядом, пока не сговорятся. Вернёшься с доброй вестью, дам пятьсот золотых. Три года копил.",
+      "textSha256": "1b611a28199002f17404685010d3947a929e2cbca6bbdab225115f53f2c04602",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__o3",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "o3"
+        }
+      ],
+      "file": "lines/dlg_marta_father__o3--1b611a2819.wav",
+      "mp3": "lines/dlg_marta_father__o3--1b611a2819.mp3",
+      "seconds": 19.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.453552,
+      "rms": 0.055,
+      "gain": 0.79882,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 48.36,
+      "sourceEnd": 67.46,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "735f1e556b3f6043cacec9fe2f9f4a42c04acac6c4fee5a136745bd06c047beb",
+      "asrText": "тфу на тебя нет за лесом на берегу девня там в таверне нынче конкурс невест на выдачу доведи ее чтоб волки далекие люди не тронули и побудь рядом пока не сговорятся вернешься с доброй вести дам 500 золотых три года копил",
+      "asrRatio": 0.8675,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "тьфу",
+          "recognized": "тфу"
+        },
+        {
+          "kind": "replace",
+          "expected": "деревня",
+          "recognized": "девня"
+        },
+        {
+          "kind": "replace",
+          "expected": "да лихие",
+          "recognized": "далекие"
+        },
+        {
+          "kind": "replace",
+          "expected": "вестью",
+          "recognized": "вести"
+        },
+        {
+          "kind": "replace",
+          "expected": "пятьсот",
+          "recognized": "500"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__frank--796ceb0382",
+      "text": "Да всё с ней так! Работящая, не хворая, зубы все свои. Ну, не красавица. Худая, что жердь, и подержаться не за что. Зато язык есть, на троих хватит, ещё и соседям останется.",
+      "textSha256": "796ceb038249e13bd66d7c992e686dbb27ae3c5537d99574ad48c8fa2aa58ce1",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__frank",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "frank"
+        }
+      ],
+      "file": "lines/dlg_marta_father__frank--796ceb0382.wav",
+      "mp3": "lines/dlg_marta_father__frank--796ceb0382.mp3",
+      "seconds": 14.52,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.362244,
+      "rms": 0.055,
+      "gain": 0.62969,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 67.46,
+      "sourceEnd": 81.98,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a24a0c2f1220797805fd821bfd054ddbaf744afaf92b60f995e23f63f57cc5ab",
+      "asrText": "да все с ней так работящая не хвавора зубы все свои ну не красавица худая что жерти поддержаться ни за что за то язык есть на троих хватит еще и соседям останется",
+      "asrRatio": 0.8125,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "хворая",
+          "recognized": "хвавора"
+        },
+        {
+          "kind": "replace",
+          "expected": "жердь и подержаться не",
+          "recognized": "жерти поддержаться ни"
+        },
+        {
+          "kind": "replace",
+          "expected": "зато",
+          "recognized": "за то"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__frank2--cdc3caa7b2",
+      "text": "Я б и сам отвёл... да мне там в глаза смеяться станут. В прошлый год уже смеялись. Я тогда всю дорогу назад молчал, и она молчала. Второй раз я так не дойду.",
+      "textSha256": "cdc3caa7b2bb3c690a83e5a95852b362df22d3c17616f610540e40ea9b8c42de",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__frank2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "frank2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__frank2--cdc3caa7b2.wav",
+      "mp3": "lines/dlg_marta_father__frank2--cdc3caa7b2.mp3",
+      "seconds": 13.82,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.325134,
+      "rms": 0.055,
+      "gain": 0.52613,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 82.54,
+      "sourceEnd": 96.36,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "cdd085d3884f92fe2dfb8437d2fdc5109a815790fa38f9032808ab969ab005d3",
+      "asrText": "я бы сам отвел да мне там в глаза смеяться станут в прошлый год уже смеялись я тогда всю дорогу назад молчал и она молчала второй раз я так не дойду",
+      "asrRatio": 0.9524,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "б и",
+          "recognized": "бы"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__refused--582bc6348f",
+      "text": "Ну и ступай. Другого найду, посговорчивее.",
+      "textSha256": "582bc6348f3ac482a7c0437e7d368a41f7550b8a2010000bf346edd2bbb694c0",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__refused",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "refused"
+        }
+      ],
+      "file": "lines/dlg_marta_father__refused--582bc6348f.wav",
+      "mp3": "lines/dlg_marta_father__refused--582bc6348f.mp3",
+      "seconds": 3.46,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.293793,
+      "rms": 0.055,
+      "gain": 0.5282,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 97.22,
+      "sourceEnd": 100.68,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "6d0a80ebe303f0510c370b4a03b17777e09a1db5f307c71c27888e92eac78fb5",
+      "asrText": "ну и ступай другого найду по сговорчивее",
+      "asrRatio": 0.7692,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "посговорчивее",
+          "recognized": "по сговорчивее"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__again--3ee1b1f792",
+      "text": "А, вернулся. Ну что, совесть заела или кошель похудел? Марта всё ещё не выдана.",
+      "textSha256": "3ee1b1f792d2e71f4ab7ff1649e51aa7f563c62e3f79f07393b07e5abee8e77e",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__again",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "again"
+        }
+      ],
+      "file": "lines/dlg_marta_father__again--3ee1b1f792.wav",
+      "mp3": "lines/dlg_marta_father__again--3ee1b1f792.mp3",
+      "seconds": 7.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.358978,
+      "rms": 0.055,
+      "gain": 0.6333,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 100.68,
+      "sourceEnd": 108.48,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "db6172d32d42e07ac14023c44d82ee57227e7c7c1483a8ae1d5380f6416935ae",
+      "asrText": "а вернулся ну что совесть заела или кошель похудел марта все еще не выдана",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_father__sent--7c48c570da",
+      "text": "Вот и договорились. Марта! Выходи, пришли за тобой!",
+      "textSha256": "7c48c570dab065acc022ca8e0878ff7eaff5ec668194c5affc29a658bd3c6e8a",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__sent",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "sent"
+        }
+      ],
+      "file": "lines/dlg_marta_father__sent--7c48c570da.wav",
+      "mp3": "lines/dlg_marta_father__sent--7c48c570da.mp3",
+      "seconds": 4.74,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.381226,
+      "rms": 0.055,
+      "gain": 0.6529,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 109.1,
+      "sourceEnd": 113.84,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "049502fb1005670021117d477ce7a90d3d1a8e42568fd9afbe81c20b4b65d382",
+      "asrText": "вот и договорились марта выходи пришли за тобой",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_father__wait--3c88faeb0c",
+      "text": "Чего стоишь? По дороге на закат, краем леса, а там на берегу и деревня. Береги её.",
+      "textSha256": "3c88faeb0ca56cfbfdf5531cd8a95bf16aaee78b6f12180461c11e8f978299e3",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__wait",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "wait"
+        }
+      ],
+      "file": "lines/dlg_marta_father__wait--3c88faeb0c.wav",
+      "mp3": "lines/dlg_marta_father__wait--3c88faeb0c.mp3",
+      "seconds": 7.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.386108,
+      "rms": 0.055,
+      "gain": 0.63847,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 114.56,
+      "sourceEnd": 122.2,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "608db22f62fc7eae83ad7c9cbeef55e75239f263b028a901aa0011ef91f5c654",
+      "asrText": "чего стоишь по дороге на закат краем леса а там на берегу и деревенья береги ее",
+      "asrRatio": 0.9375,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "деревня",
+          "recognized": "деревенья"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__cob--b6b288389e",
+      "text": "Один вернулся. Значит, взяли? Кто? Говори, не тяни!",
+      "textSha256": "b6b288389ead19d21a5ebd88ab276f3f7ca245f93f1108dc80e3f9e06689e83d",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob--b6b288389e.wav",
+      "mp3": "lines/dlg_marta_father__cob--b6b288389e.mp3",
+      "seconds": 4.44,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.345123,
+      "rms": 0.055,
+      "gain": 0.63815,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 122.96,
+      "sourceEnd": 127.4,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "997fb302d545c291ea8e448055ff42463031ef11d8f3b4ddff9dde2f96b41dbc",
+      "asrText": "один вернулся значит взяли кто говори и не тяни",
+      "asrRatio": 0.9412,
+      "asrDifferences": [
+        {
+          "kind": "insert",
+          "expected": "",
+          "recognized": "и"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__cob2--d065663744",
+      "text": "Сапожник. За корову, свинью и пятьсот золотых.",
+      "textSha256": "d0656637440ba2b8d189580677919861bef69d5163635df39ca6daf141fe1266",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob2",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob2"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob2--d065663744.wav",
+      "mp3": "lines/dlg_marta_father__cob2--d065663744.mp3",
+      "seconds": 3.82,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.358765,
+      "rms": 0.055,
+      "gain": 0.65017,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 128.56,
+      "sourceEnd": 132.38,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "fdc5bba4fd41a8049294c9c8e15f2d289c0d9cbbb8d462c9fdcc6f44a0115ff6",
+      "asrText": "сапожник за корову свинью и 500 золотых",
+      "asrRatio": 0.8571,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "пятьсот",
+          "recognized": "500"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__cob3--aed132e469",
+      "text": "Сапожник? Корова и пятьсот? Я-то думал... Эх. Ладно, выдача есть выдача. Но и тебе тогда половина. Держи двести пятьдесят, и не спорь.",
+      "textSha256": "aed132e4692d661fc46b4aada06999c4f8c054b8dc1dcfff337db1f0c5162c4d",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__cob3",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "cob3"
+        }
+      ],
+      "file": "lines/dlg_marta_father__cob3--aed132e469.wav",
+      "mp3": "lines/dlg_marta_father__cob3--aed132e469.mp3",
+      "seconds": 9.62,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.342499,
+      "rms": 0.055,
+      "gain": 0.60591,
+      "source": "sources/narrator-batch-01/music-144.5s-2d076fd08a3e.wav",
+      "sourceStart": 133.52,
+      "sourceEnd": 143.14,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "f9157c9d308970c6933889de8ea58c031bd061d9049bf88b93c7ae6f199b9bd7",
+      "asrText": "сапожник корова и 500 я то думал эх ладно выдаче есть выдаче но и тебе тогда половина держи 250 и не спорь",
+      "asrRatio": 0.8,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "пятьсот",
+          "recognized": "500"
+        },
+        {
+          "kind": "replace",
+          "expected": "выдача",
+          "recognized": "выдаче"
+        },
+        {
+          "kind": "replace",
+          "expected": "выдача",
+          "recognized": "выдаче"
+        },
+        {
+          "kind": "replace",
+          "expected": "двести пятьдесят",
+          "recognized": "250"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta__sol_first--04b8cbb5b0",
+      "text": "Мы до утра тут побудем, а там в путь. Не поминай лихом.",
+      "textSha256": "04b8cbb5b02861082e1075e81c3473dcd7502dbfb9c88a8ebdc18fd1dac4bd22",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__sol_first",
+          "dialogueId": "dlg_marta",
+          "nodeId": "sol_first"
+        }
+      ],
+      "file": "lines/dlg_marta__sol_first--04b8cbb5b0.wav",
+      "mp3": "lines/dlg_marta__sol_first--04b8cbb5b0.mp3",
+      "seconds": 5.88,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.444855,
+      "rms": 0.055,
+      "gain": 1.06934,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 0.16,
+      "sourceEnd": 6.04,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "b3491cba5ee49afb4b338968742b30e7678b153e9d07fd39f51e522749dc84f4",
+      "asrText": "мы до утра тут побудем а там в путь не поминай лихом",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta__cob_life--f3c22921fc",
+      "text": "Живу. Шью. Он не злой, просто разговаривает только с подмётками.",
+      "textSha256": "f3c22921fc47f651f79c6ebeea3944da61085b6ece2da92faf2c7669aeee8ea6",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__cob_life",
+          "dialogueId": "dlg_marta",
+          "nodeId": "cob_life"
+        }
+      ],
+      "file": "lines/dlg_marta__cob_life--f3c22921fc.wav",
+      "mp3": "lines/dlg_marta__cob_life--f3c22921fc.mp3",
+      "seconds": 5.38,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.451691,
+      "rms": 0.055,
+      "gain": 1.11338,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 6.74,
+      "sourceEnd": 12.12,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "d15bff40474914ab40922bd4a64004798d07e72a834bd26333084cc96cbfe309",
+      "asrText": "живу шью он не злой просто разговаривает только с подметками",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta__cob_life2--1f6c446d35",
+      "text": "А помнишь, я тебе про Фераласа рассказывала? Мужу начала, а он уснул. На самом пожаре.",
+      "textSha256": "1f6c446d357a542ef4f4516a20c505b20b974bab6086fc0f156a783ecc2b4f34",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__cob_life2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "cob_life2"
+        }
+      ],
+      "file": "lines/dlg_marta__cob_life2--1f6c446d35.wav",
+      "mp3": "lines/dlg_marta__cob_life2--1f6c446d35.mp3",
+      "seconds": 7.54,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.399536,
+      "rms": 0.055,
+      "gain": 1.01505,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 12.66,
+      "sourceEnd": 20.2,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "e018129d8b02b2140a8685ee39891a359c84ed85f3348dc5a3d6af88e0440f9a",
+      "asrText": "а помнишь я тебе про ферроласа рассказывала мужу начала а он уснул на самом пожаре",
+      "asrRatio": 0.9333,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "фераласа",
+          "recognized": "ферроласа"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta__hate--db2467701e",
+      "text": "Ты?! У тебя хватило наглости сюда прийти?",
+      "textSha256": "db2467701eb939dc84994b8ced6e049a5db4ee3626a0d932cae624aceeffce3a",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate"
+        }
+      ],
+      "file": "lines/dlg_marta__hate--db2467701e.wav",
+      "mp3": "lines/dlg_marta__hate--db2467701e.mp3",
+      "seconds": 4.08,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.501648,
+      "rms": 0.055,
+      "gain": 1.59612,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 20.86,
+      "sourceEnd": 24.94,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "238ee19936ef45b2879d457d099c6a86fa83fc3005bc29de4df9265d4c30e796",
+      "asrText": "ты у тебя хватило наглости сюда прийти",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta__hate2--392e47b72b",
+      "text": "Я тогда спас тебя.",
+      "textSha256": "392e47b72b61e9aa07169215efc30a40ede026c2fe29f9f42ba5f36274681233",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate2",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate2"
+        }
+      ],
+      "file": "lines/dlg_marta__hate2--392e47b72b.wav",
+      "mp3": "lines/dlg_marta__hate2--392e47b72b.mp3",
+      "seconds": 2.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.46405,
+      "rms": 0.055,
+      "gain": 5.44435,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 26.06,
+      "sourceEnd": 28.7,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "2f838dbc6e5bc4f92bc0aa3351702e5032d1d5b2bd227017523ff9a58981be58",
+      "asrText": "я тогда спас тебя",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta__hate3--995d445f31",
+      "text": "Спас? Я отца не любила, это правда. Боялась я его. Но тебя, убийцу, ненавижу ещё больше. У меня теперь муж и дитя, и я не хочу, чтоб дитя знало твоё лицо.",
+      "textSha256": "995d445f319a6ad80d9717e04014e74007b9a6a14cad77d6482169b49d372c0d",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate3",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate3"
+        }
+      ],
+      "file": "lines/dlg_marta__hate3--995d445f31.wav",
+      "mp3": "lines/dlg_marta__hate3--995d445f31.mp3",
+      "seconds": 13.02,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.309998,
+      "rms": 0.055,
+      "gain": 0.63852,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 29.82,
+      "sourceEnd": 42.84,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "969893c3506041b894b9c69dae8695cdc56dfe3aea26a5381d6333a7e05cd73e",
+      "asrText": "я отца не любила это правда боялась я его но тебя убийцу ненавижу еще больше у меня теперь муж и дитя и я не хочу чтоб дитя знала твое лицо",
+      "asrRatio": 0.9508,
+      "asrDifferences": [
+        {
+          "kind": "delete",
+          "expected": "спас",
+          "recognized": ""
+        },
+        {
+          "kind": "replace",
+          "expected": "знало",
+          "recognized": "знала"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta__hate4--3728c88eb5",
+      "text": "Вон отсюда. Вон, пока мужа не позвала!",
+      "textSha256": "3728c88eb523d495f16fd4803ef65e04725a3847c2012edb653c1a7591647064",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta__hate4",
+          "dialogueId": "dlg_marta",
+          "nodeId": "hate4"
+        }
+      ],
+      "file": "lines/dlg_marta__hate4--3728c88eb5.wav",
+      "mp3": "lines/dlg_marta__hate4--3728c88eb5.mp3",
+      "seconds": 3.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.276703,
+      "rms": 0.055,
+      "gain": 0.61046,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 43.74,
+      "sourceEnd": 47.54,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "21ac809f97a336197ad3190ea9b6ca86fb1dc17e1095933cffe851bef6492107",
+      "asrText": "вон отсюда вон пока мужа не позвала",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_innkeeper__usual--3412f89b30",
+      "text": "Заходи, грейся. Пиво тёплое, похлёбка холодная, зато честно предупреждаю.",
+      "textSha256": "3412f89b30ad3994a3661436e53fdbc6d456eb2646a5a92dd26df84fad4f770c",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__usual",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "usual"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__usual--3412f89b30.wav",
+      "mp3": "lines/dlg_marta_innkeeper__usual--3412f89b30.mp3",
+      "seconds": 5.02,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.423553,
+      "rms": 0.055,
+      "gain": 1.02024,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 48.5,
+      "sourceEnd": 53.52,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a0cd6eb750046b2abe809cc7a3ec4661c7eadded5902ae161561fa87269f067f",
+      "asrText": "заходи грейся пиво теплое похлебка холодное зато честно предупредаю",
+      "asrRatio": 0.7778,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "холодная",
+          "recognized": "холодное"
+        },
+        {
+          "kind": "replace",
+          "expected": "предупреждаю",
+          "recognized": "предупредаю"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_innkeeper__usual2--7e793455f4",
+      "text": "Летом у нас тут невест сватают. Со всего берега едут: кто жениться, кто поржать. Вторых больше.",
+      "textSha256": "7e793455f4b203d840eb70a6a4368beeb7988738c8083a060882d5b21430a360",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__usual2",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "usual2"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__usual2--7e793455f4.wav",
+      "mp3": "lines/dlg_marta_innkeeper__usual2--7e793455f4.mp3",
+      "seconds": 7.52,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.39447,
+      "rms": 0.055,
+      "gain": 0.95111,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 54.18,
+      "sourceEnd": 61.7,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "56d393b0da37f368f8ffa83838f166d36861b8ba00983fce093a9c848014118c",
+      "asrText": "летом у нас тут невест сватают со всего берега едут кто жениться кто поржать вторих больше",
+      "asrRatio": 0.9375,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "вторых",
+          "recognized": "вторих"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_innkeeper__busy--61ac17e550",
+      "text": "Не мешай, видишь, народ на взводе!",
+      "textSha256": "61ac17e550a2e6e57b79e9c78ecf988c04e2b1639cc5bc50539bd6750d496acd",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__busy",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "busy"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__busy--61ac17e550.wav",
+      "mp3": "lines/dlg_marta_innkeeper__busy--61ac17e550.mp3",
+      "seconds": 3.48,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.318268,
+      "rms": 0.055,
+      "gain": 0.75406,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 62.8,
+      "sourceEnd": 66.28,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "ce5d36bf965d72622e2d4977cf77acac15e674fe8ecf53637081230b4943377a",
+      "asrText": "не мешай видишь народ на взводе",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_innkeeper__aft_c--9668647178",
+      "text": "Сапожник-то? Мужик тихий, не пьёт. Скучно ей с ним будет, но сытно.",
+      "textSha256": "966864717846a42588f7bff5a822ea30ee52b24ec6d5ac6995d8123071fdce1c",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__aft_c",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "aft_c"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__aft_c--9668647178.wav",
+      "mp3": "lines/dlg_marta_innkeeper__aft_c--9668647178.mp3",
+      "seconds": 5.96,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.43335,
+      "rms": 0.055,
+      "gain": 0.97837,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 67.3,
+      "sourceEnd": 73.26,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "5d7abba9d6d2dd57002276e3dab52403a753290655f4fa6bcd21b2acdc0f494f",
+      "asrText": "сапожник то мужик тихий не пьет скучно ей с ним будет но сытно",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_innkeeper__aft_s--f8958f0d15",
+      "text": "Сидел в углу весь вечер, слова не сказал. А потом встал, и сразу вся таверна протрезвела. До сих пор недостачу по кружкам считаю.",
+      "textSha256": "f8958f0d15f03c39767ed87006b21bd1d9885493c2f849dd7632d87c52b6f815",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__aft_s",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "aft_s"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__aft_s--f8958f0d15.wav",
+      "mp3": "lines/dlg_marta_innkeeper__aft_s--f8958f0d15.mp3",
+      "seconds": 10.08,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.440582,
+      "rms": 0.055,
+      "gain": 1.15578,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 74.0,
+      "sourceEnd": 84.08,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "f3625c4ae082216f780005aa9a70df23bc796d7712eb979eb47d0a6d785cd969",
+      "asrText": "сидел в углу весь вечер слова не сказал а потом встал и сразу всятоверно протрезвела да до сих пор не достачу по кружкам считаю",
+      "asrRatio": 0.8511,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "вся таверна",
+          "recognized": "всятоверно"
+        },
+        {
+          "kind": "insert",
+          "expected": "",
+          "recognized": "да"
+        },
+        {
+          "kind": "replace",
+          "expected": "недостачу",
+          "recognized": "не достачу"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_innkeeper__aft_n--290b5d131f",
+      "text": "Второй год девка ни с чем уходит. Нехорошо это. И смеяться-то никому уже не хотелось.",
+      "textSha256": "290b5d131ff8ec1a84cd327d631567a652875df533c12469e04368a46dc96e89",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_innkeeper__aft_n",
+          "dialogueId": "dlg_marta_innkeeper",
+          "nodeId": "aft_n"
+        }
+      ],
+      "file": "lines/dlg_marta_innkeeper__aft_n--290b5d131f.wav",
+      "mp3": "lines/dlg_marta_innkeeper__aft_n--290b5d131f.mp3",
+      "seconds": 7.14,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.391144,
+      "rms": 0.055,
+      "gain": 0.88575,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 85.04,
+      "sourceEnd": 92.18,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "4e238ebbf9f66ae4efc0065b3d364e2976858d48d25aa76784e40b3437187f92",
+      "asrText": "второй год девка ни с чем уходит нехорошо это и смеяться то никому уже не хотелось",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_lizbet__l--8da7051439",
+      "text": "Сапоги у порога сними. А потом разговаривай.",
+      "textSha256": "8da70514392f530ed190e40764d74ce38800339e89827c7b949001435ddb1718",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_lizbet__l",
+          "dialogueId": "dlg_marta_lizbet",
+          "nodeId": "l"
+        }
+      ],
+      "file": "lines/dlg_marta_lizbet__l--8da7051439.wav",
+      "mp3": "lines/dlg_marta_lizbet__l--8da7051439.mp3",
+      "seconds": 4.26,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.458344,
+      "rms": 0.055,
+      "gain": 1.27444,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 92.84,
+      "sourceEnd": 97.1,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a037b89c9dcafff4a9f78ead87404d4171424bc4b893fb2e6f397b8f718e3147",
+      "asrText": "сапоги у порога сними а потом разговаривай",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_men__m--91203752f6",
+      "text": "Не толкайся, тут все невест смотрят.",
+      "textSha256": "91203752f68f185739768fc06872df0183d2bb99a80b782796dff7fea2610dd6",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_men__m",
+          "dialogueId": "dlg_marta_men",
+          "nodeId": "m"
+        }
+      ],
+      "file": "lines/dlg_marta_men__m--91203752f6.wav",
+      "mp3": "lines/dlg_marta_men__m--91203752f6.mp3",
+      "seconds": 3.42,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.403961,
+      "rms": 0.055,
+      "gain": 1.11837,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 98.28,
+      "sourceEnd": 101.7,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "9aaab47aad5f662eeff380cb58903525f5b1fbbdacc21847a05e461f49ca20a3",
+      "asrText": "не толкайся тут все невест смотрят",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_men__m2--394e70cf51",
+      "text": "Садись, коли место найдёшь. Только не на мою шляпу.",
+      "textSha256": "394e70cf517f5d5f101b21a6b31f2f5f22453056e32ea0d7a40ec8cb9ed4302c",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_men__m2",
+          "dialogueId": "dlg_marta_men",
+          "nodeId": "m2"
+        }
+      ],
+      "file": "lines/dlg_marta_men__m2--394e70cf51.wav",
+      "mp3": "lines/dlg_marta_men__m2--394e70cf51.mp3",
+      "seconds": 4.92,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.403992,
+      "rms": 0.055,
+      "gain": 0.95389,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 102.28,
+      "sourceEnd": 107.2,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a9b56a5c2918492cd17f9a3b499906e0b85c764f6bd0b2a31d82e92131dd9106",
+      "asrText": "садись коли место найдешь только не на мою шляпу",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_men__m3--1bffa50c7c",
+      "text": "Орали мы тогда знатно. Наутро жена спрашивает, чего хрипишь. Сказал: молился.",
+      "textSha256": "1bffa50c7cc113fc81649bc0ce3e4275d3d19241fe69a367e6830b9d2f1857d1",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_men__m3",
+          "dialogueId": "dlg_marta_men",
+          "nodeId": "m3"
+        }
+      ],
+      "file": "lines/dlg_marta_men__m3--1bffa50c7c.wav",
+      "mp3": "lines/dlg_marta_men__m3--1bffa50c7c.mp3",
+      "seconds": 6.68,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.551056,
+      "rms": 0.055,
+      "gain": 1.5386,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 107.2,
+      "sourceEnd": 113.88,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a18f5ce0a05a3811431034a514d1d3482565223eb6f2141ac0c8d5ff9b6c537a",
+      "asrText": "а ралим и тогда знатно на утро жена спрашивает чего хрепишь сказал молился",
+      "asrRatio": 0.5833,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "орали мы",
+          "recognized": "а ралим и"
+        },
+        {
+          "kind": "replace",
+          "expected": "наутро",
+          "recognized": "на утро"
+        },
+        {
+          "kind": "replace",
+          "expected": "хрипишь",
+          "recognized": "хрепишь"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_guests__g--1bb087f1ca",
+      "text": "Похлёбка сегодня удалась. Вчера хуже была, но вчера я об этом молчал.",
+      "textSha256": "1bb087f1cac09b0cbf31217dcc414fc4e2493fd209e07e76807852fce5badd4b",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_guests__g",
+          "dialogueId": "dlg_marta_guests",
+          "nodeId": "g"
+        }
+      ],
+      "file": "lines/dlg_marta_guests__g--1bb087f1ca.wav",
+      "mp3": "lines/dlg_marta_guests__g--1bb087f1ca.mp3",
+      "seconds": 5.88,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.371643,
+      "rms": 0.055,
+      "gain": 1.18628,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 114.84,
+      "sourceEnd": 120.72,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "15f19b167abe31c4be752760f7856ea1f67da0597a6d2567738890bb0732155c",
+      "asrText": "пахлебка сегодня удалась вчеря хуже была но вчеря я об этом молчал",
+      "asrRatio": 0.75,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "похлебка",
+          "recognized": "пахлебка"
+        },
+        {
+          "kind": "replace",
+          "expected": "вчера",
+          "recognized": "вчеря"
+        },
+        {
+          "kind": "replace",
+          "expected": "вчера",
+          "recognized": "вчеря"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_cobbler__c--fd4d0e44ea",
+      "text": "Подмётки у тебя худые. Это я не ругаюсь, это я цену прикидываю.",
+      "textSha256": "fd4d0e44ea1de46f883ec7e2479746a7ee8cb465ca774cb3c228a26d49de0417",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_cobbler__c",
+          "dialogueId": "dlg_marta_cobbler",
+          "nodeId": "c"
+        }
+      ],
+      "file": "lines/dlg_marta_cobbler__c--fd4d0e44ea.wav",
+      "mp3": "lines/dlg_marta_cobbler__c--fd4d0e44ea.mp3",
+      "seconds": 5.9,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.475159,
+      "rms": 0.055,
+      "gain": 1.24837,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 121.52,
+      "sourceEnd": 127.42,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "bc9d7a637107c6d9831b9a17959c8b2ac724b587bbd70bdc484f0a444f58a757",
+      "asrText": "подметки у тебя худые это я не ругаюсь это я цену прикидываю",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_cobbler__c2--f47ffdcbaf",
+      "text": "Руки у неё и правда рабочие. Говорит только много. А я и не против: в мастерской раньше тихо было, как в гробу.",
+      "textSha256": "f47ffdcbaf8b66d23ddbc27513897974b6c91d5abbf9f13a5a0851226d124ac9",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_cobbler__c2",
+          "dialogueId": "dlg_marta_cobbler",
+          "nodeId": "c2"
+        }
+      ],
+      "file": "lines/dlg_marta_cobbler__c2--f47ffdcbaf.wav",
+      "mp3": "lines/dlg_marta_cobbler__c2--f47ffdcbaf.mp3",
+      "seconds": 9.72,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.485535,
+      "rms": 0.055,
+      "gain": 1.19986,
+      "source": "sources/narrator-batch-03/music-139.6s-817c84da8de2.wav",
+      "sourceStart": 128.3,
+      "sourceEnd": 138.02,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "3fda4103dbff2901921c65a47a66db21017f8bb92e9e1f301ad73404c22efc4b",
+      "asrText": "руки у нее и правды рабочие говорит только много а я и не против в мастерской раньше тихо было как в гробу",
+      "asrRatio": 0.9545,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "правда",
+          "recognized": "правды"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_soldier__s2--d9d328906a",
+      "text": "Отцу её скажи: пришлю. С каждого жалованья. Солдат сказал, солдат сделал.",
+      "textSha256": "d9d328906a45c774332a9caca12abbeafb655bec45e08269427b61938ccf5feb",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_soldier__s2",
+          "dialogueId": "dlg_marta_soldier",
+          "nodeId": "s2"
+        }
+      ],
+      "file": "lines/dlg_marta_soldier__s2--d9d328906a.wav",
+      "mp3": "lines/dlg_marta_soldier__s2--d9d328906a.mp3",
+      "seconds": 5.76,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.59079,
+      "rms": 0.055,
+      "gain": 1.62604,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 0.0,
+      "sourceEnd": 5.76,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "21c616bba93229a8249fe7e5c29dfbfe9aba02e9b2cded31518f174e02fbabbd",
+      "asrText": "отцу ее скажи пришлю с каждого жалования солдат сказал солдат сделал",
+      "asrRatio": 0.9091,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "жалованья",
+          "recognized": "жалования"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w0--db54f4db60",
+      "text": "Дом нам староста отдал, пустой стоял. Прежнего хозяина, говорят, зарубили. Из-за дочери. Мы топор его в колодец... то есть старосте отнесли.",
+      "textSha256": "db54f4db60b6288a93761c8bf514a1b21cee5e3d546b6ddd346c74a163e9c8f7",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w0",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w0"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w0--db54f4db60.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w0--db54f4db60.mp3",
+      "seconds": 9.48,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.533081,
+      "rms": 0.055,
+      "gain": 1.77851,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 6.52,
+      "sourceEnd": 16.0,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "742aa708cc564fa23e091de25b3499d8f72e5b4005906bb2b6ba6d8eeab6e64f",
+      "asrText": "дом нам старосто отдал пустой стоял прежнего хозяина говорят зарубили из за дочери мы топор его в колодец то есть старости отнесли",
+      "asrRatio": 0.9091,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "староста",
+          "recognized": "старосто"
+        },
+        {
+          "kind": "replace",
+          "expected": "старосте",
+          "recognized": "старости"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w1--d512b4dc9d",
+      "text": "Дом-то хороший, дёшево достался. Только прежний хозяин тут повесился. Дочь, говорят, с солдатом уехала, он и не снёс.",
+      "textSha256": "d512b4dc9d649676dbe40c76d38d5cf3520528f7a941c6831a47bdc866dcbdb1",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w1",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w1"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w1--d512b4dc9d.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w1--d512b4dc9d.mp3",
+      "seconds": 8.44,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.512512,
+      "rms": 0.055,
+      "gain": 1.75972,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 16.58,
+      "sourceEnd": 25.02,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "84d7767d59c1cb4e233937bca9128f16024f0ee629d79a8c9e4d12a415022170",
+      "asrText": "дом то хороший дешево достался только прежний хозяин тут повесился дочь говорят солдат ему ехала он и не снес",
+      "asrRatio": 0.8421,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "с солдатом уехала",
+          "recognized": "солдат ему ехала"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w2--c657d53870",
+      "text": "Не при детях, жена.",
+      "textSha256": "c657d53870703b72593d23e8e4d752decd9bf292f4ae9685b57705f98b0a2530",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w2",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w2"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w2--c657d53870.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w2--c657d53870.mp3",
+      "seconds": 3.22,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.567139,
+      "rms": 0.055,
+      "gain": 3.32462,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 25.64,
+      "sourceEnd": 28.86,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "125d861fda5f94b5c8ad1bd800a3b140af757ca36902ee634b9b471e23cca84f",
+      "asrText": "не при детях жена",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w3--65a4f40d83",
+      "text": "Тут до нас отец дочь порубил. Марту, кажись. Замуж её никто не взял, вот он и озверел.",
+      "textSha256": "65a4f40d83a0e4bd8073b6cb0eb766adc2b0b686fd64af9be4f471a34dcc6cbb",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w3",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w3"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w3--65a4f40d83.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w3--65a4f40d83.mp3",
+      "seconds": 8.26,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.647247,
+      "rms": 0.055,
+      "gain": 1.70659,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 29.36,
+      "sourceEnd": 37.62,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "0c186be27b95a5301c4a5e5f70f040a643dcc7be91c9e22772e5e35adb5d2f70",
+      "asrText": "тут до нас отец дочь порубил март укажись замуж ее никто не взял вот он и озверел",
+      "asrRatio": 0.8824,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "марту кажись",
+          "recognized": "март укажись"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_tenant_woman__w4--68ac509115",
+      "text": "А ведь кто-то её на тот конкурс водил. Стоял, говорят, и слова не сказал.",
+      "textSha256": "68ac50911527ad2b4329df4123cced24aeeaeb1ac28e78e52a8093aeb2ad2094",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_woman__w4",
+          "dialogueId": "dlg_marta_tenant_woman",
+          "nodeId": "w4"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_woman__w4--68ac509115.wav",
+      "mp3": "lines/dlg_marta_tenant_woman__w4--68ac509115.mp3",
+      "seconds": 6.7,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.494263,
+      "rms": 0.055,
+      "gain": 1.40036,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 38.28,
+      "sourceEnd": 44.98,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "b6f2f899a3c086d347bb0c57ee65d3477ebb1385e2a281270482c26c096542cb",
+      "asrText": "а ведь кто то ее на тот конкурс водил стоял говорят и слова не сказал",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_tenant_man__h--b5dfac44a4",
+      "text": "Крышу вот перекрываю. С женой поговори, она про дом всё уже у соседей вызнала.",
+      "textSha256": "b5dfac44a47a60aec85256f5b5f73711bd6196ba39fb803fda99b643d556959a",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_tenant_man__h",
+          "dialogueId": "dlg_marta_tenant_man",
+          "nodeId": "h"
+        }
+      ],
+      "file": "lines/dlg_marta_tenant_man__h--b5dfac44a4.wav",
+      "mp3": "lines/dlg_marta_tenant_man__h--b5dfac44a4.mp3",
+      "seconds": 6.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.553955,
+      "rms": 0.055,
+      "gain": 1.60868,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 46.06,
+      "sourceEnd": 52.7,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "af62dcaacab572dcd08f5c1eae3f45dd16070a330c327e729e4aeee2df1da630",
+      "asrText": "крышу вот перекрываю с женой поговори она про дом все уже у соседей вызнала",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_burial__g--e3334cb70c",
+      "text": "Проходи, не на что тут смотреть. Сняли мы хозяина с петли. Схороним по-людски, за оградой, под берёзой.",
+      "textSha256": "e3334cb70c4e140e952ce69797e1af15982944460d0c9756e29afbdb439b4280",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_burial__g",
+          "dialogueId": "dlg_marta_burial",
+          "nodeId": "g"
+        }
+      ],
+      "file": "lines/dlg_marta_burial__g--e3334cb70c.wav",
+      "mp3": "lines/dlg_marta_burial__g--e3334cb70c.mp3",
+      "seconds": 8.14,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.61795,
+      "rms": 0.055,
+      "gain": 1.62715,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 53.4,
+      "sourceEnd": 61.54,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "0af86c414029e3c6edafa016873bacb52ef58f8c7dc2517ae719cb0e1948bf66",
+      "asrText": "проходи не надо что тут смотреть сняли мы хозяина с петли схороним полюцкий за оградой под березой",
+      "asrRatio": 0.8571,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "на",
+          "recognized": "надо"
+        },
+        {
+          "kind": "replace",
+          "expected": "по людски",
+          "recognized": "полюцкий"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_report_1__r1--8755ae8565",
+      "text": "Чего такой бледный? Случилось что?",
+      "textSha256": "8755ae85650457a972ad7965748f4bdab397951441ebe840e5217686fc8ed6b3",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r1",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r1"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r1",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r1"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r1--8755ae8565.wav",
+      "mp3": "lines/dlg_marta_report_1__r1--8755ae8565.mp3",
+      "seconds": 3.4,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.612122,
+      "rms": 0.055,
+      "gain": 2.01394,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 62.28,
+      "sourceEnd": 65.68,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "0622120c1acfcef132a06c4489a626ec6c423be1fa81d474e86835819a0d78fc",
+      "asrText": "чего такой бледный случилось что",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_report_1__r2--596967d980",
+      "text": "Тот, что дочь на выдачу отправлял? Вот беда... Ты его не трогал?",
+      "textSha256": "596967d98078c65f865435852b1b56a67d35978d957cfc041c203d5b5f205b2b",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r2",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r2"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r2",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r2"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r2--596967d980.wav",
+      "mp3": "lines/dlg_marta_report_1__r2--596967d980.mp3",
+      "seconds": 5.96,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.546234,
+      "rms": 0.055,
+      "gain": 2.15948,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 66.52,
+      "sourceEnd": 72.48,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "26a6e9f53c9d1edae4fe293cf92b9e5fc842d65647d4fa07756f3f4ec82faf04",
+      "asrText": "тот что дочь на выдачу отправлял вот беда ты его не трогал",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_report_1__r3--6f22507936",
+      "text": "Нет. Дверь была открыта.",
+      "textSha256": "6f22507936a674c9d7a2fff47a383cce5d1f91571f2c27d2271e7422d0cbbc8f",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r3",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r3"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r3",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r3"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r3--6f22507936.wav",
+      "mp3": "lines/dlg_marta_report_1__r3--6f22507936.mp3",
+      "seconds": 3.34,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.617798,
+      "rms": 0.055,
+      "gain": 2.6332,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 72.98,
+      "sourceEnd": 76.32,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "d5a64d0d1ba7b42bb386dff7aa9b45ca4b8ece60cb838499c4c126a354a23162",
+      "asrText": "нет дверь была открыта",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_marta_report_1__r4--4cda69c9c9",
+      "text": "Ладно. Сейчас пошлю людей, снимем и схороним по-людски. Спасибо, что мимо не прошёл.",
+      "textSha256": "4cda69c9c950ccc10c2fd62f4d577147ae53165fd9dec662723db7b92b9d28ff",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_1__r4",
+          "dialogueId": "dlg_marta_report_1",
+          "nodeId": "r4"
+        },
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_report_2__r4",
+          "dialogueId": "dlg_marta_report_2",
+          "nodeId": "r4"
+        }
+      ],
+      "file": "lines/dlg_marta_report_1__r4--4cda69c9c9.wav",
+      "mp3": "lines/dlg_marta_report_1__r4--4cda69c9c9.mp3",
+      "seconds": 6.42,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.559875,
+      "rms": 0.055,
+      "gain": 1.65821,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 77.08,
+      "sourceEnd": 83.5,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "8e511a2fe583abd3a257c6f5c2880da072fd78772d483b2b51e6783d1459edc9",
+      "asrText": "ладно сейчас пошлю у людей снимем мы схороним по людски спасибо что мимо не прошел",
+      "asrRatio": 0.8966,
+      "asrDifferences": [
+        {
+          "kind": "insert",
+          "expected": "",
+          "recognized": "у"
+        },
+        {
+          "kind": "replace",
+          "expected": "и",
+          "recognized": "мы"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik_choice__think--595cde0f68",
+      "text": "Понятно... Любовь зла.",
+      "textSha256": "595cde0f68a2fa79013a711ceb14275e3b52eb27d24c394ddab67c8a60215140",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik_choice__think",
+          "dialogueId": "dlg_lorik_choice",
+          "nodeId": "think"
+        }
+      ],
+      "file": "lines/dlg_lorik_choice__think--595cde0f68.wav",
+      "mp3": "lines/dlg_lorik_choice__think--595cde0f68.mp3",
+      "seconds": 2.7,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.559479,
+      "rms": 0.055,
+      "gain": 5.11115,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 84.36,
+      "sourceEnd": 87.06,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "11b3784b2273c3e0395103d4ffdcc349458197361cdd29f1f1be2103d4401f0a",
+      "asrText": "понятно любовь зла",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__offer--941734feae",
+      "text": "Эй, добрый человек... Не проходи мимо. Монеты не найдётся? Старому солдату на хлеб.",
+      "textSha256": "941734feae811f42de24b16adf37f1652cebc96074f903772ddcb58a9550374e",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__offer",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "offer"
+        }
+      ],
+      "file": "lines/dlg_lorik__offer--941734feae.wav",
+      "mp3": "lines/dlg_lorik__offer--941734feae.mp3",
+      "seconds": 6.24,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.545563,
+      "rms": 0.055,
+      "gain": 2.25498,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 88.12,
+      "sourceEnd": 94.36,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "d04236ecb083af4c4731042dfaba1a81f4f10559eeb91c953fbbbdb9a3b1c748",
+      "asrText": "эй добрый человек не проходи мимо монеты не найдется старому солдату на хлеб",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__no--4f566ca283",
+      "text": "И на том спасибо. Другие хоть сапогом не забывают.",
+      "textSha256": "4f566ca2835d4db4403fbac486ab32eba24228e6adceb88b46b30986a6381382",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__no",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "no"
+        }
+      ],
+      "file": "lines/dlg_lorik__no--4f566ca283.wav",
+      "mp3": "lines/dlg_lorik__no--4f566ca283.mp3",
+      "seconds": 4.78,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.45047,
+      "rms": 0.055,
+      "gain": 2.05075,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 95.18,
+      "sourceEnd": 99.96,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "1584914f571eb5889902fcc800ae85962284eb8ee306cb41af7a617f76132600",
+      "asrText": "и на том спасибо другие хоть сапогом не забывают",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__thanks--d0b3759900",
+      "text": "Пять золотых... Благодарю. А знаешь, у меня ведь тоже было оружие. И я мог нехило сражаться. Не веришь?",
+      "textSha256": "d0b37599007c4d5194fb6018192e455a6f5bae609c3dd8c50b02b17189c2c311",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__thanks",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "thanks"
+        }
+      ],
+      "file": "lines/dlg_lorik__thanks--d0b3759900.wav",
+      "mp3": "lines/dlg_lorik__thanks--d0b3759900.mp3",
+      "seconds": 8.14,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.666077,
+      "rms": 0.055,
+      "gain": 1.66955,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 100.8,
+      "sourceEnd": 108.94,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "d573d9c327900c408cf73bbaa61edb137e32e76d637aaf2bdbe2e933ecfb0734",
+      "asrText": "пять золотых благодарю а знаешь у меня ведь тоже было оружие я мог нехило сражаться не веришь",
+      "asrRatio": 0.9714,
+      "asrDifferences": [
+        {
+          "kind": "delete",
+          "expected": "и",
+          "recognized": ""
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__beggar--16e1b91796",
+      "text": "Ну да. Никому не интересны.",
+      "textSha256": "16e1b91796e0c8140ba438f026ea739018d92226851c1c6aa63d4101b1fd0d98",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__beggar",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "beggar"
+        }
+      ],
+      "file": "lines/dlg_lorik__beggar--16e1b91796.wav",
+      "mp3": "lines/dlg_lorik__beggar--16e1b91796.mp3",
+      "seconds": 3.96,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.799988,
+      "rms": 0.042978,
+      "gain": 2.80278,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 108.94,
+      "sourceEnd": 112.9,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "ad680099341468b74d643675168a16900670ec81574bf15583e4bec6264b78fc",
+      "asrText": "ну да никому не интересно",
+      "asrRatio": 0.8,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "интересны",
+          "recognized": "интересно"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__more--e929cd8c6a",
+      "text": "Опять ты. Монету я помню. Дослушать пришёл?",
+      "textSha256": "e929cd8c6af72364a3e8f1a4ca134bd6d4ba01494437a58cc78020d46a161be9",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__more",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "more"
+        }
+      ],
+      "file": "lines/dlg_lorik__more--e929cd8c6a.wav",
+      "mp3": "lines/dlg_lorik__more--e929cd8c6a.mp3",
+      "seconds": 5.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.772339,
+      "rms": 0.055,
+      "gain": 1.86035,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 112.9,
+      "sourceEnd": 118.0,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "41f2d298e97063940ae6f03bfcb1c28782efca1a0d15ac0bca8b186e454ff551",
+      "asrText": "опять ты монету я помню дослушать пришел",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__story--823bdb36fb",
+      "text": "Лет пятнадцать назад, в пустыне. Один маг попросил с ним... хотя не важно. Важно, что там скелет. Да-да, нечисть, мать его!",
+      "textSha256": "823bdb36fb1ca33b604b7273bd331d88a29306c5a4cef48c0f76d900dc075109",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__story",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "story"
+        }
+      ],
+      "file": "lines/dlg_lorik__story--823bdb36fb.wav",
+      "mp3": "lines/dlg_lorik__story--823bdb36fb.mp3",
+      "seconds": 10.14,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.686188,
+      "rms": 0.055,
+      "gain": 1.46353,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 118.0,
+      "sourceEnd": 128.14,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "16a445c450103fb692cf30e0375880d81e6221b1e51a4986dfa0589753472f8f",
+      "asrText": "лет 15 назад в пустыне один маг пропасил с ним хотя не важно важно что там скелет да да не чистить мать его",
+      "asrRatio": 0.8444,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "пятнадцать",
+          "recognized": "15"
+        },
+        {
+          "kind": "replace",
+          "expected": "попросил",
+          "recognized": "пропасил"
+        },
+        {
+          "kind": "replace",
+          "expected": "нечисть",
+          "recognized": "не чистить"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__story2--494a00e3d3",
+      "text": "Мага он порешил, а я сбежал. Потом меня из гильдии вышвырнули, понимаешь? Вот так вся моя жизнь под откос и пошла.",
+      "textSha256": "494a00e3d311ef8d8c57ba8ff086973d9a9adf0368db4ac5fe05d377210325e1",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__story2",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "story2"
+        }
+      ],
+      "file": "lines/dlg_lorik__story2--494a00e3d3.wav",
+      "mp3": "lines/dlg_lorik__story2--494a00e3d3.mp3",
+      "seconds": 10.44,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.732086,
+      "rms": 0.055,
+      "gain": 1.59093,
+      "source": "sources/narrator-batch-04/music-140.1s-20c330d841f5.wav",
+      "sourceStart": 128.14,
+      "sourceEnd": 138.58,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "028d50f05fc964586fc4b95e7a8053741acc5455a7c35cd63928911a1410299e",
+      "asrText": "мага он порешил а я сбежал потом меня из гильдии вышвырнули понимаешь вот так вся моя жизнь под откосы пошла",
+      "asrRatio": 0.9268,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "откос и",
+          "recognized": "откосы"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__story3--41e5a822b7",
+      "text": "Маг подох, а мантия и посох его там так и лежат. Хочешь, место покажу? Вдруг угондошишь скелета. Может, и мне что-то принесёшь?",
+      "textSha256": "41e5a822b797dff355a4322450fe2226e0cadb0725e664a20537793c8e32f812",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__story3",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "story3"
+        }
+      ],
+      "file": "lines/dlg_lorik__story3--41e5a822b7.wav",
+      "mp3": "lines/dlg_lorik__story3--41e5a822b7.mp3",
+      "seconds": 9.96,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.585236,
+      "rms": 0.055,
+      "gain": 1.92795,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 0.0,
+      "sourceEnd": 9.96,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "fe43be854d3983744bfd5b1b5f35543c0ac6839cdba2416086291959cdce3631",
+      "asrText": "мак падох а мантии и посох его там так и лежат хочешь место покажу вдруг уган дошишь скелета может и мне что то принесешь",
+      "asrRatio": 0.8085,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "маг подох",
+          "recognized": "мак падох"
+        },
+        {
+          "kind": "replace",
+          "expected": "мантия",
+          "recognized": "мантии"
+        },
+        {
+          "kind": "replace",
+          "expected": "угондошишь",
+          "recognized": "уган дошишь"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__shame--5095b22322",
+      "text": "Чести... Я её там и оставил. Рядом с магом. Может, схожу да заберу.",
+      "textSha256": "5095b223226ecfed4176550c0ec60252b27fbc88a2cd97f88fb573c36c46c7d3",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__shame",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "shame"
+        }
+      ],
+      "file": "lines/dlg_lorik__shame--5095b22322.wav",
+      "mp3": "lines/dlg_lorik__shame--5095b22322.mp3",
+      "seconds": 8.04,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.624725,
+      "rms": 0.055,
+      "gain": 1.99804,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 10.54,
+      "sourceEnd": 18.58,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "613da7ae0b2c00d0806ee3752ec8ef3b48ac79d8ece2d2d5cf74e02a8439edd6",
+      "asrText": "чести я ее там и оставил рядом с магом может схожу да заберу а",
+      "asrRatio": 0.963,
+      "asrDifferences": [
+        {
+          "kind": "insert",
+          "expected": "",
+          "recognized": "а"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__attacked--fef8f965fd",
+      "text": "А... вот ты из каких. Ну давай. Хоть кто-то дело до конца доведёт.",
+      "textSha256": "fef8f965fd0a228656c25f7a93afa4550bc2ff770dc2c90a203fce9cc1b8a6ee",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__attacked",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "attacked"
+        }
+      ],
+      "file": "lines/dlg_lorik__attacked--fef8f965fd.wav",
+      "mp3": "lines/dlg_lorik__attacked--fef8f965fd.mp3",
+      "seconds": 5.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.681366,
+      "rms": 0.055,
+      "gain": 1.68813,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 18.58,
+      "sourceEnd": 24.22,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "05845de319211e26d95822239d7861e6fd5eaa398b006e2b4e7a8f633fc3022f",
+      "asrText": "а вот ты из каких ну давай хоть кто то дело до конца доведет",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__later--beb7382b53",
+      "text": "Хорошо. Я буду на этом же месте.",
+      "textSha256": "beb7382b53cacd2c420a6f898e9a367c0eff55128bf0c9b61ba044e61cc82b8c",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__later",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "later"
+        }
+      ],
+      "file": "lines/dlg_lorik__later--beb7382b53.wav",
+      "mp3": "lines/dlg_lorik__later--beb7382b53.mp3",
+      "seconds": 4.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.585297,
+      "rms": 0.055,
+      "gain": 1.76983,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 25.02,
+      "sourceEnd": 29.02,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "3526159520f5cf78c9c60a37acda16e632057de2d575eaa395b7b646718fdf6f",
+      "asrText": "хорошо я буду на этом же месте",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__thought--59904d0700",
+      "text": "Ну что? Подумал?",
+      "textSha256": "59904d070060f6f1e13db800bf0c4ceea9bc989e025b33643073bb1e35f1b4be",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__thought",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "thought"
+        }
+      ],
+      "file": "lines/dlg_lorik__thought--59904d0700.wav",
+      "mp3": "lines/dlg_lorik__thought--59904d0700.mp3",
+      "seconds": 2.92,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.411316,
+      "rms": 0.055,
+      "gain": 2.94608,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 29.84,
+      "sourceEnd": 32.76,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "c01aa865a210b1b7d8cb3982ff0c399fb80464325601ace148b2d69631e90aa9",
+      "asrText": "ну что подумал",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__nope--a5fb7ae6b5",
+      "text": "Дело хозяйское. Скелет никуда не денется. И я тоже.",
+      "textSha256": "a5fb7ae6b5ae14cc884131a00e8daf2811366f1f4e290182f7093570b195abcb",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__nope",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "nope"
+        }
+      ],
+      "file": "lines/dlg_lorik__nope--a5fb7ae6b5.wav",
+      "mp3": "lines/dlg_lorik__nope--a5fb7ae6b5.mp3",
+      "seconds": 4.98,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.566772,
+      "rms": 0.055,
+      "gain": 1.49813,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 33.4,
+      "sourceEnd": 38.38,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "73da87bb0df557cf2b9eb3a602aad24c9e1a9120bf245f8d17a5b185ed9f85fa",
+      "asrText": "дело хаяйское скелет никуда не денется и я тоже",
+      "asrRatio": 0.8889,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "хозяйское",
+          "recognized": "хаяйское"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__show--b6cfc94a9e",
+      "text": "Вот где-то тут, далеко на юге, в песках. Развалины, а за ними дом, его песком занесло, но вход видать. Ты только поосторожней: скелет реально могучий какой-то. Магия как-никак, не фокусы там какие-то.",
+      "textSha256": "b6cfc94a9e8c246fd815b1566070defa93bf6bea4c63e4ed251ebc297ff5a751",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__show",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "show"
+        }
+      ],
+      "file": "lines/dlg_lorik__show--b6cfc94a9e.wav",
+      "mp3": "lines/dlg_lorik__show--b6cfc94a9e.mp3",
+      "seconds": 13.5,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.483826,
+      "rms": 0.054999,
+      "gain": 1.14284,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 39.4,
+      "sourceEnd": 52.9,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "1b8afd1f3b31b68378aec88a9cfb941d80a996ee8f8196059cf3296d3272f7f4",
+      "asrText": "вот где то тут далеко на юге в песках развалены а за ними дом его песком занесло но вход видать ты только поосторожней скелет реально могучий какой то магия как никак не фокусы там какие то",
+      "asrRatio": 0.9722,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "развалины",
+          "recognized": "развалены"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__wait--c58ef9726e",
+      "text": "Ещё живой? И он, выходит, тоже. Развалины далеко на юге, в песках Тел'фарена. Место я тебе отметил.",
+      "textSha256": "c58ef9726e7e4a2fb02d188d638e361d325828928dc62bd16abee80cb3e44474",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__wait",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "wait"
+        }
+      ],
+      "file": "lines/dlg_lorik__wait--c58ef9726e.wav",
+      "mp3": "lines/dlg_lorik__wait--c58ef9726e.mp3",
+      "seconds": 7.82,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.472748,
+      "rms": 0.055,
+      "gain": 1.5127,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 53.82,
+      "sourceEnd": 61.64,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "2267ca542ebc52e5e92896704aead9bb941f522567bb12166e03a63671a1a047",
+      "asrText": "еще живой и он выходит тоже развалены далеко на юге в песках тельфорена место я тебя отметил",
+      "asrRatio": 0.8,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "развалины",
+          "recognized": "развалены"
+        },
+        {
+          "kind": "replace",
+          "expected": "тел фарена",
+          "recognized": "тельфорена"
+        },
+        {
+          "kind": "replace",
+          "expected": "тебе",
+          "recognized": "тебя"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__back--3b31fe2bf4",
+      "text": "Вернулся... Живой. И как там? Угондошил?",
+      "textSha256": "3b31fe2bf4688b5c3845c1e10d01aecdbf0867984488ce659034377a0e92d400",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__back",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "back"
+        }
+      ],
+      "file": "lines/dlg_lorik__back--3b31fe2bf4.wav",
+      "mp3": "lines/dlg_lorik__back--3b31fe2bf4.mp3",
+      "seconds": 3.74,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.599548,
+      "rms": 0.055,
+      "gain": 1.33173,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 62.5,
+      "sourceEnd": 66.24,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "eeb8464202ad97cf13b5630fb41c6bf2d879abda3f372f083a969e8f29a5c514",
+      "asrText": "вернулся живой и как там угон дошел",
+      "asrRatio": 0.7692,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "угондошил",
+          "recognized": "угон дошел"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__took--21872d13dc",
+      "text": "Погоди... и всё? Ни о чём не спросишь?",
+      "textSha256": "21872d13dc0b156d084c5a9a7f5b35c58234958297735343416b09965ffd3578",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__took",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "took"
+        }
+      ],
+      "file": "lines/dlg_lorik__took--21872d13dc.wav",
+      "mp3": "lines/dlg_lorik__took--21872d13dc.mp3",
+      "seconds": 4.46,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.502716,
+      "rms": 0.055,
+      "gain": 1.31469,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 67.02,
+      "sourceEnd": 71.48,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a83332cbf9131990120bb0630e2655a734cf06bbe342e5e7c30505cee246e31a",
+      "asrText": "погоди и все ни о чем не спросишь",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__took2--906c83eba8",
+      "text": "Тогда я сам скажу. Пятнадцать лет вру, что он был воин и нежить. А это она была. Его она. Ступай, пока я не передумал и не взвыл.",
+      "textSha256": "906c83eba85ff06213483c664861cea8cb3b6b7583fa084287b34a65f8ad6a87",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__took2",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "took2"
+        }
+      ],
+      "file": "lines/dlg_lorik__took2--906c83eba8.wav",
+      "mp3": "lines/dlg_lorik__took2--906c83eba8.mp3",
+      "seconds": 11.58,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.529297,
+      "rms": 0.055,
+      "gain": 1.03071,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 72.28,
+      "sourceEnd": 83.86,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "467761cbfe9ebffc4c6907b039544be943d56fe804490f3afd8dbcef20be734e",
+      "asrText": "тогда я сам скажу 15 лет вру что он был воин и нежить а это она была его она ступай пока я не передумал и не звыл",
+      "asrRatio": 0.9259,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "пятнадцать",
+          "recognized": "15"
+        },
+        {
+          "kind": "replace",
+          "expected": "взвыл",
+          "recognized": "звыл"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__truth--9fe27ab02c",
+      "text": "Нет... Откуда тебе это известно?",
+      "textSha256": "9fe27ab02cf62423734a1c36df484136b0323386bc78037abfdbbe4266928297",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth--9fe27ab02c.wav",
+      "mp3": "lines/dlg_lorik__truth--9fe27ab02c.mp3",
+      "seconds": 3.4,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.386017,
+      "rms": 0.055,
+      "gain": 1.80326,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 84.72,
+      "sourceEnd": 88.12,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "29766529e385253336232b4e7e44f9efdcfb0afb3e8dcb9b1487ffb5d4b88231",
+      "asrText": "нет откуда тебе это известно",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__truth2--3fa8f9d826",
+      "text": "Из его записной книжки. Там и твоё имя есть.",
+      "textSha256": "3fa8f9d8267cfe8ad5df612c6bd3a6a87fdfeb213711f4398e4bb35a82bb3ad3",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth2",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth2"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth2--3fa8f9d826.wav",
+      "mp3": "lines/dlg_lorik__truth2--3fa8f9d826.mp3",
+      "seconds": 4.72,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.455017,
+      "rms": 0.055,
+      "gain": 1.26329,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 89.16,
+      "sourceEnd": 93.88,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "6d49a42b760d04d0d043861ada3e1b2721e308aa9d9f5c534e73fffd32a2c5a0",
+      "asrText": "из его записной книжки там и твое имя есть",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__truth3--95a16464a0",
+      "text": "Моя задача была схватить этого скелета, и всё. Живьём, если так можно сказать. В клетку и на корабль. Но не вышло...",
+      "textSha256": "95a16464a0026fe9187d8ed2b8906f9d9fac61944894c272e6ca464d913ae5a0",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth3",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth3"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth3--95a16464a0.wav",
+      "mp3": "lines/dlg_lorik__truth3--95a16464a0.mp3",
+      "seconds": 9.4,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.60434,
+      "rms": 0.055,
+      "gain": 1.34052,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 94.72,
+      "sourceEnd": 104.12,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "0a0fc6c85464a046b4de265324bb38d9b124e0001bf10ff4bb488ba3dc4fa5b5",
+      "asrText": "моя задача была схватить этого скелета и все живьем если так можно сказать в клетку и на корабль но не вышло",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__truth4--21e5ce1bae",
+      "text": "Он к ней без оружия пошёл. Руки протянул. А я увидел кости и ударил. Вот тогда она и рассыпалась в первый раз. А как собралась, никого уже не узнавала.",
+      "textSha256": "21e5ce1bae0434162dbe9c41fb4abe3418f7485f762e93f9fa6ef2464023617c",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__truth4",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "truth4"
+        }
+      ],
+      "file": "lines/dlg_lorik__truth4--21e5ce1bae.wav",
+      "mp3": "lines/dlg_lorik__truth4--21e5ce1bae.mp3",
+      "seconds": 12.28,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.504181,
+      "rms": 0.055,
+      "gain": 1.13657,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 105.0,
+      "sourceEnd": 117.28,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "5f73d33cb9fe14eb7e87842da1470b277ceb183d2033ec5bc2ffc432caf9d6b9",
+      "asrText": "он к ней без оружия пошел руки протянул а я увидел кости и ударил вот тогда она и рассыпалась в первый раз а как собралась никого уже не узнавала",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__things--3fbe92a4bd",
+      "text": "Её посох... Нет, пропивать я его не стану. Отнесу в Сад Аурелии, лекарям. Должен же я хоть что-то довезти до места.",
+      "textSha256": "3fbe92a4bdc94c6a10ee585b5a06905cbf8cee0b188f5a74db08460c3c926995",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__things",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "things"
+        }
+      ],
+      "file": "lines/dlg_lorik__things--3fbe92a4bd.wav",
+      "mp3": "lines/dlg_lorik__things--3fbe92a4bd.mp3",
+      "seconds": 9.6,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.544708,
+      "rms": 0.055,
+      "gain": 1.58355,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 117.8,
+      "sourceEnd": 127.4,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "de9cb9eb1a41bbdb40605f454ad22f71df83243a7847d49c6fe6f9d7b8a989f0",
+      "asrText": "ее посох нет пропивать я в анистану отнесу в саду урелии лекарям должен же я хоть что то довести до места",
+      "asrRatio": 0.7442,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "его не стану",
+          "recognized": "в анистану"
+        },
+        {
+          "kind": "replace",
+          "expected": "сад аурелии",
+          "recognized": "саду урелии"
+        },
+        {
+          "kind": "replace",
+          "expected": "довезти",
+          "recognized": "довести"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__gold--c9042c0dad",
+      "text": "Сто золотых. Столько же он мне тогда вперёд дал... Куплю лопату. Похороню их по-людски, рядом. А на остальное и напиться не грех.",
+      "textSha256": "c9042c0dad2da6a6e76f2c8649929047cdec8feb4eb7cd82eff75eb96a149f77",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__gold",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "gold"
+        }
+      ],
+      "file": "lines/dlg_lorik__gold--c9042c0dad.wav",
+      "mp3": "lines/dlg_lorik__gold--c9042c0dad.mp3",
+      "seconds": 9.68,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.486298,
+      "rms": 0.055,
+      "gain": 1.23109,
+      "source": "sources/narrator-batch-05/music-139.6s-2a9661f6c62d.wav",
+      "sourceStart": 128.4,
+      "sourceEnd": 138.08,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "020b3db8ceca75be77883c728748b7dc16368bae849f3cbf062f63f34076e73d",
+      "asrText": "сто золотых столько же он мне тогда вперед дал куплю лопату похороню их по людски рядом она остальной и на пицце не грех",
+      "asrRatio": 0.8261,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "а",
+          "recognized": "она остальной и"
+        },
+        {
+          "kind": "replace",
+          "expected": "остальное и напиться",
+          "recognized": "пицце"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__nothing--f08f05cd3b",
+      "text": "И не спорю. Я себе это пятнадцать лет говорю, только молча. Спасибо, что вслух.",
+      "textSha256": "f08f05cd3b4be379f0f2678776f7ae8d1ed247a7701fc4a93660a42860a31914",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__nothing",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "nothing"
+        }
+      ],
+      "file": "lines/dlg_lorik__nothing--f08f05cd3b.wav",
+      "mp3": "lines/dlg_lorik__nothing--f08f05cd3b.mp3",
+      "seconds": 6.92,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.588837,
+      "rms": 0.055,
+      "gain": 1.68355,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 0.0,
+      "sourceEnd": 6.92,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "2013e90a8c3066a84879e22954abd126419da72e060d6d4e984102597ca1441f",
+      "asrText": "и не спорю я себе это пятнадцать лет говорю только молча спасибо что вслух",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__stays--3eae8df8ca",
+      "text": "Иди. Мне тут ещё сидеть.",
+      "textSha256": "3eae8df8cafc4c6b558e60e1c5fc165efd29f85a7ffdfa3de946b30582042683",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__stays",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "stays"
+        }
+      ],
+      "file": "lines/dlg_lorik__stays--3eae8df8ca.wav",
+      "mp3": "lines/dlg_lorik__stays--3eae8df8ca.mp3",
+      "seconds": 3.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.529114,
+      "rms": 0.055,
+      "gain": 3.51759,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 7.46,
+      "sourceEnd": 11.1,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "2cc6d0eb77c933711e63147133a99897fc715439ddaeda3142735085b3f98b1b",
+      "asrText": "иди мне тут еще сидеть",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__closed--084cbfbd2b",
+      "text": "А, это ты... Не нашёл, значит? Ну и ладно. Может, и к лучшему.",
+      "textSha256": "084cbfbd2bdc898b88da941d5e6072bdf9cad89c8ddbd8e4177b616d0f1b294d",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__closed",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "closed"
+        }
+      ],
+      "file": "lines/dlg_lorik__closed--084cbfbd2b.wav",
+      "mp3": "lines/dlg_lorik__closed--084cbfbd2b.mp3",
+      "seconds": 6.38,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.529114,
+      "rms": 0.055,
+      "gain": 1.81498,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 11.88,
+      "sourceEnd": 18.26,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "f9f669ce104e9b8f732a049c3f12f0bd226d2aeef13cd8c4eb3cb371eab62e23",
+      "asrText": "а это ты не нашел значит ну и ладно может и к лучшему",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "dlg_lorik__shamed--85ce959aac",
+      "text": "Чего тебе ещё? Про честь я понял.",
+      "textSha256": "85ce959aac83aa7ca671a6735c1d0a9ec9a822a0fc1164318c93bb9449c94ce6",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__shamed",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "shamed"
+        }
+      ],
+      "file": "lines/dlg_lorik__shamed--85ce959aac.wav",
+      "mp3": "lines/dlg_lorik__shamed--85ce959aac.mp3",
+      "seconds": 3.76,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.610046,
+      "rms": 0.055,
+      "gain": 1.74134,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 19.48,
+      "sourceEnd": 23.24,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "52f201473462e999697fca409addd355cd2db742be65a359669f17fb4b86a461",
+      "asrText": "чего тебе еще про честь я помнил",
+      "asrRatio": 0.8571,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "понял",
+          "recognized": "помнил"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_lorik__goes--75119476e1",
+      "text": "Собираюсь понемногу. Дорога длинная.",
+      "textSha256": "75119476e137e8a926d2109a936dae366bcf6ce3ee181f7f50dd3a943b740f71",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_lorik__goes",
+          "dialogueId": "dlg_lorik",
+          "nodeId": "goes"
+        }
+      ],
+      "file": "lines/dlg_lorik__goes--75119476e1.wav",
+      "mp3": "lines/dlg_lorik__goes--75119476e1.mp3",
+      "seconds": 2.64,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.529633,
+      "rms": 0.055,
+      "gain": 1.45418,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 24.04,
+      "sourceEnd": 26.68,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "627f1d2b4d8b61428abf9ebc8ea4e03b8cc5e315d5c2cd331c392cbf03205f21",
+      "asrText": "собираюсь понемногу дорога длинная",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "quest_bandit_hunt__offerText--6aca52536b",
+      "text": "Убей трёх зайцев и двух оленей.",
+      "textSha256": "6aca52536b4a360c9f17ff607e2fe9236c1cdf5f313ad02c4f311eef679b433e",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_bandit_hunt__offerText",
+          "questId": "quest_bandit_hunt",
+          "field": "offerText"
+        }
+      ],
+      "file": "lines/quest_bandit_hunt__offerText--6aca52536b.wav",
+      "mp3": "lines/quest_bandit_hunt__offerText--6aca52536b.mp3",
+      "seconds": 4.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.498627,
+      "rms": 0.055,
+      "gain": 1.61581,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 26.68,
+      "sourceEnd": 31.48,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "fb227edafca494533e270ab9b98c3fc0b41b1fa6295e6b9add77624157022a21",
+      "asrText": "убей трех зайцев и двух олений",
+      "asrRatio": 0.8333,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "оленей",
+          "recognized": "олений"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "quest_bandit_hunt__progressText--c7e78ed3fc",
+      "text": "Зайцы и олени ещё бегают. Иди.",
+      "textSha256": "c7e78ed3fc4c6c7ab5619a7e3e68b6841ea279c665c2184b3700466d32800625",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_bandit_hunt__progressText",
+          "questId": "quest_bandit_hunt",
+          "field": "progressText"
+        }
+      ],
+      "file": "lines/quest_bandit_hunt__progressText--c7e78ed3fc.wav",
+      "mp3": "lines/quest_bandit_hunt__progressText--c7e78ed3fc.mp3",
+      "seconds": 3.76,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.478699,
+      "rms": 0.055,
+      "gain": 1.24687,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 32.32,
+      "sourceEnd": 36.08,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "4977385255e7b2337f89f6e92f87cfae7233533a500596bb023d466cf9251b98",
+      "asrText": "зайцы и олени еще бегают иди",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "quest_bandit_hunt__completeText--16a2c48334",
+      "text": "Чисто сработано. Вот твоя доля. А ночью держись подальше от свиней.",
+      "textSha256": "16a2c4833465985f97274bce38cbcf81ac77f6a9cfe6f8b20feee4c3fb822ebb",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_bandit_hunt__completeText",
+          "questId": "quest_bandit_hunt",
+          "field": "completeText"
+        }
+      ],
+      "file": "lines/quest_bandit_hunt__completeText--16a2c48334.wav",
+      "mp3": "lines/quest_bandit_hunt__completeText--16a2c48334.mp3",
+      "seconds": 5.86,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.494049,
+      "rms": 0.055,
+      "gain": 1.3854,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 36.9,
+      "sourceEnd": 42.76,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "7957a326b5b03609e2db959cf429485ee44a1b995e07415a551b8369cb3bc340",
+      "asrText": "чисто сработано вот твоя доля а ночью держись подальше от свиней",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "quest_marta_na_vydachu__offerText--e4999e432d",
+      "text": "Доведи мою Марту до деревни на берегу.",
+      "textSha256": "e4999e432d3697d992174eaa9d5f4457360126a4f59ea448555e67f42a7d38c9",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_marta_na_vydachu__offerText",
+          "questId": "quest_marta_na_vydachu",
+          "field": "offerText"
+        }
+      ],
+      "file": "lines/quest_marta_na_vydachu__offerText--e4999e432d.wav",
+      "mp3": "lines/quest_marta_na_vydachu__offerText--e4999e432d.mp3",
+      "seconds": 4.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.367401,
+      "rms": 0.055,
+      "gain": 0.87781,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 43.5,
+      "sourceEnd": 47.6,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "69749f3677435d9237b4007f8c2f430d12cff6efc4e0838dbfd5dacd2b6be137",
+      "asrText": "доведи мою марту до деревни на берегу",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "quest_marta_na_vydachu__progressText--2049da3987",
+      "text": "Береги её.",
+      "textSha256": "2049da3987466a4732f4cd8939a04c3b78056f7e27b7626489536d838d7042b7",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_marta_na_vydachu__progressText",
+          "questId": "quest_marta_na_vydachu",
+          "field": "progressText"
+        }
+      ],
+      "file": "lines/quest_marta_na_vydachu__progressText--2049da3987.wav",
+      "mp3": "lines/quest_marta_na_vydachu__progressText--2049da3987.mp3",
+      "seconds": 2.12,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.301392,
+      "rms": 0.055,
+      "gain": 1.10839,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 48.54,
+      "sourceEnd": 50.66,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "fbbb171c671ac6cdb64d5e0901e19ae4c32cfed73e5e91c2aca6ad7be297287c",
+      "asrText": "береги и я",
+      "asrRatio": 0.4,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "ее",
+          "recognized": "и я"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "quest_marta_na_vydachu__completeText--062ab07278",
+      "text": "Выдача есть выдача.",
+      "textSha256": "062ab072786996dbf8a07c5bb8415bbe0573491b70080926587a0637ac23403a",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_marta_na_vydachu__completeText",
+          "questId": "quest_marta_na_vydachu",
+          "field": "completeText"
+        }
+      ],
+      "file": "lines/quest_marta_na_vydachu__completeText--062ab07278.wav",
+      "mp3": "lines/quest_marta_na_vydachu__completeText--062ab07278.mp3",
+      "seconds": 4.68,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.396362,
+      "rms": 0.055,
+      "gain": 1.16205,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 50.66,
+      "sourceEnd": 55.34,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "1d09b4909be90138e87d0341670ddddf76b9dbd576c81eac38a3930602673ede",
+      "asrText": "выдача есть выдача",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "quest_lorik_pavshie__offerText--dd03ea7569",
+      "text": "Угондошь скелета.",
+      "textSha256": "dd03ea75692488a0693b7868175128d212453ae3ea393e5c991783ba7f176302",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_lorik_pavshie__offerText",
+          "questId": "quest_lorik_pavshie",
+          "field": "offerText"
+        }
+      ],
+      "file": "lines/quest_lorik_pavshie__offerText--dd03ea7569.wav",
+      "mp3": "lines/quest_lorik_pavshie__offerText--dd03ea7569.mp3",
+      "seconds": 2.56,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.352539,
+      "rms": 0.055,
+      "gain": 0.83631,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 55.64,
+      "sourceEnd": 58.2,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "1cd5ff9402cd35ea06a2ce4df1b9f5895eda931704fd82b94073fbc96464e223",
+      "asrText": "угандожский лето",
+      "asrRatio": 0.0,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "угондошь скелета",
+          "recognized": "угандожский лето"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "quest_lorik_pavshie__progressText--da345585fe",
+      "text": "Развалины далеко на юге, в песках Тел'фарена.",
+      "textSha256": "da345585fe5d6226f45eeb0b03e0857627e4e12c5daeae9c23e1b4934678c57f",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_lorik_pavshie__progressText",
+          "questId": "quest_lorik_pavshie",
+          "field": "progressText"
+        }
+      ],
+      "file": "lines/quest_lorik_pavshie__progressText--da345585fe.wav",
+      "mp3": "lines/quest_lorik_pavshie__progressText--da345585fe.mp3",
+      "seconds": 4.02,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.395782,
+      "rms": 0.055,
+      "gain": 0.84508,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 59.18,
+      "sourceEnd": 63.2,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "82820f5966ffd23cfd28f2ca07b04b2044a2df00d160dbed27803d719d74d9bc",
+      "asrText": "развалины далеко на юге в песках тельфорена",
+      "asrRatio": 0.8,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "тел фарена",
+          "recognized": "тельфорена"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "quest_lorik_pavshie__completeText--036425cb5f",
+      "text": "Любовь зла.",
+      "textSha256": "036425cb5fc896a0e0341c01a31c9293f4b58d4ac0fa0555e24da82756f63fd3",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "quest_talk_fallback",
+          "id": "quest_lorik_pavshie__completeText",
+          "questId": "quest_lorik_pavshie",
+          "field": "completeText"
+        }
+      ],
+      "file": "lines/quest_lorik_pavshie__completeText--036425cb5f.wav",
+      "mp3": "lines/quest_lorik_pavshie__completeText--036425cb5f.mp3",
+      "seconds": 2.34,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.2547,
+      "rms": 0.055,
+      "gain": 0.94933,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 64.2,
+      "sourceEnd": 66.54,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "9cb317b607ab50417a897bf2a361c947118bf93a472f1a75c09894bac83324a4",
+      "asrText": "любовь зла",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "shop_show--dbbd0677a5",
+      "text": "Посмотри мои товары.",
+      "textSha256": "dbbd0677a5d33105b898cc678985b732d5278252e05195d5b0ccc5989178df7e",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "shop_show",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.cs",
+          "event": "OpenShop"
+        }
+      ],
+      "file": "lines/shop_show--dbbd0677a5.wav",
+      "mp3": "lines/shop_show--dbbd0677a5.mp3",
+      "seconds": 2.62,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.398468,
+      "rms": 0.055,
+      "gain": 0.90509,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 67.68,
+      "sourceEnd": 70.3,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "0c35baa903ab2e72d30be55ee7344fb81453df8c5ebde852a8a06cff1844907f",
+      "asrText": "посмотри мои товары",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "stall_baker--5756d07168",
+      "text": "Ещё тёплое! Выбирай.",
+      "textSha256": "5756d0716823b8335e7b5b0531ba7c591d7ebef236437119a6dae1f64ecdf89c",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stall_baker",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "OpenStall/baker"
+        }
+      ],
+      "file": "lines/stall_baker--5756d07168.wav",
+      "mp3": "lines/stall_baker--5756d07168.mp3",
+      "seconds": 2.72,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.472748,
+      "rms": 0.055,
+      "gain": 1.69976,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 71.38,
+      "sourceEnd": 74.1,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "71789663a4e75ebaa61ad358d7fa8a5142fb6a2747a03b42d5f25071ad83c0f2",
+      "asrText": "еще теплое выбирай",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "stall_trader--e46d5789ea",
+      "text": "Подходи, смотри, что есть.",
+      "textSha256": "e46d5789ea6080a2ff1a6e13b993884197b6239d1d3e0db72a573909602dd875",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stall_trader",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "OpenStall/trader"
+        }
+      ],
+      "file": "lines/stall_trader--e46d5789ea.wav",
+      "mp3": "lines/stall_trader--e46d5789ea.mp3",
+      "seconds": 2.76,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.340546,
+      "rms": 0.055,
+      "gain": 1.11134,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 74.9,
+      "sourceEnd": 77.66,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "f55d9a9344f09650a524f7dbeca2119f9d507c63f43a24a5d80de9d7f12d272c",
+      "asrText": "подходи смотри что есть",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "stall_gatherer--1085e44af9",
+      "text": "Своё, сегодня собрано.",
+      "textSha256": "1085e44af9aaf8cc3b981cb29182a586c1b9d61272a7f7df58388317b46b0c84",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stall_gatherer",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "OpenStall/gatherer"
+        }
+      ],
+      "file": "lines/stall_gatherer--1085e44af9.wav",
+      "mp3": "lines/stall_gatherer--1085e44af9.mp3",
+      "seconds": 4.04,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.634949,
+      "rms": 0.055,
+      "gain": 1.41751,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 77.66,
+      "sourceEnd": 81.7,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "f048826f465c3a7fd60323883cb2b8b41ae14a1b6ea02610ee1c158083c2ac2e",
+      "asrText": "свое сегодня собрано",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "trade_no_need--145406f734",
+      "text": "такое мне не нужно.",
+      "textSha256": "145406f7343704f2fdf632177c815b77c1bda35e647d76ea3a5de7403b152adb",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "trade_no_need",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "SellAt/rejected"
+        }
+      ],
+      "file": "lines/trade_no_need--145406f734.wav",
+      "mp3": "lines/trade_no_need--145406f734.mp3",
+      "seconds": 2.7,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.343964,
+      "rms": 0.055,
+      "gain": 1.06451,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 82.3,
+      "sourceEnd": 85.0,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "82150cce9dec0d137770fa49cfcd9fad3ea50b53ae35286fdcc4ec1c9412696e",
+      "asrText": "такое мне не нужно",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "trade_no_money--b38616ed3e",
+      "text": "денег больше нет.",
+      "textSha256": "b38616ed3ecd327b3edc2adb62836526688f5417694e8eac31ae454cce38e3b5",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "trade_no_money",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Market.cs",
+          "event": "SellAt/no-money"
+        }
+      ],
+      "file": "lines/trade_no_money--b38616ed3e.wav",
+      "mp3": "lines/trade_no_money--b38616ed3e.mp3",
+      "seconds": 2.78,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.37439,
+      "rms": 0.055,
+      "gain": 1.05903,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 86.02,
+      "sourceEnd": 88.8,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "eaadd69f07902ba2b9aacb311e0341fb2af7d0794eb740d8fc3445fd81266035",
+      "asrText": "денег больше нет",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "stable_greeting--56b350895c",
+      "text": "Здравствуй, путник. Лошади у меня крепкие, сам растил. Хочешь купить?",
+      "textSha256": "56b350895c09956542efb6b7c32115b0ada2b18fecabf495b2f0974dd00417df",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stable_greeting",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "event": "AskGroom/no-horse"
+        }
+      ],
+      "file": "lines/stable_greeting--56b350895c.wav",
+      "mp3": "lines/stable_greeting--56b350895c.mp3",
+      "seconds": 5.38,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.344116,
+      "rms": 0.055,
+      "gain": 0.607,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 89.64,
+      "sourceEnd": 95.02,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a4a78d3a2b3cff8e4642fd25faa86a88e88448775cc81a3ab397d402473481c7",
+      "asrText": "здравствуй путник лошади у меня крепкие сам растил хочешь купить",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "stable_choose--800774863f",
+      "text": "Какую тебе? Смотри, вон они сено жуют.",
+      "textSha256": "800774863fe946ca1ddee9c966fbe5e47e09395408bf172a02626f2f15a7de77",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stable_choose",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "event": "AnswerGroom/horse"
+        }
+      ],
+      "file": "lines/stable_choose--800774863f.wav",
+      "mp3": "lines/stable_choose--800774863f.mp3",
+      "seconds": 4.36,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.296753,
+      "rms": 0.055,
+      "gain": 0.57772,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 95.54,
+      "sourceEnd": 99.9,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "b5af0a14179589286ca0dd0ab6c1dc100ae92be9b1331e8b00976e24b572821c",
+      "asrText": "какую у тебя смотри вон они сена живут",
+      "asrRatio": 0.5333,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "тебе",
+          "recognized": "у тебя"
+        },
+        {
+          "kind": "replace",
+          "expected": "сено жуют",
+          "recognized": "сена живут"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_bought--e7779f0b99",
+      "text": "Береги её, и она тебя вынесет.",
+      "textSha256": "e7779f0b99de06f38a616e64d3492a920da2c56a6f44cc5b91e93005e5f096b3",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_event_text",
+          "id": "stable_bought",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "event": "BuyHorse/success"
+        }
+      ],
+      "file": "lines/stable_bought--e7779f0b99.wav",
+      "mp3": "lines/stable_bought--e7779f0b99.mp3",
+      "seconds": 3.9,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.221771,
+      "rms": 0.055,
+      "gain": 0.43252,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 100.62,
+      "sourceEnd": 104.52,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "a729127d03da135c35fa1914fb0fdaaed28a650e2bcc06e68b3d99f740383359",
+      "asrText": "береги ее и она тебя вынесет",
+      "asrRatio": 1.0,
+      "asrDifferences": [],
+      "reviewStatus": "asr_match_unlistened"
+    },
+    {
+      "id": "stable_return_horse_bay--1a1c2413b1",
+      "text": "А, Каштан! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "1a1c2413b10faf806e6c97b71af002f277b2fb700c87472f45208a0b423a81f6",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_bay",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Каштан"
+        }
+      ],
+      "file": "lines/stable_return_horse_bay--1a1c2413b1.wav",
+      "mp3": "lines/stable_return_horse_bay--1a1c2413b1.mp3",
+      "seconds": 5.36,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.300629,
+      "rms": 0.055,
+      "gain": 0.56191,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 104.82,
+      "sourceEnd": 110.18,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "2d9c35e1826cb258dab53a6efd398ec29d4c3907b18cdda1ccd8e3d932fabace",
+      "asrText": "а каштан помнит меня глядика ну с чем пришел",
+      "asrRatio": 0.8421,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядика"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_chestnut--1119e39cf7",
+      "text": "А, Огонёк! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "1119e39cf7d79fc887cda763129ca55401643127b4350a834a983e4c41aa50dd",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_chestnut",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Огонёк"
+        }
+      ],
+      "file": "lines/stable_return_horse_chestnut--1119e39cf7.wav",
+      "mp3": "lines/stable_return_horse_chestnut--1119e39cf7.mp3",
+      "seconds": 4.84,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.250031,
+      "rms": 0.055,
+      "gain": 0.48587,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 111.0,
+      "sourceEnd": 115.84,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "d39268a739c9eb38242bf4cdc0a1e1ce1f797fce1812e6cd611901448b746acb",
+      "asrText": "а ганек помнит меня глядика ну с чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "огонек",
+          "recognized": "ганек"
+        },
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядика"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_grey--f1ef538ed2",
+      "text": "А, Туман! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "f1ef538ed23325e1626676debfe8d69d91ad2e73f69ee78b4c17c0df79af0315",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_grey",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Туман"
+        }
+      ],
+      "file": "lines/stable_return_horse_grey--f1ef538ed2.wav",
+      "mp3": "lines/stable_return_horse_grey--f1ef538ed2.mp3",
+      "seconds": 4.62,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.292969,
+      "rms": 0.055,
+      "gain": 0.55977,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 116.72,
+      "sourceEnd": 121.34,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "16ebd56819a01ce267033b7fc655e3d72eb891ee2c4f7baefb10ef01423e296d",
+      "asrText": "а туман помнит меня глядика ну с чем пришел",
+      "asrRatio": 0.8421,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядика"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_black--b499ec1e2e",
+      "text": "А, Ворон! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "b499ec1e2eca51c4594d335bfe5b4050931a2d2c859aa0fefc080bee335c973c",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_black",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Ворон"
+        }
+      ],
+      "file": "lines/stable_return_horse_black--b499ec1e2e.wav",
+      "mp3": "lines/stable_return_horse_black--b499ec1e2e.mp3",
+      "seconds": 6.02,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.315552,
+      "rms": 0.055,
+      "gain": 0.60244,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 121.34,
+      "sourceEnd": 127.36,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "84a222089cb7b10492aacab79c895c76ed84b517d4aed21af41fc54b76d04e2e",
+      "asrText": "а ворон помнит меня глядика но с чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка ну",
+          "recognized": "глядика но"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_steppe--88aa74972e",
+      "text": "А, Ветер! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "88aa74972eeb493fee40422dbbe57a2b8a38d85f1fdcea7596960b90e2413145",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_steppe",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Ветер"
+        }
+      ],
+      "file": "lines/stable_return_horse_steppe--88aa74972e.wav",
+      "mp3": "lines/stable_return_horse_steppe--88aa74972e.mp3",
+      "seconds": 4.74,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.272217,
+      "rms": 0.055,
+      "gain": 0.52012,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 128.32,
+      "sourceEnd": 133.06,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "9971ae91f488ae0063654009374fe14e78080ef72a0c6599d9081c2e601a75eb",
+      "asrText": "а ветер помнит меня глядика но с чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка ну",
+          "recognized": "глядика но"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_greenmane--a67fba8b19",
+      "text": "А, Листвень! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "a67fba8b19961c0a79fedd102786b5015ba85a1af22919741e156e948c8b5be4",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_greenmane",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Листвень"
+        }
+      ],
+      "file": "lines/stable_return_horse_greenmane--a67fba8b19.wav",
+      "mp3": "lines/stable_return_horse_greenmane--a67fba8b19.mp3",
+      "seconds": 4.7,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.269592,
+      "rms": 0.055,
+      "gain": 0.52436,
+      "source": "sources/narrator-batch-06/music-140.2s-1cb07e19e654.wav",
+      "sourceStart": 133.98,
+      "sourceEnd": 138.68,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "b2cdf3a064d1d8b61552c752750e724cc7414c8f796794d8fe093c3ae8eb192c",
+      "asrText": "а лисфень помнит меня глядика ну с чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "листвень",
+          "recognized": "лисфень"
+        },
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядика"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_dune--200b865323",
+      "text": "А, Мираж! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "200b86532326227c1d60c0175918e86d02ff41089d68e4c42a93124160b7c330",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_dune",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Мираж"
+        }
+      ],
+      "file": "lines/stable_return_horse_dune--200b865323.wav",
+      "mp3": "lines/stable_return_horse_dune--200b865323.mp3",
+      "seconds": 5.06,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.473846,
+      "rms": 0.055,
+      "gain": 1.32194,
+      "source": "sources/narrator-batch-07/music-33.9s-da109a8dfe95.wav",
+      "sourceStart": 0.0,
+      "sourceEnd": 5.06,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "b04cc2e10dd3a6f689c3263fb1f8f035c6a0a536796eede7a41130902944f6d3",
+      "asrText": "а мираж помнит меня глядико ну в чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядико"
+        },
+        {
+          "kind": "replace",
+          "expected": "с",
+          "recognized": "в"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_sunrunner--5df9f5f8ba",
+      "text": "А, Луч! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "5df9f5f8ba24c6dfd7ff6b801c334c9d8ac689cdc2e108b988b091d73b321d9a",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_sunrunner",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Луч"
+        }
+      ],
+      "file": "lines/stable_return_horse_sunrunner--5df9f5f8ba.wav",
+      "mp3": "lines/stable_return_horse_sunrunner--5df9f5f8ba.mp3",
+      "seconds": 4.72,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.536285,
+      "rms": 0.055,
+      "gain": 1.50047,
+      "source": "sources/narrator-batch-07/music-33.9s-da109a8dfe95.wav",
+      "sourceStart": 5.94,
+      "sourceEnd": 10.66,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "be7b53124091b471c314ac6666d5d90d1bdb20a0bb69be92c80daca30776f896",
+      "asrText": "а луч помнит меня глядико ну в чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядико"
+        },
+        {
+          "kind": "replace",
+          "expected": "с",
+          "recognized": "в"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_whitemist--f510f8b222",
+      "text": "А, Призрак! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "f510f8b2228180fa29261ea8e691083b6237ec730db97ce0b9030f0e71ddfcfe",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_whitemist",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Призрак"
+        }
+      ],
+      "file": "lines/stable_return_horse_whitemist--f510f8b222.wav",
+      "mp3": "lines/stable_return_horse_whitemist--f510f8b222.mp3",
+      "seconds": 4.68,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.520325,
+      "rms": 0.055,
+      "gain": 1.54894,
+      "source": "sources/narrator-batch-07/music-33.9s-da109a8dfe95.wav",
+      "sourceStart": 11.66,
+      "sourceEnd": 16.34,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "23f4af2a804b75b56479e088b9c33df14140cb3abedde8cdf1f2aa9e5ba56af5",
+      "asrText": "а призрак помнит меня глядико ну в чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядико"
+        },
+        {
+          "kind": "replace",
+          "expected": "с",
+          "recognized": "в"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_titan--059398b3a7",
+      "text": "А, Гром! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "059398b3a725bfb8272de85d14f271b340b2dd8603edc56797384eba9031a7dd",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_titan",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Гром"
+        }
+      ],
+      "file": "lines/stable_return_horse_titan--059398b3a7.wav",
+      "mp3": "lines/stable_return_horse_titan--059398b3a7.mp3",
+      "seconds": 4.9,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.440063,
+      "rms": 0.055,
+      "gain": 1.36098,
+      "source": "sources/narrator-batch-07/music-33.9s-da109a8dfe95.wav",
+      "sourceStart": 17.22,
+      "sourceEnd": 22.12,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "e954a8e1f856321df029df6b081dcd918dc3162226d7d668965353d76eac70b2",
+      "asrText": "а гром помнит меня глядико ну в чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядико"
+        },
+        {
+          "kind": "replace",
+          "expected": "с",
+          "recognized": "в"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "stable_return_horse_donkey--9da57e70d8",
+      "text": "А, Упрямец! Помнит меня, гляди-ка. Ну, с чем пришёл?",
+      "textSha256": "9da57e70d8faf19f5dda76806fa27ce1c364e14726c0947d4c79e1663d2d000d",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "stable_return_horse_donkey",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Horse.cs",
+          "dialogueId": "stable",
+          "nodeId": "ask",
+          "horseName": "Упрямец"
+        }
+      ],
+      "file": "lines/stable_return_horse_donkey--9da57e70d8.wav",
+      "mp3": "lines/stable_return_horse_donkey--9da57e70d8.mp3",
+      "seconds": 4.9,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.439941,
+      "rms": 0.055,
+      "gain": 1.5058,
+      "source": "sources/narrator-batch-07/music-33.9s-da109a8dfe95.wav",
+      "sourceStart": 22.88,
+      "sourceEnd": 27.78,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "3bae5eb6f032f7ea9d33b00161b32f6e758da2a561c573edd551c5fbbde6fd99",
+      "asrText": "а упрямец помнит меня глядико ну в чем пришел",
+      "asrRatio": 0.7368,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "гляди ка",
+          "recognized": "глядико"
+        },
+        {
+          "kind": "replace",
+          "expected": "с",
+          "recognized": "в"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "shop_closed_8--32707d9d90",
+      "text": "Сегодня лавка закрыта. Приходи в 08:00.",
+      "textSha256": "32707d9d902022c572e105d211c0687c7cacf6d42e3e4d0de296420c80410869",
+      "category": "merchant",
+      "bindings": [
+        {
+          "kind": "merchant_template",
+          "id": "shop_closed_8",
+          "source": "engine/src/TheEnd.Runtime/Gameplay/GameWorld.Social.cs",
+          "event": "shop_closed",
+          "opensAt": 8
+        }
+      ],
+      "file": "lines/shop_closed_8--32707d9d90.wav",
+      "mp3": "lines/shop_closed_8--32707d9d90.mp3",
+      "seconds": 4.1,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.573608,
+      "rms": 0.055,
+      "gain": 1.77926,
+      "source": "sources/narrator-batch-07/music-33.9s-da109a8dfe95.wav",
+      "sourceStart": 28.26,
+      "sourceEnd": 32.36,
+      "boundaryNote": "ASR word alignment; 180ms lead/240ms tail where spacing permits; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "22d5eaf6966ba6d946d2c2cb1c3a02041e8534c4b8946867928af378d1bcdede",
+      "asrText": "сегодня лавка закрыта приходи ввесить 800 ну",
+      "asrRatio": 0.5714,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "в 08 00",
+          "recognized": "ввесить 800 ну"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    },
+    {
+      "id": "dlg_marta_father__offer--fc5a169b7f",
+      "text": "Стой, добрый человек. Меч при тебе, ноги целые, глаза в разные стороны не глядят. Значит, годишься. Дочь у меня есть, Марта. Замуж её выдать хочу.",
+      "textSha256": "fc5a169b7feda6e6eddf341868de446658ccb64304517c5dd728fdfbb7a161c0",
+      "category": "quest",
+      "bindings": [
+        {
+          "kind": "dialogue_node",
+          "id": "dlg_marta_father__offer",
+          "dialogueId": "dlg_marta_father",
+          "nodeId": "offer"
+        }
+      ],
+      "file": "lines/dlg_marta_father__offer--fc5a169b7f.wav",
+      "mp3": "lines/dlg_marta_father__offer--fc5a169b7f.mp3",
+      "seconds": 15.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "peak": 0.522369,
+      "rms": 0.055,
+      "gain": 1.51997,
+      "source": "audio/dlg_marta_father__offer-narrator.wav",
+      "sourceStart": 0,
+      "sourceEnd": 15,
+      "boundaryNote": "First 15s of separate narrator recording; listening pending",
+      "listeningVerified": false,
+      "wavSha256": "9027623472441f5a9d2e6cc1716dd8b5299d7be42a65dbe7a36bd83027d926c9",
+      "asrText": "стой добрый человек меч при тебе ноги целы глаза в разные стороны не клядят значит годишься дочь у меня есть марта замыш ее выдать хочу",
+      "asrRatio": 0.88,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "целые",
+          "recognized": "целы"
+        },
+        {
+          "kind": "replace",
+          "expected": "глядят",
+          "recognized": "клядят"
+        },
+        {
+          "kind": "replace",
+          "expected": "замуж",
+          "recognized": "замыш"
+        }
+      ],
+      "reviewStatus": "asr_difference"
+    }
+  ],
+  "playbackPolicy": {
+    "playerVoice": false,
+    "differentNpcVoicesAllowed": true,
+    "npcRecordings": 106,
+    "archivedPlayerRecordings": 6
+  }
+}

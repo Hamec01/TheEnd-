@@ -1,0 +1,11 @@
+{
+  "file": "dlg_marta_father__offer-vhs-v3-dry.wav",
+  "seconds": 15.0,
+  "sampleRate": 48000,
+  "channels": 1,
+  "peak": 0.283447265625,
+  "rms": 0.03278348212379793,
+  "tailRms": 6.629237059395892e-06,
+  "edits": "first 15 seconds, left channel to mono only; no EQ, pitch, time stretch, echo or reverb",
+  "listening": "unavailable; subjective style acceptance pending"
+}

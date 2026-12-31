@@ -1,0 +1,3116 @@
+{
+  "projectId": "project-51f4b15386064edea74ba5ce84a329f1",
+  "revision": 614,
+  "dialogues": [
+    {
+      "id": "dlg_armorer",
+      "name": "Разговор: Оружейник",
+      "npcCharacterId": "armorer",
+      "startNodeId": "start",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "start",
+          "speaker": "npc",
+          "text": "Привет. Ты что-то купить хочешь или так, языком потрепать?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "goods",
+              "text": "Да, покажи товары.",
+              "actionType": "open_shop",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "news",
+              "text": "Что интересного тут происходит?",
+              "nextNodeId": "news",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "work",
+              "text": "Есть вариант заработать?",
+              "nextNodeId": "work",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Прости, я просто проходил мимо.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "speaker": "npc",
+          "text": "В лесу волки поселились. Сами не лезут, но тронешь одного — встанет вся стая.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "goods",
+              "text": "Да, покажи товары.",
+              "actionType": "open_shop",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "work",
+              "text": "Есть вариант заработать?",
+              "nextNodeId": "work",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Прости, я просто проходил мимо.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "speaker": "npc",
+          "text": "Сейчас ничего для тебя нет. Загляни попозже.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "goods",
+              "text": "Да, покажи товары.",
+              "actionType": "open_shop",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "news",
+              "text": "Что интересного тут происходит?",
+              "nextNodeId": "news",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Прости, я просто проходил мимо.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_peasant",
+      "name": "Разговор: Крестьянин",
+      "npcCharacterId": "peasant",
+      "startNodeId": "start",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "start",
+          "speaker": "npc",
+          "text": "Здравствуй. Свиньи мои, куры мои. Чем помочь?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "farm",
+              "text": "Как хозяйство?",
+              "nextNodeId": "farm",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "wolves",
+              "text": "Волки не беспокоят?",
+              "nextNodeId": "wolves",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "farm",
+          "speaker": "npc",
+          "text": "Свиньи поросятся, куры несутся. Был бы забор повыше, спал бы спокойно.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "wolves",
+              "text": "Волки не беспокоят?",
+              "nextNodeId": "wolves",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "wolves",
+          "speaker": "npc",
+          "text": "Пока в лесу есть зайцы, волку сюда незачем. А вот голодный ночью придёт.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "farm",
+              "text": "Как хозяйство?",
+              "nextNodeId": "farm",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_bandit",
+      "name": "Разговор: Бандит",
+      "npcCharacterId": "bandit",
+      "startNodeId": "start",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "start",
+          "speaker": "npc",
+          "text": "Стой. Стрелять умеешь? Есть дело на две стрелы разговора.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "job",
+              "text": "Что за дело?",
+              "nextNodeId": "job",
+              "conditions": [],
+              "visibilityConditions": [
+                {
+                  "type": "flagFalse",
+                  "targetId": "bandit_bow"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "id": "arrows",
+              "text": "Стрелы кончились.",
+              "nextNodeId": "arrows",
+              "conditions": [],
+              "visibilityConditions": [
+                {
+                  "type": "flagTrue",
+                  "targetId": "bandit_bow"
+                },
+                {
+                  "type": "hasNotItem",
+                  "targetId": "m_arrows"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "id": "why",
+              "text": "Зачем тебе это?",
+              "nextNodeId": "why",
+              "conditions": [],
+              "visibilityConditions": [
+                {
+                  "type": "flagTrue",
+                  "targetId": "bandit_bow"
+                }
+              ],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Не сейчас.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "job",
+          "speaker": "npc",
+          "text": "Вот тебе лук и стрелы. Убей трёх зайцев и двух оленей.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "take",
+              "text": "Давай лук.",
+              "nextNodeId": "go",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "grant_item",
+                  "targetId": "w_peasant_bow",
+                  "amount": 1
+                },
+                {
+                  "type": "grant_item",
+                  "targetId": "m_arrows",
+                  "amount": 40
+                },
+                {
+                  "type": "set_flag",
+                  "targetId": "bandit_bow"
+                },
+                {
+                  "type": "start_quest",
+                  "targetId": "quest_bandit_hunt"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "Ищи другого.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "go",
+          "speaker": "npc",
+          "text": "Луг сразу за воротами. Зайцы чуткие, подходи крадучись.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "why",
+              "text": "Зачем тебе это?",
+              "nextNodeId": "why",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "leave",
+              "text": "Пойду.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "speaker": "npc",
+          "text": "А ты прикинь, кого станут есть волки, когда зайцев не останется.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "leave",
+              "text": "Понятно.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "arrows",
+          "speaker": "npc",
+          "text": "Держи ещё. И бей точнее.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "more",
+              "text": "Спасибо.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "grant_item",
+                  "targetId": "m_arrows",
+                  "amount": 40
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_father",
+      "name": "Отец Марты",
+      "npcCharacterId": "q_marta_father",
+      "startNodeId": "offer",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "offer",
+          "speaker": "npc",
+          "text": "Стой, добрый человек. Меч при тебе, ноги целые, глаза в разные стороны не глядят. Значит, годишься. Дочь у меня есть, Марта. Замуж её выдать хочу.",
+          "nextNodeId": "o2",
+          "conditions": [
+            {
+              "type": "questNotCompleted",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_begun"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_refused"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "o2",
+          "speaker": "player",
+          "text": "За меня, что ли?",
+          "nextNodeId": "o3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "o3",
+          "speaker": "npc",
+          "text": "Тьфу на тебя! Нет. За лесом, на берегу, деревня. Там в таверне нынче конкурс невест на выдачу. Доведи её, чтоб волки да лихие люди не тронули, и побудь рядом, пока не сговорятся. Вернёшься с доброй вестью, дам пятьсот золотых. Три года копил.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "marta_agree",
+              "text": "Ладно, доведу я твою дочь.",
+              "nextNodeId": "sent",
+              "actionType": "start_quest",
+              "actionTargetId": "quest_marta_na_vydachu",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "marta_ask",
+              "text": "А что с ней не так, раз сам не ведёшь?",
+              "nextNodeId": "frank",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "marta_refuse",
+              "text": "Нет, сватовство не по моей части.",
+              "nextNodeId": "refused",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_refused"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "frank",
+          "speaker": "npc",
+          "text": "Да всё с ней так! Работящая, не хворая, зубы все свои. Ну, не красавица. Худая, что жердь, и подержаться не за что. Зато язык есть, на троих хватит, ещё и соседям останется.",
+          "nextNodeId": "frank2",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "frank2",
+          "speaker": "npc",
+          "text": "Я б и сам отвёл... да мне там в глаза смеяться станут. В прошлый год уже смеялись. Я тогда всю дорогу назад молчал, и она молчала. Второй раз я так не дойду.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "marta_agree",
+              "text": "Ладно, доведу я твою дочь.",
+              "nextNodeId": "sent",
+              "actionType": "start_quest",
+              "actionTargetId": "quest_marta_na_vydachu",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "marta_refuse",
+              "text": "Нет, сватовство не по моей части.",
+              "nextNodeId": "refused",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_refused"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refused",
+          "speaker": "npc",
+          "text": "Ну и ступай. Другого найду, посговорчивее.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "go",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "speaker": "npc",
+          "text": "А, вернулся. Ну что, совесть заела или кошель похудел? Марта всё ещё не выдана.",
+          "conditions": [
+            {
+              "type": "questNotCompleted",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_begun"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_refused"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "marta_agree",
+              "text": "Ладно, доведу я твою дочь.",
+              "nextNodeId": "sent",
+              "actionType": "start_quest",
+              "actionTargetId": "quest_marta_na_vydachu",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "marta_ask2",
+              "text": "А что с ней не так, раз сам не ведёшь?",
+              "nextNodeId": "frank",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "marta_refuse",
+              "text": "Нет, сватовство не по моей части.",
+              "nextNodeId": "refused",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_refused"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sent",
+          "speaker": "npc",
+          "text": "Вот и договорились. Марта! Выходи, пришли за тобой!",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "ok",
+              "text": "Жду.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "speaker": "npc",
+          "text": "Чего стоишь? По дороге на закат, краем леса, а там на берегу и деревня. Береги её.",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_wed_cobbler"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_wed_soldier"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_nobody"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_dead"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_gone"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "ok2",
+              "text": "Иду.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "cob",
+          "speaker": "npc",
+          "text": "Один вернулся. Значит, взяли? Кто? Говори, не тяни!",
+          "nextNodeId": "cob2",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "cob2",
+          "speaker": "player",
+          "text": "Сапожник. За корову, свинью и пятьсот золотых.",
+          "nextNodeId": "cob3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "cob3",
+          "speaker": "npc",
+          "text": "Сапожник? Корова и пятьсот? Я-то думал... Эх. Ладно, выдача есть выдача. Но и тебе тогда половина. Держи двести пятьдесят, и не спорь.",
+          "nextNodeId": "cob4",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "cob4",
+          "speaker": "npc",
+          "text": "Она хоть улыбалась?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "cob_yes",
+              "text": "(Промолчать.)",
+              "nextNodeId": "cob5",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "cob_no",
+              "text": "Сказала, чтоб я тебя обрадовал.",
+              "nextNodeId": "cob6",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "cob5",
+          "speaker": "npc",
+          "text": "Вот и я думаю, что нет.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "cob_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_told_cobbler"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cob6",
+          "speaker": "npc",
+          "text": "Обрадовал. Да... Ступай.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "cob_end2",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_told_cobbler"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sol",
+          "speaker": "npc",
+          "text": "Ну?! Где она? Взяли?",
+          "nextNodeId": "sol1",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_soldier"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "sol1",
+          "speaker": "player",
+          "text": "Марта уехала с солдатом Арталона. Сама пошла, с радостью.",
+          "nextNodeId": "sol2",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "sol2",
+          "speaker": "npc",
+          "text": "С солдатом?! А коровы? А деньги?",
+          "nextNodeId": "sol3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "sol3",
+          "speaker": "player",
+          "text": "Обещал отдать. Потихоньку.",
+          "nextNodeId": "sol4",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "sol4",
+          "speaker": "npc",
+          "text": "Потихоньку! Я тебя зачем нанимал? Дочь увели, а в хлеву как было пусто, так и осталось! С кем мне теперь лаяться по вечерам, с печкой? Вон отсюда! Ни монеты не получишь!",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "sol_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_father_alone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sol_after",
+          "speaker": "npc",
+          "text": "Я сказал: вон.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_father_alone"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "sol_end2",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "speaker": "npc",
+          "text": "Обратно привёл? Опять?! Вся округа теперь ржать будет!",
+          "nextNodeId": "none1",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_brought_home"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_left_home"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "none1",
+          "speaker": "npc",
+          "speakerCharacterId": "q_marta",
+          "text": "Отец, я...",
+          "nextNodeId": "none2",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "none2",
+          "speaker": "npc",
+          "text": "В дом! А ты чего встал? За что тебе платить? Нет выдачи, нет и денег!",
+          "conditions": [],
+          "onEnterEffects": [
+            {
+              "type": "set_flag",
+              "targetId": "marta_scolded"
+            }
+          ],
+          "choices": [
+            {
+              "id": "marta_leave",
+              "text": "Разбирайтесь сами.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_left_home"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "none_walk",
+          "speaker": "npc",
+          "text": "Где Марта? Почему ты один?!",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_nobody"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_brought_home"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "nw",
+              "text": "Идёт следом.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "speaker": "npc",
+          "text": "Не о чем нам говорить. Иди, куда шёл.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_left_home"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "left_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "cob_after",
+          "speaker": "npc",
+          "text": "Весточку бы от неё... Сапожник-то грамотный, поди. Или нет?",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_told_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "ca",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta",
+      "name": "Марта",
+      "npcCharacterId": "q_marta",
+      "startNodeId": "meet",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "meet",
+          "speaker": "npc",
+          "text": "Так это тебя отец нанял? Телка на рынок и то с меньшими хлопотами ведут.",
+          "nextNodeId": "m2",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_on_road"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "m2",
+          "speaker": "player",
+          "text": "Не хочешь идти, скажи сразу.",
+          "nextNodeId": "m3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "m3",
+          "speaker": "npc",
+          "text": "Хочу не хочу... Дома мне жизни тоже нет. Пошли. Только не беги, у меня башмаки одни.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "marta_go",
+              "text": "Пошли.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_on_road"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "speaker": "player",
+          "text": "Марта, погоди.",
+          "nextNodeId": "stop2",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_on_road"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_contest"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_silent"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "stop2",
+          "speaker": "npc",
+          "text": "Чего? Я на самом важном месте остановилась.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "tale_on",
+              "text": "Ничего. Рассказывай дальше.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "tale_quiet",
+              "text": "Давай просто пойдём в тишине.",
+              "nextNodeId": "quiet",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_silent"
+                },
+                {
+                  "type": "stop_scene",
+                  "targetId": "scene_marta_legend"
+                }
+              ]
+            },
+            {
+              "id": "tale_shut",
+              "text": "Марта, заткнись уже.",
+              "nextNodeId": "hurt",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_silent"
+                },
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_hurt"
+                },
+                {
+                  "type": "stop_scene",
+                  "targetId": "scene_marta_legend"
+                },
+                {
+                  "type": "follow_hero",
+                  "targetId": "q_marta",
+                  "value": "aside",
+                  "secondaryId": "marta_gone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "speaker": "npc",
+          "text": "Можно и в тишине. Птиц послушаем. Конец у той легенды всё равно невесёлый.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "q1",
+              "text": "Идём.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "hurt",
+          "speaker": "npc",
+          "text": "Ясно. Ещё и женихов не видала, а уже как замужем.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "h1",
+              "text": "(Идти дальше.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "mute",
+          "speaker": "narrator",
+          "text": "Марта идёт молча и глядит под ноги.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_on_road"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_contest"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_silent"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "mu",
+              "text": "(Идти дальше.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "contest",
+          "speaker": "npc",
+          "text": "Не сейчас. Дай людям в глаза посмотреть.",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_wed_cobbler"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_wed_soldier"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_nobody"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "co",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "speaker": "narrator",
+          "text": "Марта качает головой и показывает на дорогу. Говорить она не хочет.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_nobody"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_brought_home"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "ho",
+              "text": "(Идти дальше.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "home2",
+          "speaker": "npc",
+          "text": "Уйди. Ты своё уже сказал. То есть не сказал.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_brought_home"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_hates"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "ho2",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "cob_first",
+          "speaker": "npc",
+          "text": "Ступай, ступай. Отец ждёт. И ноги береги, обувь у меня теперь со скидкой.",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "cf",
+              "text": "Прощай, Марта.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "sol_first",
+          "speaker": "npc",
+          "text": "Мы до утра тут побудем, а там в путь. Не поминай лихом.",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_marta_na_vydachu"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_soldier"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "sf",
+              "text": "Счастливо, Марта.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "cob_life",
+          "speaker": "npc",
+          "text": "Живу. Шью. Он не злой, просто разговаривает только с подмётками.",
+          "nextNodeId": "cob_life2",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_told_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "cob_life2",
+          "speaker": "npc",
+          "text": "А помнишь, я тебе про Фераласа рассказывала? Мужу начала, а он уснул. На самом пожаре.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "cl",
+              "text": "Держись, Марта.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "hate",
+          "speaker": "npc",
+          "text": "Ты?! У тебя хватило наглости сюда прийти?",
+          "nextNodeId": "hate2",
+          "conditions": [
+            {
+              "type": "flagOlder",
+              "targetId": "marta_hates",
+              "value": 240
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_never"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "hate2",
+          "speaker": "player",
+          "text": "Я тогда спас тебя.",
+          "nextNodeId": "hate3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "hate3",
+          "speaker": "npc",
+          "text": "Спас? Я отца не любила, это правда. Боялась я его. Но тебя, убийцу, ненавижу ещё больше. У меня теперь муж и дитя, и я не хочу, чтоб дитя знало твоё лицо.",
+          "nextNodeId": "hate4",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "hate4",
+          "speaker": "npc",
+          "text": "Вон отсюда. Вон, пока мужа не позвала!",
+          "conditions": [],
+          "onEnterEffects": [
+            {
+              "type": "set_flag",
+              "targetId": "marta_never"
+            }
+          ],
+          "choices": [
+            {
+              "id": "ha",
+              "text": "(Уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "never",
+          "speaker": "narrator",
+          "text": "Марта молча отворачивается.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_hates"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "ne",
+              "text": "(Уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_bid1",
+      "name": "Марта: первый тур",
+      "npcCharacterId": "q_marta",
+      "startNodeId": "b",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "b",
+          "speaker": "narrator",
+          "text": "Марта ищет глазами тебя. Вся таверна ждёт, что она скажет.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "marta_low1",
+              "text": "Марта, сбавь. С такой ценой ты отсюда уйдёшь одна.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_low_1"
+                }
+              ]
+            },
+            {
+              "id": "marta_up1",
+              "text": "Стой на своём. Ты этих денег стоишь.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_up_1"
+                }
+              ]
+            },
+            {
+              "id": "marta_none1",
+              "text": "(Промолчать.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_none_1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_bid2",
+      "name": "Марта: второй тур",
+      "npcCharacterId": "q_marta",
+      "startNodeId": "b",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "b",
+          "speaker": "narrator",
+          "text": "Марта молчит и снова ищет глазами тебя.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "marta_low2",
+              "text": "Сбавь ещё, Марта. Второго такого вечера может и не быть.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_low_2"
+                }
+              ]
+            },
+            {
+              "id": "marta_up2",
+              "text": "Не смей сбавлять. Пусть они до тебя дорастут.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_up_2"
+                }
+              ]
+            },
+            {
+              "id": "marta_none2",
+              "text": "(Промолчать.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_none_2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_innkeeper",
+      "name": "Хозяин таверны",
+      "npcCharacterId": "q_innkeeper",
+      "startNodeId": "usual",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "usual",
+          "speaker": "npc",
+          "text": "Заходи, грейся. Пиво тёплое, похлёбка холодная, зато честно предупреждаю.",
+          "nextNodeId": "usual2",
+          "conditions": [
+            {
+              "type": "flagFalse",
+              "targetId": "marta_contest"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "usual2",
+          "speaker": "npc",
+          "text": "Летом у нас тут невест сватают. Со всего берега едут: кто жениться, кто поржать. Вторых больше.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "u",
+              "text": "Понятно.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "busy",
+          "speaker": "npc",
+          "text": "Не мешай, видишь, народ на взводе!",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_contest_over"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "b",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "aft_c",
+          "speaker": "npc",
+          "text": "Сапожник-то? Мужик тихий, не пьёт. Скучно ей с ним будет, но сытно.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest_over"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "aft_s",
+          "speaker": "npc",
+          "text": "Сидел в углу весь вечер, слова не сказал. А потом встал, и сразу вся таверна протрезвела. До сих пор недостачу по кружкам считаю.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest_over"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_soldier"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "aft_n",
+          "speaker": "npc",
+          "text": "Второй год девка ни с чем уходит. Нехорошо это. И смеяться-то никому уже не хотелось.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest_over"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "marta_nobody"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_lizbet",
+      "name": "Лизбет",
+      "npcCharacterId": "q_lizbet",
+      "startNodeId": "l",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "l",
+          "speaker": "npc",
+          "text": "Сапоги у порога сними. А потом разговаривай.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_men",
+      "name": "Мужики в таверне",
+      "npcCharacterId": "q_suitor",
+      "startNodeId": "m",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "m",
+          "speaker": "npc",
+          "text": "Не толкайся, тут все невест смотрят.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "marta_contest_over"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "speaker": "npc",
+          "text": "Садись, коли место найдёшь. Только не на мою шляпу.",
+          "conditions": [
+            {
+              "type": "flagFalse",
+              "targetId": "marta_contest"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "speaker": "npc",
+          "text": "Орали мы тогда знатно. Наутро жена спрашивает, чего хрипишь. Сказал: молился.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_contest_over"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_guests",
+      "name": "Гости таверны",
+      "npcCharacterId": "q_tavern_5",
+      "startNodeId": "g",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "g",
+          "speaker": "npc",
+          "text": "Похлёбка сегодня удалась. Вчера хуже была, но вчера я об этом молчал.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_cobbler",
+      "name": "Сапожник",
+      "npcCharacterId": "q_cobbler",
+      "startNodeId": "c",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "c",
+          "speaker": "npc",
+          "text": "Подмётки у тебя худые. Это я не ругаюсь, это я цену прикидываю.",
+          "conditions": [
+            {
+              "type": "flagFalse",
+              "targetId": "marta_wed_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "В другой раз.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "speaker": "npc",
+          "text": "Руки у неё и правда рабочие. Говорит только много. А я и не против: в мастерской раньше тихо было, как в гробу.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_cobbler"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Бывай.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_soldier",
+      "name": "Солдат Арталона",
+      "npcCharacterId": "q_soldier",
+      "startNodeId": "s",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "s",
+          "speaker": "narrator",
+          "text": "Солдат смотрит в кружку. Говорить он не настроен.",
+          "conditions": [
+            {
+              "type": "flagFalse",
+              "targetId": "marta_wed_soldier"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Отойти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "speaker": "npc",
+          "text": "Отцу её скажи: пришлю. С каждого жалованья. Солдат сказал, солдат сделал.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_wed_soldier"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Передам.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_tenant_woman",
+      "name": "Новая хозяйка",
+      "npcCharacterId": "q_tenant_woman",
+      "startNodeId": "w0",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "w0",
+          "speaker": "npc",
+          "text": "Дом нам староста отдал, пустой стоял. Прежнего хозяина, говорят, зарубили. Из-за дочери. Мы топор его в колодец... то есть старосте отнесли.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_father_killed"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Живите с миром.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "w1",
+          "speaker": "npc",
+          "text": "Дом-то хороший, дёшево достался. Только прежний хозяин тут повесился. Дочь, говорят, с солдатом уехала, он и не снёс.",
+          "nextNodeId": "w2",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_father_alone"
+            }
+          ],
+          "onEnterEffects": [
+            {
+              "type": "set_flag",
+              "targetId": "marta_heard_end"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "w2",
+          "speaker": "npc",
+          "speakerCharacterId": "q_tenant_man",
+          "text": "Не при детях, жена.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Живите с миром.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "speaker": "npc",
+          "speakerCharacterId": "q_tenant_man",
+          "text": "Тут до нас отец дочь порубил. Марту, кажись. Замуж её никто не взял, вот он и озверел.",
+          "nextNodeId": "w4",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "marta_left_home"
+            }
+          ],
+          "onEnterEffects": [
+            {
+              "type": "set_flag",
+              "targetId": "marta_heard_end"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "w4",
+          "speaker": "npc",
+          "text": "А ведь кто-то её на тот конкурс водил. Стоял, говорят, и слова не сказал.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_tenant_man",
+      "name": "Новый хозяин",
+      "npcCharacterId": "q_tenant_man",
+      "startNodeId": "h",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "h",
+          "speaker": "npc",
+          "text": "Крышу вот перекрываю. С женой поговори, она про дом всё уже у соседей вызнала.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Бог в помощь.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_burial",
+      "name": "Стражник у дома",
+      "npcCharacterId": "q_burial_guard",
+      "startNodeId": "g",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "g",
+          "speaker": "npc",
+          "text": "Проходи, не на что тут смотреть. Сняли мы хозяина с петли. Схороним по-людски, за оградой, под берёзой.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "a",
+              "text": "(Уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_report_1",
+      "name": "Стражнику: отец Марты",
+      "npcCharacterId": "guard_sword",
+      "startNodeId": "r1",
+      "conditions": [
+        {
+          "type": "flagTrue",
+          "targetId": "marta_father_found"
+        },
+        {
+          "type": "flagFalse",
+          "targetId": "marta_father_reported"
+        },
+        {
+          "type": "flagNotOlder",
+          "targetId": "marta_father_alone",
+          "value": 82
+        }
+      ],
+      "nodes": [
+        {
+          "id": "r1",
+          "speaker": "npc",
+          "text": "Чего такой бледный? Случилось что?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "tell",
+              "text": "Отец Марты повесился. У себя в доме, у дороги.",
+              "nextNodeId": "r2",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "hold",
+              "text": "Нет, ничего.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "speaker": "npc",
+          "text": "Тот, что дочь на выдачу отправлял? Вот беда... Ты его не трогал?",
+          "nextNodeId": "r3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "r3",
+          "speaker": "player",
+          "text": "Нет. Дверь была открыта.",
+          "nextNodeId": "r4",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "r4",
+          "speaker": "npc",
+          "text": "Ладно. Сейчас пошлю людей, снимем и схороним по-людски. Спасибо, что мимо не прошёл.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "told",
+              "text": "(Уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_father_reported"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_marta_report_2",
+      "name": "Стражнику: отец Марты",
+      "npcCharacterId": "guard_spear",
+      "startNodeId": "r1",
+      "conditions": [
+        {
+          "type": "flagTrue",
+          "targetId": "marta_father_found"
+        },
+        {
+          "type": "flagFalse",
+          "targetId": "marta_father_reported"
+        },
+        {
+          "type": "flagNotOlder",
+          "targetId": "marta_father_alone",
+          "value": 82
+        }
+      ],
+      "nodes": [
+        {
+          "id": "r1",
+          "speaker": "npc",
+          "text": "Чего такой бледный? Случилось что?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "tell",
+              "text": "Отец Марты повесился. У себя в доме, у дороги.",
+              "nextNodeId": "r2",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "hold",
+              "text": "Нет, ничего.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "speaker": "npc",
+          "text": "Тот, что дочь на выдачу отправлял? Вот беда... Ты его не трогал?",
+          "nextNodeId": "r3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "r3",
+          "speaker": "player",
+          "text": "Нет. Дверь была открыта.",
+          "nextNodeId": "r4",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "r4",
+          "speaker": "npc",
+          "text": "Ладно. Сейчас пошлю людей, снимем и схороним по-людски. Спасибо, что мимо не прошёл.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "told",
+              "text": "(Уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "marta_father_reported"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_lorik_choice",
+      "name": "Любовь зла",
+      "npcCharacterId": "q_lorik",
+      "startNodeId": "think",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "think",
+          "speaker": "player",
+          "text": "Понятно... Любовь зла.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_ask",
+              "text": "Лорик знал. Вернуться и спросить его.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_ask"
+                }
+              ]
+            },
+            {
+              "id": "l_close",
+              "text": "Пусть всё остаётся как есть. (Закончить квест.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_closed"
+                }
+              ]
+            }
+          ],
+          "emotion": "sad"
+        }
+      ]
+    },
+    {
+      "id": "dlg_lorik",
+      "name": "Лорик",
+      "npcCharacterId": "q_lorik",
+      "startNodeId": "offer",
+      "conditions": [],
+      "nodes": [
+        {
+          "id": "offer",
+          "speaker": "npc",
+          "text": "Эй, добрый человек... Не проходи мимо. Монеты не найдётся? Старому солдату на хлеб.",
+          "conditions": [
+            {
+              "type": "questNotCompleted",
+              "targetId": "quest_lorik_pavshie"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_begun"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_shamed"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_paid"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_give",
+              "text": "На, держи, вояка. (5 золотых)",
+              "nextNodeId": "thanks",
+              "showWhenUnavailable": true,
+              "lockedReason": "нет пяти золотых",
+              "conditions": [
+                {
+                  "type": "goldAtLeast",
+                  "value": 5
+                }
+              ],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "take_gold",
+                  "targetId": "log",
+                  "amount": 5
+                },
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_paid"
+                }
+              ]
+            },
+            {
+              "id": "l_no",
+              "text": "Нет у меня для тебя ничего.",
+              "nextNodeId": "no",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "sad"
+        },
+        {
+          "id": "no",
+          "speaker": "npc",
+          "text": "И на том спасибо. Другие хоть сапогом не забывают.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_no_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "disgust"
+        },
+        {
+          "id": "thanks",
+          "speaker": "npc",
+          "text": "Пять золотых... Благодарю. А знаешь, у меня ведь тоже было оружие. И я мог нехило сражаться. Не веришь?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_beggar",
+              "text": "Мне не интересны рассказы нищего!",
+              "nextNodeId": "beggar",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "l_listen",
+              "text": "Продолжай, я слушаю.",
+              "nextNodeId": "story",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "happy"
+        },
+        {
+          "id": "beggar",
+          "speaker": "npc",
+          "text": "Ну да. Никому не интересны.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_beggar_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "sad"
+        },
+        {
+          "id": "more",
+          "speaker": "npc",
+          "text": "Опять ты. Монету я помню. Дослушать пришёл?",
+          "conditions": [
+            {
+              "type": "questNotCompleted",
+              "targetId": "quest_lorik_pavshie"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_begun"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_shamed"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_paid"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_waits"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_listen2",
+              "text": "Рассказывай.",
+              "nextNodeId": "story",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "l_more_end",
+              "text": "Нет.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "story",
+          "speaker": "npc",
+          "text": "Лет пятнадцать назад, в пустыне. Один маг попросил с ним... хотя не важно. Важно, что там скелет. Да-да, нечисть, мать его!",
+          "nextNodeId": "story2",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [],
+          "emotion": "angry"
+        },
+        {
+          "id": "story2",
+          "speaker": "npc",
+          "text": "Мага он порешил, а я сбежал. Потом меня из гильдии вышвырнули, понимаешь? Вот так вся моя жизнь под откос и пошла.",
+          "nextNodeId": "story3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [],
+          "emotion": "sad"
+        },
+        {
+          "id": "story3",
+          "speaker": "npc",
+          "text": "Маг подох, а мантия и посох его там так и лежат. Хочешь, место покажу? Вдруг угондошишь скелета. Может, и мне что-то принесёшь?",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_shame",
+              "text": "Да нахрен тебя с твоим магом и скелетом! Нет в тебе чести.",
+              "nextNodeId": "shame",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_shamed"
+                }
+              ]
+            },
+            {
+              "id": "l_go",
+              "text": "Скелет, говоришь? Интересно. Показывай, где это было.",
+              "nextNodeId": "show",
+              "actionType": "start_quest",
+              "actionTargetId": "quest_lorik_pavshie",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "l_attack",
+              "text": "А ты, значит, живой остался? Это я поправлю.",
+              "nextNodeId": "attacked",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "l_later",
+              "text": "Я подумаю. Ещё вернусь.",
+              "nextNodeId": "later",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_waits"
+                }
+              ]
+            }
+          ],
+          "emotion": "neutral"
+        },
+        {
+          "id": "shame",
+          "speaker": "npc",
+          "text": "Чести... Я её там и оставил. Рядом с магом. Может, схожу да заберу.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_shame_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "pain"
+        },
+        {
+          "id": "attacked",
+          "speaker": "npc",
+          "text": "А... вот ты из каких. Ну давай. Хоть кто-то дело до конца доведёт.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_attack_end",
+              "text": "(Напасть.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_attacked"
+                },
+                {
+                  "type": "hunt_hero",
+                  "targetId": "q_lorik"
+                },
+                {
+                  "type": "call_guards",
+                  "targetId": "q_lorik",
+                  "amount": 60
+                }
+              ]
+            }
+          ],
+          "emotion": "angry"
+        },
+        {
+          "id": "later",
+          "speaker": "npc",
+          "text": "Хорошо. Я буду на этом же месте.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_later_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "thought",
+          "speaker": "npc",
+          "text": "Ну что? Подумал?",
+          "conditions": [
+            {
+              "type": "questNotCompleted",
+              "targetId": "quest_lorik_pavshie"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_begun"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_shamed"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_waits"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_yes",
+              "text": "Да. Показывай, где это было.",
+              "nextNodeId": "show",
+              "actionType": "start_quest",
+              "actionTargetId": "quest_lorik_pavshie",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "l_nope",
+              "text": "Нет.",
+              "nextNodeId": "nope",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "nope",
+          "speaker": "npc",
+          "text": "Дело хозяйское. Скелет никуда не денется. И я тоже.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_nope_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "show",
+          "speaker": "npc",
+          "text": "Вот где-то тут, далеко на юге, в песках. Развалины, а за ними дом, его песком занесло, но вход видать. Ты только поосторожней: скелет реально могучий какой-то. Магия как-никак, не фокусы там какие-то.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_show_end",
+              "text": "Разберусь.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "surprised"
+        },
+        {
+          "id": "wait",
+          "speaker": "npc",
+          "text": "Ещё живой? И он, выходит, тоже. Развалины далеко на юге, в песках Тел'фарена. Место я тебе отметил.",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_lorik_pavshie"
+            },
+            {
+              "type": "flagFalse",
+              "targetId": "lorik_book"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_wait_end",
+              "text": "Иду.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "back",
+          "speaker": "npc",
+          "text": "Вернулся... Живой. И как там? Угондошил?",
+          "conditions": [
+            {
+              "type": "questActive",
+              "targetId": "quest_lorik_pavshie"
+            },
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_book"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_truth",
+              "text": "Ты ведь и не должен был убивать скелета. Так же?",
+              "nextNodeId": "truth",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            },
+            {
+              "id": "l_take",
+              "text": "На, держи мантию и посох.",
+              "nextNodeId": "took",
+              "showWhenUnavailable": true,
+              "lockedReason": "мантии и посоха при тебе нет",
+              "conditions": [
+                {
+                  "type": "hasItem",
+                  "targetId": "b_exile_robe",
+                  "value": 1
+                },
+                {
+                  "type": "hasItem",
+                  "targetId": "w_milesana_staff",
+                  "value": 1
+                }
+              ],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "remove_item",
+                  "targetId": "b_exile_robe",
+                  "amount": 1
+                },
+                {
+                  "type": "remove_item",
+                  "targetId": "w_milesana_staff",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "emotion": "surprised"
+        },
+        {
+          "id": "took",
+          "speaker": "npc",
+          "text": "Погоди... и всё? Ни о чём не спросишь?",
+          "nextNodeId": "took2",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [],
+          "emotion": "surprised"
+        },
+        {
+          "id": "took2",
+          "speaker": "npc",
+          "text": "Тогда я сам скажу. Пятнадцать лет вру, что он был воин и нежить. А это она была. Его она. Ступай, пока я не передумал и не взвыл.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_took_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_unasked"
+                },
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_gifted"
+                }
+              ]
+            }
+          ],
+          "emotion": "pain"
+        },
+        {
+          "id": "truth",
+          "speaker": "npc",
+          "text": "Нет... Откуда тебе это известно?",
+          "nextNodeId": "truth2",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [],
+          "emotion": "surprised"
+        },
+        {
+          "id": "truth2",
+          "speaker": "player",
+          "text": "Из его записной книжки. Там и твоё имя есть.",
+          "nextNodeId": "truth3",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": []
+        },
+        {
+          "id": "truth3",
+          "speaker": "npc",
+          "text": "Моя задача была схватить этого скелета, и всё. Живьём, если так можно сказать. В клетку и на корабль. Но не вышло...",
+          "nextNodeId": "truth4",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [],
+          "emotion": "sad"
+        },
+        {
+          "id": "truth4",
+          "speaker": "npc",
+          "text": "Он к ней без оружия пошёл. Руки протянул. А я увидел кости и ударил. Вот тогда она и рассыпалась в первый раз. А как собралась, никого уже не узнавала.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_things",
+              "text": "(Отдать ему посох и мантию.)",
+              "nextNodeId": "things",
+              "showWhenUnavailable": true,
+              "lockedReason": "мантии и посоха при тебе нет",
+              "conditions": [
+                {
+                  "type": "hasItem",
+                  "targetId": "b_exile_robe",
+                  "value": 1
+                },
+                {
+                  "type": "hasItem",
+                  "targetId": "w_milesana_staff",
+                  "value": 1
+                }
+              ],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "remove_item",
+                  "targetId": "b_exile_robe",
+                  "amount": 1
+                },
+                {
+                  "type": "remove_item",
+                  "targetId": "w_milesana_staff",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "id": "l_gold",
+              "text": "(Дать Лорику 100 золотых.)",
+              "nextNodeId": "gold",
+              "showWhenUnavailable": true,
+              "lockedReason": "нет ста золотых",
+              "conditions": [
+                {
+                  "type": "goldAtLeast",
+                  "value": 100
+                }
+              ],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "take_gold",
+                  "targetId": "log",
+                  "amount": 100
+                }
+              ]
+            },
+            {
+              "id": "l_nothing",
+              "text": "Я не думаю, что ты чего-то заслужил... Лорик.",
+              "nextNodeId": "nothing",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "pain"
+        },
+        {
+          "id": "things",
+          "speaker": "npc",
+          "text": "Её посох... Нет, пропивать я его не стану. Отнесу в Сад Аурелии, лекарям. Должен же я хоть что-то довезти до места.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_things_end",
+              "text": "Донеси.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_gifted"
+                }
+              ]
+            }
+          ],
+          "emotion": "sad"
+        },
+        {
+          "id": "gold",
+          "speaker": "npc",
+          "text": "Сто золотых. Столько же он мне тогда вперёд дал... Куплю лопату. Похороню их по-людски, рядом. А на остальное и напиться не грех.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_gold_end",
+              "text": "Похорони.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_gold"
+                }
+              ]
+            }
+          ],
+          "emotion": "sad"
+        },
+        {
+          "id": "nothing",
+          "speaker": "npc",
+          "text": "И не спорю. Я себе это пятнадцать лет говорю, только молча. Спасибо, что вслух.",
+          "conditions": [],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_nothing_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": [
+                {
+                  "type": "set_flag",
+                  "targetId": "lorik_nothing"
+                }
+              ]
+            }
+          ],
+          "emotion": "neutral"
+        },
+        {
+          "id": "stays",
+          "speaker": "npc",
+          "text": "Иди. Мне тут ещё сидеть.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_nothing"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_stays_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "sad"
+        },
+        {
+          "id": "closed",
+          "speaker": "npc",
+          "text": "А, это ты... Не нашёл, значит? Ну и ладно. Может, и к лучшему.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_closed"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_closed_end",
+              "text": "(Промолчать и уйти.)",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "shamed",
+          "speaker": "npc",
+          "text": "Чего тебе ещё? Про честь я понял.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_shamed"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_shamed_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ],
+          "emotion": "angry"
+        },
+        {
+          "id": "goes",
+          "speaker": "npc",
+          "text": "Собираюсь понемногу. Дорога длинная.",
+          "conditions": [
+            {
+              "type": "flagTrue",
+              "targetId": "lorik_begun"
+            }
+          ],
+          "onEnterEffects": [],
+          "choices": [
+            {
+              "id": "l_goes_end",
+              "text": "Уйти.",
+              "actionType": "close",
+              "conditions": [],
+              "visibilityConditions": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest_bandit_hunt",
+      "name": "Пустой лес",
+      "offerText": "Убей трёх зайцев и двух оленей.",
+      "progressText": "Зайцы и олени ещё бегают. Иди.",
+      "completeText": "Чисто сработано. Вот твоя доля. А ночью держись подальше от свиней."
+    },
+    {
+      "id": "quest_marta_na_vydachu",
+      "name": "Баба на выдачу",
+      "offerText": "Доведи мою Марту до деревни на берегу.",
+      "progressText": "Береги её.",
+      "completeText": "Выдача есть выдача."
+    },
+    {
+      "id": "quest_marta_after",
+      "name": "Дом отца Марты",
+      "offerText": "",
+      "progressText": "",
+      "completeText": ""
+    },
+    {
+      "id": "quest_lorik_house",
+      "name": "Дом под песком",
+      "offerText": "",
+      "progressText": "",
+      "completeText": ""
+    },
+    {
+      "id": "quest_lorik_pavshie",
+      "name": "И нету веры в павших",
+      "offerText": "Угондошь скелета.",
+      "progressText": "Развалины далеко на юге, в песках Тел'фарена.",
+      "completeText": "Любовь зла."
+    }
+  ]
+}

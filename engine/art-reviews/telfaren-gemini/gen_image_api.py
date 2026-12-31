@@ -19,7 +19,7 @@ KEY_FILE = Path(r"C:\Users\Ham_h\.gemini\gemini_api_key.txt")
 SPEND_LOG = Path(r"C:\theend\engine\art-reviews\telfaren-gemini\api_spend_log.json")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 API_REVISION = "2026-05-20"
-MAX_BUDGET_USD = 20.00
+MAX_BUDGET_USD = 100.00
 
 EST_COST_USD = {
     "1K": 0.034,

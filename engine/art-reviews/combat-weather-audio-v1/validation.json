@@ -1,0 +1,14 @@
+{
+  "voices": 112,
+  "voiceRemainingBlocked": 25,
+  "voiceAsrDifferences": 56,
+  "voiceSeconds": 669.3,
+  "voiceRmsRange": [
+    0.042978,
+    0.055
+  ],
+  "sfx": 23,
+  "asrWordsPreserved": true,
+  "clipping": false,
+  "listeningVerified": false
+}

@@ -1,0 +1,128 @@
+{
+  "id": "book-voice-v1",
+  "version": 1,
+  "role": "mage notebook, distinct older male reader",
+  "listeningVerified": false,
+  "clips": [
+    {
+      "id": "mage_notes_00",
+      "bookId": "q_mage_notebook",
+      "pageIndex": 0,
+      "text": "О Милесана, я найду способ оживить тебя.\n\nСорок лет прошло... А я, кажется, вот-вот нашёл то, что искал.\n\nГоворят, есть некий Хозяин, и он может воскрешать мёртвых.",
+      "textSha256": "6a6180bbb2af412739aac38920d2565ad37060a0e370ba6ea6a28d94f154d9ae",
+      "file": "pages/mage_notes_00.wav",
+      "mp3": "pages/mage_notes_00.mp3",
+      "seconds": 13.26,
+      "sampleRate": 48000,
+      "channels": 1,
+      "wavSha256": "5286ceefb53d898043146da573d6269fac55438c0f42d5f76dac48f3fbb79808",
+      "sourceStart": 0,
+      "sourceEnd": 13.26,
+      "asrText": "а милисына я найду способ оживить тебя сорок лет прошло а я кажется вот вот нашел то что искал говорят есть некий хозяин и он может воскрешать мертвых",
+      "asrRatio": 0.9286,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "о милесана",
+          "recognized": "а милисына"
+        }
+      ],
+      "listeningVerified": false
+    },
+    {
+      "id": "mage_notes_01",
+      "bookId": "q_mage_notebook",
+      "pageIndex": 1,
+      "text": "Нужно просто схватить тебя, посадить в клетку... Не надолго. Ради твоего же блага!\n\nОтплыть в край огненных теней, и там нам подарят второй шанс, который у нас отняли.",
+      "textSha256": "ea233f5cb4caa4ab41edfa97cc7723a312f49d97a3e54ea0332ed896d63fb557",
+      "file": "pages/mage_notes_01.wav",
+      "mp3": "pages/mage_notes_01.mp3",
+      "seconds": 13.38,
+      "sampleRate": 48000,
+      "channels": 1,
+      "wavSha256": "11517e548352c117420246922d8ea038814e9051c0e05f6439fe2bc7aa009fb6",
+      "sourceStart": 13.94,
+      "sourceEnd": 27.32,
+      "asrText": "нужно просто схватить тебя посадить в клетку ненадолго ради твоего же благо отплыть в край огненных теней и там нам подарят второй шанс который у нас отняли",
+      "asrRatio": 0.9091,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "не надолго",
+          "recognized": "ненадолго"
+        },
+        {
+          "kind": "replace",
+          "expected": "блага",
+          "recognized": "благо"
+        }
+      ],
+      "listeningVerified": false
+    },
+    {
+      "id": "mage_notes_02",
+      "bookId": "q_mage_notebook",
+      "pageIndex": 2,
+      "text": "Я нанял одного из лучших наёмников, его зовут Лорик. Отдал последние деньги за корабль...\n\nЛюбимая, скоро мы будем вместе.",
+      "textSha256": "e9a6c59af865c2bd220b7de79341caa97b6e85b0cfb801bc2133cc064ef5c70a",
+      "file": "pages/mage_notes_02.wav",
+      "mp3": "pages/mage_notes_02.mp3",
+      "seconds": 10.48,
+      "sampleRate": 48000,
+      "channels": 1,
+      "wavSha256": "8a7ef2c3501f5394595e5ece5d482e1badf8aa757f88898843819ab25aab9025",
+      "sourceStart": 27.32,
+      "sourceEnd": 37.8,
+      "asrText": "я наел одного из лучших наемников его зовут лорик отдал последние деньги за корабли любимая скоро мы будем вести",
+      "asrRatio": 0.8421,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "нанял",
+          "recognized": "наел"
+        },
+        {
+          "kind": "replace",
+          "expected": "корабль",
+          "recognized": "корабли"
+        },
+        {
+          "kind": "replace",
+          "expected": "вместе",
+          "recognized": "вести"
+        }
+      ],
+      "listeningVerified": false
+    },
+    {
+      "id": "mage_notes_03",
+      "bookId": "q_mage_notebook",
+      "pageIndex": 3,
+      "text": "Дальше листы слиплись.\n\nНа последнем нарисована лилия, а под ней слова исцеления, каким учат в Школе Жизни.",
+      "textSha256": "65df9ac249100aff0c1db22fd02da14ee2f294d07477178db43782bef974618d",
+      "file": "pages/mage_notes_03.wav",
+      "mp3": "pages/mage_notes_03.mp3",
+      "seconds": 8.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "wavSha256": "c7ae17d653434ac49fdcc4f10c8e70dfb080b55eec96a3dd8894fcc0c8b90e5b",
+      "sourceStart": 38.5,
+      "sourceEnd": 47.3,
+      "asrText": "дальше листы слиплись на последнем нарисовано лилия а под ней слова из селения как и мучат в школе жизни",
+      "asrRatio": 0.7222,
+      "asrDifferences": [
+        {
+          "kind": "replace",
+          "expected": "нарисована",
+          "recognized": "нарисовано"
+        },
+        {
+          "kind": "replace",
+          "expected": "исцеления каким учат",
+          "recognized": "из селения как и мучат"
+        }
+      ],
+      "listeningVerified": false
+    }
+  ]
+}

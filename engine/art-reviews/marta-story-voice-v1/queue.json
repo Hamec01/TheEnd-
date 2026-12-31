@@ -1,0 +1,416 @@
+{
+  "status": "recorded_connected",
+  "sourceProjectId": "project-51f4b15386064edea74ba5ce84a329f1",
+  "sourceRevision": 614,
+  "scene": {
+    "id": "scene_marta_legend",
+    "name": "Легенда Марты",
+    "towardsX": 20424,
+    "towardsZ": 10891,
+    "lines": [
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Дорога длинная. Хочешь, расскажу про Фераласа и Люмеари? Мне её ещё бабка сказывала."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Давно, когда и земли-то толком не было, росло одно Древо. И висело на нём шесть плодов."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Из каждого вышло по богу. Из одного Фералас, огонь: волосы рыжим пламенем, глаза как угли."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Из другого Люмеари, вода: косы синие, а в глазах такая глубина, что глянешь и утонешь."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Казалось бы, огонь да вода. Им бы шипеть друг на друга."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "А они полюбили. Вот так, без сватов и без коров."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "А потом вернулся их отец. Искал жену, а она-то и стала тем Древом."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Увидел он вместо неё шестерых детей и захотел их сожрать. Да, вот такие бывают отцы. Мой ещё ничего."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Дети встали против него все вместе. Небо тряслось, горы из земли лезли. Может, и эти вот оттуда."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Отца они одолели, сбросили в пропасть. Только Люмеари он успел ранить насмерть."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Умирала она на руках у Фераласа. Он огонь, он всё на свете согреть может, а её удержать не смог."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Когда она затихла, у корней Древа закрутился водоворот. Говорят, вода с тех пор и ластится к тем корням, его ищет."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Братья и сёстры погоревали и стали жить дальше. Любили, новый мир строили."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "А он смотрел на них, и горе в нём прело, как мокрое сено. Века прошли, и полыхнуло."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Сжёг он Древо. Мать свою, выходит. Кто говорит, от злобы. А кто говорит, хотел этим огнём Люмеари вернуть."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Не вернул. Родные пошли на него войной, почти добили, а он ослепил их вспышкой и ушёл по тени."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "И проклял всё, что они сделают. Нас с тобой, стало быть, тоже."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Все его чудищем зовут. А я вот думаю: меня бы хоть кто вполовину так любил. Только без пожара..."
+      },
+      {
+        "speakerCharacterId": "q_marta",
+        "text": "Ну вот. И сказка кончилась, и дорога. Пришли.",
+        "within": 60
+      }
+    ],
+    "endEffects": [
+      {
+        "type": "set_flag",
+        "targetId": "marta_tale_told"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "id": "marta_legend_00",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 0,
+      "speakerCharacterId": "q_marta",
+      "text": "Дорога длинная. Хочешь, расскажу про Фераласа и Люмеари? Мне её ещё бабка сказывала.",
+      "textSha256": "4c6bc59aa256efcad12e8fb89c10d7b0e6adb414a4744b9a4e3156a96ee60405",
+      "file": "lines/marta_legend_00.wav",
+      "mp3": "lines/marta_legend_00.mp3"
+    },
+    {
+      "id": "marta_legend_01",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 1,
+      "speakerCharacterId": "q_marta",
+      "text": "Давно, когда и земли-то толком не было, росло одно Древо. И висело на нём шесть плодов.",
+      "textSha256": "97d11a6a50a21b3f1e1bcd424840ee46d19fe61a6d311dbd0fffcbfb46320f89",
+      "file": "lines/marta_legend_01.wav",
+      "mp3": "lines/marta_legend_01.mp3"
+    },
+    {
+      "id": "marta_legend_02",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 2,
+      "speakerCharacterId": "q_marta",
+      "text": "Из каждого вышло по богу. Из одного Фералас, огонь: волосы рыжим пламенем, глаза как угли.",
+      "textSha256": "db6caf3ccf501ef6f4facc87948c3c23dcb0599280a9569023f12af819503732",
+      "file": "lines/marta_legend_02.wav",
+      "mp3": "lines/marta_legend_02.mp3"
+    },
+    {
+      "id": "marta_legend_03",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 3,
+      "speakerCharacterId": "q_marta",
+      "text": "Из другого Люмеари, вода: косы синие, а в глазах такая глубина, что глянешь и утонешь.",
+      "textSha256": "80824688d56d42c04061d61bf76aded4dd6a8ef93ad8dafc0bb855c32a478749",
+      "file": "lines/marta_legend_03.wav",
+      "mp3": "lines/marta_legend_03.mp3"
+    },
+    {
+      "id": "marta_legend_04",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 4,
+      "speakerCharacterId": "q_marta",
+      "text": "Казалось бы, огонь да вода. Им бы шипеть друг на друга.",
+      "textSha256": "a483885def9d89bf99502e692773997768f410803c64aba531f8a7cea7a879ee",
+      "file": "lines/marta_legend_04.wav",
+      "mp3": "lines/marta_legend_04.mp3"
+    },
+    {
+      "id": "marta_legend_05",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 5,
+      "speakerCharacterId": "q_marta",
+      "text": "А они полюбили. Вот так, без сватов и без коров.",
+      "textSha256": "411d6ba9d2eb8c52911c5540108a7387091c2ddc0cdd87ae23a0229248212b1d",
+      "file": "lines/marta_legend_05.wav",
+      "mp3": "lines/marta_legend_05.mp3"
+    },
+    {
+      "id": "marta_legend_06",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 6,
+      "speakerCharacterId": "q_marta",
+      "text": "А потом вернулся их отец. Искал жену, а она-то и стала тем Древом.",
+      "textSha256": "091ba91aa2218fb94a2f10571d52885d7e7e919c551e0c0df119e0596e81d4ad",
+      "file": "lines/marta_legend_06.wav",
+      "mp3": "lines/marta_legend_06.mp3"
+    },
+    {
+      "id": "marta_legend_07",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 7,
+      "speakerCharacterId": "q_marta",
+      "text": "Увидел он вместо неё шестерых детей и захотел их сожрать. Да, вот такие бывают отцы. Мой ещё ничего.",
+      "textSha256": "2ab653ca437f737e715644580f2256ab43c747d025c9705602214c60abb7d01e",
+      "file": "lines/marta_legend_07.wav",
+      "mp3": "lines/marta_legend_07.mp3"
+    },
+    {
+      "id": "marta_legend_08",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 8,
+      "speakerCharacterId": "q_marta",
+      "text": "Дети встали против него все вместе. Небо тряслось, горы из земли лезли. Может, и эти вот оттуда.",
+      "textSha256": "d2757e9b2baed59e3f1aab97fd6e733e26f8981a97247a871e21f1996560d173",
+      "file": "lines/marta_legend_08.wav",
+      "mp3": "lines/marta_legend_08.mp3"
+    },
+    {
+      "id": "marta_legend_09",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 9,
+      "speakerCharacterId": "q_marta",
+      "text": "Отца они одолели, сбросили в пропасть. Только Люмеари он успел ранить насмерть.",
+      "textSha256": "30fbfed367d7368cba2b7ec11756685a0a4e7732671566fa35adcd26c18e55dc",
+      "file": "lines/marta_legend_09.wav",
+      "mp3": "lines/marta_legend_09.mp3"
+    },
+    {
+      "id": "marta_legend_10",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 10,
+      "speakerCharacterId": "q_marta",
+      "text": "Умирала она на руках у Фераласа. Он огонь, он всё на свете согреть может, а её удержать не смог.",
+      "textSha256": "248d5ac628ee335e5305d396f5deef37c13a82983f32e0b0657fd0667d025ffd",
+      "file": "lines/marta_legend_10.wav",
+      "mp3": "lines/marta_legend_10.mp3"
+    },
+    {
+      "id": "marta_legend_11",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 11,
+      "speakerCharacterId": "q_marta",
+      "text": "Когда она затихла, у корней Древа закрутился водоворот. Говорят, вода с тех пор и ластится к тем корням, его ищет.",
+      "textSha256": "2a8e48544ef964ae5a697fbdace42966835c006bc5ce37101c171f06f2a02c30",
+      "file": "lines/marta_legend_11.wav",
+      "mp3": "lines/marta_legend_11.mp3"
+    },
+    {
+      "id": "marta_legend_12",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 12,
+      "speakerCharacterId": "q_marta",
+      "text": "Братья и сёстры погоревали и стали жить дальше. Любили, новый мир строили.",
+      "textSha256": "b30c3edc006f091da8197de34d7b731ec48d9eccedd5928e53e290e4bc9007f4",
+      "file": "lines/marta_legend_12.wav",
+      "mp3": "lines/marta_legend_12.mp3"
+    },
+    {
+      "id": "marta_legend_13",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 13,
+      "speakerCharacterId": "q_marta",
+      "text": "А он смотрел на них, и горе в нём прело, как мокрое сено. Века прошли, и полыхнуло.",
+      "textSha256": "c87464927d058a4a0111da96b101f35ffeec95f8580f4106965d0bc14e031b33",
+      "file": "lines/marta_legend_13.wav",
+      "mp3": "lines/marta_legend_13.mp3"
+    },
+    {
+      "id": "marta_legend_14",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 14,
+      "speakerCharacterId": "q_marta",
+      "text": "Сжёг он Древо. Мать свою, выходит. Кто говорит, от злобы. А кто говорит, хотел этим огнём Люмеари вернуть.",
+      "textSha256": "82c4def50636b044125a75343ba0c09d7d0615615e563721f73b595483fdab70",
+      "file": "lines/marta_legend_14.wav",
+      "mp3": "lines/marta_legend_14.mp3"
+    },
+    {
+      "id": "marta_legend_15",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 15,
+      "speakerCharacterId": "q_marta",
+      "text": "Не вернул. Родные пошли на него войной, почти добили, а он ослепил их вспышкой и ушёл по тени.",
+      "textSha256": "2dec093e055b0749156a0b5d6cab5b9f1c13c16a6b7ae5095688344066458f6e",
+      "file": "lines/marta_legend_15.wav",
+      "mp3": "lines/marta_legend_15.mp3"
+    },
+    {
+      "id": "marta_legend_16",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 16,
+      "speakerCharacterId": "q_marta",
+      "text": "И проклял всё, что они сделают. Нас с тобой, стало быть, тоже.",
+      "textSha256": "e0a9299b1a2c401c3a98e9d2c8b455c45c8b818e5b0fc7ea996cfc8f451f72b9",
+      "file": "lines/marta_legend_16.wav",
+      "mp3": "lines/marta_legend_16.mp3"
+    },
+    {
+      "id": "marta_legend_17",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 17,
+      "speakerCharacterId": "q_marta",
+      "text": "Все его чудищем зовут. А я вот думаю: меня бы хоть кто вполовину так любил. Только без пожара...",
+      "textSha256": "d4f559b6c73fef556691658ecbbac8a2ae503d33ce02e886cf6fb2d347fe2646",
+      "file": "lines/marta_legend_17.wav",
+      "mp3": "lines/marta_legend_17.mp3"
+    },
+    {
+      "id": "marta_legend_18",
+      "sceneId": "scene_marta_legend",
+      "lineIndex": 18,
+      "speakerCharacterId": "q_marta",
+      "text": "Ну вот. И сказка кончилась, и дорога. Пришли.",
+      "textSha256": "10823c1f8bbd299468cf89b1b588ff04327303a5d5b9a23cf5fa86786826e554",
+      "file": "lines/marta_legend_18.wav",
+      "mp3": "lines/marta_legend_18.mp3"
+    }
+  ],
+  "batches": [
+    {
+      "id": "story-01",
+      "seconds": 73.5,
+      "lines": [
+        {
+          "clipId": "marta_legend_00",
+          "start": 0.4,
+          "end": 6.4,
+          "text": "Дорога длинная. Хочешь, расскажу про Фераласа и Люмеари? Мне её ещё бабка сказывала."
+        },
+        {
+          "clipId": "marta_legend_01",
+          "start": 7.3,
+          "end": 14.5,
+          "text": "Давно, когда и земли-то толком не было, росло одно Древо. И висело на нём шесть плодов."
+        },
+        {
+          "clipId": "marta_legend_02",
+          "start": 15.4,
+          "end": 22.2,
+          "text": "Из каждого вышло по богу. Из одного Фералас, огонь: волосы рыжим пламенем, глаза как угли."
+        },
+        {
+          "clipId": "marta_legend_03",
+          "start": 23.1,
+          "end": 29.9,
+          "text": "Из другого Люмеари, вода: косы синие, а в глазах такая глубина, что глянешь и утонешь."
+        },
+        {
+          "clipId": "marta_legend_04",
+          "start": 30.8,
+          "end": 35.9,
+          "text": "Казалось бы, огонь да вода. Им бы шипеть друг на друга."
+        },
+        {
+          "clipId": "marta_legend_05",
+          "start": 36.8,
+          "end": 41.5,
+          "text": "А они полюбили. Вот так, без сватов и без коров."
+        },
+        {
+          "clipId": "marta_legend_06",
+          "start": 42.4,
+          "end": 48.4,
+          "text": "А потом вернулся их отец. Искал жену, а она-то и стала тем Древом."
+        },
+        {
+          "clipId": "marta_legend_07",
+          "start": 49.3,
+          "end": 57.3,
+          "text": "Увидел он вместо неё шестерых детей и захотел их сожрать. Да, вот такие бывают отцы. Мой ещё ничего."
+        },
+        {
+          "clipId": "marta_legend_08",
+          "start": 58.2,
+          "end": 65.8,
+          "text": "Дети встали против него все вместе. Небо тряслось, горы из земли лезли. Может, и эти вот оттуда."
+        },
+        {
+          "clipId": "marta_legend_09",
+          "start": 66.7,
+          "end": 72.2,
+          "text": "Отца они одолели, сбросили в пропасть. Только Люмеари он успел ранить насмерть."
+        }
+      ]
+    },
+    {
+      "id": "story-02",
+      "seconds": 72.6,
+      "lines": [
+        {
+          "clipId": "marta_legend_10",
+          "start": 0.4,
+          "end": 8.8,
+          "text": "Умирала она на руках у Фераласа. Он огонь, он всё на свете согреть может, а её удержать не смог."
+        },
+        {
+          "clipId": "marta_legend_11",
+          "start": 9.7,
+          "end": 18.5,
+          "text": "Когда она затихла, у корней Древа закрутился водоворот. Говорят, вода с тех пор и ластится к тем корням, его ищет."
+        },
+        {
+          "clipId": "marta_legend_12",
+          "start": 19.4,
+          "end": 24.9,
+          "text": "Братья и сёстры погоревали и стали жить дальше. Любили, новый мир строили."
+        },
+        {
+          "clipId": "marta_legend_13",
+          "start": 25.8,
+          "end": 33.4,
+          "text": "А он смотрел на них, и горе в нём прело, как мокрое сено. Века прошли, и полыхнуло."
+        },
+        {
+          "clipId": "marta_legend_14",
+          "start": 34.3,
+          "end": 42.3,
+          "text": "Сжёг он Древо. Мать свою, выходит. Кто говорит, от злобы. А кто говорит, хотел этим огнём Люмеари вернуть."
+        },
+        {
+          "clipId": "marta_legend_15",
+          "start": 43.2,
+          "end": 51.2,
+          "text": "Не вернул. Родные пошли на него войной, почти добили, а он ослепил их вспышкой и ушёл по тени."
+        },
+        {
+          "clipId": "marta_legend_16",
+          "start": 52.1,
+          "end": 57.6,
+          "text": "И проклял всё, что они сделают. Нас с тобой, стало быть, тоже."
+        },
+        {
+          "clipId": "marta_legend_17",
+          "start": 58.5,
+          "end": 66.5,
+          "text": "Все его чудищем зовут. А я вот думаю: меня бы хоть кто вполовину так любил. Только без пожара..."
+        },
+        {
+          "clipId": "marta_legend_18",
+          "start": 67.4,
+          "end": 71.3,
+          "text": "Ну вот. И сказка кончилась, и дорога. Пришли."
+        }
+      ]
+    }
+  ]
+}
