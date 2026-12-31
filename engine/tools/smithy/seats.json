@@ -1,0 +1,338 @@
+{
+ "armet": {
+  "key": "f1bbdb54f5ae6a65(False, False, False, None)",
+  "seat": [
+   0.1945,
+   0.9845,
+   7.9844,
+   -1.5094,
+   -71.3537
+  ],
+  "cost": 578,
+  "hand": "f1bbdb54f5ae6a65"
+ },
+ "barbute": {
+  "key": "baebb38b4e8a2fe1(False, False, False, None)",
+  "seat": [
+   0.2391,
+   0.8933,
+   -0.005,
+   -17.3093,
+   -74.1296
+  ],
+  "cost": 438,
+  "hand": "baebb38b4e8a2fe1"
+ },
+ "bascinet": {
+  "key": "5b355a64b573abbf(False, False, False, None)",
+  "seat": [
+   0.1707,
+   1.0394,
+   4.1579,
+   0.9737,
+   -80.9847
+  ],
+  "cost": 81,
+  "hand": "5b355a64b573abbf"
+ },
+ "bull": {
+  "key": "974f5b91b14e1e63(False, False, False, [(0.72, 0.66, 1, 1), (0.815, 0.47, 1, 1)])",
+  "seat": [
+   0.217,
+   1.0458,
+   6.364,
+   0.9272,
+   -84.5143
+  ],
+  "cost": 676,
+  "hand": "974f5b91b14e1e63"
+ },
+ "burgonet": {
+  "key": "5c51626c7dbdb499(False, False, False, None)",
+  "seat": [
+   0.1717,
+   1.0498,
+   7.4301,
+   9.8067,
+   -86.6804
+  ],
+  "cost": 115,
+  "hand": "5c51626c7dbdb499"
+ },
+ "crown_war": {
+  "key": "54e0dcf8ae4bc196(False, False, False, [(0.84, 0.5, 1, 1)])",
+  "seat": [
+   0.1813,
+   1.0508,
+   -3.5457,
+   -3.7865,
+   -83.7908
+  ],
+  "cost": 628,
+  "hand": "54e0dcf8ae4bc196"
+ },
+ "dragon": {
+  "key": "282becc6b20c024c(True, False, False, None)",
+  "seat": [
+   0.1874,
+   1.0318,
+   -3.6038,
+   -6.085,
+   -88.5999
+  ],
+  "cost": 531,
+  "hand": "282becc6b20c024c"
+ },
+ "dwarf_face": {
+  "key": "3a949098d998e039(False, False, False, None)",
+  "seat": [
+   0.1885,
+   1.0203,
+   2.5193,
+   2.856,
+   -66.0365
+  ],
+  "cost": 471,
+  "hand": "3a949098d998e039"
+ },
+ "elf_leaf": {
+  "key": "9b66eb379027ccbd(False, False, False, None)",
+  "seat": [
+   0.1888,
+   1.0518,
+   -3.5459,
+   -15.6502,
+   -77.7339
+  ],
+  "cost": 461,
+  "hand": "9b66eb379027ccbd"
+ },
+ "gladiator": {
+  "key": "c6757b6e1bf255ef(True, False, False, None)",
+  "seat": [
+   0.1946,
+   1.0243,
+   1.1206,
+   1.7649,
+   -87.6849
+  ],
+  "cost": 510,
+  "hand": "c6757b6e1bf255ef"
+ },
+ "great": {
+  "key": "baef9b8d304b0017(False, False, False, None)",
+  "seat": [
+   0.1767,
+   1.0119,
+   5.1696,
+   -7.9587,
+   -77.6486
+  ],
+  "cost": 422,
+  "hand": "baef9b8d304b0017"
+ },
+ "kettle": {
+  "key": "7830a0d072715888(False, True, False, None)",
+  "seat": [
+   0.1738,
+   1.0202,
+   1.9744,
+   3.7543,
+   -92.7471
+  ],
+  "cost": 223,
+  "hand": "7830a0d072715888"
+ },
+ "leather_cap": {
+  "key": "c7a3860238b08be9(False, False, True, [(0.7, 0.56, 1, 1)])",
+  "seat": [
+   0.1529,
+   1.0178,
+   7.2166,
+   2.6014,
+   -80.398
+  ],
+  "cost": 61,
+  "hand": "c7a3860238b08be9"
+ },
+ "mail_coif": {
+  "key": "616c8c8f31f1b9ab(False, False, False, None)",
+  "seat": [
+   0.2124,
+   1.0238,
+   7.9847,
+   -11.442,
+   -53.4376
+  ],
+  "cost": 251,
+  "hand": "616c8c8f31f1b9ab"
+ },
+ "nasal": {
+  "key": "e81926ec5e507a5d(False, False, False, [(0.94, 0.52, 1, 0.75), (0.66, 0.745, 1, 1)])",
+  "seat": [
+   0.2135,
+   0.9807,
+   7.9985,
+   -4.9059,
+   -91.4343
+  ],
+  "cost": 349,
+  "hand": "e81926ec5e507a5d"
+ },
+ "owl": {
+  "hand": "64f98850f63db1b1",
+  "key": "d5eab96a9b3aeb93(False, False, False, None)",
+  "seat": [
+   0.2399,
+   1.061,
+   2.4613,
+   -13.72,
+   -74.14
+  ],
+  "cost": 970
+ },
+ "peaked": {
+  "key": "dea63d997252f394(False, False, False, None)",
+  "seat": [
+   0.2635,
+   1.1286,
+   2.4482,
+   -8.8293,
+   -89.9241
+  ],
+  "cost": 606,
+  "hand": "dea63d997252f394"
+ },
+ "raven": {
+  "key": "8ad6cbb3e0c9f059(False, False, False, None)",
+  "seat": [
+   0.1837,
+   1.087,
+   -3.3553,
+   -20.8437,
+   -93.7013
+  ],
+  "cost": 938,
+  "hand": "8ad6cbb3e0c9f059"
+ },
+ "round_cheeks": {
+  "key": "cf590c7b386c2529(False, False, False, [(0.84, 0.55, 1, 1), (0.76, 0.69, 1, 1)])",
+  "seat": [
+   0.1676,
+   0.9665,
+   7.9998,
+   3.9898,
+   -80.4162
+  ],
+  "cost": 750,
+  "hand": "cf590c7b386c2529"
+ },
+ "sallet": {
+  "key": "da0b707c40d91779(False, False, True, None)",
+  "seat": [
+   0.198,
+   1.09,
+   7.9961,
+   -29.5,
+   -75.5
+  ],
+  "cost": 395,
+  "hand": "da0b707c40d91779"
+ },
+ "ship": {
+  "key": "82bdce2df5a49889(False, False, False, None)",
+  "seat": [
+   0.2425,
+   1.0516,
+   0.4016,
+   -7.4841,
+   -109.3531
+  ],
+  "cost": 618,
+  "hand": "82bdce2df5a49889"
+ },
+ "skull": {
+  "key": "202eda4c3028dae9(True, False, False, None)",
+  "seat": [
+   0.1921,
+   1.0011,
+   3.2744,
+   10.4086,
+   -71.4614
+  ],
+  "cost": 332,
+  "hand": "202eda4c3028dae9"
+ },
+ "skullcap": {
+  "key": "50ec177667038b1d(False, True, False, None)",
+  "seat": [
+   0.1383,
+   0.996,
+   0.1515,
+   2.0065,
+   -98.9549
+  ],
+  "cost": 174,
+  "hand": "50ec177667038b1d"
+ },
+ "spangen": {
+  "hand": "9aa10a5a12b57056",
+  "key": "9aa10a5a12b57056(False, False, False, [(0.9, 0.7, 1, 1), (0.72, 0.795, 1, 1)])",
+  "seat": [
+   0.2391,
+   1.0257,
+   -1.6717,
+   -14.0021,
+   -91.1815
+  ],
+  "cost": 979
+ },
+ "sun": {
+  "key": "2b364410cb6e9dd6(False, False, False, [(0.8, 0.66, 1, 1)])",
+  "seat": [
+   0.2057,
+   1.0299,
+   6.0619,
+   -23.8635,
+   -119.7312
+  ],
+  "cost": 659,
+  "hand": "2b364410cb6e9dd6"
+ },
+ "thorn": {
+  "key": "0d37cd88c220900f(False, False, False, [(0.78, 0.66, 1, 1), (0.68, 0.78, 1, 1)])",
+  "seat": [
+   0.1742,
+   1.0179,
+   5.2459,
+   8.3698,
+   -89.0782
+  ],
+  "cost": 701,
+  "hand": "0d37cd88c220900f"
+ },
+ "visor_grid": {
+  "key": "c671e8340711b653(True, False, False, None)",
+  "seat": [
+   0.1785,
+   0.9763,
+   0.7466,
+   -3.3926,
+   -78.6803
+  ],
+  "cost": 240,
+  "hand": "c671e8340711b653"
+ },
+ "wolf": {
+  "key": "3220648efb4e441a(False, False, True, None)",
+  "seat": [
+   0.1721,
+   1.0299,
+   4.5006,
+   -7.6096,
+   -87.9592
+  ],
+  "cost": 116,
+  "hand": "3220648efb4e441a"
+ }
+}

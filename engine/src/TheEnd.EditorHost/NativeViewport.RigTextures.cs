@@ -31,11 +31,11 @@ public sealed partial class NativeViewport
     {
         // Where a fist closes on each weapon of this picture is found here too: asking the graphics card for the pixels back would stall the first blow.
         var weapons = rig is { } loaded ? loaded.Modules.Values.Where(m => m.Category != "shield" && m.Slot is "token_main" or "token_off" && loaded.AtlasFile(m.Atlas) == path).ToList() : [];
-        if (rig?.Modules.GetValueOrDefault(path) is { } forged) weapons.Add(forged);
+        if (rig?.Modules.GetValueOrDefault(path) is { Slot: "token_main" } forged) weapons.Add(forged);
         await rigDecoding.WaitAsync();
         try
         {
-            if (rigPackageId != packageId || (path.StartsWith(SmithSwords.Prefix, StringComparison.Ordinal) ? await Task.Run(() => SmithPictures.FileOf(path)) : attachment.Sessions.RigFile(attachment.Package, path)) is not { } file) return;
+            if (rigPackageId != packageId || (SmithSwords.Forged(path) ? await Task.Run(() => SmithPictures.FileOf(path)) : attachment.Sessions.RigFile(attachment.Package, path)) is not { } file) return;
             await Task.Run(async () =>
             {
                 using var stream = File.OpenRead(file);
@@ -47,7 +47,7 @@ public sealed partial class NativeViewport
                 {
                     int w = weapon.Rect[2], h = weapon.Rect[3]; var pixels = new byte[w * h * 4];
                     frame.CopyPixels(new Int32Rect(weapon.Rect[0], weapon.Rect[1], w, h), pixels, w * 4, 0);
-                    found.Add((weapon.Id, GripIn(pixels, w, h)));
+                    var grip = GripIn(pixels, w, h); if (SmithSwords.SecondHand(weapon) is { } second) grip.Item3 = second; found.Add((weapon.Id, grip));
                     if (IsBow(attachment.Project, weapon.Id) && Unstring(pixels, w, h) is { } cell) strung.Add((weapon.Id, cell));
                 }
                 await Dispatcher.BeginInvoke(() => { if (rigPackageId != packageId) return; foreach (var (id, grip) in found) grips[id] = grip; foreach (var (id, cell) in strung) KeepBow(id, cell); });

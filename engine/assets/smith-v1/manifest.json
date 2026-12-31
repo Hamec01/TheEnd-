@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "smith-v1",
-  "name": "THE END · Кузня (проба + очереди 1–4 + проба библиотеки)",
-  "status": "q5-probe-for-author-review",
+  "name": "THE END · Кузня (ПОЛНЫЙ НАБОР, 100%)",
+  "status": "complete",
   "assets": [
     {
       "id": "blade_arming",
@@ -99,7 +99,7 @@
           200
         ]
       },
-      "sha256": "3128ff50be4a540f57340bee237dae48574b247c124d0e39fda00c734dd659fe",
+      "sha256": "29d609bdfe886365a112315127e74b83ba6d46da047fe1c46f3b5b3eed49139e",
       "pixelsPerCm": 8
     },
     {
@@ -173,7 +173,7 @@
         560,
         430
       ],
-      "sha256": "380537df39e8d51cde4654d1f8ed74837e8002ea2f3192e1fce1f9a6db9fc6fd",
+      "sha256": "6d12a48b62cbda32b7fdebacd13807fd73218eb1341a363584b9e0bd72186a6c",
       "layerOrder": 1
     },
     {
@@ -186,7 +186,7 @@
         560,
         430
       ],
-      "sha256": "23df880dc6e0c07a784240d6c127f528ebb4dd0e424d7101534e8152f04c46a5",
+      "sha256": "223ab50d49e2cfce0aa204858ed9f32c0077d1e353e87ca52b658c97d0616d42",
       "layerOrder": 2
     },
     {
@@ -199,7 +199,7 @@
         560,
         430
       ],
-      "sha256": "d1573dcdc6f121bdfc5d21be70c6d3093769038249ebc8c7c6e098ac27fed249",
+      "sha256": "cb3fffe6275c60d86d7760a88ea306f9e02425496bc19cd124e2fa38b1eb6014",
       "layerOrder": 3
     },
     {
@@ -212,7 +212,7 @@
         560,
         430
       ],
-      "sha256": "955b1ade948ec94ff04d0a93690824ae5d1d923fb34baa524d60a15b2db6e4ad",
+      "sha256": "5ef423fc75879afd7a87fa5e017cb049a68df42d1619471848a4c866da0c4fc0",
       "layerOrder": 4
     },
     {
@@ -337,18 +337,18 @@
       "id": "grindstone",
       "file": "grindstone.png",
       "category": "forge",
-      "imageWidth": 1260,
+      "imageWidth": 2520,
       "imageHeight": 210,
       "joint": [
         105,
         210
       ],
-      "sha256": "2d1b80871ef5abcd0659e9635cac3f4c14e70127e45554bed214caf2776b1f64",
+      "sha256": "41e247acc1bf69ed8fdc3143289e47f37f60bc35a698bba6dac21810fc475620",
       "pixelsPerMetre": 200,
       "frameWidth": 210,
       "frameHeight": 210,
-      "frames": 6,
-      "fps": 12,
+      "frames": 12,
+      "fps": 16,
       "loop": true
     },
     {
@@ -510,7 +510,7 @@
         160,
         213
       ],
-      "sha256": "eff928c05e9ebb2d10c95a3bef39ad1f9f9b20baac5d4039bd2755da2e8577e8",
+      "sha256": "3f561c9448ea89ffd83eda01d0af786feb5398d10ecd3e9f1ca775175f9f9c48",
       "frameWidth": 320,
       "frameHeight": 320,
       "frames": 8,
@@ -527,7 +527,7 @@
         160,
         213
       ],
-      "sha256": "eaa3558ad2cbdd3fb84373868d367ec39812baaeb2581ad77601c5d18c701938",
+      "sha256": "5d075f542e0483d14543726ff277cd24765ba3f4f4f1bf6ff0b447cd2511b16a",
       "frameWidth": 320,
       "frameHeight": 320,
       "frames": 6,
@@ -561,7 +561,7 @@
         192,
         341
       ],
-      "sha256": "4ae2f92b0e82514c20a6e297513af263f24d34f05aae3d8c12e0b27bbd85d762",
+      "sha256": "f1db915c56a963243133f58beacb8136b28b9b5db4e40f2605275c5ab4691d6f",
       "frameWidth": 384,
       "frameHeight": 512,
       "frames": 12,
@@ -578,7 +578,7 @@
         192,
         341
       ],
-      "sha256": "2cc4a4d7aa6b409b4245d86cf82eee606e4dedcacb39861d4ffc23ad1cafbc8f",
+      "sha256": "c9915e2e347c32e0c6ae4ebbff696a6b4fcbd14c8514fa50d142e4fc28957341",
       "frameWidth": 384,
       "frameHeight": 512,
       "frames": 10,
@@ -1694,7 +1694,7 @@
           200
         ]
       },
-      "sha256": "cad0736dec3dcc01928f3b2c425ad3236d3d8c1365672d7d3f3a27ae61782484",
+      "sha256": "a6a696030c47afc249b8458f0129493678069f6fd80d57af994970ac9b059e39",
       "pixelsPerCm": 8,
       "tier": "unique"
     },
@@ -1794,7 +1794,7 @@
           200
         ]
       },
-      "sha256": "ecbc27d4ee5a341c413e9bff3ca9c2305fe443ad44543fbf07b306fe87c9b039",
+      "sha256": "8392598389d289b5f89907b6c41f8f3b3d8e68fe78211fe8d2f14649762024a0",
       "pixelsPerCm": 8,
       "tier": "unique"
     },
@@ -2507,7 +2507,7 @@
           200
         ]
       },
-      "sha256": "70ae536649a87005e445c480f39e6c2ed26de3aff40d92b52ac2f93408d55693",
+      "sha256": "c077c2e2c7ecfc0f4bc4cf04f2c7c4a47a431019ff5fde2491ae7563756ef2d2",
       "pixelsPerCm": 8,
       "tier": "standard"
     },
@@ -2627,7 +2627,7 @@
           200
         ]
       },
-      "sha256": "4026d873165e38325989613ff3a5b4330ac084f61498bd3da38b811595709d57",
+      "sha256": "3455dd295d6f9ddd933cd1f364cfe8be9f72e7c2849672eae6046fea7098e95d",
       "pixelsPerCm": 8,
       "tier": "unique"
     },
@@ -2687,7 +2687,7 @@
           200
         ]
       },
-      "sha256": "07530f777342a7b46022d911c5e9f8aada4c3a42c3dd1a78754b1582c0eae273",
+      "sha256": "df94bf2d9fc5b22b77400c04d0db17fbfaaba350a4d0e626c550a2163d6e79a0",
       "pixelsPerCm": 8,
       "tier": "unique"
     },
@@ -3240,6 +3240,6576 @@
       "sha256": "7dff748fd851d6f3770664c7288f0cf3a862adf477c602f69ad08b64fe58e974",
       "pixelsPerCm": 16,
       "tier": "standard"
+    },
+    {
+      "id": "axe_wood",
+      "file": "axe_wood.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "95d5b1ca37384bbea9864a23ea18e107bf3c9a4fb4e429b57d2ce1424ee7d916",
+      "bladeCm": 14
+    },
+    {
+      "id": "axe_hatchet",
+      "file": "axe_hatchet.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "62c86d3e9555bb9d8d0bbbaf82a7f36b0210329efc12b02bcb41a52d8a48a038",
+      "bladeCm": 11
+    },
+    {
+      "id": "axe_bearded",
+      "file": "axe_bearded.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "a5e85024a1e0a8d3a4a9ef4dca3fee9b775c8227435a53ed7f11edd704020b52",
+      "bladeCm": 16
+    },
+    {
+      "id": "axe_broad",
+      "file": "axe_broad.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3a08b31c08529561870275894b0833fa340426ff0debbe7a73b3b6671b67859b",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_dane",
+      "file": "axe_dane.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "067ca30e0232c4dec1460ee218f08112036cc33ef3c808ae70e726f694245c5e",
+      "bladeCm": 28
+    },
+    {
+      "id": "axe_crescent",
+      "file": "axe_crescent.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "41fccc1d90909ae97d0ea7e6f978cbff7a1c6136f131e571e02259e3cb9c54eb",
+      "bladeCm": 30
+    },
+    {
+      "id": "axe_fan",
+      "file": "axe_fan.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c7b4ecdad0cbdac31bdf88bbf52afe350c29c6f3f6aa8d7b04adc63e79cd134a",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_sparth",
+      "file": "axe_sparth.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "87c5db1ace9cafab09c2a2b2370dd8d865f416e256c1211019d2dc2487cf9dba",
+      "bladeCm": 36
+    },
+    {
+      "id": "axe_bardiche",
+      "file": "axe_bardiche.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3559af2bc7935c8c0d287349214fba86756e210c4056770e4f409ba1b836d435",
+      "bladeCm": 48
+    },
+    {
+      "id": "axe_halberd",
+      "file": "axe_halberd.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3ffe7d4ba4cbda40fd62d613231184e39a0f8efa96253ab180b05301d1e24d80",
+      "bladeCm": 26
+    },
+    {
+      "id": "axe_voulge",
+      "file": "axe_voulge.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "0f3a97094518905763b676217a83155be4b63801c966cba4b0ac8ec5a4cde22d",
+      "bladeCm": 34
+    },
+    {
+      "id": "axe_cleaver",
+      "file": "axe_cleaver.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "eb98f98eb239dc68a7f8c0cc35dd62c00febae4f131666431ce9375866232f5d",
+      "bladeCm": 22
+    },
+    {
+      "id": "axe_tabar",
+      "file": "axe_tabar.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c6c1c136e7dc93cd90488330bfe0974159f0a6d7e9c8b14e8cfde616ff703e8a",
+      "bladeCm": 20
+    },
+    {
+      "id": "axe_francisca",
+      "file": "axe_francisca.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "6c439825816547e4c9d3a5e9e83ae169e589eae0ba6adc6c5deba3eb112cd8d2",
+      "bladeCm": 16
+    },
+    {
+      "id": "axe_poleaxe",
+      "file": "axe_poleaxe.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "1276e41745cc46d6319f5c320c79057421dc46a2de217c39e5b4ff6444677f57",
+      "bladeCm": 16
+    },
+    {
+      "id": "axe_raven",
+      "file": "axe_raven.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "ef854097cd071678c9782d1640b79ac40b125b603284cf1e8761ad9dc8f0026d",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_dragon_wing",
+      "file": "axe_dragon_wing.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "4f323962ad482731bb797704cef3c68af5d992b6316b3011e6237766f9a94744",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_moon_open",
+      "file": "axe_moon_open.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "ca6cb59fafb53d8d0c1fc6a2fc2ba17c568b8d160894ef3b674708f38d6b33b0",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_sun_ray",
+      "file": "axe_sun_ray.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "0b4c6bb9aa4de42a8e0d5465cfd36e47447b3c82c9c1dcaed60d779be5d05b16",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_wolf_jaw",
+      "file": "axe_wolf_jaw.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "20a8968c985b10b0bb2d006323373e6164534c30fec7277512fad519dd863aae",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_wave",
+      "file": "axe_wave.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "0acbb69e093a5d3f396f5435ca69b60e928c784a7641b72420f7dd635185b603",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_rune_heavy",
+      "file": "axe_rune_heavy.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "0294ddef0d99e15b3ee5c8ece86ec47e9c06b4b5f88135f1a434f03b1acc8868",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_dwarf_step",
+      "file": "axe_dwarf_step.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "ae3889712e6b95cd05e991cda81ee844c231d76ee21c23cb4462e7fb5f081346",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_elf_leaf",
+      "file": "axe_elf_leaf.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "56ade6ede49af33866b18f99428ba72437dda2a524f42e109957de0444ef40e6",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_skull",
+      "file": "axe_skull.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d4672c5373c1de5ba089f1f373dd86b28bdfd4c3342bac4585ca7b220d6bc5ea",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_ship_prow",
+      "file": "axe_ship_prow.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "59f0c02e96e8b62a04c18e8b59ec0ae227e0859573832c841d23d129dad7a690",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_broken_star",
+      "file": "axe_broken_star.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d92b69fb8c4697e9675d2bfda3d7de51fff568a8d0026107f70a9fec32f87ddd",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_saw",
+      "file": "axe_saw.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "e00cea70657e55c41d82353a966ba64c2a1b4256eb150289779be171331e4b34",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_anchor",
+      "file": "axe_anchor.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "b1191e0b23202cc00f644a4bc8b943b6474a296f7f20224ae3a142896b89e04a",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_butterfly",
+      "file": "axe_butterfly.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "9e65b14d9efb46c5ca72ee7f4c67acc16e143e1fe2134eee22b3f1e45af68811",
+      "bladeCm": 24
+    },
+    {
+      "id": "axe_executioner",
+      "file": "axe_executioner.png",
+      "category": "axe_blade",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "db6235c4654d7540314cae274dd79db720a0d18273a1e7903402c0d836cb0481",
+      "bladeCm": 40
+    },
+    {
+      "id": "hammer_smith",
+      "file": "hammer_smith.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "97dd216df83eda1124c81ca53d32f9e793d141e58f7da179c0e6e5c099d34e3a"
+    },
+    {
+      "id": "hammer_round",
+      "file": "hammer_round.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "326726151f8a8092b616a8967a52abc6f1098ba63b2da0c5d996917c8bbb4eb6"
+    },
+    {
+      "id": "hammer_octagon",
+      "file": "hammer_octagon.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "26f44f8706ce6441a9b0045b24995ba22c44748aefdc75c2e308f6e396c6aaf0"
+    },
+    {
+      "id": "hammer_sledge",
+      "file": "hammer_sledge.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "79dd1d25e64a3c669eea5d23f898c7ef54f7fbfa045fedd514d4ac0ffa39fb99"
+    },
+    {
+      "id": "hammer_crown",
+      "file": "hammer_crown.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "6e2c753b677588da6dc906ca597259f75513eb67fac29c8c4e781e67f76e9bd8"
+    },
+    {
+      "id": "hammer_wedge",
+      "file": "hammer_wedge.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c435736782f10179a6c4062c4a7a3e06807c5b47372f9cf482f80fb129b36b97"
+    },
+    {
+      "id": "hammer_mallet",
+      "file": "hammer_mallet.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "0419418a8672b3acde4a29bc9573283c53af2367c14d8ef57d63beb44bb4885c"
+    },
+    {
+      "id": "hammer_flat",
+      "file": "hammer_flat.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "15b466d2b8a07c3079a27c68b363d2273296b7452dc74b6f9c3b1224ba962846"
+    },
+    {
+      "id": "hammer_long",
+      "file": "hammer_long.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "8f64995fee6e7368ad3fe0f402d3fe7bd55c2b185b41c088156431c25e85dc7d"
+    },
+    {
+      "id": "hammer_bull",
+      "file": "hammer_bull.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "08a50f72fd78b56f51c23d8e74e2a843a6e668616dba39322d34dd447bf3d8d4"
+    },
+    {
+      "id": "hammer_ram",
+      "file": "hammer_ram.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "e9ec65fd06c04d6cc2b949427e141ea82d06526dee5ead3c6fa945af2b77373c"
+    },
+    {
+      "id": "hammer_fist",
+      "file": "hammer_fist.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "1104fe3cbc1ad5f113ee5abf92edb7abda208295a8dd588ca4e2f4f797da39c5"
+    },
+    {
+      "id": "hammer_anvil",
+      "file": "hammer_anvil.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "388563247aad0686fa5975c8e0f1bf3c7063c5b5e1d8cf6f1626a83c6d5c097c"
+    },
+    {
+      "id": "hammer_mountain",
+      "file": "hammer_mountain.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "b2bceb6fba15dd012ab46816e2f7b4dbd6498cb849b4353549510f0fdd79a1e2"
+    },
+    {
+      "id": "hammer_tower",
+      "file": "hammer_tower.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "ccb700496bb29230ece9832a4ffc4bfb8f30ab51350508db1a1def028384db10"
+    },
+    {
+      "id": "hammer_gate",
+      "file": "hammer_gate.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "800c8d2d02d934fe54d75d8c3b4f2a0ac30a867864efa3a5ecf60b2b8811d660"
+    },
+    {
+      "id": "hammer_star_metal",
+      "file": "hammer_star_metal.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "804f2d8bd3a5a9e1f81967ff06035ec2229b33fc4d1113c48a8edc84529bab86"
+    },
+    {
+      "id": "hammer_bell",
+      "file": "hammer_bell.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "e0e1df3fd4ac4d09b6b10398ddc5b8fcbf0ab3c452fb0faea024592a0d58cfe2"
+    },
+    {
+      "id": "hammer_rune_block",
+      "file": "hammer_rune_block.png",
+      "category": "hammer_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "22f491b88410ed06416a4ae42c3ff77b31c20b96c6a0b73aab123b4d2a6fa361"
+    },
+    {
+      "id": "back_plain",
+      "file": "back_plain.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "b550393c99265524eb897762785d3d731bed65f275227904b06ffb1576daed47"
+    },
+    {
+      "id": "back_poll",
+      "file": "back_poll.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c4f41363d27dcd9939703bebce8660c40ca26c08a0b7ff6f1702910bc0021c3e"
+    },
+    {
+      "id": "back_spike",
+      "file": "back_spike.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "15c4e31ceacbefb705acc4e1cc2082c06a4dc01d9e97c5c1669bd673fa155053"
+    },
+    {
+      "id": "back_hook",
+      "file": "back_hook.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ba822e2896acabc05bdda0d8e4493435ee961f30216db6882545ffb6e071932f"
+    },
+    {
+      "id": "back_claws",
+      "file": "back_claws.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "f49a06b4b9f551b891f112cd59309d44e5548210852cd2d3fbdb728e84f7a1ea"
+    },
+    {
+      "id": "back_fork",
+      "file": "back_fork.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "37f49737ffb14add560e21f0ec2cc4d821726f00b2eb390ba3f2f5c18821cf34"
+    },
+    {
+      "id": "back_fan",
+      "file": "back_fan.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "090f78a4e81cf39655b6b0bd163bbd0c8cd528a72751cc1600243d024b3070f2"
+    },
+    {
+      "id": "back_ball",
+      "file": "back_ball.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3676e35b733aab3bd36a726d262ed25c09e9d6a6aa29f20ac46af80ee5441a73"
+    },
+    {
+      "id": "back_wedge",
+      "file": "back_wedge.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "88ec048ea553e5f9fe54c9049773880b12463f444ed5801830d02f160eab2e1e"
+    },
+    {
+      "id": "back_beak",
+      "file": "back_beak.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "16413e459e32894d5b8e03a82c9b7c75c46fa0534250fa2b27d88ff3d753675d"
+    },
+    {
+      "id": "back_horn",
+      "file": "back_horn.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "e113f32bba3ebdf7ef5d49a8ec9d6ba13def46dbe0c897782193c85afcb27ff5"
+    },
+    {
+      "id": "back_wing",
+      "file": "back_wing.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "f02d4e59ce7d3061adbc4773ebf5cf46a210604a34783a425195a67af4a9b1be"
+    },
+    {
+      "id": "back_tail",
+      "file": "back_tail.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "1053ccd010d8245e6989372ed511447023cda37a132369989849784b1ba48df4"
+    },
+    {
+      "id": "back_tusk",
+      "file": "back_tusk.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "f5fa6a48810862cebc9428c1b3c359dad0fdf5cf465893ed171fdfe14596c0c4"
+    },
+    {
+      "id": "back_thorn",
+      "file": "back_thorn.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "fca3f30dbb2ee40365f0c49fc286c1bca0101179db19a6a7bbc41b8773c0da9b"
+    },
+    {
+      "id": "back_flame",
+      "file": "back_flame.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "46ed3491572f7f82583738a3ec20ba98cd0c5c5555523e4864fca309bd1daacd"
+    },
+    {
+      "id": "back_face",
+      "file": "back_face.png",
+      "category": "polearm_back",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "eeaf34943f96b7218cf7eef2e12192d08656c9242ead5c9b1fa204d6c8ac48ec"
+    },
+    {
+      "id": "top_cap",
+      "file": "top_cap.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ee8c79b21cdae7647a447f801c7cde2f1961c554e86b71fb438c06b5ee256eef",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_knob",
+      "file": "top_knob.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "e9552563bfbba1754f6065cb9c01db7d8a1f315dca47aa3a39d6525ba357afbb",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_spike_long",
+      "file": "top_spike_long.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "973111a02d8b05d75a72de4d497c8b608cf49ed37eb2f69dc53aab9e1fe5da44",
+      "lengthCm": 26
+    },
+    {
+      "id": "top_leaf",
+      "file": "top_leaf.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "b846b1bd7a76b495d77760995f593053cff625d0c30f0d9664af92842a818d59",
+      "lengthCm": 16
+    },
+    {
+      "id": "top_blade",
+      "file": "top_blade.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "f20c03535792fb4af85bbf6296eb1332f615c98d89dec6003b11a4ce822279c9",
+      "lengthCm": 22
+    },
+    {
+      "id": "top_ring",
+      "file": "top_ring.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "7ef6870c05a9c75da129e462dfae73566c4b56396fa938c06020a6380b5b6216",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_fork",
+      "file": "top_fork.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "55cef851d98fcb80fc46aad716c61ee884963880a60df1f4d03861556880b002",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_crown",
+      "file": "top_crown.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "95affec041cfb6f50b16c75d6fed15f99a3049d3b2bafd377b2fecbebc4a952e",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_claw",
+      "file": "top_claw.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "218e557f2d84e6ebfa6e0245f8ff4ecd3ff5ffa44e9d5b1eecee51eeea070f1b",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_horns",
+      "file": "top_horns.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "e1ee819d81ef2ccbe49d643e45ce25c739c3d8777c072ea1b333d572b201d2ba",
+      "lengthCm": 14
+    },
+    {
+      "id": "top_flame",
+      "file": "top_flame.png",
+      "category": "polearm_top",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        450
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "02b3b6dc4670d2016bb6ebcc455234f57d9117fada42ba0934cb39661a115c75",
+      "lengthCm": 14
+    },
+    {
+      "id": "collar_rivets",
+      "file": "collar_rivets.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "359d16432e7ab23c026e3e11819edc64e9ae8b752e3f8cf05b794df216e19038"
+    },
+    {
+      "id": "collar_bands",
+      "file": "collar_bands.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "2584f089b4b101cc3c0214e0a67b0302a24d96e124846df99ac5fcdc08fb03e5"
+    },
+    {
+      "id": "collar_leather",
+      "file": "collar_leather.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3a7f1715735506946a9076be897d1bc71e051f5ce11477de129d2f369be59c72"
+    },
+    {
+      "id": "collar_langets",
+      "file": "collar_langets.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "96e39676fe67560fe2338cb9ce993b393530ec7ccd6fe8cc275c0c24d8a46176"
+    },
+    {
+      "id": "collar_square",
+      "file": "collar_square.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ce2c952c0df5bd58ccdd60766a546b3f67a77e054760e2250b5941de3f3c52a7"
+    },
+    {
+      "id": "collar_rope",
+      "file": "collar_rope.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "e10609e37d1e28958cad06d275623352bbc8135da62e8f84b9c67ad9bb77dc16"
+    },
+    {
+      "id": "collar_knot",
+      "file": "collar_knot.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "661b80849e3c23eeba2cf041c09d8995d0c6da2474cc5a30d6441c20ec2876d3"
+    },
+    {
+      "id": "collar_skull",
+      "file": "collar_skull.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "0e77c87b48a6667b8ccc47acb6f0031e23c3ff244edcea21361b837fbe0be663"
+    },
+    {
+      "id": "collar_vine",
+      "file": "collar_vine.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "49ed349f608721f72bbd12e8f1b1de1138f6f171b9191bce3a91260abd74530e"
+    },
+    {
+      "id": "collar_scale",
+      "file": "collar_scale.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d1db06bf91f78228d508118006cdaa6c5ee9bc918e37884178126f351b9c1708"
+    },
+    {
+      "id": "collar_gem",
+      "file": "collar_gem.png",
+      "category": "polearm_collar",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        490
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "357010eb92926ee5cb118ec70ff664458c500273da74ef445bab4bed8ef41385"
+    },
+    {
+      "id": "haft_short_oak",
+      "file": "haft_short_oak.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "28977ce10739a6ca8e748d0cf94e1cdaca2e2b2d4c6160182ec78b700a47ae23",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_ash",
+      "file": "haft_short_ash.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "32db9c8d6b88a97b4343c08e1821cad459ffc4ebe2ce508952618d190ff4ec24",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_wrapped",
+      "file": "haft_short_wrapped.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "19e70e11f73d3fe15db97a8b92c0a82ab3e891a1a0d85d6d6bbbedfb7854d37f",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_iron",
+      "file": "haft_short_iron.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3217189196cb4b23b4dc69cb14c2feaa37304c5b60164139d9313ca10c13fd70",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_curved",
+      "file": "haft_short_curved.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "b6d665325dbc2f44cb2aaa528f1bfe0cffde86470d72d0a4d62e7d33a972ca87",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_bands",
+      "file": "haft_short_bands.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "1abf12c7c8bb6de38d2294b3214cf922175ec500ef5e20e7fb230123803823b8",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_hatchet",
+      "file": "haft_hatchet.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "eea04fbcb83e0623f1d4a4663c4b85f019b67d477dd146f0dfff09c25854b8ba",
+      "lengthCm": 38
+    },
+    {
+      "id": "haft_mid_oak",
+      "file": "haft_mid_oak.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "88fa53d91b3e4f4a4e5d3b22c88c81a6bb9cbe61c6461f7ae44d8d3cb1035ec1",
+      "lengthCm": 90
+    },
+    {
+      "id": "haft_mid_leather",
+      "file": "haft_mid_leather.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "8a87358a732ad9ca925192d262ac32b6c07f2dafdb9378bc9d383f7a5e8cd87f",
+      "lengthCm": 90
+    },
+    {
+      "id": "haft_long_walnut",
+      "file": "haft_long_walnut.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "fde0ae10a6ded01842dfe2a63534f082fcf06bac7f964892f91f80c3d27d2058",
+      "lengthCm": 120
+    },
+    {
+      "id": "haft_long_langets",
+      "file": "haft_long_langets.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ff4384f4e3a08029aa69e31b305a88bbb7a646b32c15f0a43404471410408e43",
+      "lengthCm": 120
+    },
+    {
+      "id": "haft_pole_ash",
+      "file": "haft_pole_ash.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "adfb5ae42fab14ad111a10c89883afe7927a9cfe6d61371ae0e357283c45e212",
+      "lengthCm": 170
+    },
+    {
+      "id": "haft_pole_black",
+      "file": "haft_pole_black.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "871ab75058941de762b72a28a864b2ffbad8ca04d677a810072ee3bea55f17ae",
+      "lengthCm": 170
+    },
+    {
+      "id": "haft_pole_red",
+      "file": "haft_pole_red.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3dabeea68716510bdfb9022bc33f51ee4b51dcb0a6967d0b5604a8ee2869e0db",
+      "lengthCm": 170
+    },
+    {
+      "id": "haft_javelin",
+      "file": "haft_javelin.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ed9710f7c9733cc4d0d8fabc27a35bad6460ea7fb9ef9df667637d0edf38ba2a",
+      "lengthCm": 110
+    },
+    {
+      "id": "haft_short_bone",
+      "file": "haft_short_bone.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d54b4c9fdb7fe750d31605f7e8ba17c4ca9345ffd660e9f906962fe1edf2c01f",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_serpent",
+      "file": "haft_short_serpent.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "f13483f602e137b96c995ae499bd91b03700f52cbb1ff063ae070ecd093fb19b",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_short_noble",
+      "file": "haft_short_noble.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "5b8ea34412b25bd6adb190fbe0f47e022756e625732b3710602af722ea8abfc9",
+      "lengthCm": 60
+    },
+    {
+      "id": "haft_long_root",
+      "file": "haft_long_root.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "c799f9a4cc18b9d8fa7a1027f8e2540129b5ef251e4279a11e11e5a9527b61db",
+      "lengthCm": 120
+    },
+    {
+      "id": "haft_long_dwarf",
+      "file": "haft_long_dwarf.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "0ea9061be30bc48081a74f69ae601a038a462d76c0d238f5c80b103059d14f48",
+      "lengthCm": 120
+    },
+    {
+      "id": "haft_long_chain",
+      "file": "haft_long_chain.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "c5885e19ebca01c546e252acf029c5436e380a7123e0c4784766577a6936309a",
+      "lengthCm": 120
+    },
+    {
+      "id": "haft_long_spine",
+      "file": "haft_long_spine.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d9e5620af1d5e36fa572b07978c6e84b3cfd41e2ea6e4fa58acb450dfa01d750",
+      "lengthCm": 120
+    },
+    {
+      "id": "haft_pole_elf",
+      "file": "haft_pole_elf.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "260e35e9c6cf78355165f3e7690bce3dc8fae0d989714fba60273b01f3636c59",
+      "lengthCm": 170
+    },
+    {
+      "id": "haft_pole_dragon",
+      "file": "haft_pole_dragon.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "3b40ca12f473aa40949a2f007ce2d9abca19cf71c28e41012e761f4aa67c5ec3",
+      "lengthCm": 170
+    },
+    {
+      "id": "haft_pole_banner",
+      "file": "haft_pole_banner.png",
+      "category": "haft",
+      "imageWidth": 320,
+      "imageHeight": 1600,
+      "joint": [
+        160,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "653afe953f0fedeebcad8c61f021abc4970969608836d738cd4683c0619ce0d9",
+      "lengthCm": 170
+    },
+    {
+      "id": "butt_plain",
+      "file": "butt_plain.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "8da2d7056e3b3c81a7791dfc30b663960f570f120f69f88c079b01f2f3c357e5"
+    },
+    {
+      "id": "butt_ring",
+      "file": "butt_ring.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "d3e44dc50c324f254a3e86ce144dbd6fd165fd5d0dd618f0dfae849afef85515"
+    },
+    {
+      "id": "butt_ball",
+      "file": "butt_ball.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "0e72a69d6717c738153565a88eaa35154bdcec0bd65ef753ebe84763bab78dff"
+    },
+    {
+      "id": "butt_spike",
+      "file": "butt_spike.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ac236bb937f0aa0839f50afc60a9c6ce4e974446dedbd18076b3ed13bb5a0c6c"
+    },
+    {
+      "id": "butt_strap",
+      "file": "butt_strap.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ef223f3a44c8dcb35dd58fae7507c4d2f2f31b16c704df5c33ae38ce195fd99f"
+    },
+    {
+      "id": "butt_disc",
+      "file": "butt_disc.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "803f139dcecdc5be3bb68e1b178ed30739dcbba0f75a2abdbd0e947c797c853e"
+    },
+    {
+      "id": "butt_hook",
+      "file": "butt_hook.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "f575a7c846a46769b3420254fceaabb409dd6bfeb7b5b72cdc52731235c35064"
+    },
+    {
+      "id": "butt_claw",
+      "file": "butt_claw.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "67fcfd95359aa4daf9ebedb1ffbf1a0593db6f4dc36748e1a0c7a12d6b4702d3"
+    },
+    {
+      "id": "butt_skull",
+      "file": "butt_skull.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "97f4e6ebc390c194d8841e7f54d3268672a9708af9a089f505dadb9eae09b190"
+    },
+    {
+      "id": "butt_fin",
+      "file": "butt_fin.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "461ab992053122ccd52a1e5863323124d27a7c3607b36a684a4616911c0e85d3"
+    },
+    {
+      "id": "butt_bell",
+      "file": "butt_bell.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "a660fee1c4951cf1f9dc57045615a1b10fe3ee91b9719c640371b05c6ec5c607"
+    },
+    {
+      "id": "butt_gem",
+      "file": "butt_gem.png",
+      "category": "haft_butt",
+      "imageWidth": 240,
+      "imageHeight": 320,
+      "joint": [
+        120,
+        60
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "0d100b11e430bf274de00bd134d87272994c4674e749efe1afdb51ddcd96fee9"
+    },
+    {
+      "id": "mace_ball",
+      "file": "mace_ball.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "e1e4656b83b618a4fa2af69d44910b7b2687b61b2de582c85a97c0dd66d9d30c"
+    },
+    {
+      "id": "mace_wood_studs",
+      "file": "mace_wood_studs.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "540e50efcbdee018cea0fef3948207b1e4ae24766953591dd016fd7e719514c6"
+    },
+    {
+      "id": "mace_flanged",
+      "file": "mace_flanged.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "3b7a8a10927d0ebba160821106fc0de4b22c40db97c6806d525d20ef7bc36d9c"
+    },
+    {
+      "id": "mace_flanged_tall",
+      "file": "mace_flanged_tall.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "f939cc70d1282d6014d42109ad0c37578d7ff89aa045fd81b97522361042a43c"
+    },
+    {
+      "id": "mace_morningstar_long",
+      "file": "mace_morningstar_long.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "b914a08f6daab1cd0c7487f5acaa7beed1d615ad60948056ed43c6b28d3f7b2d"
+    },
+    {
+      "id": "mace_morningstar_small",
+      "file": "mace_morningstar_small.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "067b0d8f16c589d8aa8c988bd92305b2c659e1222d358287ba1853c8823a21a1"
+    },
+    {
+      "id": "mace_pear",
+      "file": "mace_pear.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "50d2dbecb7cfa0459373ff45cb937ef378ccdd5babe6d077936a30d5b894bb02"
+    },
+    {
+      "id": "mace_ribbed",
+      "file": "mace_ribbed.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "f1e49748823b8fc501a15d35b8bc3dd816d7da03117e8ae5ce51934e1cea08bc"
+    },
+    {
+      "id": "mace_cube",
+      "file": "mace_cube.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "157e18bf217be98706b0c35bb5abe306e7fa57838e57bc73275bd16fa552acbe"
+    },
+    {
+      "id": "mace_club",
+      "file": "mace_club.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "57114379802235705bc15cd2b542b87053413aeabb9ffb5c7fe65e6fdb9caebb"
+    },
+    {
+      "id": "mace_buzdygan",
+      "file": "mace_buzdygan.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "185a2f0ef6c832d0e8704d3ee9f27d6ec14813fc66dc80814077c5ee7b6c821a"
+    },
+    {
+      "id": "mace_sun",
+      "file": "mace_sun.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "c31550d6f851d2dc5d9fecb4a4b1a9bf0e88161324a92e812e154fc21fa73654"
+    },
+    {
+      "id": "mace_skull",
+      "file": "mace_skull.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d69be04cb449607497765be8d22037a7eaa55c4a8045453aac472aad3c3ce635"
+    },
+    {
+      "id": "mace_dragon_fist",
+      "file": "mace_dragon_fist.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "a716e5418ed0931507cf52210d6ee9b76f8e6ee8491e062a08bacd1f7901a76d"
+    },
+    {
+      "id": "mace_wolf",
+      "file": "mace_wolf.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "64ff36eb082953587ea3ae4903009dcb7ef0cf0adb4c15793fc3cf1e68f845e9"
+    },
+    {
+      "id": "mace_crown_iron",
+      "file": "mace_crown_iron.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "73588eee14663bc353ec461108d3798271234ec559a2cd61b67e21512ef80efc"
+    },
+    {
+      "id": "mace_beehive",
+      "file": "mace_beehive.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "85ab08aae22a1e7800471da3e63a81787151ab4722de86a5dcba91d5fae38978"
+    },
+    {
+      "id": "mace_thorn_ball",
+      "file": "mace_thorn_ball.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "41d5cd9b5ce113ebbe05d515ac4db0fe97e30fbfda1c35fdc7f6af5dc64e2db2"
+    },
+    {
+      "id": "mace_owl",
+      "file": "mace_owl.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "592361c0e255642171ca7bf270fb211ead476c9999f60916be9a899bcb5f0a3d"
+    },
+    {
+      "id": "mace_star",
+      "file": "mace_star.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "5acd2559daa121549272d081516787378e462171347253851f7dd12b14db9c57"
+    },
+    {
+      "id": "mace_lantern",
+      "file": "mace_lantern.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "3048594c1eaaf6a0d5fb7535453c7ab9a167f695970328c09bae1f34eeef9122"
+    },
+    {
+      "id": "mace_root",
+      "file": "mace_root.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "cc6235394ab22ba7fa27d152a231b4833804570d9bd46b8298b9692a7b031fa8"
+    },
+    {
+      "id": "mace_planet",
+      "file": "mace_planet.png",
+      "category": "mace_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "cf7b43cec3e69ad0fe56b8207488ecea6d0117442b472fe2ea3cb465673dda9c"
+    },
+    {
+      "id": "flail_ball",
+      "file": "flail_ball.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "cc62eddf278a6ce89c61d2046e3f1d9401e7cd062a5a533cddaf8e8d69895074"
+    },
+    {
+      "id": "flail_morningstar",
+      "file": "flail_morningstar.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "ae513c1f9e7e90e032adbcc495636294ca89a0bed8c1631e3c149b4f72672d31"
+    },
+    {
+      "id": "flail_cube",
+      "file": "flail_cube.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "fee46d2e13dd88c0b11ed5b86e7a6ab14f5ea7c3c05719d31c2aa3b2a1e562b9"
+    },
+    {
+      "id": "flail_block",
+      "file": "flail_block.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "5c0f300420c854c9b87d3d8d745bc3fff680f38b19811aa0b6cca0725d5395ba"
+    },
+    {
+      "id": "flail_star",
+      "file": "flail_star.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c471de007aa12401b6c5f9d7055101e1141d298d43569ed3d16a1fe2658f3fbc"
+    },
+    {
+      "id": "flail_triple",
+      "file": "flail_triple.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "40a214ab0924cc123db37a6090ebcb7841479ce1808403b64d45f880c63a31b2"
+    },
+    {
+      "id": "flail_cap",
+      "file": "flail_cap.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c341923e679f98349b7d4cd43c3a63862a13f4ab9aae9440d9a9546fdc24b40c"
+    },
+    {
+      "id": "flail_link_round",
+      "file": "flail_link_round.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "054a56b2f4b3e59a768c4a99ba345ed10edf684e56c464e38e5fd6609da985e9"
+    },
+    {
+      "id": "flail_link_long",
+      "file": "flail_link_long.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "438dfd1100cb3b827b68e42a0a1f17c4cc501579b74c96926450ddd73afdc418"
+    },
+    {
+      "id": "flail_strap_link",
+      "file": "flail_strap_link.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "7285c54addb8c6c4d0f4f8cd619f29b32092bda9b6f65a480999381d19a23508"
+    },
+    {
+      "id": "flail_skull",
+      "file": "flail_skull.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "5e66cccbd88de68830dc4d9efd18c5f727c48b9c6bc6485554337214cc9b6cb5"
+    },
+    {
+      "id": "flail_wolf",
+      "file": "flail_wolf.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "96eb98c1f7a5e93429eab964dd96d420bc8cedfb92d692223e32df1cc56c89c0"
+    },
+    {
+      "id": "flail_censer",
+      "file": "flail_censer.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "87d49395ca0f03cd54a5f204486412fea4b63fb4045c3053d58bd660d08d3d99"
+    },
+    {
+      "id": "flail_heart",
+      "file": "flail_heart.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "23ed416a4664f2fc52fecc59b3b5c85b1401290ef7e4b8a3b5b202317c2c5458"
+    },
+    {
+      "id": "flail_moon",
+      "file": "flail_moon.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "b9135054fbdffef19d856d2a5e5723fb4f1c2c81ba0f1217743c496058568359"
+    },
+    {
+      "id": "flail_hand",
+      "file": "flail_hand.png",
+      "category": "flail_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "02c08bc3fb66c1aa46957d21b71a19c027c2086ed8fa0655caf249305231e9d9"
+    },
+    {
+      "id": "spear_narrow",
+      "file": "spear_narrow.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "a525dff61f8566947ab2b2baa2b7c3ea3584ab8efb3ff1c849e61a6b52e64d9d",
+      "bladeCm": 26
+    },
+    {
+      "id": "spear_broad",
+      "file": "spear_broad.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "e22cecb4ec6e132ea25c54b19a0c76688e693343abc723e1becbd8214fb203f9",
+      "bladeCm": 24
+    },
+    {
+      "id": "spear_needle",
+      "file": "spear_needle.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "4aa30591f3d291a0a9c22688e7842e7c86a012b4154dbd9db0fd6991d00e21a4",
+      "bladeCm": 32
+    },
+    {
+      "id": "spear_winged",
+      "file": "spear_winged.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "659b6c2f1744916da46f1ba7d2ef42e1b07dd00c3c007c06a53cde9757e4b321",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_boar",
+      "file": "spear_boar.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "d3cb45c7f13c95b7d1306f0ca16bc385cdf9e2fce5cb2aff607300126970493f",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_javelin",
+      "file": "spear_javelin.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "8dba6c3ca5a343b964b894c409edecfa5409283c763c4b94a1d3143e252e38f5",
+      "bladeCm": 14
+    },
+    {
+      "id": "spear_barbed",
+      "file": "spear_barbed.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "17d0efd5dff46d06000a9e1231a523b14f8bb77975571e853e39a57585171d85",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_pike",
+      "file": "spear_pike.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "783268927b5ea110323cf93caf4f17387980aedae899e1ea08a4bc6623ed265f",
+      "bladeCm": 12
+    },
+    {
+      "id": "spear_lance",
+      "file": "spear_lance.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "4fe2b6ed99cfd79ce4553e8a0f80b2f14375bbe2b947981bbd3a6404a5bb6175",
+      "bladeCm": 18
+    },
+    {
+      "id": "spear_partisan",
+      "file": "spear_partisan.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "a886cd8353955639069faf669422fa5f6026caf8df6bf9002398a8d715246b72",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_ranseur",
+      "file": "spear_ranseur.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "65f7cb115fe1ac36e7f42fa24b953c4c8a66a7addbb7a0737f3afce38737059f",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_trident",
+      "file": "spear_trident.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "05c45da9febab76b1b3394cf6ecbd2e26cb15227ae019ac163e81bf06900db20",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_fork",
+      "file": "spear_fork.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "625340f166be87460baddd82d55f467a279c418e04efae3a6a31605dde1a611f",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_glaive",
+      "file": "spear_glaive.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "1d2ebce6931658b55eecf2a66b3206cd3b215c087a4f195bb5b703d2c5bef494",
+      "bladeCm": 45
+    },
+    {
+      "id": "spear_naginata",
+      "file": "spear_naginata.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "8bdb6ff900097989cf99c6730eb665d17f703ef1866168153c09127fac3bf768",
+      "bladeCm": 40
+    },
+    {
+      "id": "spear_guisarme",
+      "file": "spear_guisarme.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "b56a5152b51e7be5f36cda82606b4ae969d3fb0a09e8a9ce8c3b0a3550aa9f34",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_billhook",
+      "file": "spear_billhook.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "961fa90b919a93ddba4f1ad3112195480440e7b969804e92182e36ec06b94f00",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_scythe_war",
+      "file": "spear_scythe_war.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "dd159129bdf0203a649815d3db5b1770dd7da63862a35017490e996bc79f33ba",
+      "bladeCm": 50
+    },
+    {
+      "id": "spear_hook",
+      "file": "spear_hook.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "standard",
+      "sha256": "c96b20cbede6c1f3422349b2feb61b11a3ceb5524ca0f023245c07cf4d763cc0",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_flame",
+      "file": "spear_flame.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "2b5687f3992ac41531533e2de3cff071bf502230593a3c53427c77f1a24ab90c",
+      "bladeCm": 32
+    },
+    {
+      "id": "spear_serpent",
+      "file": "spear_serpent.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "39645eb7dcc915aeeb3bb5272453f914e1749bc82e5bca32edcd8a20eb09a87e",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_feather",
+      "file": "spear_feather.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "00f30044360bb7b47057c9dbcd99ceb512caaee6430d95c44406ba7b6f18c463",
+      "bladeCm": 34
+    },
+    {
+      "id": "spear_sun",
+      "file": "spear_sun.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "d74bbf9544abfae7fa6a7d139db850652247d067e54c12f72d41681dd8589f92",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_moon",
+      "file": "spear_moon.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "9fdefc566ebaede3966ae47e55487b228e0b31b6dd58937447d7ddd0448b90fa",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_dragon_tongue",
+      "file": "spear_dragon_tongue.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "685a7a9eca245067c1ac7d08f05224372a2c6d7621018c64164ad93b6015e339",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_crystal_mount",
+      "file": "spear_crystal_mount.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "48ba6e6a0f9c14889c6b8556bda35006b1b2dc74d26451b62cf3a268e156712f",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_bone",
+      "file": "spear_bone.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "bd163dc91eef409a6f60243a399f523d361a0280d9808da02103dd6849ec4b7f",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_elf_reed",
+      "file": "spear_elf_reed.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "b2b54207acfdb025a7693ba11f6df0a2a8992400a56082dde0bfced87df258ac",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_dwarf_drill",
+      "file": "spear_dwarf_drill.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "4fc1a3ea721865f5199a9856b19f4d2c1b59defd84dffd4ba2f19b1398ece588",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_antler",
+      "file": "spear_antler.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "c37897fbf2538f38f4ae6995652989e56960c278506f115681bb2f06adff6784",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_anchor",
+      "file": "spear_anchor.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "92545aecaf9c80d10f6ced7f2ec3bcdb8726f90b210e7bf60764e7dac5208494",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_broken_blade",
+      "file": "spear_broken_blade.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "5138177d9d507a23ada7e64ad00f40fd8618c7e79a7108f7283507458abfa05e",
+      "bladeCm": 30
+    },
+    {
+      "id": "spear_halberd_king",
+      "file": "spear_halberd_king.png",
+      "category": "spear_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "pixelsPerCm": 8,
+      "tier": "unique",
+      "sha256": "c6f93f6811bfe1925aa47fb5bd4639e406dd81eb708dca682f88c070fc8e7966",
+      "bladeCm": 30
+    },
+    {
+      "id": "arrow_bodkin_long",
+      "file": "arrow_bodkin_long.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "95fd5551d02a169b23627a1995373d7409d8df49df6c633c2400719356b9b0b7",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_broad",
+      "file": "arrow_broad.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "5515d75ddc55378fa0a3dfa922edaea41118d459b2d66520c354199e6e7a3f17",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_leaf",
+      "file": "arrow_leaf.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "5975ac0f7270383a8e73510256ade30883f47c52cf52177781a031c03e61f4e1",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_hunting",
+      "file": "arrow_hunting.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "ce75ba515979b1b2479608149655dfc482c35a4508facb0d78b75df704c43c6d",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_blunt",
+      "file": "arrow_blunt.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "c8c03fcaaf845b0298ff12a3511ee757149946eb174973d75a5503cb0d2dbc48",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_swallow",
+      "file": "arrow_swallow.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "b10243ca9b199fd7a77109c1e97f171b39c8bcbca11343f52a5785d6a232a5e9",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_crescent",
+      "file": "arrow_crescent.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "245b9d6f8328ce9d75351a39ace9fe90c4ec99b2515ed4f1e327944e47860231",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_chisel",
+      "file": "arrow_chisel.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "b9d43db6764404271262fff70ec9240660bc72b823371b704cca091c7125a3fd",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_barbed",
+      "file": "arrow_barbed.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "3fa74b48b936de2325c67cbb3936deca0f189b69a0188cf45d97ab294a944afb",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_fork",
+      "file": "arrow_fork.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "383d5c65a3d142e189e86aee394d019a85f63571006015de5f681e622d3ca0f4",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_stone",
+      "file": "arrow_stone.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "a54f4599d6b172e6a7ecd124ae2740691979de6730cb22710e9d05cc2e48e02f",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_bone",
+      "file": "arrow_bone.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "698afc342e2052611d8bf599c4c04e7798091b375c608c32ec65d25132a65ed0",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_fire",
+      "file": "arrow_fire.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "b2914ad6d1fe0519463934832217a487ca1d018d5ec76b3884fb1af0c0f9b308",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_whistle",
+      "file": "arrow_whistle.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "02aecb27179970284cc0dd39d5eae6750d0038d5f4e334ee638525b3ce172d3d",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_rope",
+      "file": "arrow_rope.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "f786fcb1742e9c5bbfd58b248138a0029e424dea5fa0a1bbc47a0463d222b766",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_bolt_square",
+      "file": "arrow_bolt_square.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "9070a55f37801f98174de473f3e62c066555628de38766b8649f739c78d30278",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_bolt_broad",
+      "file": "arrow_bolt_broad.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "d40841dca21038ea076c2d4f38c208ec94903eb9e599c204a3e44c441c8161c3",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_dragon",
+      "file": "arrow_dragon.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "fb01522e79cc66daea1eb7c18162575986b6e7a68ea8c3ff4223f79704cad53b",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_star",
+      "file": "arrow_star.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "254fe646d13e09b6fa2cde8a6200cabd408a822adc8f8a1a2409351420dcdfc6",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_serpent",
+      "file": "arrow_serpent.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "8457a42143d3afba6d39b52f7108cf0427257820a36d4b21a060a802c78079f8",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_crystal",
+      "file": "arrow_crystal.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "dbb3b2db68c0fbb2c11af9a77f3f8c7497af4d7a837a4973f3012d04aaef962d",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_raven",
+      "file": "arrow_raven.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "78ee06ce550e0a54cfc09a3e4d554aeb9ac9b4391a129dceaee605844a1473e3",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_spiral",
+      "file": "arrow_spiral.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "56da0a06f66add4880e432abdbccd224b7edfc421261daf84418716036208929",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_frost",
+      "file": "arrow_frost.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "a8b21bde2db6a48a0310677e14647438544a5779156a672d63e0b41569909797",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "arrow_sun",
+      "file": "arrow_sun.png",
+      "category": "arrowhead",
+      "imageWidth": 160,
+      "imageHeight": 480,
+      "joint": [
+        80,
+        420
+      ],
+      "tier": "unique",
+      "sha256": "14240ffcf6f17db7969a68b5b2136a9239268dbcc218fe302b8d68bf68cf4c8d",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "shaft_arrow_ash",
+      "file": "shaft_arrow_ash.png",
+      "category": "arrow_shaft",
+      "imageWidth": 96,
+      "imageHeight": 1300,
+      "joint": [
+        48,
+        40
+      ],
+      "tier": "standard",
+      "sha256": "4a7bc071f725126387e3a378aa0d377c9b4b725b00b930e8dae81aa300c675c2",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "shaft_arrow_dark",
+      "file": "shaft_arrow_dark.png",
+      "category": "arrow_shaft",
+      "imageWidth": 96,
+      "imageHeight": 1300,
+      "joint": [
+        48,
+        40
+      ],
+      "tier": "standard",
+      "sha256": "aa98bf503327b0366b37d69c7e337dcc5d061c522dccebe0e79a9b8728fceed5",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "shaft_arrow_reed",
+      "file": "shaft_arrow_reed.png",
+      "category": "arrow_shaft",
+      "imageWidth": 96,
+      "imageHeight": 1300,
+      "joint": [
+        48,
+        40
+      ],
+      "tier": "standard",
+      "sha256": "af16cddddac2e19bfeb4ed235831c5b4c09e06879d673047c96defb128ab8d83",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "shaft_arrow_iron",
+      "file": "shaft_arrow_iron.png",
+      "category": "arrow_shaft",
+      "imageWidth": 96,
+      "imageHeight": 1300,
+      "joint": [
+        48,
+        40
+      ],
+      "tier": "unique",
+      "sha256": "b6d1ed766fa95b88b16f6a725204d0fa3deeff2f189522a6f122b313cb4358e6",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "shaft_bolt_oak",
+      "file": "shaft_bolt_oak.png",
+      "category": "arrow_shaft",
+      "imageWidth": 96,
+      "imageHeight": 700,
+      "joint": [
+        48,
+        40
+      ],
+      "tier": "standard",
+      "sha256": "75df4108933d5b11cf1ea959949080b5a5faf8b70c904401a14b7efd2263bacc",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "shaft_bolt_iron",
+      "file": "shaft_bolt_iron.png",
+      "category": "arrow_shaft",
+      "imageWidth": 96,
+      "imageHeight": 700,
+      "joint": [
+        48,
+        40
+      ],
+      "tier": "unique",
+      "sha256": "e94530f33edb6d2dc8e2120d4f8cf6575d2d1c0fbce2c41db1534150ae7e2e6c",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_grey",
+      "file": "fletch_grey.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "7ccaa08062d6f2806d285eba14d6d50f92bd1ead36fc14750bd67da9108b48fa",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_white",
+      "file": "fletch_white.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "2abced028de677f7df7e7dc5d9d9e9c9f77361a12819ef109620316e1f494e4b",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_brown",
+      "file": "fletch_brown.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "5412eebe9977111f7c2b183c1b87b28394801dafaab350efcedcd3d6c37eb3c2",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_red",
+      "file": "fletch_red.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "ede057ae8fcfbfcc122ceb5d7c05e61ac45882fc594fe54a264d6c5cfc71baa8",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_blue",
+      "file": "fletch_blue.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "70f26f4191eb6bd2dd3e80afa33c4bf9d3d8dde32db62e80fea471b9c3a16ae7",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_green",
+      "file": "fletch_green.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "723ed47c74e73a22ac554ba6b96969ed6a1668b595867b091846f9d94b294321",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_ragged",
+      "file": "fletch_ragged.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "5f149a5023c1b831e79cae5e38a020e149bea8cbb4fc4db71a86a61e251a8d46",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_leather",
+      "file": "fletch_leather.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "bc71b0635653c84f3c0bc587ce8280d968bb9305c657bddcb4230c8cd2888dc2",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_raven",
+      "file": "fletch_raven.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "unique",
+      "sha256": "3baf24602b7384c2b776e452420ce3994cd49f4504720dcef7a3ed610649a5e3",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_owl",
+      "file": "fletch_owl.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "unique",
+      "sha256": "b835f868049f1f98bde9d425076f5a1116e988f7fb44859c8222e37e4de52f85",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_metal",
+      "file": "fletch_metal.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "unique",
+      "sha256": "82af564eb16a9237a53e6198040441f94a9957e5870ad845a893d49ba9d55226",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_dragon",
+      "file": "fletch_dragon.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "unique",
+      "sha256": "f6c5b99083c96559191e264cc66b6f5dee655346e91499fb607e8e55e94969e4",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_peacock",
+      "file": "fletch_peacock.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "unique",
+      "sha256": "47048929d8767a133fb637711446b2e75b569bc65b98c02944260a893e57116c",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "fletch_leaf",
+      "file": "fletch_leaf.png",
+      "category": "fletching",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        340
+      ],
+      "tier": "unique",
+      "sha256": "5642d2df98c72f567b45377cdbd283c74b1b413a45bae906cab69d082d2a7466",
+      "pixelsPerCm": 16
+    },
+    {
+      "id": "bow_self",
+      "file": "bow_self.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "9ceb78a449c1e5f3f4c8f8f6d6b73801ebf2113fcca18d2e275b29de2833de37",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_hunting",
+      "file": "bow_hunting.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "2ce7dea5c019e1214ed6bfa52178fc8be3e4487fe0fd54a15cc4c04a0ffd3c63",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_long",
+      "file": "bow_long.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "968c4c822f47c3e30d1aa400e0513514a301718d6df31dffca4f0668c7f40909",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_recurve",
+      "file": "bow_recurve.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "f19b76157e23aa69234b44e22c013c4c84e0e6f394978f51871e21e8d2f56900",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_horn",
+      "file": "bow_horn.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "44949b78041d22c6628ca3b34ebf23a80c2c91acbe9166d6a97de6822de0e004",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_flat",
+      "file": "bow_flat.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "d2320918d2fb886f666c5ca45cf5418d57a7dfbb62740cc2fdc325dc6ccfab1f",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_peasant",
+      "file": "bow_peasant.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "860bcebcfa476772c713a9a9a48b364a185960ca82533e666f266606533e38c9",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_war",
+      "file": "bow_war.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "standard",
+      "sha256": "bd146cffe47cd6590fe0a65e63e23ce1cb6847d4c33c0d8f36fa6e357c7e9490",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_antler",
+      "file": "bow_antler.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "unique",
+      "sha256": "b0abe6f73627c853f59289e052e86ae248bab68847c860897bad707aff310f21",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_dragon",
+      "file": "bow_dragon.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "unique",
+      "sha256": "e1579f4e5d5c3bcfdeb1b123da70314c53f44677a8f2176b1675c7980fdc2dbf",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_elf",
+      "file": "bow_elf.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "unique",
+      "sha256": "68c524f89b3ef7255145ee92fa390e1b4ddff1c258c16f52eef1cbe98e327004",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_iron",
+      "file": "bow_iron.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "unique",
+      "sha256": "6c7f0a7a8507ffbf27c1fbbdad2297790325de077ee9d5ae514f170819ee16ae",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_moon",
+      "file": "bow_moon.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "unique",
+      "sha256": "f3dcd898b0461341b9592b99c6b827b86efbc6e4b772c780ba6e6857311e8742",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "bow_bone",
+      "file": "bow_bone.png",
+      "category": "bow",
+      "imageWidth": 480,
+      "imageHeight": 1760,
+      "joint": [
+        240,
+        880
+      ],
+      "tier": "unique",
+      "sha256": "065132a5cea934ec1bdc3b6189c06179940201ad9c88e669274468c4e1d37c07",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_light",
+      "file": "crossbow_light.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "e2798c2e54e94fa4a33643719b551cafa95a1d26fd08ccc3c7a9eb49a96d16a0",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_heavy",
+      "file": "crossbow_heavy.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "fd8f4e077debac0cef7f42deeba1d377614d99a6240798c597a9b13d5d96d111",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_hand",
+      "file": "crossbow_hand.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "dd84f6547c8e6e3230e5a07c3e3d62b4501439dd2a0812c31f176dcae7d02970",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_stirrup",
+      "file": "crossbow_stirrup.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "d96a93adf2b0db5d174bfae80edd22b90201f5c168273c6e75536aff947ecfbf",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_crank",
+      "file": "crossbow_crank.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "6aa24b658293e1ca349d05a0d1caa0220eccdf0b4dd47cd7c93877bd94685f32",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_peasant",
+      "file": "crossbow_peasant.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "b23147e86d49c5dab2492a4afb487fe89421287e239a7c3a0304f8156514ee31",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_dwarf",
+      "file": "crossbow_dwarf.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "c62cb7f43ac6586a4d31e59e63cfba137a915f276b8bee2cb084d69cc88f2bc3",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_dragon",
+      "file": "crossbow_dragon.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "c09be01e7a064c07f392966b41559609b19892bb3339d96415f0012b98f5f386",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_raven",
+      "file": "crossbow_raven.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "0a1e2c6d0285cc23f529dde7edc4544155bafe8222c21d6fae107517e519d201",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "crossbow_noble",
+      "file": "crossbow_noble.png",
+      "category": "crossbow",
+      "imageWidth": 1200,
+      "imageHeight": 800,
+      "joint": [
+        500,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "e83c841f1807861b527e145eeeecd2a1f993c762bdc82b46499e91c82664ab15",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_leather",
+      "file": "quiver_leather.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "321d2d287a7918bdeb14327d8acb8afaca2c91a57513c37523eab8210c2ae169",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_belt",
+      "file": "quiver_belt.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "4bc231bddd800b1376145fbc9df8b77b34c9eac9f6e8d8a06ea26ad26e3bd2c1",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_fur",
+      "file": "quiver_fur.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "ac22a584c7fc9ca5d9bb5cf378265c594e5db8ced08cead40d7bcba81a9b7553",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_wood",
+      "file": "quiver_wood.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "18794b5225ae2dcc507d27690817f30bbd7b7fe8f1f94e085752e26c3463d0b5",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_bolts",
+      "file": "quiver_bolts.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "0939baf1f50302bd6fe19dd790e019b708313a5d39b12a74693467fc4bc2f882",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_dragon",
+      "file": "quiver_dragon.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "7d9a7df12d021d0abf35bc5f7f2952d50ccba07d41b0dba881143bd440c0cbef",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_elf",
+      "file": "quiver_elf.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "ef6cd9879248ea3e35b9ea15a58a12ad17845cf3878bfbb46620fb5a8e91dd4e",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "quiver_noble",
+      "file": "quiver_noble.png",
+      "category": "quiver",
+      "imageWidth": 480,
+      "imageHeight": 800,
+      "joint": [
+        240,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "99e53962ba5878c112cffe333f5fe94ebe9b8a9690ea71fc7778902b57edaf1e",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "small_knuckles",
+      "file": "small_knuckles.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "c10e92bf6deac53f6f0beb3825df19d242157668edc1b75be49915bf5c1c6fc3",
+      "pixelsPerCm": 59.7,
+      "lengthCm": 13
+    },
+    {
+      "id": "small_claws",
+      "file": "small_claws.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "dcea9ae3b2a69376ff80c40afde5f0598dd5054eaf441726a0479f0f09ebd1e9",
+      "pixelsPerCm": 29.8,
+      "lengthCm": 26
+    },
+    {
+      "id": "small_punch_dagger",
+      "file": "small_punch_dagger.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "9b550aade46a9691ad073ad454a74fca86055e7e60b8ef98a142a3a6807a5961",
+      "pixelsPerCm": 32.3,
+      "lengthCm": 24
+    },
+    {
+      "id": "small_katar",
+      "file": "small_katar.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "b18f7178c0360efb7c78c8b2182b220b3fa2c8ecb43932e584363cb3c065225c",
+      "pixelsPerCm": 21.6,
+      "lengthCm": 36
+    },
+    {
+      "id": "small_throwing_knife",
+      "file": "small_throwing_knife.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "6de07ad6476c1a18bf40ea74e5d3392772686a988c8aa60d07ec1cf74f68c183",
+      "pixelsPerCm": 32.3,
+      "lengthCm": 24
+    },
+    {
+      "id": "small_throwing_star",
+      "file": "small_throwing_star.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "63c4a2b9d5fd6c5ea1a92472a1c503e456b98c3f4627c1ce1c9bb7178ca09467",
+      "pixelsPerCm": 64.7,
+      "lengthCm": 12
+    },
+    {
+      "id": "small_chakram",
+      "file": "small_chakram.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "2bef6327149bf011d26d356e8544e3b1b67cf0b803fd9b8a603e66ef43549b8d",
+      "pixelsPerCm": 32.3,
+      "lengthCm": 24
+    },
+    {
+      "id": "small_throwing_axe",
+      "file": "small_throwing_axe.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "21f1bd732e036d0fbcc7ca1472c30fd62e7a3794c6a892601b26af01e7495c52",
+      "pixelsPerCm": 21.6,
+      "lengthCm": 36
+    },
+    {
+      "id": "small_dart",
+      "file": "small_dart.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "95d7347d678f5e71388ec9f5b0f6f0b32b044dea431987359185d5ff31f80975",
+      "pixelsPerCm": 27.7,
+      "lengthCm": 28
+    },
+    {
+      "id": "small_bolas",
+      "file": "small_bolas.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "587953a502a2ab5337a66719f7ecb0b77ae70d7ebac6b0b051dcdc2cdda5cb75",
+      "pixelsPerCm": 19.4,
+      "lengthCm": 40
+    },
+    {
+      "id": "small_sai",
+      "file": "small_sai.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "7da1673db669d8e25e070467846eb3ab2dc3fef4d008973d0db619ef2df6b1df",
+      "pixelsPerCm": 18.5,
+      "lengthCm": 42
+    },
+    {
+      "id": "small_stiletto",
+      "file": "small_stiletto.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "1783ee5ed46b3484624646a708d84b3b6c0c7e07cfe2473c4025b75d9323a8cf",
+      "pixelsPerCm": 24.2,
+      "lengthCm": 32
+    },
+    {
+      "id": "small_sickle_war",
+      "file": "small_sickle_war.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "cbc28b237338aa94b38ba435450831a3588e264d9f6989756a4d492625d9b431",
+      "pixelsPerCm": 18.5,
+      "lengthCm": 42
+    },
+    {
+      "id": "small_caltrops",
+      "file": "small_caltrops.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "1daec55329b064367438cad7a769226be625be2fcc05640ecc29288d78ddafcd",
+      "pixelsPerCm": 55.4,
+      "lengthCm": 14
+    },
+    {
+      "id": "small_bear_claws",
+      "file": "small_bear_claws.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "fe4d50e3bba0b898467b61dbdbb40afaadd7d85c20c60a5b9473dc1f8ba0c53f",
+      "pixelsPerCm": 29.8,
+      "lengthCm": 26
+    },
+    {
+      "id": "small_bat_star",
+      "file": "small_bat_star.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "4c14b332e06a447d04887a4a56f1b4a1d76c445f2bca492bbed8f991ac132940",
+      "pixelsPerCm": 43.1,
+      "lengthCm": 18
+    },
+    {
+      "id": "small_moon_ring",
+      "file": "small_moon_ring.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "b22f345dd5811c8cd55cf5864c0c89d4fa30ac5ba5a1f2d648ad2cdb527b8ad9",
+      "pixelsPerCm": 21.6,
+      "lengthCm": 36
+    },
+    {
+      "id": "small_fang_dagger",
+      "file": "small_fang_dagger.png",
+      "category": "thrown_or_fist",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        400
+      ],
+      "tier": "unique",
+      "sha256": "8a4cec9a9aba67c83f341b8f841b5633444e57ffd3514a2037c6a6f94069d10e",
+      "pixelsPerCm": 25.9,
+      "lengthCm": 30
+    },
+    {
+      "id": "cuirass_ridge",
+      "file": "cuirass_ridge.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "53dcf27771c721f0838de4a9208ed290e7b23eccf9a234a4628ce76dae6dbe15"
+    },
+    {
+      "id": "cuirass_bands",
+      "file": "cuirass_bands.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "c36d2e189db7c4338c8dc624808b0290885666ad5d55296fe74995d0c1ad65b2"
+    },
+    {
+      "id": "cuirass_lamellar",
+      "file": "cuirass_lamellar.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "801148d3998ae61d4b043338326ccdfd4a16f7136e039a1b093b55a257a20d9a"
+    },
+    {
+      "id": "cuirass_scale",
+      "file": "cuirass_scale.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "087ca12a5221a385ef57f60a7541b20cf2436ebd679c4269d472186f9121e132"
+    },
+    {
+      "id": "cuirass_mail",
+      "file": "cuirass_mail.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "91e95d44c454ef64c98f6498ef233840ff759bf731825fb6679df0d35a35f0e6"
+    },
+    {
+      "id": "cuirass_brigandine",
+      "file": "cuirass_brigandine.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "3d1e408315ebfa886d58c502529666f5e66749aa166c784b2579842a157dec4d"
+    },
+    {
+      "id": "cuirass_leather_plates",
+      "file": "cuirass_leather_plates.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "standard",
+      "sha256": "93ee01efe48cee971a223bbcfec19bddb869b7fcb438cdba5bc4dae96efa928a"
+    },
+    {
+      "id": "cuirass_dragon",
+      "file": "cuirass_dragon.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "unique",
+      "sha256": "4a01c1b84d3fd1a20cd7281f8b8b49f98d5e7b35c78a32b7aa708af32052cd4e"
+    },
+    {
+      "id": "cuirass_elf",
+      "file": "cuirass_elf.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "unique",
+      "sha256": "f0a848a8eeaf7472b55d44942ff11ff158f65634c7bfaec21b2ffdb1ed3c7504"
+    },
+    {
+      "id": "cuirass_dwarf",
+      "file": "cuirass_dwarf.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "unique",
+      "sha256": "a40cc380cc93882b6d6cf9cf37ce6197bad8a0efe5861c9cc6caf575090b0162"
+    },
+    {
+      "id": "cuirass_sun",
+      "file": "cuirass_sun.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 1,
+      "tier": "unique",
+      "sha256": "dd4c33852fc2e1d0aa53e198f5b377f61af21ed4b20a503d4d973b5bd7977cc4"
+    },
+    {
+      "id": "pauldrons_plain",
+      "file": "pauldrons_plain.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "da37654f092c0af9b50101e600d06db5cd5c45d5a5a3a74c8da91db6d52c9665"
+    },
+    {
+      "id": "pauldrons_scale",
+      "file": "pauldrons_scale.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "7eaa6dd72e540e5b0f502be56442d2f1b3ee824c926bada4b229635103f828b9"
+    },
+    {
+      "id": "pauldrons_leather",
+      "file": "pauldrons_leather.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "307167c3e2a1cdbca400f87ccb0e74d1709a0c79df0e7629b150ddba9770ebd7"
+    },
+    {
+      "id": "pauldrons_mail",
+      "file": "pauldrons_mail.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "92980891c06f7161161e56dd49afc7865ecffc6bc53756853aed1474fa4a3fe9"
+    },
+    {
+      "id": "pauldrons_square",
+      "file": "pauldrons_square.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "49f10091673493772e361b9aa307f9f47085fe09f7cdc349909d39b6f068aa9a"
+    },
+    {
+      "id": "pauldrons_fur",
+      "file": "pauldrons_fur.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "006bad6475fc5622bf15b722153fa964fafef7a36162c2ce9993244285171b67"
+    },
+    {
+      "id": "pauldrons_rim",
+      "file": "pauldrons_rim.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "standard",
+      "sha256": "ea8c7f2d9d26afa91304d0fe78cdf7bbfbe6a01b47944711e5ecb1f2334c86fb"
+    },
+    {
+      "id": "pauldrons_wings",
+      "file": "pauldrons_wings.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "unique",
+      "sha256": "04b5d6cec89c7322bba6a7979853a426fb86cbd0c4975b19b69ce1b8215c5531"
+    },
+    {
+      "id": "pauldrons_spikes",
+      "file": "pauldrons_spikes.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "unique",
+      "sha256": "a1cc195ffed17cee6385fd05c99be6373631da9850dff987239ea51569dcd9c0"
+    },
+    {
+      "id": "pauldrons_beast",
+      "file": "pauldrons_beast.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "unique",
+      "sha256": "891f779466b6a59141a9b90e28f05d00a07121f3c9b5175029132cabd26e0bed"
+    },
+    {
+      "id": "pauldrons_flame",
+      "file": "pauldrons_flame.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 4,
+      "tier": "unique",
+      "sha256": "e4ae794398aa4cc74197c65ec6d5e72222dc614b4f34f2f10420a0bcf918366b"
+    },
+    {
+      "id": "belt_leather",
+      "file": "belt_leather.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "standard",
+      "sha256": "4cfdadf7ca2975b1e3c3e9ffb16b8b71c7dda34cf007e9e3086bdc99662d9895"
+    },
+    {
+      "id": "belt_skirt_plates",
+      "file": "belt_skirt_plates.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "standard",
+      "sha256": "2f766dec1e5c3e3f30c47fa134586bed9dcdeb6d38e19418c61888ab0bfbf5f3"
+    },
+    {
+      "id": "belt_skirt_mail",
+      "file": "belt_skirt_mail.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "standard",
+      "sha256": "f9322364a58c44df906994395e3a53cc08b4a3327f754d125c1f0d90833946bc"
+    },
+    {
+      "id": "belt_skirt_leather",
+      "file": "belt_skirt_leather.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "standard",
+      "sha256": "c1d5ad13a2c9cf2cf2ddcb5277ad0ce67bae87bd5f19289d84488fe03535f1ac"
+    },
+    {
+      "id": "belt_cloth",
+      "file": "belt_cloth.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "standard",
+      "sha256": "b924c4c2f39eb702be6a841973e49a1ef835653ec9dd2d9ea9cb1a488837771d"
+    },
+    {
+      "id": "belt_trophy",
+      "file": "belt_trophy.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "unique",
+      "sha256": "cd0d5ba96d4d769ebc2a93d38115644fe1d193c51f9d97680ccfbd05e52566e3"
+    },
+    {
+      "id": "belt_noble",
+      "file": "belt_noble.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 2,
+      "tier": "unique",
+      "sha256": "c09c822987ba1bb48ddcdd47674d1eec810cfc227914521705c4b1b0099afbf0"
+    },
+    {
+      "id": "crest_cross",
+      "file": "crest_cross.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "standard",
+      "sha256": "750e515a528d9125c5a50170d142672d1aadb5fa7785efcf51c690e19029fadf"
+    },
+    {
+      "id": "crest_stripes",
+      "file": "crest_stripes.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "standard",
+      "sha256": "8c8bf5c893ed1dcf862824010057eba6e065871d50d75852297199222803188c"
+    },
+    {
+      "id": "crest_shield_blank",
+      "file": "crest_shield_blank.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "standard",
+      "sha256": "a652e677b409db9726cc564ebdac7dd4aa6c70e702fd53e79868b17a864dcf3b"
+    },
+    {
+      "id": "crest_rivets",
+      "file": "crest_rivets.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "standard",
+      "sha256": "df786b2bb338e5204aac061cf363ef8b02f02991c14d58d3e2d74649506cbdb9"
+    },
+    {
+      "id": "crest_sun",
+      "file": "crest_sun.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "unique",
+      "sha256": "0e66d847cc53756f7ed4d2c7642bbc2ae86356b45a165f4af751b17490b222f0"
+    },
+    {
+      "id": "crest_tree",
+      "file": "crest_tree.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "unique",
+      "sha256": "4c47ad01d925c9b05251c166f98522d5e6bfbf4cff8ee4cfe358d28241acb4ea"
+    },
+    {
+      "id": "crest_hammer",
+      "file": "crest_hammer.png",
+      "category": "armor",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "layerOrder": 3,
+      "tier": "unique",
+      "sha256": "9f229327092940834aadd79563519b0517129fba9d8d91fc5c09093f5d0160b8"
+    },
+    {
+      "id": "shield_round_wood",
+      "file": "shield_round_wood.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "d3e60edc2ae267df365b56dc50ae0643aad21fa8d83e209472302fc5c2c3961b"
+    },
+    {
+      "id": "shield_round_iron",
+      "file": "shield_round_iron.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "a1cfe11f621e9956695b98509af21e5614568a054efa4f8a8be71bbd87cc6044"
+    },
+    {
+      "id": "shield_heater",
+      "file": "shield_heater.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "911b8e3e731d5e7d8868900c2a320822feadee6c0abaa25fbe9f4dcebfbf45c0"
+    },
+    {
+      "id": "shield_oval",
+      "file": "shield_oval.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "26703a0daf1448b08539683b02bcf2bb9c07ee3ee37796307e931c3d264ea3f6"
+    },
+    {
+      "id": "shield_tower",
+      "file": "shield_tower.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "5d0c05152a0069c775fb6e75af8d31c6133e2819fe96d6446dd9735d58fa40f9"
+    },
+    {
+      "id": "shield_kite",
+      "file": "shield_kite.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "c37869188ca724f84099266acc0b3508c72a3700761fd0b00b16f8891705545d"
+    },
+    {
+      "id": "shield_leaf",
+      "file": "shield_leaf.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "46635dcddfeb46593ff14038749dfb645a802af32901bca73e670711c7ba082f"
+    },
+    {
+      "id": "shield_block",
+      "file": "shield_block.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "0d4e2b8f9a5ba9fccde13f981d5f9e92efdb6b931b2dc67befa5d624c25ef10a"
+    },
+    {
+      "id": "boss_dome",
+      "file": "boss_dome.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "3bfe5a2d0645c1f4f2ff68efa4ab204926155ac87fdb2fbf0016dd0da0b7a66b"
+    },
+    {
+      "id": "boss_cone",
+      "file": "boss_cone.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "cdb53454c5e5e0ae812b850df91222161187af282548082b30641e02d1b8852b"
+    },
+    {
+      "id": "boss_bands",
+      "file": "boss_bands.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "b52d065e317702d82911776b5c437a497012e4908142d959085dc0b9c31fa5cc"
+    },
+    {
+      "id": "boss_rays",
+      "file": "boss_rays.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "969ff9f03a91619b19a4bd0e24ea142324380147ae081f751334999926c2ddc9"
+    },
+    {
+      "id": "boss_wolf",
+      "file": "boss_wolf.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "66449ef70be06e46ac44814e048d184e5e658582da87a9aa073a4eca2b48edcc"
+    },
+    {
+      "id": "boss_dragon",
+      "file": "boss_dragon.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "268234e38ddc3396073604a5ab29d3aa3b187388b25435d65450d12a7c448a45"
+    },
+    {
+      "id": "boss_sun",
+      "file": "boss_sun.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "4b828ec16d5a558f29ddc2914414cdb0193df23c5a8f0f2025ea51cda98e4447"
+    },
+    {
+      "id": "boss_eye",
+      "file": "boss_eye.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "15a76ae5f48f21ee393d9aa5616ba4ad0bd5d2c57118e68a3079cdc5b0a3ca03"
+    },
+    {
+      "id": "pattern_fold",
+      "file": "pattern_fold.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "bc197be8a8046e64b7d8cf4006487afe2d6f99eaf922fb121c503ed0f48215b6",
+      "seamless": true
+    },
+    {
+      "id": "pattern_storm",
+      "file": "pattern_storm.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "fa55db562c12e31ea2a6d34fe0c8b58467d705a9898460f43d3692d1de249f9b",
+      "seamless": true
+    },
+    {
+      "id": "pattern_frost",
+      "file": "pattern_frost.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "243e31974fe5fa0c5640bf08223b70772ba958825bf3446427ca8f9244f696ce",
+      "seamless": true
+    },
+    {
+      "id": "pattern_vein",
+      "file": "pattern_vein.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "dabf2e69a088a65775eb0dbcf29f79cf6ca80f18717424507999aa2f797a0489",
+      "seamless": true
+    },
+    {
+      "id": "pattern_scale",
+      "file": "pattern_scale.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "9a5ad045cd8bd0b533cda3e37c2f6dd2e16ed8e88d3843095d48de1c9ba8cc31",
+      "seamless": true
+    },
+    {
+      "id": "pattern_star",
+      "file": "pattern_star.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "413e28bdf3be88e43c8694076146440c74d6e219600b78010b5d8f1e214f1783",
+      "seamless": true
+    },
+    {
+      "id": "pattern_leaf",
+      "file": "pattern_leaf.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "d459a2df9cb491ff31c287e99d403e48361e1dc960d101356626a60e0015e470",
+      "seamless": true
+    },
+    {
+      "id": "pattern_sun",
+      "file": "pattern_sun.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "0185357065c7d0db99e146c184c0dfdec24c85344acce77a8fe9d8fa147262ee",
+      "seamless": true
+    },
+    {
+      "id": "pattern_hammer",
+      "file": "pattern_hammer.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "a7e999617ae4a9d98342e1e7ef4a7021f4e0ce8b3071a0d294743966ddd49ae2",
+      "seamless": true
+    },
+    {
+      "id": "pattern_crack",
+      "file": "pattern_crack.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "f7082be6057d5fbf2de1e65ceafa975cf54a3e939726672bcc24a89c7ba96515",
+      "seamless": true
+    },
+    {
+      "id": "pattern_scorch",
+      "file": "pattern_scorch.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "df65e51933e74fa11aa12c0d31c22924fc791a165b639ac5f70ac8e26d2c2c8b",
+      "seamless": true
+    },
+    {
+      "id": "pattern_rust",
+      "file": "pattern_rust.png",
+      "category": "metal_pattern",
+      "imageWidth": 512,
+      "imageHeight": 512,
+      "joint": [
+        256,
+        256
+      ],
+      "tier": "standard",
+      "sha256": "0de0580fd75dc7d1e11ff89ccbdb03b0b2094800b6e5cf3966c5a7e716a0205e",
+      "seamless": true
+    },
+    {
+      "id": "quench_oil",
+      "file": "quench_oil.png",
+      "category": "forge",
+      "imageWidth": 180,
+      "imageHeight": 180,
+      "joint": [
+        90,
+        180
+      ],
+      "tier": "standard",
+      "sha256": "48c250b0e6916e24b17de949eaa62d83666cfed093d4e22bc694fd0d14e4b702",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "smith_bench",
+      "file": "smith_bench.png",
+      "category": "forge",
+      "imageWidth": 440,
+      "imageHeight": 300,
+      "joint": [
+        220,
+        300
+      ],
+      "tier": "standard",
+      "sha256": "b24004aa36704f3ac961eb97ac614c356de92f577a5fca8d5fcf016368d54d82",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "tool_wall",
+      "file": "tool_wall.png",
+      "category": "forge",
+      "imageWidth": 400,
+      "imageHeight": 280,
+      "joint": [
+        200,
+        280
+      ],
+      "tier": "standard",
+      "sha256": "e97d6f1f9cd5703a8533e1ec0cccac872531eac00211288a023b4315178c7fba",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "ingot_shelf",
+      "file": "ingot_shelf.png",
+      "category": "forge",
+      "imageWidth": 320,
+      "imageHeight": 360,
+      "joint": [
+        160,
+        360
+      ],
+      "tier": "standard",
+      "sha256": "defc54c287565d61a1d63bd2976f329942e3934237d5f60b996c95fd2e3679b3",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "coal_bin",
+      "file": "coal_bin.png",
+      "category": "forge",
+      "imageWidth": 260,
+      "imageHeight": 200,
+      "joint": [
+        130,
+        200
+      ],
+      "tier": "standard",
+      "sha256": "df4454b796316757fab0f10bc0475879d5b0f291ca73cd187840560d2e035ce3",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "weapon_rack",
+      "file": "weapon_rack.png",
+      "category": "forge",
+      "imageWidth": 360,
+      "imageHeight": 340,
+      "joint": [
+        180,
+        340
+      ],
+      "tier": "standard",
+      "sha256": "6dcd48fab0ad879d6994075067084b737bcc11aa34e1fa40ab62751ad58307fb",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "armour_stand",
+      "file": "armour_stand.png",
+      "category": "forge",
+      "imageWidth": 200,
+      "imageHeight": 400,
+      "joint": [
+        100,
+        400
+      ],
+      "tier": "standard",
+      "sha256": "79f9d399183a86c5c8a6dda3b00ea1fe61bd0b5bfb4ed3218a860dda585a80ca",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "shield_hooks",
+      "file": "shield_hooks.png",
+      "category": "forge",
+      "imageWidth": 320,
+      "imageHeight": 280,
+      "joint": [
+        160,
+        280
+      ],
+      "tier": "standard",
+      "sha256": "f1f9021d7d37f806bd0a85896816dcffe7ee7662ed965bc2fe87a44ab9ccf856",
+      "pixelsPerMetre": 200
+    },
+    {
+      "id": "village_smithy",
+      "file": "village_smithy.png",
+      "category": "forge",
+      "imageWidth": 1600,
+      "imageHeight": 1500,
+      "joint": [
+        800,
+        1500
+      ],
+      "tier": "standard",
+      "sha256": "cd76f404ecf92bbce4a4c6fefcbbb352c8b1f5dedb99ae3e47a9995918bd6bbd",
+      "pixelsPerMetre": 200,
+      "name": "Деревенская кузница",
+      "sourceRect": [
+        9,
+        10,
+        1581,
+        1484
+      ],
+      "composerHeight": 1400
+    },
+    {
+      "id": "army_smithy",
+      "file": "army_smithy.png",
+      "category": "forge",
+      "imageWidth": 2200,
+      "imageHeight": 1800,
+      "joint": [
+        1100,
+        1800
+      ],
+      "tier": "standard",
+      "sha256": "30c50abc78279b91c473223ecfa184d70d2df0935f247a85745840646e6ee0b8",
+      "pixelsPerMetre": 200,
+      "name": "Армейская кузница",
+      "sourceRect": [
+        180,
+        10,
+        1839,
+        1784
+      ],
+      "composerHeight": 1750
+    },
+    {
+      "id": "shield_buckler",
+      "file": "shield_buckler.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "7426ad3cc7a7ed15c96cc74f24e5d11a7a4279de0102c43d7d0e5703b2f9000e"
+    },
+    {
+      "id": "shield_round_planks",
+      "file": "shield_round_planks.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "e3001089ab63e1df3edafbda90f37315134d38629e6ac881ba8b851a4d5a6a12"
+    },
+    {
+      "id": "shield_pavise",
+      "file": "shield_pavise.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "ae15e1c0f1e85811dc69cca33a68c123505934356419fbbc4f4d8a53b7c0b138"
+    },
+    {
+      "id": "shield_square",
+      "file": "shield_square.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "568097837f12399ef079a15155301652e7f795b58dc881eedcc1720f2f26b153"
+    },
+    {
+      "id": "shield_lantern",
+      "file": "shield_lantern.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "f0d84faea985eed93c8649875d514fbb05750e8029a39a6f881d9344cb71c611"
+    },
+    {
+      "id": "shield_hide",
+      "file": "shield_hide.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "c93ce710c7470d6dc3d1a3662f299b46d63f34de3e75e4542e8f4967f41a4a16"
+    },
+    {
+      "id": "shield_targe",
+      "file": "shield_targe.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "809cfbba99f9a1c0000cc3f2d83584b74d334021ff57db0967b53c3b9ba0e54a"
+    },
+    {
+      "id": "shield_crescent",
+      "file": "shield_crescent.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "babe21f06f4d7406e1b130393b70c3cc348614d98deb6395b48312231d3bf5ef"
+    },
+    {
+      "id": "shield_dragon_wing",
+      "file": "shield_dragon_wing.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "fde286415a5252dcbffd10c0b6d93b49f009c20953fab15bc523c831d6c16def"
+    },
+    {
+      "id": "shield_turtle",
+      "file": "shield_turtle.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "0869e518c247e27bebe40c7c61b5c820ac0b8dc561fd1933f5687582958e6f8c"
+    },
+    {
+      "id": "shield_gate",
+      "file": "shield_gate.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "32a7e44d8c071371a1483839253bfa803979bff226e87a6a1626e433b7066b6f"
+    },
+    {
+      "id": "shield_sun",
+      "file": "shield_sun.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "79dd64d857633da5314dfae09a34eb2ad8b0f635b299e87be34008be9d5b3eb9"
+    },
+    {
+      "id": "shield_bark",
+      "file": "shield_bark.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "20de854f36fe46bd9ca26b89690c554ed92cd0ef81b05ac0a1e81125a7e16245"
+    },
+    {
+      "id": "shield_skull_plate",
+      "file": "shield_skull_plate.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "f6c25a9f417f9d3b81635aa1a711fc3dae36031181d9015fb92d2ec6a8963dcd"
+    },
+    {
+      "id": "shield_gear",
+      "file": "shield_gear.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "590f72ab630afcd92cabadd779160f995957323162fdf9473ac5af1c1b918c56"
+    },
+    {
+      "id": "shield_mirror",
+      "file": "shield_mirror.png",
+      "category": "shield_base",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "39bf4f0a72bb3916a0d4bbbbfd2d4edcf60bfb2d0a1a9c4a448a593090e64f6a"
+    },
+    {
+      "id": "boss_spike",
+      "file": "boss_spike.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "36317bb370c03dd9d53abf2037f4d7cd414f436018d3f55e84c125ce35dab607"
+    },
+    {
+      "id": "boss_ring",
+      "file": "boss_ring.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "709d0c213c437e793052f9cb6dba3b89f788e39b17c79a29bc13f63670814957"
+    },
+    {
+      "id": "boss_cross",
+      "file": "boss_cross.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "68140a0529513279c98f28095e7b08470a1cd4fe5f3ab43b480170f7f2b61863"
+    },
+    {
+      "id": "boss_studs",
+      "file": "boss_studs.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "standard",
+      "sha256": "bd7a0aab13988cb1da42923873a727467027803104a384c17935ad74081ad062"
+    },
+    {
+      "id": "boss_bear",
+      "file": "boss_bear.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "6edca4d96fe8554690b63928196f8186fb2b43c2db10ae757407f7e309110e5d"
+    },
+    {
+      "id": "boss_raven",
+      "file": "boss_raven.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "0d39c6e5e142a612adb4a9a50471658bb5cfecaf6c501aab53292f2ce5f37644"
+    },
+    {
+      "id": "boss_tree",
+      "file": "boss_tree.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "184379e26fbd1619c9741f27185705354744bbcfdf823a942052d312da894623"
+    },
+    {
+      "id": "boss_face",
+      "file": "boss_face.png",
+      "category": "shield_boss",
+      "imageWidth": 880,
+      "imageHeight": 1200,
+      "joint": [
+        440,
+        600
+      ],
+      "tier": "unique",
+      "sha256": "2ab5782dfea54c36821b1c8c8dd3274d70b5dac9f2f0daf5106c36506b78e4fa"
+    },
+    {
+      "id": "work_tongs_open",
+      "file": "work_tongs_open.png",
+      "category": "chibi_module",
+      "imageWidth": 256,
+      "imageHeight": 560,
+      "joint": [
+        128,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "7e4673469f3e3b55dd42cb8f20bcfe552d6e76479bb0d2bfd2c168e74d574b47"
+    },
+    {
+      "id": "smith_apron",
+      "file": "smith_apron.png",
+      "category": "chibi_module",
+      "imageWidth": 1120,
+      "imageHeight": 1240,
+      "joint": [
+        560,
+        430
+      ],
+      "tier": "standard",
+      "sha256": "11073f3fa55d5e02aa8ede2b6070545865532fe2ce763a8ec29ad110d4e2a137"
+    },
+    {
+      "id": "tool_pickaxe",
+      "file": "tool_pickaxe.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "eacca6b7b98a83ba118204cc8cb0d494b849657c3317dd48c71ff9df0463cf93",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_mattock",
+      "file": "tool_mattock.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "6afbec0d9bf497e4729132e07593770e7a2550774efbbd177593b3244165aac7",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_mining_hammer",
+      "file": "tool_mining_hammer.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "ef79390deb0876fed43b4a50792da34ce7683233e343beff916d57e5772a2dca",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_shovel",
+      "file": "tool_shovel.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "4598755b48901f009c9e4a701665fd4c499c8ed258970b8035197af49a077f77",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_spade",
+      "file": "tool_spade.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "3003f4c39e31c3e7c9b042754845115e9e6cf6e88bf6caf4c931051edf4a909a",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_hoe",
+      "file": "tool_hoe.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "f4316669b3c11f1caa1e8db99840967bb1965eaddbe9ea928f27ed7fd10786be",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_rake",
+      "file": "tool_rake.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "36227854e52713e567d5216f9217b5fd0db3123a7ea4a8190c92f9d7536107cf",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_pitchfork",
+      "file": "tool_pitchfork.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "2376b5e11a311ba82c372f3014177d027c38c74188b1c57d81f41ee22f55e149",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_scythe",
+      "file": "tool_scythe.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "c8bcf4a5ce84f9d602b99659abe094730b258ffcdcfef7178402015d8f697835",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_sickle",
+      "file": "tool_sickle.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "0c90e66bf12ce414f26661a754b6f56090fdd438ffbe767a6597c150fde4f96d",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_adze",
+      "file": "tool_adze.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "418382862cb0d0463df96b4cf913fd98ba9cb708123d18847916235cce00c933",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_drawknife",
+      "file": "tool_drawknife.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "13962cf20e979c9ccc175156fc5cb7cfc6b0484501fc5a6ad0e1d5cdd610a52a",
+      "pixelsPerCm": 10.6,
+      "lengthCm": 36
+    },
+    {
+      "id": "tool_saw",
+      "file": "tool_saw.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "587c0c0071641eafc0d08e7fc7f822cad164eb4811f55540701962abda38eca8",
+      "pixelsPerCm": 6.9,
+      "lengthCm": 55
+    },
+    {
+      "id": "tool_tongs",
+      "file": "tool_tongs.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "7937dc39647b0ff0d3e3a067d56f4b41c915b5fffe009aae14065a62ac1fd600",
+      "pixelsPerCm": 8
+    },
+    {
+      "id": "tool_horseshoe",
+      "file": "tool_horseshoe.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "e6495848cfe4fc7f05b37330266242f3cfb389474a49a28a0667075ad6ef3e73",
+      "pixelsPerCm": 27.1,
+      "lengthCm": 14
+    },
+    {
+      "id": "tool_nails",
+      "file": "tool_nails.png",
+      "category": "labor_tool_head",
+      "imageWidth": 800,
+      "imageHeight": 800,
+      "joint": [
+        400,
+        420
+      ],
+      "tier": "standard",
+      "sha256": "7324731c0884bc15f67b885f83f118c1063cde80949f7f2361011f07926d8f30",
+      "pixelsPerCm": 42.2,
+      "lengthCm": 9
+    },
+    {
+      "id": "helm_skullcap",
+      "file": "helm_skullcap.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "337208629f1da4de00ab871eb046c64297746ba7677585c81d99e20d3ee9255d",
+      "crest": [
+        613,
+        340
+      ]
+    },
+    {
+      "id": "helm_nasal",
+      "file": "helm_nasal.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "d5f0abafe253f0eec9733ad4ecec1d3bc0b25e2d38987476365d1875b9261e77",
+      "crest": [
+        623,
+        204
+      ]
+    },
+    {
+      "id": "helm_kettle",
+      "file": "helm_kettle.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "2e75b24cc1363becdab6538cfaa4f898b85b0c57679f2af703d1b5d859a24d59",
+      "crest": [
+        622,
+        341
+      ]
+    },
+    {
+      "id": "helm_spangen",
+      "file": "helm_spangen.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "356403321b3f09163c58f2a754b5d8f7d12637333a466c59bccdf7391260b10b"
+    },
+    {
+      "id": "helm_bascinet",
+      "file": "helm_bascinet.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "e4ab424b61fefaba21f52a9fb151e0dbc2b9bf25db9143f8705ed5b2153b5746",
+      "crest": [
+        542,
+        321
+      ]
+    },
+    {
+      "id": "helm_sallet",
+      "file": "helm_sallet.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "74ace95654519853f103b9566bfec4c28aac3262ef8cb0524b83f07feb1821a0",
+      "crest": [
+        562,
+        323
+      ]
+    },
+    {
+      "id": "helm_barbute",
+      "file": "helm_barbute.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "6c88f42c950c8998eebb546323a60909be41ee3e1842152b839551b6bb167b6d",
+      "crest": [
+        556,
+        226
+      ]
+    },
+    {
+      "id": "helm_great",
+      "file": "helm_great.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "ba40c22d9caeca9895e37853ee07c298542c3e165ea6efdccc347f94ee60681b",
+      "crest": [
+        556,
+        329
+      ]
+    },
+    {
+      "id": "helm_armet",
+      "file": "helm_armet.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "4a4153d1700038cda1d8d65a996e786ee2790b18979d95f10dcf9338d40eee7d",
+      "crest": [
+        598,
+        317
+      ]
+    },
+    {
+      "id": "helm_burgonet",
+      "file": "helm_burgonet.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "ee651adbb904218c92ee72a2d71c5fd99cb8160dbd6a287ddaeade4c0fffeb85",
+      "crest": [
+        614,
+        296
+      ]
+    },
+    {
+      "id": "helm_mail_coif",
+      "file": "helm_mail_coif.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "b38f715e59b13c930638fe6e7eac690ba5fd0a44670b4c163ccc21e21d126241"
+    },
+    {
+      "id": "helm_leather_cap",
+      "file": "helm_leather_cap.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "d976767b01d0bd7bed205499d640526b679ac4d9c5dd4bd7f04f9c699999e875",
+      "crest": [
+        632,
+        363
+      ]
+    },
+    {
+      "id": "helm_gladiator",
+      "file": "helm_gladiator.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "e4870f9a177264ead856267878e33abfe203ab2e98c310cee3fd3935323fc997"
+    },
+    {
+      "id": "helm_visor_grid",
+      "file": "helm_visor_grid.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "076a887c51dc4eec9c28aa71cf6bc7ea77d56d82b5ae6742c38396bc39f3a439",
+      "crest": [
+        626,
+        322
+      ]
+    },
+    {
+      "id": "helm_round_cheeks",
+      "file": "helm_round_cheeks.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "6ae84f544b5fa923b8b0ad2fe439195b16054da155af9906e495cdfaeac69aea",
+      "crest": [
+        647,
+        336
+      ]
+    },
+    {
+      "id": "helm_peaked",
+      "file": "helm_peaked.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "standard",
+      "sha256": "c62dc2fd70a8f411e0a4e0fb4035d51eb6e6defe26885aac671c52c0473f66e8"
+    },
+    {
+      "id": "helm_wolf",
+      "file": "helm_wolf.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "1357f0cb65ee7dbcef9cad8a06c73679d946b111e5290941c3bb967156b42ab9"
+    },
+    {
+      "id": "helm_dragon",
+      "file": "helm_dragon.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "12171ca27d6696092d847467d59a8fff8490554d4d3c7d6fdd922680fde1d359"
+    },
+    {
+      "id": "helm_raven",
+      "file": "helm_raven.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "001eaee82a6f865714a939809692e203888fab91d1ab729113c3a3d683c532b5"
+    },
+    {
+      "id": "helm_bull",
+      "file": "helm_bull.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "669ba1756245c6fb70c3f2dfba9eda4a5cf89061e1be9ab0a272fe208b629815"
+    },
+    {
+      "id": "helm_skull",
+      "file": "helm_skull.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "d46b13bc57e0065e93261f9a4d46f524aa752868c4df36a978710cbcfbf05f21"
+    },
+    {
+      "id": "helm_elf_leaf",
+      "file": "helm_elf_leaf.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "d7209da23bdc99e7d1cf5a18b5e1c00de81bb3ae49cbace83fe6c9b3fbb1e5b5"
+    },
+    {
+      "id": "helm_dwarf_face",
+      "file": "helm_dwarf_face.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "a28b6e7ea534e666a9b3d81f7feb2b4088268601522392e1968da14ac3b400e2"
+    },
+    {
+      "id": "helm_crown_war",
+      "file": "helm_crown_war.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "13fa62e598f435c60fcb4867aacb0776b8ffddfa0b26f47d8b9a219b4b3aca24"
+    },
+    {
+      "id": "helm_owl",
+      "file": "helm_owl.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "6acb509281217d55cbaab0d3af074ddd349dc82ecf4d9f52a4f926bf34c80f4f"
+    },
+    {
+      "id": "helm_sun",
+      "file": "helm_sun.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "3ed5e271b0d0994b69e42dabd8d19002bf238ecdccb3eb45be7c1887b69f4c89"
+    },
+    {
+      "id": "helm_ship",
+      "file": "helm_ship.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "eb800466321acaad08d40fb800842bca5bcfbc37ef5b5a9ca126a54d4d0d22a3"
+    },
+    {
+      "id": "helm_thorn",
+      "file": "helm_thorn.png",
+      "category": "helmet",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        720
+      ],
+      "tier": "unique",
+      "sha256": "00319bf62172493606f888f93f6aaf9a47b7383d1635f1a4c4f5e1a6d98e985d"
+    },
+    {
+      "id": "plume_red",
+      "file": "plume_red.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "bd505984da7742d4e1118a9721053d288760fe972bc61b9697d96c9524e2687c"
+    },
+    {
+      "id": "plume_black",
+      "file": "plume_black.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "0c1a15c138441e94b55f625d03265e4993e560f90ab05fff8576525542380054"
+    },
+    {
+      "id": "plume_white",
+      "file": "plume_white.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "3ad75a2af4e24d174d5aa99dfc06775d2d50e1938fd9940fb33a1a052f7537fd"
+    },
+    {
+      "id": "plume_blue",
+      "file": "plume_blue.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "a09cc938e0e518c9fb59abac0d54bbed9e5e739105a017579299a96d99693b7c"
+    },
+    {
+      "id": "plume_brush",
+      "file": "plume_brush.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "1a683f3c4c8744b80421e84a3710eb8b354e4fc41b442dd4f9328dbf98751c33"
+    },
+    {
+      "id": "plume_spike",
+      "file": "plume_spike.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "standard",
+      "sha256": "02576a5025f69137ee4aa7351a69dc300897c491db907684d7063ce1f200f5ab"
+    },
+    {
+      "id": "plume_antlers",
+      "file": "plume_antlers.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "3add5b5cfdc2e5dbaaab62495f59c403b2e9b7d46d50e7d4c3541f02c0d65ba0"
+    },
+    {
+      "id": "plume_wings",
+      "file": "plume_wings.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "eb86119ef1b7e9994d906eca87c1aa99ca9e8ed99fce3f5f53958d291ff5fe55"
+    },
+    {
+      "id": "plume_horns_ram",
+      "file": "plume_horns_ram.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "3eb7566855bdcfa7b64d1ce489dfbb39d6b8de35407b5eea919e8d08dee4e28f"
+    },
+    {
+      "id": "plume_dragon",
+      "file": "plume_dragon.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "e802a2a9817bbe8b83ef142c6c9e41a4277f3ce1d8b525a6a17efa748189338a"
+    },
+    {
+      "id": "plume_moon",
+      "file": "plume_moon.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "19e468af03a7288c350f6c14a19f84a4b43b5b7fe474a64ca9970f2a0b020e82"
+    },
+    {
+      "id": "plume_banner",
+      "file": "plume_banner.png",
+      "category": "helmet_crest",
+      "imageWidth": 1240,
+      "imageHeight": 1440,
+      "joint": [
+        620,
+        460
+      ],
+      "tier": "unique",
+      "sha256": "45835a11af2285259dd025840272ef6756e37e2de72f58a53c90679e23792bf6"
+    },
+    {
+      "id": "smith_bellows",
+      "file": "smith_bellows.png",
+      "category": "chibi_animation",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "804476bb294f6d18273223094971b27070db010c639a2c1b0fce22e1afde6f92"
+    },
+    {
+      "id": "smith_heat",
+      "file": "smith_heat.png",
+      "category": "chibi_animation",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "4055f7ebee7101384d9030aa550d9b400b1b97c03116b42798a5e334f61b4a2c"
+    },
+    {
+      "id": "smith_carry",
+      "file": "smith_carry.png",
+      "category": "chibi_animation",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "df40cc072a84c9a3703195348c6df3d8230b319bf278b6c50a668fc818a7679f"
+    },
+    {
+      "id": "smith_strike_light",
+      "file": "smith_strike_light.png",
+      "category": "chibi_animation",
+      "imageWidth": 3072,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 6,
+      "fps": 14,
+      "loop": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "3259c291b4a4f3374cefe42c2e5317c2d7206fa19ba8ac419d8addbbf7b418ba",
+      "hitFrame": 4
+    },
+    {
+      "id": "smith_strike_heavy",
+      "file": "smith_strike_heavy.png",
+      "category": "chibi_animation",
+      "imageWidth": 5120,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 11,
+      "loop": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "705d657a598e53b748a15d665043d814ba2e9f07798d83af03226788175e4aa4",
+      "windupHoldFrames": [
+        2,
+        4
+      ],
+      "hitFrame": 6
+    },
+    {
+      "id": "smith_quench",
+      "file": "smith_quench.png",
+      "category": "chibi_animation",
+      "imageWidth": 5120,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 8,
+      "loop": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "803079d5b70061cdf1c03ac066dcf58d4a14b38f273907955ee39de377516d21",
+      "holdFrames": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "smith_grind",
+      "file": "smith_grind.png",
+      "category": "chibi_animation",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "bfc6b176a86cf0a03c658ebf3c25cdfc3fdfb6cd7bc98789cc17cc031213fb0a"
+    },
+    {
+      "id": "smith_assemble",
+      "file": "smith_assemble.png",
+      "category": "chibi_animation",
+      "imageWidth": 5120,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 7,
+      "loop": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "56c7d9b88c7d42d0fd1da2d99369420fe730a2d741f3cf04df0ffcc0f65c213c"
+    },
+    {
+      "id": "smith_raise",
+      "file": "smith_raise.png",
+      "category": "chibi_animation",
+      "imageWidth": 5120,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 10,
+      "fps": 7,
+      "loop": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "b2182b64887d27702a4b05e84d53779e15b1d9da230c2b40fc6cbc64157223ae"
+    },
+    {
+      "id": "smith_spoiled",
+      "file": "smith_spoiled.png",
+      "category": "chibi_animation",
+      "imageWidth": 4096,
+      "imageHeight": 384,
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "frames": 8,
+      "fps": 7,
+      "loop": false,
+      "pivot": [
+        256,
+        336
+      ],
+      "sha256": "741f8e791bb747109991042bab2672c6fad00adc2c750fd75fa40dd66b25e0c8"
     }
   ]
 }

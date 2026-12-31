@@ -108,6 +108,7 @@ public sealed partial class PlayerWindows
     }
     private void BuildBook(TheEnd.Runtime.Library.Book book)
     {
+        map.SetBookReading(book, page);
         var two = book.Look == "book"; var shownAtOnce = two ? 2 : 1; var ink = new SolidColorBrush(Color.FromRgb(58, 38, 22));
         TextBlock Words(int n) => new() { Text = book.Pages.ElementAtOrDefault(n) ?? "", FontFamily = new FontFamily("Georgia"), FontSize = 16, LineHeight = 23, Foreground = ink, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Top };
         var sheet = new Grid { Height = two ? 367 : 405 }; if (two) sheet.ColumnDefinitions.Add(new()); sheet.ColumnDefinitions.Add(new());

@@ -152,7 +152,7 @@ public sealed class ConversationOverlay
     private static (string Seller, List<ItemDefinition> Goods, string Signature)? Shop(GameWorldState world, ProjectDocument project, string shopId)
     {
         if (world.Actors.FirstOrDefault(a => a.Id == shopId) is not { } trader || project.Characters.FirstOrDefault(c => c.Id == trader.CharacterId) is not { } seller) return null;
-        if (world.ShopPurse is { } purse) return (world.NpcSocialStates.FirstOrDefault(n => n.NpcId == shopId)?.Name ?? seller.Name, [], $"{shopId}|{purse}|{world.ShopDearth}|{world.Gold}|{string.Join(",", world.ShopOffers.Concat(world.ShopBids).Select(o => o.Id + o.Quantity + ":" + o.Price))}|{string.Join(",", world.BagStacks.Select(s => s.ItemId + s.Quantity + s.StolenFrom))}");
+        if (world.ShopPurse is { } purse) return (world.NpcSocialStates.FirstOrDefault(n => n.NpcId == shopId)?.Name ?? seller.Name, [], $"{shopId}|{purse}|{world.ShopDearth}|{world.ShopNews}|{world.Gold}|{string.Join(",", world.ShopOffers.Concat(world.ShopBids).Select(o => o.Id + o.Quantity + ":" + o.Price))}|{string.Join(",", world.BagStacks.Select(s => s.ItemId + s.Quantity + s.StolenFrom))}");
         var goods = seller.ShopItemIds.Select(id => project.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>().Where(i => Stables.BreedOf(i.Id) is null).ToList();
         var worn = string.Join(",", new[] { world.EquippedWeaponId, world.EquippedOffHandId, world.EquippedArmorId, world.EquippedHeadId, world.EquippedHandsId });
         return (seller.Name, goods, $"{shopId}|{world.ShopMarkup}|{string.Join(",", world.BagStacks.Select(s => s.ItemId + s.Quantity + s.StolenFrom))}|{world.Gold}|{string.Join(",", world.Bag)}|{worn}|{world.Horse?.Name}{string.Join(",", world.Horse?.Gear ?? [])}");
@@ -257,7 +257,7 @@ public sealed class ConversationOverlay
     /// <summary>A stall of the village: so much of everything as there really is, and what this one takes from the hero while there are coins in the purse.</summary>
     private void BuildStall(GameWorldState world, ProjectDocument project, string seller)
     {
-        Title($"Торгует {seller}"); Words($"Ваше золото: {world.Gold}. В кошельке у продавца: {world.ShopPurse}." + (world.ShopMarkup is > 0 and var more ? $" Вам здесь не доверяют: цены выше на {more}%." : "") + (world.ShopDearth is > 0 and var dearth ? $" В амбаре пустовато: мука и хлеб дороже на {dearth}%." : ""));
+        Title($"Торгует {seller}"); if (world.ShopNews is { Length: > 0 } news) Words(news); Words($"Ваше золото: {world.Gold}. В кошельке у продавца: {world.ShopPurse}." + (world.ShopMarkup is > 0 and var more ? $" Вам здесь не доверяют: цены выше на {more}%." : "") + (world.ShopDearth is > 0 and var dearth ? $" В амбаре пустовато: мука и хлеб дороже на {dearth}%." : ""));
         WrapPanel Shelf(IEnumerable<ShopOffer> offers, bool buys)
         {
             var list = new WrapPanel();

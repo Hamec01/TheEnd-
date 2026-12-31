@@ -539,6 +539,8 @@ public sealed class CoverField
     }
     /// <summary>The ground drawn at a point; null where nothing is.</summary>
     public TerrainMaterial? GroundAt(double x, double z) => new Region(this, x, z, x, z).GroundAt(x, z);
+    /// <summary>The painted cover, including erasers and the imported ground map; used by environmental audio too.</summary>
+    public string? CoverAt(double x, double z) => new Region(this, x, z, x, z).CoverAt(x, z);
     /// <summary>The nearest thing to gather around a point that was not taken yet.</summary>
     public CoverItem? Gatherable(double x, double z, double radius, Func<string, bool> taken)
     {

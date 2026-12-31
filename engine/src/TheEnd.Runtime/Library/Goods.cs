@@ -56,7 +56,7 @@ public static class Goods
     /// <summary>The project with these things among its own. They are not saved with it.</summary>
     /// <summary>A thing of the world by its number, a forged sword too.</summary>
     public static ItemDefinition? Item(ProjectDocument project, string? id) => id is null ? null : project.Items.FirstOrDefault(i => i.Id == id) ?? SmithGoods.Find(id);
-    public static ProjectDocument Known(ProjectDocument project) => known.GetValue(project, p => Given.All(g => p.Items.Any(i => i.Id == g.Id)) ? p : p with { Items = [.. p.Items, .. Given.Where(g => p.Items.All(i => i.Id != g.Id))] });
+    public static ProjectDocument Known(ProjectDocument project) => known.GetValue(project, p => Given.All(g => p.Items.Any(i => i.Id == g.Id)) && p.Items.All(i => ReferenceEquals(SmithGoods.Priced(i), i)) ? p : p with { Items = [.. p.Items.Select(SmithGoods.Priced), .. Given.Where(g => p.Items.All(i => i.Id != g.Id))] });
     /// <summary>Its picture in field-v1 or market-v1, for the bag.</summary>
     public static string? PictureOf(string id) => id switch
     {

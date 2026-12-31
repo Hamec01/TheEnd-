@@ -344,7 +344,8 @@ public sealed partial class GameWorld
             case "approach" when input.TargetId is { } near:
                 if (!player.Alive) return;
                 if (near == PlayerId || Find(near) is not { Alive: true }) { Event("error", "К этой цели не подойти."); return; }
-                player.Order = "approach"; player.OrderTargetId = near; CancelWindup(player); Call(near, WaitsFor);
+                // One who called the hero over is waiting to talk: a single click is enough.
+                player.Order = hail?.Who.Id == near ? "interact" : "approach"; player.OrderTargetId = near; CancelWindup(player); Call(near, WaitsFor);
                 if (player.Action == "recovery") { player.Action = "idle"; player.ActionTime = 0; player.Attack = null; player.CastSkillId = null; }
                 break;
             case "attack" when input.TargetId is { } target:
@@ -914,6 +915,7 @@ public sealed partial class GameWorld
             if (HasNews(npc)) { Talk(characters[npc.CharacterId]); if (activeDialogue is not null) return; }
             if (Stables.IsGroom(characters[npc.CharacterId])) { AskGroom(npc); return; }
             if (IsVillager(npc) && (OpenStall(npc) || OfferWork(npc) || Remark(npc))) return;
+            if (OfferCraft(npc)) return;
             Talk(characters[npc.CharacterId]);
             // A trader with nothing else to say shows the goods, unless the shop is shut for the night.
             if (activeDialogue is null && characters[npc.CharacterId].ShopItemIds.Count > 0 && (ResolveNpcState(npc.Id) is not { } trading || IsNpcShopOpen(trading, out _))) OpenShop(npc);
@@ -946,7 +948,9 @@ public sealed partial class GameWorld
     // ---------- Shop ----------
     /// <summary>What the open shop sells, in the trader's order.</summary>
     public IReadOnlyList<ItemDefinition> ShopGoods() =>
-        ShopNpcId is { } npc && Find(npc) is { } trader ? Dealer(trader) is { } dealer ? [.. Offers(dealer).Select(o => items[o.Id])] : [.. characters[trader.CharacterId].ShopItemIds.Where(items.ContainsKey).Select(id => items[id])] : [];
+        ShopNpcId is { } npc && Find(npc) is { } trader ? Dealer(trader) is { } dealer ? [.. Offers(dealer).Select(o => items[o.Id])] : [.. SoldBy(characters[trader.CharacterId]).Where(items.ContainsKey).Select(id => items[id])] : [];
+    /// <summary>The author's list; a smith who trades also has all that an ordinary sword is made of.</summary>
+    public static IEnumerable<string> SoldBy(CharacterDefinition who) => who.SocialRole == Smith && who.ShopItemIds.Count > 0 ? who.ShopItemIds.Union(TheEnd.Runtime.Library.SmithGoods.Sold) : who.ShopItemIds;
     private void OpenShop(Actor trader)
     {
         var character = characters[trader.CharacterId];
@@ -959,7 +963,7 @@ public sealed partial class GameWorld
     {
         if (ShopNpcId is not { } npc || Find(npc) is not { Alive: true } trader) { ShopNpcId = null; Event("error", "Лавка закрыта."); return; }
         if (Dealer(trader) is { } dealer) { BuyAt(dealer, id, quantity); return; }
-        if (!characters[trader.CharacterId].ShopItemIds.Contains(id) || !items.TryGetValue(id, out var item)) { Event("error", "Такого товара здесь нет."); return; }
+        if (!SoldBy(characters[trader.CharacterId]).Contains(id) || !items.TryGetValue(id, out var item)) { Event("error", "Такого товара здесь нет."); return; }
         if (Stables.BreedOf(id) is not null) { stableNpcId = trader.Id; ShopNpcId = null; return; }
         if (Stables.GearOf(id) is { } gear) { BuyGear(trader, gear, item); return; }
         var bought = Make(item, Math.Clamp(quantity, 1, 1000)); var price = Marked(item.Price * bought.Quantity, MarkupOf(trader));
@@ -1173,7 +1177,7 @@ public sealed partial class GameWorld
         SpawnLedgers = [.. spawnLedgers.Values],
         PermanentDeadNpcIds = [.. permanentDeadNpcIds],
         GatheredPlants = [.. gathered], TurnedGateIds = [.. turnedGates.Order(StringComparer.Ordinal)], MovedThings = MovedThings(), Carrying = carrying, Sitting = sitting, BoardId = boardId, Law = LawNow(), Companion = companion, Brawl = brawl, Scene = scene, Hunters = [.. hunters], FlagTimes = [.. flagTimes.OrderBy(f => f.Key, StringComparer.Ordinal).Select(f => new FlagTime { Id = f.Key, Tick = f.Value })], Habitats = HabitatStates(),
-        Beds = BedStates(), YardStacks = YardStates(), Thefts = [.. thefts], Searches = [.. searches.Values.OrderBy(s => s.GuardId, StringComparer.Ordinal)], ShopMarkup = ShopMarkup(), ShopOffers = Dealer(Find(ShopNpcId ?? "")) is { } selling ? [.. Offers(selling)] : [], ShopBids = Dealer(Find(ShopNpcId ?? "")) is { } buying ? [.. Bids(buying)] : [], ShopPurse = Dealer(Find(ShopNpcId ?? ""))?.Purse, ShopDearth = Dealer(Find(ShopNpcId ?? "")) is { } dear && VillageOf(dear) is { } wants && DearthOf(wants) is >= .1 and var want ? (long)Math.Round(want * DearthMost) : null, CityTrades = [.. cityDays.OrderBy(c => c.Key, StringComparer.Ordinal).Select(c => new TownDay { Id = c.Key, Day = c.Value })], HelpOwed = owed > 0 ? owed : null, HelpDay = helpDay, PickedPlants = PickedStates(), Meal = meal,
+        Beds = BedStates(), YardStacks = YardStates(), Thefts = [.. thefts], Searches = [.. searches.Values.OrderBy(s => s.GuardId, StringComparer.Ordinal)], ShopMarkup = ShopMarkup(), ShopOffers = Dealer(Find(ShopNpcId ?? "")) is { } selling ? [.. Offers(selling)] : [], ShopBids = Dealer(Find(ShopNpcId ?? "")) is { } buying ? [.. Bids(buying)] : [], ShopPurse = Dealer(Find(ShopNpcId ?? ""))?.Purse, ShopNews = SmithNews(), LearnedParts = [.. learnedParts.Order(StringComparer.Ordinal)], ForgeTrust = forge is { SmithId: not null } his ? TrustOf(his) : null, ForgeRent = forge is { } hired && RentOf(hired) is > 0 and var rent ? rent : null, ShopDearth = Dealer(Find(ShopNpcId ?? "")) is { } dear && VillageOf(dear) is { } wants && DearthOf(wants) is >= .1 and var want ? (long)Math.Round(want * DearthMost) : null, CityTrades = [.. cityDays.OrderBy(c => c.Key, StringComparer.Ordinal).Select(c => new TownDay { Id = c.Key, Day = c.Value })], HelpOwed = owed > 0 ? owed : null, HelpDay = helpDay, PickedPlants = PickedStates(), Meal = meal,
         Rain = Rain > 0 ? Rain : null, Wetness = Wetness > 0 ? Wetness : null, WeatherOrder = weatherOrder, WeatherOrderUntil = weatherOrderUntil > 0 ? weatherOrderUntil : null,
         Actors = actors.Select(a => new ActorState
         {
@@ -1219,7 +1223,7 @@ public sealed partial class GameWorld
         world.effects.AddRange(state.Effects.Select(e => new Effect { Id = e.Id, OwnerId = e.OwnerId, SkillId = e.SkillId, Kind = e.Kind, X = e.X, Z = e.Z, Up = e.Up ?? 0,
             DirX = e.DirX, DirZ = e.DirZ, Traveled = e.Traveled, Time = e.Time, HitIds = [.. e.HitIds],
             Damage = e.Damage ?? 0, Push = e.Push ?? 0, Speed = e.Speed ?? ArrowSpeed, Range = e.Range ?? 0, Heavy = e.Heavy == true, Strong = e.Strong == true }));
-        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.RestoreCheats(state); world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreWater(state); world.hop = state.Hop; world.RestoreLearned(state); world.RestoreCrafts(state); world.forge = state.Forge; world.RestoreSkills(state); world.RestoreBones(state); world.fires.AddRange(state.Fires); world.readBooks.AddRange(state.ReadBookIds);
+        world.Gold = state.Gold; world.Xp = state.Xp; world.SpentPoints = state.SpentPoints ?? HeroRules.None; world.RestoreCheats(state); world.SyncHero(); world.RestoreSprint(state.Stamina); world.RestoreWater(state); world.hop = state.Hop; world.RestoreLearned(state); world.RestoreCrafts(state); world.learnedParts.UnionWith(state.LearnedParts); world.forge = state.Forge; world.RestoreSkills(state); world.RestoreBones(state); world.fires.AddRange(state.Fires); world.readBooks.AddRange(state.ReadBookIds);
         world.ShopNpcId = state.ShopNpcId;
         foreach (var a in state.Actors) if (a.AttackId is { } attackId && world.actorsById.TryGetValue(a.Id, out var fighter)) { fighter.Attack = world.AttacksOf(fighter).FirstOrDefault(x => x.Id == attackId); fighter.Heavy = a.Heavy == true; } world.CombatMode = state.CombatMode;
         world.arena = state.Arena; world.log.Clear(); world.log.AddRange(state.Log); world.serial = state.NextSerial; world.Tick = tick;

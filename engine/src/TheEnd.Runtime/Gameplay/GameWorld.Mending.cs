@@ -27,7 +27,7 @@ public sealed partial class GameWorld
         if (!actors.Any(a => a.Alive && IsCarpenter(a))) return; var here = Player.X < 0 ? RoomAt(Player.X, Player.Z)?.Id : null;
         foreach (var body in bodies.Values.Where(b => b.HomeX < 0 && Damaged(b) && b.Age >= RoomMendHours * TicksPerHour / 30).ToList())
         {
-            if (RoomAt(body.HomeX, body.HomeZ) is not { } room || room.Id == here) continue;
+            if (RoomOfThing(body.HomeX, body.HomeZ) is not { } room || room.Id == here) continue;
             if (body.Broken) body.Shape = body.Shape with { X = body.HomeX, Z = body.HomeZ }; if (!body.Broken || !InTheWay(body)) Mend(body);
         }
     }

@@ -100,7 +100,7 @@ public sealed partial class GameWorld
             Choices = [new() { Id = TakeInside, Text = owned ? "Забрать (кража)" : "Взять", Available = true }, new() { Id = LeaveInside, Text = "Оставить", Available = true }] };
     }
     /// <summary>The house whose people the things in this room belong to; null when nobody lives there.</summary>
-    private string? OwnerInside(Body body) => RoomAt(body.Shape.X, body.Shape.Z) is { } room && DoorsById.Values.FirstOrDefault(d => d.RoomId == room.Id) is { } door
+    private string? OwnerInside(Body body) => RoomOfThing(body.Shape.X, body.Shape.Z) is { } room && DoorsById.Values.FirstOrDefault(d => d.RoomId == room.Id) is { } door
         ? npcStates.Values.Any(s => s.Alive && Owns(s, door.PlacementId)) ? door.PlacementId
             // Where the story houses people they own what stands there while they live in it.
             : actors.FirstOrDefault(a => a.Alive && a.Id != PlayerId && a.Team != "hostile" && !IsBeast(a) && LivesIn(a, room) && npcStates.ContainsKey(a.Id) && (!Homes.TryGetValue(a.Id, out var places) || PlaceNow(places) is not null))?.Id : null;
@@ -211,12 +211,33 @@ public sealed partial class GameWorld
     }
     /// <summary>The part of a thing's price for this much harm: all the blows on it together cost no more than the thing.</summary>
     private static long Priced(Body body, double harm) => (long)Math.Round(body.Rule!.Fine * Math.Max(0, harm) / body.Rule.Health);
+    /// <summary>The room a thing belongs to. One against the wall has the middle of its base in the wall itself, a hand's breadth outside the room.</summary>
+    private RoomDefinition? RoomOfThing(double x, double z) => RoomAt(x, z) ?? (x < 0 ? project.Rooms.FirstOrDefault(r => x > r.X - InWall && x < r.X + r.Width + InWall && z > r.Z - InWall && z < r.Z + r.Depth + InWall) : null);
+    private const double InWall = 1;
+    /// <summary>Where the things out of a broken one land: before its pieces, inside the room, on the free ground nearest to the hero, so that they are seen and can be taken.</summary>
+    private (double X, double Z) SpillsAt(Body body)
+    {
+        double x = body.Shape.X, z = body.Shape.Z + (body.Shape.Shape == "circle" ? body.Shape.Radius : body.Shape.HalfDepth) + .05;
+        if (RoomOfThing(body.Shape.X, body.Shape.Z) is { } room) (x, z) = (Math.Clamp(x, room.X + FromWall, room.X + room.Width - FromWall), Math.Clamp(z, room.Z + FromWall, room.Z + room.Depth - FromWall / 2));
+        if (CanStand(x, z)) return (x, z);
+        for (var far = .3; far <= 2.4; far += .3)
+        {
+            (double X, double Z)? best = null;
+            for (var i = 0; i < 12; i++)
+            {
+                var (sin, cos) = Math.SinCos(i * Math.PI / 6); double px = x + cos * far, pz = z + sin * far;
+                if (CanStand(px, pz) && (best is not { } b || Distance(px, pz, Player.X, Player.Z) < Distance(b.X, b.Z, Player.X, Player.Z))) best = (px, pz);
+            }
+            if (best is { } found) return found;
+        }
+        return (x, z);
+    }
     private void Break(Body body)
     {
         if (body.State == BodyState.Stands) bodyCells[body.Cell].Remove(body);
         body.State = BodyState.Broken; body.VX = body.VZ = 0; awake.Remove(body); body.Awake = false;
         log.Add(new() { Tick = Tick, Kind = "smash", Text = body.Rule!.Wood ? $"{body.Name}: в щепки!" : $"{body.Name}: вдребезги!", X = body.Shape.X, Z = body.Shape.Z, TargetId = body.Id }); TrimLog();
-        foreach (var thing in Inside(body)) if (items.TryGetValue(thing.ItemId, out var item)) Lay(Make(item, thing.Quantity), body.Shape.X, body.Shape.Z);
+        if (Inside(body) is { Count: > 0 } inside) { var (x, z) = SpillsAt(body); foreach (var thing in inside) if (items.TryGetValue(thing.ItemId, out var item)) Lay(Make(item, thing.Quantity), x, z); }
         body.Emptied = Inside(body).Count > 0 || body.Emptied; body.Age = body.Mended = 0;
         QuestEvent("destroy", body.Id); Heard(body.Shape.X, body.Shape.Z); Offend(Priced(body, body.Rule.Health - body.Harm)); HostSeesHarm(body, broken: true);
     }

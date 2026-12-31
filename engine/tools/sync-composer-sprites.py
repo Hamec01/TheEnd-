@@ -13,7 +13,8 @@ FX = {"ground_crack": "трещина от прыжка", "ground_burst": "ос�
       "blood_drops": "капли крови", "blood_ground": "кровь на земле", "stun_stars": "звёзды оглушения", "step_dust": "пыль из-под ног",
       "charge_glint": "блик замаха", "heavy_impact": "тяжёлый удар", "guard_break": "пробитая защита", "wood_chips": "щепки",
       "puddle-ripple": "круги на луже", "puddle-shapes": "лужи", "rain-body-hit": "капли по телу", "rain-body-runoff": "вода стекает",
-      "rain-ground-splash": "брызги от земли", "rain-streaks": "струи"}
+      "rain-ground-splash": "брызги от земли", "rain-streaks": "струи",
+      "shield_hold_dust": "пыль под щитом", "shield_slam_wave": "волна от удара щитом", "spear_flurry": "град ударов копьём"}
 GROUND = {"cobblestone": "булыжник", "dirt": "земля", "dirt_alt": "земля 2", "farm_crops": "посевы", "farm_plowed": "пашня", "farm_wheat": "пшеница",
           "meadow": "луг", "mountains": "горы", "plains": "равнина", "sand": "песок", "sand_alt": "песок 2", "savanna": "саванна", "snow": "снег",
           "snow_peaks": "снежные вершины", "stone": "камень", "swamp": "болото", "water_deep": "глубокая вода", "water_shallow": "мелководье"}
@@ -24,6 +25,8 @@ GROUNDS = {"grass": "трава", "sand": "песок", "stone": "камень",
 
 
 def skill_picture(name):
+    if not name.startswith(("ground_crack", "ground_burst")):
+        return FX.get(name, name)
     base, _, ground = name.removeprefix("ground_").partition("_")
     return FX["ground_" + base] + ": " + GROUNDS.get(ground, "земля")
 

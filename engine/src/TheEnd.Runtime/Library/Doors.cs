@@ -51,6 +51,7 @@ public static class Doors
         ["village_v1_timber_home"] = Mark(.555, .737, .087, .152, "round", "left"),
         ["village_v1_town_library"] = Mark(.56, .66, .125, .25, "round", "none"),
         ["settlement_seed_store"] = Mark(.322, .47, .145, .195, "flat", "none"),
+        ["settlement_blacksmith_house"] = Mark(.732, .613, .072, .183, "flat", "right"),
         ["market_v1_granary"] = Mark(.187, .405, .14, .3, "flat", "left"),
         ["quest_lorik_buried_house"] = Mark(.34, .55, .09, .2, "round", "left"),
         ["interiors_v1_cave_entrance"] = Mark(.27, .27, .45, .73, "round", "none"),
@@ -61,13 +62,40 @@ public static class Doors
         ["telfaren_v1_telfaren_nomad_tent"] = Mark(.245, .42, .2, .36, "round", "none"),
         ["telfaren_v1_artalon_forge_citadel"] = Mark(.268, .565, .132, .215, "round", "left"),
         ["village_v1_weaver_home"] = Mark(.278, .69, .084, .185, "round", "left"),
+        // The second village and the smithies.
+        ["village_v2_poor_shack_thatch"] = Mark(.235, .61, .11, .195, "flat", "left"),
+        ["village_v2_poor_shack_plank"] = Mark(.23, .605, .12, .265, "flat", "left"),
+        ["village_v2_peasant_house_thatch"] = Mark(.305, .605, .12, .245, "round", "left"),
+        ["village_v2_peasant_house_shingle"] = Mark(.275, .64, .1, .22, "round", "left"),
+        ["village_v2_peasant_house_terracotta"] = Mark(.32, .615, .12, .25, "flat", "left"),
+        ["village_v2_merchant_shop"] = Mark(.655, .665, .09, .258, "flat", "left"),
+        ["village_v2_guild_hall_warriors"] = Mark(.26, .635, .14, .185, "round", "both"),
+        ["village_v2_guild_hall_craft"] = Mark(.225, .672, .15, .208, "round", "both"),
+        ["village_v2_magic_school"] = Mark(.215, .755, .08, .12, "round", "right"),
+        ["village_v2_warehouse"] = Mark(.2, .57, .18, .295, "round", "both"),
+        ["village_v2_barn"] = Mark(.235, .615, .205, .31, "flat", "both"),
+        ["village_v2_tavern_village"] = Mark(.28, .7, .095, .15, "flat", "right"),
+        ["village_v2_tavern_roadside"] = Mark(.2, .635, .1, .215, "round", "left"),
+        ["village_v2_tavern_grand"] = Mark(.25, .708, .105, .167, "round", "both"),
+        ["smith_v1_village_smithy"] = Mark(.28, .62, .09, .17, "flat", "left"),
+        ["smith_v1_army_smithy"] = Mark(.15, .73, .12, .205, "round", "both"),
     };
 
     /// <summary>Where the stairs to the door begin, shares of the picture: only for houses whose stairs run aside, so the way in is not just below the door.</summary>
     private static readonly IReadOnlyDictionary<string, (double X, double Y)> Stairs = new Dictionary<string, (double, double)>(StringComparer.Ordinal)
     {
         ["settlement_seed_store"] = (.2, .9), ["market_v1_granary"] = (.15, .99), ["village_v1_fisher_home"] = (.07, .89), ["village_v1_guest_cottage"] = (.13, .95),
+        ["village_v2_guild_hall_warriors"] = (.18, .95), ["village_v2_guild_hall_craft"] = (.2, .96), ["village_v2_magic_school"] = (.17, .96), ["village_v2_tavern_village"] = (.15, .95), ["village_v2_tavern_grand"] = (.21, .96), ["smith_v1_village_smithy"] = (.2, .96),
     };
+    /// <summary>A wall seen aslant: by what share of the mark's height the right side of the door stands lower than the left (less than nothing: higher).</summary>
+    private static readonly IReadOnlyDictionary<string, double> Slopes = new Dictionary<string, double>(StringComparer.Ordinal)
+    {
+        ["village_v2_poor_shack_thatch"] = .144, ["village_v2_poor_shack_plank"] = .125, ["village_v2_peasant_house_thatch"] = .122, ["village_v2_peasant_house_shingle"] = .114,
+        ["village_v2_peasant_house_terracotta"] = .14, ["village_v2_merchant_shop"] = -.124, ["village_v2_guild_hall_warriors"] = .162, ["village_v2_guild_hall_craft"] = .135,
+        ["village_v2_warehouse"] = .169, ["village_v2_barn"] = .194, ["village_v2_tavern_village"] = .133, ["village_v2_tavern_roadside"] = .14,
+        ["settlement_blacksmith_house"] = -.16, ["village_v2_tavern_grand"] = .132, ["smith_v1_village_smithy"] = .165, ["smith_v1_army_smithy"] = .171,
+    };
+    public static double SlopeOf(string pictureId) => Slopes.GetValueOrDefault(pictureId);
     /// <summary>The name a picture is known by: of the library, or of the author's own file.</summary>
     public static string PictureOf(ProjectDocument project, WorldPlacement placement, PrefabComponents components) =>
         NightLights.LibraryId(project, placement, components) ?? "asset:" + (components.Graphics?.AssetId ?? placement.AssetId);

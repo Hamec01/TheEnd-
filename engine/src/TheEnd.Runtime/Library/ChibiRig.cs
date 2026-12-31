@@ -100,7 +100,7 @@ public sealed class ChibiRig
     private static int[] Ints(JsonElement array) => array.EnumerateArray().Select(n => n.GetInt32()).ToArray();
 
     /// <summary>A sword of one's own forging has no sheet: its picture goes by its own name.</summary>
-    public string AtlasFile(string atlas) => atlas.StartsWith(SmithSwords.Prefix, StringComparison.Ordinal) ? atlas : atlases[atlas].File;
+    public string AtlasFile(string atlas) => SmithSwords.Forged(atlas) ? atlas : atlases[atlas].File;
     public static string? LookOf(string? motionSet) => motionSet is not null && motionSet.StartsWith(LookPrefix, StringComparison.Ordinal) ? motionSet[LookPrefix.Length..] : null;
 
     /// <summary>Every file a look and the given extra modules need on screen, for a published package.</summary>
@@ -225,7 +225,7 @@ public sealed class ChibiRig
             if (mouth is not null) Add("", DepthSlots["BODY_FRONT"], Placed("mouth", "head", mouth.Local, look.MouthSheet, mouth.Rect, false, mouth.Size[0], mouth.Size[1]), HeadOrder + .25);
         }
         if (!baked && hat is not null && Modules.TryGetValue(hat, out var loose) && loose.Local is not null)
-            Add("", DepthSlots["BODY_FRONT"], Placed(hat, loose.Bone, loose.Local, atlases[loose.Atlas].File, loose.Rect, loose.Mirror, loose.Size[0], loose.Size[1]), slotOrder["token_headgear"]);
+            Add("", DepthSlots["BODY_FRONT"], Placed(hat, loose.Bone, loose.Local, AtlasFile(loose.Atlas), loose.Rect, loose.Mirror, loose.Size[0], loose.Size[1]), slotOrder["token_headgear"]);
         // Short or tall: the whole figure grows from its feet.
         var tall = overrides is not null && overrides.TryGetValue(Stature, out var set) && double.TryParse(set, System.Globalization.CultureInfo.InvariantCulture, out var height) ? Math.Clamp(height, Shortest, Tallest) : look.Stature;
         RigQuad Grown(RigQuad q) => tall == 1 ? q : q with { A = q.A * tall, B = q.B * tall, C = q.C * tall, D = q.D * tall, E = q.E * tall, F = q.F * tall };

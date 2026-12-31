@@ -18,7 +18,7 @@ public sealed partial class NativeViewport
     /// <summary>The player asks for a window of theirs: <see cref="PlayerHud.Bag"/> or <see cref="PlayerHud.Quests"/>; empty closes what is open.</summary>
     public event Action<string>? PlayerWindowRequested;
     /// <summary>The window of the player open now, set by who shows it: its button is lit and Esc closes it first.</summary>
-    public string? PlayerWindow { get => playerWindow; set { playerWindow = value; PlayerHud.BottomNeeded = value is PlayerHud.Bag or PlayerHud.Skills; } }
+    public string? PlayerWindow { get => playerWindow; set { playerWindow = value; if (value != "reading") CloseBookReading(); PlayerHud.BottomNeeded = value is PlayerHud.Bag or PlayerHud.Skills; } }
     private string? playerWindow;
     /// <summary>The player hides or brings back the panels at the bottom.</summary>
     public event Action? PanelsToggled;

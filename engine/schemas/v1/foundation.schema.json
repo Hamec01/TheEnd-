@@ -4313,6 +4313,30 @@
           },
           "maxItems": 1000
         },
+        "forgeTrust": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "learnedParts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "maxItems": 1000
+        },
+        "forgeRent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "shopNews": {
+          "type": "string",
+          "maxLength": 600
+        },
         "shopPurse": {
           "type": "integer",
           "minimum": 0,
@@ -8361,6 +8385,11 @@
           "maxItems": 20
         },
         "missing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "suppliedDay": {
           "type": "integer",
           "minimum": 0,
           "maximum": 1000000000

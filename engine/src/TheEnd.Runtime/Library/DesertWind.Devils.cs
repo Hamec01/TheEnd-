@@ -72,7 +72,7 @@ public sealed class LivedIn
                 var (a, b) = (wall.Points[i], wall.Points[i + 1]); var steps = Math.Max(1, (int)Math.Ceiling(Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Z - a.Z) * (b.Z - a.Z)) / 20)); for (var k = 0; k <= steps; k++) Add(a.X + (b.X - a.X) * k / steps, a.Z + (b.Z - a.Z) * k / steps);
             }
     }
-    private static bool Built(string prefab) => prefab.StartsWith("prefab-lib-village_v1_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-market_v1_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-settlement_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-telfaren_v1_", StringComparison.Ordinal);
+    private static bool Built(string prefab) => prefab.StartsWith("prefab-lib-village_v1_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-village_v2_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-smith_v1_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-market_v1_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-settlement_", StringComparison.Ordinal) || prefab.StartsWith("prefab-lib-telfaren_v1_", StringComparison.Ordinal);
     private void Add(double x, double z) { var key = ((int)Math.Floor(x / Cell), (int)Math.Floor(z / Cell)); if (!homes.TryGetValue(key, out var here)) homes[key] = here = []; here.Add((x, z)); }
     public bool At(double x, double z)
     {

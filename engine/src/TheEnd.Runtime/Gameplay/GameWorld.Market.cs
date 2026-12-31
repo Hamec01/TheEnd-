@@ -70,7 +70,7 @@ public sealed partial class GameWorld
     private long Asked(NpcSocialState who, string item) => items[item].Price * (100 + (who.CurrentRole == Trades.Trader ? TradersShare : 0) + Math.Max(0, who.Personality.Greed) / 2 + Dearer(who, item));
     private long CostOf(NpcSocialState seller, string item, long count) => Math.Max(1, (Asked(seller, item) * count + 99) / 100);
     /// <summary>What one gives the hero for a thing: never more than its worth, the greedy less.</summary>
-    private long GivesFor(NpcSocialState who, string item) => Math.Max(1, items[item].Price * (90 - Math.Max(0, who.Personality.Greed) / 4) / 100);
+    private long GivesFor(NpcSocialState who, string item) => Supplied(who) ? SmithGives(who, item) : Math.Max(1, items[item].Price * (90 - Math.Max(0, who.Personality.Greed) / 4) / 100);
 
     /// <summary>What one has to spare.</summary>
     private static long ToSell(NpcSocialState who, string item) => who.CurrentRole switch
@@ -78,7 +78,7 @@ public sealed partial class GameWorld
         Trades.Farmer => item == Goods.Flour ? Stored(who, item) : 0,
         Trades.Gatherer => Goods.Gathered.Contains(item) ? Math.Max(0, Stored(who, item) - (item == Goods.Apple ? 2 : 0)) : 0,
         Trades.Baker => Goods.Baked.Contains(item) ? Math.Max(0, Stored(who, item) - (item == Goods.Bread ? 1 : 0)) : 0,
-        Trades.Trader => Math.Max(0, Stored(who, item) - (item == Goods.Bread ? 1 : 0)), _ => 0
+        Trades.Trader => Math.Max(0, Stored(who, item) - (item == Goods.Bread ? 1 : 0)), Trades.Smith => who.SuppliedDay is null || Goods.Is(item) || item == SmithGoods.Scrap ? 0 : Stored(who, item), _ => 0
     };
     private static bool Spares(NpcSocialState who) => who.Stock.Any(s => ToSell(who, s.Id) > 0);
     /// <summary>How many of a kind of food a village of this size is glad to see on the counter.</summary>
@@ -227,7 +227,7 @@ public sealed partial class GameWorld
 
     // ---------- The hero ----------
     /// <summary>Whether this villager deals with the hero now, and what is for sale: a trader and a baker from the shop, a seller from the stall.</summary>
-    private NpcSocialState? Dealer(Actor? npc) => npc is { Alive: true, Scared: false } && IsVillager(npc) && npc.Team != "hostile" && !Indoors(npc) && npcStates.TryGetValue(npc.Id, out var who) && (who.CurrentRole is Trades.Trader or Trades.Baker && WorldHour is >= 7 and < 20 || ShopNpcId == npc.Id || StallOf(who) is not null) ? who : null;
+    private NpcSocialState? Dealer(Actor? npc) => SmithTrader(npc) is { } smith ? smith : npc is { Alive: true, Scared: false } && IsVillager(npc) && npc.Team != "hostile" && !Indoors(npc) && npcStates.TryGetValue(npc.Id, out var who) && (who.CurrentRole is Trades.Trader or Trades.Baker && WorldHour is >= 7 and < 20 || ShopNpcId == npc.Id || StallOf(who) is not null) ? who : null;
     private bool OpenStall(Actor npc)
     {
         if (Dealer(npc) is not { } who || !Offers(who).Any() && !Bids(who).Any()) return false; ShopNpcId = npc.Id; activeDialogue = null; spokeAt[npc.Id] = Tick;
@@ -235,7 +235,7 @@ public sealed partial class GameWorld
     }
     private IEnumerable<ShopOffer> Offers(NpcSocialState who) => who.Stock.Where(s => items.ContainsKey(s.Id) && ToSell(who, s.Id) > 0).OrderBy(s => Goods.Eaten(s.Id) ? 0 : 1).ThenByDescending(s => items[s.Id].Heal ?? 0).ThenBy(s => s.Id, StringComparer.Ordinal).Select(s => new ShopOffer { Id = s.Id, Quantity = ToSell(who, s.Id), Price = Marked(CostOf(who, s.Id, 1), ShopMarkup()) });
     /// <summary>What they take from the hero: a trader any food and stuff, a baker what goes into the dough.</summary>
-    private long TakesFrom(NpcSocialState who, string item) => VillageOf(who) is not { } village || !items.TryGetValue(item, out var known) ? 0 : who.CurrentRole == Trades.Trader ? Goods.Is(item) || known.Kind == "material" ? Math.Max(0, 20 - Stored(who, item)) : 0 : WantsOf(village, who, item);
+    private long TakesFrom(NpcSocialState who, string item) => Supplied(who) ? SmithTakes(who, item) : VillageOf(who) is not { } village || !items.TryGetValue(item, out var known) ? 0 : who.CurrentRole == Trades.Trader ? Goods.Is(item) || known.Kind == "material" ? Math.Max(0, 20 - Stored(who, item)) : 0 : WantsOf(village, who, item);
     private IEnumerable<ShopOffer> Bids(NpcSocialState who) => bag.Select(s => s.ItemId).Distinct().Where(i => TakesFrom(who, i) > 0).Select(i => new ShopOffer { Id = i, Quantity = Math.Min(TakesFrom(who, i), Purse(who) / GivesFor(who, i)), Price = GivesFor(who, i) });
     private void BuyAt(NpcSocialState who, string id, long quantity)
     {

@@ -1,4 +1,5 @@
 using TheEnd.Contracts.Foundation;
+using TheEnd.Runtime.Library;
 
 namespace TheEnd.Runtime.Gameplay;
 
@@ -13,13 +14,15 @@ public sealed class SoundCues
     public const double Stride = 1.05, RunningStride = 1.5, Earshot = 25;
 
     private GameWorldState? last; private GameEvent? heard; private double walked;
-    public void Clear() { last = null; heard = null; walked = 0; }
+    private readonly Dictionary<string, double> painAt = [];
+    private double lastPain = double.NegativeInfinity;
+    public void Clear() { last = null; heard = null; walked = 0; painAt.Clear(); lastPain = double.NegativeInfinity; }
 
     /// <summary>What sounds now. The first state after a start or a loaded save is only taken note of.</summary>
-    public List<Cue> Read(GameWorldState now)
+    public List<Cue> Read(GameWorldState now, ProjectDocument? project = null, double? seconds = null)
     {
         var cues = new List<Cue>(); var before = last; last = now;
-        var from = heard is null ? now.Log.Count : now.Log.FindLastIndex(e => e == heard) + 1; if (now.Log.Count > 0) heard = now.Log[^1];
+        var from = before is null ? now.Log.Count : heard is null ? 0 : now.Log.FindLastIndex(e => e == heard) + 1; if (now.Log.Count > 0) heard = now.Log[^1];
         if (before is null || ReferenceEquals(before, now)) return cues;
         void Once(string name, double loud = 1, double pan = 0) { if (!cues.Any(c => c.Name == name)) cues.Add(new(name, loud, pan)); }
 
@@ -33,10 +36,11 @@ public sealed class SoundCues
             else if (kind == "arena" && text.StartsWith("Победа", StringComparison.Ordinal)) Once("victory");
             else if (kind == "arena" && text.StartsWith("Поражение", StringComparison.Ordinal) || kind == "death" && text.StartsWith("Вы пали", StringComparison.Ordinal)) Once("fallen");
         }
-        Blows(before, now, from, Once);
+        Blows(before, now, from, project, Once);
+        Pain(before, now, from, project, seconds ?? (now.WorldClockTicks ?? 0) * GameWorld.TickSeconds, Once);
         if (before.Arena is null && now.Arena is not null) Once("fight");
         if (!Equals(before.SpentPoints, now.SpentPoints)) Once("confirm");
-        Deaths(before, now, Once); Steps(before.Actors[0], now, Once);
+        Deaths(before, now, project, Once); Steps(before.Actors[0], now, Once);
         return cues;
     }
 
@@ -54,7 +58,7 @@ public sealed class SoundCues
     }
 
     /// <summary>The fight: the air at every swing, and what the weapon met.</summary>
-    private static void Blows(GameWorldState before, GameWorldState now, int from, Action<string, double, double> once)
+    private static void Blows(GameWorldState before, GameWorldState now, int from, ProjectDocument? project, Action<string, double, double> once)
     {
         var hero = now.Actors[0];
         void Near(string name, double loud, double x, double z)
@@ -74,17 +78,52 @@ public sealed class SoundCues
             else if (e.Kind == "block") Near("clang", .6, x, z);
             // What came through a guard has already sounded on it.
             else if (e.Kind == "hit" && e.Bleeding != true && e.Burning != true && e.SourceId is not null && !(i > 0 && now.Log[i - 1] is { Kind: "block" or "break" } met && met.TargetId == e.TargetId && met.Tick == e.Tick))
-                Near(e.Shot == true ? "arrow_hit" : e.Blunt == true ? "punch" : e.Heavy == true ? "hit_heavy" : "hit", e.Heavy == true ? .95 : .7, x, z);
+                Near(e.Shot == true ? "arrow_hit" : MetalOn(e.TargetId, now, project) ? "clang" : e.Blunt == true ? "punch" : e.Heavy == true ? "hit_heavy" : "hit", e.Heavy == true ? .95 : .7, x, z);
         }
     }
 
-    private static void Deaths(GameWorldState before, GameWorldState now, Action<string, double, double> once)
+    private static string? Beast(ActorState actor, ProjectDocument? project) => Beasts.BeastOf(project?.Characters.FirstOrDefault(c => c.Id == actor.CharacterId)?.MotionSet) ?? Beasts.BeastOf(actor.Look);
+
+    private static bool MetalOn(string? target, GameWorldState world, ProjectDocument? project)
+    {
+        if (project is null || world.Actors.FirstOrDefault(a => a.Id == target) is not { } actor || Beast(actor, project) is not null) return false;
+        var worn = actor.Id == world.PlayerId ? new[] { world.EquippedArmorId, world.EquippedHeadId, world.EquippedHandsId }.OfType<string>()
+            : project.Characters.FirstOrDefault(c => c.Id == actor.CharacterId)?.WornItemIds ?? [];
+        return worn.Any(id => project.Items.FirstOrDefault(i => i.Id == id) is { Armor: > 0, Composition: { } composition }
+            && composition.Parts.Any(p => p.MaterialId.StartsWith("m_ingot_", StringComparison.Ordinal) || p.MaterialId is "m_steel" or "m_iron" or "m_bronze" or "m_chainmail"));
+    }
+
+    /// <summary>A short reaction to direct damage: at most once per person in four seconds, and one voice at a time.</summary>
+    private void Pain(GameWorldState before, GameWorldState now, int from, ProjectDocument? project, double seconds, Action<string, double, double> once)
+    {
+        if (now.WaitingUntil is not null || seconds - lastPain < .75) return;
+        var targets = now.Log.Skip(from).Where(e => e.Kind == "hit" && e.Bleeding != true && e.Burning != true && e.Amount is > 0).Select(e => e.TargetId).ToHashSet();
+        var hero = now.Actors[0];
+        foreach (var actor in now.Actors)
+        {
+            if (!targets.Contains(actor.Id) || actor.Hp <= 0 || actor.Action == "dead" || Beast(actor, project) is not null || seconds - painAt.GetValueOrDefault(actor.Id, double.NegativeInfinity) < 4) continue;
+            if (before.Actors.FirstOrDefault(a => a.Id == actor.Id) is not { } old || actor.Hp >= old.Hp) continue;
+            var far = Math.Sqrt(Math.Pow(actor.X - hero.X, 2) + Math.Pow(actor.Z - hero.Z, 2)); if (far >= Earshot) continue;
+            var character = project?.Characters.FirstOrDefault(c => c.Id == actor.CharacterId);
+            var female = character?.SocialRole == GameWorld.VillageWomanRole || character?.MotionSet?.Contains("female", StringComparison.OrdinalIgnoreCase) == true || character?.MotionSet?.Contains("woman", StringComparison.OrdinalIgnoreCase) == true;
+            once(female ? "pain_female" : "pain_male", .65 * (1 - far / Earshot * .85), Math.Clamp((actor.X - hero.X) / Earshot, -1, 1));
+            painAt[actor.Id] = lastPain = seconds;
+            foreach (var id in painAt.Keys.Where(id => !now.Actors.Any(a => a.Id == id)).ToArray()) painAt.Remove(id);
+            break;
+        }
+    }
+
+    private static void Deaths(GameWorldState before, GameWorldState now, ProjectDocument? project, Action<string, double, double> once)
     {
         var hero = now.Actors[0];
         foreach (var actor in now.Actors.Skip(1).Where(a => a.Action == "dead"))
         {
             var far = Math.Sqrt((actor.X - hero.X) * (actor.X - hero.X) + (actor.Z - hero.Z) * (actor.Z - hero.Z)); if (far > Earshot) continue;
-            if (before.Actors.FirstOrDefault(a => a.Id == actor.Id) is { Action: not "dead" }) once("death", 1 - far / Earshot * .8, Math.Clamp((actor.X - hero.X) / Earshot, -1, 1));
+            if (before.Actors.FirstOrDefault(a => a.Id == actor.Id) is not { Action: not "dead" }) continue;
+            // Until a species has a recording it stays silent: animals must never use a human death voice.
+            var beast = Beast(actor, project);
+            var sound = beast is null ? "death" : Beasts.KindOf(beast) == "hare" ? "hare_death" : null;
+            if (sound is not null) once(sound, 1 - far / Earshot * .8, Math.Clamp((actor.X - hero.X) / Earshot, -1, 1));
         }
     }
 

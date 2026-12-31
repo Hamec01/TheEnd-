@@ -78,7 +78,7 @@ public sealed partial class GameWorld
         var people = PeopleOf(village); double food = people.Sum(s => Stored(s, Goods.Flour) + Stored(s, Goods.Grain) + Stored(s, Goods.Sheaf) * GrainOfSheaf + Goods.Baked.Sum(b => Stored(s, b)));
         var share = people.Count == 0 ? 0 : Math.Clamp(1 - food / (people.Count * PlentyEach), 0, 1); dearths[town] = (Tick, share); return share;
     }
-    private long Dearer(NpcSocialState who, string item) => (item is Goods.Flour or Goods.Grain || Goods.Baked.Contains(item)) && VillageOf(who) is { } village ? (long)Math.Round(DearthOf(village) * DearthMost) : 0;
+    private long Dearer(NpcSocialState who, string item) => Supplied(who) ? (long)Math.Round(ShortOf(who, item) * SmithSupply.Dearest) : (item is Goods.Flour or Goods.Grain || Goods.Baked.Contains(item)) && VillageOf(who) is { } village ? (long)Math.Round(DearthOf(village) * DearthMost) : 0;
 
     // ---------- The city ----------
     private readonly Dictionary<string, long> cityDays = new(StringComparer.Ordinal);

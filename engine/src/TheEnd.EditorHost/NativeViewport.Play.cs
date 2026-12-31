@@ -61,6 +61,7 @@ public sealed partial class NativeViewport
 
     public void AttachPlay(string sessionId, PackageSessions sessions, ContentPackage package, ComposerPackLibrary? library)
     {
+        SilenceGame();
         motion.Clear(); feel.Clear(); cues.Clear(); openBefore = null; sprinting = sneaking = hopHeld = false; leapKey = null; barDrag = null; PickedSkill = null; craters.Clear(); gaits.Clear(); SearchedBody = null; playWorld = actualWorld = null; passage = null; doorMenu = null; doorReply = null; ClearThings(); PlayFirst(true); play = new(sessionId, sessions, package, library); aimingSlot = null; chosenTargetId = null; guarding = charging = false; renderDirty = true; drawnLeft.Clear(); lastEvent = null; StartBeat();
         if (child != IntPtr.Zero) SetFocus(child);
     }
@@ -100,6 +101,8 @@ public sealed partial class NativeViewport
     /// <summary>Every frame's state of the game, for what must be answered on the whole window (conversation, event, quest offer).</summary>
     public event Action<GameWorldState, ProjectDocument>? PlayState;
 
+    /// <summary>Pixels for a metre in a room: whole if it fits or almost does. With the eye far away outside it is only brought a little closer.</summary>
+    internal static double RoomScale(double fits, double outside) => fits < outside * .78 ? outside : Math.Min(fits, outside * 1.6);
     private Matrix PlayCamera(int width, int height, ActorState hero)
     {
         var scale = (float)(height / playViewMeters);
@@ -109,9 +112,12 @@ public sealed partial class NativeViewport
             // Its lower wall, where the way out is, stands above the panels.
             var (left, top, right, bottom) = Rooms.Box(room); var taken = PlayerHud.BottomTakes(width, height); var fits = Math.Min(width / (right - left), (height - taken) / (bottom - top));
             // One that is only a little too large is shown from a little farther.
-            scale = (float)Math.Clamp(fits, fits >= scale * .78 ? fits : scale, scale * 1.6); bottom += taken / scale;
+            scale = (float)RoomScale(fits, scale); bottom += taken / scale;
             double Centre(double at, double from, double to, double pixels) => to - from <= pixels / scale + .01 ? (from + to) / 2 : Math.Clamp(at, from + pixels / scale / 2, to - pixels / scale / 2);
-            return Closer(width, height, scale, new((float)Centre(hero.X, left, right, width), (float)Centre(hero.Z + taken / scale / 2, top, bottom, height)));
+            var middle = new XPoint((float)Centre(hero.X, left, right, width), (float)Centre(hero.Z + taken / scale / 2, top, bottom, height));
+            // At the smithy of the house the eye comes nearer, as it does at one in the open.
+            if (forgeNear > 0) { scale += (Math.Max(scale, height / ForgeView) - scale) * forgeNear; middle = XPoint.Lerp(middle, new((float)hero.X, (float)hero.Z - .35f), forgeNear); }
+            return Closer(width, height, scale, middle);
         }
         // At the smithy the eye comes nearer: the blade has to be aimed at.
         scale += (Math.Max(scale, height / ForgeView) - scale) * forgeNear;
@@ -250,6 +256,7 @@ public sealed partial class NativeViewport
             else if (isActor) { var figure = index == 0 && seated is { } rests ? rests.Hero : world.Actors[index]; if (index == 0 && SeatHop() is > 0 and var hop) figure = figure with { Z = figure.Z - hop }; if (index == 0 && world.Horse is { Mounted: true } ridden) { DrawHorse(ridden, figure.X, figure.Z, true, figure); figure = InSaddle(figure); } DrawActor(figure, attachment.Project, px, index == 0); if (index == 0) DrawReins(); if (index == 0) DrawBlanket(world); if (index == 0) DrawCarried(attachment.Project, world, world.Actors[0]); }
             else if (index == ForgeHearth) DrawHearth(world.Forge!, world);
             else if (index == ForgeThings) DrawForgeThings(world.Forge!, world);
+            else if (index == ForgeShelf) DrawSmithShelf(world.Forge!, world);
             else if (index < 0) DrawCover(trees[~index], seen, trees[~index].Z > heroDepth && Hides(trees[~index], hero.X, hero.Z) ? .45f : 1, WindLaw.Bends(trees[~index].Plant.LibraryId) ? WindLaw.Lean(trees[~index].X, trees[~index].Z, now, storm) : 0);
             else if (index >= stacks) DrawStack(world.YardStacks[index - stacks], world);
             else if (index >= wheat) DrawWheat(wheatRows[index - wheat], now);
@@ -273,7 +280,7 @@ public sealed partial class NativeViewport
         batch.End(); PaceEnd(4);
         DrawLight(camera, width, height); DrawSpotlight(camera, width, height);
         DrawCalls(camera, world); DrawPassage(width, height, HourOf(world)); DrawDoorWords(width, height, attachment.Project, room, ScreenToWorld(mouse, camera));
-        DrawForgeWords(width, world, camera); DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawHorseWords(world, camera); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
+        DrawForgeWords(width, height, world, camera); DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawHorseWords(world, camera); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
         DrawArmed(camera, width, height, world); DrawGuide(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawQuestSigns(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawPanels(width, height, camera, attachment, world, hero); DrawTargetCard(width, height, attachment, world, room is null); DrawCustody(width, height); DrawWaiting(width, height, world); PaceEnd(5);
     }
 
@@ -651,7 +658,9 @@ public sealed partial class NativeViewport
         }
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && heapMenu is not null) { SetFocus(hwnd); mouse = point; HeapMenuClick(world, point, rect.Right, rect.Bottom, Send); return true; }
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && thingMenu is not null) { SetFocus(hwnd); mouse = point; ThingMenuClick(attachment.Project, world, point, rect.Right, rect.Bottom, Send); return true; }
-        if (msg == WM_LBUTTONDOWN && world.Forge is { } blank && ForgeButtons(blank, world, rect.Right).FirstOrDefault(b => b.At.Has(point.X, point.Y)) is { Order: { } order }) { SetFocus(hwnd); mouse = point; Send(order == GameWorld.CheatForge ? new() { Type = "cheat", TargetId = order } : new() { Type = "forgeDo", ChoiceId = order }); return true; }
+        if (msg == WM_LBUTTONDOWN && world.Forge is { } blank && ForgeButtons(blank, world, rect.Right).FirstOrDefault(b => b.At.Has(point.X, point.Y)) is { Order: { } order }) { SetFocus(hwnd); mouse = point; if (PartsOnShelf(order).Count > 0) OpenShelf(order, blank, rect.Bottom); else Send(order == GameWorld.CheatForge ? new() { Type = "cheat", TargetId = order } : new() { Type = "forgeDo", ChoiceId = order }); return true; }
+        if (msg == WM_LBUTTONDOWN && MetalOrderAt(world, rect.Right, point.X, point.Y) is { } ore) { SetFocus(hwnd); mouse = point; Send(ore); return true; }
+        if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && ShelfClick(world, point.X, point.Y, rect.Right, rect.Bottom, msg == WM_LBUTTONDOWN, Send)) { SetFocus(hwnd); mouse = point; return true; }
         if (msg is WM_LBUTTONDOWN or WM_RBUTTONDOWN && FitOpen(world) && FitPlate(rect.Right).Has(point.X, point.Y))
         {
             // The window keeps the clicks on it from the map under it.

@@ -61,6 +61,18 @@ static class ThingsChecks
         Do(calm, "toggleCombat"); Do(calm, "smashThing", "barrel"); Until(calm, s => s.MovedThings.Any(t => t.Broken == true), 8); var after = calm.State();
         check(Of(calm, "barrel")?.Broken == true && calm.CanStand(22, 50) && after.GroundPouches.Any(p => p.Stacks.Any(s => s.ItemId == "bread" && s.Quantity == 3)) && after.Xp == 0, "smash: to pieces, the way is free, what was inside lies in a pouch, no experience");
         var again = GameWorld.Restore(full, after, 0); check(Of(again, "barrel")?.Broken == true && again.State().GroundPouches.Count == 1 && again.CanStand(22, 50), "smash: a save keeps it broken");
+        // A shelf against the wall: the middle of its base is outside the room, what was on it must not be.
+        var hut = new RoomDefinition { Id = "hut", Name = "Дом", Kind = "house", X = -100, Z = 100, Width = 10, Depth = 7 };
+        foreach (var (where, sx, sz) in new[] { ("back wall", -95.0, 98.934), ("left wall", -100.1, 102.0), ("right wall", -89.9, 102.0), ("corner", -100.05, 98.934) })
+        {
+            var shelf = new WorldPlacement { Id = "shelf", AssetId = "a", PrefabId = "prefab-lib-interiors_v1_shelf", SpaceId = "world-main", X = sx, Z = sz, Width = 1.67, Height = 2.6325, Rotation = 0, Kind = "object",
+                Overrides = new() { Physics = new() { Shape = "box", Solid = true, Width = 1.5, Depth = .5833, Radius = .75 }, Contents = new() { Items = [new() { ItemId = "bread", Quantity = 2 }, new() { ItemId = "sword", Quantity = 1 }] } } };
+            var walled = World(shelf) with { Rooms = [hut] }; var start = new GameWorld(walled).State();
+            var raid = GameWorld.Restore(walled, start with { Actors = [.. start.Actors.Select((a, i) => i == 0 ? a with { X = -95, Z = 104 } : a)] }, 0);
+            Do(raid, "toggleCombat"); Do(raid, "smashThing", "shelf"); Until(raid, s => s.MovedThings.Any(t => t.Broken == true), 20); var dropped = raid.State().GroundPouches;
+            check(dropped is [{ Stacks.Count: 2 } lies] && lies.X > hut.X && lies.X < hut.X + hut.Width && lies.Z > hut.Z && lies.Z < hut.Z + hut.Depth, $"smash: a shelf at the {where} drops everything inside the room ({string.Join("; ", dropped.Select(p => $"{p.X:0.0}, {p.Z:0.0}"))})");
+            Do(raid, "takeAll", dropped[0].Id); Until(raid, s => s.GroundPouches.Count == 0, 8); check(raid.State().GroundPouches.Count == 0 && raid.State().BagStacks.Where(s => s.ItemId == "bread").Sum(s => s.Quantity) == 2, $"smash: and it can be picked up ({where})");
+        }
         var post = World(Thing("board", "village_v1_notice_board", 23, 50, 1, 3.8) with { Overrides = Barrel(0, 0).Overrides! with { Board = new() { Notes = [new() { Id = "n1", Title = "Пропал кот", Text = "Рыжий." }] } } }); var reads = new GameWorld(post); Do(reads, "readThing", "board"); StepsChecks.For(reads, 2);
         var open = reads.State().BoardId; Do(reads, "moveTo", null, 10, 50); StepsChecks.For(reads, 3); check(open == "board" && reads.State().BoardId is null && Of(reads, "board") is null, "board: opens beside it, closes when the hero walks away, never moves");
 

@@ -20,12 +20,13 @@ public sealed partial class NativeViewport
     public double SoundVolume { get; set; } = .8;
     public double MusicVolume { get => music.Volume; set => music.Volume = value; }
     /// <summary>What was heard lately and what plays, for checks.</summary>
-    public object SoundState() => new { music = music.Playing, sounds = soundLog.ToArray() };
+    public object SoundState() => new { music = music.Playing, sounds = soundLog.ToArray(), voice = spokenFile, story = storyFile, book = bookVoiceFile, rain = rainLoud, wind = windLoud, forest = forestLoud };
 
     private void ReadSounds(GameWorldState world, ProjectDocument project)
     {
         var hero = world.Actors[0];
-        foreach (var cue in cues.Read(world)) if (world.WaitingUntil is not null) continue; else if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan, BlowSounds.Names.Contains(cue.Name) ? Random.Shared.NextDouble() * .24 - .12 : 0); // No two blows sound quite alike.
+        foreach (var cue in cues.Read(world, project, feelNow)) if (world.WaitingUntil is not null) continue; else if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan, BlowSounds.Names.Contains(cue.Name) ? Random.Shared.NextDouble() * .24 - .12 : 0); // No two blows sound quite alike.
+        ReadDialogueAudio(world); ReadSceneAudio(world, project); ReadBookAudio(); ReadWeatherAudio(world, project);
         // Where one has crawled to its beloved to die the sad tune goes round and round, softly, until the hero leaves the house.
         var here = Rooms.At(project, hero.X, hero.Z); if (here is not null && world.Actors.Any(a => a.Crawls == true && a.Action != "dead" && Rooms.At(project, a.X, a.Z)?.Id == here.Id)) mourns = here.Id; else if (mourns != here?.Id) mourns = null;
         music.Go(mourns is not null ? "title" : here is { Kind: "cave" } ? "cave" : "land", mourns is not null ? .45 : 1);
@@ -43,21 +44,17 @@ public sealed partial class NativeViewport
     /// <summary>A recorded sound, or one of the doors', worked out here until they have recordings. A computer without sound stays silent.</summary>
     public void PlaySound(string name, double loud = 1, double pan = 0, double pitch = 0)
     {
+        name = RecordedVariation(name);
         // The same thing said twice at once is one sound.
         if (soundedAt.TryGetValue(name, out var then) && feelNow - then is >= 0 and < .12) return;
         soundedAt[name] = feelNow; soundLog.Enqueue(name); if (soundLog.Count > 60) soundLog.Dequeue();
         try
         {
-            if (!sounds.TryGetValue(name, out var sound))
-            {
-                sounds[name] = null; // One that cannot be read is not tried again.
-                var file = Path.Combine(AppContext.BaseDirectory, "asset-packs", "sounds-v1", name + ".wav");
-                sounds[name] = sound = File.Exists(file) ? SoundEffect.FromFile(file) : BlowSounds.Names.Contains(name) ? new(BlowSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : name is "creak" or "slam" or "locked" or "knock" or "crack" or "smash" or "hammer" or "hoe" or "sow" or "scythe" or "flail" or "quern" ? new(DoorSounds.Make(name), DoorSounds.Rate, AudioChannels.Mono) : null;
-            }
+            var sound = GameSound(name);
             if (SoundVolume > 0) sound?.Play((float)Math.Clamp(loud * SoundVolume, 0, 1), (float)pitch, (float)pan);
         }
         catch (Exception error) when (error is NoAudioHardwareException or IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or DllNotFoundException or TypeInitializationException or SharpDX.SharpDXException) { }
     }
-    private void SilenceGame() { cues.Clear(); openBefore = null; mourns = null; crawlLeft = LastCrawl = null; music.Go(null); }
+    private void SilenceGame() { cues.Clear(); openBefore = null; mourns = null; crawlLeft = LastCrawl = null; StopContinuousAudio(); variants.Clear(); soundedAt.Clear(); music.Go(null); }
     private string? mourns;
 }

@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "id": "fantasy-village-v2",
+  "name": "THE END · Фэнтези-поселение 2",
+  "assets": [
+    {
+      "id": "village_v2_poor_shack_thatch",
+      "key": "poor_shack_thatch",
+      "name": "Бедная лачуга (солома)",
+      "group": "buildings",
+      "file": "poor_shack_thatch.png",
+      "imageWidth": 1152,
+      "imageHeight": 1080,
+      "sourceRect": [
+        72,
+        32,
+        1007,
+        1026
+      ],
+      "pivot": [
+        575.5,
+        1058
+      ],
+      "composerHeight": 1200,
+      "worldWidth": 5.0,
+      "collisionRadius": 1.5,
+      "touchesCanvasEdge": false,
+      "sha256": "a77b4b14daee3d0dba9d58964f737f1d88d044cd574fb2cf5fb41a013cbb799f"
+    },
+    {
+      "id": "village_v2_poor_shack_plank",
+      "key": "poor_shack_plank",
+      "name": "Бедная лачуга (дощатая крыша)",
+      "group": "buildings",
+      "file": "poor_shack_plank.png",
+      "imageWidth": 1152,
+      "imageHeight": 1080,
+      "sourceRect": [
+        77,
+        32,
+        998,
+        1026
+      ],
+      "pivot": [
+        576.0,
+        1058
+      ],
+      "composerHeight": 1200,
+      "worldWidth": 5.0,
+      "collisionRadius": 1.5,
+      "touchesCanvasEdge": false,
+      "sha256": "a5e051c072b2fcf912229cc910596f8487bffde317e04a23b5979a939957817f"
+    },
+    {
+      "id": "village_v2_peasant_house_thatch",
+      "key": "peasant_house_thatch",
+      "name": "Дом крестьянина (соломенная крыша)",
+      "group": "buildings",
+      "file": "peasant_house_thatch.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        52,
+        46,
+        1208,
+        1129
+      ],
+      "pivot": [
+        656.0,
+        1175
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6.0,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false,
+      "sha256": "c4c18ce87b8e14ec39e2684b78d1d68555590dd0a213c56f7b66f18a4552e563"
+    },
+    {
+      "id": "village_v2_peasant_house_shingle",
+      "key": "peasant_house_shingle",
+      "name": "Дом крестьянина (гонтовая крыша)",
+      "group": "buildings",
+      "file": "peasant_house_shingle.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        80,
+        36,
+        1152,
+        1139
+      ],
+      "pivot": [
+        656.0,
+        1175
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6.0,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false,
+      "sha256": "c806d7888d43b4bf21d59b9a189211fa6fb62c166c76428066c603a967ccb9c8"
+    },
+    {
+      "id": "village_v2_peasant_house_terracotta",
+      "key": "peasant_house_terracotta",
+      "name": "Дом крестьянина (черепичная крыша)",
+      "group": "buildings",
+      "file": "peasant_house_terracotta.png",
+      "imageWidth": 1312,
+      "imageHeight": 1199,
+      "sourceRect": [
+        66,
+        36,
+        1179,
+        1139
+      ],
+      "pivot": [
+        655.5,
+        1175
+      ],
+      "composerHeight": 1400,
+      "worldWidth": 6.0,
+      "collisionRadius": 1.8,
+      "touchesCanvasEdge": false,
+      "sha256": "ac8d4c3a8346376c22b8f1ad7ad34eb5047494925f1976465594ae2163f3fd44"
+    },
+    {
+      "id": "village_v2_merchant_shop",
+      "key": "merchant_shop",
+      "name": "Лавка торговца",
+      "group": "buildings",
+      "file": "merchant_shop.png",
+      "imageWidth": 1360,
+      "imageHeight": 1220,
+      "sourceRect": [
+        136,
+        37,
+        1088,
+        1159
+      ],
+      "pivot": [
+        680.0,
+        1196
+      ],
+      "composerHeight": 1450,
+      "worldWidth": 6.5,
+      "collisionRadius": 2.0,
+      "touchesCanvasEdge": false,
+      "sha256": "d2f3264e641bf6aa630d4662b3e47aa67b708e2b8756393cc6d6101d56084b00"
+    },
+    {
+      "id": "village_v2_guild_hall_warriors",
+      "key": "guild_hall_warriors",
+      "name": "Дом гильдии воинов",
+      "group": "buildings",
+      "file": "guild_hall_warriors.png",
+      "imageWidth": 1560,
+      "imageHeight": 1360,
+      "sourceRect": [
+        259,
+        41,
+        1042,
+        1292
+      ],
+      "pivot": [
+        780.0,
+        1333
+      ],
+      "composerHeight": 1650,
+      "worldWidth": 8.5,
+      "collisionRadius": 2.6,
+      "touchesCanvasEdge": false,
+      "sha256": "0ce677831c550eecc6e788da7d735fd6311c58938ebd42222967c4572c02cf6d"
+    },
+    {
+      "id": "village_v2_guild_hall_craft",
+      "key": "guild_hall_craft",
+      "name": "Дом гильдии ремесленников",
+      "group": "buildings",
+      "file": "guild_hall_craft.png",
+      "imageWidth": 1560,
+      "imageHeight": 1360,
+      "sourceRect": [
+        197,
+        41,
+        1166,
+        1292
+      ],
+      "pivot": [
+        780.0,
+        1333
+      ],
+      "composerHeight": 1650,
+      "worldWidth": 8.5,
+      "collisionRadius": 2.6,
+      "touchesCanvasEdge": false,
+      "sha256": "0f63b92b4fb58a1f27e820b2b4fe489c7f4895fa2e3b886d1a450a00110e8861"
+    },
+    {
+      "id": "village_v2_magic_school",
+      "key": "magic_school",
+      "name": "Магическая школа",
+      "group": "buildings",
+      "file": "magic_school.png",
+      "imageWidth": 1600,
+      "imageHeight": 1440,
+      "sourceRect": [
+        258,
+        43,
+        1084,
+        1368
+      ],
+      "pivot": [
+        800.0,
+        1411
+      ],
+      "composerHeight": 1750,
+      "worldWidth": 9.0,
+      "collisionRadius": 2.8,
+      "touchesCanvasEdge": false,
+      "sha256": "97c5b3beeacc57a240d67bff99c2bcd09a65a54c29e612f30642006cd4cf4cc7"
+    },
+    {
+      "id": "village_v2_warehouse",
+      "key": "warehouse",
+      "name": "Склад",
+      "group": "buildings",
+      "file": "warehouse.png",
+      "imageWidth": 1480,
+      "imageHeight": 1260,
+      "sourceRect": [
+        156,
+        38,
+        1168,
+        1197
+      ],
+      "pivot": [
+        740.0,
+        1235
+      ],
+      "composerHeight": 1500,
+      "worldWidth": 8.0,
+      "collisionRadius": 2.5,
+      "touchesCanvasEdge": false,
+      "sha256": "632a8f6861e287379de366798319efb51f715ce08957b50a3e9ced0b45cf672a"
+    },
+    {
+      "id": "village_v2_barn",
+      "key": "barn",
+      "name": "Амбар",
+      "group": "buildings",
+      "file": "barn.png",
+      "imageWidth": 1480,
+      "imageHeight": 1280,
+      "sourceRect": [
+        151,
+        38,
+        1178,
+        1216
+      ],
+      "pivot": [
+        740.0,
+        1254
+      ],
+      "composerHeight": 1520,
+      "worldWidth": 8.0,
+      "collisionRadius": 2.5,
+      "touchesCanvasEdge": false,
+      "sha256": "e62a4f55c515ba7192a2ece6a1766f96175c3d747ff251a14ea4a3417588ca3f"
+    },
+    {
+      "id": "village_v2_tavern_village",
+      "key": "tavern_village",
+      "name": "Деревенская таверна",
+      "group": "buildings",
+      "file": "tavern_village.png",
+      "imageWidth": 1440,
+      "imageHeight": 1300,
+      "sourceRect": [
+        155,
+        39,
+        1130,
+        1235
+      ],
+      "pivot": [
+        720.0,
+        1274
+      ],
+      "composerHeight": 1550,
+      "worldWidth": 7.5,
+      "collisionRadius": 2.3,
+      "touchesCanvasEdge": false,
+      "sha256": "4fb2b4d22d8907b82a93b744dd9ec9cbfba5e3087051e73ec0e1446eece2c75c"
+    },
+    {
+      "id": "village_v2_tavern_roadside",
+      "key": "tavern_roadside",
+      "name": "Придорожный трактир",
+      "group": "buildings",
+      "file": "tavern_roadside.png",
+      "imageWidth": 1500,
+      "imageHeight": 1320,
+      "sourceRect": [
+        75,
+        40,
+        1349,
+        1254
+      ],
+      "pivot": [
+        749.5,
+        1294
+      ],
+      "composerHeight": 1580,
+      "worldWidth": 8.0,
+      "collisionRadius": 2.5,
+      "touchesCanvasEdge": false,
+      "sha256": "b869ce6a4ae548ce8bd956ad5f09354673fade7c3c3bdeba5e386a17aba57110"
+    },
+    {
+      "id": "village_v2_tavern_grand",
+      "key": "tavern_grand",
+      "name": "Большая городская таверна",
+      "group": "buildings",
+      "file": "tavern_grand.png",
+      "imageWidth": 1640,
+      "imageHeight": 1400,
+      "sourceRect": [
+        180,
+        42,
+        1280,
+        1330
+      ],
+      "pivot": [
+        820.0,
+        1372
+      ],
+      "composerHeight": 1700,
+      "worldWidth": 9.5,
+      "collisionRadius": 2.9,
+      "touchesCanvasEdge": false,
+      "sha256": "fb3361ca9b01bfd0b9cb16016231e3edd9ec41ddf43aa1f5a12772be9e3940b8"
+    },
+    {
+      "id": "village_v2_animal_pen",
+      "key": "animal_pen",
+      "name": "Загон для животных",
+      "group": "props",
+      "file": "animal_pen.png",
+      "imageWidth": 1280,
+      "imageHeight": 960,
+      "sourceRect": [
+        100,
+        29,
+        1080,
+        912
+      ],
+      "pivot": [
+        640.0,
+        941
+      ],
+      "composerHeight": 1050,
+      "worldWidth": 6.0,
+      "collisionRadius": 2.0,
+      "touchesCanvasEdge": false,
+      "sha256": "ee08bd7d6810449cd6c869fd536f9da52693cd37603e00ab78b30043d2b97902"
+    },
+    {
+      "id": "village_v2_well_wood",
+      "key": "well_wood",
+      "name": "Деревянный колодец",
+      "group": "props",
+      "file": "well_wood.png",
+      "imageWidth": 768,
+      "imageHeight": 768,
+      "sourceRect": [
+        95,
+        23,
+        578,
+        729
+      ],
+      "pivot": [
+        384.0,
+        752
+      ],
+      "composerHeight": 720,
+      "worldWidth": 2.2,
+      "collisionRadius": 0.8,
+      "touchesCanvasEdge": false,
+      "sha256": "cf88cc9c4f30c69c208ea028ade9db5252c0fc86fee4a6f6f7e78101ca8c79ed"
+    },
+    {
+      "id": "village_v2_well_stone",
+      "key": "well_stone",
+      "name": "Каменный колодец с навесом",
+      "group": "props",
+      "file": "well_stone.png",
+      "imageWidth": 768,
+      "imageHeight": 820,
+      "sourceRect": [
+        67,
+        25,
+        633,
+        779
+      ],
+      "pivot": [
+        383.5,
+        804
+      ],
+      "composerHeight": 780,
+      "worldWidth": 2.5,
+      "collisionRadius": 0.9,
+      "touchesCanvasEdge": false,
+      "sha256": "f48567560a955bed832b9f204530c33360c157ecf078172ac74f71405d2d29f6"
+    },
+    {
+      "id": "village_v2_well_ornate",
+      "key": "well_ornate",
+      "name": "Городской парадный колодец",
+      "group": "props",
+      "file": "well_ornate.png",
+      "imageWidth": 820,
+      "imageHeight": 880,
+      "sourceRect": [
+        110,
+        26,
+        600,
+        836
+      ],
+      "pivot": [
+        410.0,
+        862
+      ],
+      "composerHeight": 850,
+      "worldWidth": 2.8,
+      "collisionRadius": 1.0,
+      "touchesCanvasEdge": false,
+      "sha256": "664ed735be27bf14fc6d839306432e96908d1270f58908959c0d3700790728cd"
+    }
+  ]
+}

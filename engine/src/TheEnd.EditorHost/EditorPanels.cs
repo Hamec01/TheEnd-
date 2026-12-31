@@ -1268,11 +1268,11 @@ public sealed class PlayPanel : ContentControl
         {
             hud.Children.Add(Ui.Title($"Лавка: {seller.Name}"));
             var goods = new StackPanel();
-            foreach (var good in seller.ShopItemIds.Select(id => package.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>())
+            foreach (var good in (world.ShopPurse is null ? TheEnd.Runtime.Gameplay.GameWorld.SoldBy(seller) : world.ShopOffers.Select(o => o.Id)).Select(id => package.Items.FirstOrDefault(i => i.Id == id)).OfType<ItemDefinition>())
             {
-                var slot = TheEnd.Runtime.Gameplay.EquipmentSlots.Of(good); var traits = Traits(good); var many = TheEnd.Runtime.Gameplay.InventoryRules.SoldBy(package, good);
-                var buy = Ui.Button($"{good.Name}{(many > 1 ? $" ×{many}" : "")} — {good.Price * many} зол.{(slot is null ? "" : " · " + TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot).ToLowerInvariant())}{(traits.Length > 0 ? " · " + traits : "")}", () => Send("buyItem", good.Id, many));
-                WithPicture(buy, good, 34); buy.IsEnabled = world.Gold >= good.Price * many; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
+                var slot = TheEnd.Runtime.Gameplay.EquipmentSlots.Of(good); var traits = Traits(good); var many = TheEnd.Runtime.Gameplay.InventoryRules.SoldBy(package, good); var cost = world.ShopOffers.FirstOrDefault(o => o.Id == good.Id)?.Price ?? good.Price * many;
+                var buy = Ui.Button($"{good.Name}{(many > 1 ? $" ×{many}" : "")} — {cost} зол.{(slot is null ? "" : " · " + TheEnd.Runtime.Gameplay.EquipmentSlots.Name(slot).ToLowerInvariant())}{(traits.Length > 0 ? " · " + traits : "")}", () => Send("buyItem", good.Id, many));
+                WithPicture(buy, good, 34); buy.IsEnabled = world.Gold >= cost; buy.HorizontalContentAlignment = HorizontalAlignment.Left; goods.Children.Add(buy);
             }
             hud.Children.Add(goods);
             hud.Children.Add(Ui.Button("Закрыть лавку", () => Send("closeShop")));

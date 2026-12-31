@@ -24,6 +24,7 @@ public sealed partial class GameWorld
     private static readonly string[] WaitWords = ["Эй! Не беги так! Я за тобой не поспеваю!", "Ты где там? Я тут стою!", "Вернись! Одна я не пойду!", "Долго мне ещё ждать?"];
 
     private CompanionState? companion; private SceneState? scene; private readonly List<HunterState> hunters = [];
+    private (string Scene, long Line)? timedSceneLine;
     private readonly Dictionary<string, long> flagTimes = new(StringComparer.Ordinal);
     private Dictionary<string, SceneDefinition>? scenesById;
     private Dictionary<string, SceneDefinition> ScenesById => scenesById ??= project.Scenes.ToDictionary(s => s.Id, StringComparer.Ordinal);
@@ -146,10 +147,12 @@ public sealed partial class GameWorld
     }
 
     // ---------- One who has a task calls the hero over ----------
-    private sealed record Hail(QuestDefinition Quest, Actor Who) { public double For; public bool Talks; }
+    private sealed record Hail(QuestDefinition Quest, Actor Who) { public double For; public bool Talks, Came; }
     private Hail? hail; private List<QuestDefinition>? hailing;
-    /// <summary>From how far they call out, how near they come to talk, and after how long they give up.</summary>
-    public const double HailsFrom = 13, HailTalks = 2.1; private const double HailGivesUp = 25, HailAgainHours = 3;
+    /// <summary>From how far they call out, how near they come, after how long they give up; and having come, from how far they let the hero go.</summary>
+    public const double HailsFrom = 13, HailTalks = 2.1; private const double HailGivesUp = 25, HailAgainHours = 3, HailLetsGo = 6;
+    /// <summary>Said over the head by one who has come up. The conversation itself is the player's to begin, with a click.</summary>
+    private static readonly string[] CameWords = ["Можно тебя на пару слов?", "Выслушаешь меня?", "Удели минутку, а?"];
     private void KeepHail(double dt)
     {
         hailing ??= [.. questDefinitions.Where(q => !string.IsNullOrEmpty(q.HailText) && !string.IsNullOrEmpty(q.GiverCharacterId))]; if (hailing.Count == 0) return;
@@ -163,7 +166,12 @@ public sealed partial class GameWorld
             if (now.Talks) { if (activeDialogue is null) hail = null; return; }
             now.For += dt; var far = SamePlace(now.Who, Player) ? Distance(now.Who, Player) : double.MaxValue;
             if (!now.Who.Alive || !free || far > HailsFrom * 1.8 || now.For > HailGivesUp || !Offers(now.Quest)) { now.Who.Way = null; hail = null; return; }
-            if (far <= HailTalks && now.For > 1 && hop is null) { now.Who.Way = null; if (Player.Order == "move") Player.Order = "none"; Face(now.Who, Player.X, Player.Z); Talk(characters[now.Who.CharacterId]); if (activeDialogue is null) hail = null; else { now.Talks = true; flags.Add(Heard(now.Quest)); } }
+            if (now.Came) { if (far > HailLetsGo && Player.OrderTargetId != now.Who.Id) hail = null; return; }
+            if (far > HailTalks || now.For <= 1 || hop is not null) return;
+            now.Who.Way = null; Face(now.Who, Player.X, Player.Z);
+            // Only a guard speaks to the hero without being asked.
+            if (characters[now.Who.CharacterId].SocialRole == "guard") { if (Player.Order == "move") Player.Order = "none"; Talk(characters[now.Who.CharacterId]); if (activeDialogue is null) hail = null; else { now.Talks = true; flags.Add(Heard(now.Quest)); } return; }
+            now.Came = true; now.For = 0; Speak(now.Who, CameWords[now.Who.CharacterId.Length % CameWords.Length]);
             return;
         }
         if (!free || Tick % 10 != 0) return;
@@ -178,7 +186,7 @@ public sealed partial class GameWorld
     private void HailBrain(Actor one, double dt)
     {
         one.Work = null; if (one.Action != "idle") return;
-        if (hail!.For < 1 || Distance(one, Player) <= HailTalks) Face(one, Player.X, Player.Z); else GoTo(one, Player.X, Player.Z, dt * (Distance(one, Player) > 5 ? 1.35 : 1));
+        if (hail!.For < 1 || hail.Came || Distance(one, Player) <= HailTalks) Face(one, Player.X, Player.Z); else GoTo(one, Player.X, Player.Z, dt * (Distance(one, Player) > 5 ? 1.35 : 1));
     }
 
     // ---------- Words over heads ----------
@@ -186,13 +194,21 @@ public sealed partial class GameWorld
     {
         if (scene is not { } now) return;
         if (!ScenesById.TryGetValue(now.SceneId, out var told)) { scene = null; return; }
+        // A loaded game restarts its current audio line: leave enough time to hear it completely.
+        // The same minimum also keeps text changes from cutting through a recorded sentence.
+        if (timedSceneLine != (now.SceneId, now.Line))
+        {
+            timedSceneLine = (now.SceneId, now.Line);
+            if (now.Line > 0) { now = now with { Rest = Math.Max(now.Rest, SceneAudio.Default.MinimumSeconds(told, (int)now.Line - 1)) }; scene = now; }
+        }
         var rest = Math.Max(0, now.Rest - dt); var hero = Player;
-        if (now.Line >= told.Lines.Count) { if (rest > 0) { scene = now with { Rest = rest }; return; } scene = null; ApplyEffects(told.EndEffects, told.Id, "end"); return; }
-        var line = told.Lines[(int)now.Line]; var speaker = string.IsNullOrEmpty(line.SpeakerCharacterId) ? null : line.SpeakerCharacterId == Player.CharacterId ? hero : ActorOf(line.SpeakerCharacterId);
+        var ending = now.Line >= told.Lines.Count;
+        var line = told.Lines[(int)Math.Min(now.Line, told.Lines.Count - 1)]; var speaker = string.IsNullOrEmpty(line.SpeakerCharacterId) ? null : line.SpeakerCharacterId == Player.CharacterId ? hero : ActorOf(line.SpeakerCharacterId);
         if (speaker is { Alive: false }) { scene = null; return; } // The dead tell no more.
         // In a fight, in a talk, far from the hero: silent, and on from the same place later.
         var held = !hero.Alive || activeDialogue is not null || DangerTo(hero) is not null || speaker is not null && (!SamePlace(speaker, hero) || Distance(speaker, hero) > HearsScene) || IsCompanionLost();
         if (held) { if (now.Paused != true) scene = now with { Paused = true }; return; }
+        if (ending) { if (rest > 0) { scene = now with { Rest = rest, Paused = null }; return; } scene = null; ApplyEffects(told.EndEffects, told.Id, "end"); return; }
         if (rest > 0) { scene = now with { Rest = rest, Paused = null }; return; }
         if (line.Within is { } within && told.TowardsX is { } tx && told.TowardsZ is { } tz && Distance(hero.X, hero.Z, tx, tz) > within) { scene = now with { Rest = 0, Paused = null }; return; }
         if (told.Staged == true)
@@ -204,7 +220,7 @@ public sealed partial class GameWorld
             if (speaker is not null) foreach (var one in actors) if (one != speaker && one.Alive && one.Pose is null && !one.Moving && SamePlace(one, speaker) && Distance(one, speaker) < HearsScene) Face(one, speaker.X, speaker.Z);
             scene = now with { Line = now.Line + 1, Rest = reads, Paused = null }; return;
         }
-        var lasts = line.Pause ?? 1.6 + line.Text.Length / 20.0;
+        var lasts = Math.Max(line.Pause ?? 1.6 + line.Text.Length / 20.0, SceneAudio.Default.MinimumSeconds(told, (int)now.Line));
         if (speaker is null) Event("dialogue", line.Text); else { if (line.Loud == true) Shout(speaker, line.Text); else Speak(speaker, line.Text); if (speaker != hero) { speaker.Gesture = line.Motion ?? (speaker.Moving ? null : "talk"); speaker.GestureFor = Math.Max(1, lasts - .3); } }
         scene = now with { Line = now.Line + 1, Rest = lasts, Paused = null };
     }

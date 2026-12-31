@@ -728,7 +728,7 @@ public sealed class ItemsPanel(EditorSession session) : DefinitionPanel<ItemDefi
             string[] slots = i.Kind == "weapon" ? ["token_main", "token_off"] : ["token_torso", "token_headgear"];
             var modules = rig.Modules.Values.Where(m => slots.Contains(m.Slot) && m.Local is not null).OrderBy(m => m.Slot).ThenBy(m => m.Name).ToList();
             // A sword put together of parts is in no pack: without its own line here saving the form would take its look away.
-            if (i.VisualModuleId is { } own && own.StartsWith(SmithSwords.Prefix, StringComparison.Ordinal) && rig.Modules.TryGetValue(own, out var smithed)) modules.Insert(0, smithed);
+            if (i.VisualModuleId is { } own && SmithSwords.Forged(own) && rig.Modules.TryGetValue(own, out var smithed)) modules.Insert(0, smithed);
             view = Choice(v, "Модель", modules.Select(m => (m.Id, m.Name)), i.VisualModuleId, "Как у внешности персонажа");
             var picture = new ContentControl(); v.Children.Add(picture);
             void Show() => picture.Content = view.Value is { } id && rig.Modules.TryGetValue(id, out var module) ? Preview(SmithPictures.FileOf(rig.AtlasFile(module.Atlas)) ?? Session.Library.RigFilePath(rig.AtlasFile(module.Atlas)), module.Rect) : null;

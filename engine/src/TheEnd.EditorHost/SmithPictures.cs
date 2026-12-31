@@ -8,27 +8,45 @@ using TheEnd.Runtime.Library;
 namespace TheEnd.EditorHost;
 
 /// <summary>
-/// The picture of a forged sword: hilt, blade and guard laid one over another, once for each three of them. It is kept as a file beside the other temporary
+/// The picture of a forged thing, a sword or armour: its parts laid one over another in their metals, once for each set of them. It is kept as a file beside the other temporary
 /// ones, so the bag and the figure read it as they read any sheet; a part drawn anew gives a new file.
 /// </summary>
 public static class SmithPictures
 {
     private static readonly ConcurrentDictionary<string, string?> ready = new(StringComparer.Ordinal); private static readonly Lock gate = new();
-    /// <summary>The file for a module "smith-sword-…"; null when it is another thing or its parts are not at hand.</summary>
+    /// <summary>The file for a module "smith-sword-…" or "smith-armor-…"; null when it is another thing or its parts are not at hand.</summary>
     public static string? FileOf(string path)
     {
+        if (path.StartsWith(SmithArmour.Prefix, StringComparison.Ordinal) && SmithArmour.Find(path[SmithArmour.Prefix.Length..]) is { } work) lock (gate) return ready.TryGetValue(path, out var worn) ? worn : ready[path] = Make(work);
         if (!path.StartsWith(SmithSwords.Prefix, StringComparison.Ordinal) || SmithSwords.Find(path[SmithSwords.Prefix.Length..]) is not var (blade, guard, hilt)) return null;
-        lock (gate) return ready.TryGetValue(path, out var known) ? known : ready[path] = Make(path[SmithSwords.Prefix.Length..], SmithSwords.FitOf(path[SmithSwords.Prefix.Length..]), SmithSwords.PaintOf(path[SmithSwords.Prefix.Length..]), blade.Id, guard.Id, hilt.Id);
+        lock (gate) return ready.TryGetValue(path, out var known) ? known : ready[path] = Make(path[SmithSwords.Prefix.Length..], SmithSwords.FitOf(path[SmithSwords.Prefix.Length..]), SmithSwords.PaintOf(path[SmithSwords.Prefix.Length..]), SmithSwords.MadeOf(path[SmithSwords.Prefix.Length..]), blade.Id, guard.Id, hilt.Id);
     }
-    private static string? Make(string name, SmithSwords.Fit fit, SmithSwords.Paint paint, string blade, string guard, string hilt)
+    private static string? Make(string name, SmithSwords.Fit fit, SmithSwords.Paint paint, SmithSwords.Made made, string blade, string guard, string hilt)
+    {
+        const int axis = SmithSwords.Width / 2;
+        return Keep(name, SmithSwords.Width, SmithSwords.Height, SmithSwords.Shrunk, ["hilt_" + hilt, "blade_" + blade, "guard_" + guard], (sheet, files) =>
+        {
+            Lay(sheet, files[0], paint.Hilt, true, axis, SmithSwords.Joint, 120, 0, x => x, y => y); Lay(sheet, files[1], paint.Blade ?? made.OfBlade.Colour, false, axis, SmithSwords.Joint, 160, 1100, x => x / fit.Wider, y => y < 0 ? y / fit.Longer : y); Lay(sheet, files[2], paint.Guard ?? made.OfGuard.Colour, false, axis, SmithSwords.Joint, 240, 160, x => Math.Abs(x) <= SmithSwords.Sleeve ? x : Math.Sign(x) * (SmithSwords.Sleeve + (Math.Abs(x) - SmithSwords.Sleeve) / fit.GuardWider), y => y);
+        });
+    }
+    /// <summary>Armour: the artist drew its parts on one sheet, each in its place. Only the metal takes the colour; leather, cloth and wood stay.</summary>
+    private static string? Make(SmithArmour.Work work)
+    {
+        var size = SmithArmour.SheetOf(work.Thing); var layers = SmithArmour.Layers(work).ToList();
+        return Keep(work.Word, size.Width, size.Height, 2, [.. layers.Select(l => l.File)], (sheet, files) =>
+        {
+            for (var i = 0; i < files.Length; i++) Lay(sheet, size.Width, size.Height, files[i], work.Pieces[layers[i].Piece].Ingots > 0 ? work.MetalOf(layers[i].Piece).Colour : null, false, 0, 0, 0, 0, x => x, y => y);
+        });
+    }
+    /// <summary>The finished sheet shrunk and written as a file; one that is there already is not made again.</summary>
+    private static string? Keep(string name, int w, int h, int by, string[] parts, Action<float[], string[]> lay)
     {
         try
         {
-            string Part(string id) => Path.Combine(AppContext.BaseDirectory, "asset-packs", "smith-v1", id + ".png"); string[] files = [Part("hilt_" + hilt), Part("blade_" + blade), Part("guard_" + guard)];
-            var stamp = files.Aggregate(3L, (sum, f) => sum * 31 + File.GetLastWriteTimeUtc(f).Ticks + new FileInfo(f).Length); var folder = Path.Combine(Path.GetTempPath(), "TheEnd", "smith-swords"); var target = Path.Combine(folder, $"{name}-{stamp:x}.png");
+            string[] files = [.. parts.Select(id => Path.Combine(AppContext.BaseDirectory, "asset-packs", "smith-v1", id + ".png"))];
+            var stamp = files.Aggregate(3L, (sum, f) => sum * 31 + File.GetLastWriteTimeUtc(f).Ticks + new FileInfo(f).Length); var folder = Path.Combine(Path.GetTempPath(), "TheEnd", "smith-things"); var target = Path.Combine(folder, $"{name}-{stamp:x}.png");
             if (File.Exists(target)) return target;
-            const int w = SmithSwords.Width, h = SmithSwords.Height, axis = w / 2, by = SmithSwords.Shrunk; var sheet = new float[w * h * 4];
-            Lay(sheet, files[0], paint.Hilt, true, axis, SmithSwords.Joint, 120, 0, x => x, y => y); Lay(sheet, files[1], paint.Blade, false, axis, SmithSwords.Joint, 160, 1100, x => x / fit.Wider, y => y < 0 ? y / fit.Longer : y); Lay(sheet, files[2], paint.Guard, false, axis, SmithSwords.Joint, 240, 160, x => Math.Abs(x) <= SmithSwords.Sleeve ? x : Math.Sign(x) * (SmithSwords.Sleeve + (Math.Abs(x) - SmithSwords.Sleeve) / fit.GuardWider), y => y);
+            var sheet = new float[w * h * 4]; lay(sheet, files);
             int sw = w / by, sh = h / by; var small = new byte[sw * sh * 4];
             for (var y = 0; y < sh; y++)
                 for (var x = 0; x < sw; x++)
@@ -66,20 +84,21 @@ public static class SmithPictures
     /// One part over what lies there, its joint (jx, jy of its own picture) on the joint of the sheet. AcrossOf and downOf tell, for a distance from the joint on
     /// the sheet, the distance in the part's picture: so it is stretched. Colours are kept multiplied by their cover, 0 to 1.
     /// </summary>
-    private static void Lay(float[] sheet, string file, string? colour, bool hilt, int left, int top, int jx, int jy, Func<double, double> acrossOf, Func<double, double> downOf)
+    private static void Lay(float[] sheet, string file, string? colour, bool hilt, int left, int top, int jx, int jy, Func<double, double> acrossOf, Func<double, double> downOf) => Lay(sheet, SmithSwords.Width, SmithSwords.Height, file, colour, hilt, left, top, jx, jy, acrossOf, downOf);
+    private static void Lay(float[] sheet, int wide, int tall, string file, string? colour, bool hilt, int left, int top, int jx, int jy, Func<double, double> acrossOf, Func<double, double> downOf)
     {
         using var stream = File.OpenRead(file); BitmapSource picture = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0];
         if (picture.Format != PixelFormats.Bgra32) picture = new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0);
         int w = picture.PixelWidth, h = picture.PixelHeight; var pixels = new byte[w * h * 4]; picture.CopyPixels(new Int32Rect(0, 0, w, h), pixels, w * 4, 0); if (colour is not null) Colour(pixels, hilt, colour);
-        var columns = Enumerable.Range(0, SmithSwords.Width).Select(x => acrossOf(x - left) + jx).ToArray(); Span<float> sum = stackalloc float[4];
-        for (var y = 0; y < SmithSwords.Height; y++)
+        var columns = Enumerable.Range(0, wide).Select(x => acrossOf(x - left) + jx).ToArray(); Span<float> sum = stackalloc float[4];
+        for (var y = 0; y < tall; y++)
         {
             var v = downOf(y - top) + jy; if (v < 0 || v > h - 1) continue; var v0 = (int)v; var fv = (float)(v - v0); var v1 = Math.Min(v0 + 1, h - 1);
-            for (var x = 0; x < SmithSwords.Width; x++)
+            for (var x = 0; x < wide; x++)
             {
                 var u = columns[x]; if (u < 0 || u > w - 1) continue; var u0 = (int)u; var fu = (float)(u - u0); var u1 = Math.Min(u0 + 1, w - 1); sum.Clear();
                 Add(sum, (v0 * w + u0) * 4, (1 - fu) * (1 - fv)); Add(sum, (v0 * w + u1) * 4, fu * (1 - fv)); Add(sum, (v1 * w + u0) * 4, (1 - fu) * fv); Add(sum, (v1 * w + u1) * 4, fu * fv);
-                if (sum[3] <= 0) continue; var to = (y * SmithSwords.Width + x) * 4; for (var c = 0; c < 4; c++) sheet[to + c] = sum[c] + sheet[to + c] * (1 - sum[3]);
+                if (sum[3] <= 0) continue; var to = (y * wide + x) * 4; for (var c = 0; c < 4; c++) sheet[to + c] = sum[c] + sheet[to + c] * (1 - sum[3]);
             }
         }
         void Add(Span<float> into, int from, float share) { if (share <= 0 || pixels[from + 3] == 0) return; var a = pixels[from + 3] / 255f * share; for (var c = 0; c < 3; c++) into[c] += pixels[from + c] / 255f * a; into[3] += a; }

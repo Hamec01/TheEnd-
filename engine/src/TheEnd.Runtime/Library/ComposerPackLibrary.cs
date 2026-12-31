@@ -38,6 +38,8 @@ public sealed class ComposerPackLibrary(string root)
     private static readonly string BundledMarket = Path.Combine(AppContext.BaseDirectory, "asset-packs", MarketPack);
     /// <summary>Cacti, dunes and what lies on the sand of Tel'faren; the desert brushes are made of it, so it always ships with the program.</summary>
     internal const string DesertPack = "telfaren-desert-v1";
+    /// <summary>The second village: shacks, houses, taverns, guilds, a barn, wells; and the smithies of the smith's pack. They ship with the program.</summary>
+    public const string VillagePack = "fantasy-village-v2", SmithPack = "smith-v1";
     internal const string LandmarksPack = "telfaren-landmarks-v1";
     internal const string RiverPack = "telfaren-river-v1", CliffPack = "telfaren-cliffs-v1";
     private static readonly string BundledDesert = Path.Combine(AppContext.BaseDirectory, "asset-packs", DesertPack);
@@ -115,7 +117,7 @@ public sealed class ComposerPackLibrary(string root)
             if (pack == InventoryPack && File.Exists(Path.Combine(BundledInventory, "manifest.json"))) dir = BundledInventory;
             if (pack == MarketPack && File.Exists(Path.Combine(BundledMarket, "manifest.json"))) dir = BundledMarket;
             if (pack == InteriorsPack && File.Exists(Path.Combine(BundledInteriors, "manifest.json"))) dir = BundledInteriors;
-            if (pack is "field-v1" or LandmarksPack or TerrainCovers.RockPack or RiverPack or CliffPack or PassKit.Pack or ArchKit.Pack or QuestPack or VolcanoKit.Pack && File.Exists(Path.Combine(AppContext.BaseDirectory, "asset-packs", pack, "manifest.json"))) dir = Path.Combine(AppContext.BaseDirectory, "asset-packs", pack);
+            if (pack is "field-v1" or VillagePack or SmithPack or LandmarksPack or TerrainCovers.RockPack or RiverPack or CliffPack or PassKit.Pack or ArchKit.Pack or QuestPack or VolcanoKit.Pack && File.Exists(Path.Combine(AppContext.BaseDirectory, "asset-packs", pack, "manifest.json"))) dir = Path.Combine(AppContext.BaseDirectory, "asset-packs", pack);
             if (pack == DesertPack && File.Exists(Path.Combine(BundledDesert, "manifest.json"))) dir = BundledDesert;
             if (pack == MatterPack && File.Exists(matterManifest)) dir = BundledMatter;
             if (pack == MountainKit.Pack && File.Exists(Path.Combine(BundledMountains, "manifest.json"))) dir = BundledMountains;
@@ -202,6 +204,21 @@ public sealed class ComposerPackLibrary(string root)
                 a.GetProperty("group").GetString() switch { "roads" => "surface", "buildings" or "shops" or "civic" => "building", _ => "environment" },
                 a.GetProperty("group").GetString()!, a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"),
                 a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
+        // Its pivots are points of the whole picture; the wells are brought to the height of the first village's well, the school to a door one can walk through.
+        (VillagePack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a =>
+        {
+            var id = a.GetProperty("id").GetString()!; var rect = a.GetProperty("sourceRect"); int Get(int i) => rect[i].GetInt32(); var building = a.GetProperty("group").GetString() == "buildings";
+            var drawn = Number(a, "composerHeight"); lock (composerHeights!) composerHeights![id] = id.Contains("_well_", StringComparison.Ordinal) ? drawn * .62 : id.EndsWith("magic_school", StringComparison.Ordinal) ? drawn * 1.2 : drawn;
+            return Make(dir, VillagePack, id, a.GetProperty("name").GetString()!, building ? "building" : "environment", building ? "buildings" : id.EndsWith("animal_pen", StringComparison.Ordinal) ? "buildings" : "props", a.GetProperty("file").GetString()!,
+                Get(0), Get(1), Get(2), Get(3), .5, 1, a.GetProperty("worldWidth").GetDouble(), 0);
+        })),
+        // Of the smith's pack only the two houses stand on the map; the rest are parts and tools.
+        (SmithPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Where(a => a.TryGetProperty("sourceRect", out _)).Select(a =>
+        {
+            var key = a.GetProperty("id").GetString()!; var rect = a.GetProperty("sourceRect"); int Get(int i) => rect[i].GetInt32();
+            lock (composerHeights!) composerHeights!["smith_v1_" + key] = a.GetProperty("composerHeight").GetDouble();
+            return Make(dir, SmithPack, "smith_v1_" + key, a.GetProperty("name").GetString()!, "building", "civic", a.GetProperty("file").GetString()!, Get(0), Get(1), Get(2), Get(3), .5, 1, 8, 0);
+        })),
         (SouthernKit.Pack, (dir, root) => root.GetProperty("assets").EnumerateArray().Select(a => Rect(dir, SouthernKit.Pack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, "building", a.GetProperty("group").GetString()!,
             a.GetProperty("file").GetString()!, a.GetProperty("sourceRect"), a.GetProperty("pivot"), a.GetProperty("worldWidth").GetDouble(), Number(a, "collisionRadius"), Number(a, "composerHeight")))),
         (MarketPack, (dir, root) => root.GetProperty("assets").EnumerateArray().Where(a => a.TryGetProperty("library", out _)).Select(a => Rect(dir, MarketPack, a.GetProperty("id").GetString()!, a.GetProperty("name").GetString()!, a.GetProperty("category").GetString()!, a.GetProperty("group").GetString()!,

@@ -61,11 +61,11 @@ public sealed partial class NativeViewport
         }
     }
     private double Near(GameEvent e) => playWorld is { } w && e.X is { } x && e.Z is { } z ? Math.Clamp(1.1 - Math.Sqrt(Math.Pow(w.Actors[0].X - x, 2) + Math.Pow(w.Actors[0].Z - z, 2)) / 30, .15, 1) : 1;
-    private void Bubble(string who, string text, bool loud)
+    private void Bubble(string who, string text, bool loud, double? seconds = null)
     {
         var lines = new List<string>(); var line = "";
         foreach (var word in text.Split(' ')) { if (line.Length > 0 && line.Length + word.Length > 38) { lines.Add(line); line = word; } else line = line.Length == 0 ? word : line + " " + word; }
-        if (line.Length > 0) lines.Add(line); bubbles[who] = ([.. lines], feelNow, 2 + text.Length / 20.0, loud);
+        if (line.Length > 0) lines.Add(line); bubbles[who] = ([.. lines], feelNow, seconds ?? 2 + text.Length / 20.0, loud);
     }
     private void DrawBubbles(Matrix camera, GameWorldState world)
     {

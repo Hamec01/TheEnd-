@@ -49,11 +49,11 @@ public sealed partial class NativeViewport
         var (texture, part) = drawn; var s = door.Shape;
         var cut = XRectangle.Intersect(new(part.X + (int)(s.X * part.Width), part.Y + (int)(s.Y * part.Height), Math.Max(2, (int)(s.Width * part.Width)), Math.Max(2, (int)(s.Height * part.Height))), new(0, 0, texture.Width, texture.Height));
         if (cut.Width < 2 || cut.Height < 2) return null;
-        var pixels = new XColor[cut.Width * cut.Height]; texture.GetData(0, cut, pixels, 0, pixels.Length); var inside = new XColor[pixels.Length]; var aspect = door.Width / door.Height;
+        var pixels = new XColor[cut.Width * cut.Height]; texture.GetData(0, cut, pixels, 0, pixels.Length); var inside = new XColor[pixels.Length]; var slope = Doors.SlopeOf(s.PictureId); var upright = 1 - Math.Abs(slope); var aspect = door.Width / door.Height / upright;
         for (var y = 0; y < cut.Height; y++) for (var x = 0; x < cut.Width; x++)
         {
-            var i = y * cut.Width + x; double u = (x + .5) / cut.Width, v = (y + .5) / cut.Height;
-            if (!InArch(s.Arch, u, v, aspect)) { pixels[i] = XColor.Transparent; continue; }
+            var i = y * cut.Width + x; double u = (x + .5) / cut.Width, v = ((y + .5) / cut.Height - (slope > 0 ? slope * u : -slope * (1 - u))) / upright;
+            if (v is < 0 or > 1 || pixels[i].A < 8 || !InArch(s.Arch, u, v, aspect)) { pixels[i] = XColor.Transparent; continue; }
             // Light stands low in the doorway and fades towards the arch and the jambs.
             var light = Math.Clamp(.25 + v * .8, 0, 1) * (1 - Math.Pow(Math.Abs(u * 2 - 1), 3) * .55);
             inside[i] = new((int)(40 + 215 * light), (int)(24 + 170 * light), (int)(12 + 92 * light), 255);
@@ -68,7 +68,7 @@ public sealed partial class NativeViewport
         var open = passage is { } p && p.Door?.PlacementId == placementId ? p.Swing(feelNow, door.Open) : door.Open ? Ajar : 0;
         if (open <= .01 || door.Shape.Hinge == "none" || ArtOf(textureId, door) is not { } art) return;
         var dark = project.Rooms.Find(r => r.Id == door.RoomId)?.Kind == "cave"; var see = new XColor(255, 255, 255, (int)(alpha * 255));
-        batch!.Draw(art.Opening, new XPoint((float)door.Left, (float)door.Top), null, dark ? new XColor(40, 40, 46, (int)(alpha * 255)) : see, 0, XPoint.Zero, new XPoint((float)door.Width / art.Opening.Width, (float)door.Height / art.Opening.Height), SpriteEffects.None, 0);
+        batch!.Draw(art.Opening, new XPoint((float)door.Left, (float)door.Top), null, dark ? new XColor(40, 40, 46, (int)(alpha * 255)) : see, 0, XPoint.Zero, new XPoint((float)door.Width / art.Opening.Width, (float)door.Height / art.Opening.Height), project.Placements.Find(x => x.Id == placementId)?.FlipX == true ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         var shade = (int)(255 - 110 * open); var tint = new XColor(shade, shade, shade, (int)(alpha * 255)); var wide = 1 - .82 * open;
         var mirrored = project.Placements.Find(x => x.Id == placementId)?.FlipX == true; var hinge = door.Shape.Hinge;
         if (mirrored) hinge = hinge switch { "left" => "right", "right" => "left", _ => hinge };
@@ -214,20 +214,23 @@ public sealed partial class NativeViewport
     private void DrawDoorHover(ProjectDocument project, RoomDefinition? room, XPoint at, float px)
     {
         if (passage is not null) return;
-        double left, top, width, height; string arch;
-        if (doorMenu is { } menu && PlayDoors(project).TryGetValue(menu.DoorId, out var asked)) (left, top, width, height, arch) = (asked.Left, asked.Top, asked.Width, asked.Height, asked.Shape.Arch);
+        double left, top, width, height, slope = 0; string arch;
+        if (doorMenu is { } menu && PlayDoors(project).TryGetValue(menu.DoorId, out var asked)) (left, top, width, height, arch, slope) = (asked.Left, asked.Top, asked.Width, asked.Height, asked.Shape.Arch, SlopeOf(project, asked));
         else if (ExitAt(room, at)) { var (x, z) = Rooms.Exit(room!); (left, top, width, height, arch) = (x - Rooms.ExitHalf, z - .75, Rooms.ExitHalf * 2, 1.1, "flat"); }
-        else if (DoorAt(project, at) is { } door) (left, top, width, height, arch) = (door.Left, door.Top, door.Width, door.Height, door.Shape.Arch);
+        else if (DoorAt(project, at) is { } door) (left, top, width, height, arch, slope) = (door.Left, door.Top, door.Width, door.Height, door.Shape.Arch, SlopeOf(project, door));
         else return;
-        DrawArch(left, top, width, height, arch, Math.Max(px * 2.5f, .035f), new XColor(255, 222, 140, 235));
+        DrawArch(left, top, width, height, arch, Math.Max(px * 2.5f, .035f), new XColor(255, 222, 140, 235), slope);
     }
-    private void DrawArch(double left, double top, double width, double height, string arch, float thick, XColor colour)
+    /// <summary>The slope as it is seen: a mirrored house leans the other way.</summary>
+    private static double SlopeOf(ProjectDocument project, WorldDoor door) => Doors.SlopeOf(door.Shape.PictureId) * (project.Placements.Find(p => p.Id == door.PlacementId)?.FlipX == true ? -1 : 1);
+    private void DrawArch(double left, double top, double width, double height, string arch, float thick, XColor colour, double slope = 0)
     {
         // The line where the opening begins, column by column; the circle also where it ends.
-        const int steps = 24; var points = new List<XPoint>(); var aspect = width / height;
-        for (var i = 0; i <= steps; i++) { var u = Math.Clamp(i / (double)steps, .001, .999); var v = 0.0; while (v < 1 && !InArch(arch, u, v, aspect)) v += .01; points.Add(new((float)(left + u * width), (float)(top + v * height))); }
-        if (arch == "circle") for (var i = steps; i >= 0; i--) { var u = Math.Clamp(i / (double)steps, .001, .999); var v = 1.0; while (v > 0 && !InArch(arch, u, v, aspect)) v -= .01; points.Add(new((float)(left + u * width), (float)(top + v * height))); }
-        else { points.Add(new((float)(left + width), (float)(top + height))); points.Add(new((float)left, (float)(top + height))); }
+        const int steps = 24; var points = new List<XPoint>(); var upright = 1 - Math.Abs(slope); var aspect = width / height / upright;
+        double Down(double u, double v) => top + height * (v * upright + (slope > 0 ? slope * u : -slope * (1 - u)));
+        for (var i = 0; i <= steps; i++) { var u = Math.Clamp(i / (double)steps, .001, .999); var v = 0.0; while (v < 1 && !InArch(arch, u, v, aspect)) v += .01; points.Add(new((float)(left + u * width), (float)Down(u, v))); }
+        if (arch == "circle") for (var i = steps; i >= 0; i--) { var u = Math.Clamp(i / (double)steps, .001, .999); var v = 1.0; while (v > 0 && !InArch(arch, u, v, aspect)) v -= .01; points.Add(new((float)(left + u * width), (float)Down(u, v))); }
+        else { points.Add(new((float)(left + width), (float)Down(1, 1))); points.Add(new((float)left, (float)Down(0, 1))); }
         for (var i = 0; i < points.Count; i++) DrawLine(points[i], points[(i + 1) % points.Count], thick, colour);
     }
     /// <summary>The name of the door under the cursor, or the choices at a locked one.</summary>
@@ -295,7 +298,7 @@ public sealed partial class NativeViewport
             if (door.PlacementId != selectedObjectId && door.RoomId is null) continue;
             if (!spriteById.TryGetValue(door.PlacementId, out var sprite) || !InOpenPlace(sprite) || objectTransform is not null && selection.Contains(door.PlacementId)) continue;
             var colour = door.Open ? new XColor(110, 231, 130) : door.RoomId is not null ? new XColor(250, 190, 70) : new XColor(200, 200, 205);
-            DrawArch(door.Left, door.Top, door.Width, door.Height, door.Shape.Arch, Math.Max(px * 2, .02f), colour);
+            DrawArch(door.Left, door.Top, door.Width, door.Height, door.Shape.Arch, Math.Max(px * 2, .02f), colour, Doors.SlopeOf(door.Shape.PictureId) * (sprite.FlipX == true ? -1 : 1));
         }
         if (markFrom is { } a && markTo is { } b)
         {
@@ -306,6 +309,6 @@ public sealed partial class NativeViewport
     private void ClearDoors()
     {
         foreach (var art in doorArt.Values) { art.Leaf.Dispose(); art.Opening.Dispose(); } doorArt.Clear(); doorway?.Dispose(); doorway = null;
-        foreach (var sound in sounds.Values) sound?.Dispose(); sounds.Clear(); lastDrawn = null;
+        StopContinuousAudio(); foreach (var sound in sounds.Values) sound?.Dispose(); sounds.Clear(); lastDrawn = null;
     }
 }

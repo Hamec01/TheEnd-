@@ -7,6 +7,7 @@
     <EmbeddedResource Include="../../assets/rock-field-v1/manifest.json" LogicalName="RockField.json" />
     <EmbeddedResource Include="../../assets/mountain-shapes.json" LogicalName="MountainShapes.json" />
     <EmbeddedResource Include="../../assets/speech-v1/talks.json" LogicalName="Talks.json" />
+    <EmbeddedResource Include="../../assets/scene-voice-v1/manifest.json" LogicalName="SceneVoicePack.json" />
     <EmbeddedResource Include="../../docs/materials/index.html" LogicalName="MaterialsPage.html" />
     <!-- Pictures of the materials page. Which of them are ready is said by the page; flat names, because Windows does not like long paths. -->
     <Content Include="../../assets/materials-v1/*.png;../../docs/materials/art/*.png;../../../Resurse/assets/upload/images/materials/**/*.png;../../assets/nature-expansion-v1/maple.png;../../assets/nature-expansion-v1/elm.png;../../assets/nature-expansion-v1/spruce.png;../../assets/nature-expansion-v1/cedar.png;../../assets/nature-expansion-v1/larch.png;../../assets/nature-expansion-v1/willow.png;../../assets/nature-expansion-v1/aspen.png;../../assets/nature-expansion-v1/rowan.png"
@@ -31,6 +32,9 @@
     <Content Include="../../assets/combat-fx-v1/*.png;../../assets/combat-fx-v1/manifest.json" Link="asset-packs/combat-fx-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/chibi-wolves-v1/*-right.png;../../assets/chibi-wolves-v1/manifest.json" Link="asset-packs/chibi-wolves-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/sounds-v1/*.wav;../../assets/sounds-v1/manifest.json" Link="asset-packs/sounds-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/quest-voice-v1/**/*.wav;../../assets/quest-voice-v1/manifest.json" Link="asset-packs/quest-voice-v1/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/scene-voice-v1/**/*.wav;../../assets/scene-voice-v1/manifest.json" Link="asset-packs/scene-voice-v1/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/book-voice-v1/**/*.wav;../../assets/book-voice-v1/manifest.json" Link="asset-packs/book-voice-v1/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/chibi-beasts-v1/*-right.png;../../assets/chibi-beasts-v1/manifest.json" Link="asset-packs/chibi-beasts-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/chibi-farm-v1/*-right.png;../../assets/chibi-farm-v1/manifest.json" Link="asset-packs/chibi-farm-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/horse-strips-v1/*-right.png;../../assets/horse-strips-v1/bags.png;../../assets/horse-strips-v1/saddles.json;../../assets/horse-strips-v1/manifest.json" Link="asset-packs/horse-strips-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
@@ -41,7 +45,8 @@
     <Content Include="../../assets/remains-v1/*.png;../../assets/remains-v1/manifest.json" Link="asset-packs/remains-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/walls-v1/*.png;../../assets/walls-v1/manifest.json" Link="asset-packs/walls-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/skill-icons-v1/*.png" Link="asset-packs/skill-icons-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="../../assets/smith-v1/*.png" Link="asset-packs/smith-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/smith-v1/*.png;../../assets/smith-v1/manifest.json" Link="asset-packs/smith-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../assets/fantasy-village-v2/*.png;../../assets/fantasy-village-v2/manifest.json" Link="asset-packs/fantasy-village-v2/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/crafts-v1/*.png" Link="asset-packs/crafts-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/skill-fx-v1/*.png;../../assets/skill-fx-v1/manifest.json" Link="asset-packs/skill-fx-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../assets/combat-wounds-v1/*.png;../../assets/combat-wounds-v1/*.json" Link="asset-packs/combat-wounds-v1/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
