@@ -12,7 +12,7 @@ public sealed partial class GameWorld
     /// <summary>How long the bones lie before they gather, seconds, when the author has not said.</summary>
     public const double RiseSeconds = 2.6;
     /// <summary>How much of its health it has after the first fall and after the second.</summary>
-    private static readonly double[] RisesWith = [1, .75, .5];
+    private static readonly double[] RisesWith = [1, .85, .6];
     /// <summary>A flying hand: how long it leaves the body, hangs, takes aim and comes back, seconds; how fast and far it strikes and how near it must pass.</summary>
     public const double HandLeaves = .7, HandHovers = 1.15, HandAims = .6, HandReturns = .9, HandSpeed = 10, HandReach = 4.6, HandTouches = .3;
     /// <summary>How long a hand lies on the ground: thrown down by a guard, and by a weapon.</summary>
@@ -21,7 +21,11 @@ public sealed partial class GameWorld
     public const string Mourns = "mourns";
     private const double HandHigh = 1.15, HandCircle = 2.3, CrawlSpeed = .85, CrawlFor = 40, CowersAt = 1.1;
     /// <summary>How often it leaps back from a blow it sees coming, percent; from how far it runs to the hero and how much faster than it walks; how long it rests between the kicks it gives while it flees.</summary>
-    private const int BoneLeapPercent = 55; private const double BoneRunsFrom = 3.5, BoneRuns = 1.6, KickRest = 2.4;
+    private const int BoneLeapPercent = 32, BoneBackPercent = 45; private const double BoneRunsFrom = 3.5, BoneRuns = 1.6, KickRest = 1.9, FleesFor = 2.6, WindedFor = 1.6;
+    /// <summary>It is quicker with every fall, and more of its blows follow one another without a pause, percent.</summary>
+    private static readonly double[] BonePace = [1.05, 1.22, 1.15]; private static readonly int[] BoneFollows = [28, 50, 0];
+    /// <summary>How long a hand hangs before it takes aim, seconds: one alone is quicker than each of two.</summary>
+    private double HoversFor(string ownerId) => boneHands.Count(h => h.OwnerId == ownerId) > 1 ? HandHovers * .75 : HandHovers * .65;
     private readonly List<FlyingHand> boneHands = [];
     public IReadOnlyList<FlyingHand> FlyingHands => boneHands;
 
@@ -77,7 +81,10 @@ public sealed partial class GameWorld
         // Whoever comes too near gets a kick.
         if (actor.Cooldowns.GetValueOrDefault(BoneBlows.KickNoArms) <= 0 && Distance(actor, Player) <= Reach(actor) * .9)
         { actor.Cowers = false; actor.Cooldowns[BoneBlows.KickNoArms] = KickRest; StartStrike(actor, ChooseBoneBlow(actor), Player.X - actor.X, Player.Z - actor.Z); return true; }
-        actor.Cowers = Distance(actor, Player) < 7 && !Flees(actor, dt); if (actor.Cowers || !actor.Moving) Face(actor, Player.X, Player.Z);
+        // It runs only so long; then it stands and gets its strength back, and that is the time to strike.
+        if (actor.Winded > 0) { actor.Winded -= dt; actor.Cowers = false; Face(actor, Player.X, Player.Z); return true; }
+        var runs = Distance(actor, Player) < 7 && Flees(actor, dt); actor.Cowers = Distance(actor, Player) < 7 && !runs;
+        if (runs && (actor.Fled += dt) >= FleesFor) { actor.Fled = 0; actor.Winded = WindedFor; } if (actor.Cowers || !actor.Moving) Face(actor, Player.X, Player.Z);
         return true;
     }
     /// <summary>Of all the ways to go, the one that leads farthest from the hero and is not a dead end.</summary>
@@ -115,7 +122,7 @@ public sealed partial class GameWorld
     private void Gather(Actor actor)
     {
         if (actor.Falls == 0 && actor.Scatter <= 0 && !actor.Crawls) return;
-        boneHands.RemoveAll(h => h.OwnerId == actor.Id); actor.Falls = 0; actor.Scatter = actor.CrawlTime = 0; actor.Crawls = actor.Cowers = actor.Down = false; if (!actor.Alive) return;
+        boneHands.RemoveAll(h => h.OwnerId == actor.Id); actor.Falls = 0; actor.Scatter = actor.CrawlTime = actor.Fled = actor.Winded = 0; actor.Crawls = actor.Cowers = actor.Down = false; if (!actor.Alive) return;
         actor.Hp = actor.MaxHp; actor.Action = "idle"; actor.ActionTime = 0; actor.HeroDamage = 0; actor.LastAttackerId = null;
     }
 
@@ -138,8 +145,8 @@ public sealed partial class GameWorld
                 case "returns": hand = Drift(hand, cx, cz, 5, dt); if (time >= HandReturns) hand = hand with { Stage = "hovers", Time = 0 }; break;
                 case "hovers":
                     hand = Drift(hand, cx, cz, 3.6, dt); var (hx, hz) = Direction(hand.X, hand.Z, hero.X, hero.Z); hand = hand with { DirX = hx, DirZ = hz };
-                    // One at a time: a fair fight is one where each blow can be answered.
-                    if (time >= HandHovers && Distance(hand.X, hand.Z, hero.X, hero.Z) <= HandReach - 1 && !boneHands.Any(o => o.OwnerId == hand.OwnerId && o.Side != hand.Side && o.Stage is "aims" or "swoops")) hand = hand with { Stage = "aims", Time = 0 };
+                    // One takes aim at a time, so each blow can be answered; but while one flies the other already points.
+                    if (time >= HoversFor(hand.OwnerId) && Distance(hand.X, hand.Z, hero.X, hero.Z) <= HandReach - 1 && !boneHands.Any(o => o.OwnerId == hand.OwnerId && o.Side != hand.Side && o.Stage == "aims")) hand = hand with { Stage = "aims", Time = 0 };
                     break;
                 case "aims":
                     // It follows the hero until the last moment, then goes where it points: time to step aside.

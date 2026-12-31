@@ -106,9 +106,12 @@ public sealed partial class NativeViewport
         if (play is { } running && Rooms.Around(running.Project, hero.X, hero.Z) is { } room)
         {
             // A room that fits is shown whole and still, a little closer than the world; in a larger one the camera goes along as far as the walls.
-            var (left, top, right, bottom) = Rooms.Box(room); scale = (float)Math.Clamp(Math.Min(width / (right - left), height / (bottom - top)), scale, scale * 1.6);
+            // Its lower wall, where the way out is, stands above the panels.
+            var (left, top, right, bottom) = Rooms.Box(room); var taken = PlayerHud.BottomTakes(width, height); var fits = Math.Min(width / (right - left), (height - taken) / (bottom - top));
+            // One that is only a little too large is shown from a little farther.
+            scale = (float)Math.Clamp(fits, fits >= scale * .78 ? fits : scale, scale * 1.6); bottom += taken / scale;
             double Centre(double at, double from, double to, double pixels) => to - from <= pixels / scale + .01 ? (from + to) / 2 : Math.Clamp(at, from + pixels / scale / 2, to - pixels / scale / 2);
-            return Closer(width, height, scale, new((float)Centre(hero.X, left, right, width), (float)Centre(hero.Z, top, bottom, height)));
+            return Closer(width, height, scale, new((float)Centre(hero.X, left, right, width), (float)Centre(hero.Z + taken / scale / 2, top, bottom, height)));
         }
         return Closer(width, height, scale, new((float)hero.X, (float)hero.Z));
     }
@@ -149,7 +152,7 @@ public sealed partial class NativeViewport
         UploadRigBands(); PrepareFeel(); PrepareHands(); PrepareBeasts(attachment.Project); PrepareHorse(world); PreparePortraits(attachment, world);
         double viewWidth = width * .5 / camera.M11, viewHeight = height * .5 / camera.M11;
         var lit = room is not null ? Rooms.Box(room) : (Left: hero.X - viewWidth, Top: hero.Z - viewHeight, Right: hero.X + viewWidth, Bottom: hero.Z + viewHeight);
-        ReadMoved(world); ReadThingUnderMouse(attachment.Project, world, camera, width, height); PrepareShadows(world, attachment, camera, width, height, room is not null); PrepareLight(world, attachment.Project, camera, width, height, lit.Left, lit.Top, lit.Right, lit.Bottom, room);
+        ReadMoved(world); ReadThingUnderMouse(attachment.Project, world, camera, width, height); PrepareShadows(world, attachment, camera, width, height, room is not null); PrepareLight(world, attachment.Project, camera, width, height, lit.Left, lit.Top, lit.Right, lit.Bottom, room); PrepareHud(width, height, camera, attachment, world, hero);
         if (room is not null) device!.Clear(new XColor(14, 11, 10));
         batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, transformMatrix: camera);
         var space = attachment.Project.Spaces[0];
@@ -266,7 +269,7 @@ public sealed partial class NativeViewport
         DrawLight(camera, width, height); DrawSpotlight(camera, width, height);
         DrawCalls(camera, world); DrawPassage(width, height, HourOf(world)); DrawDoorWords(width, height, attachment.Project, room, ScreenToWorld(mouse, camera));
         DrawThingWords(width, height, attachment.Project, world, camera); DrawHeapWords(width, height, world, ScreenToWorld(mouse, camera)); DrawHorseWords(world, camera); DrawBarnArrow(camera, width, height, attachment.Project, world); DrawBubbles(camera, world);
-        DrawArmed(camera, width, height, world); DrawGuide(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawQuestSigns(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawMiniMap(width, height, camera, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); DrawTargetCard(width, height, attachment, world, room is null); DrawCustody(width, height); DrawWaiting(width, height, world); PaceEnd(5);
+        DrawArmed(camera, width, height, world); DrawGuide(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawQuestSigns(camera, attachment.Project, world, (float)PlayerHud.For(width, height).Scale); DrawPanels(width, height, camera, attachment, world, hero); DrawTargetCard(width, height, attachment, world, room is null); DrawCustody(width, height); DrawWaiting(width, height, world); PaceEnd(5);
     }
 
     /// <summary>Metres beyond the screen edge still drawn: tall trees and houses whose foot is off screen still show their top.</summary>
@@ -752,7 +755,8 @@ public sealed partial class NativeViewport
             if (key == 0x5A) { Send(new() { Type = "toggleCombat" }); return true; }   // Z, sneaking (Ctrl) as well
             // H: off the horse, onto it when it is at hand, else a whistle.
             if (key == 0x48) { if (!repeated && world.ActiveDialogue is null) Send(new() { Type = world.Horse is { } own ? own.Mounted ? "dismount" : Math.Abs(own.X - world.Actors[0].X) + Math.Abs(own.Z - world.Actors[0].Z) < 9 ? "mount" : "callHorse" : "callHorse" }); return true; }
-            if (key is 0x49 or 0x4A or 0x43 or 0x4B or 0x54 or 0x59) { PlayerWindowRequested?.Invoke(key switch { 0x59 => PlayerHud.Cheats, 0x54 => PlayerHud.Wait, 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K, T
+            if (key is 0x49 or 0x4A or 0x43 or 0x4B or 0x54 or 0x59 or 0x4F) { PlayerWindowRequested?.Invoke(key switch { 0x4F => PlayerHud.Options, 0x59 => PlayerHud.Cheats, 0x54 => PlayerHud.Wait, 0x49 => PlayerHud.Bag, 0x43 => PlayerHud.Hero, 0x4B => PlayerHud.Skills, _ => PlayerHud.Quests }); return true; }   // I, J, C, K, T
+            if (key == 0x55) { if (!repeated) PanelsToggled?.Invoke(); return true; }  // U
             if (key == 0x58) { Send(new() { Type = "stop" }); return true; }           // X
             // V: a quick step toward the pointer, once for each press.
             if (key == 0x56) { if (!repeated && world.ActiveDialogue is null && world.ActiveInteraction is null) { var there = Clamp(ScreenToWorld(mouse, camera)); Send(new() { Type = "dodge", X = there.X, Z = there.Y + up }); } return true; }
@@ -771,6 +775,7 @@ public sealed partial class NativeViewport
                 else if (world.BoardId is not null) Send(new() { Type = "closeBoard" });
                 else if (world.ShopNpcId is not null || world.StableNpcId is not null) Send(new() { Type = "closeShop" });
                 else if (PlayerWindow is not null) PlayerWindowRequested?.Invoke("");
+                else if (LastCrawl is not null) crawlLeft = LastCrawl;
                 else PlayExitRequested?.Invoke();
                 return true;
             }

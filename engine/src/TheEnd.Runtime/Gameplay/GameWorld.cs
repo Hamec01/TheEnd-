@@ -52,7 +52,7 @@ public sealed partial class GameWorld
         /// <summary>Flies back from a blow of a shield: no steps until it stops.</summary>
         public bool Thrown;
         /// <summary>Bones that rise again (GameWorld.Bones): how often they have fallen, seconds until they gather, crawling to the end and for how long, covering the skull in a corner.</summary>
-        public int Falls; public double Scatter, CrawlTime; public bool Crawls, Cowers;
+        public int Falls; public double Scatter, CrawlTime, Fled, Winded; public bool Crawls, Cowers;
         /// <summary>The last tick this one stood in a talk.</summary>
         public long Stood;
         /// <summary>This stagger is a fall: they lie until it is over (GameWorld.Slam).</summary>

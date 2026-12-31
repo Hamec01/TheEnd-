@@ -15,7 +15,7 @@ public sealed partial class NativeViewport
 
     private void DrawArmed(Matrix camera, int width, int height, GameWorldState world)
     {
-        var dt = Math.Clamp(feelNow - armedSeen, 0, .1); armedSeen = feelNow; var armed = world.CombatMode && world.Actors[0].Action != "dead";
+        var dt = Math.Clamp(feelNow - armedSeen, 0, .1); armedSeen = feelNow; var armed = world.CombatMode && world.Actors[0].Action != "dead" && LastCrawl is null;
         if (armed != armedBefore) { armedBefore = armed; if (armed) { armedAt = feelNow; PlaySound("wield", .8); } }
         armedShare = Math.Clamp(armedShare + (armed ? dt / .16 : -dt / .25), 0, 1); var notice = LawWords.Of(world);
         if (armedShare <= 0 && notice is null || width < 420 || height < 300) return;

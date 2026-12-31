@@ -110,7 +110,7 @@ public sealed partial class GameWorld
     private void Read(TheEnd.Runtime.Library.Book book)
     {
         QuestEvent("useItem", book.Id); if (readBooks.Contains(book.Id)) return;
-        readBooks.Add(book.Id); Event("item", $"Прочитано: «{book.Title}». +{book.Xp} опыта."); GainXp(book.Xp);
+        readBooks.Add(book.Id); Event("item", $"Прочитано: «{book.Title}»." + (book.Xp > 0 ? $" +{book.Xp} опыта." : "")); if (book.Xp > 0) GainXp(book.Xp);
     }
     private void Use(string id, long? index = null, double? x = null, double? z = null)
     {

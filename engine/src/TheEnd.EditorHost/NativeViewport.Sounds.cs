@@ -26,7 +26,9 @@ public sealed partial class NativeViewport
     {
         var hero = world.Actors[0];
         foreach (var cue in cues.Read(world)) if (world.WaitingUntil is not null) continue; else if (cue.Name == "step") Step(GroundUnder(project, hero.X, hero.Z), cue.Loud); else PlaySound(cue.Name, cue.Loud, cue.Pan, BlowSounds.Names.Contains(cue.Name) ? Random.Shared.NextDouble() * .24 - .12 : 0); // No two blows sound quite alike.
-        music.Go(Rooms.At(project, hero.X, hero.Z) is { Kind: "cave" } ? "cave" : "land");
+        // Where one has crawled to its beloved to die the sad tune goes round and round, softly, until the hero leaves the house.
+        var here = Rooms.At(project, hero.X, hero.Z); if (here is not null && world.Actors.Any(a => a.Crawls == true && a.Action != "dead" && Rooms.At(project, a.X, a.Z)?.Id == here.Id)) mourns = here.Id; else if (mourns != here?.Id) mourns = null;
+        music.Go(mourns is not null ? "title" : here is { Kind: "cave" } ? "cave" : "land", mourns is not null ? .45 : 1);
         // Windows over the map: opened, closed, or one gone over into another.
         var open = (PlayerWindow, world.ActiveDialogue is not null, world.ShopNpcId is not null, SearchedBody, world.ActiveDialogue?.NodeId); var was = openBefore; openBefore = open; if (was is not { } old || old == open) return;
         static bool Any((string? Window, bool Talk, bool Shop, string? Body, string? Line) o) => o.Window is not null || o.Talk || o.Shop || o.Body is not null;
@@ -56,5 +58,6 @@ public sealed partial class NativeViewport
         }
         catch (Exception error) when (error is NoAudioHardwareException or IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or DllNotFoundException or TypeInitializationException or SharpDX.SharpDXException) { }
     }
-    private void SilenceGame() { cues.Clear(); openBefore = null; music.Go(null); }
+    private void SilenceGame() { cues.Clear(); openBefore = null; mourns = null; crawlLeft = LastCrawl = null; music.Go(null); }
+    private string? mourns;
 }

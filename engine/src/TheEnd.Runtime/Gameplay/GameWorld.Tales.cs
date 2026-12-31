@@ -52,6 +52,7 @@ public sealed partial class GameWorld
         "flagOlder" => flags.Contains(c.TargetId ?? "") && Clock - flagTimes.GetValueOrDefault(c.TargetId ?? "", Clock) >= (c.Value ?? 0) * TicksPerHour,
         "flagNotOlder" => !(flags.Contains(c.TargetId ?? "") && Clock - flagTimes.GetValueOrDefault(c.TargetId ?? "", Clock) >= (c.Value ?? 0) * TicksPerHour),
         "heroNotTalking" => activeDialogue is null,
+        "bookRead" => readBooks.Contains(c.TargetId ?? ""),
         "heroNear" => ActorOf(c.TargetId ?? "") is { Alive: true } one && SamePlace(one, Player) && Distance(one, Player) <= (c.Value ?? 6),
         "heroInRoom" => Player.X < 0 && RoomAt(Player.X, Player.Z)?.Id == c.TargetId,
         _ => null

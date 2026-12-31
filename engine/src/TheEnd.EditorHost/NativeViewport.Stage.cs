@@ -17,6 +17,16 @@ public sealed partial class NativeViewport
     private XPoint stageAt; private float stageNear; private double stageSeen, spokenAt; private string? spoken;
     private ActorState? stageSpeaker; private float spotShare; private Texture2D? spotDark;
 
+    /// <summary>One who crawls to die is all the picture shows, and a moment longer; Esc lets the player look away.</summary>
+    private string? LastCrawl; private string? crawlLeft; private double crawlEnds;
+    private const double StaysWithDead = 3.5;
+    private ActorState? CrawlsNow(GameWorldState world)
+    {
+        var hero = world.Actors[0]; bool Here(ActorState a) => Math.Abs(a.X - hero.X) + Math.Abs(a.Z - hero.Z) < 40 && a.X < 0 == hero.X < 0;
+        var one = hero.Action == "dead" ? null : world.Actors.FirstOrDefault(a => a.Crawls == true && a.Action != "dead" && a.Id != crawlLeft && Here(a));
+        if (one is not null) { LastCrawl = one.Id; crawlEnds = feelNow + StaysWithDead; return one; }
+        one = LastCrawl is { } id && id != crawlLeft && feelNow < crawlEnds && hero.Action != "dead" ? world.Actors.FirstOrDefault(a => a.Id == id && Here(a)) : null; if (one is null) LastCrawl = null; return one;
+    }
     private void LookAtSpeaker(GameWorldState world)
     {
         var dt = (float)Math.Clamp(feelNow - stageSeen, 0, .1); stageSeen = feelNow; var hero = world.Actors[0]; float wanted = 0; ActorState? speaker = null;
@@ -27,11 +37,12 @@ public sealed partial class NativeViewport
             // The author's own words belong to nobody: the camera steps back and shows everyone.
             wanted = speaker is null ? 0 : talk.DialogueId.StartsWith(GameWorld.SceneTalk, StringComparison.Ordinal) ? SceneCloser : TalkCloser;
         }
+        var low = 1.1f; if (CrawlsNow(world) is { } dies && speaker is null) { speaker = dies; wanted = SceneCloser; low = .45f; }
         stageSpeaker = speaker; var line = world.ActiveDialogue is { } said ? said.DialogueId + said.NodeId + said.Text : null; if (line != spoken) { spoken = line; spokenAt = feelNow; }
         spotShare += ((speaker is null ? 0 : 1) - spotShare) * (1 - MathF.Exp(-dt * 4)); if (speaker is null && spotShare < .004f) spotShare = 0;
         if (speaker is not null)
         {
-            var to = new XPoint((float)speaker.X, (float)speaker.Z - 1.1f); if (stageNear < .01f) stageAt = to; // from the usual view straight to them
+            var to = new XPoint((float)speaker.X, (float)speaker.Z - low); if (stageNear < .01f) stageAt = to; // from the usual view straight to them
             stageAt += (to - stageAt) * (1 - MathF.Exp(-dt * 4.2f));
         }
         stageNear += (wanted - stageNear) * (1 - MathF.Exp(-dt * 3.2f)); if (wanted == 0 && stageNear < .003f) stageNear = 0;

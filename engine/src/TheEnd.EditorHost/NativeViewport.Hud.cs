@@ -18,12 +18,35 @@ public sealed partial class NativeViewport
     /// <summary>The player asks for a window of theirs: <see cref="PlayerHud.Bag"/> or <see cref="PlayerHud.Quests"/>; empty closes what is open.</summary>
     public event Action<string>? PlayerWindowRequested;
     /// <summary>The window of the player open now, set by who shows it: its button is lit and Esc closes it first.</summary>
-    public string? PlayerWindow { get; set; }
+    public string? PlayerWindow { get => playerWindow; set { playerWindow = value; PlayerHud.BottomNeeded = value is PlayerHud.Bag or PlayerHud.Skills; } }
+    private string? playerWindow;
+    /// <summary>The player hides or brings back the panels at the bottom.</summary>
+    public event Action? PanelsToggled;
+    /// <summary>Into a picture of its own the panels are laid with their own light, so that the picture can be shown paler as a whole.</summary>
+    private static readonly BlendState IntoPicture = new() { ColorSourceBlend = Blend.SourceAlpha, ColorDestinationBlend = Blend.InverseSourceAlpha, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.InverseSourceAlpha };
+    private BlendState hudBlend = BlendState.NonPremultiplied; private RenderTarget2D? hudPicture; private bool hudPainted; private float hudSeen = 1;
+    /// <summary>Before the world is drawn: paler panels are first painted by themselves. In a scene they go away altogether.</summary>
+    private void PrepareHud(int width, int height, Matrix camera, PlayAttachment attachment, GameWorldState world, ActorState hero)
+    {
+        hudPainted = false; var wanted = LastCrawl is null ? 1 - (float)PlayerHud.Liked.Clear : 0;
+        hudSeen += (wanted - hudSeen) * .12f; if (Math.Abs(hudSeen - wanted) < .01f) hudSeen = wanted;
+        if (hudSeen is >= 1 or <= .01f) return;
+        if (hudPicture is null || hudPicture.Width != width || hudPicture.Height != height) { hudPicture?.Dispose(); hudPicture = new(device, width, height); }
+        device!.SetRenderTarget(hudPicture); device.Clear(XColor.Transparent); hudBlend = IntoPicture;
+        try { DrawMiniMap(width, height, camera, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); } finally { hudBlend = BlendState.NonPremultiplied; device.SetRenderTarget(null); device.Clear(new XColor(21, 35, 37)); }
+        hudPainted = true;
+    }
+    private void DrawPanels(int width, int height, Matrix camera, PlayAttachment attachment, GameWorldState world, ActorState hero)
+    {
+        if (hudSeen <= .01f) return;
+        if (!hudPainted) { DrawMiniMap(width, height, camera, attachment.Project, world, hero); DrawHud(width, height, attachment, world, hero); return; }
+        batch!.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone); batch.Draw(hudPicture!, XPoint.Zero, XColor.White * hudSeen); batch.End();
+    }
 
     private readonly Dictionary<(string Text, int Size), Texture2D> hudWords = [];
     private static readonly RasterizerState Clipped = new() { CullMode = CullMode.None, ScissorTestEnable = true };
     private double hudHp = double.NaN, hudHpAt;
-    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; ClearSkillIcons(); ClearQuick(); ClearPortraits(); ClearMiniMap(); }
+    private void ClearHud() { foreach (var word in hudWords.Values) word.Dispose(); hudWords.Clear(); hudHp = double.NaN; hudPicture?.Dispose(); hudPicture = null; hudSeen = 1; ClearSkillIcons(); ClearQuick(); ClearPortraits(); ClearMiniMap(); }
 
     private void DrawHud(int width, int height, PlayAttachment attachment, GameWorldState world, ActorState hero)
     {
@@ -33,7 +56,7 @@ public sealed partial class NativeViewport
         var dt = Math.Clamp(feelNow - hudHpAt, 0, .1); hudHpAt = feelNow;
         hudHp = double.IsNaN(hudHp) || hudHp < bars[0].Share ? bars[0].Share : Math.Max(bars[0].Share, hudHp - dt * .45);
         var hover = PlayerHud.ButtonAt(layout, mouse.X, mouse.Y);
-        batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
+        batch!.Begin(SpriteSortMode.Deferred, hudBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
         Plate(layout.Panel, new(24, 21, 19, 215), new(120, 92, 48), s);
         Fill(layout.Portrait, new(58, 66, 60));
         for (var i = 0; i < bars.Count; i++)
@@ -59,7 +82,7 @@ public sealed partial class NativeViewport
         DrawSkillBar(layout, attachment.Project, world, hero);
         batch.End();
         DrawPortrait(layout.Portrait, attachment, hero);
-        batch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
+        batch.Begin(SpriteSortMode.Deferred, hudBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
         Frame(layout.Portrait, new(196, 152, 76), Math.Max(1, 2 * s));
         var badge = new PlayerHud.Box(layout.Portrait.X - 4 * s, layout.Portrait.Y + layout.Portrait.Height - 20 * s, 26 * s, 24 * s);
         Plate(badge, new(24, 21, 19), new(228, 180, 84), s); Words(HeroRules.LevelAt(world.Xp).ToString(), 15 * s, Middle(badge), new(250, 224, 160));
@@ -78,7 +101,7 @@ public sealed partial class NativeViewport
         var (x, y) = ChibiRig.PointOn(head, .5, .6, false); var zoom = (float)(at.Width / (head.Width * RigUnit * .6));
         var view = Matrix.CreateTranslation(-(float)x * RigUnit, -(float)y * RigUnit, 0) * Matrix.CreateScale(zoom, zoom, 1) * Matrix.CreateTranslation(Middle(at).X, Middle(at).Y, 0);
         var before = device!.ScissorRectangle; device.ScissorRectangle = Whole(at);
-        batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, Clipped, transformMatrix: view);
+        batch!.Begin(SpriteSortMode.Deferred, hudBlend, SamplerState.LinearClamp, DepthStencilState.None, Clipped, transformMatrix: view);
         var tint = hero.Action == "dead" ? new XColor(120, 120, 120) : Hurt(XColor.White, feel.PoseOf(hero, feelNow));
         var whole = true; // False while a picture of it is still being read.
         foreach (var quad in quads)

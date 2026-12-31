@@ -33,7 +33,7 @@ public sealed partial class NativeViewport
         double left = middle.X - half, top = middle.Z - half, right = middle.X + half, bottom = middle.Z + half;
         var view = Matrix.CreateScale((float)scale, (float)scale, 1) * Matrix.CreateTranslation((float)(box.X - left * scale), (float)(box.Y - top * scale), 0);
         var before = device!.ScissorRectangle; device.ScissorRectangle = Whole(box);
-        void Begin(Matrix? at) => batch!.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, Clipped, transformMatrix: at);
+        void Begin(Matrix? at) => batch!.Begin(SpriteSortMode.Deferred, hudBlend, SamplerState.LinearClamp, DepthStencilState.None, Clipped, transformMatrix: at);
         Begin(null); Fill(box, new(20, 26, 30)); batch!.End();
 
         Begin(view);

@@ -53,7 +53,7 @@ public sealed partial class GameWorld
         {
             // Something it did is over. After a blow it mostly steps back; after a guard it answers at once.
             actor.DoneId = actor.ActionId;
-            if (!actor.WasGuarding && !open && Roll(actor.ActionId, actor, 1) < StepBackPercent) StepAway(actor, StepBackSeconds, .3 + Roll(actor.ActionId, actor, 2) * .008);
+            if (!actor.WasGuarding && !open && Roll(actor.ActionId, actor, 1) < (Bony(actor) is null ? StepBackPercent : BoneBackPercent)) StepAway(actor, StepBackSeconds, .3 + Roll(actor.ActionId, actor, 2) * .008);
             actor.WasGuarding = false;
         }
         // A blow is coming: some step out of its way, and then find the striker open.
@@ -90,7 +90,7 @@ public sealed partial class GameWorld
     /// <summary>A blow of an armed enemy is raised slowly up to its ordinary windup; the gathering of a heavy one runs as the hero's does.</summary>
     private double Raising(Actor actor, AttackDefinition attack) => actor.Id != PlayerId && actor.Action == "windup" && actor.CastSkillId is null && actor.ActionTime < attack.WindupMs / 1000 && Bony(actor) is null && Fences(actor) ? 1 / SlowRaise : 1;
     /// <summary>Whether another blow follows this one without a step back.</summary>
-    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && actor.StoppedAt is null && Bony(actor) is null && Fences(actor) && Roll(actor.ActionId, actor, 7) < FollowPercent;
+    private bool StrikesOn(Actor actor) => actor.Id != PlayerId && actor.StoppedAt is null && Fences(actor) && Roll(actor.ActionId, actor, 7) < (Bony(actor) is null ? FollowPercent : BoneFollows[Math.Min(actor.Falls, 2)]);
     /// <summary>An armed enemy does not strike one way only: some of its blows are the weapon's other one.</summary>
     private AttackDefinition ChooseBlow(Actor actor, Actor target)
     {

@@ -14,12 +14,12 @@ public sealed class MusicBox
     private const double Fade = 4;
     /// <summary>The recordings are far louder than the sounds; full volume on the slider is this part of theirs.</summary>
     private const double Full = .5;
-    private sealed class Voice { public required MediaPlayer Player; public required string File; public double Share; public bool Leaving; }
+    private sealed class Voice { public required MediaPlayer Player; public required string File; public double Share, Loud = 1; public bool Leaving; }
     private readonly List<Voice> voices = [];
     private readonly List<string> queue = [];
     private readonly HashSet<string> broken = [];
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(100) };
-    private string? place, lastFile; private DateTime before;
+    private string? place, lastFile; private double loud = 1; private DateTime before;
     public double Volume { get; set; } = .6;
     /// <summary>What plays now, for checks.</summary>
     public string? Playing => voices.LastOrDefault(v => !v.Leaving) is { } v ? $"{Path.GetFileName(v.File)} {v.Player.Position.TotalSeconds:0.0} {v.Player.Volume:0.00}" : null;
@@ -27,11 +27,11 @@ public sealed class MusicBox
 
     public MusicBox() => timer.Tick += (_, _) => Tick();
 
-    /// <summary>The place whose music is wanted: a folder name, or null for silence.</summary>
-    public void Go(string? to)
+    /// <summary>The place whose music is wanted: a folder name, or null for silence; and how loud beside its usual.</summary>
+    public void Go(string? to, double at = 1)
     {
         if (to == place) return;
-        place = to; queue.Clear(); foreach (var voice in voices) voice.Leaving = true;
+        place = to; loud = at; queue.Clear(); foreach (var voice in voices) voice.Leaving = true;
         if (to is not null) Next();
         before = DateTime.UtcNow; timer.Start();
     }
@@ -47,7 +47,7 @@ public sealed class MusicBox
             if (queue.Count == 0) return;
         }
         var file = queue[0]; queue.RemoveAt(0); lastFile = file;
-        var voice = new Voice { Player = new MediaPlayer { Volume = 0 }, File = file };
+        var voice = new Voice { Player = new MediaPlayer { Volume = 0 }, File = file, Loud = loud };
         voice.Player.MediaEnded += (_, _) => Leave(voice);
         voice.Player.MediaFailed += (_, _) => { broken.Add(file); Leave(voice); };
         voice.Player.Open(new Uri(file)); voice.Player.Play(); voices.Add(voice);
@@ -64,7 +64,7 @@ public sealed class MusicBox
         foreach (var voice in voices.ToList())
         {
             if (!voice.Leaving && voice.Player.NaturalDuration is { HasTimeSpan: true } whole && whole.TimeSpan - voice.Player.Position < TimeSpan.FromSeconds(Fade)) { voice.Leaving = true; Next(); }
-            voice.Share = Math.Clamp(voice.Share + (voice.Leaving ? -step : step), 0, 1); voice.Player.Volume = voice.Share * Volume * (voice.File.Contains($"{Path.DirectorySeparatorChar}title{Path.DirectorySeparatorChar}") ? 1 : Full);
+            voice.Share = Math.Clamp(voice.Share + (voice.Leaving ? -step : step), 0, 1); voice.Player.Volume = voice.Share * voice.Loud * Volume * (voice.File.Contains($"{Path.DirectorySeparatorChar}title{Path.DirectorySeparatorChar}") ? 1 : Full);
             if (voice is { Leaving: true, Share: <= 0 }) { voice.Player.Close(); voices.Remove(voice); }
         }
         if (place is null && voices.Count == 0) timer.Stop();

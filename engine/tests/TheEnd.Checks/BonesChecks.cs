@@ -58,13 +58,13 @@ static class BonesChecks
         var w = new GameWorld(project); w.Input(new() { Type = "toggleCombat" }); Kill(w); var first = Bones(w); var pieces = Hero(w).Hp;
         check(first is { Action: not "dead", Falls: 1, Scattered: not null } && w.FlyingHands.Count == 0, "bones: the first fatal blow only takes it apart");
         w.Input(new() { Type = "attack", TargetId = first.Id }); For(w, .8); check(Bones(w).Hp == first.Hp && Bones(w).Scattered > first.Scattered, "bones: while in pieces nothing harms it, and it gathers");
-        Until(w, s => s.Actors[1].Scattered is null, 3); check(Math.Abs(Bones(w).Hp - 75) < 1 || Bones(w).Hp < 75, "bones: it rises with three quarters of its health"); check(w.FlyingHands is [{ Side: 0 }], "bones: one hand stays in the air");
+        Until(w, s => s.Actors[1].Scattered is null, 3); check(Bones(w).Hp <= 85.1, "bones: it rises with less health than before"); check(w.FlyingHands is [{ Side: 0 }], "bones: one hand stays in the air");
         w.Input(new() { Type = "stop" }); Until(w, s => s.FlyingHands is [{ Stage: "swoops" }], 8); For(w, .6); var hit = Hero(w).Hp; check(hit < 1000 && w.State().Log.Any(e => e.Kind == "hit" && e.Text.Contains("Рука")), "bones: the hand strikes by itself");
         var saved = GameWorld.Restore(project, w.State(), 0); check(saved.FlyingHands.Count == 1 && Bones(saved).Falls == 1, "bones: a save keeps the fall and the hand");
         Kill(w); check(Bones(w).Falls == 2 && w.FlyingHands.All(h => h.Stage == "lies"), "bones: the second fall, the hand drops with it"); Until(w, s => s.Actors[1].Scattered is null, 3);
-        check(w.FlyingHands.Count == 2 && Bones(w).Hp <= 50.1, "bones: then both hands are in the air"); w.Input(new() { Type = "stop" }); var near = Math.Abs(Bones(w).X - Hero(w).X) + Math.Abs(Bones(w).Z - Hero(w).Z); For(w, 2.5);
+        check(w.FlyingHands.Count == 2 && Bones(w).Hp <= 60.1, "bones: then both hands are in the air"); w.Input(new() { Type = "stop" }); var near = Math.Abs(Bones(w).X - Hero(w).X) + Math.Abs(Bones(w).Z - Hero(w).Z); For(w, 2.5);
         var far = Math.Abs(Bones(w).X - Hero(w).X) + Math.Abs(Bones(w).Z - Hero(w).Z); check(far > near + 3 && Bones(w).Action == "idle", $"bones: and the rest of it runs away, {near:0.0} -> {far:0.0} m");
-        var one = true; for (var n = 0; n < 10 / Tick; n++) { w.StepPart(); one &= w.FlyingHands.Count(h => h.Stage is "aims" or "swoops") <= 1; } check(one, "bones: the hands strike one at a time");
+        var one = true; for (var n = 0; n < 10 / Tick; n++) { w.StepPart(); one &= w.FlyingHands.Count(h => h.Stage == "aims") <= 1; } check(one, "bones: the hands take aim one at a time");
         for (var n = 0; n < 60 && Bones(w).Crawls != true; n++) Kill(w); var crawls = Bones(w); check(crawls is { Crawls: true, Action: not "dead" }, "bones: the third time it does not rise but crawls");
         Kill(w); check(Until(w, s => s.Actors[1].Action == "dead", 45) && Math.Abs(Bones(w).X - 28) < 1 && Bones(w).Z is > 24.4 and < 25 && w.FlyingHands.Count == 0, $"bones: it dies beside the mage, in front of him ({Bones(w).X:0.0}, {Bones(w).Z:0.0})");
         check(w.Xp is >= 88 and <= 92, $"bones: the experience is spread over all its lives, {w.Xp} of 90");

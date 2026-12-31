@@ -17,7 +17,7 @@ namespace TheEnd.EditorHost;
 public sealed class PlayerWindows
 {
     private readonly Popup popup = new() { Placement = PlacementMode.Relative, AllowsTransparency = true, StaysOpen = true };
-    private readonly StackPanel body = new();
+    private readonly StackPanel body = new(); private readonly EditorSession session;
     private readonly NativeViewport map;
     private readonly Action<PlayerInput> send;
     private GameWorldState? world; private ProjectDocument? project; private string shown = "";
@@ -28,9 +28,9 @@ public sealed class PlayerWindows
     /// <summary>The thing looked at in the bag or on the hero, and the points put aside but not yet confirmed.</summary>
     private string? picked; private bool pickedWorn; private int pickedAt; private StatPoints pending = HeroRules.None;
 
-    public PlayerWindows(NativeViewport map, Action<PlayerInput> send)
+    public PlayerWindows(NativeViewport map, EditorSession session, Action<PlayerInput> send)
     {
-        this.map = map; this.send = send; popup.PlacementTarget = map;
+        this.map = map; this.session = session; this.send = send; popup.PlacementTarget = map;
         whole = new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         popup.Child = frame = new Border { Background = Ui.Panel, BorderBrush = Ui.Accent, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(14, 10, 14, 10), Child = whole };
         System.Windows.Automation.AutomationProperties.SetName(popup.Child, "Окно игрока");
@@ -42,30 +42,32 @@ public sealed class PlayerWindows
         map.PlayerWindow = id == "" || id == map.PlayerWindow ? null : id; shown = ""; map.PickedSkill = map.PickedThing = null; ghost.IsOpen = false; pending = HeroRules.None;
         if (world is not null && project is not null) Update(world, project); else if (map.PlayerWindow is null) popup.IsOpen = false;
     }
-    public void Reset() { popup.IsOpen = false; ghost.IsOpen = false; carries = false; map.PlayerWindow = null; shown = ""; world = null; project = null; picked = null; pending = HeroRules.None; }
+    public void Reset() { popup.IsOpen = false; ghost.IsOpen = false; carries = false; map.PlayerWindow = null; unread = null; shown = ""; world = null; project = null; picked = null; pending = HeroRules.None; }
     public void Hide() { popup.IsOpen = false; ghost.IsOpen = false; }
     public void Activated() { shown = ""; if (world is not null && project is not null) Update(world, project); }
 
     public void Update(GameWorldState now, ProjectDocument of)
     {
-        world = now; project = of;
+        world = now; project = of; if (map.PlayerWindow != Reading) LaidAside();
         if (map.PlayerWindow is not { } id) { popup.IsOpen = false; shown = ""; return; }
         if (carries && popup.IsOpen) return; // The card in the hand must not be rebuilt under it.
         var text = id is PlayerHud.Bag or PlayerHud.Hero ? $"{id}|{now.Gold}|{now.Xp}|{now.SpentPoints}|{pending}|{picked}|{pickedWorn}|{pickedAt}|{string.Join(",", now.QuickSlots)}|{now.SpareWeaponId}|{now.SpareOffHandId}|{string.Join(",", now.BagStacks.Select(s => s.ItemId + "*" + s.Quantity))}|{string.Join(",", Worn(now).Select(w => w.Id))}"
             : id == Reading ? $"r|{reading}|{page}"
             : id == PlayerHud.Wait ? $"w|{now.WorldHour}|{now.WorldDay}|{now.WaitingUntil is null}"
             : id == PlayerHud.Cheats ? $"c|{now.Cheats}"
+            : id == PlayerHud.Options ? $"o|{PlayerHud.Liked.Bottom}"
             : id == PlayerHud.Horse ? HorseSignature(now)
             : id == PlayerHud.Skills ? $"s|{map.PickedSkill}|{string.Join(",", now.SkillSlots)}|{now.EquippedWeaponId}|{now.EquippedOffHandId}|{string.Join(",", SkillRules.Of(of, now).Select(s => s.Id))}"
             : "q|" + string.Join(";", now.Quests.Select(q => $"{q.QuestId},{q.IsHidden},{q.KnownStatus ?? q.Status},{q.KnownStepId ?? q.StepId},{q.ObjectiveIndex},{q.Count},{q.QuestId == now.TrackedQuestId}{string.Join("+", q.Counts.Select(c => c.Count))},{string.Join("+", q.DoneObjectiveIds)}"));
         if (text == shown && popup.IsOpen) return;
         shown = text; var seen = bagScroll?.VerticalOffset ?? 0; bagScroll = null; body.Children.Clear();
         // The hero's windows are wide, but never wider than the map.
-        frame.Width = Math.Min(id is PlayerHud.Quests or PlayerHud.Wait or PlayerHud.Cheats ? 380 : id == Reading && TheEnd.Runtime.Library.Books.Of(reading) is { Look: not "book" } ? 480 : 860, Math.Max(320, map.ActualWidth - 24));
+        frame.Width = Math.Min(id is PlayerHud.Quests or PlayerHud.Wait or PlayerHud.Cheats or PlayerHud.Options ? 380 : id == Reading && TheEnd.Runtime.Library.Books.Of(reading) is { Look: not "book" } ? 480 : 860, Math.Max(320, map.ActualWidth - 24));
         if (id == PlayerHud.Quests) BuildQuests(now, of);
         else if (id == Reading) { if (TheEnd.Runtime.Library.Books.Of(reading) is { } book) BuildBook(book); }
         else if (id == PlayerHud.Wait) BuildWait(now);
         else if (id == PlayerHud.Cheats) BuildCheats(now);
+        else if (id == PlayerHud.Options) BuildOptions();
         else if (id == PlayerHud.Horse) BuildHorse(now, of);
         else
         {
@@ -85,8 +87,11 @@ public sealed class PlayerWindows
     internal static string Magic(ItemDefinition item) => string.Join(", ", new[] { item.ManaBonus is > 0 ? $"+{item.ManaBonus:0.#} к запасу маны" : null, item.SpellSaving is > 0 ? $"заклинания дешевле на {item.SpellSaving * 100:0}%" : null }.OfType<string>());
     private static (string Slot, string? Id)[] Worn(GameWorldState now) => [(EquipmentSlots.MainHand, now.EquippedWeaponId), (EquipmentSlots.OffHand, now.EquippedOffHandId), (EquipmentSlots.Head, now.EquippedHeadId), (EquipmentSlots.Body, now.EquippedArmorId), (EquipmentSlots.Hands, now.EquippedHandsId)];
     private const string Reading = "reading"; private string? reading; private int page;
-    /// <summary>Opens the book on its first page; the game hears that it is read.</summary>
-    private void Read(string itemId, int? at) { send(new() { Type = "use", ItemId = itemId, StackIndex = at }); (reading, page) = (itemId, 0); if (map.PlayerWindow != Reading) Toggle(Reading); map.FocusMap(); }
+    private string? unread;
+    /// <summary>The book is closed: now the game hears that it is read, and whatever comes of it does not break in upon the reading.</summary>
+    private void LaidAside() { if (unread is not { } id) return; unread = null; send(new() { Type = "use", ItemId = id }); }
+    /// <summary>Opens the book on its first page.</summary>
+    private void Read(string itemId) { LaidAside(); (reading, page, unread) = (itemId, 0, itemId); if (map.PlayerWindow != Reading) Toggle(Reading); map.FocusMap(); }
     private bool turning; private static IReadOnlyList<Brush>? turnFrames; private static bool turnAsked;
     private static IReadOnlyList<Brush>? TurnFrames()
     {
@@ -129,7 +134,7 @@ public sealed class PlayerWindows
     }
     private void Do(string type, string itemId, int? at = null, long? quantity = null)
     {
-        if (type == "read") { Read(itemId, at); return; }
+        if (type == "read") { Read(itemId); return; }
          send(new() { Type = type, ItemId = itemId, StackIndex = at, Quantity = quantity }); map.FocusMap();
     }
 
@@ -204,7 +209,7 @@ public sealed class PlayerWindows
         var a = new StackPanel { Margin = new Thickness(0, 0, 14, 0) }; var b = new StackPanel(); var edge = new Border { Child = b, BorderBrush = Ui.Border, BorderThickness = new Thickness(1, 0, 0, 0), Padding = new Thickness(14, 0, 0, 0) };
         Grid.SetColumn(edge, 1); grid.Children.Add(a); grid.Children.Add(edge); body.Children.Add(grid); return (a, b);
     }
-    private static string? Act(ItemDefinition? item) => item is null ? null : EquipmentSlots.Of(item) is not null ? "equip" : item.Kind is "consumable" or "quest" ? "use" : TheEnd.Runtime.Library.Books.Is(item.Id) ? "read" : null;
+    private static string? Act(ItemDefinition? item) => item is null ? null : EquipmentSlots.Of(item) is not null ? "equip" : TheEnd.Runtime.Library.Books.Is(item.Id) ? "read" : item.Kind is "consumable" or "quest" ? "use" : null;
     private FrameworkElement Cell(ItemDefinition? item, string under, string? id, bool worn, long count, bool barred, int at = 0)
     {
         var side = worn ? 56 : 48; var inside = new StackPanel { Width = worn ? 74 : 66 };
@@ -369,6 +374,18 @@ public sealed class PlayerWindows
         Row("Бесконечная стамина", "Бег, прыжки и приёмы ничего не тратят.", GameWorld.CheatStamina, now.Cheats?.Stamina == true);
         Row("Бесконечные деньги", "Покупайте сколько угодно: золото не убывает. Выключите, и вернётся ваш кошелёк.", GameWorld.CheatGold, now.Cheats?.Gold == true);
         Row("Зоны ударов врагов", "Красным на земле видно, куда придётся удар. Выключено: следите за замахом.", GameWorld.CheatZones, now.Cheats?.Zones == true);
+    }
+    /// <summary>The panels as the player likes them, and the sound. Everything changes at once, under the window.</summary>
+    private void BuildOptions()
+    {
+        body.Children.Add(Heading("Настройки", ""));
+        var box = new CheckBox { Content = "Умения и быстрые предметы внизу (U)", IsChecked = PlayerHud.Liked.Bottom, Foreground = Ui.Text, FontSize = 15, Margin = new Thickness(0, 6, 0, 0) }; System.Windows.Automation.AutomationProperties.SetName(box, "Умения и быстрые предметы внизу");
+        box.Click += (_, _) => { session.SetPanels(PlayerHud.Liked with { Bottom = box.IsChecked == true }); map.FocusMap(); }; body.Children.Add(box);
+        var words = Ui.Label("Спрятанные работают как раньше: клавиши те же. В сумке и умениях панель видна.", true, 11); words.Margin = new Thickness(22, 0, 0, 8); body.Children.Add(words);
+        body.Children.Add(Ui.SliderRow("Размер", PlayerHud.Smallest * 100, PlayerHud.Largest * 100, PlayerHud.Liked.Size * 100, "{0:0} %", v => session.SetPanels(PlayerHud.Liked with { Size = Math.Round(v) / 100 })).Element);
+        body.Children.Add(Ui.SliderRow("Прозрачность", 0, PlayerHud.Clearest * 100, PlayerHud.Liked.Clear * 100, "{0:0} %", v => session.SetPanels(PlayerHud.Liked with { Clear = Math.Round(v) / 100 })).Element);
+        var usual = Ui.Button("Как было сначала", () => { session.SetPanels(new()); shown = ""; Again(); }); usual.Margin = new Thickness(0, 6, 0, 12); body.Children.Add(usual);
+        body.Children.Add(EditorSettingsPanel.Volumes(session));
     }
     // ---------- The horse and its bags ----------
     private static bool HorseNear(GameWorldState now) => now.Horse is { } horse && (horse.Mounted || Math.Pow(horse.X - now.Actors[0].X, 2) + Math.Pow(horse.Z - now.Actors[0].Z, 2) <= GameWorld.SaddlebagReach * GameWorld.SaddlebagReach);

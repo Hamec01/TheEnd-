@@ -9,7 +9,15 @@ public sealed record Book(string Id, string Title, string Look, long Xp, long Pr
 /// <summary>The books of the world. The words follow the lore; the pictures come from books-v1 when they are painted.</summary>
 public static class Books
 {
-    public const string Orcs = "book_orcs", FireRecipe = "sheet_fire_mix", Daughters = "papyrus_daughters";
+    public const string Orcs = "book_orcs", FireRecipe = "sheet_fire_mix", Daughters = "papyrus_daughters", MageNotes = "q_mage_notebook";
+    /// <summary>What the project itself has as a thing and is read here: not among the goods of the world.</summary>
+    private static readonly Book Notes = new(MageNotes, "Записки мага", "sheet", 0, 0, 0, "",
+    [
+        "О Милесана, я найду способ оживить тебя.\n\nСорок лет прошло... А я, кажется, вот-вот нашёл то, что искал.\n\nГоворят, есть некий Хозяин, и он может воскрешать мёртвых.",
+        "Нужно просто схватить тебя, посадить в клетку... Не надолго. Ради твоего же блага!\n\nОтплыть в край огненных теней, и там нам подарят второй шанс, который у нас отняли.",
+        "Я нанял одного из лучших наёмников, его зовут Лорик. Отдал последние деньги за корабль...\n\nЛюбимая, скоро мы будем вместе.",
+        "Дальше листы слиплись.\n\nНа последнем нарисована лилия, а под ней слова исцеления, каким учат в Школе Жизни."
+    ]);
     public static readonly IReadOnlyList<Book> All =
     [
         new(Orcs, "Об орках", "book", 30, 14, 700, "Потёртая книга. Внутри рука гнома: буквы крупные, поля в пятнах эля.",
@@ -31,12 +39,12 @@ public static class Books
             "Год 846.\n\nАэндор пришёл говорить с вождями. Разговор кончился кровью: пал Торгар.\n\nС того дня мира между эльфами и орками не было."
         ])
     ];
-    public static Book? Of(string? id) => All.FirstOrDefault(b => b.Id == id);
+    public static Book? Of(string? id) => id == MageNotes ? Notes : All.FirstOrDefault(b => b.Id == id);
     public static bool Is(string id) => Of(id) is not null;
     public static readonly IReadOnlyList<ItemDefinition> Items = [.. All.Select(b => new ItemDefinition { Id = b.Id, Name = b.Title, Kind = "material", Price = b.Price, MassGrams = b.Grams, Description = b.About })];
     private static string? File(string pack, string name) => Path.Combine(AppContext.BaseDirectory, "asset-packs", pack, name + ".png") is var file && System.IO.File.Exists(file) ? file : null;
     /// <summary>Its picture for the bag: its own, or that of its kind, or the mage's notebook until there is one.</summary>
-    public static string? IconOf(string id) => Of(id) is { } book ? File("books-v1", "icon_" + id) ?? File("books-v1", "icon_" + book.Look) ?? File("books-v1", "mage_notebook") : id == "q_mage_notebook" ? File("books-v1", "mage_notebook") : null;
+    public static string? IconOf(string id) => id != MageNotes && Of(id) is { } book ? File("books-v1", "icon_" + id) ?? File("books-v1", "icon_" + book.Look) ?? File("books-v1", "mage_notebook") : id == MageNotes ? File("books-v1", "mage_notebook") : null;
     /// <summary>Six frames of a leaf turning, in a row.</summary>
     public static string? TurnStrip => File("books-v1", "book_turn");
     /// <summary>The open book, the sheet or the papyrus to write upon.</summary>

@@ -453,7 +453,7 @@ public sealed class EditorShell : Window
         input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } },
         Viewport.FocusMap, Viewport.ItemPictures, Viewport.PortraitOf);
     private PlayerWindows? playerWindows;
-    private PlayerWindows PlayerWindows() => playerWindows ??= new PlayerWindows(Viewport,
+    private PlayerWindows PlayerWindows() => playerWindows ??= new PlayerWindows(Viewport, session,
         input => { if (session.PlaySessionId is { } id) { try { session.Sessions.Input(id, input); } catch (Exception e) when (e is InvalidDataException or KeyNotFoundException) { session.Say(e.Message); } } });
     private PouchWindow? pouchWindow;
     private PouchWindow PouchWindow() => pouchWindow ??= new PouchWindow(Viewport,
@@ -651,6 +651,7 @@ public sealed class EditorShell : Window
         // Never from inside the map's frame callback: opening a window there stops the frames.
         Viewport.PlayEvent += (kind, text) => Dispatcher.BeginInvoke(() => ShowPlayEvent(kind, text));
         playPanel.Started += EnterPlayView;
+        EditorSession.ReadPanels(); Viewport.PanelsToggled += () => Dispatcher.BeginInvoke(() => session.SetPanels(TheEnd.Runtime.Gameplay.PlayerHud.Liked with { Bottom = !TheEnd.Runtime.Gameplay.PlayerHud.Liked.Bottom }));
         void Loudness() => (Viewport.SoundVolume, Viewport.MusicVolume) = (session.SoundVolume, session.MusicVolume);
         Loudness(); session.VolumesChanged += Loudness;
         // Buttons of the game's own windows click; those of the editor stay quiet. The game's windows are popups, not windows.

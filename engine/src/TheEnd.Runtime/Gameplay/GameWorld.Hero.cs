@@ -42,7 +42,7 @@ public sealed partial class GameWorld
     }
 
     /// <summary>How fast the hero runs and strikes against an ordinary person.</summary>
-    private double Pace(Actor actor) => actor.Id == PlayerId ? HeroRules.Speed(SpentPoints, null, BodyWeight) : 1 + Over(actor, HeroRules.Dexterity) * .01;
+    private double Pace(Actor actor) => actor.Id == PlayerId ? HeroRules.Speed(SpentPoints, null, BodyWeight) : (1 + Over(actor, HeroRules.Dexterity) * .01) * (Bony(actor) is null ? 1 : BonePace[Math.Min(actor.Falls, 2)]);
     private double BlowPower(Actor actor, AttackDefinition attack) => actor.Id == PlayerId
         ? ChargeNow(actor) * HeroRules.WeaponPower(SpentPoints, null, EquippedWeaponId is { } id && items.TryGetValue(id, out var weapon) ? weapon.DamageStat : null, IsShot(attack)) : Might(actor);
     private double SkillDamage(Actor actor, SkillDefinition skill) => skill.Damage * (actor.Id == PlayerId ? HeroRules.SkillPower(SpentPoints) : 1 + Over(actor, HeroRules.Intelligence) * .02);

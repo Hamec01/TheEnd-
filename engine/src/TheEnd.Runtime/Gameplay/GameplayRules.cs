@@ -116,6 +116,7 @@ public static class GameplayRules
                 if (string.IsNullOrEmpty(c.TargetId) || !questIds.Contains(c.TargetId))
                     Error(path, $"«{ownerName}»: условие ссылается на неизвестный квест.");
             }
+            else if (c.Type is "bookRead") { if (!TheEnd.Runtime.Library.Books.Is(c.TargetId ?? "")) Error(path, "Такой книги нет."); }
             else if (c.Type is "hasItem" or "hasNotItem")
             {
                 if (string.IsNullOrEmpty(c.TargetId) || !items.ContainsKey(c.TargetId))
